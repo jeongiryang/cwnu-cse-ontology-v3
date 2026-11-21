@@ -41,13 +41,15 @@ RETURN p.year, p.term, p.name, cell.text, cell.excerpt_page ORDER BY p.year, p.t
 
 ## 질문과 성적표
 
-`python -m uvicorn curriculum.web:app --host 127.0.0.1 --port 19880`으로 실행합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 10개는 전부 가상 데이터입니다.
+`python -m uvicorn curriculum.web:app --host 127.0.0.1 --port 19880`으로 실행합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 25개는 전부 가상 데이터입니다.
 
 LLM 세 역할에는 연구실 서버 주소를 지정합니다. `V3_MODELS`를 `lab/roles.example.json`의 형식으로 설정합니다. 기본값은 11월 2일 시연 모델을 사용하는 단일 모델 대조군이며, `V3_OLLAMA`가 Ollama 주소입니다. `lab/models.json`은 모델 리비전을, `lab/serve_model.py`는 GPU 번호·메모리 예산·포트를 명시해 해당 모델을 로컬 주소로 띄우는 방법을 담습니다. 운영자는 사용 가능한 GPU 번호를 지정합니다. Neo4j 연결은 CLI와 같은 환경 변수를 쓰거나 `V3_NEO4J_CONFIG`에 로컬 설정 파일 경로를 지정합니다.
 
 엑셀은 `.xlsx`로 제출합니다. 학수번호 또는 과목명이 필요하고, 성적표 모드에서는 취득학점과 이수 여부 또는 성적도 필요합니다. 이수 완료 목록 모드에서는 PDF 편성학점을 사용합니다. 일부 이력, 중복·불명확한 행, 다른 적용연도는 결과에 표시됩니다. 출력은 이 PDF로 확인되는 교육과정 요건을 대상으로 합니다.
 
 ## 재현 평가
+
+[630문항 비교 평가](reports/benchmark630/README.md)는 아래 초기 90문항에 같은 뜻의 학생 질문·PDF 조회·가상 성적표·보안 질문 540개를 더해 실시했습니다. [가상 엑셀 25개](reports/benchmark630/excel.md)와 [문항별 오답 판독](reports/benchmark630/issues.md)을 함께 제공합니다.
 
 교수 문항 26개, 조교 인터뷰 44개, 독립 문항 20개를 평가합니다. 학사 사실은 [원문 PDF](sources/curriculum-2026.pdf), 교수 문항의 정답은 [교수 벤치마크 원본](evaluation/professor-public-dev.yaml)의 해당 ID에 있는 `expected`, 조교 문항의 정답은 [인터뷰 기록](evaluation/questions.json)의 원질문과 `interview_answer`를 대조합니다. 독립 문항은 PDF로 채점합니다. 평가자가 작성한 기대 문구보다 원자료가 우선합니다. 원자료끼리 결론이 다르면 양쪽 근거를 문항별로 기록해 사용자에게 보고합니다.
 

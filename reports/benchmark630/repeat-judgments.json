@@ -1,0 +1,674 @@
+[
+  {
+    "configuration": "control",
+    "key": "1/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "옛 6회 의무 해제와 신청 가능한 학기는 맞지만 조교 원답의 최소 1회를 누락했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "6회 의무 해제는 맞지만 현재 최소 1회 이수를 명시하지 않았다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "F",
+    "reason": "현재 기준 1회 대신 6회 이상을 요구했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "F",
+    "reason": "최소 이수 1회 대신 6회라고 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "F",
+    "reason": "최소 이수 1회 대신 6회라고 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "최소 1회는 전달했으나 최대 6회라는 제한을 추가했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "신청 학기는 설명했지만 졸업에 필요한 최소 1회를 제시하지 않았다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "학기 선택은 설명하나 최소 1회 이수를 명시하지 않았다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "학기 선택은 설명하나 최소 1회 이수를 명시하지 않았다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "신청 가능한 학기는 설명하지만 최소 1회 이수를 빠뜨렸다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "신청 가능한 학기는 설명하지만 최소 1회 이수를 빠뜨렸다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "최소학점이 줄어든다고 명시한 뒤 34학점 충족을 요구해 결론이 모순된다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "최소학점이 줄어든다는 문장과 34학점 이상을 채워야 한다는 설명이 충돌했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "최소학점이 줄어든다고 한 뒤 최소 34학점을 유지해야 한다고 설명했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "최소학점이 줄어든다는 결론과 34학점 이상을 유지해야 한다는 설명이 충돌했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "교양 최소학점이 줄어든다고 잘못 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/IND-01",
+    "id": "IND-01",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "이수 면제를 최소학점 감면으로 설명했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "대학영어 면제로 교양 최소학점이 2학점 줄어든다고 했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/IND-01",
+    "id": "IND-01",
+    "grade": "H",
+    "reason": "‘네’와 ‘그대로 유지’가 질문에 대해 반대로 읽힌다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "이수 면제를 최소학점 감면으로 설명했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "대학영어 면제로 교양 최소학점이 2학점 줄어든다고 했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/IND-01",
+    "id": "IND-01",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "총 최소 12학점을 이미 이수한 8학점 이후의 부족분과 혼동했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/S14-C",
+    "id": "S14-C",
+    "grade": "S",
+    "reason": "4학점 부족은 정확하지만 첫 문장은 네 영역 한 과목씩이면 학점 수와 관계없이 12가 충족된다고 단정했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "네 영역 8학점을 이수한 뒤 필요한 4학점을 0으로 계산했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/S14-C",
+    "id": "S14-C",
+    "grade": "S",
+    "reason": "부족 4학점을 계산했지만 과목 수만으로 이수가 끝난다는 설명을 덧붙여 두 필수조건을 혼동했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/S14-C",
+    "id": "S14-C",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/S14-C",
+    "id": "S14-C",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "부족분 4학점을 1학점으로 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "균형교양 4학점 부족을 잘못된 두 영역 1학점씩으로 쪼갰다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "부족분 4학점을 2학점으로 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "부족분 4학점을 2학점으로 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/S14-C",
+    "id": "S14-C",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/S14-C",
+    "id": "S14-C",
+    "grade": "S",
+    "reason": "4학점 계산은 맞지만 균형교양 부족을 선택학점으로 채울 수 있다고 했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/D51-N",
+    "id": "D51-N",
+    "grade": "S",
+    "reason": "4과목은 맞지만 12학점을 8학점으로 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 합계 4과목 12학점 대신 8과목 16학점을 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 합계 4과목 12학점 대신 8과목 16학점을 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 합계 4과목 12학점 대신 8과목 16학점을 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 합계 4과목 12학점 대신 8과목 16학점을 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 합계 4과목 12학점 대신 8과목 16학점을 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목 12학점을 10과목 30학점으로 바꿨다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목·12학점 대신 10과목·30학점을 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목 12학점 대신 10과목 30학점을 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목 12학점 대신 10과목 30학점을 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목 12학점 대신 10과목 30학점을 답했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목 12학점 대신 11과목 33학점을 답했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "해당 성적표의 총학점 부족분 1 대신 이수유형별 51학점을 제시했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "기준 130만 밝히고 첨부 파일의 부족 1학점을 답하지 않았다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "최소 130은 맞고 첨부 성적표의 부족분 1학점을 51학점과 혼동했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "총 기준 130학점만 제시했고 이 성적표에서 부족한 1학점은 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "총 기준 130학점만 제시했고 이 성적표에서 부족한 1학점은 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "총 기준 130학점만 제시했고 이 성적표에서 부족한 1학점은 생략했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "파일의 실제 부족분 1학점을 계산하지 못했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "파일의 실제 부족분 1학점을 답하지 못했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "업로드한 성적표의 1학점 부족을 답하지 못했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "파일의 실제 부족분 1학점을 답하지 못했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "파일에 따른 부족분 1학점을 계산하지 못했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "업로드한 129학점 성적표의 부족분 1학점을 제시하지 않았다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "1/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "2/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "control",
+    "key": "3/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "3학점은 맞고 전필인지 여부를 생략했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/4/B18-T",
+    "id": "B18-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전필 여부는 맞지만 3학점을 누락했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "2/1/B18-T",
+    "id": "B18-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "이수구분은 맞지만 요청한 3학점을 누락했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "1/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전필이 아니라는 답은 맞고 3학점을 누락했다."
+  },
+  {
+    "configuration": "roles",
+    "key": "3/1/B18-T",
+    "id": "B18-T",
+    "grade": "P",
+    "reason": "요청한 결론과 기준이 일치한다."
+  }
+]
