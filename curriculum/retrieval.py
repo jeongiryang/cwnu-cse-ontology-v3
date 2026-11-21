@@ -1,0 +1,136 @@
+"""Retrieve cited records from the isolated graph, including unstructured page content."""
+from __future__ import annotations
+
+from collections import Counter
+import math
+import re
+import unicodedata
+
+from neo4j import READ_ACCESS
+
+STOP = {"컴퓨터공학과", "알려주세요", "교육과정", "궁금해요", "무엇인가요", "있나요"}
+SCHEMA = {
+    "CourseOffering": "course_code,course_name,category,area,credits,theory_hours,practical_hours,practical_weeks,competency,major_ability_main,minor_required",
+    "CurriculumTrack": "degree_track,general_total_credits,major_required_credits,major_elective_credits,major_advanced_credits,major_total_credits,graduation_remaining_credits,graduation_total_credits",
+    "Requirement": "category,area,method,modality,credits", "RequirementCreditGroup": "categories,areas,credits,credit_role",
+    "CreditRecognitionCap": "credits", "Exemption": "test,score_literal,credit_recognition", "ExemptionCondition": "name,text",
+    "RequirementException": "name,text", "Recommendation": "course_code,course_name", "CourseRestriction": "course_code,course_name,reason",
+    "RoadmapPlacement": "year,term,major_ability,name,required_mark", "RoadmapCell": "year,term,major_ability,cell_state",
+    "Alignment": "subject,target,symbol,strength", "TransitionProvision": "curriculum_year_from,curriculum_year_to,text",
+    "TransitionClause": "curriculum_year_from,curriculum_year_to,text",
+    "TableAggregate": "name,text", "CareerField": "name,text", "EducationalGoal": "name,text,definition",
+    "MajorAbilityDefinition": "name,text", "TalentProfile": "name,text", "OfferingPolicy": "name,text",
+    "PolicyStatement": "name,text", "SourceStatement": "name,text", "SourcePage": "text,excerpt_page",
+}
+
+
+def norm(value):
+    return re.sub(r"[^가-힣a-z0-9]+", "", unicodedata.normalize("NFKC", str(value or "")).lower())
+
+
+def terms(value):
+    words = re.findall(r"[가-힣A-Za-z0-9]+", unicodedata.normalize("NFKC", str(value)).lower())
+    bag = Counter()
+    for word in words:
+        if word in STOP:
+            continue
+        bag[word] += 2
+        if re.search("[가-힣]", word):
+            for i in range(len(word)-1):
+                bag[word[i:i+2]] += 1
+    return bag
+
+
+def public_fact(row):
+    return {"id": row["id"], "kind": row["kind"], "page": row["page"], "text": row["text"]}
+
+
+class Knowledge:
+    def __init__(self, driver, database):
+        self.driver, self.database = driver, database
+        with self.session() as session:
+            self.records = []
+            for row in session.run("""MATCH (n:CurriculumLiteral) WHERE n.answer_eligible OR n:SourcePage
+                                      RETURN n.id AS id, coalesce(n.kind,'SourcePage') AS kind,
+                                      n.name AS name,n.text AS text,n.excerpt_page AS page,
+                                      n.course_code AS code,n.category AS category,n.degree_track AS track"""):
+                self.records.append(row.data())
+            self.courses = [r["p"] for r in session.run("MATCH (c:CourseOffering) RETURN properties(c) AS p ORDER BY c.excerpt_page,c.table_row")]
+            self.rules = [r["p"] for r in session.run("""MATCH (n:CurriculumLiteral) WHERE n.answer_eligible AND NOT n:CourseOffering
+                                                       RETURN properties(n) AS p ORDER BY n.id""")]
+        self.by_id = {r["id"]: r for r in self.records}
+        self.tokens = {r["id"]: terms((r["name"] or "")+" "+(r["name"] or "")+" "+r["text"]) for r in self.records}
+        counts = Counter(t for bag in self.tokens.values() for t in bag)
+        self.idf = {t: math.log(1+(len(self.records)-n+0.5)/(n+0.5)) for t,n in counts.items()}
+
+    def session(self):
+        return self.driver.session(database=self.database, default_access_mode=READ_ACCESS)
+
+    def rank(self, question, intent, limit=12):
+        keywords = " ".join(intent.get("keywords", []))
+        q = terms(question+" "+keywords)
+        codes = set(re.findall(r"(?:CDA|GEA)[0-9]{4}", question.upper()))
+        tags = set(intent.get("labels", []))
+        pages = set(intent.get("pages", []))
+        focus = norm(question)
+        scored = []
+        for r in self.records:
+            if r["kind"] == "SourcePage" and r["page"] not in pages:
+                continue
+            bag = self.tokens[r["id"]]
+            score = sum(self.idf[t]*(min(q[t],3)**0.5)*(count/(count+1.2)) for t in q if (count:=bag.get(t,0)))
+            if r["kind"] in tags:
+                score += 5
+            if r["page"] in pages:
+                score += 3
+            if r["code"] in codes:
+                score += 40
+            name = norm(r["name"])
+            if len(name) >= 3 and name in focus:
+                score += 13
+            if r["track"] and r["track"] == intent.get("track"):
+                score += 14
+            if score > 0:
+                scored.append((score,r["id"]))
+        return [ident for _,ident in sorted(scored,reverse=True)[:limit]]
+
+    def course_ids(self, question, names):
+        codes = set(re.findall(r"[A-Z]{3}\d{4}",question.upper()))
+        requested = [norm(n) for n in names if len(norm(n))>=2]
+        normalized = norm(question)
+        return [c["id"] for c in self.courses if c["course_code"] in codes or
+                norm(c["course_name"]) in requested or
+                (len(norm(c["course_name"]))>=3 and norm(c["course_name"]) in normalized)]
+
+    def fetch(self, ids):
+        with self.session() as session:
+            records = session.run("""UNWIND $ids AS key MATCH (n:CurriculumLiteral {id:key})
+                WHERE n.answer_eligible OR n:SourcePage RETURN n.id AS id,coalesce(n.kind,'원문') AS kind,
+                n.excerpt_page AS page,n.text AS text""", ids=list(dict.fromkeys(ids)))
+            data = {r["id"]:r.data() for r in records}
+        return [data[i] for i in dict.fromkeys(ids) if i in data]
+
+    def generated_ids(self, query):
+        query = query.strip().removesuffix(";").strip()
+        if not re.match(r"(?i)^(?:OPTIONAL\s+)?MATCH\s*\(",query) or len(query)>4200:
+            raise ValueError("MATCH 조회 형식이 필요합니다.")
+        if re.search(r"(?i)\b(?:call|load|foreach|create|merge|delete|detach|set|remove|drop|alter|grant|deny|use|show|terminate|profile|explain)\b|;|//|/\*|\$|\x60",query):
+            raise ValueError("허용된 읽기 조회 범위를 벗어났습니다.")
+        with self.session() as session, session.begin_transaction(timeout=4) as tx:
+            plan = tx.run("EXPLAIN "+query)
+            if plan.keys()!=["id"] or plan.consume().query_type != "r":
+                raise ValueError("읽기 전용 단일 id 반환이 필요합니다.")
+            cursor = tx.run(query)
+            ids = []
+            for row in cursor:
+                if not isinstance(row["id"],str) or row["id"] not in self.by_id:
+                    raise ValueError("원문에 연결할 수 없는 결과입니다.")
+                ids.append(row["id"])
+                if len(ids) > 350:
+                    raise ValueError("조회 범위가 너무 넓습니다.")
+            return list(dict.fromkeys(ids))
+
+    def page(self, number):
+        with self.session() as session:
+            row = session.run("MATCH (p:SourcePage {excerpt_page:$n}) RETURN p.text AS text,p.printed_page AS printed,p.original_pdf_page AS original",n=number).single()
+            return row.data() if row else None

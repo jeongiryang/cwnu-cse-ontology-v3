@@ -1,0 +1,86 @@
+"""Local Ollama and vLLM transports, including incremental response delivery."""
+from __future__ import annotations
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+
+import httpx
+
+RC12_TAG = "qwen3.8:27b-q4_K_M"
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    url: str
+    model: str
+    protocol: str
+    thinking_switch: bool = False
+
+
+def role_config():
+    filename=os.environ.get("V3_MODELS")
+    if filename:
+        raw=json.loads(Path(filename).read_text(encoding="utf-8-sig"))
+        return {k:Endpoint(**raw[k]) for k in ("intent","cypher","answer")}
+    control=Endpoint(os.environ.get("V3_OLLAMA","http://127.0.0.1:17988"),RC12_TAG,"ollama")
+    return dict.fromkeys(("intent","cypher","answer"),control)
+
+
+class Models:
+    def __init__(self, roles=None):
+        self.roles = roles or role_config()
+        self.http = httpx.AsyncClient(timeout=httpx.Timeout(75,connect=6),trust_env=False)
+
+    async def close(self):
+        await self.http.aclose()
+
+    def payload(self, role, messages, budget, stream, schema):
+        endpoint=self.roles[role]
+        if endpoint.protocol=="ollama":
+            body={"model":endpoint.model,"messages":messages,"stream":stream,"think":False,"keep_alive":-1,
+                  "options":{"num_ctx":65536,"num_predict":budget,"temperature":0.3 if role=="answer" else 0.0}}
+            if schema: body["format"]=schema
+            return endpoint.url.rstrip("/")+"/api/chat",body
+        if endpoint.protocol!="vllm":
+            raise ValueError("Unknown serving protocol")
+        body={"model":endpoint.model,"messages":messages,"stream":stream,"max_tokens":budget,
+              "temperature":0.3 if role=="answer" else 0.0}
+        if schema: body["response_format"]={"type":"json_schema","json_schema":{"name":"intent","schema":schema}}
+        if endpoint.thinking_switch: body["chat_template_kwargs"]={"enable_thinking":False}
+        return endpoint.url.rstrip("/")+"/v1/chat/completions",body
+
+    async def generate(self,role,messages,*,budget=300,schema=None):
+        url,body=self.payload(role,messages,budget,False,schema)
+        reply=await self.http.post(url,json=body)
+        reply.raise_for_status()
+        data=reply.json()
+        if self.roles[role].protocol=="ollama": return data["message"]["content"]
+        return data["choices"][0]["message"]["content"]
+
+    async def stream(self,messages,budget=520):
+        url,body=self.payload("answer",messages,budget,True,None)
+        ollama=self.roles["answer"].protocol=="ollama"
+        async with self.http.stream("POST",url,json=body) as reply:
+            reply.raise_for_status()
+            complete=False
+            async for line in reply.aiter_lines():
+                if not line.strip(): continue
+                if ollama:
+                    event=json.loads(line)
+                    if "error" in event: raise RuntimeError("모델 스트림 오류")
+                    part=event.get("message",{}).get("content","")
+                    if event.get("done"): complete=True
+                else:
+                    if not line.startswith("data:"): continue
+                    value=line[5:].strip()
+                    if value=="[DONE]":
+                        complete=True
+                        break
+                    event=json.loads(value)
+                    if "error" in event: raise RuntimeError("모델 스트림 오류")
+                    choices=event.get("choices") or []
+                    part=choices[0].get("delta",{}).get("content") if choices else ""
+                    if choices and choices[0].get("finish_reason"): complete=True
+                if part: yield part
+            if not complete: raise RuntimeError("응답 완료 전 스트림 종료")

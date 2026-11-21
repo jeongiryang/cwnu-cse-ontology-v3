@@ -1,0 +1,5 @@
+{
+  "intent": {"url":"http://127.0.0.1:19631","model":"Qwen/Qwen3.5-4B","protocol":"vllm","thinking_switch":true},
+  "cypher": {"url":"http://127.0.0.1:19632","model":"neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0","protocol":"vllm"},
+  "answer": {"url":"http://127.0.0.1:19631","model":"Qwen/Qwen3.5-4B","protocol":"vllm","thinking_switch":true}
+}

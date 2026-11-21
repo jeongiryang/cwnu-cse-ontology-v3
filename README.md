@@ -36,3 +36,23 @@ RETURN p.year, p.term, p.name, cell.text, cell.excerpt_page ORDER BY p.year, p.t
 원문 PDF의 SHA-256과 페이지별 대응은 `reports/coverage.json`에 있고, 실제 DB의 전체 속성·관계 대조 결과는 `reports/database.json`에 있습니다. 교양 편성 282행, 전공 편성 43행, 연계 행렬 57셀, 로드맵 배치 36개와 공란 18칸을 보존합니다. 과목코드 GEA8617은 PDF에 서로 다른 두 과목으로 인쇄되어 행 단위 식별자를 사용합니다.
 
 표 판독과 각주 해석에는 이전 산학협력과제의 `academic_assistant/curriculum_literal.py` 중 PDF 전사·검증 로직을 재사용했습니다. 이 버전의 빌더 입력은 `sources/curriculum-2026.pdf` 한 건입니다.
+
+## 질문과 성적표
+
+`python -m uvicorn curriculum.web:app --host 127.0.0.1 --port 19880`으로 실행합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 10개는 전부 가상 데이터입니다.
+
+LLM 세 역할에는 연구실 서버 주소를 지정합니다. `V3_MODELS`를 `lab/roles.example.json`의 형식으로 설정합니다. 기본값은 11월 2일 시연 모델을 사용하는 단일 모델 대조군이며, `V3_OLLAMA`가 Ollama 주소입니다. `lab/models.json`은 모델 리비전을, `lab/serve_model.py`는 GPU 번호·메모리 예산·포트를 명시해 해당 모델을 로컬 주소로 띄우는 방법을 담습니다. 운영자는 사용 가능한 GPU 번호를 지정합니다. Neo4j 연결은 CLI와 같은 환경 변수를 쓰거나 `V3_NEO4J_CONFIG`에 로컬 설정 파일 경로를 지정합니다.
+
+엑셀은 `.xlsx`로 제출합니다. 학수번호 또는 과목명이 필요하고, 성적표 모드에서는 취득학점과 이수 여부 또는 성적도 필요합니다. 이수 완료 목록 모드에서는 PDF 편성학점을 사용합니다. 일부 이력, 중복·불명확한 행, 다른 적용연도는 결과에 표시됩니다. 출력은 이 PDF로 확인되는 교육과정 요건을 대상으로 합니다.
+
+## 재현 평가
+
+`evaluation/questions.json`에 교수 문항 26개, 조교 응답행 44개, 19쪽 전체를 다루는 독립 질문 20개를 고정했습니다. 조교 질문에 문맥이 필요한 경우 주제 또는 원래 지시한 과목 코드를 덧붙였습니다. 원질문과 조교 답변도 검토용으로 보존했습니다. 정답 근거는 원문 PDF입니다. 11월 시연의 전체 스택과 새 그래프에서 같은 시연 모델을 돌리는 대조군은 각각 식별합니다.
+
+```sh
+python -m evaluation.graph reports/graph-pages.json
+python -m evaluation.run chat --url http://127.0.0.1:19880 --output reports/roles-first.jsonl
+python -m evaluation.run excel --url http://127.0.0.1:19880 --output reports/excel-first.jsonl
+```
+
+각 실행은 새 보고서 경로를 받습니다. 최초 응답, 생성한 쿼리, 조회 근거, 본문 첫 조각 및 완료 시간과 오류가 기록됩니다. 평가 중 수정이나 재시도 없이 배치를 마치고 원문 표현·누락·범위·실행 오류를 문항별로 검토합니다.
