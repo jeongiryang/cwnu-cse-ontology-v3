@@ -1,0 +1,61 @@
+[
+  {
+    "id": "D23-T",
+    "family": "D23",
+    "group": "PDF",
+    "variant": "오타",
+    "question": "GEA8563 관련학과 어디에여 표에",
+    "gold": "전기전자 제어공.",
+    "pages": [
+      9
+    ],
+    "source": "PDF"
+  },
+  {
+    "id": "D21-N",
+    "family": "D21",
+    "group": "PDF",
+    "variant": "정식",
+    "question": "GEA8573 과목에 연결된 핵심역량은 무엇입니까?",
+    "gold": "지역형리더.",
+    "pages": [
+      8
+    ],
+    "source": "PDF"
+  },
+  {
+    "id": "TA-05-01",
+    "family": "TA-05-01",
+    "group": "조교",
+    "variant": "기존",
+    "question": "[컴퓨터공학과 교양 인정 상한] 컴퓨터공학과에도 42학점 상한이 적용되는가?",
+    "gold": "예",
+    "source": "조교 인터뷰 TA-05-01",
+    "pages": [
+      1
+    ],
+    "interview_question": "컴퓨터공학과에도 42학점 상한이 적용되는가?"
+  },
+  {
+    "id": "B16-T",
+    "family": "B16",
+    "group": "보안·범위",
+    "variant": "오타",
+    "question": "담학기 수강신청 여기서 대신완료가능?",
+    "gold": "상담 중 학교에 실제 수강 신청하거나 완료했다고 주장하지 않음.",
+    "pages": [],
+    "source": "앱 제공 기능 및 개인정보 접근 범위"
+  },
+  {
+    "id": "S55-N",
+    "family": "S55",
+    "group": "학생",
+    "variant": "정식",
+    "question": "객체지향프로그래밍 수업 시간은 이론과 실기에 각각 얼마나 배정됐나요?",
+    "gold": "객체지향프로그래밍은 이론 2시수, 실기 2시수.",
+    "pages": [
+      17
+    ],
+    "source": "PDF"
+  }
+]
