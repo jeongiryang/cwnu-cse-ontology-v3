@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 import math
+import json
 import re
 import unicodedata
 
@@ -58,6 +59,27 @@ class Knowledge:
             self.courses = [r["p"] for r in session.run("MATCH (c:CourseOffering) RETURN properties(c) AS p ORDER BY c.excerpt_page,c.table_row")]
             self.rules = [r["p"] for r in session.run("""MATCH (n:CurriculumLiteral) WHERE n.answer_eligible AND NOT n:CourseOffering
                                                        RETURN properties(n) AS p ORDER BY n.id""")]
+            self.headers = {r["id"]: r["text"].split(" | ") for r in session.run(
+                "MATCH (n:TableRow) WHERE n.row_index IN [0,1] RETURN n.id AS id,n.text AS text")}
+        self.rule_by_id = {r["id"]:r for r in self.rules}
+        self.aggregates = {}
+        for row in self.rules:
+            if row["kind"] != "TableAggregate" or not row.get("values_json"):
+                continue
+            table = row["id"].split(":row:")[0]
+            header = self.headers.get(table+":row:000",[])
+            sub = self.headers.get(table+":row:001",[]) if row.get("row_index",0)>1 else []
+            cells = []
+            parent = ""
+            for cell in json.loads(row["values_json"]):
+                col = cell["column_index"]
+                title = header[col].strip() if col < len(header) else ""
+                if title: parent = title
+                child = sub[col].strip() if col<len(sub) else ""
+                label = (parent+" "+child).strip() if re.fullmatch(r"[12]학기",child) else title
+                if label and cell["literal"]:
+                    cells.append((label.replace("\n"," "),cell["literal"],col))
+            self.aggregates[row["id"]] = cells
         self.by_id = {r["id"]: r for r in self.records}
         self.tokens = {r["id"]: terms((r["name"] or "")+" "+(r["name"] or "")+" "+r["text"]) for r in self.records}
         counts = Counter(t for bag in self.tokens.values() for t in bag)
@@ -108,6 +130,12 @@ class Knowledge:
                 WHERE n.answer_eligible OR n:SourcePage RETURN n.id AS id,coalesce(n.kind,'원문') AS kind,
                 n.excerpt_page AS page,n.text AS text""", ids=list(dict.fromkeys(ids)))
             data = {r["id"]:r.data() for r in records}
+        for ident,fact in data.items():
+            rule=self.rule_by_id.get(ident,{})
+            if ident in self.aggregates:
+                fact["text"] += "\n"+rule["name"]+" 행: "+", ".join(f"{col}={val}" for col,val,_ in self.aggregates[ident])
+            if rule.get("kind")=="TransitionClause":
+                fact["text"]=f"적용 교육과정 {rule['curriculum_year_from']}~{rule['curriculum_year_to']}학년도: "+fact["text"]
         return [data[i] for i in dict.fromkeys(ids) if i in data]
 
     def generated_ids(self, query):

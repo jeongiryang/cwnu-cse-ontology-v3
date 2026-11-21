@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .chat import answer
+from .audit_context import AuditResults
 from .models import Models
 from .retrieval import Knowledge
 from .store import ROOT, SOURCE, connection
@@ -16,6 +17,7 @@ from .transcript import audit
 
 class Question(BaseModel):
     question: str = Field(min_length=1,max_length=3000)
+    audit_id: str | None = Field(default=None,max_length=80)
 
 
 @asynccontextmanager
@@ -23,6 +25,7 @@ async def lifespan(app):
     driver,database=connection()
     app.state.knowledge=await asyncio.to_thread(Knowledge,driver,database)
     app.state.models=Models()
+    app.state.audits=AuditResults()
     try: yield
     finally:
         await app.state.models.close()
@@ -57,8 +60,11 @@ def source_page(page:int):
 @app.post("/api/chat")
 async def chat(item:Question):
     if not item.question.strip():raise HTTPException(422,"질문이 필요합니다.")
+    result=app.state.audits.get(item.audit_id) if item.audit_id else None
+    if item.audit_id and result is None:
+        raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
     async def events():
-        async for event,payload in answer(app.state.knowledge,app.state.models,item.question.strip()):
+        async for event,payload in answer(app.state.knowledge,app.state.models,item.question.strip(),result):
             yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
 
@@ -69,7 +75,8 @@ async def transcript(workbook:UploadFile=File(...),year:int=Form(...),track:str=
     raw=await workbook.read(12*1024**2+1)
     await workbook.close()
     try:
-        return await asyncio.to_thread(audit,app.state.knowledge,raw,year=year,track=track,admission=admission,
+        result=await asyncio.to_thread(audit,app.state.knowledge,raw,year=year,track=track,admission=admission,
                                        mode=mode,complete=complete,english_exempt=english_exempt,international=international)
+        return {**result,"audit_id":app.state.audits.put(result)}
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from exc

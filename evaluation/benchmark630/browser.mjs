@@ -17,10 +17,10 @@ const expectedModels={
   roles:{intent:q4,cypher:"neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0",answer:q4}
 };
 if(!Object.hasOwn(expectedModels,model)||!base||!out||!["single","panel","probe"].includes(mode))throw Error("Use control|hybrid|roles URL output.jsonl single|panel|probe");
-const raw=fs.readFileSync(path.join(dir,"cases.json"));
+const raw=fs.readFileSync(process.env.BENCH_CASES || path.join(dir,"cases.json"));
 const cases=JSON.parse(raw), idMap=new Map(cases.map(x=>[x.id,x]));
 const sheets=Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,"sheets","cases.json"))).map(x=>[x.id,x]));
-const params=JSON.parse(fs.readFileSync(path.join(dir,"protocol.json")));
+const params=process.env.BENCH_CASES?{order:cases.map(x=>x.id),panel:[]}:JSON.parse(fs.readFileSync(path.join(dir,"protocol.json")));
 const hash=crypto.createHash("sha256").update(raw).digest("hex");
 const modelIds=(await (await fetch(base+"/api/health")).json()).models;
 if(Object.entries(expectedModels[model]).some(([role,id])=>modelIds[role]!==id))throw Error("Unexpected model endpoint");
@@ -109,6 +109,7 @@ async function attempt(item,key) {
       await page.locator("#runAudit").click();
       await page.waitForFunction(()=>!document.querySelector("#runAudit").disabled);
       const response=await page.evaluate(async()=>({actual:await window.bench.audit,ms:window.bench.uploadDone,visible:document.querySelector("#auditResult").innerText}));
+      if(response.actual)delete response.actual.audit_id;
       audit={...response,fixture:f.id,differences:assessAudit(response.actual,f)};
     }
     await page.locator("#q").fill(item.question);

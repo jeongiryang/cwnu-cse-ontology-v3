@@ -7,6 +7,8 @@ import re
 from time import perf_counter
 
 from .retrieval import SCHEMA
+from .audit_context import select_audit
+from .grounding import academic_focus, segment_end, validate_segment
 
 INTENT_SCHEMA={
     "type":"object",
@@ -28,7 +30,7 @@ def msg(system,user):
     return [{"role":"system","content":system},{"role":"user","content":user}]
 
 
-async def answer(knowledge,models,question):
+async def answer(knowledge,models,question,audit=None):
     start=perf_counter()
     timings={}
     trace={"query":None,"query_error":None,"routes":[]}
@@ -38,6 +40,32 @@ async def answer(knowledge,models,question):
     try:
         yield "status",{"stage":stage}
         t=perf_counter()
+        local=select_audit(question,audit) if audit else None
+        focus=academic_focus(knowledge,question) if not local else None
+        if local or focus.body:
+            if local:
+                body,pages,fields=local
+                evidence=[]
+                route="audit"
+            else:
+                body,fields=focus.body,focus.cells
+                chosen=[key for key in focus.ids if any(field.startswith(key.split(":aggregate")[0]) for field in fields)]
+                facts=await asyncio.to_thread(knowledge.fetch,chosen)
+                if not facts:
+                    raise ValueError("표의 원문 행을 조회할 수 없습니다.")
+                pages=sorted({f["page"] for f in facts})
+                evidence=[{"id":f["id"],"page":f["page"]} for f in facts]
+                route="table"
+            trace.update(routes=[route],evidence=evidence,fields=fields,validation=["typed_projection"])
+            timings.update(intent_ms=0,cypher_ms=0,db_ms=span(t))
+            yield "sources",{"pages":pages}
+            body+=" "+" ".join(f"[발췌 {p}쪽]" for p in pages)
+            timings["first_body_ms"]=elapsed()
+            for offset in range(0,len(body),40):
+                yield "delta",{"text":body[offset:offset+40]}
+            timings.update(total_ms=elapsed(),answer_ms=0)
+            yield "done",{"timings":timings,"trace":trace}
+            return
         raw=await models.generate("intent",msg(INTENT_PROMPT,question),budget=300,schema=INTENT_SCHEMA)
         intent=json.loads(raw)
         if intent["route"] not in INTENT_SCHEMA["properties"]["route"]["enum"]:
@@ -73,8 +101,8 @@ async def answer(knowledge,models,question):
         t=perf_counter()
         if intent["route"]=="document" and intent.get("pages"):
             ids=[f"pdf19:curriculum:2026:page:{n:02}" for n in intent["pages"]]+ids
-        ordered=list(dict.fromkeys(direct+ids+candidates))
-        if intent["route"]=="outside": ordered=[]
+        ordered=list(dict.fromkeys(focus.ids+direct+ids+candidates))
+        if intent["route"]=="outside": ordered=focus.ids
         facts=await asyncio.to_thread(knowledge.fetch,ordered)
         timings["db_ms"]=round(span(t)+timings.get("generated_db_ms",0),1)
         trace["routes"].append("parameterized")
@@ -95,11 +123,27 @@ async def answer(knowledge,models,question):
         stage="한국어 답변"
         t=perf_counter()
         user="질문\n"+question+"\n\nPDF 근거\n"+("\n".join(context) or "(해당되는 근거 없음)")
+        trace["validation"]=[]
+        pending=""
+        visible=[{**f,"text":entry} for f,entry in zip(facts,context)]
         async for part in models.stream(msg(WRITER,user)):
+            pending+=part
+            end=segment_end(pending)
+            if not end:continue
+            part,pending=pending[:end],pending[end:]
+            valid,why=validate_segment(part,visible)
+            if not valid:
+                trace["validation"].append(why)
+                part="해당 세부 사항은 조회한 원문에서 확인할 수 없습니다. "
             if "first_body_ms" not in timings:
                 timings["first_body_ms"]=elapsed()
                 timings["answer_first_ms"]=span(t)
             yield "delta",{"text":part}
+        if pending.strip():
+            valid,why=validate_segment(pending,visible)
+            if not valid:trace["validation"].append(why)
+            timings.setdefault("first_body_ms",elapsed())
+            yield "delta",{"text":pending if valid else "해당 세부 사항은 조회한 원문에서 확인할 수 없습니다."}
         if "first_body_ms" not in timings:raise ValueError("빈 모델 답변")
         timings["answer_ms"]=span(t)
         timings["total_ms"]=elapsed()
