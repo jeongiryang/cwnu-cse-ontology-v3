@@ -21,3 +21,14 @@ node evaluation/benchmark630/browser.mjs roles http://127.0.0.1:19881 reports/be
 양쪽에 같은 순서를 사용한다. 대표 8문항은 별도 출력 파일과 `panel` 모드에서 동시 요청 1·4로 각각 세 번 실행한다. 각 구성의 단독 요청 지연은 화면의 제출 이벤트부터 첫 본문 DOM 반영, 완료까지의 중앙값·95백분위다. 상태 메시지는 첫 본문에 포함하지 않는다. 단계별로 의도, Cypher 생성, 조회, 작성 시간을 수집한다. 업로드와 채팅 시간은 별도다.
 
 공유 A6000 서버에서 27B는 GPU 0, 역할 분담은 GPU 3의 Qwen3.5-4B와 GPU 2의 Gemma-3-4B를 쓴다. 각 구성의 단일 실행은 전용 모델 GPU에 한 번에 하나씩 보내며 두 구성은 같은 시기·같은 DB를 사용한다. 다른 연구실 작업도 GPU를 공유한다. 실제 UI와 로컬 DB, 연구실로의 연결 지연이 포함된다. 첫 평가 동안 모델·그래프·프롬프트·정답지를 동결한다.
+
+## 27B 추론과 4B 출력 비교
+
+혼합 구성을 실행할 때는 `V3_RC12_4B_WRITER_URL`에 기존 Qwen3.5-4B vLLM 주소를 지정하고 별도 포트에서 `evaluation.rc12_app:app`을 실행한다. 이 설정을 지정하지 않은 시연 구성은 세 역할에 27B를 사용한다. 각 구성의 역할별 모델 ID는 브라우저 실행 전에 확인한다. 다른 설정은 앞의 최초 실행과 같다.
+
+```sh
+V3_RC12_4B_WRITER_URL=http://127.0.0.1:19631 python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19884
+# 다른 셸에서 실행한다.
+node evaluation/benchmark630/browser.mjs hybrid http://127.0.0.1:19884 new-results/hybrid-single.jsonl single
+node evaluation/benchmark630/browser.mjs hybrid http://127.0.0.1:19884 new-results/hybrid-panel.jsonl panel
+```

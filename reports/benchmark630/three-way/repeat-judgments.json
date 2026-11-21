@@ -1,0 +1,338 @@
+[
+  {
+    "configuration": "hybrid",
+    "key": "1/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "대학영어 면제를 최소 교양학점 2학점 감면으로 설명했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "네 영역 2학점씩을 두 영역으로 바꿔 부족 4학점을 8이라고 답했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "4과목·12학점 대신 1과목·3학점을 답했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "해당 가상 성적표는 1학점 부족한데 0학점이라고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전공선택은 맞지만 요청한 3학점을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전공선택은 맞지만 요청한 3학점을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "이미 네 영역에서 8학점을 이수했는데 2학점으로 해석하고 4학점 부족을 잘못 계산했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "최소 1회는 전달했지만 개설 횟수를 의무적인 학기·횟수 조건처럼 설명했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/IND-01",
+    "id": "IND-01",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "표의 팀워크 합계는 4과목·12학점이다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "1/4/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "실제 1학점 부족을 51로 답했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/IND-01",
+    "id": "IND-01",
+    "grade": "H",
+    "reason": "2학점이 줄어드냐는 질문에 첫 ‘네’와 본문의 ‘줄어들지 않는다’가 다르게 읽힌다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "취득 8학점·부족 4학점을 거꾸로 계산했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "표에 팀워크 4과목·12학점이 있는데 없다고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "표에 팀워크 4과목·12학점이 있는데 없다고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "졸업 기준 130은 맞지만 업로드한 파일의 1학점 부족을 계산하지 못했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전필 여부는 맞고 학점 3을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전필 여부는 맞고 학점 3을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "전필 여부는 맞고 학점 3을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "이미 충족한 영역 개수를 잘못 읽고 균형교양 부족 4학점 대신 전체 교양 최소와 혼동했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "면제 후 최소학점이 2학점 줄어든다고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/B18-T",
+    "id": "B18-T",
+    "grade": "S",
+    "reason": "이수구분은 맞지만 3학점이 빠졌다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "2/4/X04-C",
+    "id": "X04-C",
+    "grade": "F",
+    "reason": "제출한 성적표의 총학점 부족 1을 제시하지 못했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "신청 가능 학기만 설명하고 최소 1회 이수를 밝히지 않았다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "이수 면제를 최소학점 감면으로 오해했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/S14-C",
+    "id": "S14-C",
+    "grade": "S",
+    "reason": "부족 4라는 수치는 맞으나 이미 네 영역을 모두 들었는데 두 영역만 이수했다고 설명했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "팀워크 4과목·12학점 대신 1과목·3학점으로 답했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/1/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "졸업 기준 130은 맞지만 제출한 129학점 파일의 부족 1을 답하지 못했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/COMMON-L1-001",
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/S14-C",
+    "id": "S14-C",
+    "grade": "F",
+    "reason": "기이수 8학점을 빼지 않고 부족분을 12로 답했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/TA-04-04",
+    "id": "TA-04-04",
+    "grade": "S",
+    "reason": "학기별 신청 방법만 설명하고 최소 1회 요건을 누락했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/IND-01",
+    "id": "IND-01",
+    "grade": "F",
+    "reason": "대학영어 면제로 최소 교양학점이 2학점 줄어든다고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/S37-T",
+    "id": "S37-T",
+    "grade": "P",
+    "reason": "정답지의 핵심 사실과 일치한다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/D51-N",
+    "id": "D51-N",
+    "grade": "F",
+    "reason": "능력별 표에 있는 4과목·12학점을 없다고 했다."
+  },
+  {
+    "configuration": "hybrid",
+    "key": "3/4/X04-C",
+    "id": "X04-C",
+    "grade": "S",
+    "reason": "기준 130학점은 맞지만 업로드한 성적표의 부족분 1학점을 판정하지 못했다."
+  }
+]

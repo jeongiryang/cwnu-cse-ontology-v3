@@ -49,6 +49,8 @@ LLM 세 역할에는 연구실 서버 주소를 지정합니다. `V3_MODELS`를 
 
 ## 재현 평가
 
+[27B 단독 · 27B 추론과 4B 출력 · 기존 4B 분담의 3종 실측](reports/benchmark630/three-way/README.md)에서 같은 630문항의 정확도, 첫 본문 및 완료 시간, 각 문항의 세 답변을 비교할 수 있습니다.
+
 [630문항 비교 평가](reports/benchmark630/README.md)는 아래 초기 90문항에 같은 뜻의 학생 질문·PDF 조회·가상 성적표·보안 질문 540개를 더해 실시했습니다. [가상 엑셀 25개](reports/benchmark630/excel.md)와 [문항별 오답 판독](reports/benchmark630/issues.md)을 함께 제공합니다.
 
 교수 문항 26개, 조교 인터뷰 44개, 독립 문항 20개를 평가합니다. 학사 사실은 [원문 PDF](sources/curriculum-2026.pdf), 교수 문항의 정답은 [교수 벤치마크 원본](evaluation/professor-public-dev.yaml)의 해당 ID에 있는 `expected`, 조교 문항의 정답은 [인터뷰 기록](evaluation/questions.json)의 원질문과 `interview_answer`를 대조합니다. 독립 문항은 PDF로 채점합니다. 평가자가 작성한 기대 문구보다 원자료가 우선합니다. 원자료끼리 결론이 다르면 양쪽 근거를 문항별로 기록해 사용자에게 보고합니다.

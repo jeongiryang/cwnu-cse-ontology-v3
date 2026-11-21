@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "single",
+    "key": "TA-03-03",
+    "stage": "한국어 답변",
+    "error": "HTTPStatusError",
+    "prompt_tokens": 13523,
+    "writer_max_tokens": 520,
+    "model_context_limit": 8192
+  },
+  {
+    "mode": "single",
+    "key": "TA-03-02",
+    "stage": "한국어 답변",
+    "error": "HTTPStatusError",
+    "prompt_tokens": 13522,
+    "writer_max_tokens": 520,
+    "model_context_limit": 8192
+  }
+]
