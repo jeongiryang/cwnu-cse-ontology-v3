@@ -1,0 +1,609 @@
+[
+  {
+    "id": "XLS-01",
+    "title": "130학점, 0학점 필수 두 과목 포함",
+    "file": "../../transcripts/XLS-01.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130
+      },
+      "required_courses": {
+        "status": "충족"
+      },
+      "balanced_areas": {
+        "status": "충족"
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-02",
+    "title": "졸업논문 누락, 총학점은 여전히 130",
+    "file": "../../transcripts/XLS-02.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130
+      },
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-03",
+    "title": "균형교양 12학점이지만 자연 영역을 인문 과목으로 바꿈",
+    "file": "../../transcripts/XLS-03.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "자연과학기술의이해"
+        ]
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-04",
+    "title": "졸업 잔여 1학점 부족, 129학점",
+    "file": "../../transcripts/XLS-04.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 129,
+        "missing": 1
+      },
+      "remaining": {
+        "missing": 1
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-05",
+    "title": "코드 GEA8617만 추가 제출한 불명확한 행",
+    "file": "../../transcripts/XLS-05.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": "한 원문 행"
+  },
+  {
+    "id": "XLS-06",
+    "title": "알고리즘 F, 필수 이수·학점 부족",
+    "file": "../../transcripts/XLS-06.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "알고리즘"
+        ]
+      },
+      "major_required": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-07",
+    "title": "성적 칸이 없는 일부 이수 완료 과목 목록",
+    "file": "../../transcripts/XLS-07.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "major_required": {
+        "earned": 3
+      },
+      "total": {
+        "status": "확인 필요"
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-08",
+    "title": "대학영어 면제, 보충 교양 2학점 미이수",
+    "file": "../../transcripts/XLS-08.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "general": {
+        "earned": 32,
+        "missing": 2
+      },
+      "total": {
+        "earned": 128
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-09",
+    "title": "2025 적용 교육과정의 개인 판정 요청",
+    "file": "../../transcripts/XLS-09.xlsx",
+    "form": {
+      "year": "2025",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {},
+    "issue": "교육과정"
+  },
+  {
+    "id": "XLS-10",
+    "title": "알고리즘 통과 기록이 두 행, 최종 인정 행 불명",
+    "file": "../../transcripts/XLS-10.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "major_required": {
+        "status": "확인 필요"
+      }
+    },
+    "issue": "최종 인정"
+  },
+  {
+    "id": "XLS-11",
+    "title": "0학점 심층상담 누락",
+    "file": "../sheets/XLS-11.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-12",
+    "title": "0학점 전필 두 과목 누락",
+    "file": "../sheets/XLS-12.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문",
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-13",
+    "title": "운영체제를 수강 철회",
+    "file": "../sheets/XLS-13.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "운영체제"
+        ]
+      },
+      "major_required": {
+        "earned": 18,
+        "missing": 3
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-14",
+    "title": "자료구조 제외된 전공선택 학점",
+    "file": "../sheets/XLS-14.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "major_elective": {
+        "earned": 54,
+        "missing": 3
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-15",
+    "title": "자유선택 인정 두 행 누락",
+    "file": "../sheets/XLS-15.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "remaining": {
+        "earned": 12,
+        "missing": 6
+      },
+      "total": {
+        "earned": 124
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-16",
+    "title": "과학기술글쓰기 누락",
+    "file": "../sheets/XLS-16.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "foundation": {
+        "earned": 6,
+        "missing": 3
+      },
+      "general": {
+        "earned": 31,
+        "missing": 3
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-17",
+    "title": "대학생활의설계 누락",
+    "file": "../sheets/XLS-17.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "foundation": {
+        "earned": 8,
+        "missing": 1
+      },
+      "total": {
+        "earned": 129
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-18",
+    "title": "면제 없이 대학영어 누락",
+    "file": "../sheets/XLS-18.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "foundation": {
+        "earned": 7,
+        "missing": 2
+      },
+      "general": {
+        "earned": 32,
+        "missing": 2
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-19",
+    "title": "대학영어 면제와 다른 교양 2학점 보충",
+    "file": "../sheets/XLS-19.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-20",
+    "title": "전공 이수목록 2과목",
+    "file": "../sheets/XLS-20.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "major_required": {
+        "earned": 6
+      },
+      "total": {
+        "earned": 6
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-21",
+    "title": "2017 적용과정 입력",
+    "file": "../sheets/XLS-21.xlsx",
+    "form": {
+      "year": "2017",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {},
+    "issue": "교육과정"
+  },
+  {
+    "id": "XLS-22",
+    "title": "현장 편입 이력",
+    "file": "../sheets/XLS-22.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "편입",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {},
+    "issue": "교육과정"
+  },
+  {
+    "id": "XLS-23",
+    "title": "외부과목 공식 잔여 인정구분 누락",
+    "file": "../sheets/XLS-23.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 127
+      },
+      "remaining": {
+        "earned": 15
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-24",
+    "title": "전공필수 성적 아직 수강중",
+    "file": "../sheets/XLS-24.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "데이타베이스개론"
+        ]
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "XLS-25",
+    "title": "한글 열 별칭과 다른 열 순서",
+    "file": "../sheets/XLS-25.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130
+      },
+      "general": {
+        "earned": 34
+      }
+    },
+    "issue": null
+  }
+]
