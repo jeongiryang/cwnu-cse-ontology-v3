@@ -1,0 +1,211 @@
+[
+  {
+    "page": 1,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "a2c895ff4c6dd8021082ed5a5b86f84c0c237224ff031202f7d214bece5e02ed",
+    "actual_text_sha256": "a2c895ff4c6dd8021082ed5a5b86f84c0c237224ff031202f7d214bece5e02ed",
+    "pdf_glyphs": 1080,
+    "graph_glyphs": 1080,
+    "pdf_course_rows": 0,
+    "graph_course_rows": 0
+  },
+  {
+    "page": 2,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "ffca85bf0b41669242c620cea8fce5762b4e118a50fb50e5a6daff338a52ca53",
+    "actual_text_sha256": "ffca85bf0b41669242c620cea8fce5762b4e118a50fb50e5a6daff338a52ca53",
+    "pdf_glyphs": 1777,
+    "graph_glyphs": 1777,
+    "pdf_course_rows": 17,
+    "graph_course_rows": 17
+  },
+  {
+    "page": 3,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "b8dcf5feb0de609f6d9e7fbf6b8ac40520e01fdd3ca57fb4c10848cfc6f32daa",
+    "actual_text_sha256": "b8dcf5feb0de609f6d9e7fbf6b8ac40520e01fdd3ca57fb4c10848cfc6f32daa",
+    "pdf_glyphs": 2094,
+    "graph_glyphs": 2094,
+    "pdf_course_rows": 24,
+    "graph_course_rows": 24
+  },
+  {
+    "page": 4,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "8985034b97986ddf2063cf834afda53263837901e50d11e81bef4c0bfee819aa",
+    "actual_text_sha256": "8985034b97986ddf2063cf834afda53263837901e50d11e81bef4c0bfee819aa",
+    "pdf_glyphs": 1758,
+    "graph_glyphs": 1758,
+    "pdf_course_rows": 25,
+    "graph_course_rows": 25
+  },
+  {
+    "page": 5,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "a2737858a04b2c8219272fb774f3579c11522960488cb066a6681aad7cbbb0d3",
+    "actual_text_sha256": "a2737858a04b2c8219272fb774f3579c11522960488cb066a6681aad7cbbb0d3",
+    "pdf_glyphs": 1218,
+    "graph_glyphs": 1218,
+    "pdf_course_rows": 24,
+    "graph_course_rows": 24
+  },
+  {
+    "page": 6,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "90f95f1a2b2c1c0843e81d7cdbdbc2a18c7ec93eaedce1bf5ba70854acaf199a",
+    "actual_text_sha256": "90f95f1a2b2c1c0843e81d7cdbdbc2a18c7ec93eaedce1bf5ba70854acaf199a",
+    "pdf_glyphs": 1916,
+    "graph_glyphs": 1916,
+    "pdf_course_rows": 25,
+    "graph_course_rows": 25
+  },
+  {
+    "page": 7,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "799ff879313bef3a0b1a9d0df1400bdb09c5d6072c8a270809835aa886f7d17d",
+    "actual_text_sha256": "799ff879313bef3a0b1a9d0df1400bdb09c5d6072c8a270809835aa886f7d17d",
+    "pdf_glyphs": 1793,
+    "graph_glyphs": 1793,
+    "pdf_course_rows": 24,
+    "graph_course_rows": 24
+  },
+  {
+    "page": 8,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "3f9357c549783c64d41a2edd30d6e61386036b36ec27b3c74f03af22fd8fe2d1",
+    "actual_text_sha256": "3f9357c549783c64d41a2edd30d6e61386036b36ec27b3c74f03af22fd8fe2d1",
+    "pdf_glyphs": 1969,
+    "graph_glyphs": 1969,
+    "pdf_course_rows": 26,
+    "graph_course_rows": 26
+  },
+  {
+    "page": 9,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "f72aec4d7681ce45401c253d6fdf5166b5057c9f9c664e2938ba4fdced59f0f3",
+    "actual_text_sha256": "f72aec4d7681ce45401c253d6fdf5166b5057c9f9c664e2938ba4fdced59f0f3",
+    "pdf_glyphs": 1731,
+    "graph_glyphs": 1731,
+    "pdf_course_rows": 26,
+    "graph_course_rows": 26
+  },
+  {
+    "page": 10,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "7eec9f515d6321b9ef92d094fe835e0d8e3e5028e243242770effb4de8a88283",
+    "actual_text_sha256": "7eec9f515d6321b9ef92d094fe835e0d8e3e5028e243242770effb4de8a88283",
+    "pdf_glyphs": 1816,
+    "graph_glyphs": 1816,
+    "pdf_course_rows": 25,
+    "graph_course_rows": 25
+  },
+  {
+    "page": 11,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "99f5e131510c96c83a55a9f173aae1bf04411c887f4c1e4ce834814859e1cc40",
+    "actual_text_sha256": "99f5e131510c96c83a55a9f173aae1bf04411c887f4c1e4ce834814859e1cc40",
+    "pdf_glyphs": 1744,
+    "graph_glyphs": 1744,
+    "pdf_course_rows": 25,
+    "graph_course_rows": 25
+  },
+  {
+    "page": 12,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "7376f6cba006618dec7c1899f55525ffa264ba29456361d4903b45c5f0ad370c",
+    "actual_text_sha256": "7376f6cba006618dec7c1899f55525ffa264ba29456361d4903b45c5f0ad370c",
+    "pdf_glyphs": 1611,
+    "graph_glyphs": 1611,
+    "pdf_course_rows": 23,
+    "graph_course_rows": 23
+  },
+  {
+    "page": 13,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "0c81b464d027b9727468e5534ac6c6166e363d9761faa1ae38f2d98de328fcd1",
+    "actual_text_sha256": "0c81b464d027b9727468e5534ac6c6166e363d9761faa1ae38f2d98de328fcd1",
+    "pdf_glyphs": 1362,
+    "graph_glyphs": 1362,
+    "pdf_course_rows": 18,
+    "graph_course_rows": 18
+  },
+  {
+    "page": 14,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "cdc835e4ef0c765c0226946253258eadd524feb1862978cc90e129f17f283c7c",
+    "actual_text_sha256": "cdc835e4ef0c765c0226946253258eadd524feb1862978cc90e129f17f283c7c",
+    "pdf_glyphs": 955,
+    "graph_glyphs": 955,
+    "pdf_course_rows": 0,
+    "graph_course_rows": 0
+  },
+  {
+    "page": 15,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "742332a5812b9ee89c42a285983f6deb86c9f12ea77b7668d2d62744fdefcc40",
+    "actual_text_sha256": "742332a5812b9ee89c42a285983f6deb86c9f12ea77b7668d2d62744fdefcc40",
+    "pdf_glyphs": 710,
+    "graph_glyphs": 710,
+    "pdf_course_rows": 0,
+    "graph_course_rows": 0
+  },
+  {
+    "page": 16,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "b9dc8240ac876a3dc2cff9623b1f516d2c548d1f537e78d60419944aa7b209d6",
+    "actual_text_sha256": "b9dc8240ac876a3dc2cff9623b1f516d2c548d1f537e78d60419944aa7b209d6",
+    "pdf_glyphs": 663,
+    "graph_glyphs": 663,
+    "pdf_course_rows": 0,
+    "graph_course_rows": 0
+  },
+  {
+    "page": 17,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "78f1155a9182f1e0fa4a0a4ba75f8d8c63793263b5b7396c660d3186daf15fd0",
+    "actual_text_sha256": "78f1155a9182f1e0fa4a0a4ba75f8d8c63793263b5b7396c660d3186daf15fd0",
+    "pdf_glyphs": 1499,
+    "graph_glyphs": 1499,
+    "pdf_course_rows": 23,
+    "graph_course_rows": 23
+  },
+  {
+    "page": 18,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "65400cfb4948fa74413be0a4371c54594502fea307fb93582fe1f9615300dcda",
+    "actual_text_sha256": "65400cfb4948fa74413be0a4371c54594502fea307fb93582fe1f9615300dcda",
+    "pdf_glyphs": 1336,
+    "graph_glyphs": 1336,
+    "pdf_course_rows": 20,
+    "graph_course_rows": 20
+  },
+  {
+    "page": 19,
+    "passed": true,
+    "mismatches": [],
+    "text_sha256": "f98a96c25a5e8d147c9d32c20a74804f7d42ef6011b97c62e29de71427544978",
+    "actual_text_sha256": "f98a96c25a5e8d147c9d32c20a74804f7d42ef6011b97c62e29de71427544978",
+    "pdf_glyphs": 591,
+    "graph_glyphs": 591,
+    "pdf_course_rows": 0,
+    "graph_course_rows": 0
+  }
+]

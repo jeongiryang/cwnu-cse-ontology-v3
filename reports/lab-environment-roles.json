@@ -1,0 +1,86 @@
+{
+  "recorded_utc": "2026-11-21T09:17:47.210299+00:00",
+  "python": "3.10.12",
+  "vllm": "0.28.0",
+  "torch": "2.13.0",
+  "transformers": "5.16.1",
+  "gpu_fields": [
+    "index",
+    "model",
+    "driver",
+    "total_mib",
+    "free_mib",
+    "use_percent"
+  ],
+  "gpus": [
+    [
+      "0",
+      "NVIDIA RTX A6000",
+      "580.173.02",
+      "49140",
+      "15103",
+      "46"
+    ],
+    [
+      "1",
+      "NVIDIA RTX A6000",
+      "580.173.02",
+      "49140",
+      "30024",
+      "0"
+    ],
+    [
+      "2",
+      "NVIDIA RTX A6000",
+      "580.173.02",
+      "49140",
+      "8349",
+      "0"
+    ],
+    [
+      "3",
+      "NVIDIA RTX A6000",
+      "580.173.02",
+      "49140",
+      "14296",
+      "100"
+    ]
+  ],
+  "roles": {
+    "intent": {
+      "role": "intent",
+      "model": {
+        "repo": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+      },
+      "logical_port": 19631,
+      "gpu_index": 0,
+      "memory_budget_gib": 12,
+      "context": 8192,
+      "serving": [
+        "Qwen/Qwen3.5-4B"
+      ]
+    },
+    "cypher": {
+      "role": "cypher",
+      "model": {
+        "repo": "neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0",
+        "revision": "2a93c39d7b259d6a3b73a095d9a739af46bbf044"
+      },
+      "logical_port": 19632,
+      "gpu_index": 2,
+      "memory_budget_gib": 11.5,
+      "context": 8192,
+      "serving": [
+        "neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0"
+      ]
+    }
+  },
+  "control_resident": [
+    {
+      "name": "qwen3.8:27b-q4_K_M",
+      "digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+      "context_length": 65536
+    }
+  ]
+}

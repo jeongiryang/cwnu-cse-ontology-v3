@@ -2,6 +2,8 @@
 
 국립창원대학교 2026학년도 교육과정 발췌본 19쪽에서 Neo4j 그래프를 재현하는 산학협력과제입니다. 원문 단위 6,468개에 발췌본 쪽수, 인쇄 쪽수, 전체 교육과정 쪽수와 출처 관계가 있습니다. 원문 PDF와 압축 그래프를 이 비공개 저장소에 포함했습니다.
 
+이 PC에서 [시연 화면](http://127.0.0.1:19880/)을 열 수 있습니다. [시연 및 연구실 배치 상태](reports/demo.md) · [첫 평가 결과](reports/README.md)
+
 ## 그래프 사용
 
 Python 3.12 이상을 사용합니다. 저장소 디렉터리에서 다음 순서로 실행합니다.
@@ -50,9 +52,13 @@ LLM 세 역할에는 연구실 서버 주소를 지정합니다. `V3_MODELS`를 
 `evaluation/questions.json`에 교수 문항 26개, 조교 응답행 44개, 19쪽 전체를 다루는 독립 질문 20개를 고정했습니다. 조교 질문에 문맥이 필요한 경우 주제 또는 원래 지시한 과목 코드를 덧붙였습니다. 원질문과 조교 답변도 검토용으로 보존했습니다. 정답 근거는 원문 PDF입니다. 11월 시연의 전체 스택과 새 그래프에서 같은 시연 모델을 돌리는 대조군은 각각 식별합니다.
 
 ```sh
-python -m evaluation.graph reports/graph-pages.json
-python -m evaluation.run chat --url http://127.0.0.1:19880 --output reports/roles-first.jsonl
-python -m evaluation.run excel --url http://127.0.0.1:19880 --output reports/excel-first.jsonl
+python -m evaluation.graph reports/graph-pages-new.json
+python -m evaluation.run chat --url http://127.0.0.1:19880 --output reports/chat-new.jsonl
+python -m evaluation.run excel --url http://127.0.0.1:19880 --output reports/excel-new.jsonl
 ```
 
 각 실행은 새 보고서 경로를 받습니다. 최초 응답, 생성한 쿼리, 조회 근거, 본문 첫 조각 및 완료 시간과 오류가 기록됩니다. 평가 중 수정이나 재시도 없이 배치를 마치고 원문 표현·누락·범위·실행 오류를 문항별로 검토합니다.
+
+[문항별 결과와 원문 근거](reports/README.md) · [11월 시연 모델과 응답 시간 비교](reports/model-timing.md)
+
+연구실의 기존 Ollama 상주 모델로 V3를 실행할 때는 보존 시연 설정을 맞춘 `python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19883`을 사용합니다. 이 경로에도 같은 화면, 그래프, 엑셀 판정 기능이 연결됩니다.

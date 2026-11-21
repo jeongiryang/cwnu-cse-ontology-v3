@@ -1,0 +1,22 @@
+{
+  "tag": "v0.14.0-rc.12.demo.20261102",
+  "tag_commit": "cda05da14902edee49e6051a7a1f9ca902f5c66d",
+  "build_id": "cf47dec3ad543607",
+  "product_version": "0.14.0rc12",
+  "product_commit": "88ac8e6993bc329a4bcf384dbe60744e372cd013",
+  "wheel_sha256": "837f36832466501288ae3fb6697cba5b6c8d4c2ac01de8d8a90bab5d5fdde442",
+  "installed_hashes_checked": 81,
+  "control_native": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "num_ctx": 65536,
+    "num_thread": 2,
+    "num_batch": 128,
+    "think": false,
+    "planner_temperature": 0,
+    "answer_temperature": 0.3
+  },
+  "archived_question_text_matches": 26,
+  "source_checkpoint": "https://github.com/jeongiryang/kg-ontology-decision-framework-reboot/blob/v0.14.0-rc.12.demo.20261102/docs/operations/20261102-rc12-demo-checkpoint.md",
+  "archived_evaluation": "https://github.com/jeongiryang/kg-ontology-decision-framework-reboot/blob/v0.14.0-rc.12.demo.20261102/docs/experiments/20261030-b-language-final-qa.md"
+}

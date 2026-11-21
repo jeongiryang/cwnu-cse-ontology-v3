@@ -1,0 +1,2298 @@
+{
+  "rows": 325,
+  "explicit_field_comparisons": {
+    "course_name": 325,
+    "english_name": 325,
+    "credits": 325,
+    "theory_hours": 325,
+    "practical_weeks": 325,
+    "practical_hours": 325,
+    "competency": 325,
+    "offering_terms": 325,
+    "category": 325,
+    "area": 282,
+    "related_department": 280,
+    "minor_required": 43,
+    "major_ability_main": 43,
+    "major_ability_secondary": 43
+  },
+  "clean_rows": 325,
+  "unmatched_graph_rows": [],
+  "items": [
+    {
+      "page": 2,
+      "code": "GEA8001",
+      "course": "대학생활의설계(CDP-C)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8810",
+      "course": "인공지능시대의파이썬프로그래밍",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8811",
+      "course": "인문사회계열을위한인공지능입문",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8812",
+      "course": "자연공학계열을위한인공지능입문",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8813",
+      "course": "인공지능데이터활용기초",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8814",
+      "course": "인공지능과디지털사회",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8510",
+      "course": "인문학글쓰기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8511",
+      "course": "사회과학글쓰기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8512",
+      "course": "과학기술글쓰기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8656",
+      "course": "계열통합글쓰기(외국인)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8704",
+      "course": "대학영어I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8705",
+      "course": "대학영어II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8658",
+      "course": "디지털협력기반문제중심학습(DC-PBL)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8659",
+      "course": "디지털시대의글로벌리더십I-AdventureDesign",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8655",
+      "course": "디지털시대의글로벌리더십II-AdventureDesign",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8801",
+      "course": "AI융합아카데미",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 2,
+      "code": "GEA8622",
+      "course": "디지털시대의실용글쓰기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8623",
+      "course": "디지털휴머니즘",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8660",
+      "course": "디지털시대의미디어와개인",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8652",
+      "course": "미디어중독과디지털리터러시",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8624",
+      "course": "디지털4.0시대의글로벌사이버이슈",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8671",
+      "course": "인공지능의진화와인간의미래",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8672",
+      "course": "디지털혁신과일상의공간환경디자인",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8653",
+      "course": "디자인과디지털기술그리고미래상상",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8633",
+      "course": "디지털시대의e-헬스리터러시",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8631",
+      "course": "재미있는인공지능이야기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA7543",
+      "course": "데이터과학과인공지능입문코딩",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA7565",
+      "course": "컴퓨터시스템입문",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA7261",
+      "course": "컴퓨터프로그래밍",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8673",
+      "course": "메이커문화와창업",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8806",
+      "course": "패션과테크놀로지",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA7564",
+      "course": "디지털사회의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8627",
+      "course": "컴퓨터활용디자인",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8694",
+      "course": "AI+디지털리터러시",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8802",
+      "course": "인간지능과인공지능",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8835",
+      "course": "인공지능과TED강의로배우는글로벌커뮤니케이션",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8833",
+      "course": "기계학습기초",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8834",
+      "course": "생성형AI기초",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8838",
+      "course": "AI글로벌마케팅응용",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA8703",
+      "course": "우리시대의윤리",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 3,
+      "code": "GEA7559",
+      "course": "언어,매체그리고커뮤니케이션",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8666",
+      "course": "한국SF문학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8585",
+      "course": "문학과인간",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8586",
+      "course": "한국영화인문학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8663",
+      "course": "고전문학에서찾은사랑",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8664",
+      "course": "뉴미디어시대의국어맞춤법",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8665",
+      "course": "키워드로읽는현대문학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8667",
+      "course": "글로컬문화비교",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA5045",
+      "course": "유럽문화이야기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA7500",
+      "course": "세계와한국",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA6021",
+      "course": "대중문화기호읽기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA5027",
+      "course": "유럽문학기행",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA5046",
+      "course": "영상을통해본일본문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA2005",
+      "course": "서양문화사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA7322",
+      "course": "한국의문화유산",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA7323",
+      "course": "한국사의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA7324",
+      "course": "민중으로본한국역사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8513",
+      "course": "한국의역사와기억",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8638",
+      "course": "콘텐츠로보는서양예술문화사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8637",
+      "course": "동아시아역사와문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8651",
+      "course": "전염병의세계사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA2013",
+      "course": "인생론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA2014",
+      "course": "성과사랑의철학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8548",
+      "course": "영상을통해본동아시아문명과철학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8706",
+      "course": "철학의문제와이론들",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 4,
+      "code": "GEA8707",
+      "course": "지구화시대의종교",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8708",
+      "course": "지구촌시대의성공과행복의철학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA6009",
+      "course": "테니스",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA7284",
+      "course": "탁구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA7285",
+      "course": "스키",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8537",
+      "course": "풋살",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8578",
+      "course": "배드민턴",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8579",
+      "course": "요가",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8804",
+      "course": "호신술",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8643",
+      "course": "축구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8645",
+      "course": "배구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8647",
+      "course": "해양스포츠",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8580",
+      "course": "필라테스",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8581",
+      "course": "웨이트트레이닝",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8644",
+      "course": "농구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8646",
+      "course": "뉴스포츠",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8669",
+      "course": "야구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8630",
+      "course": "운동재활과다이어트",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8635",
+      "course": "골프",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA6005",
+      "course": "음악의이해및감상",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA7548",
+      "course": "융합창작스튜디오",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA6006",
+      "course": "미술의이해및감상",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA7553",
+      "course": "한지조형예술",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA6007",
+      "course": "디자인의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 5,
+      "code": "GEA8641",
+      "course": "옷으로보는한국사회와문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8649",
+      "course": "운동과웰니스",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA7503",
+      "course": "통합창원시도시인문학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA7505",
+      "course": "도시속의문화예술과디자인",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8691",
+      "course": "인간의삶과성장",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8820",
+      "course": "현대한국의삶과가치I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8832",
+      "course": "현대한국의삶과가치II",
+      "cells": 10,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8675",
+      "course": "교류분석:AI시대내마음의열쇠찾기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8002",
+      "course": "도전과창조",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8702",
+      "course": "현대사회와인간",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8692",
+      "course": "현대사회와마음건강",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8693",
+      "course": "관계의심리학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8807",
+      "course": "다정한사회다정한삶",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8819",
+      "course": "현대한국생활의이해I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8831",
+      "course": "현대한국생활의이해II",
+      "cells": 10,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8007",
+      "course": "미래설계법",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8008",
+      "course": "취업핵심역량개발",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8709",
+      "course": "융복합시대의미학,예술과사상",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8710",
+      "course": "SF영화로배우는철학과미래사회:새로운삶의양식",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA7540",
+      "course": "프랑스문화산책",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA3022",
+      "course": "인간과교육",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA3003",
+      "course": "범죄와인권",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA3001",
+      "course": "법학개론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA3074",
+      "course": "이주민보호와법",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA8616",
+      "course": "영화속법이야기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 6,
+      "code": "GEA7560",
+      "course": "너와나의인권",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7562",
+      "course": "민주시민과헌법",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3013",
+      "course": "지방자치의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3069",
+      "course": "행정학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8589",
+      "course": "미래사회와행정",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7551",
+      "course": "저출산·고령사회와노인장기요양보장론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3070",
+      "course": "현대민주주의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3071",
+      "course": "정치학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7506",
+      "course": "재미있게이해하는글로벌핫이슈",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3009",
+      "course": "국제관계의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8588",
+      "course": "한반도의평화와통일",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7552",
+      "course": "미래사회의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8808",
+      "course": "씨네프로머시:영화로배우는글로벌공공외교",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8837",
+      "course": "노동의과거와현재이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA2008",
+      "course": "중국의어제와오늘",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3012",
+      "course": "중국학개론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8674",
+      "course": "언어와사유",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3015",
+      "course": "사회학에의초대",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3019",
+      "course": "문화와사회",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8557",
+      "course": "젠더이슈로보는사회",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7563",
+      "course": "한국사회의패러다임전환",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8634",
+      "course": "아시아공동체와문화다양성의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA7532",
+      "course": "현대사회와커뮤니케이션",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA3025",
+      "course": "노인과사회",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 7,
+      "code": "GEA8514",
+      "course": "결혼과가족",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8662",
+      "course": "인간관계와의사소통",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA7542",
+      "course": "가족으로의특별한여행",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA7541",
+      "course": "포스트모던시대청년의삶과미래설계",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8590",
+      "course": "경제학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8591",
+      "course": "회계의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8603",
+      "course": "경제학원론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8593",
+      "course": "보험과위험관리",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8594",
+      "course": "현대경영의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3048",
+      "course": "현대생활과보험",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA7558",
+      "course": "무역의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3032",
+      "course": "소비와현대생활",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3033",
+      "course": "증권투자의기초",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3045",
+      "course": "경영경제학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3043",
+      "course": "현대사회와회계",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA3052",
+      "course": "생활세금의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA7537",
+      "course": "지역문화기획",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8519",
+      "course": "창업아이디어발굴",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8518",
+      "course": "기업가정신",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8559",
+      "course": "사회적경제와기술창업의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8573",
+      "course": "융합글로벌리더십",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8830",
+      "course": "한국사회의문화이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8826",
+      "course": "한국사회와생활문화I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8827",
+      "course": "한국사회와생활문화II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8828",
+      "course": "글로벌리더십과문화이해I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8829",
+      "course": "글로벌리더십과문화이해II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 8,
+      "code": "GEA8836",
+      "course": "NH와함께하는협동조합론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7033",
+      "course": "컴퓨터언어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7308",
+      "course": "통계학및연습1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7309",
+      "course": "통계학및연습2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7003",
+      "course": "통계학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7265",
+      "course": "패션과현대생활",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8629",
+      "course": "지속가능성과패션",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7283",
+      "course": "영양과건강",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8596",
+      "course": "통계적사고",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8597",
+      "course": "인공지능을위한기초수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8661",
+      "course": "창의적공학설계(어드벤처디자인)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7260",
+      "course": "컴퓨터개론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8516",
+      "course": "소프트웨어기초코딩",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8562",
+      "course": "프로그래밍입문",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8563",
+      "course": "컴퓨터언어응용",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8564",
+      "course": "공업수학1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8565",
+      "course": "공업수학2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7301",
+      "course": "공업수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7300",
+      "course": "응용수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8639",
+      "course": "대학미적분학1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8640",
+      "course": "대학미적분학2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA8536",
+      "course": "대학기초수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7004",
+      "course": "일반물리학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7005",
+      "course": "물리학1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7006",
+      "course": "물리학실험1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7007",
+      "course": "물리학2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 9,
+      "code": "GEA7008",
+      "course": "물리학실험2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA7019",
+      "course": "지구과학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8617",
+      "course": "수식없는물리로보는세상",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8609",
+      "course": "일반화학실험1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8612",
+      "course": "일반화학실험2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA4006",
+      "course": "생명의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA4020",
+      "course": "환경생태학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8628",
+      "course": "생명현상의화학적이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA4009",
+      "course": "인체와질병",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA7528",
+      "course": "자연과학과노벨상수상자들",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8601",
+      "course": "힘의전달과이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8605",
+      "course": "컴퓨터활용과학통계학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8598",
+      "course": "생활속의화학소재",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8600",
+      "course": "문명과수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8670",
+      "course": "일반화학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8803",
+      "course": "과학기술사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8701",
+      "course": "생활속의수학",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8543",
+      "course": "기초스페인어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8544",
+      "course": "기초베트남어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8560",
+      "course": "기초러시아어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8561",
+      "course": "기초아랍어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8583",
+      "course": "한자의미와지혜",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8528",
+      "course": "초급영어읽기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8531",
+      "course": "시사영어연습",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA8534",
+      "course": "독일어첫걸음",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 10,
+      "code": "GEA5049",
+      "course": "현지독일어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA5051",
+      "course": "기초프랑스어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7334",
+      "course": "현지프랑스언어·문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7516",
+      "course": "생활일본어2",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7515",
+      "course": "생활일본어1",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8535",
+      "course": "중국어기초회화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7567",
+      "course": "한국어문법1(초급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7568",
+      "course": "한국어글쓰기1(중급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7569",
+      "course": "한국어문법2(초급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7570",
+      "course": "한국어글쓰기2(중급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7571",
+      "course": "한국어말하기1(중급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7572",
+      "course": "한국어말하기2(중급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7573",
+      "course": "한국어글쓰기(고급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7574",
+      "course": "한국어말하기(고급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8524",
+      "course": "한국어회화1(초급)",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8678",
+      "course": "초급한국어",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8821",
+      "course": "한국어기초말하기와문법I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8822",
+      "course": "한국어기초말하기와문법II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8823",
+      "course": "한국어듣기와읽기I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8824",
+      "course": "한국어듣기와읽기II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8825",
+      "course": "한국어작문실습",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA8636",
+      "course": "신입생역량디딤돌",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA5053",
+      "course": "심화글쓰기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA5054",
+      "course": "화법과토론",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA5050",
+      "course": "여행으로배우는프랑스",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 11,
+      "code": "GEA7331",
+      "course": "명저읽기",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8533",
+      "course": "독일여행스케치",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7518",
+      "course": "한국경제의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA3042",
+      "course": "국제통상과세계문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA3044",
+      "course": "현대생활과세금",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA3066",
+      "course": "경영학의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7555",
+      "course": "진정한기업가정신과혁신챌린지",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8570",
+      "course": "캘리그라피감성융합",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8556",
+      "course": "케이팝댄스",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8541",
+      "course": "현대생활과정보",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7290",
+      "course": "공간의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7289",
+      "course": "도시와문화",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8602",
+      "course": "공학과기술경영",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7526",
+      "course": "생활속의재난",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA1005",
+      "course": "문서작성및발표기법",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7536",
+      "course": "과학기술과인문예술의융합",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8522",
+      "course": "과학기술과사회",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8542",
+      "course": "가루야놀자",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7521",
+      "course": "사회봉사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA5052",
+      "course": "해외봉사",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA3049",
+      "course": "취업과진로",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8679",
+      "course": "국제관계와문화융합실습",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA8520",
+      "course": "창업디자인",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 12,
+      "code": "GEA7546",
+      "course": "스타트업챌린지",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8668",
+      "course": "현대노동법의이해",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8687",
+      "course": "사림아너스디딤돌",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8686",
+      "course": "전공탐구생활",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8690",
+      "course": "전공오딧세이",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8617",
+      "course": "융합프로젝트I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8818",
+      "course": "융합프로젝트II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8689",
+      "course": "탐방실습",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8682",
+      "course": "인문학탐색",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8683",
+      "course": "사회계열전공탐색",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8684",
+      "course": "경영계열전공탐색",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8815",
+      "course": "공학계열전공탐색I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8816",
+      "course": "공학계열전공탐색II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8805",
+      "course": "우주항공현장실무융합세미나",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8695",
+      "course": "GAST이학전공탐색I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8696",
+      "course": "GAST이학전공탐색II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8697",
+      "course": "GAST공학전공탐색I",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8698",
+      "course": "GAST공학전공탐색II",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 13,
+      "code": "GEA8800",
+      "course": "자기주도융합탐구",
+      "cells": 11,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0163",
+      "course": "웹프로그래밍",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0174",
+      "course": "피지컬AI입문",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0157",
+      "course": "이산수학",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0170",
+      "course": "컴퓨터공학기술세미나",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0008",
+      "course": "자료구조",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0010",
+      "course": "논리설계",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0014",
+      "course": "컴퓨터그래픽스",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0143",
+      "course": "고급자료구조",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0006",
+      "course": "시스템프로그래밍",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0013",
+      "course": "프로그래밍언어론",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0125",
+      "course": "모바일프로그래밍",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0176",
+      "course": "임베디드시스템",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0155",
+      "course": "객체지향프로그래밍",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0156",
+      "course": "오픈소스소프트웨어",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0016",
+      "course": "컴퓨터구조",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0027",
+      "course": "알고리즘",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0028",
+      "course": "소프트웨어공학",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0065",
+      "course": "데이타베이스개론",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0164",
+      "course": "빅데이터",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0165",
+      "course": "네트워크프로그래밍",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0017",
+      "course": "운영체제",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0023",
+      "course": "데이타통신",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 17,
+      "code": "CDA0139",
+      "course": "영상처리",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0154",
+      "course": "소프트웨어설계",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0169",
+      "course": "데이터마이닝",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0167",
+      "course": "산학캡스톤디자인1",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0030",
+      "course": "인공지능",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0031",
+      "course": "컴퓨터네트워크",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0119",
+      "course": "컴파일러",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0177",
+      "course": "클라우드컴퓨팅",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0150",
+      "course": "사물인터넷",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0153",
+      "course": "정보보안",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0166",
+      "course": "딥러닝과자연어처리",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0175",
+      "course": "컴퓨터비전",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0034",
+      "course": "졸업논문",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0168",
+      "course": "산학캡스톤디자인2",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0147",
+      "course": "현장실습4",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0173",
+      "course": "표준현장실습4",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0144",
+      "course": "현장실습1",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0145",
+      "course": "현장실습3",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0171",
+      "course": "표준현장실습1",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0172",
+      "course": "표준현장실습3",
+      "cells": 12,
+      "differences": []
+    },
+    {
+      "page": 18,
+      "code": "CDA0088",
+      "course": "심층상담",
+      "cells": 12,
+      "differences": []
+    }
+  ]
+}
