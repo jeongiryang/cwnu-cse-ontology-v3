@@ -1,7 +1,6 @@
 """Run the frozen V3 app against the original Ollama resident runner options."""
 from contextlib import asynccontextmanager
 import os
-from pathlib import Path
 
 from curriculum import web
 from curriculum.models import Endpoint,Models,RC12_TAG
@@ -9,12 +8,17 @@ from curriculum.models import Endpoint,Models,RC12_TAG
 class RC12Transport(Models):
     def __init__(self):
         original=Endpoint(os.environ.get("V3_OLLAMA","http://127.0.0.1:17988"),RC12_TAG,"ollama")
-        super().__init__(dict.fromkeys(("intent","cypher","answer"),original))
+        roles=dict.fromkeys(("intent","cypher","answer"),original)
+        writer_url=os.environ.get("V3_RC12_4B_WRITER_URL")
+        if writer_url:
+            roles["answer"]=Endpoint(writer_url,"Qwen/Qwen3.5-4B","vllm",thinking_switch=True)
+        super().__init__(roles)
 
-    def payload(self,*args,**kwargs):
-        url,body=super().payload(*args,**kwargs)
+    def payload(self,role,messages,budget,stream,schema):
+        url,body=super().payload(role,messages,budget,stream,schema)
         # Exact native settings from the archived RC12 llm_agent.py and its resident supervisor.
-        body["options"].update(num_thread=2,num_batch=128)
+        if self.roles[role].protocol=="ollama":
+            body["options"].update(num_thread=2,num_batch=128)
         return url,body
 
 @asynccontextmanager

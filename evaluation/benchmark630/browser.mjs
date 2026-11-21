@@ -10,14 +10,20 @@ const dir=path.dirname(fileURLToPath(import.meta.url));
 const require=createRequire(process.env.BENCH_PLAYWRIGHT_ROOT ? path.resolve(process.env.BENCH_PLAYWRIGHT_ROOT,"package.json") : import.meta.url);
 const {chromium}=require("playwright");
 const [model,base,out,mode="single"]=process.argv.slice(2);
-if(!["control","roles"].includes(model)||!base||!out||!["single","panel","probe"].includes(mode))throw Error("Use control|roles URL output.jsonl single|panel|probe");
+const q27="qwen3.8:27b-q4_K_M", q4="Qwen/Qwen3.5-4B";
+const expectedModels={
+  control:{intent:q27,cypher:q27,answer:q27},
+  hybrid:{intent:q27,cypher:q27,answer:q4},
+  roles:{intent:q4,cypher:"neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0",answer:q4}
+};
+if(!Object.hasOwn(expectedModels,model)||!base||!out||!["single","panel","probe"].includes(mode))throw Error("Use control|hybrid|roles URL output.jsonl single|panel|probe");
 const raw=fs.readFileSync(path.join(dir,"cases.json"));
 const cases=JSON.parse(raw), idMap=new Map(cases.map(x=>[x.id,x]));
 const sheets=Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,"sheets","cases.json"))).map(x=>[x.id,x]));
 const params=JSON.parse(fs.readFileSync(path.join(dir,"protocol.json")));
 const hash=crypto.createHash("sha256").update(raw).digest("hex");
 const modelIds=(await (await fetch(base+"/api/health")).json()).models;
-if(modelIds.intent!==(model==="control"?"qwen3.8:27b-q4_K_M":"Qwen/Qwen3.5-4B"))throw Error("Unexpected model endpoint");
+if(Object.entries(expectedModels[model]).some(([role,id])=>modelIds[role]!==id))throw Error("Unexpected model endpoint");
 const browser=await chromium.launch({headless:true,...(process.env.BENCH_BROWSER?{executablePath:process.env.BENCH_BROWSER}:{}),args:["--disable-background-timer-throttling","--disable-renderer-backgrounding","--disable-backgrounding-occluded-windows"]});
 fs.mkdirSync(path.dirname(out),{recursive:true});
 const history=fs.existsSync(out)?fs.readFileSync(out,"utf8").trim().split("\n").filter(Boolean).map(JSON.parse):[];
