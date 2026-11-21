@@ -1,0 +1,373 @@
+{
+  "manifest": {
+    "profile": "literal_pdf19",
+    "source_sha256": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+    "original_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+    "original_identity_verified": false,
+    "source_page_map": [
+      {
+        "excerpt": 1,
+        "printed": 25,
+        "original_pdf": 33
+      },
+      {
+        "excerpt": 2,
+        "printed": 26,
+        "original_pdf": 34
+      },
+      {
+        "excerpt": 3,
+        "printed": 27,
+        "original_pdf": 35
+      },
+      {
+        "excerpt": 4,
+        "printed": 28,
+        "original_pdf": 36
+      },
+      {
+        "excerpt": 5,
+        "printed": 29,
+        "original_pdf": 37
+      },
+      {
+        "excerpt": 6,
+        "printed": 30,
+        "original_pdf": 38
+      },
+      {
+        "excerpt": 7,
+        "printed": 31,
+        "original_pdf": 39
+      },
+      {
+        "excerpt": 8,
+        "printed": 32,
+        "original_pdf": 40
+      },
+      {
+        "excerpt": 9,
+        "printed": 33,
+        "original_pdf": 41
+      },
+      {
+        "excerpt": 10,
+        "printed": 34,
+        "original_pdf": 42
+      },
+      {
+        "excerpt": 11,
+        "printed": 35,
+        "original_pdf": 43
+      },
+      {
+        "excerpt": 12,
+        "printed": 36,
+        "original_pdf": 44
+      },
+      {
+        "excerpt": 13,
+        "printed": 37,
+        "original_pdf": 45
+      },
+      {
+        "excerpt": 14,
+        "printed": 251,
+        "original_pdf": 259
+      },
+      {
+        "excerpt": 15,
+        "printed": 252,
+        "original_pdf": 260
+      },
+      {
+        "excerpt": 16,
+        "printed": 253,
+        "original_pdf": 261
+      },
+      {
+        "excerpt": 17,
+        "printed": 254,
+        "original_pdf": 262
+      },
+      {
+        "excerpt": 18,
+        "printed": 255,
+        "original_pdf": 263
+      },
+      {
+        "excerpt": 19,
+        "printed": 256,
+        "original_pdf": 264
+      }
+    ],
+    "source_layers": [
+      "curriculum_pdf"
+    ],
+    "bundle_sha256": "9da3307a6e215156c02c2dfbfa6c55e86cf14a813c0d8e5473d2325d2697cb99"
+  },
+  "coverage": {
+    "source_units": 6468,
+    "semantically_mapped_units": 6468,
+    "unmapped_unit_ids": [],
+    "source_pages": 19,
+    "general_course_rows": 282,
+    "major_course_rows": 43,
+    "general_unique_printed_codes": 281,
+    "alignment_cells": 57,
+    "alignment_strengths": {
+      "high": 12,
+      "none": 23,
+      "low": 22
+    },
+    "roadmap_placements": 36,
+    "english_exemption_rows": 8,
+    "restriction_rows": 5,
+    "recommendation_rows": 3,
+    "degree_track_rows": 5,
+    "semantic_node_types": {
+      "Alignment": 57,
+      "CareerField": 3,
+      "Competency": 5,
+      "CourseOffering": 325,
+      "CourseRestriction": 5,
+      "CreditRecognitionCap": 1,
+      "CreditThreshold": 49,
+      "Curriculum": 1,
+      "CurriculumTrack": 5,
+      "Department": 1,
+      "DocumentStructure": 2234,
+      "EducationalGoal": 8,
+      "Exemption": 8,
+      "ExemptionCondition": 1,
+      "ExtracurricularProgram": 1,
+      "GeneralArea": 10,
+      "MajorAbility": 5,
+      "MajorAbilityDefinition": 5,
+      "OfferingPolicy": 3,
+      "PolicyStatement": 8,
+      "Recommendation": 3,
+      "Requirement": 13,
+      "RequirementCreditGroup": 3,
+      "RequirementException": 2,
+      "RoadmapCell": 18,
+      "RoadmapPlacement": 36,
+      "SourceStatement": 12,
+      "TableAggregate": 19,
+      "TalentProfile": 3,
+      "TransitionClause": 13,
+      "TransitionProvision": 4,
+      "UniversityEducationalGoal": 3
+    },
+    "pages": [
+      {
+        "excerpt_page": 1,
+        "printed_page": 25,
+        "original_pdf_page": 33,
+        "source_units": 193,
+        "semantically_mapped_units": 193,
+        "unmapped_units": [],
+        "course_offerings": 0,
+        "semantic_nodes": 117
+      },
+      {
+        "excerpt_page": 2,
+        "printed_page": 26,
+        "original_pdf_page": 34,
+        "source_units": 317,
+        "semantically_mapped_units": 317,
+        "unmapped_units": [],
+        "course_offerings": 17,
+        "semantic_nodes": 156
+      },
+      {
+        "excerpt_page": 3,
+        "printed_page": 27,
+        "original_pdf_page": 35,
+        "source_units": 396,
+        "semantically_mapped_units": 396,
+        "unmapped_units": [],
+        "course_offerings": 24,
+        "semantic_nodes": 157
+      },
+      {
+        "excerpt_page": 4,
+        "printed_page": 28,
+        "original_pdf_page": 36,
+        "source_units": 407,
+        "semantically_mapped_units": 407,
+        "unmapped_units": [],
+        "course_offerings": 25,
+        "semantic_nodes": 157
+      },
+      {
+        "excerpt_page": 5,
+        "printed_page": 29,
+        "original_pdf_page": 37,
+        "source_units": 394,
+        "semantically_mapped_units": 394,
+        "unmapped_units": [],
+        "course_offerings": 24,
+        "semantic_nodes": 154
+      },
+      {
+        "excerpt_page": 6,
+        "printed_page": 30,
+        "original_pdf_page": 38,
+        "source_units": 411,
+        "semantically_mapped_units": 411,
+        "unmapped_units": [],
+        "course_offerings": 25,
+        "semantic_nodes": 162
+      },
+      {
+        "excerpt_page": 7,
+        "printed_page": 31,
+        "original_pdf_page": 39,
+        "source_units": 396,
+        "semantically_mapped_units": 396,
+        "unmapped_units": [],
+        "course_offerings": 24,
+        "semantic_nodes": 156
+      },
+      {
+        "excerpt_page": 8,
+        "printed_page": 32,
+        "original_pdf_page": 40,
+        "source_units": 422,
+        "semantically_mapped_units": 422,
+        "unmapped_units": [],
+        "course_offerings": 26,
+        "semantic_nodes": 162
+      },
+      {
+        "excerpt_page": 9,
+        "printed_page": 33,
+        "original_pdf_page": 41,
+        "source_units": 422,
+        "semantically_mapped_units": 422,
+        "unmapped_units": [],
+        "course_offerings": 26,
+        "semantic_nodes": 163
+      },
+      {
+        "excerpt_page": 10,
+        "printed_page": 34,
+        "original_pdf_page": 42,
+        "source_units": 407,
+        "semantically_mapped_units": 407,
+        "unmapped_units": [],
+        "course_offerings": 25,
+        "semantic_nodes": 158
+      },
+      {
+        "excerpt_page": 11,
+        "printed_page": 35,
+        "original_pdf_page": 43,
+        "source_units": 407,
+        "semantically_mapped_units": 407,
+        "unmapped_units": [],
+        "course_offerings": 25,
+        "semantic_nodes": 158
+      },
+      {
+        "excerpt_page": 12,
+        "printed_page": 36,
+        "original_pdf_page": 44,
+        "source_units": 379,
+        "semantically_mapped_units": 379,
+        "unmapped_units": [],
+        "course_offerings": 23,
+        "semantic_nodes": 149
+      },
+      {
+        "excerpt_page": 13,
+        "printed_page": 37,
+        "original_pdf_page": 45,
+        "source_units": 302,
+        "semantically_mapped_units": 302,
+        "unmapped_units": [],
+        "course_offerings": 18,
+        "semantic_nodes": 122
+      },
+      {
+        "excerpt_page": 14,
+        "printed_page": 251,
+        "original_pdf_page": 259,
+        "source_units": 105,
+        "semantically_mapped_units": 105,
+        "unmapped_units": [],
+        "course_offerings": 0,
+        "semantic_nodes": 98
+      },
+      {
+        "excerpt_page": 15,
+        "printed_page": 252,
+        "original_pdf_page": 260,
+        "source_units": 211,
+        "semantically_mapped_units": 211,
+        "unmapped_units": [],
+        "course_offerings": 0,
+        "semantic_nodes": 183
+      },
+      {
+        "excerpt_page": 16,
+        "printed_page": 253,
+        "original_pdf_page": 261,
+        "source_units": 438,
+        "semantically_mapped_units": 438,
+        "unmapped_units": [],
+        "course_offerings": 0,
+        "semantic_nodes": 235
+      },
+      {
+        "excerpt_page": 17,
+        "printed_page": 254,
+        "original_pdf_page": 262,
+        "source_units": 404,
+        "semantically_mapped_units": 404,
+        "unmapped_units": [],
+        "course_offerings": 23,
+        "semantic_nodes": 156
+      },
+      {
+        "excerpt_page": 18,
+        "printed_page": 255,
+        "original_pdf_page": 263,
+        "source_units": 391,
+        "semantically_mapped_units": 391,
+        "unmapped_units": [],
+        "course_offerings": 20,
+        "semantic_nodes": 154
+      },
+      {
+        "excerpt_page": 19,
+        "printed_page": 256,
+        "original_pdf_page": 264,
+        "source_units": 66,
+        "semantically_mapped_units": 66,
+        "unmapped_units": [],
+        "course_offerings": 0,
+        "semantic_nodes": 67
+      }
+    ],
+    "semantic_review_required": [],
+    "source_conflicts_preserved": [
+      "duplicate-code:GEA8617"
+    ],
+    "complete": true
+  },
+  "issues": [
+    {
+      "id": "duplicate-code:GEA8617",
+      "status": "conflict",
+      "kind": "source_code_collision",
+      "course_code": "GEA8617",
+      "node_ids": [
+        "pdf19:curriculum:2026:page:10:table:01:row:003:offering",
+        "pdf19:curriculum:2026:page:13:table:01:row:006:offering"
+      ],
+      "message": "원문에서 같은 코드가 서로 다른 과목 행에 사용됨. 행을 병합하거나 원문 코드를 수정하지 않음."
+    }
+  ]
+}

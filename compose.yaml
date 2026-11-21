@@ -1,0 +1,13 @@
+name: cwnu-cse-ontology-v3
+services:
+  neo4j:
+    image: neo4j:2026.09.0-community
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?set a project-specific Neo4j password}"
+    ports:
+      - "127.0.0.1:19787:7687"
+      - "127.0.0.1:19747:7474"
+    volumes:
+      - curriculum_data:/data
+volumes:
+  curriculum_data:
