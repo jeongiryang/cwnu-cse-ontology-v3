@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "b08b55feba48e562abf79fa27a646efb8da7dbd0",
+  "student_commit": "fc4dfc597fa0e577f3333c7856b7fce110a9a35c",
+  "question_sha256": {
+    "630": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "holdout": "488a69e2d1f7db44061c6a4e5416427e1e082a3ba30961dcbeef348825037b9b",
+    "blind": "0180236eaf2e0b9294ae33b9339daa80fe781449db58e4054f8feeb3f51379c1"
+  },
+  "model_27b": "qwen3.8:27b-q4_K_M",
+  "model_27b_digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+  "teacher_snapshot": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+  "teacher_url": "https://tokyo-discussing-circle-model.trycloudflare.com/",
+  "adapter": "da06d7e7de42ce3a5cb90d83684b730ad6cf18e2b5b74d5d1f5cd3046ec0432a",
+  "training_gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "inference_gpu": "NVIDIA RTX A6000",
+  "student_base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "student_base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "PDF_sha256": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "source_graph_sha256": "1061c9ca6f56717bb6c6e04176e50c12672f2a124947fdc72be0d16454313861",
+  "train_or_dev_file_sha256": "ef1fbbdd626100127d7783ba8a13b7b1bc862f7271228d1845e9c2356b1303b8",
+  "capture_policy": "one first attempt, no semantic retries; wait for resident 27B before submitting; empty browser per question; concurrency one"
+}
