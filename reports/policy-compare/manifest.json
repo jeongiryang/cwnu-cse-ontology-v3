@@ -1,0 +1,44 @@
+{
+  "after-630": {
+    "app_product_commit": "6c4a529",
+    "bank_sha256": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "benchmark_checkout_head": "5bc1d58d5a7f74e80c7d9951f32dd1680ce6f848",
+    "browser": "158.0.4370.33",
+    "count": 630,
+    "sha256": "d44b055c8bf23dd930ab1bf286fcbe97ca8e547c6450950c287eda0bf2fd0028",
+    "start": "2026-11-22T09:14:36.619Z"
+  },
+  "after-holdout": {
+    "app_product_commit": "6c4a529",
+    "bank_sha256": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "benchmark_checkout_head": "5bc1d58d5a7f74e80c7d9951f32dd1680ce6f848",
+    "browser": "158.0.4370.33",
+    "count": 40,
+    "sha256": "b1ed2ddbab0460b55f11aab5c02236691a413effd1b7d5bc1df17e4bc32303a6",
+    "start": "2026-11-22T09:13:54.801Z"
+  },
+  "before-630": {
+    "app_product_commit": "35a690f",
+    "bank_sha256": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "benchmark_checkout_head": "35a690fbe19cbc487ca5ebebd0b510bb140b17b3",
+    "browser": "158.0.4370.33",
+    "count": 630,
+    "sha256": "af2dd8959e0b490f78705dc84038759c200af44deff0adec5d088f3a3acbf628",
+    "start": "2026-11-22T09:32:59.310Z"
+  },
+  "before-holdout": {
+    "app_product_commit": "35a690f",
+    "bank_sha256": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "benchmark_checkout_head": "35a690fbe19cbc487ca5ebebd0b510bb140b17b3",
+    "browser": "158.0.4370.33",
+    "count": 40,
+    "sha256": "cec06fbb2fe0035438a5217309f0992c611543704f19da1ca2f108311cab814e",
+    "start": "2026-11-22T09:07:29.744Z"
+  },
+  "teacher-holdout": {
+    "browser": "158.0.4370.33",
+    "count": 36,
+    "sha256": "268ffcf7166f5b52dfb9db9bd0b074eb75aab0621b38211e423ec8ffc21e7a77",
+    "start": "2026-11-22T09:09:55.631Z"
+  }
+}
