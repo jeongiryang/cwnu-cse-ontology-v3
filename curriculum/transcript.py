@@ -107,7 +107,13 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
         external=(not matches and mode=="transcript" and norm(row.get("category")) in {"졸업잔여","졸업잔여학점","졸업잔여인정"}
                   and code and code not in by_code and norm(name) not in by_name)
         if len(matches)!=1 and not external:
-            issue("과목코드·과목명으로 한 원문 행을 식별할 수 없습니다.");continue
+            reason="과목코드·과목명으로 한 원문 행을 식별할 수 없습니다."
+            if len(matches)>1:
+                choices=", ".join(c["course_name"] for c in matches)
+                reason+=f" 같은 코드에 여러 과목({choices})이 있으므로 성적표 원래 과목명을 확인해 주세요."
+            elif mode=="transcript" and code and code not in by_code and norm(name) not in by_name:
+                reason+=" 외부 이수과목이면 학교의 공식 인정구분과 졸업 잔여학점 인정 여부를 확인해 주세요."
+            issue(reason);continue
         c=None if external else matches[0]
         value=row.get("credits")
         if value in (None,"") and mode=="list" and c: value=c["credits"]

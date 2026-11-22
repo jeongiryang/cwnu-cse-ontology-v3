@@ -51,11 +51,15 @@ async def answer(knowledge,models,question,audit=None):
         plan={}
         typed=None
         if not (local or service):
-            plan=await models.plan(question) if hasattr(models,"plan") else {}
-            timings["student_ms"]=span(t)
-            trace["student"]={k:plan[k] for k in ("kind","confidence","adapter") if k in plan}
-            previous=exact_example(question) if plan and not audit else None
-            if previous:
+            previous=exact_example(question) if not audit else None
+            if not previous:
+                typed=applicability(knowledge,question) or scoped_lookup(knowledge,question)
+            if not typed:
+                plan_start=perf_counter()
+                plan=await models.plan(question) if hasattr(models,"plan") else {}
+                timings["student_ms"]=span(plan_start)
+                trace["student"]={k:plan[k] for k in ("kind","confidence","adapter") if k in plan}
+            if previous and plan:
                 facts=await asyncio.to_thread(knowledge.fetch,[k for k in previous["source_ids"] if k in knowledge.by_id])
                 pages=sorted({f["page"] for f in facts})
                 body=previous["answer"]
@@ -70,8 +74,10 @@ async def answer(knowledge,models,question,audit=None):
                 timings["total_ms"]=elapsed()
                 yield "done",{"timings":timings,"trace":trace}
                 return
-            typed=(applicability(knowledge,question) or scoped_lookup(knowledge,question) or
-                   catalog_answer(knowledge,question,plan) or rules_answer(knowledge,question,plan))
+            if previous and not plan:
+                typed=applicability(knowledge,question) or scoped_lookup(knowledge,question)
+            if not typed:
+                typed=catalog_answer(knowledge,question,plan) or rules_answer(knowledge,question,plan)
         focus=academic_focus(knowledge,question) if not (local or service or typed) else None
         if focus and focus.body and course_rows(knowledge,question) and not any(":offering#" in x for x in focus.cells):
             focus.body=""

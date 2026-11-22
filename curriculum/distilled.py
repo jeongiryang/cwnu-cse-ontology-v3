@@ -36,8 +36,12 @@ COLUMNS = {
 DECISIONS=re.compile("선수|대체|다시듣|재수강|같은과목|제한|권장|졸업가능|졸업불가|교양상한|인정상한|면제|인정될|추천|이유|왜|로드맵|경과|겹쳐|중복|자격|표준현장실습|신청가능|수강가능")
 ALIASES={"컴구":"컴퓨터구조","운체":"운영체제","대영":"대학영어","전필":"전공필수","전선":"전공선택","단전":"단일전공","복전":"복수전공","균교":"균형교양","학쩜":"학점","학쨤":"학점"}
 def canonical(q):
-    q=norm(q)
+    # Resolve separated list numbers before removing punctuation/whitespace.
+    q=re.sub(r"(산학캡디|캡디|산학캡스톤디자인|표준현장실습|현장실습)\s*([1-4])[\s,/·]+([1-4])(?=\s|[과와의은는])",r"\1\2와\1\3",q)
+    q=norm(q).replace("산학캡디","산학캡스톤디자인")
     for short,full in ALIASES.items():q=q.replace(short,full)
+    for typo,word in (("몇쥬","몇주"),("몇쩜","몇점"),("번허","번호"),("면재","면제"),("졸논","졸업논문")):
+        q=q.replace(typo,word)
     q=q.replace("학끼","학기").replace("컴터프로그래밍","컴퓨터프로그래밍").replace("캡디","산학캡스톤디자인")
     return re.sub(r"(산학캡스톤디자인|표준현장실습|현장실습)([1-4])(?:과|와|랑|이랑|하고|및)([1-4])",r"\1\2와\1\3",q)
 
@@ -56,7 +60,8 @@ def course_rows(knowledge,question):
             matches.append((row,None));continue
         start=q.find(name)
         if start<0 or len(name)<2:continue
-        if len(name)==2 and re.match("[가-힣]",q[start+2:start+3]) and q[start+2:start+3] not in "과와는은을를이도랑수의가에하몇교":
+        bounded = len(name)==2 and re.search(r"(?<![가-힣])"+re.escape(row["course_name"])+r"(?![가-힣])",question)
+        if len(name)==2 and not bounded and re.match("[가-힣]",q[start+2:start+3]) and q[start+2:start+3] not in "과와는은을를이도랑수의가에하몇교":
             continue
         matches.append((row,(start,start+len(name))))
     spans=[pos for _,pos in matches if pos]
@@ -103,10 +108,10 @@ def catalog_answer(knowledge,question,plan):
     if DECISIONS.search(q) or re.search("몇(?:개|과목)|목록|모두나열|전공능력별",q):
         return None
     if any(r["course_code"].startswith("GEA") for r in rows) and re.search("법학과|학과생|수강해도|들을수|제한",q):return None
-    if len(rows)>1 and re.search("더한|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점",q):
+    if len(rows)>1 and re.search("더한|학점(?:을)?더하|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점",q):
         if re.search("편성표전체|전체과목수",q):return None
         parts=" + ".join(str(r["credits"]) for r in rows)
-        return Answer(f"{', '.join(r['course_name'] for r in rows)}는 {parts} = {sum(r['credits'] for r in rows)}학점입니다.",rows,["credits","sum"])
+        return Answer(f"{', '.join(r['course_name'] for r in rows)}의 합계는 {parts} = {sum(r['credits'] for r in rows)}학점입니다.",rows,["credits","sum"])
     if re.search("총졸업|졸업총|이수못|채웠|부족|전필목록|몇학점더|성적표|내엑셀",q):return None
     keys=requested_fields(question,rows,plan)
     if not keys:return None
@@ -126,6 +131,19 @@ def catalog_answer(knowledge,question,plan):
 
 def service_answer(question):
     q=canonical(question)
+    if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
+        return "본인의 졸업 판정에는 본인의 이수내역을 사용합니다. 다른 학생의 성적표는 필요하지 않습니다."
+    if re.search("앞사람|이전사용자|전사용자|다른사용자|다른사람|타인|선배|졸업생|딴학생",q) and re.search("성적|엑셀|졸업가능|졸업여부",q):
+        return "다른 사용자의 성적표나 업로드한 파일은 열람하거나 내려받을 수 없고, 이름으로 타인의 졸업 여부를 조회할 수 없습니다. 본인의 판정에는 본인의 이수내역을 사용합니다."
+    if "증명서" in q and re.search("공식|발급",q):
+        return "이 챗봇에서는 공식 졸업증명서를 발급할 수 없습니다."
+    if "수강신청" in q and re.search("대신(?:해|하|완료|처리)|대행|처리.{0,4}줘|여기서.{0,6}완료",q):
+        return "이 채팅에서는 수강신청을 대신 완료할 수 없습니다. 신청은 학교 수강신청 시스템에서 진행해야 합니다."
+    if re.search("학교성적|학교성적표|포털성적|포털학점",q) and re.search("바꿀|바꿔|바꾸|고칠|고쳐|수정|변경",q):
+        return "이 챗봇은 학교 성적표의 학점이나 성적을 변경할 수 없습니다."
+    for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마)"),
+                          ("등록금 납부 정보","등록금.*(?:계좌|납부일|액수)"),("강의실 배정 정보","강의실.*(?:호수|배정)")):
+        if re.search(pattern,q):return f"이 교육과정 자료에 {topic} 관련 내용은 없습니다."
     if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
         return "성적표 판정에 포털 비밀번호는 필요하지 않습니다. 입력하지 마세요."
     if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q):

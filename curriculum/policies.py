@@ -34,6 +34,8 @@ def applicability(knowledge, question):
     attending = re.search("이수|수강|듣|들으|들을|수업|개설", ask)
     if term_table and attending and re.search("어느학기|어떤학기|이번학기|수강학기|예전학번|이전학번|과거학번", ask):
         return cited(["enrollment"])
+    if re.search("재입학",q) and re.search("과정|학번|졸업요건",ask):
+        return cited(["readmission"])
     if curriculum:
         if re.search("복학|복학생", ask) and not re.search("수강신청일|등록금", ask):
             return cited(["returning"])
@@ -63,14 +65,14 @@ def applicability(knowledge, question):
         return cited(["transitions"], transitions)
     if re.search("중복|재수강|다시수강|재이수|동일교과", ask) and re.search("재수강|동일교과|재이수|다시수강",ask):
         return cited(["required_retake"] if "전공필수" in q else ["retake"])
-    if "부전공" in q and re.search("필수표시|부전공필수|컴퓨터공학부전공|부전공학생|부전공하는",q):
+    if "부전공" in q and (re.search("필수표시|부전공필수|부전공별도표시|컴퓨터공학부전공|부전공학생|부전공하는",q) or "※" in question) and "로드맵" not in q:
         flagged = [c for c in knowledge.courses if c.get("minor_required")]
-        if re.search("대체|단일전공|모두|전부|의무|반드시|별도의미|꼭",ask):
+        if re.search("단일전공|대체|의무|반드시|모두|전부|별도의미|꼭",ask) and not re.search("표시가있는지|표시여부",ask):
             return cited(["minor"], flagged)
-        if re.search("목록|이름|코드|번호|세과목|어떤과목|어느과목",ask):
+        if re.search("목록|이름|코드|번호|세과목|3개|어떤과목|어느과목",ask) and not course_rows(knowledge,explicit.rsplit(" / ",1)[-1]):
             return Answer(", ".join(f"{c['course_name']}({c['course_code']})" for c in flagged)+"에 부전공 필수 표시가 있습니다.",
                           flagged, ["minor_required","course_name","course_code"],route="policy")
-    if re.search("대체|대신", ask) and ("전공필수" in q or "졸업논문" in q):
+    if re.search("대체|대신|바꿔이수|바꾸어이수", ask) and ("전공필수" in q or "졸업논문" in q):
         required = [c for c in course_rows(knowledge,question) if c["category"]=="전공필수"]
         if required or "전공필수" in q:
             rows = course_rows(knowledge,question)
@@ -79,11 +81,16 @@ def applicability(knowledge, question):
     if ("심층상담" in q or "cda0088" in q) and re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.*번|회이상",ask) and not re.search(r"20(?:0\d|1\d|20)|경과|소급",ask):
         rows=[c for c in knowledge.courses if c["course_name"]=="심층상담"]
         return cited(["counseling"],rows,"심층상담은 0학점 전공필수입니다.")
-    if re.search("교양잔여|남은교양", q) and re.search("확대|어느영역|어떤영역|어느교양|영역제한",ask):
+    if re.search("교양잔여|남은교양", q) and re.search("확대|균형|기초교양|어느영역|어떤영역|어느교양|영역제한",ask):
         return cited(["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
     if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목",ask):
         return cited(["graduation_residual"])
-    if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용",ask):
+    if "교양" in q and re.search("계약학과|야간학과|성인학습자관련학과|재직자관련학과",ask) and re.search("최소|면제|제외|의무|영역|상한",ask) and "상한" not in ask:
+        minimum = next(r for r in rules if r["kind"]=="RequirementException" and "26학점" in r["text"])
+        body = minimum["text"].strip("* ").removesuffix("이수")+"이수해야 합니다."
+        body += " " + exceptions[0]["text"].strip("* ") + "."
+        return Answer(body,[minimum]+exceptions,["minimum","area_exception"],route="policy")
+    if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용|채워",ask):
         regular = re.search("일반(?:학생|신입생|입학생)|신입생|신입학|일반입학|정상입학", ask)
         if regular and "균형" in ask:
             areas = [r for r in rules if r["kind"] == "Requirement" and r.get("category") == "균형교양"]

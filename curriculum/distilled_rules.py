@@ -36,25 +36,29 @@ def dated_clause(clauses, question, q):
     if not re.search("면제|해제|의무|적용|대상|해당|경과|필수", q):
         return None
     subjects = {"현장실습": "현장실습", "한국사": "한국사의 이해"}
-    subject = next((title for term, title in subjects.items() if term in q), None)
-    if not subject:
-        return None
-    row = next((r for r in clauses if subject in r["text"] and re.search(r"\(\d{4}~\d{4}학년도\)", r["text"])), None)
-    if not row:
-        return None
-    first, last = map(int, re.search(r"\((\d{4})~(\d{4})학년도\)", row["text"]).groups())
-    interval = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:년(?:도)?|학년도)?\s*[~∼～–—-]\s*((?:19|20)\d{2})(?!\d)")
-    # Remove only the quoted rule's interval. A different interval can itself be the requested cohort.
-    rest = interval.sub(lambda m: " " if tuple(map(int, m.groups())) == (first, last) else m[0], question)
-    years = [int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)", rest)]
-    years += [2000 + int(y) for y in re.findall(r"(?<!\d)(\d{2})\s*(?:학번|교육과정|년도과정)", rest)]
-    if interval.search(rest):  # Nonmatching intervals may straddle an effective boundary.
-        return Answer(f"이 조항은 {first}~{last} 교육과정에만 적용됩니다. {row['text']}.", [row], ["effective_interval"])
-    if not years and not interval.search(question):
-        return None
-    parts = [f"{y} 교육과정은 이 면제 조항의 적용 대상{'입니다' if first <= y <= last else '이 아닙니다'}."
-             for y in dict.fromkeys(years)]
-    return Answer(" ".join(parts + [f"적용 범위는 {first}~{last}학년도입니다. {row['text']}."]), [row], ["effective_interval"])
+    wanted = [title for term,title in subjects.items() if term in q]
+    limits = []
+    for title in wanted:
+        for row in clauses:
+            match = re.search(r"\((\d{4})~(\d{4})학년도\)",row["text"])
+            if title in row["text"] and match:
+                limits.append((row,*map(int,match.groups())))
+                break
+    if not limits:return None
+    interval=re.compile(r"(?<!\d)((?:19|20)\d{2})(?:년(?:도)?|학년도)?\s*[~∼～–—-]\s*((?:19|20)\d{2})(?!\d)")
+    cited_ranges={(lo,hi) for _,lo,hi in limits}
+    rest=interval.sub(lambda m:" " if tuple(map(int,m.groups())) in cited_ranges else m[0],question)
+    years=[int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",rest)]
+    years += [2000+int(y) for y in re.findall(r"(?<!\d)(\d{2})\s*(?:학번|교육과정|년도과정)",rest)]
+    if not years and not interval.search(question):return None
+    parts=[]
+    for row,lo,hi in limits:
+        parts.append(row["text"]+".")
+        if not interval.search(rest):
+            for year in dict.fromkeys(years):
+                membership="대상입니다" if lo<=year<=hi else "대상이 아닙니다"
+                parts.append(f"{year} 교육과정은 이 조항의 적용 {membership}.")
+    return Answer(" ".join(parts),[row for row,_,_ in limits],["effective_interval"])
 
 
 def history_answer(knowledge,q,question=None):
@@ -95,7 +99,7 @@ def history_answer(knowledge,q,question=None):
         return Answer(f"{years[0]} 교육과정 — "+" / ".join(r["text"] for r in selected)+".",selected,targets)
     return None
 
-def score_answer(knowledge,q):
+def score_answer(knowledge,q,question=None):
     # Compare only scores with an unambiguous scale. TEPS and G-TELP have multiple scales.
     exams=matches(knowledge.rules,"Exemption")
     names={"TOEIC Speaking":"토익스피킹|토스|toeicspeaking","TOEIC":"토익(?!스피킹)|toeic(?!speaking)",
@@ -113,8 +117,14 @@ def score_answer(knowledge,q):
     r=picked[0];literal=r["score_literal"];name=r["test"] if "Level" not in r["name"] or name!="G-TELP" else r["name"].split("면제 ")[-1].split(":")[0]
     if re.search("교양.*학점|면제받.*학점|대체이수|추가이수",q):return None
     candidates=re.findall(r"(?<!\d)(\d{2,3})(?!\d|학번|년도|학년도)",q)
+    score_tokens=re.findall(r"(?<!\d)(\d{2,3})\s*점",question or "")
+    if len(score_tokens)==1:candidates=score_tokens
     if len(candidates)>1:return None
-    if name=="TEPS" and candidates:return None
+    if name=="TEPS" and candidates:
+        scale=re.findall(r"\d+",literal)
+        if re.search("newteps|뉴텝스|신텝스|신teps",q):literal=scale[-1];name="New TEPS"
+        elif re.search("구teps|구텝스|oldteps",q):literal=scale[0];name="구 TEPS"
+        else:return None
     num=re.search(r"\d+",literal.rsplit(":",1)[-1] if which[0]=="G-TELP" else literal)
     if candidates and num and which[0]!="OPIc":
         score=int(candidates[0]);threshold=int(num[0]);diff=threshold-score
@@ -134,7 +144,7 @@ def general_conditions(knowledge,q):
     if "균형" in q or sum(word in q for word in ("디지털커뮤니케이션","인문예술","사회와문화"))>=2:
         rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         required=track["balanced_credits"]
-        allocation = re.search(r"(\d{1,2})(?:학점|점)(?:씩|짜리)", q)
+        allocation = re.search(r"(\d{1,2}|한|두|세|네)(?:학점|점)(씩|짜리)", q)
         if allocation and re.search("각각|모든영역|각영역|영역마다|영역별|씩", q):
             numerals = {"한":1, "두":2, "세":3, "네":4}
             def number(token):
@@ -143,8 +153,8 @@ def general_conditions(knowledge,q):
             area_count = number(count[1]) if count else len(rows) if re.search("모든영역|각영역|영역마다|영역별|전영역", q) else None
             course_count = re.search(r"(\d+|한|두|세|네)(?:개)?과목씩", q)
             if area_count and 0 < area_count <= len(rows):
-                per_area = number(course_count[1]) if course_count else 1
-                each = int(allocation[1])
+                per_area = number(course_count[1]) if course_count and allocation[2]=="짜리" else 1
+                each = number(allocation[1])
                 total = area_count * per_area * each
                 coverage = "영역별 과목 조건은 충족합니다." if area_count == len(rows) else f"영역 요건은 {len(rows)-area_count}개 영역이 남습니다."
                 gap = max(0, required-total)
@@ -156,10 +166,19 @@ def general_conditions(knowledge,q):
             return Answer("영역 요건은 아직 충족하지 못했습니다. "+", ".join(missing)+" 영역을 추가 이수해야 합니다. 어느 한 영역에서 여러 과목을 들어도 다른 영역을 대신하지 않습니다.",rows,["area","method"])
         if re.search("자연",q) and re.search("없|안들|빠[졌진]",q) and re.search("12(?:학점|점)",q):
             return Answer(f"균형교양 총 {required}학점 요건은 충족했습니다. 자연·과학·기술의이해 영역 과목을 추가로 이수해야 네 영역 조건도 충족합니다.",rows+[track],["area","balanced_credits"])
+    if "대학영어" in q and re.search("택1|하나만|둘다|모두이수",q):
+        row=next(r for r in rules if r["kind"]=="Requirement" and r.get("area")=="글로벌의사소통")
+        return Answer(f"대학영어Ⅰ·Ⅱ 중 하나를 선택해 {row['credits']}학점을 이수합니다.",[row],["method","credits"])
+    if re.search(r"대학영어면제(?:니까|라서)?\d{1,2}(?:면|만|이면)",q):
+        value=int(re.search(r"면제(?:니까|라서)?(\d{1,2})",q)[1])
+        minimum=track["general_total_credits"]
+        return Answer(f"영어 면제로 학점이 부여되지는 않습니다. 교양 {value}학점이면 최소 {minimum}학점까지 {max(0,minimum-value)}학점 더 이수해야 합니다.",matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
     if "교양" not in q:return None
     cap=next(r for r in rules if r["kind"]=="CreditRecognitionCap")
     if re.search("상한|초과|넘긴|넘는|넘겼|잔여로",q):
         arts=re.search("예술대학|예대",q); compare=arts and re.search("일반|컴공|비교|차이",q)
+        if re.search(r"\d+(?:학점|점)(?:을)?초과(?:한|하는|하면|했다면)",q) and re.search("표시|총취득|성적",q):
+            return Answer(f"상한 초과분도 총 취득학점과 성적에는 표시됩니다. 졸업 교양 인정은 일반 {cap['credits']}학점(예술대학 {cap['arts_credits']}학점)까지이며 초과분은 졸업 잔여에 포함되지 않습니다.",[cap],["credits","arts_credits","transcript"])
         if not amounts:
             nums=re.findall(r"(?<!\d)(\d{1,3})(?:학점|점)",q)
             if len(nums)==1:amounts=[int(nums[0])]
@@ -189,7 +208,7 @@ def rules_answer(knowledge,question,plan):
     condition=general_conditions(knowledge,q)
     if condition:return condition
     if re.search("면제|면재|컷|커트|기준|점수|몇점",q):
-        exam=score_answer(knowledge,q)
+        exam=score_answer(knowledge,q,question)
         if exam:return exam
     if re.search("교육목표",q):
         numbers=[int(v) for v in re.findall(r"[1-4]",q)]
@@ -208,7 +227,7 @@ def rules_answer(knowledge,question,plan):
         wanted=[t for t in types if t in q.replace("팀웍","팀워크")]
         selected=[r for r in matches(rules,"MajorAbilityDefinition") if any(t in norm(r["name"])[:15] for t in wanted)]
         if selected:return Answer(" / ".join(r["text"] for r in selected),selected,["definition"])
-    if re.search("전공필수",q) and re.search("0학점|영학점|학점(?:이)?안붙|학점없는",q) and re.search("목록|이름|두개|두과목|뭐|무엇|어떤",q):
+    if re.search("전공필수",q) and re.search("0학점|영학점|학점(?:이)?안붙|학점없는",q) and re.search("목록|이름|두개|두과목|뭐|무엇|어떤|과목명|머엿",q):
         zero=[r for r in knowledge.courses if r["category"]=="전공필수" and r["credits"]==0]
         if zero:return Answer("0학점 전공필수는 "+", ".join(r["course_name"] for r in zero)+"입니다.",zero,["category","credits","course_name"])
     named=course_rows(knowledge,question)

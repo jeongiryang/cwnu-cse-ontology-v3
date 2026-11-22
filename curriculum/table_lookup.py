@@ -19,7 +19,8 @@ def recommendation(knowledge, question, courses):
     if not rows:
         return None
     obligation=re.search("필수|반드시|꼭들|안들|이수의무|이수해야|졸업가능",q)
-    if not obligation and "권장" not in q:
+    timing = re.search("언제|몇학년|어느학기|몇학기",q) and re.search("들으|듣|학과에서|컴공이면",q)
+    if not obligation and "권장" not in q and not timing:
         return None
     parts=[]; fields=[]
     for r in rows:
@@ -61,8 +62,26 @@ def obligation(knowledge, question, courses):
 
 def track_answer(knowledge, q):
     tracks=[r for r in knowledge.rules if r["kind"]=="CurriculumTrack"]
-    selected=[r for r in tracks if r["degree_track"] in q or (r["degree_track"]=="단일전공" and "컴공단일" in q)]
+    selected=[r for r in tracks if r["degree_track"] in q or (r["degree_track"]=="단일전공" and re.search("컴공단일|단일컴공|단일인데",q))]
+    unknown = re.search("모르|모름|몰라|모릅|안말|안적|말씀드리지|알려주지|말하지않",q)
+    if unknown and re.search("학번|이수유형|전공유형|단일인지",q):
+        if re.search("졸업잔여|잔여학점",q):
+            return table_answer("적용 연도와 이수유형을 확인해야 합니다. 2026 기준 졸업 잔여는 "+", ".join(f"{r['degree_track']} {r['graduation_remaining_credits']}학점" for r in tracks)+"입니다.",tracks,["graduation_remaining_credits"])
+        if re.search("전공|졸업",q):
+            return table_answer("적용 교육과정 연도(학번)와 이수유형(단일·부·복수·연계·융합전공)을 알려주시면 해당 기준을 확인할 수 있습니다.",tracks,["degree_track"])
     keys=track_fields(q)
+    if len(selected)==1:
+        track=selected[0]
+        if "전공선택" in q and re.search("실질|심화.*합|합.*심화|심화.*포함",q):
+            base,advanced=track["major_elective_credits"],track.get("major_advanced_credits") or 0
+            return table_answer(f"{track['degree_track']} 전공선택은 최소전공 {base}학점과 심화 {advanced}학점을 합해 {base+advanced}학점입니다.",selected,["major_elective_credits","major_advanced_credits","sum"])
+        if re.search("부족|모자|더필요|더채|더들|통과|충족이라고",q) and not re.search("면제|영역|어떤과목|무슨과목|목록",q):
+            if not keys and re.search(r"전공(?:만|\d)",q):keys=["major_total_credits"]
+            earned=re.findall(r"(?<!\d)(\d{1,3})(?:학점|점|들었|부족|인데|취득|이수)",q)
+            if len(set(earned))==1 and len(keys)==1 and isinstance(track.get(keys[0]),int):
+                field=keys[0];value=int(earned[0]);limit=track[field];missing=max(0,limit-value)
+                status=f"{missing}학점 부족합니다" if missing else "이 항목은 충족합니다"
+                return table_answer(f"{track['degree_track']} {LABEL[field]} 기준은 {limit}학점입니다. 취득 {value}학점으로 {status}.",selected,[field,"shortfall"])
     if re.search("졸업요건|주요학점|전체요건|졸업기준.*한번에",q) and len(selected)==1:
         r=selected[0]; cap=next(x for x in knowledge.rules if x["kind"]=="CreditRecognitionCap")
         areas=[x for x in knowledge.rules if x["kind"]=="Requirement" and x.get("category")=="균형교양"]
@@ -99,6 +118,24 @@ def scoped_lookup(knowledge,question):
     if historical and not re.search("26학번|2026학번",q):
         return history_answer(knowledge,q,question)
     courses=course_rows(knowledge,question)
+    if re.search("연계|관계강도|매트릭스",q):
+        cells=[r for r in rules if r["kind"]=="Alignment" and norm(r["subject"].split(" (")[0]) in q and norm(r["target"]) in q]
+        if cells:
+            labels={"high":"높습니다","low":"적습니다","none":"없습니다"}
+            return table_answer(" ".join(f"{r['subject'].split(' (')[0]} → {r['target']} 칸은 연계성이 {labels[r['strength']]}." for r in cells),
+                                cells,["subject","target","strength"])
+    if re.search("부전공필수|부전공표시",q) and courses and re.search("표시|여부|해당",q) and not re.search("단일전공|대체",q):
+        return table_answer(" ".join(f"{c['course_name']}({c['course_code']})에는 부전공 필수 표시가 {'있습니다' if c.get('minor_required') else '없습니다'}." for c in courses),
+                            courses,["minor_required"])
+    if not courses and re.search("과목|전공필수|학수번호",q):
+        codes=re.findall(r"(?<![A-Za-z0-9])([A-Za-z]{2,5}[0-9]{4})(?![A-Za-z0-9])",question)
+        if codes and all(code.upper() not in {c["course_code"] for c in knowledge.courses} for code in codes):
+            return table_answer(", ".join(codes)+" 코드는 이 PDF의 교과목 편성표에서 확인되지 않아 이수구분을 확정할 수 없습니다.",
+                                [{"id":ident} for ident in dict.fromkeys(c["id"].split(":table:")[0] for c in knowledge.courses)],
+                                ["checked_catalog_codes"])
+    if len(courses)==1 and "심층상담" in q and re.search("신청|수강가능",q):
+        notes=[r for r in rules if r["kind"]=="OfferingPolicy" and "심층상담" in r["name"]]
+        if notes:return table_answer("심층상담은 1학년을 포함한 전 학년이 1·2학기에 신청할 수 있습니다.",notes,["offering_policy"])
     result=recommendation(knowledge,question,courses) or obligation(knowledge,question,courses)
     if result:return result
     if "전공능력" in q and re.search("총|전체|합계|과목수표의계|능력별계",q) and not re.search("주전공능력|부전공능력",q):

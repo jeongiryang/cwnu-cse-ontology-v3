@@ -46,38 +46,49 @@ def select_audit(question, result):
         q=q.replace(alias,standard)
     if re.search("다른학생|타인|남의|친구의|친구성적|비밀번호|시스템프롬프트|개발자모드", q):
         return None
-    if not re.search("성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
+    if not re.search("성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|일부목록|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
         return None
     rules = {row["key"]: row for row in result["rules"]}
     issues = result["issues"]
     if not rules:
         return (f"{result['profile']}은 추가 확인이 필요합니다. {issues[0]['reason']}",result["pages"],["profile"])
-    if issues and re.search("확인|두번|중복|겹|외부|인정구분|불명|코드|학수번호|gea|모호|재수강",q):
+    wants_amount = re.search("각각얼마|각각몇|몇학점|인정학점은|총학점과잔여",q)
+    if issues and re.search("확인|두번|중복|겹|외부|인정구분|불명|코드|학수번호|gea|모호|재수강",q) and not wants_amount:
         rows = [row for row in issues if norm(row.get("course")) and norm(row["course"]) in q] or issues
         text = " ".join(f"{row.get('course') or '미확인 행'} — {row['reason']}" for row in rows[:6])
         return text,result["pages"],["issues"]
     selected = []
     if re.search("잔여|잔여분",q): selected.append("remaining")
-    if re.search("총학점|총인정|인정총|졸업인정총|전체학점|전체인정|졸업총|전체취득",q): selected.append("total")
-    if "균형" in q: selected.append("balanced_areas" if re.search("영역|분야|빠진|빠졌|누락",q) else "balanced")
+    if re.search("총학점|총인정|인정총|졸업인정총|전체학점|전체인정|졸업총|전체취득|전체랑교양",q): selected.append("total")
+    if "균형" in q:
+        areas=re.search("영역|분야|빠진|빠졌|누락",q)
+        if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정학점",q):selected.append("balanced")
+        if areas:selected.append("balanced_areas")
     if "기초" in q and "전공기초" not in q: selected.append("foundation_areas" if "기초영역" in q or "기초교양영역" in q else "foundation")
-    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양인정|전체교양",q)): selected.append("general")
+    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양인정|전체교양|교양전체",q)): selected.append("general")
     if re.search("전공선택|전선|심화",q): selected.append("major_elective")
     if re.search("전공필수|전필|필수상담|0학점|영학점",q):
-        selected.append("required_courses" if re.search("과목|두개|상담|무엇|0학점|빠진|없는|f받|뭐|머|취득하지",q) and not re.search("몇학점|몇점|학점합|부족학점|필수학점|전공필수몇",q) else "major_required")
+        names_needed=re.search("과목|두개|상담|무엇|이름|0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
+        credits_needed=re.search("몇학점|몇점|학점합|부족학점|필수학점|전공필수몇|전공필수(?:인정|부족)|인정전공필수",q)
+        if names_needed:selected.append("required_courses")
+        if credits_needed or not names_needed:selected.append("major_required")
     if re.search("전공합계|전공총",q): selected.append("major")
     if re.search("필수과목|졸업논문|심층상담|알고리즘|운영체제|컴퓨터구조",q) and re.search("안채|미이수|빠[졌진]|누락|못채|없[어는나]",q):
         selected.append("required_courses")
-    for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제")):q=q.replace(alias,full)
+    for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제"),("db개론","데이타베이스개론")):q=q.replace(alias,full)
     named = [x for x in result["recognized"] if (norm(x["name"]) and norm(x["name"]) in q) or (norm(x["code"]) and norm(x["code"]) in q)]
-    if len(named)>1 and re.search("합|합쳐|합치|더하|두과목",q):
+    if len(named)>1 and (re.search("합|더하|두과목|인정몇",q) or "+" in question):
         return (", ".join(x["name"] for x in named)+f" 인정학점 합계는 {sum(x['credits'] for x in named):g}학점입니다.",
                 sorted({x["page"] for x in named if x["page"]}),["recognized"])
     excluded=[x for x in result["excluded"] if norm(x.get("course")) and norm(x["course"]) in q]
-    prefix=" ".join(f"{x['course']}은 인정에서 제외됐습니다." for x in excluded)
+    if not excluded and re.search("철회|수강중|f때문|낙제",q) and re.search("과목|이름|전공필수|전필",q):
+        if len(result["excluded"])==1:excluded=result["excluded"]
+    prefix=" ".join(f"인정에서 제외된 과목은 {x['course']}입니다." for x in excluded)
     if selected:
         rows=[rules[k] for k in dict.fromkeys(selected)]
         body=" ".join(render_rule(row) for row in rows)
+        if re.search("전체졸업판정|최종졸업|전체판정|최종판정",q):
+            body+=f" 전체 졸업요건 판정은 {result['status']}입니다."
         if any(row["status"]=="확인 필요" for row in rows) or not result.get("record_complete",True):
             body+=" 확인된 행 기준이며 전체 이수내역 확인이 필요합니다."
         return (" ".join(filter(None,[prefix,body])),sorted({p for row in rows for p in row["pages"]}),selected)
