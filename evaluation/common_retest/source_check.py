@@ -20,7 +20,7 @@ def main():
     nodes={n["properties"]["id"]:n["properties"] for n in bundle["nodes"]}
     with pdfplumber.open(pdf) as doc:tables={i:p.extract_tables() for i,p in enumerate(doc.pages,1)}
     counts=Counter(); differences=[]
-    for bank in ("fresh","independent","sealed","confirmation"):
+    for bank in ("fresh","independent","sealed","confirmation","unseen"):
         qs=json.loads((Path(__file__).parent/(bank+".json")).read_text("utf8"))
         for q in qs:
             for ident in q["source_ids"]:

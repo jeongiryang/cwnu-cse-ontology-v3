@@ -14,9 +14,9 @@ from evaluation.policy_compare.review import OUT as PREV
 from .review import all_marks,bank,runs_ready,save,rubric
 from .measure import ROOT,OUT,BANKS
 
-LABELS={"630":"기존 630","common":"기존 공통 36문항과 성적표 4문항","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"추가 수정 후 첫 평가 40","confirmation":"최종본 고정 후 새 문항 16"}
-VERSIONS={"baseline":"수정 전","candidate":"6건 원인 수정 후","final":"독립 평가 후 추가 수정","release":"최종본","teacher":"팀원"}
-PROD={"baseline":"cf60c18","candidate":"77f3fdc","final":"3e2525d","release":"4205c43"}
+LABELS={"630":"기존 630","common":"기존 공통 36문항과 성적표 4문항","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"추가 수정 후 첫 평가 40","confirmation":"3차 수정본 확정 후 새 문항 16","unseen":"최종본 확정 후 새 문항 12"}
+VERSIONS={"baseline":"수정 전","candidate":"6건 원인 수정 후","final":"독립 평가 후 추가 수정","release":"영역 예시 수정 후","verified":"최종본","teacher":"팀원"}
+PROD={"baseline":"cf60c18","candidate":"77f3fdc","final":"3e2525d","release":"4205c43","verified":"6316a87"}
 def write(path,lines):
     (OUT/path).write_text("\n".join(lines).rstrip()+"\n",encoding="utf8",newline="\n")
 def pair_time(r):
@@ -44,18 +44,18 @@ def reference(q,tag):
     return " / ".join(words)
 def heading(s,level=3):
     return ["","#"*level+" "+s,""]
-def summarize(final,release=False):
-    runs=runs_ready(final,release)
+def summarize(final,release=False,verified=False):
+    runs=runs_ready(final,release,verified)
     marks,pending=all_marks(runs)
     if pending:raise SystemExit(f"{len(pending)} questions still need a decision")
-    rounds=["baseline","candidate"]+(["final"] if final or release else [])+(["release"] if release else [])
+    rounds=["baseline","candidate"]+(["final"] if final or release or verified else [])+(["release"] if release or verified else [])+(["verified"] if verified else [])
     last=rounds[-1]
     meta={}; paired={}; summary=[
         "# 정확도와 브라우저 스트리밍 시간","",
         "첫 본문은 전송 버튼을 누른 뒤 사용자가 읽을 수 있는 글자가 처음 화면에 나타난 시점이다. 완료는 브라우저에서 한 답변의 스트림이 끝나고 다시 입력할 수 있게 된 시점이다. 시간은 초 단위 중앙값 / 95백분위수다. 완전정답만 정확도 분자에 포함했다.","",
         "| 문항·버전 | 완전정답 | 부분 | 오답 | 판단 보류 | 실행 오류 | 첫 본문 중앙 / p95 (초) | 완료 중앙 / p95 (초) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for tag in ("630","fresh","independent","sealed","confirmation"):
+    for tag in ("630","fresh","independent","sealed","confirmation","unseen"):
         for version in rounds:
             name=version+"-"+tag
             if name not in runs:continue
@@ -70,7 +70,7 @@ def summarize(final,release=False):
     pair_lines=["","## 같은 질문에 대한 시간 변화","",
                 "| 질문 집합 | 비교 | 첫 본문 차이 중앙값 (초) | 완료 차이 중앙값 (초) | 완료가 더 빠른 문항 |",
                 "|---|---|---:|---:|---:|"]
-    for tag in ("630","fresh","independent","sealed","confirmation"):
+    for tag in ("630","fresh","independent","sealed","confirmation","unseen"):
         for v in rounds[1:]:
             prev="baseline-"+tag;now=v+"-"+tag
             if now not in runs or prev not in runs:continue
@@ -91,12 +91,12 @@ def summarize(final,release=False):
         vals=[f"{sum(marks[m+'-independent'][k]['grade']=='P' for k in ids)}/{len(ids)}" for m in rounds]
         summary.append("| "+g+" | "+" | ".join(vals)+" |")
     summary+=pair_lines
-    if release:
-        summary+=["","## 최종본의 응답 경로별 시간","",
+    if verified or release:
+        summary+=["","## "+VERSIONS[last]+"의 응답 경로별 시간","",
                   "서버가 기록한 한국어 답변 모델의 생성 시간으로 나눴다. 각 시간은 브라우저에서 실측한 초 단위 중앙값 / 95백분위수다.","",
                   "| 문항 | 경로 | 건수 | 첫 본문 | 완료 |","|---|---|---:|---:|---:|"]
         for tag in ("630","independent"):
-            result=runs["release-"+tag].values()
+            result=runs[last+"-"+tag].values()
             for generates,label in ((False,"원문 조회·계산·검증 답변"),(True,"한국어 모델 생성")):
                 subset=[r for r in result if r["outcome"]=="done" and
                         (r["terminal"]["timings"].get("answer_ms",0)>0)==generates]
@@ -109,8 +109,8 @@ def summarize(final,release=False):
               "- 모델은 원래 27B 체크포인트와 같은 어댑터로 고정했다. 학습 또는 정답 캐시 추가 없이 조회·계산·판정 연결 코드를 수정했다. 독립 500은 추가 수정 전 성능을 볼 때만 완전한 미관측 집합이다. 추가 수정 후 같은 문항 수치는 회귀 확인용이다.",
               "- 한국어 생성 온도는 0.3이다. 구조화된 조회 경로 밖의 생성 답변과 네트워크 지연은 실행마다 달라질 수 있다. 측정값은 해당 회차의 한 사용자 기준이다.",
               "- 정답과 합치 여부가 불명확한 응답은 문항과 응답을 대조했다. 로그에서 처음 틀린 내부 단계를 식별할 수 없는 경우 관측 범위를 명시했다."]
-    if release:
-        summary.append("- 최종본 코드를 확정한 뒤 별도 16문항을 만들었다. 이전 문항과 질문 및 조회 조합을 대조하고 PDF와 조교 규정에서 정답을 정했다. 두 버전에서 최초 응답을 한 번씩 수집하고 그 뒤에 채점했다.")
+    if release or verified:
+        summary.append("- 세 번째 코드를 확정한 뒤 16문항을 새로 만들었다. 최종 코드를 확정한 뒤 별도로 12문항을 만들었다. 이전 질문과 과목·조회 조합을 대조하고 PDF와 조교 규정에서 정답을 정했다. 각 버전에서 최초 응답을 한 번씩 수집한 뒤 채점했다.")
     groupnotes=[]
     for group in ("교수","조교"):
         ids=[k for k,q in bank("630").items() if q["group"]==group]
@@ -119,7 +119,8 @@ def summarize(final,release=False):
               "[남은 오답·부분정답 문항별 원문](remaining.md) · [모든 문항과 실제 응답](items.md) · [측정 원본 목록](manifest.json) · [원본 PDF 셀 대조](source-check.json)"]
     fixnote=OUT/"changes.md"
     if fixnote.exists():summary+=["","[첫 회차 오답 원문·단계](first-pass-remaining.md) · [평가 종료 후 수정한 원인과 범위](changes.md)"]
-    if release:summary+=["","[두 번째 평가에서 남은 한 답변의 예시 오류](second-pass-remaining.md)"]
+    if release or verified:summary+=["","[두 번째 평가에서 남은 예시 오류](second-pass-remaining.md)"]
+    if verified:summary+=["","[세 번째 평가에서 답변 일부를 누락한 네 문항](third-pass-remaining.md)"]
     write("README.md",summary)
     common=["# 공통 36문항의 실제 답변","","팀원 원문은 직전 공개 서비스 측정에서 저장한 값이다. 시간은 첫 본문 / 완료 초다."]
     for k,tr in teacher.items():
@@ -131,7 +132,7 @@ def summarize(final,release=False):
     write("common36.md",common)
     all_items=["# 전체 문항과 실제 답변",""]
     failures=["# 남은 오답과 부분정답","","각 항목은 화면에 도착한 최초 응답으로 판정했다. 근거에는 기준 답과 실제 조회 단계가 함께 있다."]
-    for tag in ("630","common","fresh","independent","sealed","confirmation"):
+    for tag in ("630","common","fresh","independent","sealed","confirmation","unseen"):
         lname=last+"-"+tag
         if lname not in runs:continue
         failures+=heading(LABELS[tag],2)
@@ -156,7 +157,7 @@ def summarize(final,release=False):
         if not fail_count:failures+=["전 문항 완전정답."]
         write("items-"+tag+".md",lines);all_items.append("- ["+LABELS[tag]+"](items-"+tag+".md)")
     write("items.md",all_items);write("remaining.md",failures)
-    if not final and not release:write("first-pass-remaining.md",["# 추가 수정 전 첫 회차 오답과 부분정답",*failures[1:]])
+    if not (final or release or verified):write("first-pass-remaining.md",["# 추가 수정 전 첫 회차 오답과 부분정답",*failures[1:]])
     for name,rs in runs.items():
         path=OUT/(name+".jsonl")
         with path.open(encoding="utf8") as f:header=json.loads(f.readline())
@@ -174,5 +175,5 @@ def summarize(final,release=False):
     save(OUT/"paired-latency.json",paired)
     print("\n".join(summary[4:next(i for i,x in enumerate(summary) if i>4 and "독립 500문항의 구성" in x)]))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--final",action="store_true");p.add_argument("--release",action="store_true")
-    args=p.parse_args();summarize(args.final,args.release)
+    p=argparse.ArgumentParser();p.add_argument("--final",action="store_true");p.add_argument("--release",action="store_true");p.add_argument("--verified",action="store_true")
+    args=p.parse_args();summarize(args.final,args.release,args.verified)

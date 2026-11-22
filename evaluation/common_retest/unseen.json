@@ -1,0 +1,215 @@
+[
+  {
+    "id": "U4-001",
+    "group": "영역·학점 인정",
+    "question": "균형교양 과목 『일반화학』를 두 영역에 겹쳐 쓸 수 있나요? 이 과목의 원래 영역도 알려주세요.",
+    "gold": "중복 산입 불가. 일반화학은 자연·과학·기술의이해 영역.",
+    "pages": [
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering"
+    ],
+    "signature": "중복과분류/GEA8670",
+    "source": "TA-03-02",
+    "check_fields": [
+      "area"
+    ]
+  },
+  {
+    "id": "U4-002",
+    "group": "진로 안내",
+    "question": "취업 대신 창업을 하고 싶어요. 학과 진로 안내에 실려 있는 창업 분야가 구체적으로 뭐예요?",
+    "gold": "소프트웨어 개발업체 및 벤처기업 창업",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0014:meaning"
+    ],
+    "signature": "진로/창업분야-구체"
+  },
+  {
+    "id": "U4-003",
+    "group": "진로 안내",
+    "question": "컴공 전공 진출분야에 전산직 공무원과 교육기관의 컴퓨터강사가 둘 다 들어 있어요?",
+    "gold": "전산직 공무원, 교육기관의 컴퓨터강사 모두 포함.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0015:meaning"
+    ],
+    "signature": "진로/공공-교육-포함"
+  },
+  {
+    "id": "U4-004",
+    "group": "공인영어 판정",
+    "question": "토플 iBT 76점을 받았는데 이 성적으로 대학영어 필수이수 면제를 받을 수 있을까요?",
+    "gold": "면제 기준 79점에 미달한다.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:003:exemption"
+    ],
+    "signature": "공인시험/토플IBT/76",
+    "threshold": 79,
+    "membership": false
+  },
+  {
+    "id": "U4-005",
+    "group": "과목 정보",
+    "question": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+    "gold": "영문명 AI Convergence Academy / 관련학과 교양교육원",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:017:offering"
+    ],
+    "signature": "필드/GEA8801/english_name,related_department",
+    "expected_values": {
+      "english_name": "AI Convergence Academy",
+      "related_department": "교양교육원"
+    }
+  },
+  {
+    "id": "U4-006",
+    "group": "과목 정보",
+    "question": "계획서에 GEA8705의 교양영역과 이론 시수을 함께 적어야 해요. 알려주세요.",
+    "gold": "교양영역 글로벌의사소통 / 이론 시수 2",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:013:offering"
+    ],
+    "signature": "필드/GEA8705/area,theory_hours",
+    "expected_values": {
+      "area": "글로벌의사소통",
+      "theory_hours": 2
+    }
+  },
+  {
+    "id": "U4-007",
+    "group": "연계표",
+    "question": "연계표의 글로벌 역량 행을 봤어요. 주체적 창의력 열과 만나는 칸의 연계 수준은요?",
+    "gold": "없음",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:01:row:005:cell:02:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:15:table:01:row:005:cell:02:alignment",
+    "strength": "none"
+  },
+  {
+    "id": "U4-008",
+    "group": "수강 조합",
+    "question": "수강 예정은 GEA7568, GEA8807, GEA8708입니다. 목록 전체의 학점 합계가 필요합니다.",
+    "gold": "3 + 3 + 3 = 9학점.",
+    "pages": [
+      5,
+      6,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:002:offering"
+    ],
+    "signature": "합산/GEA7568,GEA8708,GEA8807",
+    "numeric": {
+      "kind": "sum",
+      "value": 9,
+      "operands": [
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "id": "U4-009",
+    "group": "교양 인정 상한",
+    "question": "컴공 학생이 교양 49학점을 취득했으면 졸업에 산입되는 학점과 남는 초과 학점은 각각 얼마인가요?",
+    "gold": "졸업에 42학점 인정, 초과 7학점.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "signature": "상한/컴공/49",
+    "cap_values": [
+      42,
+      7
+    ]
+  },
+  {
+    "id": "U4-010",
+    "group": "전공 이수 부족분",
+    "question": "단일전공 학생인데 전공필수로 6학점을 채웠어요. 이 기준의 부족분은 얼마예요?",
+    "gold": "전공필수 기준 21, 인정 6, 부족 15학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "signature": "부족/단일전공/major_required_credits/6",
+    "numeric": {
+      "kind": "gap",
+      "value": 15,
+      "limit": 21,
+      "earned": 6
+    }
+  },
+  {
+    "id": "U4-011",
+    "group": "과목 영역 비교",
+    "question": "GEA7555와 GEA8819가 각각 어느 교양영역인지 과목별로 적어주세요.",
+    "gold": "진정한기업가정신과혁신챌린지 소양교육 / 현대한국생활의이해Ⅰ 사회와문화",
+    "pages": [
+      6,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:014:offering"
+    ],
+    "signature": "대조/area/GEA7555,GEA8819",
+    "pairs": [
+      {
+        "name": "진정한기업가정신과혁신챌린지",
+        "code": "GEA7555",
+        "value": "소양교육"
+      },
+      {
+        "name": "현대한국생활의이해Ⅰ",
+        "code": "GEA8819",
+        "value": "사회와문화"
+      }
+    ],
+    "pair_field": "area"
+  },
+  {
+    "id": "U4-012",
+    "group": "전공 편성",
+    "question": "전공 교과목표에서 CDA0145의 주 전공능력하고 학점을 같이 확인하고 싶습니다.",
+    "gold": "주 전공능력 문제해결, 6학점.",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:018:offering"
+    ],
+    "signature": "필드/CDA0145/major_ability_main,credits",
+    "expected_values": {
+      "major_ability_main": "문제해결",
+      "credits": 6
+    }
+  }
+]
