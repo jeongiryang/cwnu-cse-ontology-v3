@@ -61,6 +61,15 @@ class Knowledge:
                                                        RETURN properties(n) AS p ORDER BY n.id""")]
             self.headers = {r["id"]: r["text"].split(" | ") for r in session.run(
                 "MATCH (n:TableRow) WHERE n.row_index IN [0,1] RETURN n.id AS id,n.text AS text")}
+            recommendations = [row for row in self.rules if row["kind"] == "Recommendation"]
+            self.recommendation_hours = {}
+            for row in recommendations:
+                cells = row["source_unit_ids"]
+                header = self.headers[cells[0].split(":row:")[0]+":row:000"]
+                column = next(i for i, value in enumerate(header) if value.strip() == "시수")
+                cell = next(key for key in cells if key.endswith(f":cell:{column:02}"))
+                value = session.run("MATCH (c:TableCell {id:$id}) RETURN c.text AS hours", id=cell).single(strict=True)
+                self.recommendation_hours[row["id"]] = int(value["hours"])
         self.rule_by_id = {r["id"]:r for r in self.rules}
         self.aggregates = {}
         for row in self.rules:

@@ -1,0 +1,137 @@
+"""Resolve the requested table, its row scope and then all requested columns."""
+import re
+
+from .distilled import Answer, canonical, course_rows
+from .distilled_rules import LABEL, history_answer, track_fields
+from .retrieval import norm
+
+
+def table_answer(text, rows, fields):
+    return Answer(text, rows, fields, route="scoped_table")
+
+
+def recommendation(knowledge, question, courses):
+    q=canonical(question)
+    candidates=[r for r in knowledge.rules if r["kind"]=="Recommendation"]
+    rows=[r for r in candidates if any(c["course_code"]==r["course_code"] for c in courses)]
+    if not rows and "권장" in q and re.search("세과목|3과목|목록",q):
+        rows=candidates
+    if not rows:
+        return None
+    obligation=re.search("필수|반드시|꼭들|안들|이수의무|이수해야|졸업가능",q)
+    if not obligation and "권장" not in q:
+        return None
+    parts=[]; fields=[]
+    for r in rows:
+        cols=[]
+        if re.search("학점|몇점",q):
+            cols.append(f"{r['credits']}학점");fields.append("credits")
+        if "시수" in q or "수업시간" in q:
+            hours=knowledge.recommendation_hours.get(r["id"])
+            if hours is None:return None
+            cols.append(f"{hours}시수");fields.append("hours")
+        if re.search("학년|학기|시기|언제|몇학끼",q):
+            year,term=r["suggested_year_term"].split("-")
+            cols.append(f"{year}학년 {term}학기 권장");fields.append("suggested_year_term")
+        parts.append(f"{r['course_name']}({r['course_code']})"+(" — "+", ".join(cols) if cols else ""))
+    tail="모두 균형교양에 속하는 학과 권장 과목이며 졸업을 위한 개별 필수 과목은 아닙니다." if len(rows)>1 else "균형교양에 속하는 학과 권장 과목이며 졸업을 위한 개별 필수 과목은 아닙니다."
+    return table_answer(" / ".join(parts)+". "+tail,rows,list(dict.fromkeys(fields+["area_literal","modality"])))
+
+
+def obligation(knowledge, question, courses):
+    q=canonical(question)
+    ask=canonical(question.rsplit(" / ",1)[-1])
+    if not re.search("이수해야|들어야|안들|않아도|필수|반드시|꼭듣|의무|졸업못",ask):
+        return None
+    if re.search("소급|경과|부전공|대체|시수|영문|학수번호|전공능력|개설|선수|코드|각각|비교|이수구분",ask):
+        return None
+    required=[r for r in knowledge.courses if r["category"]=="전공필수"]
+    if "전공필수" in q and re.search("9과목|아홉과목|지정.*모두|전부.*이수",q) and re.search("모두|전부|전과목",ask):
+        tracks=[r for r in knowledge.rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공"]
+        return table_answer(f"지정된 전공필수 {len(required)}과목을 모두 이수해야 합니다. 전공필수 기준은 {tracks[0]['major_required_credits']}학점이며 0학점 과목도 포함됩니다.",
+                            required+tracks,["category","major_required_credits"])
+    # A section can list nine course codes even if only one is asked about.
+    targets=course_rows(knowledge,ask) if " / " in question else courses
+    if 1<=len(targets)<=3 and all(c["category"] in ("전공필수","전공선택") for c in targets):
+        return table_answer(" ".join(f"{c['course_name']}은 {c['credits']}학점 {c['category']} 과목으로 "+
+                           ("반드시 이수해야 합니다." if c["category"]=="전공필수" else "개별 졸업필수 과목은 아닙니다.") for c in targets),
+                           targets,["course_name","category","credits"])
+    return None
+
+
+def track_answer(knowledge, q):
+    tracks=[r for r in knowledge.rules if r["kind"]=="CurriculumTrack"]
+    selected=[r for r in tracks if r["degree_track"] in q or (r["degree_track"]=="단일전공" and "컴공단일" in q)]
+    keys=track_fields(q)
+    if re.search("졸업요건|주요학점|전체요건|졸업기준.*한번에",q) and len(selected)==1:
+        r=selected[0]; cap=next(x for x in knowledge.rules if x["kind"]=="CreditRecognitionCap")
+        areas=[x for x in knowledge.rules if x["kind"]=="Requirement" and x.get("category")=="균형교양"]
+        electives=r["major_elective_credits"]+(r.get("major_advanced_credits") or 0)
+        return table_answer(f"{r['degree_track']} 졸업은 총 {r['graduation_total_credits']}학점입니다. 교양은 최소 {r['general_total_credits']}학점, 인정 상한은 {cap['credits']}학점입니다. "
+            f"기초교양 {r['foundation_credits']}학점과 균형교양 {r['balanced_credits']}학점이 필요하며, 균형교양은 "+", ".join(x["area"] for x in areas)+"에서 각각 1과목 이상 이수합니다. "
+            f"전공은 {r['major_total_credits']}학점(전공필수 {r['major_required_credits']}, 전공선택 {electives}학점)이며 졸업 잔여는 {r['graduation_remaining_credits']}학점입니다.",
+            selected+[cap]+areas,["degree_track","major_total_credits","general_total_credits","graduation_total_credits","graduation_remaining_credits","balanced_credits"])
+    if re.search("단일인지|유형.*모르|유형.*몰라",q) and re.search("잔여|남은",q):
+        return table_answer("이수유형을 확인해야 합니다. "+" / ".join(r["degree_track"]+f" {r['graduation_remaining_credits']}학점" for r in tracks)+"이 졸업 잔여 기준입니다.",tracks,["graduation_remaining_credits"])
+    if len(selected)==1 and keys and not re.search("과목명|편성표|과목수|상한|면제|예외|영역|소급|전공능력|학기|교양만|전공만",q):
+        r=selected[0]
+        both=re.search("교양과전공|교양전공|교양하고전공",q)
+        if both and re.search("합치|합계|더하|합하",q):
+            total=r["general_total_credits"]+r["major_total_credits"]
+            return table_answer(f"교양 {r['general_total_credits']} + 전공 {r['major_total_credits']} = {total}학점이고, 졸업 총 {r['graduation_total_credits']}학점까지 {r['graduation_total_credits']-total}학점 남습니다.",selected,["general_total_credits","major_total_credits","sum"])
+        if len(keys)==1 and isinstance(r.get(keys[0]),int):
+            key=keys[0]; limit=r[key]
+            if re.search("부족|더들|모자|남아|남았|더채",q):
+                amounts=re.findall(r"(?:전공필수|전공|교양|잔여|취득|이수|학점이)(\d{1,3})(?!\d)|(?<!\d)(\d{1,3})(?:학점|점인데|점이면)",q)
+                vals={int(a or b) for a,b in amounts}
+                if len(vals)==1:
+                    value=vals.pop()
+                    return table_answer(f"{r['degree_track']} {LABEL[key]} 기준 {limit}학점에서 취득 {value}학점을 빼면 {max(0,limit-value)}학점 부족합니다.",selected,[key,"shortfall"])
+            elif not re.search(r"\d+(?:학점|점)|차이|나머지|졸업가능|어디|어떤|의미|이유|무슨",q):
+                return table_answer(f"{r['degree_track']}의 {LABEL[key]}는 {limit}학점입니다.",selected,[key])
+    return None
+
+
+def scoped_lookup(knowledge,question):
+    q=canonical(question); rules=knowledge.rules
+    if re.search("성적표|내파일|내엑셀|포털",q):return None
+    historical=re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)\d\d(?:학번|교육과정)|경과조치|소급",q)
+    if historical and not re.search("26학번|2026학번",q):
+        return history_answer(knowledge,q)
+    courses=course_rows(knowledge,question)
+    result=recommendation(knowledge,question,courses) or obligation(knowledge,question,courses)
+    if result:return result
+    if "전공능력" in q and re.search("총|전체|합계|과목수표의계|능력별계",q) and not re.search("비교|주전공능력|부전공능력",q):
+        for r in rules:
+            if r["kind"]=="TableAggregate" and r["name"]=="전공과목(학점)":
+                for label,val,col in knowledge.aggregates[r["id"]]:
+                    if label.strip() in ("합계","계"):
+                        match=re.fullmatch(r"(\d+)\s*\((\d+)\)",val)
+                        if match:return table_answer(f"전공능력별 편성 합계는 {match[1]}과목, {match[2]}학점입니다.",[r],[f"column:{col}"])
+    if "로드맵" in q and (re.search("별표|별무늬|별모양|별표시|별의",q) or "*" in question) and not courses:
+        rows=[r for r in rules if r["kind"]=="Requirement" and "필수교과목" in r["text"] and r["excerpt_page"]==15]
+        if rows:return table_answer("로드맵에서 과목명 뒤 별표(*)는 필수교과목 표시입니다.",rows,["legend"])
+    if re.search("연계표|연계성|교육목표.*기호",q) and re.search("기호|빈원|공란|이중원|동그라미|범례",q):
+        rows=[r for r in rules if r["kind"]=="SourceStatement" and "연계성 높음" in r["text"]]
+        if rows:return table_answer(rows[0]["text"]+".",rows[:1],["legend"])
+    if re.search("진로|졸업후진출|졸업후.*일자리",q) and not courses:
+        rows=[r for r in rules if r["kind"]=="CareerField"]
+        if re.search("하나|한개|한가지",q):rows=rows[:1]
+        if rows:return table_answer("학과 안내의 졸업 후 진로에는 "+", ".join(r["definition"].strip("- ") for r in rows)+" 등이 있습니다.",rows,["definition"])
+    if "목표" in q and not re.search("연계|기호|관계|매핑",q):
+        m=re.search(r"목표(\d)|(\d)번.*목표",q)
+        if m:
+            rows=[r for r in rules if r["kind"]=="EducationalGoal" and r["name"].endswith(m[1] or m[2])]
+            if rows:return table_answer(rows[0]["text"],rows[:1],["definition"])
+    if re.search("뜻|어떤|말해|무엇|정의|구체적|의미|설명",q) and not re.search("로드맵|몇과목|몇학점|연계",q):
+        rows=[r for r in rules if r["kind"]=="MajorAbilityDefinition" and norm(r["name"].split(" ",2)[1]).removesuffix("능력") in q]
+        if rows:return table_answer(" / ".join(r["text"] for r in rows),rows,["definition"])
+    if "확대교양" in q and "영역" in q and not courses and re.search("이름|종류|두영역|하위|뭐|무엇",q):
+        rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="확대교양" and r.get("area")]
+        if rows:return table_answer("확대교양의 영역은 "+", ".join(dict.fromkeys(r["area"] for r in rows))+"입니다.",rows,["area"])
+    if not courses and re.search("기초교양",q) and re.search("과목|수업",q):
+        rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="기초교양" and r.get("area") and norm(r["area"]) in q and r.get("credits") is not None]
+        if len(rows)==1:
+            r=rows[0]
+            return table_answer(f"{r['area']} 영역은 {r['method']} {r['credits']}학점입니다.",rows,["method","credits"])
+    return track_answer(knowledge,q)

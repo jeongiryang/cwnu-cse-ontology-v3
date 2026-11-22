@@ -13,6 +13,8 @@ from .distilled import catalog_answer, course_rows, service_answer
 from .distilled_rules import rules_answer
 from .teacher_evidence import supporting_example
 from .teacher_style import exact_example
+from .policies import applicability
+from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
     "type":"object",
@@ -68,7 +70,8 @@ async def answer(knowledge,models,question,audit=None):
                 timings["total_ms"]=elapsed()
                 yield "done",{"timings":timings,"trace":trace}
                 return
-            typed=catalog_answer(knowledge,question,plan) or rules_answer(knowledge,question,plan)
+            typed=(applicability(knowledge,question) or scoped_lookup(knowledge,question) or
+                   catalog_answer(knowledge,question,plan) or rules_answer(knowledge,question,plan))
         focus=academic_focus(knowledge,question) if not (local or service or typed) else None
         if focus and focus.body and course_rows(knowledge,question) and not any(":offering#" in x for x in focus.cells):
             focus.body=""
@@ -82,8 +85,9 @@ async def answer(knowledge,models,question,audit=None):
             elif typed:
                 fields=typed.fields
                 if typed.demonstration:trace["teacher_demonstration"]=typed.demonstration
-                facts=await asyncio.to_thread(knowledge.fetch,[row["id"] for row in typed.rows])
-                if not facts:raise ValueError("판정에 필요한 원문이 없습니다.")
+                facts=await asyncio.to_thread(knowledge.fetch,[row["id"] for row in typed.rows]) if typed.rows else []
+                if not facts and not typed.interview_ids:raise ValueError("판정에 필요한 원문이 없습니다.")
+                if typed.interview_ids:trace["interview_refs"]=list(typed.interview_ids)
                 evidence=[{"id":f["id"],"page":f["page"]} for f in facts]
                 pages=sorted({f["page"] for f in facts})
                 body,route=typed.body,typed.route
@@ -100,20 +104,31 @@ async def answer(knowledge,models,question,audit=None):
             timings.update(intent_ms=0,cypher_ms=0,db_ms=span(t))
             yield "sources",{"pages":pages}
             if pages:body+=" "+" ".join(f"[발췌 {p}쪽]" for p in pages)
+            if trace.get("interview_refs"):body+=" [조교 인터뷰]"
             timings["first_body_ms"]=elapsed()
             for offset in range(0,len(body),40):
                 yield "delta",{"text":body[offset:offset+40]}
             timings.update(total_ms=elapsed(),answer_ms=0)
             yield "done",{"timings":timings,"trace":trace}
             return
-        raw=await models.generate("intent",msg(INTENT_PROMPT,question),budget=300,schema=INTENT_SCHEMA)
-        intent=json.loads(raw)
+        direct=knowledge.course_ids(question,[])
+        # Already identified rows give the writer a bounded, parameterized retrieval.
+        # Open-ended lists and relationships still need the graph planning step.
+        scoped_ids=focus.ids+direct
+        narrowed=bool(scoped_ids and len(scoped_ids)<=8 and plan.get("confidence",0)>=.65
+                      and not re.search("전부|전체 목록|나열|관계|로드맵|선수|가능한 모든|어떤 과목들",question))
+        if narrowed:
+            intent={"route":"course" if direct else "summary","labels":[],"keywords":[],"names":[],"track":"","pages":[]}
+            trace["routes"].append("scoped_retrieval")
+        else:
+            raw=await models.generate("intent",msg(INTENT_PROMPT,question),budget=300,schema=INTENT_SCHEMA)
+            intent=json.loads(raw)
         if intent["route"] not in INTENT_SCHEMA["properties"]["route"]["enum"]:
             raise ValueError("의도 형식 오류")
         timings["intent_ms"]=span(t)
         trace["intent"]=intent
-        candidates=knowledge.rank(question,intent)
-        direct=knowledge.course_ids(question,intent.get("names",[]))
+        candidates=knowledge.rank(question,intent,limit=6 if narrowed else 12)
+        if intent.get("names"):direct=knowledge.course_ids(question,intent["names"])
         ids=[]
         if intent["route"]=="complex":
             stage="Cypher"

@@ -1,0 +1,86 @@
+"""Resolve the applicability of published interview policies before projecting PDF columns."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from .distilled import Answer, canonical, course_rows
+
+
+@lru_cache(maxsize=1)
+def interview_index():
+    path = Path(__file__).resolve().parents[1] / "data" / "interview-policies.json"
+    return {item["id"]: item for item in json.loads(path.read_text(encoding="utf8"))}
+
+
+def cited(keys, rows=(), prefix="", fields=()):
+    policies = [interview_index()[key] for key in keys]
+    body = " ".join(filter(None, [prefix, *(p["text"] for p in policies)]))
+    return Answer(body, list(rows), list(fields), route="policy",
+                  interview_ids=tuple(dict.fromkeys(ref for p in policies for ref in p["references"])))
+
+
+def applicability(knowledge, question):
+    # Interview headings can supply the subject without being the operation the student asks for.
+    q = canonical(question)
+    explicit = re.sub(r"^\s*\[[^\]]+\]\s*", "", question)
+    ask = canonical(explicit.rsplit(" / ", 1)[-1])
+    rules = knowledge.rules
+    transitions = [r for r in rules if r["kind"] == "TransitionProvision"]
+    exceptions = [r for r in rules if r["kind"] == "RequirementException" and "편입" in r["text"]]
+    curriculum = bool(re.search("교육과정|학번|졸업요건|졸업기준|적용과정|커리큘럼", q))
+    if curriculum:
+        if re.search("복학|복학생", ask) and not re.search("수강신청일|등록금", ask):
+            return cited(["returning"])
+        if "재입학" in q or re.search("선택적용|골라|바꿀|변경.*선택|선택.*교육과정", q):
+            return cited(["readmission"])
+        if "확정" in ask or "최종본" in ask:
+            return cited(["final"])
+        if re.search("전과|편입", q) and re.search("적용|같은|졸업요건|어느.*과정", ask):
+            return cited(["returning","cohort"], exceptions,
+                         "편입생은 교양 이수 의무가 없습니다. 개인 판정에는 편입 연도와 학년을 확인해야 합니다." if "편입" in q else "")
+        if re.search("이전|기존|예전|옛|과거", q) and "과목" in ask and re.search("이수|수강|들을", ask):
+            return cited(["enrollment"])
+        if "재학생" in ask and re.search("적용|바뀌|전환", ask):
+            return cited(["continuing","readmission"])
+        if re.search("적용대상|누구에게적용|누가적용|누가대상", ask) and "2026" in q:
+            return cited(["cohort"])
+        if re.search("2025|25학번",q) and re.search("졸업요건|졸업기준|전체요건",ask):
+            return cited(["continuing"], transitions,
+                         "이 2026 발췌본으로는 2025학번의 전체 졸업요건을 확정할 수 없습니다. 2025 적용 교육과정을 확인해야 합니다.")
+    if re.search("폐지|폐강", q) and re.search("대체|동일교과", q):
+        return cited(["replacements"])
+    if all(word in ask for word in ("대체","경과","예외")):
+        return cited(["separate"], transitions)
+    if "2026" in q and "경과조치" in ask and not re.search("과목|이전|기존|다른학번",ask):
+        return cited(["transitions"], transitions)
+    if re.search("소급",ask) and "2026" in ask and re.search("기존|이전|옛",ask):
+        return cited(["transitions"], transitions)
+    if re.search("중복|재수강|다시수강|재이수|동일교과", ask) and re.search("재수강|동일교과|재이수|다시수강",ask):
+        return cited(["required_retake"] if "전공필수" in q else ["retake"])
+    if "부전공" in q and re.search("필수표시|부전공필수|컴퓨터공학부전공|부전공학생|부전공하는",q):
+        flagged = [c for c in knowledge.courses if c.get("minor_required")]
+        if re.search("대체|단일전공|모두|전부|의무|반드시|별도의미|꼭",ask):
+            return cited(["minor"], flagged)
+        if re.search("목록|이름|코드|번호|세과목|어떤과목|어느과목",ask):
+            return Answer(", ".join(f"{c['course_name']}({c['course_code']})" for c in flagged)+"에 부전공 필수 표시가 있습니다.",
+                          flagged, ["minor_required","course_name","course_code"],route="policy")
+    if re.search("대체|대신", ask) and ("전공필수" in q or "졸업논문" in q):
+        required = [c for c in course_rows(knowledge,question) if c["category"]=="전공필수"]
+        if required or "전공필수" in q:
+            rows = course_rows(knowledge,question)
+            description = ", ".join(c["course_name"]+"은 "+c["category"] for c in rows if c["category"].startswith("전공"))
+            return cited(["required_substitution"], rows, (description+". " if description else "")+"PDF에서 이 과목 간 대체 승인 근거를 확인할 수 없습니다.")
+    if ("심층상담" in q or "cda0088" in q) and re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.*번|회이상",ask) and not re.search(r"20(?:0\d|1\d|20)|경과|소급",ask):
+        rows=[c for c in knowledge.courses if c["course_name"]=="심층상담"]
+        return cited(["counseling"],rows,"심층상담은 0학점 전공필수입니다.")
+    if re.search("교양잔여|남은교양", q) and re.search("확대|어느영역|어떤영역|어느교양|영역제한",ask):
+        return cited(["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
+    if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목",ask):
+        return cited(["graduation_residual"])
+    if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용",ask):
+        return cited(["exceptions"],exceptions)
+    if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
+        groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]
+        return cited(["balanced"],groups,"영역 이수와 전체 학점 조건은 별개입니다. 균형교양은 합계 "+str(groups[0]["credits"])+"학점 이상이어야 합니다." if groups else "")
+    return None

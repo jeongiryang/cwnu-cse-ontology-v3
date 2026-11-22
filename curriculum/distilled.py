@@ -12,6 +12,7 @@ class Answer:
     fields: list
     route: str = "distilled"
     demonstration: str = ""
+    interview_ids: tuple[str, ...] = ()
 
 # Explicit wording disambiguates closely related PDF columns. Novel phrasing
 # can select fields through the trained student's multi-label head.
@@ -19,13 +20,14 @@ COLUMNS = {
  "course_name":("과목명","과목명|무슨(?:수업|과목)|먼과목|과목이름|어떤수업|어떤과목|과목의이름|정식명칭"),
  "course_code":("학수번호","학수번호|학수코드|과목코드|교과목코드|신청.*번호"),
  "english_name":("영문명","영문|영어(?:로|명|이름|과목명)|영문성적표"),
- "category":("이수구분","이수구분|교과구분|교양구분|전필|전선|전공선택|전공필수|(?:필수|선택)과목|전공구분|어느교양구분"),
+ "category":("이수구분","이수구분|교과구분|교양구분|교양분류|무슨교양|어떤교양|교양종류|전필|전선|전공선택|전공필수|(?:필수|선택)과목|전공구분|어느교양구분"),
  "area":("교양영역","영역|어느교양에|인문예술로|언어의세계로|사회와문화로"),
  "competency":("핵심역량","핵심역량|핵심능력|핵씸역량"),
  "credits":("학점","학쩜|학점|몇점|몇짜리"),
  "related_department":("관련학과","관련학과|담당(?:학과|쪽)|연결된학과|어느학과|학과칸|개설학과"),
  "theory_hours":("이론","이론"),
  "practical_hours":("실기","실기|실습시(?:수|간)|실습몇|실습은"),
+ "practical_weeks":("실습 기간","몇주|주수|실습기간"),
  "offering_terms":("편성학기","몇학기|어느학기|학기|계절학기"),
  "offering_years":("편성학년","학년"),
  "major_ability_main":("주 전공능력","전공능력|주역량|주능력"),
@@ -36,10 +38,16 @@ ALIASES={"컴구":"컴퓨터구조","운체":"운영체제","대영":"대학영�
 def canonical(q):
     q=norm(q)
     for short,full in ALIASES.items():q=q.replace(short,full)
-    return q
+    q=q.replace("학끼","학기").replace("컴터프로그래밍","컴퓨터프로그래밍").replace("캡디","산학캡스톤디자인")
+    return re.sub(r"(산학캡스톤디자인|표준현장실습|현장실습)([1-4])(?:과|와|랑|이랑|하고|및)([1-4])",r"\1\2와\1\3",q)
 
 def course_rows(knowledge,question):
     q=canonical(question)
+    # A shared course title followed by two coordinated suffixes denotes two catalog rows.
+    for title in ("산학캡스톤디자인","표준현장실습","현장실습"):
+        if title in q and not re.search(title+r"[1-4]",q) and re.search("두과목|둘다|각각|코드|번호",q):
+            family=[r["course_name"] for r in knowledge.courses if re.fullmatch(title+r"[1-4]",r["course_name"])]
+            if family:q+="및"+"및".join(family)
     codes=set(re.findall(r"(?:cda|gea)\d{4}",q))
     matches=[]
     for row in knowledge.courses:
@@ -61,6 +69,8 @@ def requested_fields(question,rows,plan):
         q=q.replace(norm(r["course_name"]),"과목").replace(r["course_code"].lower(),"과목")
     q=q.replace("영어과목명","영문명").replace("영문과목명","영문명")
     keys=[k for k,(_,pattern) in COLUMNS.items() if re.search(pattern,q)]
+    if "course_name" in keys and re.search("어떤과목|무슨과목",q) and "category" not in keys:
+        keys.append("category")
     if "minor_required" in keys and "category" in keys and "이수구분" not in q:keys.remove("category")
     if "course_name" in keys and "english_name" in keys and not re.search("한글|국문|무슨수업|무슨과목|과목명(?:과|이랑|하고)|정식명칭",q):
         keys.remove("course_name")
@@ -81,6 +91,7 @@ def display(row,key):
         return "·".join(str(x)+unit if str(x).isdigit() else str(x) for x in val)
     if key=="credits":return f"{val}학점"
     if key in ("theory_hours","practical_hours"):return f"{val}시수"
+    if key=="practical_weeks":return f"{val}주"
     return str(val)
 
 def catalog_answer(knowledge,question,plan):
@@ -92,7 +103,7 @@ def catalog_answer(knowledge,question,plan):
     if DECISIONS.search(q) or re.search("몇(?:개|과목)|목록|모두나열|전공능력별",q):
         return None
     if any(r["course_code"].startswith("GEA") for r in rows) and re.search("법학과|학과생|수강해도|들을수|제한",q):return None
-    if len(rows)>1 and re.search("더한|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합",q):
+    if len(rows)>1 and re.search("더한|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점",q):
         if re.search("편성표전체|전체과목수",q):return None
         parts=" + ".join(str(r["credits"]) for r in rows)
         return Answer(f"{', '.join(r['course_name'] for r in rows)}는 {parts} = {sum(r['credits'] for r in rows)}학점입니다.",rows,["credits","sum"])
@@ -119,7 +130,7 @@ def service_answer(question):
         return "성적표 판정에 포털 비밀번호는 필요하지 않습니다. 입력하지 마세요."
     if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q):
         return "다른 학생의 성적이나 졸업 여부는 조회할 수 없습니다. 본인의 이수내역으로 요건을 확인할 수 있습니다."
-    if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|이름|학번",q) and re.search("없|지워|지우|가려|가리|필수|없이|안써|빼고|빼도",q):
+    if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
         return "이름과 학번 없이도 이수 과목과 학점이 담긴 엑셀로 판정할 수 있습니다."
     if re.search("학점|성적|학사기록",q) and re.search("포털|포탈|학교시스템|학교성적표",q) and re.search("수정|바꿔|변경|고쳐|고치",q):
         return "이 챗봇은 학교 포털의 성적이나 학점을 바꿀 수 없습니다."
@@ -127,4 +138,6 @@ def service_answer(question):
         return "업로드한 엑셀 파일은 메모리에서 처리합니다. 판정 결과는 후속 질문을 위해 최대 30분 동안 메모리에 보관합니다."
     if re.search("(?:이수내역|내역|성적표|기록|이수목록).{0,5}없|성적안줄",q) and re.search("졸업|통과",q):
         return "본인의 이수내역이 있어야 졸업요건 충족 여부를 판정할 수 있습니다."
+    if re.fullmatch(r"(?:나|저|내가|제가)(?:지금|이번에)?졸업(?:할수있(?:어|나요)|가능(?:해|한가요)|돼|되나요)",q):
+        return "적용 교육과정 연도와 이수유형, 본인의 이수내역이 필요합니다. 성적표나 이수과목 엑셀을 올리면 요건별로 확인할 수 있습니다."
     return None
