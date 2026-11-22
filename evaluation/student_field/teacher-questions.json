@@ -1,0 +1,611 @@
+[
+  {
+    "question": "수강계획에 쓸 건데 글로벌리더십과문화이해Ⅰ의 학수번호 알려줄래?",
+    "kind": "catalog",
+    "entities": [
+      "글로벌리더십과문화이해Ⅰ",
+      "GEA8828"
+    ],
+    "fields": [
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:025:offering"
+    ],
+    "reference": {
+      "course_code": "GEA8828"
+    },
+    "id": "FIELD-T-001",
+    "earlier_id": "T-001"
+  },
+  {
+    "question": "편성표 기준으로 GEA7500은(는) 정식 명칭가 어떻게 나오나요?",
+    "kind": "catalog",
+    "entities": [
+      "세계와한국",
+      "GEA7500"
+    ],
+    "fields": [
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:010:offering"
+    ],
+    "reference": {
+      "course_name": "세계와한국"
+    },
+    "id": "FIELD-T-002",
+    "earlier_id": "T-002"
+  },
+  {
+    "question": "옷으로보는한국사회와문화 관련해서 영문 성적표에 적힐 이름만 한 줄로 부탁해.",
+    "kind": "catalog",
+    "entities": [
+      "옷으로보는한국사회와문화",
+      "GEA8641"
+    ],
+    "fields": [
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:025:offering"
+    ],
+    "reference": {
+      "english_name": "Korean Society and Culture through Clothing"
+    },
+    "id": "FIELD-T-003",
+    "earlier_id": "T-003"
+  },
+  {
+    "question": "수강계획에 쓸 건데 씨네프로머시:영화로배우는글로벌공공외교의 이수구분 알려줄래?",
+    "kind": "catalog",
+    "entities": [
+      "씨네프로머시:영화로배우는글로벌공공외교",
+      "GEA8808"
+    ],
+    "fields": [
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:013:offering"
+    ],
+    "reference": {
+      "category": "균형교양"
+    },
+    "id": "FIELD-T-004",
+    "earlier_id": "T-004"
+  },
+  {
+    "question": "편성표 기준으로 중국의어제와오늘은(는) 영역 이름가 어떻게 나오나요?",
+    "kind": "catalog",
+    "entities": [
+      "중국의어제와오늘",
+      "GEA2008"
+    ],
+    "fields": [
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:015:offering"
+    ],
+    "reference": {
+      "area": "사회와문화"
+    },
+    "id": "FIELD-T-005",
+    "earlier_id": "T-005"
+  },
+  {
+    "question": "학점 계획을 짜고 있어요. 소프트웨어기초코딩와 케이팝댄스를 모두 이수하면 총 몇 학점인가요?",
+    "kind": "sum",
+    "entities": [
+      "소프트웨어기초코딩",
+      "GEA8516",
+      "케이팝댄스",
+      "GEA8556"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:009:offering"
+    ],
+    "reference": {
+      "sum": 3
+    },
+    "id": "FIELD-T-006",
+    "earlier_id": "T-067"
+  },
+  {
+    "question": "GEA7548 + GEA7558, 두 과목 더한 학점만 알려 줘.",
+    "kind": "sum",
+    "entities": [
+      "융합창작스튜디오",
+      "GEA7548",
+      "무역의이해",
+      "GEA7558"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:011:offering"
+    ],
+    "reference": {
+      "sum": 6
+    },
+    "id": "FIELD-T-007",
+    "earlier_id": "T-068"
+  },
+  {
+    "kind": "cap",
+    "question": "일반 컴공 교육과정인데 교양으로만 56학점을 채웠어요. 졸업에 들어가는 교양분과 넘치는 양을 알려 주세요.",
+    "reference": "42학점 인정, 14학점 초과. 초과분은 졸업잔여로 산입되지 않음.",
+    "sources": [
+      "CreditRecognitionCap"
+    ],
+    "id": "FIELD-T-008",
+    "earlier_id": "T-073"
+  },
+  {
+    "kind": "cap",
+    "question": "2026 컴공 학생이 교양 40학점을 마치면 인정 상한을 이미 넘긴 상태인가요?",
+    "reference": "아니오, 상한 42학점 이내. 초과 0.",
+    "sources": [
+      "CreditRecognitionCap"
+    ],
+    "id": "FIELD-T-009",
+    "earlier_id": "T-075"
+  },
+  {
+    "kind": "threshold",
+    "question": "2026 컴공 단일전공 학생이 전공을 68학점 채웠다면 최소 전공 요구량까지 몇 학점 비나요?",
+    "reference": "78 기준, 10학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ],
+    "id": "FIELD-T-010",
+    "earlier_id": "T-077"
+  },
+  {
+    "kind": "threshold",
+    "question": "단일전공 전공필수를 12학점 취득한 가상의 학생은 학점으로 얼마를 더 들어야 해요?",
+    "reference": "21학점까지 9학점 부족. 필수 과목 이수 여부는 별도.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ],
+    "id": "FIELD-T-011",
+    "earlier_id": "T-078"
+  },
+  {
+    "kind": "exemption",
+    "question": "공인영어성적이 TOEIC 721 하나예요. 2026년 대학영어 필수 이수 면제선을 충족해요?",
+    "reference": "TOEIC 700 기준을 충족한다.",
+    "sources": [
+      "Exemption:TOEIC 700"
+    ],
+    "id": "FIELD-T-012",
+    "earlier_id": "T-083"
+  },
+  {
+    "kind": "exemption",
+    "question": "TOEFL iBT 성적 76으로는 글로벌의사소통 면제 기준에서 몇 점 모자라나요?",
+    "reference": "79 기준으로 3점 부족.",
+    "sources": [
+      "Exemption:TOEFL"
+    ],
+    "id": "FIELD-T-013",
+    "earlier_id": "T-084"
+  },
+  {
+    "kind": "exception",
+    "question": "성인학습자 관련 학과는 26학점만 취득하면 되는 거랑 영역 최소도 그대로인 거랑 어떤 문구가 맞아요?",
+    "reference": "교양 최소 26학점, 영역별 최소 적용 제외.",
+    "sources": [
+      "RequirementException:교양 영역별",
+      "RequirementException:교양 최소 26"
+    ],
+    "id": "FIELD-T-014",
+    "earlier_id": "T-090"
+  },
+  {
+    "kind": "history",
+    "question": "2013 교육과정 표에 있는 전공필수랑 교양 소급 학점을 각각 알려주세요.",
+    "reference": "전공필수 21학점, 교양 26학점.",
+    "sources": [
+      "TransitionClause:2002~2010"
+    ],
+    "id": "FIELD-T-015",
+    "earlier_id": "T-091"
+  },
+  {
+    "kind": "history",
+    "question": "2004학년도 컴공 적용자 전선, 전필, 교양 요건을 경과표 순서와 달리 적어줘.",
+    "reference": "전선 48, 전필 15, 교양 26학점.",
+    "sources": [
+      "TransitionClause:2002~2010"
+    ],
+    "id": "FIELD-T-016",
+    "earlier_id": "T-092"
+  },
+  {
+    "kind": "track",
+    "question": "단일전공의 심화전공과 최소전공 전공선택 학점 차이가 얼마예요?",
+    "reference": "33-24=9학점.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ],
+    "id": "FIELD-T-017",
+    "earlier_id": "T-098"
+  },
+  {
+    "kind": "concept",
+    "question": "학과 교육목표의 첫째 항목과 둘째 항목 중에 미래지향적인 정보 기술인 양성을 말하는 건 몇 번이야?",
+    "reference": "첫째(1번) 항목.",
+    "sources": [
+      "EducationalGoal:학과 교육목표 1",
+      "EducationalGoal:학과 교육목표 2"
+    ],
+    "id": "FIELD-T-018",
+    "earlier_id": "T-099"
+  },
+  {
+    "kind": "concept",
+    "question": "전공능력 문제해결이랑 팀워크는 정의에서 어떤 점이 달라요?",
+    "reference": "전공지식을 이용한 체계적인 문제해결, 팀워크를 통해 다양한 구성원 능력을 최대한 살리는 능력.",
+    "sources": [
+      "MajorAbilityDefinition:문제해결 능력",
+      "MajorAbilityDefinition:팀워크 능력"
+    ],
+    "id": "FIELD-T-019",
+    "earlier_id": "T-100"
+  },
+  {
+    "kind": "ta",
+    "question": "단일전공 학생이 졸업 잔여를 채울 때 전공 필수에 이미 산입한 과목 학점을 두 번 기재해도 되나요? 남은 건 어느 종류로 적어야 해요?",
+    "reference": "중복 계산 불가. 졸업 잔여는 자유선택 교과목.",
+    "sources": [
+      "TA-02-04",
+      "TA-02-05"
+    ],
+    "id": "FIELD-T-020",
+    "earlier_id": "T-101"
+  },
+  {
+    "kind": "ta",
+    "question": "2026 컴공에서 대체교과목과 동일교과목은 폐지과목 확인할 때 어떤 부분을 조회해야 하나요?",
+    "reference": "대체교과목 조회와 동일교과목 지정 여부를 확인.",
+    "sources": [
+      "TA-08-03"
+    ],
+    "id": "FIELD-T-021",
+    "earlier_id": "T-103"
+  },
+  {
+    "kind": "advice",
+    "question": "일반 학생이 130학점만 전부 교양으로 채우면 전공을 전혀 안 들어도 단일전공 졸업 가능할까요?",
+    "reference": "불가. 전공 78 및 지정 요건, 일반 교양 인정 상한 42.",
+    "sources": [
+      "CurriculumTrack:단일전공",
+      "CreditRecognitionCap"
+    ],
+    "id": "FIELD-T-022",
+    "earlier_id": "T-105"
+  },
+  {
+    "kind": "advice",
+    "question": "단일전공 학생이 교양 34와 전공 78을 모두 채웠더라도 졸업 총량이 126이라면 총량상 몇 학점 더 있어야 할까?",
+    "reference": "총량 130까지 4학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ],
+    "id": "FIELD-T-023",
+    "earlier_id": "T-106"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8669의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "reference": {
+      "course_name": "야구",
+      "credits": 1
+    },
+    "id": "FIELD-T-024"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8818의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:007:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "reference": {
+      "area": "소양교육",
+      "related_department": "교양교육원 (사림아너스)"
+    },
+    "id": "FIELD-T-025"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8637의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "reference": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    },
+    "id": "FIELD-T-026"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA3069의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:004:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "reference": {
+      "competency": "실용적융복합",
+      "category": "균형교양"
+    },
+    "id": "FIELD-T-027"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8643의 영문명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:010:offering"
+    ],
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "reference": {
+      "english_name": "Soccer",
+      "credits": 1
+    },
+    "id": "FIELD-T-028"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA7542의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:003:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "reference": {
+      "course_name": "가족으로의특별한여행",
+      "credits": 3
+    },
+    "id": "FIELD-T-029"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA4020의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:007:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "reference": {
+      "area": "자연·과학·기술의이해",
+      "related_department": "생물학 화학융합"
+    },
+    "id": "FIELD-T-030"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8813의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:006:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "reference": {
+      "theory_hours": 2,
+      "practical_hours": 2
+    },
+    "id": "FIELD-T-031"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8601의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:011:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "reference": {
+      "competency": "실용적융복합",
+      "category": "균형교양"
+    },
+    "id": "FIELD-T-032"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA3043의 영문명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:015:offering"
+    ],
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "reference": {
+      "english_name": "Accounting in Modern Life",
+      "credits": 3
+    },
+    "id": "FIELD-T-033"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8562의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "reference": {
+      "course_name": "프로그래밍입문",
+      "credits": 3
+    },
+    "id": "FIELD-T-034"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8670의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "reference": {
+      "area": "자연·과학·기술의이해",
+      "related_department": "공학융합학부"
+    },
+    "id": "FIELD-T-035"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8641의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:025:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "reference": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    },
+    "id": "FIELD-T-036"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA5027의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:012:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "reference": {
+      "competency": "글로벌",
+      "category": "균형교양"
+    },
+    "id": "FIELD-T-037"
+  },
+  {
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8612의 영문명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering"
+    ],
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "reference": {
+      "english_name": "Experiments on General Chemistry 2",
+      "credits": 1
+    },
+    "id": "FIELD-T-038"
+  },
+  {
+    "kind": "sum",
+    "question": "다음 학기에 대학영어Ⅰ하고 한국영화인문학의이해를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:012:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:004:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "reference": {
+      "sum": 5
+    },
+    "id": "FIELD-T-039"
+  },
+  {
+    "kind": "sum",
+    "question": "다음 학기에 물리학실험1하고 현대한국생활의이해Ⅰ를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:014:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "reference": {
+      "sum": 4
+    },
+    "id": "FIELD-T-040"
+  },
+  {
+    "kind": "sum",
+    "question": "다음 학기에 대중문화기호읽기하고 한국사회와생활문화Ⅰ를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:023:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "reference": {
+      "sum": 6
+    },
+    "id": "FIELD-T-041"
+  },
+  {
+    "kind": "cap",
+    "question": "일반 컴공 학생인데 교양을 44학점 들었어요. 졸업에 인정되는 교양과 초과분을 설명해 주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "fields": [],
+    "reference": "42학점 인정, 2학점 초과.",
+    "id": "FIELD-T-042"
+  },
+  {
+    "kind": "cap",
+    "question": "일반 컴공 학생인데 교양을 47학점 들었어요. 졸업에 인정되는 교양과 초과분을 설명해 주세요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "fields": [],
+    "reference": "42학점 인정, 5학점 초과.",
+    "id": "FIELD-T-043"
+  }
+]

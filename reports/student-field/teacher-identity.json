@@ -1,0 +1,12 @@
+{
+  "url": "https://tokyo-discussing-circle-model.trycloudflare.com",
+  "observed_utc": "2026-11-22T12:43:24.052462+00:00",
+  "snapshot": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+  "identity": {
+    "service_mode": "PERSISTENT_SELECTED_PV76_PV2",
+    "answer_writer": "gemma4:12b-it-qat",
+    "model": "qwen3.8:27b-q4_K_M",
+    "graph": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+    "mode": "SEMANTIC_QUERY"
+  }
+}

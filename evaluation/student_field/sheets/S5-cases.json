@@ -1,0 +1,1270 @@
+[
+  {
+    "id": "S5-X001",
+    "file": "S5-X001.xlsx",
+    "title": "교양 34, 전공 78, 졸업잔여 18, 전체 충족.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "major": {
+        "earned": 78
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X002",
+    "file": "S5-X002.xlsx",
+    "title": "데이타통신 미이수. 전공필수 18/21, 인정 총학점 127/130. 두 학점 요건 모두 3학점 부족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18,
+        "missing": 3
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X003",
+    "file": "S5-X003.xlsx",
+    "title": "균형교양 12학점과 총 130학점. 디지털커뮤니케이션 영역 미이수로 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "디지털커뮤니케이션"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X004",
+    "file": "S5-X004.xlsx",
+    "title": "총 130학점, 졸업논문 누락으로 미충족. 다른 학점으로 해당 필수 과목을 대신할 수 없다.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X005",
+    "file": "S5-X005.xlsx",
+    "title": "전공필수 소프트웨어공학 및 공식 졸업잔여 3학점 부족. 총 6학점 부족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "remaining": {
+        "missing": 3
+      },
+      "major_required": {
+        "missing": 3
+      },
+      "total": {
+        "earned": 124
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X006",
+    "file": "S5-X006.xlsx",
+    "title": "교양 취득 46학점 중 42학점까지 인정, 총 135학점. 공식 졸업잔여는 15/18로 3학점 미충족. 교양 상한 초과분은 졸업잔여로 쓸 수 없다.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "remaining": {
+        "earned": 15,
+        "missing": 3,
+        "status": "미충족"
+      },
+      "total": {
+        "earned": 135
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X007",
+    "file": "S5-X007.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 34학점, 총 130학점. 보충까지 마쳐 충족.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X008",
+    "file": "S5-X008.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 32학점, 총 128학점. 교양과 총학점이 각각 2학점 부족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 32
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "total": {
+        "earned": 128
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X009",
+    "file": "S5-X009.xlsx",
+    "title": "일부 과목 목록만 제출. 현재 확인되는 전공 9학점, 최종 판정 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 9
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X010",
+    "file": "S5-X010.xlsx",
+    "title": "확정된 130학점. 외부 교류수업 10는 공식 인정구분을 확인할 때까지 추가 산입할 수 없다. 전체 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": "확인"
+  },
+  {
+    "id": "S5-X011",
+    "file": "S5-X011.xlsx",
+    "title": "통과 기록 둘의 최종 인정 행이 불분명. 컴퓨터구조 중복 산입 불가. 최종 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": "최종 인정"
+  },
+  {
+    "id": "S5-X012",
+    "file": "S5-X012.xlsx",
+    "title": "전공선택으로 총량 130학점을 채웠지만 컴퓨터구조 필수 미이수. 최종 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18
+      },
+      "required_courses": {
+        "missing_items": [
+          "컴퓨터구조"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X013",
+    "file": "S5-X013.xlsx",
+    "title": "컴공 전공 45, 교양 34, 잔여 51, 총 130. 다른 전공 자체 기준 자료가 추가로 필요해 종합 판정은 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "복수전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 45
+      },
+      "other_program": {
+        "status": "확인 필요"
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X014",
+    "file": "S5-X014.xlsx",
+    "title": "총 130학점. 졸업논문와 균형교양 디지털커뮤니케이션 영역이 각각 누락돼 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced_areas": {
+        "missing_items": [
+          "디지털커뮤니케이션"
+        ]
+      },
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X015",
+    "file": "S5-X015.xlsx",
+    "title": "총 130학점. 인문사회계열용 AI 과목으로 컴공 AI융합기초 필수 영역을 충족할 수 없어 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "foundation_areas": {
+        "missing_items": [
+          "AI융합기초"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X016",
+    "file": "S5-X016.xlsx",
+    "title": "교양 34, 전공 78, 졸업잔여 18, 전체 충족. 인정 전공필수는 21학점.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "major": {
+        "earned": 78
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X017",
+    "file": "S5-X017.xlsx",
+    "title": "데이타통신 미이수. 전공필수 18/21, 인정 총학점 127/130. 두 학점 요건 모두 3학점 부족. 인정 전공필수는 18학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X018",
+    "file": "S5-X018.xlsx",
+    "title": "균형교양 12학점과 총 130학점. 사회와문화 영역 미이수로 미충족. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "사회와문화"
+        ]
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X019",
+    "file": "S5-X019.xlsx",
+    "title": "총 130학점, 심층상담 누락으로 미충족. 다른 학점으로 해당 필수 과목을 대신할 수 없다. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X020",
+    "file": "S5-X020.xlsx",
+    "title": "전공필수 운영체제 및 공식 졸업잔여 3학점 부족. 총 6학점 부족. 인정 전공필수는 18학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "remaining": {
+        "missing": 3
+      },
+      "major_required": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 124
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X021",
+    "file": "S5-X021.xlsx",
+    "title": "교양 취득 46학점 중 42학점까지 인정, 총 135학점. 공식 졸업잔여는 15/18로 3학점 미충족. 교양 상한 초과분은 졸업잔여로 쓸 수 없다. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "remaining": {
+        "earned": 15,
+        "missing": 3,
+        "status": "미충족"
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 135
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X022",
+    "file": "S5-X022.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 34학점, 총 130학점. 보충까지 마쳐 충족. 인정 전공필수는 21학점.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X023",
+    "file": "S5-X023.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 32학점, 총 128학점. 교양과 총학점이 각각 2학점 부족. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 32
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 128
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X024",
+    "file": "S5-X024.xlsx",
+    "title": "일부 과목 목록만 제출. 현재 확인되는 전공 12학점, 최종 판정 확인 필요. 인정 전공필수는 0학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 12
+      },
+      "major_required": {
+        "earned": 0
+      },
+      "total": {
+        "earned": 12
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X025",
+    "file": "S5-X025.xlsx",
+    "title": "확정된 130학점. 외부 교류수업 25는 공식 인정구분을 확인할 때까지 추가 산입할 수 없다. 전체 확인 필요. 인정 전공필수는 21학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": "확인"
+  },
+  {
+    "id": "S5-X026",
+    "file": "S5-X026.xlsx",
+    "title": "통과 기록 둘의 최종 인정 행이 불분명. 데이타통신 중복 산입 불가. 최종 확인 필요. 인정 전공필수는 18학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": "최종 인정"
+  },
+  {
+    "id": "S5-X027",
+    "file": "S5-X027.xlsx",
+    "title": "전공선택으로 총량 130학점을 채웠지만 데이타베이스개론 필수 미이수. 최종 미충족. 인정 전공필수는 18학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18
+      },
+      "required_courses": {
+        "missing_items": [
+          "데이타베이스개론"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X028",
+    "file": "S5-X028.xlsx",
+    "title": "컴공 전공 45, 교양 34, 잔여 51, 총 130. 다른 전공 자체 기준 자료가 추가로 필요해 종합 판정은 확인 필요. 인정 전공필수는 21학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "연계전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 45
+      },
+      "other_program": {
+        "status": "확인 필요"
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X029",
+    "file": "S5-X029.xlsx",
+    "title": "총 130학점. 심층상담와 균형교양 사회와문화 영역이 각각 누락돼 미충족. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced_areas": {
+        "missing_items": [
+          "사회와문화"
+        ]
+      },
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X030",
+    "file": "S5-X030.xlsx",
+    "title": "총 130학점. 인문사회계열용 AI 과목으로 컴공 AI융합기초 필수 영역을 충족할 수 없어 미충족. 인정 전공필수는 21학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "foundation_areas": {
+        "missing_items": [
+          "AI융합기초"
+        ]
+      },
+      "major_required": {
+        "earned": 21
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X031",
+    "file": "S5-X031.xlsx",
+    "title": "교양 34, 전공 78, 졸업잔여 18, 전체 충족. 기초교양 인정 9학점.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "major": {
+        "earned": 78
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X032",
+    "file": "S5-X032.xlsx",
+    "title": "컴퓨터구조 미이수. 전공필수 18/21, 인정 총학점 127/130. 두 학점 요건 모두 3학점 부족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18,
+        "missing": 3
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X033",
+    "file": "S5-X033.xlsx",
+    "title": "균형교양 12학점과 총 130학점. 인문예술 영역 미이수로 미충족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "인문예술"
+        ]
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X034",
+    "file": "S5-X034.xlsx",
+    "title": "총 130학점, 졸업논문 누락으로 미충족. 다른 학점으로 해당 필수 과목을 대신할 수 없다. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X035",
+    "file": "S5-X035.xlsx",
+    "title": "전공필수 고급자료구조 및 공식 졸업잔여 3학점 부족. 총 6학점 부족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "remaining": {
+        "missing": 3
+      },
+      "major_required": {
+        "missing": 3
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 124
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X036",
+    "file": "S5-X036.xlsx",
+    "title": "교양 취득 46학점 중 42학점까지 인정, 총 135학점. 공식 졸업잔여는 15/18로 3학점 미충족. 교양 상한 초과분은 졸업잔여로 쓸 수 없다. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "remaining": {
+        "earned": 15,
+        "missing": 3,
+        "status": "미충족"
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 135
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X037",
+    "file": "S5-X037.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 34학점, 총 130학점. 보충까지 마쳐 충족. 기초교양 인정 7학점.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "foundation": {
+        "earned": 7
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X038",
+    "file": "S5-X038.xlsx",
+    "title": "대학영어 면제. 실제 인정 교양 32학점, 총 128학점. 교양과 총학점이 각각 2학점 부족. 기초교양 인정 7학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 32
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "foundation": {
+        "earned": 7
+      },
+      "total": {
+        "earned": 128
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X039",
+    "file": "S5-X039.xlsx",
+    "title": "일부 과목 목록만 제출. 현재 확인되는 전공 15학점, 최종 판정 확인 필요. 기초교양 인정 0학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 15
+      },
+      "foundation": {
+        "earned": 0
+      },
+      "total": {
+        "earned": 15
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X040",
+    "file": "S5-X040.xlsx",
+    "title": "확정된 130학점. 외부 교류수업 40는 공식 인정구분을 확인할 때까지 추가 산입할 수 없다. 전체 확인 필요. 기초교양 인정 9학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": "확인"
+  },
+  {
+    "id": "S5-X041",
+    "file": "S5-X041.xlsx",
+    "title": "통과 기록 둘의 최종 인정 행이 불분명. 컴퓨터구조 중복 산입 불가. 최종 확인 필요. 기초교양 인정 9학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": "최종 인정"
+  },
+  {
+    "id": "S5-X042",
+    "file": "S5-X042.xlsx",
+    "title": "전공선택으로 총량 130학점을 채웠지만 데이타통신 필수 미이수. 최종 미충족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18
+      },
+      "required_courses": {
+        "missing_items": [
+          "데이타통신"
+        ]
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X043",
+    "file": "S5-X043.xlsx",
+    "title": "컴공 전공 45, 교양 34, 잔여 51, 총 130. 다른 전공 자체 기준 자료가 추가로 필요해 종합 판정은 확인 필요. 기초교양 인정 9학점.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "융합전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 45
+      },
+      "other_program": {
+        "status": "확인 필요"
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X044",
+    "file": "S5-X044.xlsx",
+    "title": "총 130학점. 심층상담와 균형교양 인문예술 영역이 각각 누락돼 미충족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced_areas": {
+        "missing_items": [
+          "인문예술"
+        ]
+      },
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "S5-X045",
+    "file": "S5-X045.xlsx",
+    "title": "총 130학점. 인문사회계열용 AI 과목으로 컴공 AI융합기초 필수 영역을 충족할 수 없어 미충족. 기초교양 인정 9학점.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "foundation_areas": {
+        "missing_items": [
+          "AI융합기초"
+        ]
+      },
+      "foundation": {
+        "earned": 9
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  }
+]

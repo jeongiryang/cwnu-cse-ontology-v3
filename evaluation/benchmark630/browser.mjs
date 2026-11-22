@@ -19,7 +19,8 @@ const expectedModels={
 if(!Object.hasOwn(expectedModels,model)||!base||!out||!["single","panel","probe"].includes(mode))throw Error("Use control|hybrid|roles URL output.jsonl single|panel|probe");
 const raw=fs.readFileSync(process.env.BENCH_CASES || path.join(dir,"cases.json"));
 const cases=JSON.parse(raw), idMap=new Map(cases.map(x=>[x.id,x]));
-const sheets=Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir,"sheets","cases.json"))).map(x=>[x.id,x]));
+const fixturePath=process.env.BENCH_FIXTURES || path.join(dir,"sheets","cases.json");
+const sheets=Object.fromEntries(JSON.parse(fs.readFileSync(fixturePath)).map(x=>[x.id,x]));
 const params=process.env.BENCH_CASES?{order:cases.map(x=>x.id),panel:[]}:JSON.parse(fs.readFileSync(path.join(dir,"protocol.json")));
 const hash=crypto.createHash("sha256").update(raw).digest("hex");
 const modelIds=(await (await fetch(base+"/api/health")).json()).models;
@@ -119,7 +120,7 @@ async function attempt(item,key) {
         if(["english_exempt","international","complete"].includes(k))await input.setChecked(v==="true");
         else if(k==="year")await input.fill(v); else await input.selectOption(v);
       }
-      await page.locator("input[type=file]").setInputFiles(path.resolve(dir,"sheets",f.file));
+      await page.locator("input[type=file]").setInputFiles(path.resolve(path.dirname(fixturePath),f.file));
       await page.locator("#runAudit").click();
       await page.waitForFunction(()=>!document.querySelector("#runAudit").disabled);
       const response=await page.evaluate(async()=>({actual:await window.bench.audit,ms:window.bench.uploadDone,visible:document.querySelector("#auditResult").innerText}));
