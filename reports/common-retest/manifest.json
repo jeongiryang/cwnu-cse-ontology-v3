@@ -1,0 +1,748 @@
+{
+  "baseline-630": {
+    "file": "baseline-630.jsonl",
+    "sha256": "5c35eb0347da0ea656ee3024d3a1e9d1875301adfd1a1f71522c8a0132f16bec",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "start": "2026-11-22T10:18:35.523Z",
+    "n": 630,
+    "grades": {
+      "P": 594,
+      "S": 27,
+      "F": 9
+    },
+    "accuracy": 0.9428571428571428,
+    "first": [
+      0.05874999976158142,
+      6.087339999938011
+    ],
+    "done": [
+      0.0605,
+      7.299709999990464
+    ],
+    "wire_ok": 630,
+    "streamed": 426
+  },
+  "baseline-common": {
+    "file": "baseline-common.jsonl",
+    "sha256": "4cc96ddd386a2a6d6ba7eeeaed37291a9ec4e3bb36757ff4542cefcd92c70909",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "start": "2026-11-22T10:35:00.685Z",
+    "n": 40,
+    "grades": {
+      "P": 31,
+      "F": 4,
+      "S": 5
+    },
+    "accuracy": 0.775,
+    "first": [
+      0.05815000009536743,
+      5.237745000195503
+    ],
+    "done": [
+      0.060450000047683715,
+      5.755414999818803
+    ],
+    "wire_ok": 40,
+    "streamed": 33
+  },
+  "baseline-fresh": {
+    "file": "baseline-fresh.jsonl",
+    "sha256": "8ea707f2c5adc0e1f085ada323df7f16c94607329f5a6ef3ddf1074a2900b4af",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "7a89bcdb3fcd81ee2fd9fb66dff785bee0875e40010276446b6037cafeda3561",
+    "start": "2026-11-22T10:36:26.009Z",
+    "n": 40,
+    "grades": {
+      "F": 4,
+      "S": 3,
+      "P": 33
+    },
+    "accuracy": 0.825,
+    "first": [
+      0.05840000009536743,
+      5.678374999904633
+    ],
+    "done": [
+      0.060700000047683715,
+      5.992659999632836
+    ],
+    "wire_ok": 40,
+    "streamed": 31
+  },
+  "baseline-independent": {
+    "file": "baseline-independent.jsonl",
+    "sha256": "f50c6bde3874e183db480cf5a7f9b18026199aed667f5439efd238dba999dd6c",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "9c047bc9f84215dad88ad672528a96d471aabaa031e453a5f52348945f979f87",
+    "start": "2026-11-22T10:37:16.560Z",
+    "n": 500,
+    "grades": {
+      "P": 443,
+      "F": 40,
+      "S": 17
+    },
+    "accuracy": 0.886,
+    "first": [
+      0.060450000047683715,
+      5.729079999804497
+    ],
+    "done": [
+      0.06240000009536743,
+      6.289195000004769
+    ],
+    "wire_ok": 500,
+    "streamed": 389
+  },
+  "candidate-630": {
+    "file": "candidate-630.jsonl",
+    "sha256": "ad11cc0c70c52aea2a9036b0baafe5529a592208e75a12347276f86f7a9b7029",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "e2553bb44f302065175697c65c8fb9c0ca6618ee",
+    "product": "77f3fdc",
+    "curriculum_tree": "80caaf05858e951d3d0f99d792f4bb1ade4712f0",
+    "case_hash": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "start": "2026-11-22T10:56:04.705Z",
+    "n": 630,
+    "grades": {
+      "P": 592,
+      "S": 28,
+      "F": 10
+    },
+    "accuracy": 0.9396825396825397,
+    "first": [
+      0.060300000190734865,
+      6.87155499985218
+    ],
+    "done": [
+      0.062100000381469726,
+      8.598469999885559
+    ],
+    "wire_ok": 630,
+    "streamed": 426
+  },
+  "candidate-common": {
+    "file": "candidate-common.jsonl",
+    "sha256": "7b7880df26933c7e1355d44555933caf890887648c60e1b969d7032f89b6d536",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "f9172944f9def48f02a4d63e04b9ad21f415494b",
+    "product": "77f3fdc",
+    "curriculum_tree": "80caaf05858e951d3d0f99d792f4bb1ade4712f0",
+    "case_hash": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "start": "2026-11-22T10:34:32.308Z",
+    "n": 40,
+    "grades": {
+      "P": 37,
+      "S": 3
+    },
+    "accuracy": 0.925,
+    "first": [
+      0.05815000009536743,
+      0.37069500026702884
+    ],
+    "done": [
+      0.059849999904632564,
+      0.39921999990940094
+    ],
+    "wire_ok": 40,
+    "streamed": 37
+  },
+  "candidate-fresh": {
+    "file": "candidate-fresh.jsonl",
+    "sha256": "d7664d2a4c0837ca779cc956efc0a5c80dd0d13861a7f0a3e1e4e7c8be7de8ca",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "f9172944f9def48f02a4d63e04b9ad21f415494b",
+    "product": "77f3fdc",
+    "curriculum_tree": "80caaf05858e951d3d0f99d792f4bb1ade4712f0",
+    "case_hash": "7a89bcdb3fcd81ee2fd9fb66dff785bee0875e40010276446b6037cafeda3561",
+    "start": "2026-11-22T10:35:39.604Z",
+    "n": 40,
+    "grades": {
+      "P": 36,
+      "F": 2,
+      "S": 2
+    },
+    "accuracy": 0.9,
+    "first": [
+      0.060049999713897705,
+      5.221075000095367
+    ],
+    "done": [
+      0.06239999985694885,
+      5.532020000076294
+    ],
+    "wire_ok": 40,
+    "streamed": 32
+  },
+  "candidate-independent": {
+    "file": "candidate-independent.jsonl",
+    "sha256": "9bf50e4496b11e446b5f883885b77aba38146dad2fc1c05bd251d6cdc961c37d",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "e2553bb44f302065175697c65c8fb9c0ca6618ee",
+    "product": "77f3fdc",
+    "curriculum_tree": "80caaf05858e951d3d0f99d792f4bb1ade4712f0",
+    "case_hash": "9c047bc9f84215dad88ad672528a96d471aabaa031e453a5f52348945f979f87",
+    "start": "2026-11-22T10:46:36.241Z",
+    "n": 500,
+    "grades": {
+      "P": 453,
+      "F": 30,
+      "S": 17
+    },
+    "accuracy": 0.906,
+    "first": [
+      0.05975,
+      6.602710000181198
+    ],
+    "done": [
+      0.061599999904632566,
+      7.190935000181198
+    ],
+    "wire_ok": 500,
+    "streamed": 392
+  },
+  "final-630": {
+    "file": "final-630.jsonl",
+    "sha256": "d2db27bf4c424e3280bd8a9f12e9882be14c8c1b34d6a1bca53e5e48f8c7a361",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "4e807aa6309c1a8d59e95b358fb0c20445b9b36b",
+    "product": "3e2525d",
+    "curriculum_tree": "038e04bb00c1c7b737a58e33b7336f256d595856",
+    "case_hash": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "start": "2026-11-22T11:25:58.911Z",
+    "n": 630,
+    "grades": {
+      "P": 630
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.04929999995231628,
+      5.990030000138283
+    ],
+    "done": [
+      0.05079999995231628,
+      6.968954999852181
+    ],
+    "wire_ok": 630,
+    "streamed": 428
+  },
+  "final-common": {
+    "file": "final-common.jsonl",
+    "sha256": "72c7b27a1c98c4c38d89c20981a807cfacba4eec985241a1a9e137445e6c71c4",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "3e2525dbe1766f4aa5313d9338ca3d2cba11cc23",
+    "product": "3e2525d",
+    "curriculum_tree": "038e04bb00c1c7b737a58e33b7336f256d595856",
+    "case_hash": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "start": "2026-11-22T11:20:54.533Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.0295,
+      0.4550500001907348
+    ],
+    "done": [
+      0.03130000019073487,
+      0.4819150001049042
+    ],
+    "wire_ok": 40,
+    "streamed": 37
+  },
+  "final-fresh": {
+    "file": "final-fresh.jsonl",
+    "sha256": "409cef277153bf9120ab69e0126dfe002813bc5faab41848c3a69747762161fa",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "4e807aa6309c1a8d59e95b358fb0c20445b9b36b",
+    "product": "3e2525d",
+    "curriculum_tree": "038e04bb00c1c7b737a58e33b7336f256d595856",
+    "case_hash": "7a89bcdb3fcd81ee2fd9fb66dff785bee0875e40010276446b6037cafeda3561",
+    "start": "2026-11-22T11:36:24.460Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.05340000009536743,
+      0.16973499982357027
+    ],
+    "done": [
+      0.055,
+      0.1850649997234344
+    ],
+    "wire_ok": 40,
+    "streamed": 32
+  },
+  "final-independent": {
+    "file": "final-independent.jsonl",
+    "sha256": "cec12277b1e98fd82a9abd86c99e9b7122752b1d288b29b6d2c01735c67b6017",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "3e2525dbe1766f4aa5313d9338ca3d2cba11cc23",
+    "product": "3e2525d",
+    "curriculum_tree": "038e04bb00c1c7b737a58e33b7336f256d595856",
+    "case_hash": "9c047bc9f84215dad88ad672528a96d471aabaa031e453a5f52348945f979f87",
+    "start": "2026-11-22T11:21:26.028Z",
+    "n": 500,
+    "grades": {
+      "P": 499,
+      "S": 1
+    },
+    "accuracy": 0.998,
+    "first": [
+      0.05530000019073486,
+      0.10351500000953674
+    ],
+    "done": [
+      0.05684999990463257,
+      0.10521500027179717
+    ],
+    "wire_ok": 500,
+    "streamed": 390
+  },
+  "final-sealed": {
+    "file": "final-sealed.jsonl",
+    "sha256": "33f73aa67698b7c088a107e097d38947f6d0275352406b81e8638e7e38d09c53",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "4e807aa6309c1a8d59e95b358fb0c20445b9b36b",
+    "product": "3e2525d",
+    "curriculum_tree": "038e04bb00c1c7b737a58e33b7336f256d595856",
+    "case_hash": "45987be11b69da34be83d7b605d068b68b820f0073f048914b1c2e7a7a859160",
+    "start": "2026-11-22T11:36:41.824Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.05715000009536743,
+      2.6535700000047684
+    ],
+    "done": [
+      0.05849999976158142,
+      3.934000000095368
+    ],
+    "wire_ok": 40,
+    "streamed": 30
+  },
+  "baseline-sealed": {
+    "file": "baseline-sealed.jsonl",
+    "sha256": "e037041b841cf70c333e3bd175616a11e51dea4d0384f5f413ff1eddd2995fdb",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "45987be11b69da34be83d7b605d068b68b820f0073f048914b1c2e7a7a859160",
+    "start": "2026-11-22T11:37:15.709Z",
+    "n": 40,
+    "grades": {
+      "P": 37,
+      "S": 3
+    },
+    "accuracy": 0.925,
+    "first": [
+      0.06029999995231629,
+      5.26979000017643
+    ],
+    "done": [
+      0.061849999904632566,
+      5.5814049999952315
+    ],
+    "wire_ok": 40,
+    "streamed": 31
+  },
+  "release-630": {
+    "file": "release-630.jsonl",
+    "sha256": "4a2ada864af444f6e708f2d27413c0b381eb16313b9dcf39ea8b7020220b7d29",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "7408ded96d75c9eef8f07edf2bea5f200f708e33",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "start": "2026-11-22T11:48:07.136Z",
+    "n": 630,
+    "grades": {
+      "P": 630
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.04925,
+      5.814940000009537
+    ],
+    "done": [
+      0.05095000004768371,
+      6.154680000138282
+    ],
+    "wire_ok": 630,
+    "streamed": 428
+  },
+  "release-common": {
+    "file": "release-common.jsonl",
+    "sha256": "ae1e27847468dabf292dc95bb5676749d94323418516cb5626af403d76d560fa",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "4205c43a595eb18500bbcefc15842ca377de993c",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "start": "2026-11-22T11:43:13.716Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.02684999990463257,
+      0.39770000009536743
+    ],
+    "done": [
+      0.028799999952316285,
+      0.4261350002765656
+    ],
+    "wire_ok": 40,
+    "streamed": 37
+  },
+  "release-fresh": {
+    "file": "release-fresh.jsonl",
+    "sha256": "cb5f2d7b3cc5d5b64f6dc2aedf7e1fcc502834338defd8baf5cfd95ccaba53a7",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "7408ded96d75c9eef8f07edf2bea5f200f708e33",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "7a89bcdb3fcd81ee2fd9fb66dff785bee0875e40010276446b6037cafeda3561",
+    "start": "2026-11-22T11:57:38.392Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.05384999990463257,
+      0.20459500000476838
+    ],
+    "done": [
+      0.0555,
+      0.22013499963283537
+    ],
+    "wire_ok": 40,
+    "streamed": 32
+  },
+  "release-independent": {
+    "file": "release-independent.jsonl",
+    "sha256": "218af8a64fb2e5dec9bc261dc6bc747478e636f171e68023cefcc233c853b9c7",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "4205c43a595eb18500bbcefc15842ca377de993c",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "9c047bc9f84215dad88ad672528a96d471aabaa031e453a5f52348945f979f87",
+    "start": "2026-11-22T11:43:41.958Z",
+    "n": 500,
+    "grades": {
+      "P": 499,
+      "S": 1
+    },
+    "accuracy": 0.998,
+    "first": [
+      0.0555,
+      0.10057999999523164
+    ],
+    "done": [
+      0.05710000014305115,
+      0.10217499990463257
+    ],
+    "wire_ok": 500,
+    "streamed": 390
+  },
+  "release-sealed": {
+    "file": "release-sealed.jsonl",
+    "sha256": "5bfd80897abc7353febc0628085a5c376fd7826d0e80ff016f85c3cdf1792a03",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "7408ded96d75c9eef8f07edf2bea5f200f708e33",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "45987be11b69da34be83d7b605d068b68b820f0073f048914b1c2e7a7a859160",
+    "start": "2026-11-22T11:57:56.247Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.057299999952316286,
+      2.663115000104904
+    ],
+    "done": [
+      0.05879999995231629,
+      3.9256050000905987
+    ],
+    "wire_ok": 40,
+    "streamed": 30
+  },
+  "release-confirmation": {
+    "file": "release-confirmation.jsonl",
+    "sha256": "ed22846899564f8442b3df5332b01d84ce9a1a1bfe8d0fba1af00c4f0719cb7a",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "7408ded96d75c9eef8f07edf2bea5f200f708e33",
+    "product": "4205c43",
+    "curriculum_tree": "be6e5d23d4ffb162e125fc36014f649fe1303dc1",
+    "case_hash": "b7792092cfcad9539742e66a8198a32ab8d38e45a56fab5fb269fa60e1d102b5",
+    "start": "2026-11-22T11:58:45.911Z",
+    "n": 16,
+    "grades": {
+      "S": 3,
+      "P": 13
+    },
+    "accuracy": 0.8125,
+    "first": [
+      0.050899999856948853,
+      0.06822500002384187
+    ],
+    "done": [
+      0.05304999995231628,
+      0.07015000009536744
+    ],
+    "wire_ok": 16,
+    "streamed": 16
+  },
+  "baseline-confirmation": {
+    "file": "baseline-confirmation.jsonl",
+    "sha256": "be213fc323533970f836a9781c0510c15dc11aa47593368698f091cfeb746145",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "b7792092cfcad9539742e66a8198a32ab8d38e45a56fab5fb269fa60e1d102b5",
+    "start": "2026-11-22T11:58:29.647Z",
+    "n": 16,
+    "grades": {
+      "S": 3,
+      "P": 13
+    },
+    "accuracy": 0.8125,
+    "first": [
+      0.06260000014305114,
+      5.080924999952316
+    ],
+    "done": [
+      0.06465000033378601,
+      5.3914500000476835
+    ],
+    "wire_ok": 16,
+    "streamed": 16
+  },
+  "verified-630": {
+    "file": "verified-630.jsonl",
+    "sha256": "7dea3c984116b11f642ca1eea1dbce72e69a257bd733bdd690905b679a212236",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "68462f1b4229b487bb7420e16708ec700da2273f",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+    "start": "2026-11-22T12:05:30.341Z",
+    "n": 630,
+    "grades": {
+      "P": 630
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.044700000047683715,
+      6.187059999966622
+    ],
+    "done": [
+      0.04610000014305115,
+      7.000329999852181
+    ],
+    "wire_ok": 630,
+    "streamed": 427
+  },
+  "verified-common": {
+    "file": "verified-common.jsonl",
+    "sha256": "814045dcb7a60d370dbd48de1057579b88556a55099b95f0bab943baa7942152",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "6316a877f5dd1823e7947ce027389d18496a7275",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020",
+    "start": "2026-11-22T12:00:50.197Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.029450000047683715,
+      0.37594000000953676
+    ],
+    "done": [
+      0.03129999995231628,
+      0.4045900000095367
+    ],
+    "wire_ok": 40,
+    "streamed": 37
+  },
+  "verified-fresh": {
+    "file": "verified-fresh.jsonl",
+    "sha256": "a96acc5665d19ef71bde089780f850adf79af391aba1e872b8704fda7c2158c7",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "68462f1b4229b487bb7420e16708ec700da2273f",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "7a89bcdb3fcd81ee2fd9fb66dff785bee0875e40010276446b6037cafeda3561",
+    "start": "2026-11-22T12:15:29.498Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.05409999990463257,
+      0.19794499990940093
+    ],
+    "done": [
+      0.055699999809265134,
+      0.2133600000858307
+    ],
+    "wire_ok": 40,
+    "streamed": 32
+  },
+  "verified-independent": {
+    "file": "verified-independent.jsonl",
+    "sha256": "d5c88aefa6a16a1ebbf27badecbbd9a4b032bbaa152454901745eaf99e7a4546",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "6316a877f5dd1823e7947ce027389d18496a7275",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "9c047bc9f84215dad88ad672528a96d471aabaa031e453a5f52348945f979f87",
+    "start": "2026-11-22T12:01:18.469Z",
+    "n": 500,
+    "grades": {
+      "P": 500
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.056049999952316285,
+      0.09780999991893768
+    ],
+    "done": [
+      0.057749999999999996,
+      0.09932499990463256
+    ],
+    "wire_ok": 500,
+    "streamed": 390
+  },
+  "verified-sealed": {
+    "file": "verified-sealed.jsonl",
+    "sha256": "dc4ba8dc4016945b7224f0bed3aed0fc69f6f766a809845e56b3fc430b37e332",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "68462f1b4229b487bb7420e16708ec700da2273f",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "45987be11b69da34be83d7b605d068b68b820f0073f048914b1c2e7a7a859160",
+    "start": "2026-11-22T12:15:47.021Z",
+    "n": 40,
+    "grades": {
+      "P": 40
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.05444999980926514,
+      3.6607149997234347
+    ],
+    "done": [
+      0.05595000004768372,
+      4.205065000104904
+    ],
+    "wire_ok": 40,
+    "streamed": 30
+  },
+  "verified-confirmation": {
+    "file": "verified-confirmation.jsonl",
+    "sha256": "961e86ca7b048de42ace6dc2a77320ef97d5adc3467cc1d928fdda210e079d11",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "68462f1b4229b487bb7420e16708ec700da2273f",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "b7792092cfcad9539742e66a8198a32ab8d38e45a56fab5fb269fa60e1d102b5",
+    "start": "2026-11-22T12:16:25.406Z",
+    "n": 16,
+    "grades": {
+      "P": 16
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.052,
+      0.06942500007152556
+    ],
+    "done": [
+      0.054,
+      0.07159999978542328
+    ],
+    "wire_ok": 16,
+    "streamed": 16
+  },
+  "verified-unseen": {
+    "file": "verified-unseen.jsonl",
+    "sha256": "9ace918d6be1eee88e75510d4bb6186e47bea5eebc6a093b7b66d32d83d1d22e",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "68462f1b4229b487bb7420e16708ec700da2273f",
+    "product": "6316a87",
+    "curriculum_tree": "f33a3b120833012075ea2736c95407afdf11c73b",
+    "case_hash": "96fca5eb4a107f88c48181cd28875b7389ea3f63aaa48b5ad4b792abb9f363f0",
+    "start": "2026-11-22T12:17:00.443Z",
+    "n": 12,
+    "grades": {
+      "P": 12
+    },
+    "accuracy": 1.0,
+    "first": [
+      0.055650000095367434,
+      0.41819499979019165
+    ],
+    "done": [
+      0.05715000009536743,
+      2.66432999985218
+    ],
+    "wire_ok": 12,
+    "streamed": 10
+  },
+  "baseline-unseen": {
+    "file": "baseline-unseen.jsonl",
+    "sha256": "cc0e2cc4f4054a12e4bb40ace640b22c7946980f235442225f374027383f7d3d",
+    "browser": "158.0.4370.33",
+    "capture_checkout": "cf60c181074641735731dad420623e8226ff4dcd",
+    "product": "cf60c18",
+    "curriculum_tree": "5231aa5a8cd340ebbd30bef80c76a73f969bb262",
+    "case_hash": "96fca5eb4a107f88c48181cd28875b7389ea3f63aaa48b5ad4b792abb9f363f0",
+    "start": "2026-11-22T12:16:30.323Z",
+    "n": 12,
+    "grades": {
+      "S": 2,
+      "P": 10
+    },
+    "accuracy": 0.8333333333333334,
+    "first": [
+      0.06235000014305114,
+      8.579390000033378
+    ],
+    "done": [
+      0.06404999995231628,
+      9.222224999904633
+    ],
+    "wire_ok": 12,
+    "streamed": 11
+  }
+}

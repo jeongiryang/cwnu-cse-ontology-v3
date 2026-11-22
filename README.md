@@ -2,7 +2,9 @@
 
 국립창원대학교 2026학년도 교육과정 발췌본 19쪽에서 Neo4j 그래프를 재현하는 산학협력과제입니다. 원문 단위 6,468개에 발췌본 쪽수, 인쇄 쪽수, 전체 교육과정 쪽수와 출처 관계가 있습니다. 원문 PDF와 압축 그래프를 이 비공개 저장소에 포함했습니다.
 
-이 PC에서 [교육과정 챗봇](http://127.0.0.1:19893/)을 열 수 있습니다. 성적표 판정 뒤 같은 탭에서 인정학점·부족분·누락 과목을 물을 수 있습니다. 판정 참조는 30분 동안 유효합니다.
+이 PC에서 [교육과정 챗봇](http://127.0.0.1:19898/)을 열 수 있습니다. 성적표 판정 뒤 같은 탭에서 인정학점·부족분·누락 과목을 물을 수 있습니다. 판정 참조는 30분 동안 유효합니다.
+
+규정과 표의 행·열이 질문에서 정해지면 그래프에서 값을 바로 확인해 스트리밍합니다. 공통 36문항의 실제 답변과 기존 630문항, 별도 독립 500문항, 미학습 문항의 브라우저 측정값은 [정확도·응답시간 비교](reports/common-retest/README.md)에 있습니다.
 
 연구실 A6000에서 팀원 챗봇의 응답으로 학습한 Qwen2.5 0.5B가 질문 의도와 표의 열을 고릅니다. 단순 조회에는 그래프의 값과 검증된 응답 문형을 사용합니다. 복합 질문은 11월 시연에 사용한 Qwen 27B가 조회한 근거와 관련 모범답안으로 답합니다. 팀원 원답 106개 중 98개를 채택해 84개를 학습에, 14개를 모델 선택에 사용했습니다. [학습 구성](lab/distilled/README.md) · [106개 질문의 원답과 채택 이유](reports/distillation/teacher-review.md)
 
@@ -45,7 +47,7 @@ RETURN p.year, p.term, p.name, cell.text, cell.excerpt_page ORDER BY p.year, p.t
 
 ## 질문과 성적표
 
-시연 설정으로 실행하는 명령은 `python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19893`입니다. 연구실 27B의 Ollama 주소는 `V3_OLLAMA`, 학습한 0.5B 주소는 `V3_DISTILLED_PLANNER`로 지정합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 25개는 전부 가상 데이터입니다.
+시연 설정으로 실행하는 명령은 `python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19898`입니다. 연구실 27B의 Ollama 주소는 `V3_OLLAMA`, 학습한 0.5B 주소는 `V3_DISTILLED_PLANNER`로 지정합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 25개는 전부 가상 데이터입니다.
 
 별도 역할 모델 실험은 `curriculum.web:app`으로 실행하고 LLM 세 역할에 연구실 서버 주소를 지정합니다. `V3_MODELS`를 `lab/roles.example.json`의 형식으로 설정합니다. 기본값은 11월 2일 시연 모델을 사용하는 단일 모델 대조군이며, `V3_OLLAMA`가 Ollama 주소입니다. `lab/models.json`은 모델 리비전을, `lab/serve_model.py`는 GPU 번호·메모리 예산·포트를 명시해 해당 모델을 로컬 주소로 띄우는 방법을 담습니다. 운영자는 사용 가능한 GPU 번호를 지정합니다. Neo4j 연결은 CLI와 같은 환경 변수를 쓰거나 `V3_NEO4J_CONFIG`에 로컬 설정 파일 경로를 지정합니다.
 
@@ -69,8 +71,8 @@ RETURN p.year, p.term, p.name, cell.text, cell.excerpt_page ORDER BY p.year, p.t
 
 ```sh
 python -m evaluation.graph reports/graph-pages-new.json
-python -m evaluation.run chat --url http://127.0.0.1:19893 --output reports/chat-new.jsonl
-python -m evaluation.run excel --url http://127.0.0.1:19893 --output reports/excel-new.jsonl
+python -m evaluation.run chat --url http://127.0.0.1:19898 --output reports/chat-new.jsonl
+python -m evaluation.run excel --url http://127.0.0.1:19898 --output reports/excel-new.jsonl
 ```
 
 각 실행은 새 보고서 경로를 받습니다. 최초 응답, 생성한 쿼리, 조회 근거, 본문 첫 조각 및 완료 시간과 오류가 기록됩니다. 평가 중 수정이나 재시도 없이 배치를 마치고 원문 표현·누락·범위·실행 오류를 문항별로 검토합니다.

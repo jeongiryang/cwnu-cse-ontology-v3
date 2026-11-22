@@ -121,6 +121,12 @@ def summarize(final,release=False,verified=False):
     if fixnote.exists():summary+=["","[첫 회차 오답 원문·단계](first-pass-remaining.md) · [평가 종료 후 수정한 원인과 범위](changes.md)"]
     if release or verified:summary+=["","[두 번째 평가에서 남은 예시 오류](second-pass-remaining.md)"]
     if verified:summary+=["","[세 번째 평가에서 답변 일부를 누락한 네 문항](third-pass-remaining.md)"]
+    if verified:
+        def complete(run):
+            return sum(j["grade"]=="P" for j in marks[run].values())
+        summary[2:2]=[
+            f"기존 630문항은 {complete('baseline-630')}/630에서 {complete('verified-630')}/630으로, 별도 500문항은 {complete('baseline-independent')}/500에서 {complete('verified-independent')}/500으로 바뀌었다. 최종 코드를 확정한 뒤 새로 만든 12문항에서는 {complete('verified-unseen')}/12가 완전정답이었다.","",
+            "[팀원만 맞혔던 여섯 문항의 실제 답변과 원인](six.md) · [최종 평가에 남은 오답과 부분정답](remaining.md)",""]
     write("README.md",summary)
     common=["# 공통 36문항의 실제 답변","","팀원 원문은 직전 공개 서비스 측정에서 저장한 값이다. 시간은 첫 본문 / 완료 초다."]
     for k,tr in teacher.items():
