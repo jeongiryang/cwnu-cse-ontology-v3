@@ -10,16 +10,19 @@ _current_waits = ContextVar("model_slot_waits", default=None)
 
 async def observed_answer(answer, *args):
     waits = []
-    token = _current_waits.set(waits)
-    try:
-        async with aclosing(answer(*args)) as events:
-            async for event, payload in events:
-                if event in ("done", "error"):
-                    payload["timings"]["model_queue_ms"] = round(sum(row["wait_ms"] for row in waits), 3)
-                    payload["trace"]["model_slots"] = waits
-                yield event, payload
-    finally:
-        _current_waits.reset(token)
+    async with aclosing(answer(*args)) as events:
+        while True:
+            token = _current_waits.set(waits)
+            try:
+                event, payload = await anext(events)
+            except StopAsyncIteration:
+                break
+            finally:
+                _current_waits.reset(token)
+            if event in ("done", "error"):
+                payload["timings"]["model_queue_ms"] = round(sum(row["wait_ms"] for row in waits), 3)
+                payload["trace"]["model_slots"] = waits
+            yield event, payload
 
 
 class ModelSlots:
