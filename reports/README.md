@@ -1,5 +1,8 @@
 # 첫 평가 기록
 
+[최신 학생 질문·성적표 판정 및 응답시간](student-field/README.md) · [팀원과 우리 챗봇의 질문·실제 답변 보관 기록](qa-history/README.md)
+
+
 [같은 630문항의 세 모델 구성 비교](benchmark630/three-way/README.md)에는 27B 추론과 4B 출력을 조합한 실측이 포함됩니다.
 
 가상 성적표 25개를 포함한 후속 실험은 [630문항 비교 평가](benchmark630/README.md)에서 볼 수 있습니다.

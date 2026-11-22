@@ -1,0 +1,26 @@
+{
+  "tag": "trial-repeat",
+  "bank": "repetition24",
+  "n": 24,
+  "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+  "grades": {
+    "P": 24
+  },
+  "latency": {
+    "observed": 24,
+    "first_median": 10.100000143051147,
+    "first_p95": 61.40000009536743,
+    "done_median": 12.500000238418579,
+    "done_p95": 63.30000019073486
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 4,
+  "group_scores": {
+    "동일 질문 표현 재검사": {
+      "P": 24
+    }
+  }
+}

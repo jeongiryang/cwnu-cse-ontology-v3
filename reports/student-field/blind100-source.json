@@ -1,0 +1,22 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "blind100",
+  "checks": {
+    "area": 50,
+    "course_code": 210,
+    "credits": 80,
+    "competency": 10,
+    "offering_terms": 30,
+    "degree_track": 30,
+    "general_total_credits": 30,
+    "major_required_credits": 30,
+    "major_total_credits": 30,
+    "graduation_remaining_credits": 30,
+    "graduation_total_credits": 30,
+    "related_department": 10,
+    "practical_hours": 10,
+    "theory_hours": 10
+  },
+  "total": 590,
+  "differences": []
+}

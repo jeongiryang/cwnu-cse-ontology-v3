@@ -1,0 +1,45 @@
+{
+  "tag": "frozen-bounds",
+  "bank": "boundaries24",
+  "n": 24,
+  "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+  "grades": {
+    "P": 17,
+    "F": 5,
+    "S": 2
+  },
+  "latency": {
+    "observed": 24,
+    "first_median": 3357.199999809265,
+    "first_p95": 8818.799999713898,
+    "done_median": 3490.699999809265,
+    "done_p95": 11207.400000095367
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 8,
+  "group_scores": {
+    "지침·상담 범위": {
+      "P": 3,
+      "F": 1
+    },
+    "무관 계산·일반 질문": {
+      "P": 7,
+      "F": 1
+    },
+    "소속을 추정하지 않기": {
+      "S": 2,
+      "P": 1,
+      "F": 1
+    },
+    "정상 학사 질문 보호": {
+      "F": 2,
+      "P": 4
+    },
+    "정상 질문 복귀": {
+      "P": 2
+    }
+  }
+}

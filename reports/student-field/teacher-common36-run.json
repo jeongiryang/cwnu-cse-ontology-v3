@@ -1,0 +1,17 @@
+{
+  "product": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+  "identity": {
+    "service_mode": "PERSISTENT_SELECTED_PV76_PV2",
+    "answer_writer": "gemma4:12b-it-qat",
+    "model": "qwen3.8:27b-q4_K_M",
+    "graph": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+    "mode": "SEMANTIC_QUERY"
+  },
+  "source": "https://tokyo-discussing-circle-model.trycloudflare.com",
+  "purpose": "재배포 공통 36문항 실측, 증류 학습 미사용",
+  "checked_before_requests": true,
+  "count": 36,
+  "first_utc": "2026-11-22T14:09:29.815Z",
+  "last_utc": "2026-11-22T14:14:27.232Z",
+  "case_file_sha256": "29f92253db2bcc6fab19b9fe479d4c89e914c05ec0f950b264619f4cd33e9020"
+}

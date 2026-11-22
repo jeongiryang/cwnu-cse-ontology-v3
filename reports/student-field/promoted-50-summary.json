@@ -1,0 +1,50 @@
+{
+  "tag": "promoted-50",
+  "bank": "confirmation50",
+  "n": 50,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 50
+  },
+  "latency": {
+    "observed": 50,
+    "first_median": 8.0,
+    "first_p95": 94.90000009536743,
+    "done_median": 9.550000190734863,
+    "done_p95": 97
+  },
+  "file_uploads": 10,
+  "file_engine_exact": 10,
+  "file_median_ms": 13.450000286102295,
+  "file_chat_exact": 10,
+  "slow_count": 3,
+  "group_scores": {
+    "학생 종합 상담": {
+      "P": 5
+    },
+    "가상 엑셀 졸업 심사": {
+      "P": 10
+    },
+    "강의 부담": {
+      "P": 5
+    },
+    "수강 계획": {
+      "P": 5
+    },
+    "수강제한 범위": {
+      "P": 5
+    },
+    "교양 설계": {
+      "P": 5
+    },
+    "대체 이수": {
+      "P": 5
+    },
+    "로드맵 활용": {
+      "P": 5
+    },
+    "영문 서류": {
+      "P": 5
+    }
+  }
+}

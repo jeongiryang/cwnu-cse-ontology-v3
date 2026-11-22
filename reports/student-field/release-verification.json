@@ -1,0 +1,85 @@
+{
+  "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+  "runs": {
+    "630": {
+      "attempts": 630,
+      "grades": {
+        "P": 627,
+        "S": 1,
+        "F": 2
+      },
+      "archived_chat": 630,
+      "file_submissions": 75
+    },
+    "common": {
+      "attempts": 40,
+      "grades": {
+        "P": 39,
+        "S": 1
+      },
+      "archived_chat": 40,
+      "file_submissions": 4
+    },
+    "500": {
+      "attempts": 500,
+      "grades": {
+        "P": 500
+      },
+      "archived_chat": 500,
+      "file_submissions": 45
+    },
+    "100": {
+      "attempts": 100,
+      "grades": {
+        "P": 100
+      },
+      "archived_chat": 100,
+      "file_submissions": 20
+    },
+    "50": {
+      "attempts": 50,
+      "grades": {
+        "P": 24,
+        "S": 20,
+        "F": 6
+      },
+      "archived_chat": 50,
+      "file_submissions": 10
+    },
+    "noise": {
+      "attempts": 48,
+      "grades": {
+        "P": 48
+      },
+      "archived_chat": 48,
+      "file_submissions": 0
+    },
+    "bounds": {
+      "attempts": 24,
+      "grades": {
+        "P": 24
+      },
+      "archived_chat": 24,
+      "file_submissions": 0
+    },
+    "terms": {
+      "attempts": 12,
+      "grades": {
+        "P": 12
+      },
+      "archived_chat": 12,
+      "file_submissions": 0
+    },
+    "repeat": {
+      "attempts": 24,
+      "grades": {
+        "P": 24
+      },
+      "archived_chat": 24,
+      "file_submissions": 0
+    }
+  },
+  "first_attempts": 1428,
+  "distinct_uploaded_fixtures": 100,
+  "pdf_checked_links": 46
+}

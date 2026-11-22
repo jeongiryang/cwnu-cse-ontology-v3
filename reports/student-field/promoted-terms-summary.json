@@ -1,0 +1,26 @@
+{
+  "tag": "promoted-terms",
+  "bank": "department-terms12",
+  "n": 12,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 12
+  },
+  "latency": {
+    "observed": 12,
+    "first_median": 6.25,
+    "first_p95": 13.099999904632568,
+    "done_median": 8.200000286102295,
+    "done_p95": 14.899999618530273
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 1,
+  "group_scores": {
+    "학과지정·권장 용어": {
+      "P": 12
+    }
+  }
+}

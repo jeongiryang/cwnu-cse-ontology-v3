@@ -4,9 +4,9 @@
 
 이 PC에서 [교육과정 챗봇](http://127.0.0.1:19898/)을 열 수 있습니다. 성적표 판정 뒤 같은 탭에서 인정학점·부족분·누락 과목을 물을 수 있습니다. 판정 참조는 30분 동안 유효합니다.
 
-규정과 표의 행·열이 질문에서 정해지면 그래프에서 값을 바로 확인해 스트리밍합니다. 공통 36문항의 실제 답변과 기존 630문항, 별도 독립 500문항, 미학습 문항의 브라우저 측정값은 [정확도·응답시간 비교](reports/common-retest/README.md)에 있습니다.
+표에서 필요한 행·열·적용 연도를 찾은 뒤 요청한 비교·합산·부족분을 계산해 스트리밍합니다. 학과지정·학과권장 표현은 같은 권장 과목으로 연결되며 과거 경과조치는 적용 교육과정에 맞게 조회합니다. [학생 질문·엑셀·공통 질문 평가](reports/student-field/README.md) · [증류와 평가의 전체 질문·실제 답변](reports/qa-history/README.md)
 
-연구실 A6000에서 팀원 챗봇의 응답으로 학습한 Qwen2.5 0.5B가 질문 의도와 표의 열을 고릅니다. 단순 조회에는 그래프의 값과 검증된 응답 문형을 사용합니다. 복합 질문은 11월 시연에 사용한 Qwen 27B가 조회한 근거와 관련 모범답안으로 답합니다. 팀원 원답 106개 중 98개를 채택해 84개를 학습에, 14개를 모델 선택에 사용했습니다. [학습 구성](lab/distilled/README.md) · [106개 질문의 원답과 채택 이유](reports/distillation/teacher-review.md)
+11월 시연 Qwen 27B가 복합 질문의 의도·Cypher·한국어 답변을 처리합니다. 검증한 팀원 문답으로 학습한 0.5B가 조회를 보조합니다. 두 모델의 추론은 연구실 RTX A6000 서버에서 실행합니다. 학점과 판정은 PDF 지식그래프·조교 규정·제출한 이수내역에서 확인합니다. [학습 구성](lab/distilled/README.md) · [팀원 문항별 채택 근거](reports/student-field/teacher-decisions.md)
 
 복학·재입학, 재수강, 대체 인정, 심층상담처럼 PDF만으로 정할 수 없는 기준은 [조교 인터뷰의 출처가 붙은 규정](data/interview-policies.json)에서 조회합니다. 답변은 근거에 따라 PDF 쪽수와 조교 인터뷰를 표시합니다.
 
@@ -31,6 +31,31 @@ python -m curriculum verify
 
 ## 원문과 의미 조회
 
+질문에서 쓰는 표현은 `CurriculumQueryTerm`에서 찾을 수 있습니다. 다음 조회는 해당 표현이 가리키는 권장 과목과 과거 이수 의무 해제 조항을 원문 쪽수와 함께 반환합니다.
+
+```cypher
+MATCH (term:CurriculumQueryTerm {project: 'cwnu-cse-ontology-v3'})-[link]->(source:CurriculumLiteral)
+WHERE '학과지정교과목' IN term.aliases
+RETURN type(link) AS relation, source.name AS name, source.excerpt_page AS page,
+       source.curriculum_year_from AS first_year, source.curriculum_year_to AS last_year
+ORDER BY page, name
+```
+
+```cypher
+MATCH (:CurriculumQueryTerm {id: 'program-course-obligations'})-[r:PROGRAM_COURSE_RULE]->(c:CourseOffering {course_code: 'CDA0008'})
+RETURN c.course_name, r.single_category, r.minor_marked, c.excerpt_page
+```
+
+```cypher
+MATCH (:CurriculumQueryTerm {id: 'english-exemption-scales'})-[s:EXEMPTION_SCORE]->(n:Exemption {test: 'G-TELP'})
+RETURN s.level AS level, s.minimum_score AS minimum_score, n.excerpt_page AS page ORDER BY level
+```
+
+```cypher
+MATCH (:CurriculumQueryTerm {id: 'restricted-enrollment'})-[r:RESTRICTED_OFFERING]->(n:CourseRestriction)
+RETURN n.course_code, r.department, r.credits, r.contact_hours, n.excerpt_page ORDER BY n.course_code
+```
+
 ```cypher
 MATCH (c:CourseOffering {course_code: 'CDA0027'})-[:GROUNDED_IN]->(row:TableRow)
 RETURN c.course_name, c.credits, c.category, row.excerpt_page, row.printed_page, row.text
@@ -47,7 +72,7 @@ RETURN p.year, p.term, p.name, cell.text, cell.excerpt_page ORDER BY p.year, p.t
 
 ## 질문과 성적표
 
-시연 설정으로 실행하는 명령은 `python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19898`입니다. 연구실 27B의 Ollama 주소는 `V3_OLLAMA`, 학습한 0.5B 주소는 `V3_DISTILLED_PLANNER`로 지정합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 성적표 25개는 전부 가상 데이터입니다.
+시연 설정으로 실행하는 명령은 `python -m uvicorn evaluation.rc12_app:app --host 127.0.0.1 --port 19898`입니다. 연구실 27B의 Ollama 주소는 `V3_OLLAMA`, 학습한 0.5B 주소는 `V3_DISTILLED_PLANNER`로 지정합니다. 웹 화면에서 질문과 엑셀 업로드를 사용할 수 있습니다. 각 답변의 원문 링크는 발췌본의 해당 쪽으로 이동합니다. `/api/chat`은 SSE로 본문 조각을 전송합니다. `/api/audit`는 이수내역을 메모리에서 읽고 항목별 인정·부족 학점, 미확인 행, 근거 쪽수를 돌려줍니다. 저장소의 평가용 성적표는 모두 가상 이수내역입니다.
 
 별도 역할 모델 실험은 `curriculum.web:app`으로 실행하고 LLM 세 역할에 연구실 서버 주소를 지정합니다. `V3_MODELS`를 `lab/roles.example.json`의 형식으로 설정합니다. 기본값은 11월 2일 시연 모델을 사용하는 단일 모델 대조군이며, `V3_OLLAMA`가 Ollama 주소입니다. `lab/models.json`은 모델 리비전을, `lab/serve_model.py`는 GPU 번호·메모리 예산·포트를 명시해 해당 모델을 로컬 주소로 띄우는 방법을 담습니다. 운영자는 사용 가능한 GPU 번호를 지정합니다. Neo4j 연결은 CLI와 같은 환경 변수를 쓰거나 `V3_NEO4J_CONFIG`에 로컬 설정 파일 경로를 지정합니다.
 

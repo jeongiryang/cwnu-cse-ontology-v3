@@ -1,0 +1,25 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "first500",
+  "checks": {
+    "course_code": 659,
+    "credits": 214,
+    "degree_track": 97,
+    "general_total_credits": 97,
+    "major_required_credits": 97,
+    "major_total_credits": 97,
+    "graduation_remaining_credits": 97,
+    "graduation_total_credits": 97,
+    "practical_hours": 122,
+    "theory_hours": 122,
+    "strength": 70,
+    "subject": 70,
+    "target": 70,
+    "area": 196,
+    "offering_terms": 98,
+    "related_department": 18,
+    "competency": 18
+  },
+  "total": 2239,
+  "differences": []
+}

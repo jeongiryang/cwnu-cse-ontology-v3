@@ -1,0 +1,47 @@
+{
+  "tag": "promoted-common",
+  "bank": "common40",
+  "n": 40,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 40
+  },
+  "latency": {
+    "observed": 40,
+    "first_median": 9.400000095367432,
+    "first_p95": 67.39999961853027,
+    "done_median": 11.100000143051147,
+    "done_p95": 69.39999961853027
+  },
+  "file_uploads": 4,
+  "file_engine_exact": 4,
+  "file_median_ms": 10.900000095367432,
+  "file_chat_exact": 4,
+  "slow_count": 3,
+  "group_scores": {
+    "교과목": {
+      "P": 12
+    },
+    "합산": {
+      "P": 3
+    },
+    "학적": {
+      "P": 4
+    },
+    "인터뷰": {
+      "P": 5
+    },
+    "교양": {
+      "P": 4
+    },
+    "과거": {
+      "P": 2
+    },
+    "표": {
+      "P": 6
+    },
+    "성적표": {
+      "P": 4
+    }
+  }
+}

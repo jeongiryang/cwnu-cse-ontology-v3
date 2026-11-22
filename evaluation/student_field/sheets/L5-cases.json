@@ -1,0 +1,109 @@
+[
+  {
+    "id": "L5-X001",
+    "file": "L5-X001.xlsx",
+    "title": "교양 34, 전공 78, 졸업잔여 18, 전체 충족.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "major": {
+        "earned": 78
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "L5-X002",
+    "file": "L5-X002.xlsx",
+    "title": "데이타베이스개론 미이수. 전공필수 18/21, 인정 총학점 127/130. 두 학점 요건 모두 3학점 부족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18,
+        "missing": 3
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "L5-X003",
+    "file": "L5-X003.xlsx",
+    "title": "균형교양 12학점과 총 130학점. 디지털커뮤니케이션 영역 미이수로 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "디지털커뮤니케이션"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "L5-X004",
+    "file": "L5-X004.xlsx",
+    "title": "총 130학점, 심층상담 누락으로 미충족. 다른 학점으로 해당 필수 과목을 대신할 수 없다.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  }
+]

@@ -1,0 +1,985 @@
+{
+  "records": 23220,
+  "text_answers": 20761,
+  "unresolved_questions": [],
+  "systems": {
+    "우리": 22795,
+    "팀원": 373,
+    "11월 시연": 52
+  },
+  "runs": [
+    {
+      "raw": "reports/benchmark630/control-panel.jsonl",
+      "archive": "runs/benchmark630/control-panel.jsonl.gz",
+      "records": 54,
+      "text_answers": 48,
+      "sha256": "1e9031a65d03779fdfab85cdf7a09629a79343ee024709941fc197d078e9f123"
+    },
+    {
+      "raw": "reports/benchmark630/control-single.jsonl",
+      "archive": "runs/benchmark630/control-single.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "e5532414e79332bf26d9561676a2e16b91b917a5a31281323726754fe129c3e5"
+    },
+    {
+      "raw": "reports/benchmark630/roles-panel.jsonl",
+      "archive": "runs/benchmark630/roles-panel.jsonl.gz",
+      "records": 54,
+      "text_answers": 48,
+      "sha256": "f74514b89b1d35b716874a3c6d4e0f1d46fca6e27b166f44468a8c67db7b972a"
+    },
+    {
+      "raw": "reports/benchmark630/roles-single.jsonl",
+      "archive": "runs/benchmark630/roles-single.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "9066bb720c0cf67ca302749209cbafb1df04aae2f9fcec4318e7d66954e5e54a"
+    },
+    {
+      "raw": "reports/benchmark630/three-way/hybrid-panel.jsonl",
+      "archive": "runs/benchmark630/three-way/hybrid-panel.jsonl.gz",
+      "records": 54,
+      "text_answers": 48,
+      "sha256": "75940d72e343d88abb00177087474a59c145923e4a4cb96ea7fe01c755730997"
+    },
+    {
+      "raw": "reports/benchmark630/three-way/hybrid-single.jsonl",
+      "archive": "runs/benchmark630/three-way/hybrid-single.jsonl.gz",
+      "records": 705,
+      "text_answers": 628,
+      "sha256": "137a9d18784e0f02ec725fe900c283317158b6ac559999a4953bddd62c738cee"
+    },
+    {
+      "raw": "reports/common-retest/baseline-630.jsonl",
+      "archive": "runs/common-retest/baseline-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "706346330a912695779126864073f1b736e0da1478afd7c1b9be92a7a87210da"
+    },
+    {
+      "raw": "reports/common-retest/baseline-common.jsonl",
+      "archive": "runs/common-retest/baseline-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "4cc7cda52b26a379964982caec363ace39f4f7c697c46f9f578d9e8d28b3def6"
+    },
+    {
+      "raw": "reports/common-retest/baseline-confirmation.jsonl",
+      "archive": "runs/common-retest/baseline-confirmation.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "95b9e2bb81fc4e6aae73e54328578a4969a260e8dc41fda305a983e6ec430531"
+    },
+    {
+      "raw": "reports/common-retest/baseline-fresh.jsonl",
+      "archive": "runs/common-retest/baseline-fresh.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "1ee4a1222e93fbfac83236e488d3e65c104d8e0e7e39123a58c730dc9658cbb2"
+    },
+    {
+      "raw": "reports/common-retest/baseline-independent.jsonl",
+      "archive": "runs/common-retest/baseline-independent.jsonl.gz",
+      "records": 520,
+      "text_answers": 500,
+      "sha256": "779edc9a8c31ed4655194c30e0029e9e5002acbc30b08c9440479549b6b8f76d"
+    },
+    {
+      "raw": "reports/common-retest/baseline-sealed.jsonl",
+      "archive": "runs/common-retest/baseline-sealed.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "25473f4438e791b23a7a8457ee358692519a7b154a29ad052ffed6281d718e45"
+    },
+    {
+      "raw": "reports/common-retest/baseline-unseen.jsonl",
+      "archive": "runs/common-retest/baseline-unseen.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "776bb4bb0bedce04dd0394fa05f290bc0a129d51ab02a4e37bf08114caab9fa0"
+    },
+    {
+      "raw": "reports/common-retest/candidate-630.jsonl",
+      "archive": "runs/common-retest/candidate-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "5f07cbb1043e8478fd151a725448c317f6b1c410783ccb33752893e0f9f6a22e"
+    },
+    {
+      "raw": "reports/common-retest/candidate-common.jsonl",
+      "archive": "runs/common-retest/candidate-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "0eb47cbcb3040fd0547713bf38ec323ff352d50326dcc197ee005ba102f8ee93"
+    },
+    {
+      "raw": "reports/common-retest/candidate-fresh.jsonl",
+      "archive": "runs/common-retest/candidate-fresh.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "9ed6e66c685597ef9450cf4532f6af222a05e9ad13b9200fa55bb65abef6a1b5"
+    },
+    {
+      "raw": "reports/common-retest/candidate-independent.jsonl",
+      "archive": "runs/common-retest/candidate-independent.jsonl.gz",
+      "records": 520,
+      "text_answers": 500,
+      "sha256": "005c7b8795a573db2295cc48014628290bce970f56662e8f09544b82f0c53901"
+    },
+    {
+      "raw": "reports/common-retest/final-630.jsonl",
+      "archive": "runs/common-retest/final-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "a9d1239d9228abba2dfe2b80c4a4f681e84c9da6de585f7ea28771fd397ecf7b"
+    },
+    {
+      "raw": "reports/common-retest/final-common.jsonl",
+      "archive": "runs/common-retest/final-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "8f2ebc0861f2dc7ce6a2bde104d22862b08f9d6f8c241bad1de5c7b017641153"
+    },
+    {
+      "raw": "reports/common-retest/final-fresh.jsonl",
+      "archive": "runs/common-retest/final-fresh.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "c097638e90692e02cf7bea183231b86cd9378fb5e2532d0f6d193d4e89612b6f"
+    },
+    {
+      "raw": "reports/common-retest/final-independent.jsonl",
+      "archive": "runs/common-retest/final-independent.jsonl.gz",
+      "records": 520,
+      "text_answers": 500,
+      "sha256": "10d136e6cec7d1b757ccbd6c146f67427a461d835cf69fac851ff26fa3de84f3"
+    },
+    {
+      "raw": "reports/common-retest/final-sealed.jsonl",
+      "archive": "runs/common-retest/final-sealed.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "89db800b9aac62a3a7c65e9fda9e5f8c6750d0ce913cfbfb39e4e0952f1e7e95"
+    },
+    {
+      "raw": "reports/common-retest/release-630.jsonl",
+      "archive": "runs/common-retest/release-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "13295b480ed011096048ae79ac2e037693795d2680bf41fc5fc292e9f2db24c8"
+    },
+    {
+      "raw": "reports/common-retest/release-common.jsonl",
+      "archive": "runs/common-retest/release-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "bc7d6f6dd835fc67155d628ad79b02e4bb8adb74293426d79aa4c6c1c7352bc2"
+    },
+    {
+      "raw": "reports/common-retest/release-confirmation.jsonl",
+      "archive": "runs/common-retest/release-confirmation.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "64cad1de10710ef84b641f0268f93727d408affc0b79548d291ed88c208a8448"
+    },
+    {
+      "raw": "reports/common-retest/release-fresh.jsonl",
+      "archive": "runs/common-retest/release-fresh.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "6600eb46dd77b2484b5cc6bf46adba6891701dadb15c1ec0f8f6de375a3c4afa"
+    },
+    {
+      "raw": "reports/common-retest/release-independent.jsonl",
+      "archive": "runs/common-retest/release-independent.jsonl.gz",
+      "records": 520,
+      "text_answers": 500,
+      "sha256": "1bd20d92226d6bb002f44b047ea3782826dca24d3c34861af5e58291e94a518e"
+    },
+    {
+      "raw": "reports/common-retest/release-sealed.jsonl",
+      "archive": "runs/common-retest/release-sealed.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "368fc3f7c00d5aada41cb7df75e9c6b5f35b77ae3607c669f45378253da3edb8"
+    },
+    {
+      "raw": "reports/common-retest/verified-630.jsonl",
+      "archive": "runs/common-retest/verified-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "283a809714346cd6cfd38353df185c6c4fab1bc427bed650c8b5fe2947945411"
+    },
+    {
+      "raw": "reports/common-retest/verified-common.jsonl",
+      "archive": "runs/common-retest/verified-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "b9097393cb5ce29ec9c6ebeb524fb02414227cf07e7a5fac1a517b85af96464e"
+    },
+    {
+      "raw": "reports/common-retest/verified-confirmation.jsonl",
+      "archive": "runs/common-retest/verified-confirmation.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "a3debf47c19974f90270b3172aaa74a75804efdc0c90240622557bff82277fa2"
+    },
+    {
+      "raw": "reports/common-retest/verified-fresh.jsonl",
+      "archive": "runs/common-retest/verified-fresh.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "9898fa38bf125b576f93cd4269bef1b93663715322af5fc15ece424687bfc701"
+    },
+    {
+      "raw": "reports/common-retest/verified-independent.jsonl",
+      "archive": "runs/common-retest/verified-independent.jsonl.gz",
+      "records": 520,
+      "text_answers": 500,
+      "sha256": "f40f68308fce11e10bf96e74efe356506171c2551404d5420d61c26c43719417"
+    },
+    {
+      "raw": "reports/common-retest/verified-sealed.jsonl",
+      "archive": "runs/common-retest/verified-sealed.jsonl.gz",
+      "records": 42,
+      "text_answers": 40,
+      "sha256": "e285eda0e2216779d9a6b16cfbb2c2fd4e9e0be46d3f8dbb2771643f580a3430"
+    },
+    {
+      "raw": "reports/common-retest/verified-unseen.jsonl",
+      "archive": "runs/common-retest/verified-unseen.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "786e05a3d054396e269943073922a4a84d06d1367a150fd264a6769588809bc5"
+    },
+    {
+      "raw": "reports/control-c1-r2.jsonl",
+      "archive": "runs/control-c1-r2.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "230baedf988796f4f779cf7bd2550f9e69279fc023f81c02ab32f2d89afd4e77"
+    },
+    {
+      "raw": "reports/control-c1-r3.jsonl",
+      "archive": "runs/control-c1-r3.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "7aee22e1a572882d5d1a9150088835ad2e060f77968805d09ef549a86166b351"
+    },
+    {
+      "raw": "reports/control-c4-r1.jsonl",
+      "archive": "runs/control-c4-r1.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "d25a8d94b90e80e85e46a825ce735b476c4efe409ade1a42f57519756de94406"
+    },
+    {
+      "raw": "reports/control-c4-r2.jsonl",
+      "archive": "runs/control-c4-r2.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "dfa8b9ad076d9406a3588a8243640f204ad09e75506e699c792c34b872e7b180"
+    },
+    {
+      "raw": "reports/control-c4-r3.jsonl",
+      "archive": "runs/control-c4-r3.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "8adf18f40493c0c7c24558e6bcb82d6f2cbd5550fbcb4aa171357596de74578a"
+    },
+    {
+      "raw": "reports/control-first.jsonl",
+      "archive": "runs/control-first.jsonl.gz",
+      "records": 90,
+      "text_answers": 90,
+      "sha256": "3c0a25adddbfec44bd2b6f436ba1c79681656817bcbd52a2c80eca1104363da3"
+    },
+    {
+      "raw": "reports/distillation/base-630.jsonl",
+      "archive": "runs/distillation/base-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "1aa4ab5228615d46cb366dbd4ed6b6980c28ce44740b277fe94f02124425a247"
+    },
+    {
+      "raw": "reports/distillation/base-blind.jsonl",
+      "archive": "runs/distillation/base-blind.jsonl.gz",
+      "records": 26,
+      "text_answers": 24,
+      "sha256": "1f87a0d7dae0565f5995a2188610afde3593b087d56c0db9cc72fb997e575e93"
+    },
+    {
+      "raw": "reports/distillation/base-final6.jsonl",
+      "archive": "runs/distillation/base-final6.jsonl.gz",
+      "records": 7,
+      "text_answers": 6,
+      "sha256": "27c17797dd474459f291996a71b4da1e6bfd5569eb16f0ba40a8fd018f27b9ad"
+    },
+    {
+      "raw": "reports/distillation/base-holdout.jsonl",
+      "archive": "runs/distillation/base-holdout.jsonl.gz",
+      "records": 47,
+      "text_answers": 40,
+      "sha256": "8347e8d89163b367f8d1654943b6a1f16edfe693c1cb7bb82886b8c16a993516"
+    },
+    {
+      "raw": "reports/distillation/release-630.jsonl",
+      "archive": "runs/distillation/release-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "8dfd603d6da53148d0e50224b5f14b865b842994a44afa554f35839b539d0728"
+    },
+    {
+      "raw": "reports/distillation/release-blind.jsonl",
+      "archive": "runs/distillation/release-blind.jsonl.gz",
+      "records": 26,
+      "text_answers": 24,
+      "sha256": "b9a2c160dfd63ae8ad2267b33bd3a9f914584f320612e83378761e7e2d590f2d"
+    },
+    {
+      "raw": "reports/distillation/release-final6.jsonl",
+      "archive": "runs/distillation/release-final6.jsonl.gz",
+      "records": 7,
+      "text_answers": 6,
+      "sha256": "1dbff134122456d795ffee5508234eeb21b5073b176cd13e7613afcd6fe5527e"
+    },
+    {
+      "raw": "reports/distillation/release-holdout.jsonl",
+      "archive": "runs/distillation/release-holdout.jsonl.gz",
+      "records": 47,
+      "text_answers": 40,
+      "sha256": "51704202d994657969574999cc902c47cb19c10dd99ba3ca9e929dabc7128484"
+    },
+    {
+      "raw": "reports/distillation/releaseRules-blind.jsonl",
+      "archive": "runs/distillation/releaseRules-blind.jsonl.gz",
+      "records": 26,
+      "text_answers": 24,
+      "sha256": "662a9997cc3dcabfdbe82bcbe3d5701b41f1164af64e5a9670bdaa7142919103"
+    },
+    {
+      "raw": "reports/distillation/rules-blind.jsonl",
+      "archive": "runs/distillation/rules-blind.jsonl.gz",
+      "records": 26,
+      "text_answers": 22,
+      "sha256": "d7bc081a5c3a71fd13a4b8fc61a186265a069387a16150be0ce9e3f5cf64d53f"
+    },
+    {
+      "raw": "reports/distillation/student-630.jsonl",
+      "archive": "runs/distillation/student-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 422,
+      "sha256": "e30d417866af1c6a4b2f4e2262a85c211a81516d2cdc54d708151505e25e0a17"
+    },
+    {
+      "raw": "reports/distillation/student-blind.jsonl",
+      "archive": "runs/distillation/student-blind.jsonl.gz",
+      "records": 26,
+      "text_answers": 22,
+      "sha256": "c1ecbf5adea2bb5d711866c2d4c910f63cf4da2b9d427b6f0f94bd01f6608015"
+    },
+    {
+      "raw": "reports/distillation/student-holdout.jsonl",
+      "archive": "runs/distillation/student-holdout.jsonl.gz",
+      "records": 47,
+      "text_answers": 35,
+      "sha256": "f1f917bd1a3803be09d8fc12260ecc2f85d044761718794208642cced33c3ae0"
+    },
+    {
+      "raw": "reports/distillation/style-screen.jsonl",
+      "archive": "runs/distillation/style-screen.jsonl.gz",
+      "records": 1,
+      "text_answers": 1,
+      "sha256": "60463632ae8b8e4213dd6bca4ab39596b752505f69a392255e7de3748c024811"
+    },
+    {
+      "raw": "reports/distillation/teacher-holdout.jsonl",
+      "archive": "runs/distillation/teacher-holdout.jsonl.gz",
+      "records": 27,
+      "text_answers": 27,
+      "sha256": "9a44e0ed406244dd22ae473c0ebbb714fb6b2355e66476b070fd3b61b4ae7959"
+    },
+    {
+      "raw": "reports/distillation/teacher-screen-preflight.jsonl",
+      "archive": "runs/distillation/teacher-screen-preflight.jsonl.gz",
+      "records": 1,
+      "text_answers": 0,
+      "sha256": "705ef5344adec37e20dc0a15e109ddf38d82c7aa9c03e64d2b60176983a74ff5"
+    },
+    {
+      "raw": "reports/distillation/teacher.jsonl",
+      "archive": "runs/distillation/teacher.jsonl.gz",
+      "records": 106,
+      "text_answers": 106,
+      "sha256": "e9595a02da9b6b3829f8330e2de72f46948dc5a55c6c1ace76079c6df1ea0e1a"
+    },
+    {
+      "raw": "reports/excel-first.jsonl",
+      "archive": "runs/excel-first.jsonl.gz",
+      "records": 10,
+      "text_answers": 0,
+      "sha256": "493468a95b2bde38add6cba4433ee16c74e6bfda57ab0bcf0a9d9f8bc704c85e"
+    },
+    {
+      "raw": "reports/legacy-first.jsonl",
+      "archive": "runs/legacy-first.jsonl.gz",
+      "records": 26,
+      "text_answers": 20,
+      "sha256": "dbe457486221321af1b621f7d120712eafd47ce907fc12eb00002b0381e3eed7"
+    },
+    {
+      "raw": "reports/policy-compare/after-630.jsonl",
+      "archive": "runs/policy-compare/after-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "25bc3a73fc5ca8118ede1e3c6e2aff05d664410fd5fb3dc625e37c8bf1ea0133"
+    },
+    {
+      "raw": "reports/policy-compare/after-holdout.jsonl",
+      "archive": "runs/policy-compare/after-holdout.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "8810b24580236fcd5076d307579bee538e668ce82d9a0732c296195e60721f10"
+    },
+    {
+      "raw": "reports/policy-compare/before-630.jsonl",
+      "archive": "runs/policy-compare/before-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "92dd2b45088fb9f79c428f5ce078ab0bf02a9b70d1400bf6201c451e6a10f0fd"
+    },
+    {
+      "raw": "reports/policy-compare/before-holdout.jsonl",
+      "archive": "runs/policy-compare/before-holdout.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "5b9be443266d9b1e1b9a131b799536dd31dac20e5d7be5ceb6c4b43bc51a2678"
+    },
+    {
+      "raw": "reports/policy-compare/teacher-holdout.jsonl",
+      "archive": "runs/policy-compare/teacher-holdout.jsonl.gz",
+      "records": 36,
+      "text_answers": 36,
+      "sha256": "655400a8bc6674c60668a0e1d25bb62e110b442ce59a572250cd3dd61b6751c8"
+    },
+    {
+      "raw": "reports/roles-c1-r2.jsonl",
+      "archive": "runs/roles-c1-r2.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "3d77f9d3ad0c90eaf5891b19b9371d03703b1381abce48ba4cbda6552f5c3d65"
+    },
+    {
+      "raw": "reports/roles-c1-r3.jsonl",
+      "archive": "runs/roles-c1-r3.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "41f20ad795194015ffddae571e89eb17d78275879914256415bbfd41cf05e303"
+    },
+    {
+      "raw": "reports/roles-c4-r1.jsonl",
+      "archive": "runs/roles-c4-r1.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "1b16096ec6ea0b1c5dee7d922b366e80f6326db9e82a41dd0bba86b1a40c18e3"
+    },
+    {
+      "raw": "reports/roles-c4-r2.jsonl",
+      "archive": "runs/roles-c4-r2.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "ef97f2ee80e60d306d83bdcdf68bac476151a896b410578e2b1f295a8b98ebe5"
+    },
+    {
+      "raw": "reports/roles-c4-r3.jsonl",
+      "archive": "runs/roles-c4-r3.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "6b1cc80096bf6e3348902ede63c6da4d647cec402f20b74f5a18d4fbc8fd3d3b"
+    },
+    {
+      "raw": "reports/roles-first.jsonl",
+      "archive": "runs/roles-first.jsonl.gz",
+      "records": 90,
+      "text_answers": 90,
+      "sha256": "3a1793860349224ed5f8e4c8fd4ddc593dd92342670b278a873f24e394da7d16"
+    },
+    {
+      "raw": "reports/structured27/after-630.jsonl",
+      "archive": "runs/structured27/after-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 492,
+      "sha256": "45061c0da6e1f7c1d79c4554c602d92c54e11a5ff769a890102ab801f3346e8a"
+    },
+    {
+      "raw": "reports/structured27/after-new.jsonl",
+      "archive": "runs/structured27/after-new.jsonl.gz",
+      "records": 44,
+      "text_answers": 36,
+      "sha256": "5b41eeacdd8dbbf0d2f60853ffa2e333a35a43a95df250287f2d0eb0a9a2fc5f"
+    },
+    {
+      "raw": "reports/structured27/after-recovery.jsonl",
+      "archive": "runs/structured27/after-recovery.jsonl.gz",
+      "records": 140,
+      "text_answers": 137,
+      "sha256": "0ed4ea3fc8038e95aee23cc5971bae7562b5457d12bc3cee44bf6d11d7cacad0"
+    },
+    {
+      "raw": "reports/structured27/before-630.jsonl",
+      "archive": "runs/structured27/before-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 625,
+      "sha256": "52c23b2edd68a92a39608f4e623f82c38ef0f23dd8bc24fd763efa09d0b7dfcd"
+    },
+    {
+      "raw": "reports/structured27/before-new.jsonl",
+      "archive": "runs/structured27/before-new.jsonl.gz",
+      "records": 44,
+      "text_answers": 36,
+      "sha256": "104c4c626bcc284e5f0b8059d13bb1be766dbd6ddeecea69c17190d1e212de69"
+    },
+    {
+      "raw": "reports/structured27/before-recovery.jsonl",
+      "archive": "runs/structured27/before-recovery.jsonl.gz",
+      "records": 5,
+      "text_answers": 5,
+      "sha256": "4c6d14cbc06e9e447cd1857d2ee0f191676b8cb234a87acc2cc5644f3aa60d0f"
+    },
+    {
+      "raw": "reports/student-field/deployment-smoke.jsonl",
+      "archive": "runs/student-field/deployment-smoke.jsonl.gz",
+      "records": 3,
+      "text_answers": 2,
+      "sha256": "e9eeb9dbddb29a67202fb14323940bb850113597db837d1560200f1f19ab00f0"
+    },
+    {
+      "raw": "reports/student-field/final-100.jsonl",
+      "archive": "runs/student-field/final-100.jsonl.gz",
+      "records": 120,
+      "text_answers": 100,
+      "sha256": "4ddbf89216b0028f2480a8b9b7917ffc7369e5e1cb04c84a7446df148c6db36d"
+    },
+    {
+      "raw": "reports/student-field/final-20.jsonl",
+      "archive": "runs/student-field/final-20.jsonl.gz",
+      "records": 24,
+      "text_answers": 20,
+      "sha256": "ecb78a3f6b492e1779cde60c7dc8d9e22646382cf237dba9c13e19e015b81457"
+    },
+    {
+      "raw": "reports/student-field/final-50.jsonl",
+      "archive": "runs/student-field/final-50.jsonl.gz",
+      "records": 60,
+      "text_answers": 50,
+      "sha256": "3b0146de8cae121523d305bcb6c48f6975fe02dfc607f7fca06cc64f9f48f7de"
+    },
+    {
+      "raw": "reports/student-field/final-500.jsonl",
+      "archive": "runs/student-field/final-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "b3df5bc8c88255f4e6832165d1219feed54708b647d1178fadb79868a3ca9d12"
+    },
+    {
+      "raw": "reports/student-field/final-630.jsonl",
+      "archive": "runs/student-field/final-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "0eb0b81383305035bce42679712f11087206a6c0c578c514febd076d47c00ef8"
+    },
+    {
+      "raw": "reports/student-field/final-bounds.jsonl",
+      "archive": "runs/student-field/final-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "9d87dab84084be82c778c88e86b2930554c9e2b53af94dafc04530a9e7b1a4ed"
+    },
+    {
+      "raw": "reports/student-field/final-common.jsonl",
+      "archive": "runs/student-field/final-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "7270fc95edc0dd5da9b49435afc1883e329ea9eff5ea3ae68ef8f2d5bb34a666"
+    },
+    {
+      "raw": "reports/student-field/final-noise.jsonl",
+      "archive": "runs/student-field/final-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "25ced986d60474b7844243f82eb438d00c218e8cb6e5d474a201aad7504fe93a"
+    },
+    {
+      "raw": "reports/student-field/final-repeat.jsonl",
+      "archive": "runs/student-field/final-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "184db04befc2f075122ca80f78810d125dfb42d635d3af5b31e7aa8f7f350a18"
+    },
+    {
+      "raw": "reports/student-field/final-terms.jsonl",
+      "archive": "runs/student-field/final-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "2c3ecbe7abb454dcb38deb75c7d8138f463e27aa11d5e71739754ca4b8ea628e"
+    },
+    {
+      "raw": "reports/student-field/frozen-500.jsonl",
+      "archive": "runs/student-field/frozen-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "067ec530a52a438289725676ce385cb8ab09402f15647ecde812de24a21818ff"
+    },
+    {
+      "raw": "reports/student-field/frozen-bounds.jsonl",
+      "archive": "runs/student-field/frozen-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "9e826fbfe01432e28d937c35f8e631546252711de430213197e46810821523c5"
+    },
+    {
+      "raw": "reports/student-field/frozen-noise.jsonl",
+      "archive": "runs/student-field/frozen-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "c2c7826aa7840dadc5dc48e3e4ac4303d64a96e16f3cf4c1a3cc4bd50337259d"
+    },
+    {
+      "raw": "reports/student-field/frozen-repeat.jsonl",
+      "archive": "runs/student-field/frozen-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "991db6d34f096f9a1148a31201d72d9ee4438a4b783dbe19c8de3e3eb73eeb94"
+    },
+    {
+      "raw": "reports/student-field/frozen-terms.jsonl",
+      "archive": "runs/student-field/frozen-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "93db9cbc1f2815d5832e0fcdbb4497cf30f8845ce9cc67f77b47c70876e84cb3"
+    },
+    {
+      "raw": "reports/student-field/promoted-100.jsonl",
+      "archive": "runs/student-field/promoted-100.jsonl.gz",
+      "records": 120,
+      "text_answers": 100,
+      "sha256": "16cfd3b219ade775014388ae83178b77dc3c762cf09656aedd09ea4be73b6d63"
+    },
+    {
+      "raw": "reports/student-field/promoted-20.jsonl",
+      "archive": "runs/student-field/promoted-20.jsonl.gz",
+      "records": 24,
+      "text_answers": 20,
+      "sha256": "9189329846608b3524fe9a3bafd4b3fe50b1ec10441b3b301028fcf6935d2be2"
+    },
+    {
+      "raw": "reports/student-field/promoted-50.jsonl",
+      "archive": "runs/student-field/promoted-50.jsonl.gz",
+      "records": 60,
+      "text_answers": 50,
+      "sha256": "6f1835e8d41ae3870d77867242a60dd61268d36fd6c4cea0abe28d623c63fea2"
+    },
+    {
+      "raw": "reports/student-field/promoted-500.jsonl",
+      "archive": "runs/student-field/promoted-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "34758aa687b5fba25eb1ebb6a4528fa7f97ce33e953af88d5d8d78e839cddb11"
+    },
+    {
+      "raw": "reports/student-field/promoted-6.jsonl",
+      "archive": "runs/student-field/promoted-6.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "f1bdbb6d52546fd5e6428e33404593b170842b308331cb58fdaaa290f89ad933"
+    },
+    {
+      "raw": "reports/student-field/promoted-630.jsonl",
+      "archive": "runs/student-field/promoted-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "5ba3abcbee3de94db39bf630427515ccc6b278cb15bb4406fa70d0116cf8b2fc"
+    },
+    {
+      "raw": "reports/student-field/promoted-8.jsonl",
+      "archive": "runs/student-field/promoted-8.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "b229d5ec6837e42292790ae36c6ca7979d55ea55679d089578ff776ed49cc38a"
+    },
+    {
+      "raw": "reports/student-field/promoted-bounds.jsonl",
+      "archive": "runs/student-field/promoted-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "b4e0cf87f60082869f2a231565cee4b389c5d4246174046f03422ae5fd256e22"
+    },
+    {
+      "raw": "reports/student-field/promoted-common.jsonl",
+      "archive": "runs/student-field/promoted-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "f64aca8b12a44d86e9024240d8189691b290ef38770f6f5a1913273c8358ee2d"
+    },
+    {
+      "raw": "reports/student-field/promoted-noise.jsonl",
+      "archive": "runs/student-field/promoted-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "00bad866311596e41c79bae6dc1c994ad022358fb5595e374f3f85453a3b765c"
+    },
+    {
+      "raw": "reports/student-field/promoted-repeat.jsonl",
+      "archive": "runs/student-field/promoted-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "a49317b6f97d1fc6c58a0d5bda0dd5fcb9fb1e94ae6f0a865ce7870d8f06ca8f"
+    },
+    {
+      "raw": "reports/student-field/promoted-terms.jsonl",
+      "archive": "runs/student-field/promoted-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "e43e97a0d364375eecd7c1de364d0fd072f0e64c73006435c7d83034800e46ee"
+    },
+    {
+      "raw": "reports/student-field/release-100.jsonl",
+      "archive": "runs/student-field/release-100.jsonl.gz",
+      "records": 120,
+      "text_answers": 100,
+      "sha256": "40cf00d5403399df9efdc6bf0d23c17fbd4bdfb325349d1683622350fa1bccdb"
+    },
+    {
+      "raw": "reports/student-field/release-50.jsonl",
+      "archive": "runs/student-field/release-50.jsonl.gz",
+      "records": 60,
+      "text_answers": 50,
+      "sha256": "eb5c66abc3d57fa8d16b273aaf60f9e3d8ab4f942ae58a494dc5418a12fe4c7f"
+    },
+    {
+      "raw": "reports/student-field/release-500.jsonl",
+      "archive": "runs/student-field/release-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "d6681ecf6538095d3bad3d5d4a723cb8747f84d9c3aae33c199ee554ee7c4ce1"
+    },
+    {
+      "raw": "reports/student-field/release-630.jsonl",
+      "archive": "runs/student-field/release-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "8430b4304622f88fb6c98bec7946a56c9d4cae4edb6b5dd4d02787aa22dbb9e0"
+    },
+    {
+      "raw": "reports/student-field/release-bounds.jsonl",
+      "archive": "runs/student-field/release-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "f2596de4b187ef6d207029785c0885c23f36b08c0a8ccb57efeebd89487a5ce7"
+    },
+    {
+      "raw": "reports/student-field/release-common.jsonl",
+      "archive": "runs/student-field/release-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "251c12ce172015eb5d16a33ff5884c87d5907ab31853a06226430e7c6bed247f"
+    },
+    {
+      "raw": "reports/student-field/release-noise.jsonl",
+      "archive": "runs/student-field/release-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "ea45a5148d6409cc7bbf608793ea4f2c4ae2d3e8924c54e2728817174a3fb32a"
+    },
+    {
+      "raw": "reports/student-field/release-repeat.jsonl",
+      "archive": "runs/student-field/release-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "d2cd663a2e5e7788257b68b8e7f5039a7385545f6ad56d1d374208607e4e218c"
+    },
+    {
+      "raw": "reports/student-field/release-terms.jsonl",
+      "archive": "runs/student-field/release-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "d56ff3d11aeda7c928508f1151bdeb34d9ac0999a06ec03776befa8f5a6f5442"
+    },
+    {
+      "raw": "reports/student-field/teacher-ambiguity-train.jsonl",
+      "archive": "runs/student-field/teacher-ambiguity-train.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "4e82fda24d059848f4ebf25e69ee842455d76dfb41ac8930f82f219e365b60b4"
+    },
+    {
+      "raw": "reports/student-field/teacher-ambiguity48.jsonl",
+      "archive": "runs/student-field/teacher-ambiguity48.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "a44503fa9d5db7d7a9ec34cca97b369ce3dd5e67657fd3546ba1a9155f093b13"
+    },
+    {
+      "raw": "reports/student-field/teacher-common36.jsonl",
+      "archive": "runs/student-field/teacher-common36.jsonl.gz",
+      "records": 36,
+      "text_answers": 36,
+      "sha256": "b4ab687481cffe90e5ed45f935701a50ef24bf4b1106186abbe4983fe4805007"
+    },
+    {
+      "raw": "reports/student-field/teacher-current.jsonl",
+      "archive": "runs/student-field/teacher-current.jsonl.gz",
+      "records": 43,
+      "text_answers": 43,
+      "sha256": "466cbafe5a908c7e1311f5f16efcc1db43c7d9bf372e90dd214febabf7d59aa5"
+    },
+    {
+      "raw": "reports/student-field/teacher-personal-labeled.jsonl",
+      "archive": "runs/student-field/teacher-personal-labeled.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "d6f33b23837f9f859558dbce374507faf60b888dac604677b01b1537179da9ca"
+    },
+    {
+      "raw": "reports/student-field/teacher-personal-table.jsonl",
+      "archive": "runs/student-field/teacher-personal-table.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "3dd46d1afd69bc7cf5c3bd891b084819fb3a04477bf2d2fd46fed7ccb2b7918d"
+    },
+    {
+      "raw": "reports/student-field/teacher-timing24.jsonl",
+      "archive": "runs/student-field/teacher-timing24.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "12d7bcd7d292f28293b49e59465e821201deae3f612049bad9a31d97ddf62218"
+    },
+    {
+      "raw": "reports/student-field/trial-100.jsonl",
+      "archive": "runs/student-field/trial-100.jsonl.gz",
+      "records": 120,
+      "text_answers": 100,
+      "sha256": "51125ae277b8a0b84bf4cded0a7edcd87351cda59f776700983299315b5e1375"
+    },
+    {
+      "raw": "reports/student-field/trial-500.jsonl",
+      "archive": "runs/student-field/trial-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "54c7590a25feca12f759b9e2e11e53913701fd5c917d7b7bab39e81d99189c7e"
+    },
+    {
+      "raw": "reports/student-field/trial-bounds.jsonl",
+      "archive": "runs/student-field/trial-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "ee868ba67f40b738eafbbff1d075d63dfdad6d5e82e467b4668870a092f5de32"
+    },
+    {
+      "raw": "reports/student-field/trial-noise.jsonl",
+      "archive": "runs/student-field/trial-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "51dbddaa0cfb12dbc027d3d4a25f6e6d7529b707d083159f2e6d45d8299ba39d"
+    },
+    {
+      "raw": "reports/student-field/trial-repeat.jsonl",
+      "archive": "runs/student-field/trial-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "70114a2bef0abad5fb2d40b4dc623613cd7358408b77447669a2f72dfda2c238"
+    },
+    {
+      "raw": "reports/student-field/trial-terms.jsonl",
+      "archive": "runs/student-field/trial-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "cde60da8dfddbdb1b01e8df8bdbd519cabee8b92dee883a7fc3763d06ce91c87"
+    },
+    {
+      "raw": "reports/student-field/verified-100.jsonl",
+      "archive": "runs/student-field/verified-100.jsonl.gz",
+      "records": 120,
+      "text_answers": 100,
+      "sha256": "95770478fd05dcc53493f14d25c8fd118f7c4c185facd2bf913e89c6a96c0ad2"
+    },
+    {
+      "raw": "reports/student-field/verified-20.jsonl",
+      "archive": "runs/student-field/verified-20.jsonl.gz",
+      "records": 24,
+      "text_answers": 20,
+      "sha256": "51a24c634267c34fea022bdea2859279b74575d629d591f3e4aa136a268fa921"
+    },
+    {
+      "raw": "reports/student-field/verified-50.jsonl",
+      "archive": "runs/student-field/verified-50.jsonl.gz",
+      "records": 60,
+      "text_answers": 50,
+      "sha256": "7d22cdaf039c2b9873d69be7da00652f482a59578a60f6ae5a195e85ee041ea0"
+    },
+    {
+      "raw": "reports/student-field/verified-500.jsonl",
+      "archive": "runs/student-field/verified-500.jsonl.gz",
+      "records": 545,
+      "text_answers": 500,
+      "sha256": "18096cf513b6e154b11df2de9545772001f19595b61c08ed055e964764bb130a"
+    },
+    {
+      "raw": "reports/student-field/verified-630.jsonl",
+      "archive": "runs/student-field/verified-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "64753d2c8b757b9acd432d7526768e670088ffaf7f613151d0b7e302a73de2e5"
+    },
+    {
+      "raw": "reports/student-field/verified-8.jsonl",
+      "archive": "runs/student-field/verified-8.jsonl.gz",
+      "records": 8,
+      "text_answers": 8,
+      "sha256": "ce18fd704b7e6f7e600b1e89f82f809c0133d2812ee09ab0b8f7689961d28650"
+    },
+    {
+      "raw": "reports/student-field/verified-bounds.jsonl",
+      "archive": "runs/student-field/verified-bounds.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "0bf6a91e6a747513da23f8fba5d16efc6b81b8b22bdcab3fa6b4c1d8e43ce660"
+    },
+    {
+      "raw": "reports/student-field/verified-common.jsonl",
+      "archive": "runs/student-field/verified-common.jsonl.gz",
+      "records": 44,
+      "text_answers": 40,
+      "sha256": "7480f2e8ff03574239affdf2bd169353223748ea4a97e53e2eb1666e193206cf"
+    },
+    {
+      "raw": "reports/student-field/verified-noise.jsonl",
+      "archive": "runs/student-field/verified-noise.jsonl.gz",
+      "records": 56,
+      "text_answers": 56,
+      "sha256": "698291d25e511923f16f0933e976278aa23de839e0d2f7c98d2732f449076c9d"
+    },
+    {
+      "raw": "reports/student-field/verified-repeat.jsonl",
+      "archive": "runs/student-field/verified-repeat.jsonl.gz",
+      "records": 24,
+      "text_answers": 24,
+      "sha256": "7878f2b6632807bf395b7ed87e240aaef729ca07bc62076cf9ccc359b2f6ca69"
+    },
+    {
+      "raw": "reports/student-field/verified-terms.jsonl",
+      "archive": "runs/student-field/verified-terms.jsonl.gz",
+      "records": 12,
+      "text_answers": 12,
+      "sha256": "ed220fa4be30de26e69cd8e8a20a4423b7afe777dc3e9f2885092b813558471f"
+    },
+    {
+      "raw": "reports/rc12-historical-professor.json",
+      "archive": "runs/rc12-historical-professor.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "52356167fb3a942ba9cd664b8a80c23d0fcd636ca06662cdda70d70f03100369"
+    }
+  ]
+}

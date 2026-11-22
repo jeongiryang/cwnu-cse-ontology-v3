@@ -1,0 +1,38 @@
+{
+  "tag": "verified-noise",
+  "bank": "ambiguity48",
+  "n": 48,
+  "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+  "grades": {
+    "P": 48
+  },
+  "latency": {
+    "observed": 48,
+    "first_median": 5.950000047683716,
+    "first_p95": 75.30000019073486,
+    "done_median": 7.099999904632568,
+    "done_p95": 76.69999980926514
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 3,
+  "group_scores": {
+    "의미 없는 입력": {
+      "P": 12
+    },
+    "인사·반응": {
+      "P": 8
+    },
+    "대상·의도 불명": {
+      "P": 8
+    },
+    "잡음이 섞인 실제 질문": {
+      "P": 12
+    },
+    "직전 대화가 있는 반응": {
+      "P": 8
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tag": "release-common",
+  "bank": "common40",
+  "n": 40,
+  "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+  "grades": {
+    "P": 39,
+    "S": 1
+  },
+  "latency": {
+    "observed": 40,
+    "first_median": 37.50000023841858,
+    "first_p95": 95.09999990463257,
+    "done_median": 39.200000047683716,
+    "done_p95": 97
+  },
+  "file_uploads": 4,
+  "file_engine_exact": 4,
+  "file_median_ms": 11.150000095367432,
+  "file_chat_exact": 4,
+  "slow_count": 3,
+  "group_scores": {
+    "교과목": {
+      "P": 12
+    },
+    "합산": {
+      "P": 3
+    },
+    "학적": {
+      "P": 4
+    },
+    "인터뷰": {
+      "P": 5
+    },
+    "교양": {
+      "P": 3,
+      "S": 1
+    },
+    "과거": {
+      "P": 2
+    },
+    "표": {
+      "P": 6
+    },
+    "성적표": {
+      "P": 4
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "unseen8",
+  "checks": {
+    "degree_track": 1,
+    "general_total_credits": 1,
+    "major_required_credits": 1,
+    "major_total_credits": 1,
+    "graduation_remaining_credits": 1,
+    "graduation_total_credits": 1,
+    "category": 3,
+    "course_code": 3,
+    "credits": 3,
+    "english_name": 3
+  },
+  "total": 18,
+  "differences": []
+}

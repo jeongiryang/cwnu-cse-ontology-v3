@@ -1,0 +1,1451 @@
+[
+  {
+    "group": "학생 종합 상담",
+    "operation": "상담 신청 학기",
+    "question": "곧 4학년 1학기인데 심층상담 신청 학년이 지난 건가요? PDF에 실제로 신청 가능하다고 적힌 학년·학기 범위를 알고 싶어요.",
+    "gold": "전 학년 1·2학기 신청 가능. 4학년 1학기도 포함.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:note:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "상담 신청 학기/pdf19:curriculum:2026:page:15:table:02:note:1",
+    "answer": {},
+    "id": "K5-001"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『모바일프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "모바일프로그래밍 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:012:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/3/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/K5-X004-3",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "모바일프로그래밍"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X004",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-002"
+  },
+  {
+    "group": "강의 부담",
+    "operation": "두수업실습없는지",
+    "question": "『현대한국의삶과가치Ⅰ』와 『컴퓨터비전』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+    "gold": "두 과목 모두 실기 0시수. 수업 준비물 자체는 강의계획서에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:012:offering"
+    ],
+    "pages": [
+      6,
+      18
+    ],
+    "signature": "두수업실습없는지/pdf19:curriculum:2026:page:06:table:01:row:006:offering/pdf19:curriculum:2026:page:18:table:01:row:012:offering",
+    "answer": {
+      "concepts": [
+        [
+          "0시수",
+          "0시간",
+          "실기없",
+          "실기시수가없"
+        ]
+      ]
+    },
+    "check_fields": [
+      "practical_hours"
+    ],
+    "id": "K5-003"
+  },
+  {
+    "group": "수강 계획",
+    "operation": "세신규과목장학보고",
+    "question": "학업장려금 계획서에 『사림아너스디딤돌』, 『인간과교육』, 『통합창원시도시인문학의이해』를 한 줄로 합쳐 적으래요. 셋 다 처음 듣는데 이번 학기에 취득하려는 학점이 총 얼마죠?",
+    "gold": "세 과목 합계 7학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:003:offering"
+    ],
+    "pages": [
+      6,
+      13
+    ],
+    "signature": "세신규과목장학보고/pdf19:curriculum:2026:page:06:table:01:row:003:offering/pdf19:curriculum:2026:page:06:table:01:row:021:offering/pdf19:curriculum:2026:page:13:table:01:row:003:offering",
+    "answer": {
+      "value": 7,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-004"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『네트워크프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "네트워크프로그래밍 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/7/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X008-7",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "네트워크프로그래밍"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X008",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-005"
+  },
+  {
+    "group": "수강제한 범위",
+    "operation": "제한표의범위와자리",
+    "question": "다른 학과 친구가 『지방자치의이해』의 수강제한을 알려줬어요. 표에 어떤 학과가 제한 대상으로 나오고, 그걸로 제 수강 정원까지 알 수 있나요?",
+    "gold": "제한 대상은 행정. 실제 잔여 정원은 해당 학기 시스템에서 확인한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:1"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "제한표의범위와자리/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:1",
+    "answer": {
+      "concepts": [
+        [
+          "행정"
+        ],
+        [
+          "정원",
+          "인원",
+          "수강신청"
+        ]
+      ]
+    },
+    "id": "K5-006"
+  },
+  {
+    "group": "수강 계획",
+    "operation": "세신규과목장학보고",
+    "question": "학업장려금 계획서에 『기초러시아어』, 『융복합시대의미학,예술과사상』, 『한국어글쓰기(고급)』을 한 줄로 합쳐 적으래요. 셋 다 처음 듣는데 이번 학기에 취득하려는 학점이 총 얼마죠?",
+    "gold": "세 과목 합계 8학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:013:offering"
+    ],
+    "pages": [
+      6,
+      10,
+      11
+    ],
+    "signature": "세신규과목장학보고/pdf19:curriculum:2026:page:06:table:01:row:018:offering/pdf19:curriculum:2026:page:10:table:01:row:020:offering/pdf19:curriculum:2026:page:11:table:01:row:013:offering",
+    "answer": {
+      "value": 8,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-007"
+  },
+  {
+    "group": "강의 부담",
+    "operation": "두수업실습없는지",
+    "question": "『시사영어연습』과 『정치학의이해』를 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+    "gold": "두 과목 모두 실기 0시수. 수업 준비물 자체는 강의계획서에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:008:offering"
+    ],
+    "pages": [
+      7,
+      10
+    ],
+    "signature": "두수업실습없는지/pdf19:curriculum:2026:page:07:table:01:row:008:offering/pdf19:curriculum:2026:page:10:table:01:row:024:offering",
+    "answer": {
+      "concepts": [
+        [
+          "0시수",
+          "0시간",
+          "실기없",
+          "실기시수가없"
+        ]
+      ]
+    },
+    "check_fields": [
+      "practical_hours"
+    ],
+    "id": "K5-008"
+  },
+  {
+    "group": "교양 설계",
+    "operation": "세과목중유일영역",
+    "question": "신청서 『문학과인간』, 『씨네프로머시:영화로배우는글로벌공공외교』, 『회계의이해』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+    "gold": "문학과인간의 인문예술 영역만 다른 두 과목과 다르다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:003:offering"
+    ],
+    "pages": [
+      4,
+      7,
+      8
+    ],
+    "signature": "세과목중유일영역/pdf19:curriculum:2026:page:04:table:01:row:003:offering/pdf19:curriculum:2026:page:07:table:01:row:013:offering/pdf19:curriculum:2026:page:08:table:01:row:006:offering",
+    "answer": {
+      "choose": [
+        [
+          "문학과인간",
+          "GEA8585"
+        ]
+      ],
+      "others": [
+        [
+          "씨네프로머시:영화로배우는글로벌공공외교",
+          "GEA8808"
+        ],
+        [
+          "회계의이해",
+          "GEA8591"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "K5-009"
+  },
+  {
+    "group": "교양 설계",
+    "operation": "세과목중유일영역",
+    "question": "신청서 『민중으로본한국역사』, 『음악의이해및감상』, 『컴퓨터활용디자인』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+    "gold": "컴퓨터활용디자인의 디지털커뮤니케이션 영역만 다른 두 과목과 다르다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:017:offering"
+    ],
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "signature": "세과목중유일영역/pdf19:curriculum:2026:page:03:table:01:row:017:offering/pdf19:curriculum:2026:page:04:table:01:row:017:offering/pdf19:curriculum:2026:page:05:table:01:row:020:offering",
+    "answer": {
+      "choose": [
+        [
+          "컴퓨터활용디자인",
+          "GEA8627"
+        ]
+      ],
+      "others": [
+        [
+          "음악의이해및감상",
+          "GEA6005"
+        ],
+        [
+          "민중으로본한국역사",
+          "GEA7324"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "K5-010"
+  },
+  {
+    "group": "대체 이수",
+    "operation": "동일학점필수교환허용",
+    "question": "전선 『딥러닝과자연어처리』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『운영체제』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+    "gold": "두 과목이 모두 3학점이어도 지정 필수 운영체제를 전선으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:011:offering"
+    ],
+    "pages": [
+      17,
+      18
+    ],
+    "signature": "동일학점필수교환허용/pdf19:curriculum:2026:page:17:table:01:row:022:offering/pdf19:curriculum:2026:page:18:table:01:row:011:offering",
+    "answer": {
+      "concepts": [
+        [
+          "운영체제"
+        ],
+        [
+          "대체",
+          "대신",
+          "필수"
+        ]
+      ]
+    },
+    "source": "조교 인터뷰 지정 전공필수 대체",
+    "check_fields": [
+      "credits",
+      "category"
+    ],
+    "id": "K5-011"
+  },
+  {
+    "group": "로드맵 활용",
+    "operation": "같은학기다른능력",
+    "question": "로드맵에서 『클라우드컴퓨팅』과 『산학캡스톤디자인2』가 같은 학기에 있는데, 진로상담 때 두 과목의 전공능력 열을 각각 어떻게 적으면 되죠?",
+    "gold": "클라우드컴퓨팅는 문제해결 능력, 산학캡스톤디자인2는 팀워크 능력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:1",
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:04:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학기다른능력/pdf19:curriculum:2026:page:15:table:02:row:007:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:1",
+    "answer": {
+      "concepts": [
+        [
+          "문제해결 능력"
+        ],
+        [
+          "팀워크 능력"
+        ]
+      ]
+    },
+    "id": "K5-012"
+  },
+  {
+    "group": "강의 부담",
+    "operation": "두수업실습없는지",
+    "question": "『기초아랍어』와 『한국어글쓰기(고급)』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+    "gold": "두 과목 모두 실기 0시수. 수업 준비물 자체는 강의계획서에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:013:offering"
+    ],
+    "pages": [
+      10,
+      11
+    ],
+    "signature": "두수업실습없는지/pdf19:curriculum:2026:page:10:table:01:row:021:offering/pdf19:curriculum:2026:page:11:table:01:row:013:offering",
+    "answer": {
+      "concepts": [
+        [
+          "0시수",
+          "0시간",
+          "실기없",
+          "실기시수가없"
+        ]
+      ]
+    },
+    "check_fields": [
+      "practical_hours"
+    ],
+    "id": "K5-013"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『빅데이터』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "빅데이터 인정 3학점, 전체 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:020:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/8/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X009-8",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "빅데이터"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X009",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-014"
+  },
+  {
+    "group": "수강 계획",
+    "operation": "세신규과목장학보고",
+    "question": "학업장려금 계획서에 『일반화학실험2』, 『공업수학1』, 『융합창작스튜디오』를 한 줄로 합쳐 적으래요. 셋 다 처음 듣는데 이번 학기에 취득하려는 학점이 총 얼마죠?",
+    "gold": "세 과목 합계 7학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:021:offering"
+    ],
+    "pages": [
+      5,
+      9,
+      10
+    ],
+    "signature": "세신규과목장학보고/pdf19:curriculum:2026:page:05:table:01:row:021:offering/pdf19:curriculum:2026:page:09:table:01:row:016:offering/pdf19:curriculum:2026:page:10:table:01:row:005:offering",
+    "answer": {
+      "value": 7,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-015"
+  },
+  {
+    "group": "교양 설계",
+    "operation": "세과목중유일영역",
+    "question": "신청서 『행정학의이해』, 『우리시대의윤리』, 『무역의이해』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+    "gold": "우리시대의윤리의 인문예술 영역만 다른 두 과목과 다르다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:024:offering"
+    ],
+    "pages": [
+      3,
+      7,
+      8
+    ],
+    "signature": "세과목중유일영역/pdf19:curriculum:2026:page:03:table:01:row:024:offering/pdf19:curriculum:2026:page:07:table:01:row:004:offering/pdf19:curriculum:2026:page:08:table:01:row:011:offering",
+    "answer": {
+      "choose": [
+        [
+          "우리시대의윤리",
+          "GEA8703"
+        ]
+      ],
+      "others": [
+        [
+          "무역의이해",
+          "GEA7558"
+        ],
+        [
+          "행정학의이해",
+          "GEA3069"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "K5-016"
+  },
+  {
+    "group": "대체 이수",
+    "operation": "동일학점필수교환허용",
+    "question": "전선 『논리설계』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『운영체제』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+    "gold": "두 과목이 모두 3학점이어도 지정 필수 운영체제를 전선으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:007:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "동일학점필수교환허용/pdf19:curriculum:2026:page:17:table:01:row:007:offering/pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+    "answer": {
+      "concepts": [
+        [
+          "운영체제"
+        ],
+        [
+          "대체",
+          "대신",
+          "필수"
+        ]
+      ]
+    },
+    "source": "조교 인터뷰 지정 전공필수 대체",
+    "check_fields": [
+      "credits",
+      "category"
+    ],
+    "id": "K5-017"
+  },
+  {
+    "group": "대체 이수",
+    "operation": "동일학점필수교환허용",
+    "question": "전선 『데이터마이닝』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『알고리즘』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+    "gold": "두 과목이 모두 3학점이어도 지정 필수 알고리즘를 전선으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:003:offering"
+    ],
+    "pages": [
+      17,
+      18
+    ],
+    "signature": "동일학점필수교환허용/pdf19:curriculum:2026:page:17:table:01:row:017:offering/pdf19:curriculum:2026:page:18:table:01:row:003:offering",
+    "answer": {
+      "concepts": [
+        [
+          "알고리즘"
+        ],
+        [
+          "대체",
+          "대신",
+          "필수"
+        ]
+      ]
+    },
+    "source": "조교 인터뷰 지정 전공필수 대체",
+    "check_fields": [
+      "credits",
+      "category"
+    ],
+    "id": "K5-018"
+  },
+  {
+    "group": "수강 계획",
+    "operation": "세신규과목장학보고",
+    "question": "학업장려금 계획서에 『융합프로젝트Ⅱ』, 『현지프랑스언어·문화』, 『독일어첫걸음』을 한 줄로 합쳐 적으래요. 셋 다 처음 듣는데 이번 학기에 취득하려는 학점이 총 얼마죠?",
+    "gold": "세 과목 합계 7학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:025:offering"
+    ],
+    "pages": [
+      10,
+      11,
+      13
+    ],
+    "signature": "세신규과목장학보고/pdf19:curriculum:2026:page:10:table:01:row:025:offering/pdf19:curriculum:2026:page:11:table:01:row:003:offering/pdf19:curriculum:2026:page:13:table:01:row:007:offering",
+    "answer": {
+      "value": 7,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-019"
+  },
+  {
+    "group": "영문 서류",
+    "operation": "서로다른두과목영문",
+    "question": "교환 대학에 『대중문화기호읽기』, 『컴퓨터비전』 수업을 보낼 건데 번역기 대신 편성표의 두 영문 교과목명을 그대로 옮기고 싶어요. 각각 뭐라고 적혀 있어요?",
+    "gold": "대중문화기호읽기 = Un Analysis of Mass Culture, 컴퓨터비전 = Computer Vision.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:012:offering"
+    ],
+    "pages": [
+      4,
+      18
+    ],
+    "signature": "서로다른두과목영문/pdf19:curriculum:2026:page:04:table:01:row:011:offering/pdf19:curriculum:2026:page:18:table:01:row:012:offering",
+    "answer": {
+      "concepts": [
+        [
+          "Un Analysis of Mass Culture"
+        ],
+        [
+          "Computer Vision"
+        ]
+      ]
+    },
+    "check_fields": [
+      "english_name"
+    ],
+    "id": "K5-020"
+  },
+  {
+    "group": "학생 종합 상담",
+    "operation": "G-TELP 두 등급",
+    "question": "G-TELP 2급 65점도 있고 3급 84점도 있어요. 대학영어 면제 서류로 하나 내면 어느 쪽이 기준을 만족해요?",
+    "gold": "2급 65점은 충족. 3급은 85점이라 84점으로는 미달.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:006:exemption",
+      "pdf19:curriculum:2026:page:01:table:02:row:007:exemption"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "G-TELP 두 등급/pdf19:curriculum:2026:page:01:table:02:row:006:exemption/pdf19:curriculum:2026:page:01:table:02:row:007:exemption",
+    "answer": {},
+    "id": "K5-021"
+  },
+  {
+    "group": "수강제한 범위",
+    "operation": "제한표의범위와자리",
+    "question": "다른 학과 친구가 『경영학의이해』의 수강제한을 알려줬어요. 표에 어떤 학과가 제한 대상으로 나오고, 그걸로 제 수강 정원까지 알 수 있나요?",
+    "gold": "제한 대상은 경영/회계. 실제 잔여 정원은 해당 학기 시스템에서 확인한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:3"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "제한표의범위와자리/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:3",
+    "answer": {
+      "concepts": [
+        [
+          "경영/회계"
+        ],
+        [
+          "정원",
+          "인원",
+          "수강신청"
+        ]
+      ]
+    },
+    "id": "K5-022"
+  },
+  {
+    "group": "영문 서류",
+    "operation": "서로다른두과목영문",
+    "question": "교환 대학에 『해양스포츠』, 『한자의미와지혜』 수업을 보낼 건데 번역기 대신 편성표의 두 영문 교과목명을 그대로 옮기고 싶어요. 각각 뭐라고 적혀 있어요?",
+    "gold": "해양스포츠 = Marine Sports, 한자의미와지혜 = The Aesthetics and Wisdom of Chinese Characters.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:012:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:022:offering"
+    ],
+    "pages": [
+      5,
+      10
+    ],
+    "signature": "서로다른두과목영문/pdf19:curriculum:2026:page:05:table:01:row:012:offering/pdf19:curriculum:2026:page:10:table:01:row:022:offering",
+    "answer": {
+      "concepts": [
+        [
+          "Marine Sports"
+        ],
+        [
+          "The Aesthetics and Wisdom of Chinese Characters"
+        ]
+      ]
+    },
+    "check_fields": [
+      "english_name"
+    ],
+    "id": "K5-023"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『컴퓨터공학기술세미나』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "컴퓨터공학기술세미나 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:005:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/5/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X006-5",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "컴퓨터공학기술세미나"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X006",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-024"
+  },
+  {
+    "group": "교양 설계",
+    "operation": "세과목중유일영역",
+    "question": "신청서 『스키』, 『축구』, 『디지털사회의이해』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+    "gold": "디지털사회의이해의 디지털커뮤니케이션 영역만 다른 두 과목과 다르다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:016:offering"
+    ],
+    "pages": [
+      3,
+      5
+    ],
+    "signature": "세과목중유일영역/pdf19:curriculum:2026:page:03:table:01:row:016:offering/pdf19:curriculum:2026:page:05:table:01:row:005:offering/pdf19:curriculum:2026:page:05:table:01:row:010:offering",
+    "answer": {
+      "choose": [
+        [
+          "디지털사회의이해",
+          "GEA7564"
+        ]
+      ],
+      "others": [
+        [
+          "축구",
+          "GEA8643"
+        ],
+        [
+          "스키",
+          "GEA7285"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "K5-025"
+  },
+  {
+    "group": "대체 이수",
+    "operation": "동일학점필수교환허용",
+    "question": "전선 『오픈소스소프트웨어』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『컴퓨터구조』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+    "gold": "두 과목이 모두 3학점이어도 지정 필수 컴퓨터구조를 전선으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:015:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "동일학점필수교환허용/pdf19:curriculum:2026:page:17:table:01:row:015:offering/pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+    "answer": {
+      "concepts": [
+        [
+          "컴퓨터구조"
+        ],
+        [
+          "대체",
+          "대신",
+          "필수"
+        ]
+      ]
+    },
+    "source": "조교 인터뷰 지정 전공필수 대체",
+    "check_fields": [
+      "credits",
+      "category"
+    ],
+    "id": "K5-026"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『피지컬AI입문』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "피지컬AI입문 인정 3학점, 전체 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:003:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/9/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X010-9",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "피지컬AI입문"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X010",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-027"
+  },
+  {
+    "group": "교양 설계",
+    "operation": "세과목중유일영역",
+    "question": "신청서 『한국의문화유산』, 『한국영화인문학의이해』, 『일반화학』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+    "gold": "일반화학의 자연·과학·기술의이해 영역만 다른 두 과목과 다르다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering"
+    ],
+    "pages": [
+      4,
+      10
+    ],
+    "signature": "세과목중유일영역/pdf19:curriculum:2026:page:04:table:01:row:004:offering/pdf19:curriculum:2026:page:04:table:01:row:015:offering/pdf19:curriculum:2026:page:10:table:01:row:015:offering",
+    "answer": {
+      "choose": [
+        [
+          "일반화학",
+          "GEA8670"
+        ]
+      ],
+      "others": [
+        [
+          "한국영화인문학의이해",
+          "GEA8586"
+        ],
+        [
+          "한국의문화유산",
+          "GEA7322"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "K5-028"
+  },
+  {
+    "group": "수강제한 범위",
+    "operation": "제한표의범위와자리",
+    "question": "다른 학과 친구가 『범죄와인권』의 수강제한을 알려줬어요. 표에 어떤 학과가 제한 대상으로 나오고, 그걸로 제 수강 정원까지 알 수 있나요?",
+    "gold": "제한 대상은 법. 실제 잔여 정원은 해당 학기 시스템에서 확인한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:0"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "제한표의범위와자리/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:0",
+    "answer": {
+      "concepts": [
+        [
+          "법"
+        ],
+        [
+          "정원",
+          "인원",
+          "수강신청"
+        ]
+      ]
+    },
+    "id": "K5-029"
+  },
+  {
+    "group": "영문 서류",
+    "operation": "서로다른두과목영문",
+    "question": "교환 대학에 『한국어듣기와읽기Ⅰ』, 『융합창작스튜디오』 수업을 보낼 건데 번역기 대신 편성표의 두 영문 교과목명을 그대로 옮기고 싶어요. 각각 뭐라고 적혀 있어요?",
+    "gold": "한국어듣기와읽기Ⅰ = Korean Listening and ReadingⅠ, 융합창작스튜디오 = Creative Studio.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:021:offering"
+    ],
+    "pages": [
+      5,
+      11
+    ],
+    "signature": "서로다른두과목영문/pdf19:curriculum:2026:page:05:table:01:row:021:offering/pdf19:curriculum:2026:page:11:table:01:row:019:offering",
+    "answer": {
+      "concepts": [
+        [
+          "Korean Listening and ReadingⅠ"
+        ],
+        [
+          "Creative Studio"
+        ]
+      ]
+    },
+    "check_fields": [
+      "english_name"
+    ],
+    "id": "K5-030"
+  },
+  {
+    "group": "수강제한 범위",
+    "operation": "제한표의범위와자리",
+    "question": "다른 학과 친구가 『행정학의이해』의 수강제한을 알려줬어요. 표에 어떤 학과가 제한 대상으로 나오고, 그걸로 제 수강 정원까지 알 수 있나요?",
+    "gold": "제한 대상은 행정. 실제 잔여 정원은 해당 학기 시스템에서 확인한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:2"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "제한표의범위와자리/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:2",
+    "answer": {
+      "concepts": [
+        [
+          "행정"
+        ],
+        [
+          "정원",
+          "인원",
+          "수강신청"
+        ]
+      ]
+    },
+    "id": "K5-031"
+  },
+  {
+    "group": "영문 서류",
+    "operation": "서로다른두과목영문",
+    "question": "교환 대학에 『사물인터넷』, 『대학기초수학』 수업을 보낼 건데 번역기 대신 편성표의 두 영문 교과목명을 그대로 옮기고 싶어요. 각각 뭐라고 적혀 있어요?",
+    "gold": "사물인터넷 = Internet of Things, IoT, 대학기초수학 = Basic mathematics in university.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:022:offering"
+    ],
+    "pages": [
+      9,
+      18
+    ],
+    "signature": "서로다른두과목영문/pdf19:curriculum:2026:page:09:table:01:row:022:offering/pdf19:curriculum:2026:page:18:table:01:row:009:offering",
+    "answer": {
+      "concepts": [
+        [
+          "Internet of Things, IoT"
+        ],
+        [
+          "Basic mathematics in university"
+        ]
+      ]
+    },
+    "check_fields": [
+      "english_name"
+    ],
+    "id": "K5-032"
+  },
+  {
+    "group": "수강 계획",
+    "operation": "세신규과목장학보고",
+    "question": "학업장려금 계획서에 『창업아이디어발굴』, 『사회적경제와기술창업의이해』, 『한국사의이해』를 한 줄로 합쳐 적으래요. 셋 다 처음 듣는데 이번 학기에 취득하려는 학점이 총 얼마죠?",
+    "gold": "세 과목 합계 8학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:016:offering"
+    ],
+    "pages": [
+      4,
+      8
+    ],
+    "signature": "세신규과목장학보고/pdf19:curriculum:2026:page:04:table:01:row:016:offering/pdf19:curriculum:2026:page:08:table:01:row:018:offering/pdf19:curriculum:2026:page:08:table:01:row:020:offering",
+    "answer": {
+      "value": 8,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-033"
+  },
+  {
+    "group": "로드맵 활용",
+    "operation": "같은학기다른능력",
+    "question": "로드맵에서 『소프트웨어공학』과 『데이타베이스개론』이 같은 학기에 있는데, 진로상담 때 두 과목의 전공능력 열을 각각 어떻게 적으면 되죠?",
+    "gold": "소프트웨어공학는 팀워크 능력, 데이타베이스개론는 주체적 창의력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학기다른능력/pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:1/pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0",
+    "answer": {
+      "concepts": [
+        [
+          "팀워크 능력"
+        ],
+        [
+          "주체적 창의력"
+        ]
+      ]
+    },
+    "id": "K5-034"
+  },
+  {
+    "group": "대체 이수",
+    "operation": "동일학점필수교환허용",
+    "question": "전선 『컴퓨터그래픽스』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『고급자료구조』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+    "gold": "두 과목이 모두 3학점이어도 지정 필수 고급자료구조를 전선으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:008:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "동일학점필수교환허용/pdf19:curriculum:2026:page:17:table:01:row:008:offering/pdf19:curriculum:2026:page:17:table:01:row:009:offering",
+    "answer": {
+      "concepts": [
+        [
+          "고급자료구조"
+        ],
+        [
+          "대체",
+          "대신",
+          "필수"
+        ]
+      ]
+    },
+    "source": "조교 인터뷰 지정 전공필수 대체",
+    "check_fields": [
+      "credits",
+      "category"
+    ],
+    "id": "K5-035"
+  },
+  {
+    "group": "학생 종합 상담",
+    "operation": "OPIc와 학점",
+    "question": "면제원이 OPIc IM1으로 승인되면 대학영어를 들어서 받은 성적처럼 평균 성적표에 자동으로 2학점이 생겨요?",
+    "gold": "IM1은 면제 기준. 수업 이수가 면제되며 취득학점 2는 부여되지 않는다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:005:exemption"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "OPIc와 학점/pdf19:curriculum:2026:page:01:table:02:row:005:exemption",
+    "answer": {},
+    "id": "K5-036"
+  },
+  {
+    "group": "수강제한 범위",
+    "operation": "제한표의범위와자리",
+    "question": "다른 학과 친구가 『현대생활과세금』의 수강제한을 알려줬어요. 표에 어떤 학과가 제한 대상으로 나오고, 그걸로 제 수강 정원까지 알 수 있나요?",
+    "gold": "제한 대상은 세무. 실제 잔여 정원은 해당 학기 시스템에서 확인한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "제한표의범위와자리/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4",
+    "answer": {
+      "concepts": [
+        [
+          "세무"
+        ],
+        [
+          "정원",
+          "인원",
+          "수강신청"
+        ]
+      ]
+    },
+    "id": "K5-037"
+  },
+  {
+    "group": "로드맵 활용",
+    "operation": "같은학기다른능력",
+    "question": "로드맵에서 『컴퓨터네트워크』와 『인공지능』이 같은 학기에 있는데, 진로상담 때 두 과목의 전공능력 열을 각각 어떻게 적으면 되죠?",
+    "gold": "컴퓨터네트워크는 주체적 창의력, 인공지능는 문제해결 능력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:03:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학기다른능력/pdf19:curriculum:2026:page:15:table:02:row:007:cell:03:placement:0/pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:0",
+    "answer": {
+      "concepts": [
+        [
+          "주체적 창의력"
+        ],
+        [
+          "문제해결 능력"
+        ]
+      ]
+    },
+    "id": "K5-038"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『이산수학』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "이산수학 인정 3학점, 전체 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:004:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/6/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X007-6",
+    "answer": {
+      "audit_status": "충족",
+      "concepts": [
+        [
+          "이산수학"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X007",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-039"
+  },
+  {
+    "group": "강의 부담",
+    "operation": "두수업실습없는지",
+    "question": "『젠더이슈로보는사회』와 『언어,매체그리고커뮤니케이션』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+    "gold": "두 과목 모두 실기 0시수. 수업 준비물 자체는 강의계획서에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:025:offering"
+    ],
+    "pages": [
+      3,
+      7
+    ],
+    "signature": "두수업실습없는지/pdf19:curriculum:2026:page:03:table:01:row:025:offering/pdf19:curriculum:2026:page:07:table:01:row:020:offering",
+    "answer": {
+      "concepts": [
+        [
+          "0시수",
+          "0시간",
+          "실기없",
+          "실기시수가없"
+        ]
+      ]
+    },
+    "check_fields": [
+      "practical_hours"
+    ],
+    "id": "K5-040"
+  },
+  {
+    "group": "강의 부담",
+    "operation": "두수업실습없는지",
+    "question": "『생명현상의화학적이해』와 『철학의문제와이론들』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+    "gold": "두 과목 모두 실기 0시수. 수업 준비물 자체는 강의계획서에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:025:offering"
+    ],
+    "pages": [
+      4,
+      10
+    ],
+    "signature": "두수업실습없는지/pdf19:curriculum:2026:page:04:table:01:row:025:offering/pdf19:curriculum:2026:page:10:table:01:row:008:offering",
+    "answer": {
+      "concepts": [
+        [
+          "0시수",
+          "0시간",
+          "실기없",
+          "실기시수가없"
+        ]
+      ]
+    },
+    "check_fields": [
+      "practical_hours"
+    ],
+    "id": "K5-041"
+  },
+  {
+    "group": "학생 종합 상담",
+    "operation": "구·신텝스 구분",
+    "question": "성적표에 New TEPS라고 쓰여 있고 264점이에요. 예전 점수 494보다 낮다고 바로 포기해야 하나요?",
+    "gold": "New TEPS 기준은 264점이므로 해당 점수로 점수 요건을 충족한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:004:exemption"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "구·신텝스 구분/pdf19:curriculum:2026:page:01:table:02:row:004:exemption",
+    "answer": {},
+    "id": "K5-042"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『컴퓨터비전』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "컴퓨터비전 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:012:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/1/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:023:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X002-1",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "컴퓨터비전"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X002",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-043"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『논리설계』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "논리설계 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:007:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/4/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X005-4",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "논리설계"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X005",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-044"
+  },
+  {
+    "group": "영문 서류",
+    "operation": "서로다른두과목영문",
+    "question": "교환 대학에 『영상을통해본동아시아문명과철학』, 『가족으로의특별한여행』 수업을 보낼 건데 번역기 대신 편성표의 두 영문 교과목명을 그대로 옮기고 싶어요. 각각 뭐라고 적혀 있어요?",
+    "gold": "영상을통해본동아시아문명과철학 = Civilization and Philosophy in East Asia through visual media, 가족으로의특별한여행 = A Special Journey into The Family.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:003:offering"
+    ],
+    "pages": [
+      4,
+      8
+    ],
+    "signature": "서로다른두과목영문/pdf19:curriculum:2026:page:04:table:01:row:024:offering/pdf19:curriculum:2026:page:08:table:01:row:003:offering",
+    "answer": {
+      "concepts": [
+        [
+          "Civilization and Philosophy in East Asia through visual media"
+        ],
+        [
+          "A Special Journey into The Family"
+        ]
+      ]
+    },
+    "check_fields": [
+      "english_name"
+    ],
+    "id": "K5-045"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『웹프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "웹프로그래밍 인정 3학점, 전체 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:002:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/2/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/K5-X003-2",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "웹프로그래밍"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X003",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-046"
+  },
+  {
+    "group": "로드맵 활용",
+    "operation": "같은학기다른능력",
+    "question": "로드맵에서 『소프트웨어설계』와 『데이터마이닝』이 같은 학기에 있는데, 진로상담 때 두 과목의 전공능력 열을 각각 어떻게 적으면 되죠?",
+    "gold": "소프트웨어설계는 문제해결 능력, 데이터마이닝는 주체적 창의력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:05:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학기다른능력/pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1/pdf19:curriculum:2026:page:15:table:02:row:006:cell:05:placement:0",
+    "answer": {
+      "concepts": [
+        [
+          "문제해결 능력"
+        ],
+        [
+          "주체적 창의력"
+        ]
+      ]
+    },
+    "id": "K5-047"
+  },
+  {
+    "group": "학생 종합 상담",
+    "operation": "진로와 채용",
+    "question": "교육과정에 적힌 졸업 후 진출 분야 중 공무원 경로가 궁금해요. PDF만으로 이번 달 공채 접수일도 알 수 있어요?",
+    "gold": "전산직 공무원이 진출 분야에 있다. 별도 공채 일정은 자료에 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0015:meaning"
+    ],
+    "pages": [
+      14
+    ],
+    "signature": "진로와 채용/pdf19:curriculum:2026:page:14:line:0015:meaning",
+    "answer": {},
+    "id": "K5-048"
+  },
+  {
+    "group": "로드맵 활용",
+    "operation": "같은학기다른능력",
+    "question": "로드맵에서 『오픈소스소프트웨어』와 『컴퓨터그래픽스』가 같은 학기에 있는데, 진로상담 때 두 과목의 전공능력 열을 각각 어떻게 적으면 되죠?",
+    "gold": "오픈소스소프트웨어는 팀워크 능력, 컴퓨터그래픽스는 주체적 창의력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:1",
+      "pdf19:curriculum:2026:page:15:table:02:row:003:cell:03:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학기다른능력/pdf19:curriculum:2026:page:15:table:02:row:003:cell:03:placement:0/pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:1",
+    "answer": {
+      "concepts": [
+        [
+          "팀워크 능력"
+        ],
+        [
+          "주체적 창의력"
+        ]
+      ]
+    },
+    "id": "K5-049"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "성적표개별행과종합판정",
+    "question": "첨부표에서 『소프트웨어설계』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+    "gold": "소프트웨어설계 인정 3학점, 전체 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:002:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/0/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/K5-X001-0",
+    "answer": {
+      "audit_status": "충족",
+      "concepts": [
+        [
+          "소프트웨어설계"
+        ],
+        [
+          "3학점"
+        ]
+      ]
+    },
+    "fixture": "K5-X001",
+    "source": "가상 성적표 독립 정답표",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "K5-050"
+  }
+]

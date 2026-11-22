@@ -1,0 +1,26 @@
+{
+  "tag": "promoted-6",
+  "bank": "challenge6",
+  "n": 6,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 6
+  },
+  "latency": {
+    "observed": 6,
+    "first_median": 9.650000095367432,
+    "first_p95": 64.59999990463257,
+    "done_median": 13.550000190734863,
+    "done_p95": 66.19999980926514
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 1,
+  "group_scores": {
+    "새 후속 상담": {
+      "P": 6
+    }
+  }
+}

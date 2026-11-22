@@ -1,0 +1,173 @@
+[
+  {
+    "group": "학생 후속 검증",
+    "operation": "면제 제출 우선순위",
+    "question": "G-TELP 3급 83점과 2급 66점이면 어느 등급 성적표를 내야 제 대학영어 면제에 쓸 수 있나요?",
+    "gold": "3급 83점은 85점 기준에 미달, 2급 66점은 65점 기준 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:006:exemption",
+      "pdf19:curriculum:2026:page:01:table:02:row:007:exemption"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "면제 제출 우선순위/pdf19:curriculum:2026:page:01:table:02:row:006:exemption/pdf19:curriculum:2026:page:01:table:02:row:007:exemption",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-001"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "연도별 조건 해석",
+    "question": "22학번 교육과정을 적용받으면 지정 교양을 안 들었다는 사유 하나로 졸업을 보류해야 할까요? 학과지정 교과목 해제 대상인지 궁금해요.",
+    "gold": "2021~2024학년도 교육과정 대상의 학과지정 교과목 이수 의무 해제.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1"
+    ],
+    "pages": [
+      19
+    ],
+    "signature": "연도별 조건 해석/pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-002"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "월별 학점점검",
+    "question": "스피킹으로 대학영어를 면제받았고 교양 취득학점은 33학점이에요. 컴공 단일전공이면 이수량부터 따졌을 때 아직 몇 학점 부족하죠?",
+    "gold": "34−33=1학점 부족. 면제는 취득학점을 주지 않는다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:table:02:row:002:exemption"
+    ],
+    "pages": [
+      1,
+      16
+    ],
+    "signature": "월별 학점점검/pdf19:curriculum:2026:page:01:table:02:row:002:exemption/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-003"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "영문 교과 이력",
+    "question": "과학기술글쓰기 수업의 영문명과 학수번호를 교환학생 서류에 적으려고 해요. 원문 교과목표엔 어떻게 돼 있죠?",
+    "gold": "Writing in Science & Technology, GEA8512.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:010:offering"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "영문 교과 이력/pdf19:curriculum:2026:page:02:table:02:row:010:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-004"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "현대생활 수강상담",
+    "question": "현대생활과세금 제한표에 적힌 3/3으로 수강 정원이 세 명이라는 뜻인지 알 수 있어요? 학과 제한 대상도 알려 주세요.",
+    "gold": "3학점·3시수, 세무학과 제한. 학기별 정원은 이 표에서 알 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "현대생활 수강상담/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-005"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "상담 과목의 취득 단위",
+    "question": "성적 입력할 때 심층상담의 이수구분이랑 취득학점을 적는 칸이 따로 있어요. 두 칸은 뭘로 채워요?",
+    "gold": "전공필수, 0학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      18
+    ],
+    "signature": "상담 과목의 취득 단위/pdf19:curriculum:2026:page:18:table:01:row:021:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-006"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "교과 서류 기입",
+    "question": "CDA0175에 해당하는 수업의 국문명과 학점이 필요해요. 자격증 신청서에 적을 값이 뭐예요?",
+    "gold": "컴퓨터비전, 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:012:offering"
+    ],
+    "pages": [
+      18
+    ],
+    "signature": "교과 서류 기입/pdf19:curriculum:2026:page:18:table:01:row:012:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-007"
+  },
+  {
+    "group": "학생 후속 검증",
+    "operation": "카탈로그와 학년",
+    "question": "포트폴리오에 이산수학을 올려야 하는데 로드맵에서 몇 학년 몇 학기, 어느 전공능력에 놓였나요?",
+    "gold": "1학년 2학기, 전공기초능력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:002:cell:02:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "카탈로그와 학년/pdf19:curriculum:2026:page:15:table:02:row:002:cell:02:placement:0",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "english_name",
+      "category",
+      "course_code"
+    ],
+    "id": "M5-008"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "url": "http://127.0.0.1:19898/",
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "source_pages": 19,
+  "courses": 325,
+  "topics": [
+    "degree-credit-targets",
+    "department-courses",
+    "english-exemption-scales",
+    "program-course-obligations",
+    "restricted-enrollment",
+    "roadmap-calendar"
+  ],
+  "student": {
+    "configured": true,
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+  },
+  "browser_checks": [
+    "U5-003",
+    "L5-006"
+  ],
+  "transcript": "L5-X003.xlsx",
+  "upload_exact": true
+}

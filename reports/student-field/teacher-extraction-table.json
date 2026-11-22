@@ -1,0 +1,164 @@
+[
+  {
+    "id": "PORT-01",
+    "pdf_sha256": "7c375b474b1caedca249a759dd28460f7c8936848b6408e024ea71449ac64961",
+    "original_rows": 2,
+    "extracted_candidates": 2,
+    "matched_codes": 2,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 2
+    },
+    "absent_codes": [],
+    "normalized_usable": 0,
+    "normalized_unresolved": 2,
+    "confirmed_from_fixture": 2
+  },
+  {
+    "id": "PORT-02",
+    "pdf_sha256": "2796e97d7977b218e0ec32e254a19483240b7a44bcb1cb9c42e443bbfc3d7fc5",
+    "original_rows": 2,
+    "extracted_candidates": 2,
+    "matched_codes": 2,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 2
+    },
+    "absent_codes": [],
+    "normalized_usable": 0,
+    "normalized_unresolved": 2,
+    "confirmed_from_fixture": 2
+  },
+  {
+    "id": "PORT-03",
+    "pdf_sha256": "f5adce08236759c4197a90f324fadae5a30a36e1e11d0dca8ea32a0cb4e89532",
+    "original_rows": 3,
+    "extracted_candidates": 3,
+    "matched_codes": 3,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 3
+    },
+    "absent_codes": [],
+    "normalized_usable": 0,
+    "normalized_unresolved": 3,
+    "confirmed_from_fixture": 3
+  },
+  {
+    "id": "PORT-04",
+    "pdf_sha256": "ef4cdeddd70a7d9ee8aa8f46150bc05757e90f688a191d4dcabdb0e51cd614d3",
+    "original_rows": 3,
+    "extracted_candidates": 3,
+    "matched_codes": 3,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 3
+    },
+    "absent_codes": [],
+    "normalized_usable": 0,
+    "normalized_unresolved": 3,
+    "confirmed_from_fixture": 3
+  },
+  {
+    "id": "PORT-05",
+    "pdf_sha256": "c8b4075eedeb92f9325706a2a8f331d25d530768fd8cd0698b68f94ef0ce4c3b",
+    "original_rows": 47,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 0,
+    "normalized_unresolved": 41,
+    "confirmed_from_fixture": 41
+  },
+  {
+    "id": "PORT-06",
+    "pdf_sha256": "653900885f7bd49fa8184c21bd3741d29626f3466e4aa525ad5f86c8844add81",
+    "original_rows": 46,
+    "extracted_candidates": 40,
+    "matched_codes": 40,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 40
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 0,
+    "normalized_unresolved": 40,
+    "confirmed_from_fixture": 40
+  },
+  {
+    "id": "PORT-07",
+    "pdf_sha256": "db49e4c236a9d29f78623f7fe0ed3ce63fca781d22191c814c3388f7a2ed262c",
+    "original_rows": 47,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 0,
+    "normalized_unresolved": 41,
+    "confirmed_from_fixture": 41
+  },
+  {
+    "id": "PORT-08",
+    "pdf_sha256": "fa613d2ab8e5040ef10f04ff3f0cca7b19e4e25dc7b751a1193969422e509556",
+    "original_rows": 45,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 0,
+      "earned_credits": 0,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 0,
+    "normalized_unresolved": 41,
+    "confirmed_from_fixture": 41
+  }
+]

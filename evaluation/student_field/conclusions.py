@@ -19,6 +19,7 @@ def reply(q,r):
     def ok(what):return judged('P',what+' 원문 정답과 일치한다.','화면 결론 대조')
     if t.get('routes')!=['student_planning']:return None
     if a.get('choose'):
+        if op=='세과목중유일영역' and '이미이수한' in f:return None
         if all(any(compact(v) in normalized for v in group) for group in a['choose']) and not any(compact(v) in normalized for group in a.get('others',[]) for v in group):
             if not re.search('확인할수없|골라야하는지|미달|대상이아닙|선택하지않',normalized):
                 return ok('첫 문장에서 지정한 후보가')

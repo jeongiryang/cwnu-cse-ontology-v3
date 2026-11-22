@@ -1,0 +1,17 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "challenge6",
+  "checks": {
+    "category": 4,
+    "course_code": 4,
+    "english_name": 4,
+    "degree_track": 1,
+    "general_total_credits": 1,
+    "major_required_credits": 1,
+    "major_total_credits": 1,
+    "graduation_remaining_credits": 1,
+    "graduation_total_credits": 1
+  },
+  "total": 18,
+  "differences": []
+}

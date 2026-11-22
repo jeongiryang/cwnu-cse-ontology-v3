@@ -4,7 +4,7 @@ import json
 from .bank import ROOT,HERE,save
 
 
-def ledgers(b,n,mode="test"):
+def ledgers(b,n,mode="test",include_questions=True):
     sheetdir=HERE/"sheets";sheetdir.mkdir(exist_ok=True)
     specs=[];manifest=[]
     allc={c["course_code"]:c for c in b.courses}
@@ -154,7 +154,8 @@ def ledgers(b,n,mode="test"):
         manifest.append(form_ref);specs.append(dict(id=ident,headers=headers,rows=rows))
         refs=[r for r in b.tracks if r['degree_track']==form['track']]+[effect,zcourse]
         qid=ident+"-"+str(i)
-        b.add("가상 엑셀 졸업 심사","이수표/"+str(k),question,f"{status}. "+detail,refs,
-              dict(audit_status=status,concepts=[[v] for v in missing+caps]),fixture=ident,source="가상 성적표 독립 정답표",context=[qid])
+        if include_questions:
+            b.add("가상 엑셀 졸업 심사","이수표/"+str(k),question,f"{status}. "+detail,refs,
+                  dict(audit_status=status,concepts=[[v] for v in missing+caps]),fixture=ident,source="가상 성적표 독립 정답표",context=[qid])
     save(sheetdir/(b.prefix+"-cases.json"),manifest)
     return specs

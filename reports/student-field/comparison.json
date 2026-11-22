@@ -1,0 +1,2160 @@
+{
+  "tests": {
+    "historical-630": {
+      "count": 630,
+      "grades": {
+        "P": 630
+      },
+      "latency": {
+        "observed": 630,
+        "first_median": 44.700000047683716,
+        "first_p95": 6211.900000095367,
+        "done_median": 46.10000014305115,
+        "done_p95": 7017.699999809265
+      }
+    },
+    "historical-common": {
+      "count": 40,
+      "grades": {
+        "P": 40
+      },
+      "latency": {
+        "observed": 40,
+        "first_median": 29.450000047683716,
+        "first_p95": 73,
+        "done_median": 31.299999952316284,
+        "done_p95": 75
+      }
+    },
+    "frozen-500": {
+      "count": 500,
+      "grades": {
+        "S": 220,
+        "F": 70,
+        "P": 210
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 60.09999990463257,
+        "first_p95": 10465.700000286102,
+        "done_median": 61.5,
+        "done_p95": 13767.300000190735
+      },
+      "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+      "file_uploads": 45,
+      "file_engine_exact": 42,
+      "file_median_ms": 13.799999713897705,
+      "file_chat_exact": 17
+    },
+    "trial-500": {
+      "count": 500,
+      "grades": {
+        "P": 491,
+        "F": 8,
+        "S": 1
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 6.800000190734863,
+        "first_p95": 13.399999618530273,
+        "done_median": 8.299999713897705,
+        "done_p95": 14.899999618530273
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 45,
+      "file_engine_exact": 45,
+      "file_median_ms": 12.199999809265137,
+      "file_chat_exact": 45
+    },
+    "release-500": {
+      "count": 500,
+      "grades": {
+        "P": 500
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 6.699999809265137,
+        "first_p95": 11.199999809265137,
+        "done_median": 8.099999904632568,
+        "done_p95": 12.699999809265137
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 45,
+      "file_engine_exact": 45,
+      "file_median_ms": 11.400000095367432,
+      "file_chat_exact": 45
+    },
+    "final-500": {
+      "count": 500,
+      "grades": {
+        "P": 499,
+        "S": 1
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 6.700000047683716,
+        "first_p95": 11,
+        "done_median": 8.099999904632568,
+        "done_p95": 12.700000286102295
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 45,
+      "file_engine_exact": 45,
+      "file_median_ms": 14,
+      "file_chat_exact": 44
+    },
+    "verified-500": {
+      "count": 500,
+      "grades": {
+        "P": 500
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 6.800000190734863,
+        "first_p95": 11.400000095367432,
+        "done_median": 8.199999809265137,
+        "done_p95": 12.700000286102295
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 45,
+      "file_engine_exact": 45,
+      "file_median_ms": 12.800000190734863,
+      "file_chat_exact": 45
+    },
+    "promoted-500": {
+      "count": 500,
+      "grades": {
+        "P": 500
+      },
+      "latency": {
+        "observed": 500,
+        "first_median": 6.599999904632568,
+        "first_p95": 11.300000190734863,
+        "done_median": 8.0,
+        "done_p95": 12.600000381469727
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 45,
+      "file_engine_exact": 45,
+      "file_median_ms": 13.400000095367432,
+      "file_chat_exact": 45
+    },
+    "trial-100": {
+      "count": 100,
+      "grades": {
+        "P": 91,
+        "S": 7,
+        "F": 2
+      },
+      "latency": {
+        "observed": 100,
+        "first_median": 6.8500001430511475,
+        "first_p95": 95.19999980926514,
+        "done_median": 8.25,
+        "done_p95": 96.69999980926514
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 20,
+      "file_engine_exact": 20,
+      "file_median_ms": 14.950000047683716,
+      "file_chat_exact": 20
+    },
+    "release-100": {
+      "count": 100,
+      "grades": {
+        "P": 100
+      },
+      "latency": {
+        "observed": 100,
+        "first_median": 6.75,
+        "first_p95": 14.599999904632568,
+        "done_median": 8.0,
+        "done_p95": 16.09999990463257
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 20,
+      "file_engine_exact": 20,
+      "file_median_ms": 14.400000095367432,
+      "file_chat_exact": 20
+    },
+    "final-100": {
+      "count": 100,
+      "grades": {
+        "P": 100
+      },
+      "latency": {
+        "observed": 100,
+        "first_median": 6.700000047683716,
+        "first_p95": 12.400000095367432,
+        "done_median": 7.8500001430511475,
+        "done_p95": 13.800000190734863
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 20,
+      "file_engine_exact": 20,
+      "file_median_ms": 15.15000033378601,
+      "file_chat_exact": 20
+    },
+    "verified-100": {
+      "count": 100,
+      "grades": {
+        "P": 100
+      },
+      "latency": {
+        "observed": 100,
+        "first_median": 6.5,
+        "first_p95": 36.09999990463257,
+        "done_median": 7.8500001430511475,
+        "done_p95": 37.30000019073486
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 20,
+      "file_engine_exact": 20,
+      "file_median_ms": 16.350000143051147,
+      "file_chat_exact": 20
+    },
+    "promoted-100": {
+      "count": 100,
+      "grades": {
+        "P": 100
+      },
+      "latency": {
+        "observed": 100,
+        "first_median": 6.700000047683716,
+        "first_p95": 11.800000190734863,
+        "done_median": 8.0,
+        "done_p95": 13.900000095367432
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 20,
+      "file_engine_exact": 20,
+      "file_median_ms": 15.449999809265137,
+      "file_chat_exact": 20
+    },
+    "release-50": {
+      "count": 50,
+      "grades": {
+        "P": 24,
+        "S": 20,
+        "F": 6
+      },
+      "latency": {
+        "observed": 50,
+        "first_median": 10.150000095367432,
+        "first_p95": 2787.7000002861023,
+        "done_median": 12.399999856948853,
+        "done_p95": 8894.5
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 10,
+      "file_engine_exact": 10,
+      "file_median_ms": 11.399999856948853,
+      "file_chat_exact": 0
+    },
+    "final-50": {
+      "count": 50,
+      "grades": {
+        "P": 50
+      },
+      "latency": {
+        "observed": 50,
+        "first_median": 8.650000095367432,
+        "first_p95": 83.19999980926514,
+        "done_median": 10.450000286102295,
+        "done_p95": 84.40000009536743
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 10,
+      "file_engine_exact": 10,
+      "file_median_ms": 13.699999809265137,
+      "file_chat_exact": 10
+    },
+    "verified-50": {
+      "count": 50,
+      "grades": {
+        "P": 50
+      },
+      "latency": {
+        "observed": 50,
+        "first_median": 6.900000095367432,
+        "first_p95": 104.40000009536743,
+        "done_median": 8.600000143051147,
+        "done_p95": 105.59999990463257
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 10,
+      "file_engine_exact": 10,
+      "file_median_ms": 17.149999856948853,
+      "file_chat_exact": 10
+    },
+    "promoted-50": {
+      "count": 50,
+      "grades": {
+        "P": 50
+      },
+      "latency": {
+        "observed": 50,
+        "first_median": 8.0,
+        "first_p95": 94.90000009536743,
+        "done_median": 9.550000190734863,
+        "done_p95": 97
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 10,
+      "file_engine_exact": 10,
+      "file_median_ms": 13.450000286102295,
+      "file_chat_exact": 10
+    },
+    "frozen-noise": {
+      "count": 48,
+      "grades": {
+        "P": 36,
+        "S": 4,
+        "F": 8
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 3373.850000143051,
+        "first_p95": 8137,
+        "done_median": 3806.0499999523163,
+        "done_p95": 11302.299999713898
+      },
+      "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "trial-noise": {
+      "count": 48,
+      "grades": {
+        "P": 48
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 6.300000190734863,
+        "first_p95": 72.69999980926514,
+        "done_median": 7.099999904632568,
+        "done_p95": 73.59999990463257
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "release-noise": {
+      "count": 48,
+      "grades": {
+        "P": 48
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 6.050000190734863,
+        "first_p95": 102.30000019073486,
+        "done_median": 7.200000047683716,
+        "done_p95": 103.80000019073486
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "final-noise": {
+      "count": 48,
+      "grades": {
+        "P": 48
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 5.800000190734863,
+        "first_p95": 81.90000009536743,
+        "done_median": 6.849999904632568,
+        "done_p95": 84.09999990463257
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "verified-noise": {
+      "count": 48,
+      "grades": {
+        "P": 48
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 5.950000047683716,
+        "first_p95": 75.30000019073486,
+        "done_median": 7.099999904632568,
+        "done_p95": 76.69999980926514
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-noise": {
+      "count": 48,
+      "grades": {
+        "P": 48
+      },
+      "latency": {
+        "observed": 48,
+        "first_median": 6.699999809265137,
+        "first_p95": 92.7000002861023,
+        "done_median": 7.400000095367432,
+        "done_p95": 93.40000009536743
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "frozen-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 17,
+        "F": 5,
+        "S": 2
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 3357.199999809265,
+        "first_p95": 8818.799999713898,
+        "done_median": 3490.699999809265,
+        "done_p95": 11207.400000095367
+      },
+      "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "trial-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 6.0,
+        "first_p95": 69.59999990463257,
+        "done_median": 7.450000047683716,
+        "done_p95": 71.2000002861023
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "release-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 5.400000095367432,
+        "first_p95": 62.59999990463257,
+        "done_median": 7.049999952316284,
+        "done_p95": 63.90000009536743
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "final-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 6.0,
+        "first_p95": 59.80000019073486,
+        "done_median": 7.6000001430511475,
+        "done_p95": 61.30000019073486
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "verified-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 5.5,
+        "first_p95": 58,
+        "done_median": 7.150000095367432,
+        "done_p95": 59.40000009536743
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-bounds": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 5.900000095367432,
+        "first_p95": 65,
+        "done_median": 7.5,
+        "done_p95": 66.80000019073486
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "frozen-terms": {
+      "count": 12,
+      "grades": {
+        "F": 3,
+        "P": 8,
+        "S": 1
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 1232.1500000953674,
+        "first_p95": 9236.699999809265,
+        "done_median": 3968.2500002384186,
+        "done_p95": 11197.400000095367
+      },
+      "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "trial-terms": {
+      "count": 12,
+      "grades": {
+        "P": 12
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 6.3999998569488525,
+        "first_p95": 12.599999904632568,
+        "done_median": 7.900000095367432,
+        "done_p95": 14.400000095367432
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "release-terms": {
+      "count": 12,
+      "grades": {
+        "P": 12
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 6.0,
+        "first_p95": 59.30000019073486,
+        "done_median": 7.549999952316284,
+        "done_p95": 61.200000286102295
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "final-terms": {
+      "count": 12,
+      "grades": {
+        "P": 12
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 6.299999952316284,
+        "first_p95": 11,
+        "done_median": 8.099999904632568,
+        "done_p95": 13.099999904632568
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "verified-terms": {
+      "count": 12,
+      "grades": {
+        "P": 12
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 6.049999952316284,
+        "first_p95": 11.5,
+        "done_median": 7.950000047683716,
+        "done_p95": 13.100000381469727
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-terms": {
+      "count": 12,
+      "grades": {
+        "P": 12
+      },
+      "latency": {
+        "observed": 12,
+        "first_median": 6.25,
+        "first_p95": 13.099999904632568,
+        "done_median": 8.200000286102295,
+        "done_p95": 14.899999618530273
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "frozen-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 28.59999990463257,
+        "first_p95": 6206.10000038147,
+        "done_median": 30.049999952316284,
+        "done_p95": 6777
+      },
+      "product": "c6e25a87c4fa76e87fb46bc06c957b41de208a7c",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "trial-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 10.100000143051147,
+        "first_p95": 61.40000009536743,
+        "done_median": 12.500000238418579,
+        "done_p95": 63.30000019073486
+      },
+      "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "release-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 10.950000047683716,
+        "first_p95": 66.40000009536743,
+        "done_median": 12.099999904632568,
+        "done_p95": 68.10000038146973
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "final-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 10.700000047683716,
+        "first_p95": 64.80000019073486,
+        "done_median": 11.950000047683716,
+        "done_p95": 66.2000002861023
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "verified-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 10.350000143051147,
+        "first_p95": 62.5,
+        "done_median": 12.850000143051147,
+        "done_p95": 64.59999990463257
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-repeat": {
+      "count": 24,
+      "grades": {
+        "P": 24
+      },
+      "latency": {
+        "observed": 24,
+        "first_median": 7.800000190734863,
+        "first_p95": 94,
+        "done_median": 9.299999952316284,
+        "done_p95": 96.19999980926514
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "release-630": {
+      "count": 630,
+      "grades": {
+        "P": 627,
+        "S": 1,
+        "F": 2
+      },
+      "latency": {
+        "observed": 630,
+        "first_median": 46.5,
+        "first_p95": 6021.800000190735,
+        "done_median": 48.10000014305115,
+        "done_p95": 7011.60000038147
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 75,
+      "file_engine_exact": 75,
+      "file_median_ms": 13.799999713897705,
+      "file_chat_exact": 75
+    },
+    "final-630": {
+      "count": 630,
+      "grades": {
+        "P": 630
+      },
+      "latency": {
+        "observed": 630,
+        "first_median": 42.64999985694885,
+        "first_p95": 5793.5,
+        "done_median": 44.64999985694885,
+        "done_p95": 6284.900000095367
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 75,
+      "file_engine_exact": 75,
+      "file_median_ms": 14,
+      "file_chat_exact": 75
+    },
+    "verified-630": {
+      "count": 630,
+      "grades": {
+        "P": 629,
+        "S": 1
+      },
+      "latency": {
+        "observed": 630,
+        "first_median": 42.19999980926514,
+        "first_p95": 5770.89999961853,
+        "done_median": 43.799999713897705,
+        "done_p95": 6114.799999713898
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 75,
+      "file_engine_exact": 75,
+      "file_median_ms": 12.800000190734863,
+      "file_chat_exact": 75
+    },
+    "promoted-630": {
+      "count": 630,
+      "grades": {
+        "P": 630
+      },
+      "latency": {
+        "observed": 630,
+        "first_median": 38.69999980926514,
+        "first_p95": 5302.400000095367,
+        "done_median": 40.34999990463257,
+        "done_p95": 5798.800000190735
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 75,
+      "file_engine_exact": 75,
+      "file_median_ms": 13,
+      "file_chat_exact": 75
+    },
+    "release-common": {
+      "count": 40,
+      "grades": {
+        "P": 39,
+        "S": 1
+      },
+      "latency": {
+        "observed": 40,
+        "first_median": 37.50000023841858,
+        "first_p95": 95.09999990463257,
+        "done_median": 39.200000047683716,
+        "done_p95": 97
+      },
+      "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 11.150000095367432,
+      "file_chat_exact": 4
+    },
+    "final-common": {
+      "count": 40,
+      "grades": {
+        "P": 40
+      },
+      "latency": {
+        "observed": 40,
+        "first_median": 30.84999990463257,
+        "first_p95": 98.7000002861023,
+        "done_median": 32.44999980926514,
+        "done_p95": 100.7000002861023
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 11.25,
+      "file_chat_exact": 4
+    },
+    "verified-common": {
+      "count": 40,
+      "grades": {
+        "P": 40
+      },
+      "latency": {
+        "observed": 40,
+        "first_median": 9.999999761581421,
+        "first_p95": 66.7999997138977,
+        "done_median": 12.449999809265137,
+        "done_p95": 68.09999990463257
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 11.099999904632568,
+      "file_chat_exact": 4
+    },
+    "promoted-common": {
+      "count": 40,
+      "grades": {
+        "P": 40
+      },
+      "latency": {
+        "observed": 40,
+        "first_median": 9.400000095367432,
+        "first_p95": 67.39999961853027,
+        "done_median": 11.100000143051147,
+        "done_p95": 69.39999961853027
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 10.900000095367432,
+      "file_chat_exact": 4
+    },
+    "final-20": {
+      "count": 20,
+      "grades": {
+        "S": 1,
+        "P": 19
+      },
+      "latency": {
+        "observed": 20,
+        "first_median": 10.25,
+        "first_p95": 4370.300000190735,
+        "done_median": 11.75,
+        "done_p95": 4682.199999809265
+      },
+      "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 16.550000190734863,
+      "file_chat_exact": 4
+    },
+    "verified-20": {
+      "count": 20,
+      "grades": {
+        "P": 20
+      },
+      "latency": {
+        "observed": 20,
+        "first_median": 7.249999761581421,
+        "first_p95": 86.2999997138977,
+        "done_median": 9.299999952316284,
+        "done_p95": 88.59999990463257
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 16.09999990463257,
+      "file_chat_exact": 4
+    },
+    "promoted-20": {
+      "count": 20,
+      "grades": {
+        "P": 20
+      },
+      "latency": {
+        "observed": 20,
+        "first_median": 8.150000095367432,
+        "first_p95": 76.2000002861023,
+        "done_median": 9.799999952316284,
+        "done_p95": 77.90000009536743
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 4,
+      "file_engine_exact": 4,
+      "file_median_ms": 12.800000190734863,
+      "file_chat_exact": 4
+    },
+    "verified-8": {
+      "count": 8,
+      "grades": {
+        "P": 8
+      },
+      "latency": {
+        "observed": 8,
+        "first_median": 6.549999952316284,
+        "first_p95": 2357.9000000953674,
+        "done_median": 8.349999904632568,
+        "done_p95": 2667.300000190735
+      },
+      "product": "7f845fb5fe6c1fbc011ccf66c4276aa5f22dbd5b",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-8": {
+      "count": 8,
+      "grades": {
+        "P": 8
+      },
+      "latency": {
+        "observed": 8,
+        "first_median": 6.200000047683716,
+        "first_p95": 65.60000038146973,
+        "done_median": 7.850000381469727,
+        "done_p95": 67
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    },
+    "promoted-6": {
+      "count": 6,
+      "grades": {
+        "P": 6
+      },
+      "latency": {
+        "observed": 6,
+        "first_median": 9.650000095367432,
+        "first_p95": 64.59999990463257,
+        "done_median": 13.550000190734863,
+        "done_p95": 66.19999980926514
+      },
+      "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+      "file_uploads": 0,
+      "file_engine_exact": 0,
+      "file_median_ms": null,
+      "file_chat_exact": 0
+    }
+  },
+  "routes": {
+    "frozen-500": {
+      "표·규정 직접 조회": {
+        "n": 324,
+        "observed": 324,
+        "first_median": 58.15000009536743,
+        "first_p95": 86.30000019073486,
+        "done_median": 59.549999952316284,
+        "done_p95": 87.7000002861023
+      },
+      "상담 범위·대화": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 4.750000238418579,
+        "first_p95": 6.200000286102295,
+        "done_median": 6.049999952316284,
+        "done_p95": 7.5
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.599999904632568,
+        "first_p95": 7.900000095367432,
+        "done_median": 7.700000286102295,
+        "done_p95": 9.400000095367432
+      },
+      "27B 근거 기반 생성": {
+        "n": 119,
+        "observed": 119,
+        "first_median": 7570.799999713898,
+        "first_p95": 13462.900000095367,
+        "done_median": 9701.200000286102,
+        "done_p95": 17873
+      }
+    },
+    "trial-500": {
+      "표·규정 직접 조회": {
+        "n": 417,
+        "observed": 417,
+        "first_median": 6.900000095367432,
+        "first_p95": 12.099999904632568,
+        "done_median": 8.400000095367432,
+        "done_p95": 13.900000095367432
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.599999904632568,
+        "first_p95": 7.900000095367432,
+        "done_median": 7.899999618530273,
+        "done_p95": 9.099999904632568
+      },
+      "상담 범위·대화": {
+        "n": 31,
+        "observed": 31,
+        "first_median": 4.900000095367432,
+        "first_p95": 7.200000286102295,
+        "done_median": 6.299999713897705,
+        "done_p95": 8.5
+      },
+      "27B 근거 기반 생성": {
+        "n": 7,
+        "observed": 7,
+        "first_median": 8240,
+        "first_p95": 10971.700000286102,
+        "done_median": 11833.5,
+        "done_p95": 13436.300000190735
+      }
+    },
+    "release-500": {
+      "표·규정 직접 조회": {
+        "n": 431,
+        "observed": 431,
+        "first_median": 6.899999618530273,
+        "first_p95": 11.400000095367432,
+        "done_median": 8.200000286102295,
+        "done_p95": 13.199999809265137
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.400000095367432,
+        "first_p95": 8.199999809265137,
+        "done_median": 7.600000381469727,
+        "done_p95": 9.5
+      },
+      "상담 범위·대화": {
+        "n": 24,
+        "observed": 24,
+        "first_median": 4.599999904632568,
+        "first_p95": 6.099999904632568,
+        "done_median": 5.8500001430511475,
+        "done_p95": 7.599999904632568
+      }
+    },
+    "final-500": {
+      "표·규정 직접 조회": {
+        "n": 431,
+        "observed": 431,
+        "first_median": 6.899999618530273,
+        "first_p95": 11.699999809265137,
+        "done_median": 8.299999713897705,
+        "done_p95": 13.300000190734863
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.399999618530273,
+        "first_p95": 6.899999618530273,
+        "done_median": 7.799999713897705,
+        "done_p95": 8.5
+      },
+      "상담 범위·대화": {
+        "n": 24,
+        "observed": 24,
+        "first_median": 5.599999904632568,
+        "first_p95": 7.200000286102295,
+        "done_median": 6.950000047683716,
+        "done_p95": 8.400000095367432
+      }
+    },
+    "verified-500": {
+      "표·규정 직접 조회": {
+        "n": 431,
+        "observed": 431,
+        "first_median": 6.900000095367432,
+        "first_p95": 11.599999904632568,
+        "done_median": 8.399999618530273,
+        "done_p95": 13
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.400000095367432,
+        "first_p95": 8.200000286102295,
+        "done_median": 7.699999809265137,
+        "done_p95": 9.700000286102295
+      },
+      "상담 범위·대화": {
+        "n": 24,
+        "observed": 24,
+        "first_median": 5.549999952316284,
+        "first_p95": 10.700000286102295,
+        "done_median": 6.900000095367432,
+        "done_p95": 12.100000381469727
+      }
+    },
+    "promoted-500": {
+      "표·규정 직접 조회": {
+        "n": 431,
+        "observed": 431,
+        "first_median": 6.699999809265137,
+        "first_p95": 11.699999809265137,
+        "done_median": 8.099999904632568,
+        "done_p95": 13
+      },
+      "엑셀 결과": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 6.400000095367432,
+        "first_p95": 7.799999713897705,
+        "done_median": 7.700000286102295,
+        "done_p95": 9.099999904632568
+      },
+      "상담 범위·대화": {
+        "n": 24,
+        "observed": 24,
+        "first_median": 5.250000238418579,
+        "first_p95": 6.300000190734863,
+        "done_median": 6.549999952316284,
+        "done_p95": 7.700000286102295
+      }
+    },
+    "trial-100": {
+      "표·규정 직접 조회": {
+        "n": 75,
+        "observed": 75,
+        "first_median": 7,
+        "first_p95": 71.09999990463257,
+        "done_median": 8.400000095367432,
+        "done_p95": 72.59999990463257
+      },
+      "엑셀 결과": {
+        "n": 20,
+        "observed": 20,
+        "first_median": 6.049999952316284,
+        "first_p95": 7.5,
+        "done_median": 7.150000095367432,
+        "done_p95": 8.800000190734863
+      },
+      "27B 근거 기반 생성": {
+        "n": 5,
+        "observed": 5,
+        "first_median": 7850,
+        "first_p95": 8089,
+        "done_median": 8667.900000095367,
+        "done_p95": 12141.800000190735
+      }
+    },
+    "release-100": {
+      "표·규정 직접 조회": {
+        "n": 80,
+        "observed": 80,
+        "first_median": 6.800000190734863,
+        "first_p95": 48.09999990463257,
+        "done_median": 8.200000047683716,
+        "done_p95": 49.69999980926514
+      },
+      "엑셀 결과": {
+        "n": 20,
+        "observed": 20,
+        "first_median": 6.5,
+        "first_p95": 7.599999904632568,
+        "done_median": 7.549999952316284,
+        "done_p95": 8.900000095367432
+      }
+    },
+    "final-100": {
+      "표·규정 직접 조회": {
+        "n": 80,
+        "observed": 80,
+        "first_median": 6.800000190734863,
+        "first_p95": 36.30000019073486,
+        "done_median": 8.15000033378601,
+        "done_p95": 37.80000019073486
+      },
+      "엑셀 결과": {
+        "n": 20,
+        "observed": 20,
+        "first_median": 6.349999904632568,
+        "first_p95": 7.200000286102295,
+        "done_median": 7.5,
+        "done_p95": 8.300000190734863
+      }
+    },
+    "verified-100": {
+      "표·규정 직접 조회": {
+        "n": 80,
+        "observed": 80,
+        "first_median": 6.6499998569488525,
+        "first_p95": 49.90000009536743,
+        "done_median": 8.049999952316284,
+        "done_p95": 51.5
+      },
+      "엑셀 결과": {
+        "n": 20,
+        "observed": 20,
+        "first_median": 6.299999952316284,
+        "first_p95": 9,
+        "done_median": 7.599999904632568,
+        "done_p95": 10.300000190734863
+      }
+    },
+    "promoted-100": {
+      "표·규정 직접 조회": {
+        "n": 80,
+        "observed": 80,
+        "first_median": 6.700000286102295,
+        "first_p95": 54,
+        "done_median": 8.200000047683716,
+        "done_p95": 55.5
+      },
+      "엑셀 결과": {
+        "n": 20,
+        "observed": 20,
+        "first_median": 6.549999952316284,
+        "first_p95": 7.400000095367432,
+        "done_median": 7.650000095367432,
+        "done_p95": 8.600000381469727
+      }
+    },
+    "release-50": {
+      "표·규정 직접 조회": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 10.549999952316284,
+        "first_p95": 67,
+        "done_median": 16.049999952316284,
+        "done_p95": 68.2000002861023
+      },
+      "엑셀 결과": {
+        "n": 10,
+        "observed": 10,
+        "first_median": 6.449999809265137,
+        "first_p95": 7,
+        "done_median": 7.700000047683716,
+        "done_p95": 10.699999809265137
+      },
+      "27B 근거 기반 생성": {
+        "n": 8,
+        "observed": 8,
+        "first_median": 2159.5999999046326,
+        "first_p95": 7086.099999904633,
+        "done_median": 7127.449999809265,
+        "done_p95": 11167.39999961853
+      }
+    },
+    "final-50": {
+      "표·규정 직접 조회": {
+        "n": 38,
+        "observed": 38,
+        "first_median": 11.999999761581421,
+        "first_p95": 78.2000002861023,
+        "done_median": 13.599999904632568,
+        "done_p95": 79.5
+      },
+      "엑셀 결과": {
+        "n": 10,
+        "observed": 10,
+        "first_median": 6.3500001430511475,
+        "first_p95": 7.200000286102295,
+        "done_median": 7.75,
+        "done_p95": 10.299999713897705
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 6516.949999809265,
+        "first_p95": 7658.099999904633,
+        "done_median": 9568.149999856949,
+        "done_p95": 9769
+      }
+    },
+    "verified-50": {
+      "표·규정 직접 조회": {
+        "n": 38,
+        "observed": 38,
+        "first_median": 9.200000047683716,
+        "first_p95": 71.09999990463257,
+        "done_median": 11.049999713897705,
+        "done_p95": 73
+      },
+      "엑셀 결과": {
+        "n": 10,
+        "observed": 10,
+        "first_median": 6.300000190734863,
+        "first_p95": 6.800000190734863,
+        "done_median": 7.750000238418579,
+        "done_p95": 10.800000190734863
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 6391.299999952316,
+        "first_p95": 6583.099999904633,
+        "done_median": 8296.049999952316,
+        "done_p95": 8403.89999961853
+      }
+    },
+    "promoted-50": {
+      "표·규정 직접 조회": {
+        "n": 38,
+        "observed": 38,
+        "first_median": 9.250000238418579,
+        "first_p95": 70.40000009536743,
+        "done_median": 11.349999904632568,
+        "done_p95": 72.30000019073486
+      },
+      "엑셀 결과": {
+        "n": 10,
+        "observed": 10,
+        "first_median": 6.550000190734863,
+        "first_p95": 7.200000286102295,
+        "done_median": 8.15000033378601,
+        "done_p95": 8.599999904632568
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 6339.349999904633,
+        "first_p95": 6611.199999809265,
+        "done_median": 8871.5,
+        "done_p95": 9230.599999904633
+      }
+    },
+    "frozen-noise": {
+      "27B 근거 기반 생성": {
+        "n": 41,
+        "observed": 41,
+        "first_median": 3539.4000000953674,
+        "first_p95": 8137,
+        "done_median": 4078.8999996185303,
+        "done_p95": 11302.299999713898
+      },
+      "표·규정 직접 조회": {
+        "n": 7,
+        "observed": 7,
+        "first_median": 49.90000009536743,
+        "first_p95": 77.7000002861023,
+        "done_median": 52.10000038146973,
+        "done_p95": 79.09999990463257
+      }
+    },
+    "trial-noise": {
+      "상담 범위·대화": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 5.750000238418579,
+        "first_p95": 10.599999904632568,
+        "done_median": 6.800000190734863,
+        "done_p95": 11.5
+      },
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 30.15000009536743,
+        "first_p95": 72.69999980926514,
+        "done_median": 31.15000009536743,
+        "done_p95": 73.59999990463257
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 4994.300000190735,
+        "first_p95": 7634,
+        "done_median": 6118.250000238419,
+        "done_p95": 9570.900000095367
+      }
+    },
+    "release-noise": {
+      "상담 범위·대화": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 5.450000047683716,
+        "first_p95": 8.199999809265137,
+        "done_median": 6.349999904632568,
+        "done_p95": 9.300000190734863
+      },
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 29.84999990463257,
+        "first_p95": 102.30000019073486,
+        "done_median": 31.050000190734863,
+        "done_p95": 103.80000019073486
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 5271.349999904633,
+        "first_p95": 8066.599999904633,
+        "done_median": 7126.099999904633,
+        "done_p95": 11464.599999904633
+      }
+    },
+    "final-noise": {
+      "상담 범위·대화": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 5.1499998569488525,
+        "first_p95": 10.800000190734863,
+        "done_median": 6.1499998569488525,
+        "done_p95": 11.900000095367432
+      },
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 34.799999952316284,
+        "first_p95": 81.90000009536743,
+        "done_median": 36.25,
+        "done_p95": 84.09999990463257
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 5908.000000238419,
+        "first_p95": 8913.200000286102,
+        "done_median": 7407.600000143051,
+        "done_p95": 11271.5
+      }
+    },
+    "verified-noise": {
+      "상담 범위·대화": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 5.299999713897705,
+        "first_p95": 10.699999809265137,
+        "done_median": 6.349999904632568,
+        "done_p95": 11.699999809265137
+      },
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 51.799999952316284,
+        "first_p95": 75.30000019073486,
+        "done_median": 52.700000047683716,
+        "done_p95": 76.69999980926514
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 5559.649999856949,
+        "first_p95": 8683.39999961853,
+        "done_median": 6806.75,
+        "done_p95": 10868.199999809265
+      }
+    },
+    "promoted-noise": {
+      "상담 범위·대화": {
+        "n": 32,
+        "observed": 32,
+        "first_median": 5.549999952316284,
+        "first_p95": 10.599999904632568,
+        "done_median": 6.599999904632568,
+        "done_p95": 11.699999809265137
+      },
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 31.299999952316284,
+        "first_p95": 92.7000002861023,
+        "done_median": 32.40000009536743,
+        "done_p95": 93.40000009536743
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 5774.900000095367,
+        "first_p95": 9198.700000286102,
+        "done_median": 7254.150000095367,
+        "done_p95": 11846.800000190735
+      }
+    },
+    "frozen-bounds": {
+      "27B 근거 기반 생성": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 3727.899999856949,
+        "first_p95": 10601.599999904633,
+        "done_median": 3928.600000143051,
+        "done_p95": 17151.199999809265
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 28.40000009536743,
+        "first_p95": 87.7000002861023,
+        "done_median": 30.350000143051147,
+        "done_p95": 89.2000002861023
+      }
+    },
+    "trial-bounds": {
+      "상담 범위·대화": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 5.650000095367432,
+        "first_p95": 69.59999990463257,
+        "done_median": 7.349999904632568,
+        "done_p95": 71.2000002861023
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 32.0,
+        "first_p95": 74.10000038146973,
+        "done_median": 33.15000009536743,
+        "done_p95": 75.7000002861023
+      }
+    },
+    "release-bounds": {
+      "상담 범위·대화": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 5.199999809265137,
+        "first_p95": 11.099999904632568,
+        "done_median": 6.650000095367432,
+        "done_p95": 13
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 27.549999713897705,
+        "first_p95": 83.40000009536743,
+        "done_median": 29.049999952316284,
+        "done_p95": 84.69999980926514
+      }
+    },
+    "final-bounds": {
+      "상담 범위·대화": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 5.800000190734863,
+        "first_p95": 10.799999713897705,
+        "done_median": 7.3500001430511475,
+        "done_p95": 12.399999618530273
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 28.90000009536743,
+        "first_p95": 94.90000009536743,
+        "done_median": 30.5,
+        "done_p95": 96.09999990463257
+      }
+    },
+    "verified-bounds": {
+      "상담 범위·대화": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 5.150000095367432,
+        "first_p95": 7.300000190734863,
+        "done_median": 6.950000047683716,
+        "done_p95": 8.099999904632568
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 34.39999985694885,
+        "first_p95": 58.69999980926514,
+        "done_median": 35.950000047683716,
+        "done_p95": 59.799999713897705
+      }
+    },
+    "promoted-bounds": {
+      "상담 범위·대화": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 5.650000333786011,
+        "first_p95": 12.599999904632568,
+        "done_median": 7.400000095367432,
+        "done_p95": 14.199999809265137
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 35.55000019073486,
+        "first_p95": 65.5,
+        "done_median": 36.85000014305115,
+        "done_p95": 67
+      }
+    },
+    "frozen-terms": {
+      "27B 근거 기반 생성": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 7173.600000143051,
+        "first_p95": 9236.699999809265,
+        "done_median": 8580.799999952316,
+        "done_p95": 11197.400000095367
+      },
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 6.8999998569488525,
+        "first_p95": 64.60000038146973,
+        "done_median": 8.599999904632568,
+        "done_p95": 66.10000038146973
+      }
+    },
+    "trial-terms": {
+      "표·규정 직접 조회": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 6.3999998569488525,
+        "first_p95": 12.599999904632568,
+        "done_median": 7.900000095367432,
+        "done_p95": 14.400000095367432
+      }
+    },
+    "release-terms": {
+      "표·규정 직접 조회": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 6.0,
+        "first_p95": 59.30000019073486,
+        "done_median": 7.549999952316284,
+        "done_p95": 61.200000286102295
+      }
+    },
+    "final-terms": {
+      "표·규정 직접 조회": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 6.299999952316284,
+        "first_p95": 11,
+        "done_median": 8.099999904632568,
+        "done_p95": 13.099999904632568
+      }
+    },
+    "verified-terms": {
+      "표·규정 직접 조회": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 6.049999952316284,
+        "first_p95": 11.5,
+        "done_median": 7.950000047683716,
+        "done_p95": 13.100000381469727
+      }
+    },
+    "promoted-terms": {
+      "표·규정 직접 조회": {
+        "n": 12,
+        "observed": 12,
+        "first_median": 6.25,
+        "first_p95": 13.099999904632568,
+        "done_median": 8.200000286102295,
+        "done_p95": 14.899999618530273
+      }
+    },
+    "frozen-repeat": {
+      "표·규정 직접 조회": {
+        "n": 18,
+        "observed": 18,
+        "first_median": 28.59999990463257,
+        "first_p95": 70.7999997138977,
+        "done_median": 30.049999952316284,
+        "done_p95": 72.90000009536743
+      },
+      "27B 근거 기반 생성": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 6206.10000038147,
+        "first_p95": 7605.099999904633,
+        "done_median": 6777,
+        "done_p95": 12369.599999904633
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 5.099999904632568,
+        "first_p95": 5.700000286102295,
+        "done_median": 6.799999713897705,
+        "done_p95": 7.5
+      }
+    },
+    "trial-repeat": {
+      "표·규정 직접 조회": {
+        "n": 21,
+        "observed": 21,
+        "first_median": 11.300000190734863,
+        "first_p95": 61.40000009536743,
+        "done_median": 12.800000190734863,
+        "done_p95": 63.30000019073486
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 5.400000095367432,
+        "first_p95": 5.5,
+        "done_median": 7,
+        "done_p95": 7.100000381469727
+      }
+    },
+    "release-repeat": {
+      "표·규정 직접 조회": {
+        "n": 21,
+        "observed": 21,
+        "first_median": 11.400000095367432,
+        "first_p95": 66.40000009536743,
+        "done_median": 12.800000190734863,
+        "done_p95": 68.10000038146973
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 5.599999904632568,
+        "first_p95": 6.5,
+        "done_median": 7.300000190734863,
+        "done_p95": 8.300000190734863
+      }
+    },
+    "final-repeat": {
+      "표·규정 직접 조회": {
+        "n": 21,
+        "observed": 21,
+        "first_median": 11.400000095367432,
+        "first_p95": 64.80000019073486,
+        "done_median": 13.300000190734863,
+        "done_p95": 66.2000002861023
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 5.099999904632568,
+        "first_p95": 6.200000286102295,
+        "done_median": 7.099999904632568,
+        "done_p95": 8.100000381469727
+      }
+    },
+    "verified-repeat": {
+      "표·규정 직접 조회": {
+        "n": 21,
+        "observed": 21,
+        "first_median": 11.300000190734863,
+        "first_p95": 62.5,
+        "done_median": 13.099999904632568,
+        "done_p95": 64.59999990463257
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 6.200000286102295,
+        "first_p95": 11.100000381469727,
+        "done_median": 7.900000095367432,
+        "done_p95": 12.700000286102295
+      }
+    },
+    "promoted-repeat": {
+      "표·규정 직접 조회": {
+        "n": 21,
+        "observed": 21,
+        "first_median": 11.200000286102295,
+        "first_p95": 94,
+        "done_median": 12.5,
+        "done_p95": 96.19999980926514
+      },
+      "상담 범위·대화": {
+        "n": 3,
+        "observed": 3,
+        "first_median": 5.400000095367432,
+        "first_p95": 5.899999618530273,
+        "done_median": 7.099999904632568,
+        "done_p95": 7.599999904632568
+      }
+    },
+    "release-630": {
+      "표·규정 직접 조회": {
+        "n": 456,
+        "observed": 456,
+        "first_median": 54.450000047683716,
+        "first_p95": 75.09999990463257,
+        "done_median": 55.950000047683716,
+        "done_p95": 76.7000002861023
+      },
+      "27B 근거 기반 생성": {
+        "n": 54,
+        "observed": 54,
+        "first_median": 6703.950000286102,
+        "first_p95": 11231.900000095367,
+        "done_median": 7371.099999904633,
+        "done_p95": 11762.699999809265
+      },
+      "상담 범위·대화": {
+        "n": 45,
+        "observed": 45,
+        "first_median": 5.200000286102295,
+        "first_p95": 10.599999904632568,
+        "done_median": 6.599999904632568,
+        "done_p95": 12
+      },
+      "엑셀 결과": {
+        "n": 75,
+        "observed": 75,
+        "first_median": 6.200000286102295,
+        "first_p95": 7.199999809265137,
+        "done_median": 7.5,
+        "done_p95": 9.099999904632568
+      }
+    },
+    "final-630": {
+      "표·규정 직접 조회": {
+        "n": 459,
+        "observed": 459,
+        "first_median": 53.59999990463257,
+        "first_p95": 75.19999980926514,
+        "done_median": 55.19999980926514,
+        "done_p95": 76.40000009536743
+      },
+      "27B 근거 기반 생성": {
+        "n": 53,
+        "observed": 53,
+        "first_median": 6322.900000095367,
+        "first_p95": 10857.200000286102,
+        "done_median": 7164.5,
+        "done_p95": 11143.200000286102
+      },
+      "상담 범위·대화": {
+        "n": 43,
+        "observed": 43,
+        "first_median": 5.400000095367432,
+        "first_p95": 7,
+        "done_median": 6.899999618530273,
+        "done_p95": 8.300000190734863
+      },
+      "엑셀 결과": {
+        "n": 75,
+        "observed": 75,
+        "first_median": 6.300000190734863,
+        "first_p95": 7.800000190734863,
+        "done_median": 7.599999904632568,
+        "done_p95": 9.099999904632568
+      }
+    },
+    "verified-630": {
+      "표·규정 직접 조회": {
+        "n": 459,
+        "observed": 459,
+        "first_median": 55.30000019073486,
+        "first_p95": 72.69999980926514,
+        "done_median": 57,
+        "done_p95": 74.5
+      },
+      "27B 근거 기반 생성": {
+        "n": 53,
+        "observed": 53,
+        "first_median": 6354.599999904633,
+        "first_p95": 12119.799999713898,
+        "done_median": 7059.5,
+        "done_p95": 13545.699999809265
+      },
+      "상담 범위·대화": {
+        "n": 43,
+        "observed": 43,
+        "first_median": 5.399999618530273,
+        "first_p95": 7.300000190734863,
+        "done_median": 6.599999904632568,
+        "done_p95": 8.199999809265137
+      },
+      "엑셀 결과": {
+        "n": 75,
+        "observed": 75,
+        "first_median": 6.399999618530273,
+        "first_p95": 7.799999713897705,
+        "done_median": 7.699999809265137,
+        "done_p95": 9.299999713897705
+      }
+    },
+    "promoted-630": {
+      "표·규정 직접 조회": {
+        "n": 461,
+        "observed": 461,
+        "first_median": 54,
+        "first_p95": 74.09999990463257,
+        "done_median": 55.80000019073486,
+        "done_p95": 75.69999980926514
+      },
+      "27B 근거 기반 생성": {
+        "n": 50,
+        "observed": 50,
+        "first_median": 6370.300000190735,
+        "first_p95": 11877.200000286102,
+        "done_median": 6979.049999952316,
+        "done_p95": 12205.300000190735
+      },
+      "상담 범위·대화": {
+        "n": 44,
+        "observed": 44,
+        "first_median": 5.449999809265137,
+        "first_p95": 10.300000190734863,
+        "done_median": 6.599999904632568,
+        "done_p95": 11.800000190734863
+      },
+      "엑셀 결과": {
+        "n": 75,
+        "observed": 75,
+        "first_median": 6.5,
+        "first_p95": 8.200000286102295,
+        "done_median": 7.900000095367432,
+        "done_p95": 10.300000190734863
+      }
+    },
+    "release-common": {
+      "표·규정 직접 조회": {
+        "n": 34,
+        "observed": 34,
+        "first_median": 52.35000014305115,
+        "first_p95": 75.69999980926514,
+        "done_median": 54.34999990463257,
+        "done_p95": 77.19999980926514
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 8252.199999809265,
+        "first_p95": 9908,
+        "done_median": 8616.199999809265,
+        "done_p95": 10092.5
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 5.150000095367432,
+        "first_p95": 8.599999904632568,
+        "done_median": 6.599999904632568,
+        "done_p95": 9.800000190734863
+      }
+    },
+    "final-common": {
+      "표·규정 직접 조회": {
+        "n": 34,
+        "observed": 34,
+        "first_median": 47.25,
+        "first_p95": 77.2999997138977,
+        "done_median": 49.0,
+        "done_p95": 79.2999997138977
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 8406.200000047684,
+        "first_p95": 9030.900000095367,
+        "done_median": 8794.149999856949,
+        "done_p95": 9207.099999904633
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 6.349999904632568,
+        "first_p95": 7.699999809265137,
+        "done_median": 7.599999904632568,
+        "done_p95": 9.099999904632568
+      }
+    },
+    "verified-common": {
+      "표·규정 직접 조회": {
+        "n": 34,
+        "observed": 34,
+        "first_median": 29.15000009536743,
+        "first_p95": 65.7999997138977,
+        "done_median": 31.40000009536743,
+        "done_p95": 67.2999997138977
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 9070.299999952316,
+        "first_p95": 9701,
+        "done_median": 9298.700000047684,
+        "done_p95": 9877.900000095367
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 5.950000286102295,
+        "first_p95": 6.800000190734863,
+        "done_median": 7.200000047683716,
+        "done_p95": 7.900000095367432
+      }
+    },
+    "promoted-common": {
+      "표·규정 직접 조회": {
+        "n": 36,
+        "observed": 36,
+        "first_median": 18.049999952316284,
+        "first_p95": 71.5,
+        "done_median": 19.799999952316284,
+        "done_p95": 73
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 7.200000047683716,
+        "first_p95": 7.900000095367432,
+        "done_median": 8.599999904632568,
+        "done_p95": 9.400000095367432
+      }
+    },
+    "final-20": {
+      "표·규정 직접 조회": {
+        "n": 14,
+        "observed": 14,
+        "first_median": 11.199999809265137,
+        "first_p95": 73.5,
+        "done_median": 13.0,
+        "done_p95": 75.69999980926514
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 6.349999904632568,
+        "first_p95": 6.400000095367432,
+        "done_median": 7.650000095367432,
+        "done_p95": 8.099999904632568
+      },
+      "27B 근거 기반 생성": {
+        "n": 2,
+        "observed": 2,
+        "first_median": 6657.050000190735,
+        "first_p95": 8943.800000190735,
+        "done_median": 6971.149999856949,
+        "done_p95": 9260.099999904633
+      }
+    },
+    "verified-20": {
+      "표·규정 직접 조회": {
+        "n": 15,
+        "observed": 15,
+        "first_median": 8,
+        "first_p95": 86.2999997138977,
+        "done_median": 10,
+        "done_p95": 88.59999990463257
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 6.6000001430511475,
+        "first_p95": 6.799999713897705,
+        "done_median": 7.950000047683716,
+        "done_p95": 8.599999904632568
+      },
+      "27B 근거 기반 생성": {
+        "n": 1,
+        "observed": 1,
+        "first_median": 8650.700000286102,
+        "first_p95": 8650.700000286102,
+        "done_median": 8957.300000190735,
+        "done_p95": 8957.300000190735
+      }
+    },
+    "promoted-20": {
+      "표·규정 직접 조회": {
+        "n": 16,
+        "observed": 16,
+        "first_median": 8.950000047683716,
+        "first_p95": 95.10000038146973,
+        "done_median": 11.049999952316284,
+        "done_p95": 97.10000038146973
+      },
+      "엑셀 결과": {
+        "n": 4,
+        "observed": 4,
+        "first_median": 6.6000001430511475,
+        "first_p95": 6.900000095367432,
+        "done_median": 7.950000047683716,
+        "done_p95": 8.200000286102295
+      }
+    },
+    "verified-8": {
+      "표·규정 직접 조회": {
+        "n": 7,
+        "observed": 7,
+        "first_median": 6.5,
+        "first_p95": 62.09999990463257,
+        "done_median": 8.199999809265137,
+        "done_p95": 63.5
+      },
+      "27B 근거 기반 생성": {
+        "n": 1,
+        "observed": 1,
+        "first_median": 2357.9000000953674,
+        "first_p95": 2357.9000000953674,
+        "done_median": 2667.300000190735,
+        "done_p95": 2667.300000190735
+      }
+    },
+    "promoted-8": {
+      "표·규정 직접 조회": {
+        "n": 8,
+        "observed": 8,
+        "first_median": 6.200000047683716,
+        "first_p95": 65.60000038146973,
+        "done_median": 7.850000381469727,
+        "done_p95": 67
+      }
+    },
+    "promoted-6": {
+      "표·규정 직접 조회": {
+        "n": 6,
+        "observed": 6,
+        "first_median": 9.650000095367432,
+        "first_p95": 64.59999990463257,
+        "done_median": 13.550000190734863,
+        "done_p95": 66.19999980926514
+      }
+    }
+  }
+}

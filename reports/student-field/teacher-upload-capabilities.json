@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-22T13:15:43.098131+00:00",
+  "accepted": [
+    ".pdf",
+    ".docx",
+    ".hwp",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp"
+  ],
+  "extracts": true,
+  "normalizes": true,
+  "student_state": true,
+  "identity": {
+    "service_mode": "PERSISTENT_SELECTED_PV76_PV2",
+    "answer_writer": "gemma4:12b-it-qat",
+    "model": "qwen3.8:27b-q4_K_M",
+    "graph": "6ce2af2dfeb57aa60da8e07a853494b3561541eb21a319a1073f0aee13309c66",
+    "mode": "SEMANTIC_QUERY"
+  }
+}

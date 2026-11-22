@@ -89,6 +89,9 @@ async def run(args):
                     row=await (chat(http,item) if args.kind=="chat" else transcript(http,item))
                     write(row)
             await asyncio.gather(*(one(i) for i in items))
+    from .qa_history import REPORTS,build
+    if path.is_relative_to(REPORTS) and path.suffix.lower()==".jsonl":
+        build()
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

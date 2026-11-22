@@ -1,0 +1,164 @@
+[
+  {
+    "id": "PORT-01",
+    "pdf_sha256": "c8d7ec52cad2ce5987d099a7019ee7c72375fbdbcc85611c6119bc4238d099e9",
+    "original_rows": 2,
+    "extracted_candidates": 2,
+    "matched_codes": 2,
+    "raw_field_exact": {
+      "course_name": 2,
+      "earned_credits": 2,
+      "grade": 0,
+      "classification": 2
+    },
+    "absent_codes": [],
+    "normalized_usable": 1,
+    "normalized_unresolved": 1,
+    "confirmed_from_fixture": 2
+  },
+  {
+    "id": "PORT-02",
+    "pdf_sha256": "7c0d39cef3f8588b85d3fb22eb69cdac816e2e90719d93a95f2d677c3e9f2c40",
+    "original_rows": 2,
+    "extracted_candidates": 2,
+    "matched_codes": 2,
+    "raw_field_exact": {
+      "course_name": 2,
+      "earned_credits": 2,
+      "grade": 0,
+      "classification": 2
+    },
+    "absent_codes": [],
+    "normalized_usable": 1,
+    "normalized_unresolved": 1,
+    "confirmed_from_fixture": 2
+  },
+  {
+    "id": "PORT-03",
+    "pdf_sha256": "4239c3ee4889084a85e2c738e36e181783a423a3bf35ee26cec55ffc560648bf",
+    "original_rows": 3,
+    "extracted_candidates": 3,
+    "matched_codes": 3,
+    "raw_field_exact": {
+      "course_name": 3,
+      "earned_credits": 3,
+      "grade": 0,
+      "classification": 3
+    },
+    "absent_codes": [],
+    "normalized_usable": 3,
+    "normalized_unresolved": 0,
+    "confirmed_from_fixture": 3
+  },
+  {
+    "id": "PORT-04",
+    "pdf_sha256": "cc535ed5325c2bf801b4c45fbe331424ddf59b4c0eb4614e9409dabb0a3aa18f",
+    "original_rows": 3,
+    "extracted_candidates": 3,
+    "matched_codes": 3,
+    "raw_field_exact": {
+      "course_name": 3,
+      "earned_credits": 3,
+      "grade": 0,
+      "classification": 3
+    },
+    "absent_codes": [],
+    "normalized_usable": 1,
+    "normalized_unresolved": 2,
+    "confirmed_from_fixture": 3
+  },
+  {
+    "id": "PORT-05",
+    "pdf_sha256": "1a27c5e78f039178e8c3130dfa6e5654cf8ae54b0ad27501250540b939d5e46c",
+    "original_rows": 47,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 36,
+      "earned_credits": 41,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 33,
+    "normalized_unresolved": 8,
+    "confirmed_from_fixture": 41
+  },
+  {
+    "id": "PORT-06",
+    "pdf_sha256": "3bb9f9aa380199807b4c21cc47b6a8057cbce864e7812f6485a3ea98f61366ad",
+    "original_rows": 46,
+    "extracted_candidates": 40,
+    "matched_codes": 40,
+    "raw_field_exact": {
+      "course_name": 34,
+      "earned_credits": 40,
+      "grade": 0,
+      "classification": 40
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 31,
+    "normalized_unresolved": 9,
+    "confirmed_from_fixture": 40
+  },
+  {
+    "id": "PORT-07",
+    "pdf_sha256": "4b2841e873ffe29f629c0910e3b74ccd43e8e0bb576cce0cf1b91ead55d48842",
+    "original_rows": 47,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 35,
+      "earned_credits": 41,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST001",
+      "TEST002",
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 33,
+    "normalized_unresolved": 8,
+    "confirmed_from_fixture": 41
+  },
+  {
+    "id": "PORT-08",
+    "pdf_sha256": "c01c716ae1e36dee995596161df46f5f04c84ae961a3e7e4764a1b6466f82953",
+    "original_rows": 45,
+    "extracted_candidates": 41,
+    "matched_codes": 41,
+    "raw_field_exact": {
+      "course_name": 35,
+      "earned_credits": 41,
+      "grade": 0,
+      "classification": 41
+    },
+    "absent_codes": [
+      "TEST003",
+      "TEST004",
+      "TEST005",
+      "TEST006"
+    ],
+    "normalized_usable": 32,
+    "normalized_unresolved": 9,
+    "confirmed_from_fixture": 41
+  }
+]

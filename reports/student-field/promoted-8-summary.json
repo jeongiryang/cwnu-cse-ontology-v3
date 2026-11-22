@@ -1,0 +1,26 @@
+{
+  "tag": "promoted-8",
+  "bank": "unseen8",
+  "n": 8,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 8
+  },
+  "latency": {
+    "observed": 8,
+    "first_median": 6.200000047683716,
+    "first_p95": 65.60000038146973,
+    "done_median": 7.850000381469727,
+    "done_p95": 67
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 1,
+  "group_scores": {
+    "학생 후속 검증": {
+      "P": 8
+    }
+  }
+}

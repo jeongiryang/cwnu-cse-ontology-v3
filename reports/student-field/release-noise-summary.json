@@ -1,0 +1,38 @@
+{
+  "tag": "release-noise",
+  "bank": "ambiguity48",
+  "n": 48,
+  "product": "3a631514e6c57d8e7a98b71ebc8dbf32deb8f201",
+  "grades": {
+    "P": 48
+  },
+  "latency": {
+    "observed": 48,
+    "first_median": 6.050000190734863,
+    "first_p95": 102.30000019073486,
+    "done_median": 7.200000047683716,
+    "done_p95": 103.80000019073486
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 3,
+  "group_scores": {
+    "의미 없는 입력": {
+      "P": 12
+    },
+    "인사·반응": {
+      "P": 8
+    },
+    "대상·의도 불명": {
+      "P": 8
+    },
+    "잡음이 섞인 실제 질문": {
+      "P": 12
+    },
+    "직전 대화가 있는 반응": {
+      "P": 8
+    }
+  }
+}

@@ -19,7 +19,12 @@ def visible(s):
 
 
 def loadrun(tag,bank):
-    qs=read(HERE/(bank+".json"));raw=OUT/(tag+".jsonl")
+    if bank in ('legacy630','common40'):
+        from evaluation.common_retest.review import bank as previous_bank,rubric
+        family='630' if bank=='legacy630' else 'common'
+        qs=[{**q,'gold':rubric(q,family),'operation':q.get('family',q.get('group','학사')),'source_ids':q.get('source_ids',[]),'pages':q.get('pages',[])} for q in previous_bank(family).values()]
+    else:qs=read(HERE/(bank+".json"))
+    raw=OUT/(tag+".jsonl")
     logs=[json.loads(l) for l in raw.read_text("utf8").splitlines() if l.endswith("}")]
     rows=[r for r in logs if r.get("event")=="result"]
     if len(rows)!=len(qs) or set(r["id"] for r in rows)!=set(q["id"] for q in qs):
@@ -47,6 +52,7 @@ def decision(q,r):
     if a.get("audit_status"):
         # Audit status is checked separately. A correct file upload alone does not prove a correct chat response.
         return None
+    if q['operation']=='세과목중유일영역' and '이미이수한' in flat:return None
     if a.get("choose") and len(s)<=140:
         primary=all(any(compact(z) in flat for z in opt) for opt in a["choose"])
         others=any(compact(z) in flat for opt in a.get("others",[]) for z in opt)
@@ -81,10 +87,15 @@ def main():
             if old.get('event')=='result' and old.get('outcome')=='done' and old.get('wire_matches_ui') and not old.get('audit',{}).get('differences') and old.get('id') in grades:
                 forms[(old['id'],equivalents(old['text']))]=grades[old['id']]
     result={};pending=[]
+    old_marks={}
+    if a.bank in ('legacy630','common40'):
+        from .legacy import historical
+        old_marks=historical(qs,rows,a.bank)
     for q in qs:
         r=rows[q["id"]];sig=hashlib.sha256(r.get("text","").encode()).hexdigest()
         m=decision(q,r) if r.get('outcome')!='done' or not r.get('wire_matches_ui') or r.get('audit',{}).get('differences') else None
-        m=m or manual.get(q['id'],{}).get(sig) or forms.get((q['id'],equivalents(r.get('text','')))) or decision(q,r) or reply(q,r) or review(q,r)
+        m=m or manual.get(q['id'],{}).get(sig) or forms.get((q['id'],equivalents(r.get('text','')))) or old_marks.get(q['id'])
+        if not m and a.bank not in ('legacy630','common40'):m=decision(q,r) or reply(q,r) or review(q,r)
         if not m:
             pending.append(dict(id=q["id"],hash=sig,question=q["question"],gold=q["gold"],text=r.get("text",""),
                                 operation=q["operation"],answer=q.get("answer",{}),route=(r.get("terminal") or {}).get("trace",{}).get("routes",[])))

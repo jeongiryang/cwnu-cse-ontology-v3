@@ -1,0 +1,29 @@
+{
+  "tag": "promoted-20",
+  "bank": "external20",
+  "n": 20,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 20
+  },
+  "latency": {
+    "observed": 20,
+    "first_median": 8.150000095367432,
+    "first_p95": 76.2000002861023,
+    "done_median": 9.799999952316284,
+    "done_p95": 77.90000009536743
+  },
+  "file_uploads": 4,
+  "file_engine_exact": 4,
+  "file_median_ms": 12.800000190734863,
+  "file_chat_exact": 4,
+  "slow_count": 2,
+  "group_scores": {
+    "별도 학생 상담": {
+      "P": 16
+    },
+    "가상 엑셀 별도 상담": {
+      "P": 4
+    }
+  }
+}

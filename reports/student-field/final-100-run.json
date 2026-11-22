@@ -1,0 +1,14 @@
+{
+  "product": "700fed9b9041b132e00549a2bcf0200cc02530dc",
+  "bank_hash": "0e543f77a0c84c2d7a4245c1e5a96058efdb2031d6da01cc15b48c9958c78cb0",
+  "fixtures_hash": "6d962912f10577a2027723d49375537265e3236804a084b62aa09c797ef2462e",
+  "model_digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+  "student": {
+    "configured": true,
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+  },
+  "ui": "http://127.0.0.1:19903",
+  "n": 100,
+  "slow_rule": "first >= 5s OR completion >= 10s OR at/above each within-bank p95"
+}

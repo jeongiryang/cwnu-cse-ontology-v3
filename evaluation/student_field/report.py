@@ -10,6 +10,11 @@ from .assess import loadrun
 from .teacher import read,save,HERE,OUT
 
 
+def write_report(path,lines):
+    body="\n".join(line.rstrip() for line in "\n".join(lines).splitlines()).rstrip()
+    path.write_text(body+"\n",encoding="utf8",newline="\n")
+
+
 def pctl(xs,p):
     return sorted(xs)[max(0,ceil(len(xs)*p)-1)] if xs else None
 
@@ -82,7 +87,7 @@ def render(tag,bank,title):
         if q.get("fixture"):l+=["**엑셀**　"+q["fixture"]+".xlsx · 업로드 판정 "+seconds(r.get("audit",{}).get("ms")),""]
         lines.extend(l)
     if not diag:lines+=["해당 문항 없음.",""]
-    (OUT/(tag+"-items.md")).write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
+    write_report(OUT/(tag+"-items.md"),lines)
     return summary
 
 

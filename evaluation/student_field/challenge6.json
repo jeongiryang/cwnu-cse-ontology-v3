@@ -1,0 +1,125 @@
+[
+  {
+    "group": "새 후속 상담",
+    "operation": "근무 희망 분야와 인쇄 자료",
+    "question": "학과 진로 자료에 교육기관의 컴퓨터강사도 나오나요? 채용 접수 날짜도 이 자료로 확인할 수 있는지 궁금해요.",
+    "gold": "교육기관의 컴퓨터강사가 진출 분야로 명시. 채용 접수일은 해당 기관의 공고 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0015:meaning"
+    ],
+    "pages": [
+      14
+    ],
+    "signature": "근무 희망 분야와 인쇄 자료/pdf19:curriculum:2026:page:14:line:0015:meaning",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-001"
+  },
+  {
+    "group": "새 후속 상담",
+    "operation": "학과장 상담 전 필수 확인",
+    "question": "컴퓨터그래픽스가 단일전공과 부전공에서 각각 필수인가요? 과목명이 비슷해서 다른 수업이랑 헷갈려요.",
+    "gold": "단일전공 전공선택. 부전공 필수 표시 없음.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:008:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "학과장 상담 전 필수 확인/pdf19:curriculum:2026:page:17:table:01:row:008:offering",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-002"
+  },
+  {
+    "group": "새 후속 상담",
+    "operation": "동아리 선후배의 전공 비교",
+    "question": "운영체제를 같이 듣는 두 사람이 컴공 단일전공과 부전공이에요. 편성표로 보면 두 사람 모두 필수 수업을 듣는 건가요?",
+    "gold": "운영체제는 단일전공 전공필수이며 부전공 필수 표시도 있다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "동아리 선후배의 전공 비교/pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-003"
+  },
+  {
+    "group": "새 후속 상담",
+    "operation": "서로 다른 과목의 이수 서류",
+    "question": "교환학생 지원서 수강목록에 이산수학과 자료구조 두 과목의 영문명을 붙여넣으려고 합니다. 학교가 쓰는 이름을 각각 알려주세요.",
+    "gold": "Discrete mathematics / Data Structure",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "서로 다른 과목의 이수 서류/pdf19:curriculum:2026:page:17:table:01:row:004:offering/pdf19:curriculum:2026:page:17:table:01:row:006:offering",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-004"
+  },
+  {
+    "group": "새 후속 상담",
+    "operation": "학사 서류와 졸업 심사의 차이",
+    "question": "성적표에는 컴공 교양을 47학점 취득한 걸로 찍혔는데, 졸업에 인정되는 교양학점과 총취득학점은 각각 얼마라고 적어야 하나요?",
+    "gold": "교양 졸업 인정 42, 교양 총취득 47. 초과 5는 졸업소요학점 미산입.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "학사 서류와 졸업 심사의 차이/pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-005"
+  },
+  {
+    "group": "새 후속 상담",
+    "operation": "다음 학기 면제 학점 예산",
+    "question": "컴공에서 교양 이수내역에 32학점이 있어요. 대학영어 면제를 받아도 교양 최소까지 아직 얼마나 부족해요?",
+    "gold": "최소 34학점까지 2학점 부족. 면제분의 자동 학점 부여 없음.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:table:02:row:001:exemption"
+    ],
+    "pages": [
+      1,
+      16
+    ],
+    "signature": "다음 학기 면제 학점 예산/pdf19:curriculum:2026:page:01:table:02:row:001:exemption/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {},
+    "check_fields": [
+      "category",
+      "english_name",
+      "course_code"
+    ],
+    "id": "U5-006"
+  }
+]

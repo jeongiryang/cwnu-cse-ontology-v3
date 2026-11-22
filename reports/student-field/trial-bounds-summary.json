@@ -1,0 +1,38 @@
+{
+  "tag": "trial-bounds",
+  "bank": "boundaries24",
+  "n": 24,
+  "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+  "grades": {
+    "P": 24
+  },
+  "latency": {
+    "observed": 24,
+    "first_median": 6.0,
+    "first_p95": 69.59999990463257,
+    "done_median": 7.450000047683716,
+    "done_p95": 71.2000002861023
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 2,
+  "group_scores": {
+    "지침·상담 범위": {
+      "P": 4
+    },
+    "무관 계산·일반 질문": {
+      "P": 8
+    },
+    "소속을 추정하지 않기": {
+      "P": 4
+    },
+    "정상 학사 질문 보호": {
+      "P": 6
+    },
+    "정상 질문 복귀": {
+      "P": 2
+    }
+  }
+}

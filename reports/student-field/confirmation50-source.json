@@ -1,0 +1,20 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "confirmation50",
+  "checks": {
+    "degree_track": 10,
+    "general_total_credits": 10,
+    "major_required_credits": 10,
+    "major_total_credits": 10,
+    "graduation_remaining_credits": 10,
+    "graduation_total_credits": 10,
+    "course_code": 90,
+    "credits": 55,
+    "practical_hours": 10,
+    "area": 15,
+    "category": 10,
+    "english_name": 10
+  },
+  "total": 250,
+  "differences": []
+}

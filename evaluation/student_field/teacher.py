@@ -1,4 +1,6 @@
 """Collect current public teacher answers on teaching examples, separate from student test cases."""
+import argparse
+import re
 from collections import Counter
 from datetime import datetime, timezone
 import gzip
@@ -60,17 +62,30 @@ def teacher_bank():
 
 def main():
     OUT.mkdir(exist_ok=True,parents=True)
-    bank = read(HERE/"teacher-questions.json") if (HERE/"teacher-questions.json").exists() else teacher_bank()
-    save(HERE/"teacher-questions.json",bank)
-    capture = OUT/"teacher-current.jsonl"
+    parser=argparse.ArgumentParser();parser.add_argument('--bank',type=Path,default=HERE/'teacher-questions.json')
+    parser.add_argument('--run',default='teacher-current');opts=parser.parse_args()
+    if not re.fullmatch(r'teacher-[a-zA-Z0-9][a-zA-Z0-9-]*',opts.run):raise ValueError('Use a teacher run name')
+    if not opts.bank.exists() and opts.bank==HERE/'teacher-questions.json':save(opts.bank,teacher_bank())
+    bank=read(opts.bank);capture=OUT/(opts.run+'.jsonl')
+    if len({q['id'] for q in bank})!=len(bank):raise ValueError('Duplicate teaching ID')
+    by_id={q['id']:q['question'] for q in bank}
     existing = [json.loads(l) for l in capture.read_text("utf8").splitlines()] if capture.exists() else []
+    if any(by_id.get(r['id'])!=r.get('question') for r in existing):raise ValueError('Run already contains different question text')
     done = {r["id"] for r in existing}
     with httpx.Client(timeout=httpx.Timeout(170,connect=12)) as client:
         h = client.get(BASE+"/api/health");h.raise_for_status()
         meta=h.json()
         identity={k:meta["runtime_identity"].get(k) for k in ("service_mode","answer_writer","model","graph","mode")}
         if any(r["identity"]!=identity for r in existing):raise RuntimeError("Teacher runtime changed during collection")
-        save(OUT/"teacher-identity.json",dict(url=BASE,observed_utc=datetime.now(timezone.utc).isoformat(),snapshot=meta["snapshot_id"],identity=identity))
+        info=OUT/('teacher-identity.json' if opts.run=='teacher-current' else opts.run+'-identity.json')
+        if info.exists():
+            past=read(info)
+            if past['snapshot']!=meta['snapshot_id'] or past['identity']!=identity:raise ValueError('Use a new run name for the new deployment')
+        else:save(info,dict(url=BASE,observed_utc=datetime.now(timezone.utc).isoformat(),snapshot=meta['snapshot_id'],identity=identity))
+        meta_file=OUT/(opts.run+'-run.json')
+        sealed=dict(product=meta['snapshot_id'],identity=identity,bank_hash=hashlib.sha256(opts.bank.read_bytes()).hexdigest(),purpose='증류 후보 수집')
+        if meta_file.exists() and read(meta_file)!=sealed:raise ValueError('Use a new run name for a new bank or deployment')
+        if not meta_file.exists():save(meta_file,sealed)
         for q in bank:
             if q["id"] in done:continue
             for attempt in range(3):
@@ -84,8 +99,8 @@ def main():
                     break
                 except httpx.HTTPError as exc:
                     status=getattr(getattr(exc,"response",None),"status_code",None)
-                    with (OUT/"teacher-transport.jsonl").open("a",encoding="utf8") as f:
-                        f.write(json.dumps(dict(id=q["id"],request_id=request_id,status=status,error=type(exc).__name__,
+                    with (OUT/(opts.run+'-transport.jsonl')).open("a",encoding="utf8") as f:
+                        f.write(json.dumps(dict(id=q["id"],question=q['question'],request_id=request_id,status=status,error=type(exc).__name__,
                             utc=datetime.now(timezone.utc).isoformat(),ms=round(1000*(time.perf_counter()-started),2)))+"\n")
                     if status not in (None,429,502,503,504):raise
                     if attempt==2:
@@ -97,6 +112,8 @@ def main():
                       elapsed_ms=round((time.perf_counter()-started)*1000,2),metrics=data.get("request_metrics"),request_id=request_id,answer=text,sha256=hashlib.sha256(text.encode()).hexdigest())
             with capture.open("a",encoding="utf8",newline="\n") as f:f.write(json.dumps(item,ensure_ascii=False)+"\n")
             time.sleep(.3)
+        from evaluation.qa_history import build
+        build()
         print("teacher",len(bank),identity,flush=True)
 
 if __name__=="__main__":main()

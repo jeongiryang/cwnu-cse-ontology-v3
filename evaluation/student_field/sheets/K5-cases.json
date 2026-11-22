@@ -1,0 +1,283 @@
+[
+  {
+    "id": "K5-X001",
+    "file": "K5-X001.xlsx",
+    "title": "졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 충족.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "major": {
+        "earned": 81
+      },
+      "total": {
+        "earned": 133
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X002",
+    "file": "K5-X002.xlsx",
+    "title": "졸업 인정 총학점 130학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major_required": {
+        "earned": 18,
+        "missing": 3
+      },
+      "remaining": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 130
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X003",
+    "file": "K5-X003.xlsx",
+    "title": "졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "balanced": {
+        "earned": 12
+      },
+      "balanced_areas": {
+        "missing_items": [
+          "디지털커뮤니케이션"
+        ]
+      },
+      "major": {
+        "earned": 81
+      },
+      "total": {
+        "earned": 133
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X004",
+    "file": "K5-X004.xlsx",
+    "title": "졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "remaining": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 133
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X005",
+    "file": "K5-X005.xlsx",
+    "title": "졸업 인정 총학점 127학점, 전공 합계 78학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "remaining": {
+        "missing": 3
+      },
+      "major_required": {
+        "missing": 3
+      },
+      "major": {
+        "earned": 78
+      },
+      "total": {
+        "earned": 127
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X006",
+    "file": "K5-X006.xlsx",
+    "title": "졸업 인정 총학점 135학점, 공식 졸업잔여 15학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "remaining": {
+        "earned": 15
+      },
+      "total": {
+        "earned": 135
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X007",
+    "file": "K5-X007.xlsx",
+    "title": "졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 충족.",
+    "expected": "충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 34
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "major": {
+        "earned": 81
+      },
+      "total": {
+        "earned": 133
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X008",
+    "file": "K5-X008.xlsx",
+    "title": "졸업 인정 총학점 131학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "expected": "미충족",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true",
+      "international": "false"
+    },
+    "rules": {
+      "general": {
+        "earned": 32
+      },
+      "foundation_areas": {
+        "status": "충족"
+      },
+      "remaining": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 131
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X009",
+    "file": "K5-X009.xlsx",
+    "title": "졸업 인정 총학점 12학점, 전공 합계 12학점. 최종 판정 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "major": {
+        "earned": 12
+      },
+      "total": {
+        "earned": 12
+      }
+    },
+    "issue": null
+  },
+  {
+    "id": "K5-X010",
+    "file": "K5-X010.xlsx",
+    "title": "졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 확인 필요.",
+    "expected": "확인 필요",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "rules": {
+      "remaining": {
+        "earned": 18
+      },
+      "total": {
+        "earned": 133
+      }
+    },
+    "issue": "확인"
+  }
+]

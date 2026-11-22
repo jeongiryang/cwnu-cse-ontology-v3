@@ -27,6 +27,7 @@ def main(bank):
                 major=page in (17,18)
                 lookup=({"course_code":3,"credits":6,"theory_hours":7,"practical_hours":8,"competency":9,"category":2,"offering_terms":1}
                         if major else {"course_code":2,"credits":5,"theory_hours":6,"practical_hours":7,"offering_terms":8,"category":0,"area":1,"competency":9,"related_department":10})
+                lookup['english_name']=5 if major else 4
                 t=tables[page][r["table_index"]-1];idx=r["table_row"]
                 for key in sorted({"course_code",*q.get("check_fields",[])}):
                     if key not in lookup:continue

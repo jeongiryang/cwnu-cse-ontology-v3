@@ -1,6 +1,8 @@
 """Append-only index of benchmark questions and actual replies; never reads student traffic."""
 import argparse
 from collections import Counter,defaultdict
+from datetime import datetime, timezone
+from heapq import nlargest
 import gzip
 import hashlib
 import json
@@ -65,6 +67,7 @@ def evidence(file, byid, byhash):
     is_teacher=file.name.startswith('teacher') or 'teacher' in file.stem.lower()
     purpose=('증류 후보 수집' if file.stem in ('teacher','teacher-current','teacher-ambiguity-train') or file.stem.startswith('teacher-personal') else
              '증류 수집 전송' if file.stem=='teacher-transport' else '실측·검증')
+    purpose=run.get('purpose',purpose)
     if file.name=='rc12-historical-professor.json':
         for i,x in enumerate(read(file),1):
             yield i,dict(id=x['id'],input=x['question'],answer=x['legacy_answer'],system='11월 시연',purpose='저장된 시연 평가',
@@ -98,7 +101,7 @@ def evidence(file, byid, byhash):
         fixture=q.get('fixture')
         if answer is None and "actual" in row:
             fixture=ident;answer=clean_actual(row['actual'])
-        if answer is None and row.get('status') is not None and file.stem!='teacher-transport':continue
+        if answer is None and row.get('status') is not None and not file.stem.endswith('-transport'):continue
         metrics=row.get('metrics') or {};elapsed=metrics.get('elapsed_seconds')
         yield line,dict(id=ident,attempt_key=key,input=inp,answer=answer,workbook=fixture,purpose=purpose,
                 system='팀원' if is_teacher else '11월 시연' if file.stem.startswith('legacy') else '우리',
@@ -165,7 +168,7 @@ def _build():
     atomic(HISTORY/'index.json',(json.dumps(summary,ensure_ascii=False,indent=2)+'\n').encode())
     content=['# 테스트 질문·실제 답변 이력','',f"실행 기록 {len(index)}묶음, 보관 행 {summary['records']}개. 실제 답변 본문이 있는 행은 {summary['text_answers']}개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.",
         '',"같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.",
-        '',"특정 문항은 저장소에서 다음 명령으로 조회할 수 있습니다.","","~~~sh","python -m evaluation.qa_history find 자료구조 --limit 5","~~~",
+        '',"특정 문항의 질문·실제 답변·판정은 저장소에서 다음 명령으로 최근 실행부터 조회할 수 있습니다.","","~~~sh","python -m evaluation.qa_history find 자료구조 --limit 5","~~~",
         '',"새 테스트의 원본 JSONL을 보관한 뒤 `python -m evaluation.qa_history build`를 실행하면 새 시도를 추가합니다. 기존 시도의 질문 또는 실제 답변이 바뀌면 병합을 멈춥니다.",
         '',"| 원본 실행 | 질문·파일 판정 등 보관 행 | 답변 본문 |","|---|---:|---:|"]
     for i in index:content.append(f"| [{i['raw'][8:]}](../{i['raw'][8:]}) | {i['records']} | {i['text_answers']} |")
@@ -175,16 +178,29 @@ def _build():
 
 def find(query,limit,model=None):
     from .qa_reviews import decision
-    hits=0
-    for f in sorted((HISTORY/'runs').rglob('*.jsonl.gz'),reverse=True):
-        for r in archived(f):
-            if model and r.get('system')!=model:continue
-            if query not in (r.get('input') or "") and query not in r['id']:continue
-            if r.get('system')=='팀원' and Path(r['source']).parent.name=='student-field' and not r.get('product'):
+    def matching():
+        for f in (HISTORY/'runs').rglob('*.jsonl.gz'):
+            for r in archived(f):
+                if (not model or r.get('system')==model) and (query in (r.get('input') or "") or query in r['id']):
+                    yield r
+    def chronology(r):
+        try:
+            t=datetime.fromisoformat(str(r['utc']).replace('Z','+00:00'))
+            return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp(),r['line']
+        except (KeyError,ValueError):
+            return -1,r['line']
+    hits=nlargest(limit,matching(),key=chronology)
+    for r in hits:
+        if r.get('system')=='팀원' and Path(r['source']).parent.name=='student-field' and not r.get('product'):
+            source=ROOT/r['source'];sidecar=source.with_name(source.stem+'-run.json')
+            meta=read(sidecar) if sidecar.exists() else {}
+            if meta.get('product') and meta.get('identity'):
+                r={**r,'observed_teacher_snapshot':meta['product'],'observed_teacher_models':meta['identity']}
+            elif source.stem in ('teacher-common36','teacher-current','teacher-personal-table','teacher-personal-labeled',
+                                  'teacher-ambiguity-train','teacher-ambiguity48','teacher-timing24'):
                 identity=read(REPORTS/'student-field/teacher-identity.json')
                 r={**r,'observed_teacher_snapshot':identity['snapshot'],'observed_teacher_models':identity['identity']}
-            print(json.dumps({**r,'review':decision(r)},ensure_ascii=False));hits+=1
-            if hits>=limit:return
+        print(json.dumps({**r,'review':decision(r)},ensure_ascii=False))
     if not hits:print('검색 결과가 없습니다.')
 
 

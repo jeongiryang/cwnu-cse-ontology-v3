@@ -1,0 +1,429 @@
+[
+  {
+    "group": "별도 학생 상담",
+    "operation": "보충 수강 계획",
+    "question": "단일전공이고 교양 이수표에 29학점이 찍혔어요. 대학영어 면제를 받아도 최소 교양까지 5학점 더 들어야 한다는 계산 맞아요?",
+    "gold": "34−29=5학점. 면제로 별도 학점은 부여하지 않는다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:table:02:row:001:exemption"
+    ],
+    "pages": [
+      1,
+      16
+    ],
+    "signature": "보충 수강 계획/pdf19:curriculum:2026:page:01:table:02:row:001:exemption/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-001"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "두 칸 나눠 쓰기",
+    "question": "수업계획표에서 웹프로그래밍의 실기를 학점이랑 혼동했어요. 이 두 칸에 들어가는 숫자를 알려주세요.",
+    "gold": "3학점, 실기 2시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:002:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "두 칸 나눠 쓰기/pdf19:curriculum:2026:page:17:table:01:row:002:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-002"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "교양 영역의 인정 기준",
+    "question": "편입한 제 친구도 일반 신입생처럼 균형교양 네 영역에서 한 과목씩 모두 들어야 하나요?",
+    "gold": "편입생은 교양 영역별 의무 이수에서 제외. 일반 신입생은 네 영역별 각 1과목 이상.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:cd364238a076",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      1,
+      16
+    ],
+    "signature": "교양 영역의 인정 기준/pdf19:curriculum:2026:page:01:policy:cd364238a076/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-003"
+  },
+  {
+    "group": "가상 엑셀 별도 상담",
+    "operation": "낙제와 졸업 부족분",
+    "question": "이 엑셀에서 낙제 과목 때문에 부족한 전공필수 학점과 전체 인정 총학점을 심사용으로 적어야 해요. 몇 학점씩인가요?",
+    "gold": "전공필수 3학점 부족, 전체 인정 127학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "낙제와 졸업 부족분/pdf19:curriculum:2026:page:16:table:02:row:003:track/1",
+    "answer": {},
+    "fixture": "L5-X002",
+    "source": "개별 학생 합성 이수표와 독립 산출표",
+    "id": "L5-004"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "전공 전환 준비",
+    "question": "전공을 44학점 인정받은 상태에서 컴공 복수전공으로 심사하면 전공 합계 기준에 닿기까지 몇 학점 남아요?",
+    "gold": "45−44=1학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:005:track"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "전공 전환 준비/pdf19:curriculum:2026:page:16:table:02:row:005:track",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-005"
+  },
+  {
+    "group": "가상 엑셀 별도 상담",
+    "operation": "총량과 빠진 영역",
+    "question": "제 이수표의 총학점은 기준에 닿았을까요? 균형교양에서 빠진 영역 이름이 있으면 그 이름과 제 전체 판정을 같이 보여주세요.",
+    "gold": "균형교양 12학점과 총 130학점. 디지털커뮤니케이션 영역 미이수로 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "총량과 빠진 영역/pdf19:curriculum:2026:page:16:table:02:row:003:track/2",
+    "answer": {},
+    "fixture": "L5-X003",
+    "source": "개별 학생 합성 이수표와 독립 산출표",
+    "id": "L5-006"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "학점으로 대체 가능한지",
+    "question": "심층상담이 0학점이면 그 수업을 빼고 다른 전공 3학점을 더 들어도 필수 수업을 전부 들은 셈이에요?",
+    "gold": "심층상담은 0학점 전공필수로 1회 이상 필요하고 다른 과목의 학점으로 대체할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      18
+    ],
+    "signature": "학점으로 대체 가능한지/pdf19:curriculum:2026:page:18:table:01:row:021:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-007"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "예전 학번의 권장 과목",
+    "question": "2023학년도 교육과정을 적용받고 있어요. 학과지정 과목 세 개 중 하나를 빼면 그 지정 때문에 졸업이 막혀요?",
+    "gold": "2021~2024 적용자는 학과지정 교과목 이수 의무 해제.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1"
+    ],
+    "pages": [
+      19
+    ],
+    "signature": "예전 학번의 권장 과목/pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-008"
+  },
+  {
+    "group": "가상 엑셀 별도 상담",
+    "operation": "인정 구분 교차 확인",
+    "question": "근로장학 신청 전이라 첨부한 내 성적표에서 전공 합계와 교양 인정학점을 각각 보고 싶어요. 최종 졸업 판정은 어떤지도 써주세요.",
+    "gold": "전공 78, 교양 34, 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "인정 구분 교차 확인/pdf19:curriculum:2026:page:16:table:02:row:003:track/0",
+    "answer": {},
+    "fixture": "L5-X001",
+    "source": "개별 학생 합성 이수표와 독립 산출표",
+    "id": "L5-009"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "포트폴리오 분류",
+    "question": "프로그래밍언어론이 로드맵에서 어느 학년 몇 학기의 어느 전공능력 열에 있죠? 상담서에 한 줄로 옮기고 싶어요.",
+    "gold": "2학년 2학기 전공기초능력.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "포트폴리오 분류/pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:1",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-010"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "졸업 후 진로 탐색",
+    "question": "전산직 공무원으로 갈 수 있다고 하는데 학과 진로 안내에도 있나요? 다음 공채 일정도 여기서 확인되는지 궁금해요.",
+    "gold": "전산직 공무원이 진출 분야에 있다. 실제 공채 일정은 모집공고에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0015:meaning"
+    ],
+    "pages": [
+      14
+    ],
+    "signature": "졸업 후 진로 탐색/pdf19:curriculum:2026:page:14:line:0015:meaning",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-011"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "면제 서류의 경계값",
+    "question": "지텔프 3급 85점하고 2급 64점 두 성적표가 있어요. 어느 기록을 내야 대학영어 면제 점수를 넘기거나 채우나요?",
+    "gold": "3급 85점은 충족, 2급 64점은 65점 기준 미달.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:007:exemption",
+      "pdf19:curriculum:2026:page:01:table:02:row:006:exemption"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "면제 서류의 경계값/pdf19:curriculum:2026:page:01:table:02:row:006:exemption/pdf19:curriculum:2026:page:01:table:02:row:007:exemption",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-012"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "다른 학과 학생의 신청",
+    "question": "세무 전공 친구가 현대생활과세금 장바구니에 넣었어요. 수강제한표에서 제한 학과와 실제 남은 자리를 모두 확인할 수 있나요?",
+    "gold": "제한 학과는 세무. 남은 자리는 실시간 수강신청 시스템에서 확인.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4"
+    ],
+    "pages": [
+      2
+    ],
+    "signature": "다른 학과 학생의 신청/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-013"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "최소와 최대 구분",
+    "question": "교양을 딱 42학점 들은 컴공 학생은 일반 교양 인정 상한을 넘긴 학점이 있어요?",
+    "gold": "컴공 일반 상한은 42학점이므로 초과 0학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "pages": [
+      1
+    ],
+    "signature": "최소와 최대 구분/pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-014"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "연구실 지원 전 표 확인",
+    "question": "자료구조와 웹프로그래밍의 영문명을 지원서 수강목록에 둘 다 써야 해요. 공식 명칭이 뭐죠?",
+    "gold": "Data Structure, Web Programming.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:002:offering"
+    ],
+    "pages": [
+      17
+    ],
+    "signature": "연구실 지원 전 표 확인/pdf19:curriculum:2026:page:17:table:01:row:002:offering/pdf19:curriculum:2026:page:17:table:01:row:006:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-015"
+  },
+  {
+    "group": "가상 엑셀 별도 상담",
+    "operation": "필수 누락과 합계",
+    "question": "제 성적표는 총 130인 것으로 보여요. 그래도 졸업 가능한지, 안 된다면 빠진 전공필수 과목명을 알려주세요.",
+    "gold": "총 130학점, 심층상담 누락으로 미충족. 다른 학점으로 해당 필수 과목을 대신할 수 없다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "필수 누락과 합계/pdf19:curriculum:2026:page:16:table:02:row:003:track/3",
+    "answer": {},
+    "fixture": "L5-X004",
+    "source": "개별 학생 합성 이수표와 독립 산출표",
+    "id": "L5-016"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "암호처럼 쓴 과목명",
+    "question": "선배 메모에 GEA7261이라고만 적혀 있네요. 학과에서 권하는 목록 중 뭘 뜻하고 언제 듣길 권하는 거예요?",
+    "gold": "컴퓨터프로그래밍, 1학년 2학기 권장.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation"
+    ],
+    "pages": [
+      16
+    ],
+    "signature": "암호처럼 쓴 과목명/pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-017"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "실습 수업의 영어명",
+    "question": "해외 학교에 일반화학실험1 수업을 설명해야 해요. 학수번호랑 학교에서 쓰는 영문명을 같이 적어 줄래요?",
+    "gold": "GEA8609, Experiments on General Chemistry 1.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:004:offering"
+    ],
+    "pages": [
+      10
+    ],
+    "signature": "실습 수업의 영어명/pdf19:curriculum:2026:page:10:table:01:row:004:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-018"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "학기 계획 비교",
+    "question": "일반화학실험1이랑 일반화학실험2 중 가을에 복학하면 편성상 들을 수 있는 게 어떤 거예요?",
+    "gold": "일반화학실험2는 2학기, 일반화학실험1은 1학기.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering"
+    ],
+    "pages": [
+      10
+    ],
+    "signature": "학기 계획 비교/pdf19:curriculum:2026:page:10:table:01:row:004:offering/pdf19:curriculum:2026:page:10:table:01:row:005:offering",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-019"
+  },
+  {
+    "group": "별도 학생 상담",
+    "operation": "선수 여부와 별표",
+    "question": "로드맵 별표가 붙으면 필수교과목이라는 건가요, 무조건 앞 학기 수업을 먼저 들어야 한다는 뜻인가요?",
+    "gold": "별표는 필수교과목 표시이며 그 기호로 선수 조건을 정하지 않는다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:note:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "선수 여부와 별표/pdf19:curriculum:2026:page:15:table:02:note:0",
+    "answer": {},
+    "check_fields": [
+      "credits",
+      "course_code",
+      "english_name",
+      "practical_hours",
+      "offering_terms"
+    ],
+    "id": "L5-020"
+  }
+]

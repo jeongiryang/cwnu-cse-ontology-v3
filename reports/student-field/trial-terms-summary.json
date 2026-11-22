@@ -1,0 +1,26 @@
+{
+  "tag": "trial-terms",
+  "bank": "department-terms12",
+  "n": 12,
+  "product": "519e8a1f7def260e5b6bcff238ac7449c71d632b",
+  "grades": {
+    "P": 12
+  },
+  "latency": {
+    "observed": 12,
+    "first_median": 6.3999998569488525,
+    "first_p95": 12.599999904632568,
+    "done_median": 7.900000095367432,
+    "done_p95": 14.400000095367432
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 1,
+  "group_scores": {
+    "학과지정·권장 용어": {
+      "P": 12
+    }
+  }
+}

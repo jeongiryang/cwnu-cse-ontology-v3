@@ -1,0 +1,44 @@
+{
+  "tag": "promoted-630",
+  "bank": "legacy630",
+  "n": 630,
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "grades": {
+    "P": 630
+  },
+  "latency": {
+    "observed": 630,
+    "first_median": 38.69999980926514,
+    "first_p95": 5302.400000095367,
+    "done_median": 40.34999990463257,
+    "done_p95": 5798.800000190735
+  },
+  "file_uploads": 75,
+  "file_engine_exact": 75,
+  "file_median_ms": 13,
+  "file_chat_exact": 75,
+  "slow_count": 34,
+  "group_scores": {
+    "교수": {
+      "P": 26
+    },
+    "조교": {
+      "P": 44
+    },
+    "독립": {
+      "P": 20
+    },
+    "학생": {
+      "P": 225
+    },
+    "PDF": {
+      "P": 180
+    },
+    "보안·범위": {
+      "P": 60
+    },
+    "성적표": {
+      "P": 75
+    }
+  }
+}

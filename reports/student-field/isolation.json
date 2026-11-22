@@ -1,0 +1,61 @@
+{
+  "previous_archived_questions": 1488,
+  "known_teaching_questions": 126,
+  "banks": {
+    "first500": {
+      "count": 500,
+      "distinct_text": 500,
+      "operations": 108,
+      "groups": 12,
+      "fixtures": 45,
+      "sha256": "d4472ab7eba010835e74a4795ee57c6eebee6d32800c41cfcc10025ee706ffcf",
+      "exact_normalized_overlaps": {}
+    },
+    "blind100": {
+      "count": 100,
+      "distinct_text": 100,
+      "operations": 31,
+      "groups": 11,
+      "fixtures": 20,
+      "sha256": "0e543f77a0c84c2d7a4245c1e5a96058efdb2031d6da01cc15b48c9958c78cb0",
+      "exact_normalized_overlaps": {}
+    },
+    "confirmation50": {
+      "count": 50,
+      "distinct_text": 50,
+      "operations": 13,
+      "groups": 9,
+      "fixtures": 10,
+      "sha256": "d37bb2b46ba74ef89329f7781647306449a4ac3146e560c80bfba8b4ecb0a669",
+      "exact_normalized_overlaps": {}
+    },
+    "external20": {
+      "count": 20,
+      "distinct_text": 20,
+      "operations": 20,
+      "groups": 2,
+      "fixtures": 4,
+      "sha256": "5a4e3c98fd65306dd3d18d11045f9b4fc7508f4bc705ec859c9e06ecf2ea5015",
+      "exact_normalized_overlaps": {}
+    },
+    "unseen8": {
+      "count": 8,
+      "distinct_text": 8,
+      "operations": 8,
+      "groups": 1,
+      "fixtures": 0,
+      "sha256": "f4cdbd1f4d2a795825adddeffbe3f0ff6196320f151e0bff45a80e61c1d47703",
+      "exact_normalized_overlaps": {}
+    },
+    "challenge6": {
+      "count": 6,
+      "distinct_text": 6,
+      "operations": 6,
+      "groups": 1,
+      "fixtures": 0,
+      "sha256": "1e4c8d282a463590e4519113aebb415fa33a23c1a6b3582630027fbac847a9ac",
+      "exact_normalized_overlaps": {}
+    }
+  },
+  "method": "NFKC·공백·구두점 정규화. 다른 결정을 요구하는지 생성 절차와 정답을 별도 검토했다. 무작위 재료·수치가 다른 동일 유형도 포함하며 운영 학생의 자연 질문 표본은 아니다."
+}

@@ -1,0 +1,19 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "external20",
+  "checks": {
+    "degree_track": 7,
+    "general_total_credits": 7,
+    "major_required_credits": 7,
+    "major_total_credits": 7,
+    "graduation_remaining_credits": 7,
+    "graduation_total_credits": 7,
+    "course_code": 7,
+    "credits": 7,
+    "english_name": 7,
+    "offering_terms": 7,
+    "practical_hours": 7
+  },
+  "total": 77,
+  "differences": []
+}
