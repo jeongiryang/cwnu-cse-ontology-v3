@@ -1,0 +1,135 @@
+"""Publish per-question responses, review notes and paired browser timings."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+from statistics import median,quantiles
+import subprocess
+
+from evaluation.distillation.assess import GRADES,records
+from evaluation.distillation.report import display_gold,quoted,stage,trace
+from evaluation.policy_compare.report import source as legacy_source
+from evaluation.policy_compare.review import OUT as PREV
+from .review import all_marks,bank,runs_ready,save
+from .measure import ROOT,OUT,BANKS
+
+LABELS={"630":"기존 630","common":"이전 공통 36와 성적표 4","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"수정 후 처음 공개한 40"}
+VERSIONS={"baseline":"수정 전","candidate":"6건 원인 수정 후","final":"독립 평가 후 추가 수정","teacher":"팀원"}
+PROD={"baseline":"cf60c18","candidate":"77f3fdc"}
+def write(path,lines):
+    (OUT/path).write_text("\n".join(lines).rstrip()+"\n",encoding="utf8",newline="\n")
+def pair_time(r):
+    return " / ".join(f"{r[k]/1000:.3f}" if r.get(k)!=None else "—" for k in ("first_text_ms","total_client_ms"))
+def stats(rows,field):
+    v=[r[field]/1000 for r in rows if r["outcome"]=="done" and r.get(field)!=None]
+    if not v:return [None,None]
+    return [median(v),quantiles(v,n=100,method="inclusive")[94] if len(v)>1 else v[0]]
+def numbers(v):
+    return " / ".join("—" if n is None else f"{n:.3f}" for n in v)
+def score(js,rs):
+    cs=Counter(js[k]["grade"] for k in rs)
+    return {"n":len(rs),"grades":dict(cs),"accuracy":cs["P"]/len(rs),"first":stats(rs.values(),"first_text_ms"),
+            "done":stats(rs.values(),"total_client_ms"),"wire_ok":sum(r.get("wire_matches_ui",False) for r in rs.values()),
+            "streamed":sum((r.get("chunks") or 0)>1 for r in rs.values())}
+def row(title,js,rs):
+    v=score(js,rs);g=v["grades"]
+    return f"| {title} | {g.get('P',0)}/{v['n']} ({v['accuracy']:.1%}) | {g.get('S',0)} | {g.get('F',0)} | {g.get('H',0)} | {g.get('E',0)} | {numbers(v['first'])} | {numbers(v['done'])} |"
+def reference(q,tag):
+    if tag in ("common","630"):return legacy_source(q)
+    words=[]
+    if q["pages"]:words.append("PDF 발췌 "+", ".join(map(str,q["pages"]))+"쪽")
+    if q.get("source"):words.append(q["source"])
+    if q.get("source_ids"):words.append("원문 행 "+" · ".join(x.removeprefix("pdf19:curriculum:2026:") for x in q["source_ids"]))
+    return " / ".join(words)
+def heading(s,level=3):
+    return ["","#"*level+" "+s,""]
+def summarize(final):
+    runs=runs_ready(final)
+    marks,pending=all_marks(runs)
+    if pending:raise SystemExit(f"{len(pending)} questions still need a decision")
+    rounds=["baseline","candidate"]+(["final"] if final else [])
+    last=rounds[-1]
+    meta={}; summary=[
+        "# 정확도와 브라우저 스트리밍 시간","",
+        "첫 본문은 전송 버튼을 누른 뒤 사용자가 읽을 수 있는 글자가 처음 화면에 나타난 시점이다. 완료는 브라우저에서 한 답변의 스트림이 끝나고 다시 입력할 수 있게 된 시점이다. 시간은 초 단위 중앙값 / 95백분위수다. 완전정답만 정확도 분자에 포함했다.","",
+        "| 문항·버전 | 완전정답 | 부분 | 오답 | 판단 보류 | 실행 오류 | 첫 본문 중앙 / p95 (초) | 완료 중앙 / p95 (초) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for tag in ("630","fresh","independent","sealed"):
+        for version in rounds:
+            name=version+"-"+tag
+            if name not in runs:continue
+            rs=runs[name];js=marks[name]
+            summary.append(row(LABELS[tag]+" · "+VERSIONS[version],js,rs))
+    teacher=records(PREV/"teacher-holdout.jsonl");teacher_marks=json.loads((PREV/"judgments.json").read_text("utf8"))["teacher-holdout"]
+    trows=["","## 팀원과 공통인 학사 질문 36개","","| 버전 | 완전정답 | 부분 | 오답 | 판단 보류 | 실행 오류 | 첫 본문 중앙 / p95 (초) | 완료 중앙 / p95 (초) |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|",row("팀원 (직전 실제 측정)",teacher_marks,teacher)]
+    for version in rounds:
+        rs=runs[version+"-common"];js=marks[version+"-common"];trows.append(row(VERSIONS[version],js,{k:rs[k] for k in teacher}))
+    summary.extend(trows)
+    summary+=["","팀원 수치는 직전 공개 서비스 측정 당시의 동일 질문과 실제 답변이다. 우리 앱은 같은 PC에서 두 버전 모두 같은 연구실 27B와 동일한 의도 분류 어댑터를 사용했다. 서로 다른 네트워크 경로를 포함한 학생 체감 시간이다.","",
+              "[팀원만 맞힌 6건의 원문·원인](six.md) · [공통 36문항의 실제 답변 비교](common36.md)","","## 독립 500문항의 구성","",
+              "| 유형 | 수정 전 | 6건 원인 수정 후 |"+(" 추가 수정 후 |" if final else ""),"|---|---:|---:|"+("---:|" if final else "")]
+    for g in dict.fromkeys(q["group"] for q in bank("independent").values()):
+        ids=[k for k,q in bank("independent").items() if q["group"]==g]
+        vals=[f"{sum(marks[m+'-independent'][k]['grade']=='P' for k in ids)}/{len(ids)}" for m in rounds]
+        summary.append("| "+g+" | "+" | ".join(vals)+" |")
+    summary+=["","## 평가 방법","",
+              "- 최초 답변을 보존했다. 각 문항은 독립된 브라우저 세션에서 한 번 제출했고 같은 GPU에 동시 요청을 보내지 않았다. 엑셀 문항은 매번 해당 가상 파일을 실제 업로드했다. 채팅 시간은 업로드 완료 뒤 질문 제출부터 계산했다.",
+              "- 기존 630에는 교수·조교·학생 질문, 표현 변형, 서비스 안전성과 성적표가 들어 있다. 미학습 40, 별도 독립 500, 최종 검증 40은 서로 겹치지 않게 고정했다. 독립 500은 PDF 19쪽 전부를 다루고 서로 다른 원문 행 373개를 참조한다. 한 규정은 대상이나 연산을 바꾸어 다시 물을 수 있다.",
+              "- 교양·전공 표 셀과 연계 기호의 원문 대조는 원본 PDF에서 별도로 실행했다. 교수·조교 정답과 엑셀 판정 기준을 함께 사용했다. 어순·답변 길이·특정 형식은 채점 기준에서 제외했다.",
+              "- 모델은 원래 27B 체크포인트와 같은 어댑터로 고정했다. 학습 또는 정답 캐시 추가 없이 조회·계산·판정 연결 코드를 수정했다. 독립 500은 추가 수정 전 성능을 볼 때만 완전한 미관측 집합이다. 추가 수정 후 같은 문항 수치는 회귀 확인용이다.",
+              "- 정답과 합치 여부가 불명확한 응답은 문항과 응답을 대조했다. 로그에서 처음 틀린 내부 단계를 식별할 수 없는 경우 관측 범위를 명시했다."]
+    groupnotes=[]
+    for group in ("교수","조교"):
+        ids=[k for k,q in bank("630").items() if q["group"]==group]
+        groupnotes.append(group+" "+" → ".join(str(sum(marks[v+"-630"][k]["grade"]=="P" for k in ids))+"/"+str(len(ids)) for v in rounds))
+    summary+=["","기존 출제자별 완전정답은 "+" / ".join(groupnotes)+"이다.","",
+              "[남은 오답·부분정답 문항별 원문](remaining.md) · [모든 문항과 실제 응답](items.md) · [측정 원본 목록](manifest.json) · [원본 PDF 셀 대조](source-check.json)"]
+    fixnote=OUT/"changes.md"
+    if fixnote.exists():summary+=["","[평가 종료 후 수정한 원인과 범위](changes.md)"]
+    write("README.md",summary)
+    common=["# 공통 36문항의 실제 답변","","팀원 원문은 직전 공개 서비스 측정에서 저장한 값이다. 시간은 첫 본문 / 완료 초다."]
+    for k,tr in teacher.items():
+        q=bank("common")[k];common+=heading(k+" · "+q["question"])
+        common+=["원자료 정답　"+q["gold"],"","팀원 · "+GRADES[teacher_marks[k]["grade"]]+" · "+pair_time(tr)+"초","",quoted(tr["text"])]
+        for v in rounds:
+            r=runs[v+"-common"][k];j=marks[v+"-common"][k]
+            common+=["",VERSIONS[v]+" · "+GRADES[j["grade"]]+" · "+pair_time(r)+"초","",quoted(r["text"])]
+    write("common36.md",common)
+    all_items=["# 전체 문항과 실제 답변",""]
+    failures=["# 남은 오답과 부분정답","","각 항목은 화면에 도착한 최초 응답으로 판정했다. 근거에는 기준 답과 실제 조회 단계가 함께 있다."]
+    for tag in ("630","common","fresh","independent","sealed"):
+        lname=last+"-"+tag
+        if lname not in runs:continue
+        failures+=heading(LABELS[tag],2)
+        lines=["# "+LABELS[tag]+" 전체 결과",""]
+        fail_count=0
+        for k,q in bank(tag).items():
+            j=marks[lname][k];r=runs[lname][k]
+            gold=display_gold(q) if tag=="630" else q["gold"]
+            top=heading(k+" · "+GRADES[j["grade"]])
+            common_lines=[q["question"],"","기준 답　"+gold,"","원자료　"+reference(q,tag)]
+            lines+=top+common_lines
+            for v in rounds:
+                run=v+"-"+tag
+                if run not in runs:continue
+                ans=runs[run][k]
+                lines+=["",VERSIONS[v]+" · "+GRADES[marks[run][k]["grade"]]+" · "+pair_time(ans)+"초","",quoted(ans.get("text",""))]
+            if j["grade"]!="P":
+                st,obs=stage(q,r,j)
+                detail=["","판정 이유　"+j["reason"],"","관측 단계　"+st+". "+obs]
+                failures+=top+common_lines+["","실제 답변　"+pair_time(r)+"초","",quoted(r.get("text",""))]+detail
+                lines+=detail;fail_count+=1
+        if not fail_count:failures+=["전 문항 완전정답."]
+        write("items-"+tag+".md",lines);all_items.append("- ["+LABELS[tag]+"](items-"+tag+".md)")
+    write("items.md",all_items);write("remaining.md",failures)
+    for name,rs in runs.items():
+        path=OUT/(name+".jsonl");header=json.loads(path.open(encoding="utf8").readline())
+        meta[name]={"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"browser":header.get("browser"),
+                    "capture_checkout":header.get("commit"),"case_hash":header.get("sha256"),"start":header.get("start"),
+                    **score(marks[name],rs)}
+    save(OUT/"manifest.json",meta)
+    print("\n".join(summary[4:next(i for i,x in enumerate(summary) if i>4 and "독립 500문항의 구성" in x)]))
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--final",action="store_true");summarize(p.parse_args().final)
