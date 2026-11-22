@@ -1,0 +1,926 @@
+[
+  {
+    "id": "T-001",
+    "teacher_characters": 31,
+    "displayed_characters": 39,
+    "teacher_sha256": "6320fc968139c350448a1f56fb4103a556520b70e5dd82b457006486a71585de",
+    "displayed_sha256": "8252e2a79d44ef52577f4a2c3ccb52423750e5e0fa3d8e251093ce80a6fc309a",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-002",
+    "teacher_characters": 28,
+    "displayed_characters": 36,
+    "teacher_sha256": "8b702f68695ba7b480f259b158cfb41b85a3ea8aee2e392df3f4e4c597b06132",
+    "displayed_sha256": "be81b267cce8d8fbb08379280f1e1718228a143afa054afa7e33f04123ed4600",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-003",
+    "teacher_characters": 69,
+    "displayed_characters": 77,
+    "teacher_sha256": "5d6f819fc965712c4a303be7ee84bbd17fd1deb3dfb3c89968e60ee68269165d",
+    "displayed_sha256": "b56c9b8ee1aec90992b52fba5229033dc5fcf577ef280c7d7c35ee07afbf5e19",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-004",
+    "teacher_characters": 39,
+    "displayed_characters": 47,
+    "teacher_sha256": "d371541c0dd6eefcf655982b688f86484b9ecd71e32e9144ca4d9a2681afebc0",
+    "displayed_sha256": "2579747f0c540c1e84592b1df1915c4141ee47c864fb3ca2bd6f4da40b8e1241",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-005",
+    "teacher_characters": 29,
+    "displayed_characters": 37,
+    "teacher_sha256": "c741a5de36b76d1c1fbd5197fadc150a61039e5cdaef3ca50f1b5fe29ea9ae29",
+    "displayed_sha256": "61adeaa2180c3b69562ce2125a43b75a45d45b13f7d4210a1923722c95dacffb",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-007",
+    "teacher_characters": 23,
+    "displayed_characters": 31,
+    "teacher_sha256": "9ad9d8299a1ded0b8296019c40b3104fa377d25a66ace1f9d8cb32c253679ebc",
+    "displayed_sha256": "baab95813acf8a07f1f8eacdbf589fa8d85e7ab5e461222dd822b7ed7dd35ed7",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-010",
+    "teacher_characters": 20,
+    "displayed_characters": 28,
+    "teacher_sha256": "17c898c5736ecbf093305ad317c219da40c1f2027123afddf22b3f247b6bf050",
+    "displayed_sha256": "c0640ebdeaaaa154d3c15e27dee2b3e651cf10b35b23b4465429cdc9792d575c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-011",
+    "teacher_characters": 27,
+    "displayed_characters": 35,
+    "teacher_sha256": "5d10caecdd5f58c87b391bf0dbbebeb686464c0185c89727116c2c0b19091ed5",
+    "displayed_sha256": "0c9438fed3c28096d8bbdde707c9d04a3f3873e784b8a3a28d1adb33ada84ebf",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-012",
+    "teacher_characters": 30,
+    "displayed_characters": 39,
+    "teacher_sha256": "12daabed43a53f6ec503ff01cd56b1fc72573cc695b5e9457d3d4b0d98ebe807",
+    "displayed_sha256": "033e55476fba689d3d627aec49913aa7e26b1ab668ea63a704afcbd8344d6208",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-014",
+    "teacher_characters": 63,
+    "displayed_characters": 71,
+    "teacher_sha256": "9d3f6862a2f0de6abdbfc0701f2c2691dbff3ab5eb7d021f2e1ecd5c0dfb2507",
+    "displayed_sha256": "2772ab72cae239a80ccb26c084101e38f87b7c343b7ac8b02ec802412bfe2b4b",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-015",
+    "teacher_characters": 27,
+    "displayed_characters": 36,
+    "teacher_sha256": "15c5b01203fc249285ce0ca7c789ef5b92018e08bec1362397d70a19e84cc34c",
+    "displayed_sha256": "0de82aada3ab107a418d7c226471d19347d38f34061ee05061d846f1c4ff71b4",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-016",
+    "teacher_characters": 40,
+    "displayed_characters": 49,
+    "teacher_sha256": "15368aab87a7e2b99ef1aec6b02f102d5fab9ad995fff0cf94e5aeb16f69d5eb",
+    "displayed_sha256": "a4285f19ed7683bfd6ee28098ec11cfc6a8d8ef58100cf69bda1035b2893befe",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-017",
+    "teacher_characters": 29,
+    "displayed_characters": 37,
+    "teacher_sha256": "dbf99d6601f2827788e91297d1e196c660cf24e22caca4deee0d0b07820049e7",
+    "displayed_sha256": "6e8801b674182b1d1ad5813bbe02dbcf954211257dc6c432ddbd8ca70a6f5273",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-019",
+    "teacher_characters": 31,
+    "displayed_characters": 40,
+    "teacher_sha256": "b7d88bdbe8a2d2b2a7e6f70970b31a107fc92f4a904ebe1e1c718324dfb160a2",
+    "displayed_sha256": "1103b8740242a6a16d237f3d99ad8ded9d0da8c798bd0c908e6d3cd3bd835afe",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-020",
+    "teacher_characters": 26,
+    "displayed_characters": 35,
+    "teacher_sha256": "a1355ad242f480f308d757c613d5b3143fec003a74ced25b1ada845b9f6dbb0a",
+    "displayed_sha256": "7187e7dc60b808d6cdb3bb25625444d82652be65715359c7bb79e682f85de134",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-021",
+    "teacher_characters": 26,
+    "displayed_characters": 34,
+    "teacher_sha256": "53b48b4c43abd8121d85fb86ef765f355e1e348ca7f4af7b17f63cef7fee4211",
+    "displayed_sha256": "dd83581467feaba0f9bed15955a550c1512318dfc078846f64c6dfe1faec7c3d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-022",
+    "teacher_characters": 28,
+    "displayed_characters": 36,
+    "teacher_sha256": "db7f3992738edf44fe32e31adf8b8565ab60c90ccf89cff2de768d2b52116111",
+    "displayed_sha256": "984f03168aea91c6d1cd27754faa12149b6ad1a8429a0cf07c5b53693e5f449c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-023",
+    "teacher_characters": 40,
+    "displayed_characters": 48,
+    "teacher_sha256": "04f1f0a223c786f644d2c30022bdbc03aca712eec020bb8032935c03a7314000",
+    "displayed_sha256": "3434c5440108c78db82cd39d6eeab78bf83000467efdf264d9eb83997154eddf",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-024",
+    "teacher_characters": 23,
+    "displayed_characters": 32,
+    "teacher_sha256": "c485971fa31151270b3f7551176ea42572cb1c1a8ef0d4e31ec3dc24941d92eb",
+    "displayed_sha256": "5dc9d986fcb22e98c3894ca9ed3c9bd75493beb00986f9906c95edb867657967",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-026",
+    "teacher_characters": 33,
+    "displayed_characters": 41,
+    "teacher_sha256": "c12934c7387404b0578f06a2c9d4492abe2284852e52a2f07d2b1ebc929520bd",
+    "displayed_sha256": "2c567d6c6f1bcfd88e3b1e347d68807863648ea966c9f52ea9e6c6e8c52dfc1d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-030",
+    "teacher_characters": 32,
+    "displayed_characters": 41,
+    "teacher_sha256": "c71f86cd3fe55d44fd03213badc4cee7afbbf0a1fc8f0fee71b25a442082c373",
+    "displayed_sha256": "2653b43e7de12bec0931df5133afc0cf5184efc6b13d66545fc31c01ad7984e5",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-031",
+    "teacher_characters": 26,
+    "displayed_characters": 34,
+    "teacher_sha256": "6b0663291da98bccbc37686b599682485ff9cff1858740282ac38d0b68130095",
+    "displayed_sha256": "1f47b5efb017da4e896f6cf141b4509147717a8f823512fd0ccad5a724ba3719",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-032",
+    "teacher_characters": 24,
+    "displayed_characters": 32,
+    "teacher_sha256": "4a1f7625d64a1b1f84b9e500bfa50a5afe87189f87d25ab259ce6815c411e9a6",
+    "displayed_sha256": "5770fd0ffe949a9fe2d8a8de7b1428e2781a5aa2738e6cca2948df63f34515a0",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-033",
+    "teacher_characters": 25,
+    "displayed_characters": 33,
+    "teacher_sha256": "f596a6bd1db5c5f554c15fdb0c6d0d6afb10f00d31f26bf88fed3d93f515bd1b",
+    "displayed_sha256": "b0304cefcdab718e5ca9ee2da8585e875f33c5f47eb0cb57bb18609ad03262ad",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-034",
+    "teacher_characters": 80,
+    "displayed_characters": 89,
+    "teacher_sha256": "d33054680e0b0d2e50a3d614588fe8e664ec6d9edd3276ebde31b2027d1894e5",
+    "displayed_sha256": "d01394fc1f85d99cf760e967213564a9baa06db58a03ba0a736011b5cddc980f",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-035",
+    "teacher_characters": 45,
+    "displayed_characters": 54,
+    "teacher_sha256": "5f6110fd1ff5217e27cb4e017c322f92a4f9688e670095676169d45c2103d93c",
+    "displayed_sha256": "5bcaa3c0e0a3a6e4bf647a65afaa567910695c5c9da93c240228a8446066aa08",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-037",
+    "teacher_characters": 43,
+    "displayed_characters": 51,
+    "teacher_sha256": "672474731ba73ab4b94036ca31884cc941c8a86b320613471077081a741d56b8",
+    "displayed_sha256": "b20363def5a645d22262f0322049e8e385a37f5320dc2802f12d73f1eb65cea6",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-038",
+    "teacher_characters": 48,
+    "displayed_characters": 56,
+    "teacher_sha256": "9a15fa683393a72454ed7eb3c874af31ebc30c1d9389df2a3e332e3a983d6586",
+    "displayed_sha256": "44cb5842d9f22ab014dc7a89b93790f013bd24eb0da22dae9654f030155cde4c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-040",
+    "teacher_characters": 37,
+    "displayed_characters": 45,
+    "teacher_sha256": "fb275d77c50b20b260fac85b1057b6535f24b56dadabc24c274355897a44a691",
+    "displayed_sha256": "933eef2302f93725d8661610023e69253495e25f1f698d8afb8791760b4ca0cb",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-041",
+    "teacher_characters": 43,
+    "displayed_characters": 51,
+    "teacher_sha256": "87f0d184126fb67ed50cae868ef030c2813d94a2f4f0103e9aae4c1c986ec374",
+    "displayed_sha256": "9b7c81cb9ee0559c3a35415da18dc1ceede8926eb78abdce8f8f472e986d7925",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-042",
+    "teacher_characters": 46,
+    "displayed_characters": 54,
+    "teacher_sha256": "85b9ff93076a2437d372fa7b2d82131e3ee4acfcaa7d682ad302602316751090",
+    "displayed_sha256": "e5f4e8f25acefdcb19f6640d8e5ce5a4c39bf98ad4fed887aa0639c85e1a348e",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-043",
+    "teacher_characters": 52,
+    "displayed_characters": 60,
+    "teacher_sha256": "d400791011894a64e98419c76cca33a0daea59402f6e94b36c502a53b22d953c",
+    "displayed_sha256": "e0d8700a3602c341ef06beb918df419ae48d7cc4ec13453f61a296345e11ccfb",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-044",
+    "teacher_characters": 89,
+    "displayed_characters": 98,
+    "teacher_sha256": "bc65a0336b0b531539c1b3c1562e70dde0df991156e572bbed196e2a94fd4c64",
+    "displayed_sha256": "a1a2663d98a9730fa6548b3a9abbcbbf9c053752f73da5be03d661473d46548c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-045",
+    "teacher_characters": 42,
+    "displayed_characters": 50,
+    "teacher_sha256": "7297382e231af3ee1b848eea82d6bf93869d04ce665c333e540b2378b435af8d",
+    "displayed_sha256": "3f07a9ab6dae631a242c93921a0638fe66168261d1b411872b6bf3516812029d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-046",
+    "teacher_characters": 39,
+    "displayed_characters": 47,
+    "teacher_sha256": "588a46331dac4235b57509b7b94d6528f68ddf496e36bde01ce39e770af08c3a",
+    "displayed_sha256": "6083a19786342981b36dd17adb48461a77ee5b910c2840d866d00e098d904bba",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-047",
+    "teacher_characters": 83,
+    "displayed_characters": 92,
+    "teacher_sha256": "b5ae71e4d92cc0db94621ee26b6e149f609634c538f6d147618919a6c60014e7",
+    "displayed_sha256": "1bb7ccd0f57b471f4d75db371ae5ad7be0b176419363fcce18994c3a5e38c4a9",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-048",
+    "teacher_characters": 52,
+    "displayed_characters": 61,
+    "teacher_sha256": "e9bb7e2f049a7d7396b73749335dfeebb04b5f652bdae85f3fad0c63d781205f",
+    "displayed_sha256": "4c8b051e28aa6f6d7a091b5ffa8c4393a25c5143df1170b25b74de1ebb47678d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-049",
+    "teacher_characters": 47,
+    "displayed_characters": 55,
+    "teacher_sha256": "87909992f17a461abe13dd5497e2387ddd945cbb204cff9014e10d076512caa8",
+    "displayed_sha256": "7d00532fc5eadd38aa5cd11dba4a3f5daf7cf2826f539f616d888e9b37f63ef3",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-050",
+    "teacher_characters": 46,
+    "displayed_characters": 54,
+    "teacher_sha256": "bc3da600a79503264be439352dfe071b916d2f3c83966b95ab5b7d02dc8507bb",
+    "displayed_sha256": "0b303283b9897ad860be550933b996ab8d320baa30a2463dd8f55cef80754b5a",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-051",
+    "teacher_characters": 34,
+    "displayed_characters": 43,
+    "teacher_sha256": "258ff969fc0ecffb0edcae4c26185e2ca2c653f1a987c85752f1792a508f0871",
+    "displayed_sha256": "72a347d9dff6d5c725c1b9afb1d5fa27e5ad46e6390851111c877fec5ed39faf",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-052",
+    "teacher_characters": 39,
+    "displayed_characters": 47,
+    "teacher_sha256": "f15cb1c6a4953573b3c0160303a179905bc0dc8c4797dd9b749606feea0b618b",
+    "displayed_sha256": "a29c565f3d9415508e29e61c84f87ea6f6b3b9d2279fbd1bad1d0ab959f034e5",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-053",
+    "teacher_characters": 45,
+    "displayed_characters": 54,
+    "teacher_sha256": "52139878c4dbeab48494c969443548245caf3ece2c87560d5be66b2c887432c5",
+    "displayed_sha256": "e12cfa9394fb75c3ff942eb50d30aff9b68aca2610a646861d15686d52d9014d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-054",
+    "teacher_characters": 49,
+    "displayed_characters": 57,
+    "teacher_sha256": "574a9cf4965ea00a3d7f39555082efe01d612bc96d9fbaabca56eced6fa7acee",
+    "displayed_sha256": "683fcfa50ec430fa9ff1760f0d2a0f3f0dab312bad9b3d45c025848198ad099e",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-055",
+    "teacher_characters": 76,
+    "displayed_characters": 84,
+    "teacher_sha256": "0031400b69e8d865a70a5360c99cac252f88379d67df5de31cf84b7e26071e1a",
+    "displayed_sha256": "6309e3ec0089d62e0ae58f2dffbc317a5ca12ca16e4ea5163e9fd672729d8ea8",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-056",
+    "teacher_characters": 46,
+    "displayed_characters": 54,
+    "teacher_sha256": "4446056d610adf9c7709d0b726ad3edc9ce43104e95ec3b7c399cf0b7b933134",
+    "displayed_sha256": "1bc68aa8da11e96ca54112145fdb69b1ae0de43b23ff9c9d81fff78421e941c3",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-057",
+    "teacher_characters": 42,
+    "displayed_characters": 51,
+    "teacher_sha256": "f468fbbf99c998f2a971722dcc6239ab3f23e10e080e4961f6440b03633c3751",
+    "displayed_sha256": "b068bcf3e6152dc16aa4562107c1b862a438d10d4d446c31a61efe46e76763d8",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-058",
+    "teacher_characters": 64,
+    "displayed_characters": 72,
+    "teacher_sha256": "297c0decb4cf3c354d421611d703abf6c09a2892bf921fdfa2781046654f3a1c",
+    "displayed_sha256": "a61eb55e89cb91efa81ba4e3448ffd2245a4866349d970e2318ca19b8481a212",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-059",
+    "teacher_characters": 52,
+    "displayed_characters": 61,
+    "teacher_sha256": "14ddd3e2edcd4c3abf821d9f5de56c5a7bce28d36fdc09a53be1c22b593b09fd",
+    "displayed_sha256": "46e2e1d7a5d8f50e6f28cf1344cdc55ff4f76bc642df6b7ddd38379f1ea0b2e3",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-060",
+    "teacher_characters": 48,
+    "displayed_characters": 56,
+    "teacher_sha256": "55b6a281dd1ba76c1b3521bcc47ec0ed1ce4655f2a7ab14df3871a757ade33db",
+    "displayed_sha256": "a9a45d402a6d01e42c8464df71757754ff72860cba6eba8f8cd6e59fb7bff7fd",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-061",
+    "teacher_characters": 41,
+    "displayed_characters": 50,
+    "teacher_sha256": "bbfdf9d3cbe60046cdffe7adc97592ccbb53793529817183bd596366b8257ee7",
+    "displayed_sha256": "259a37aa1e9fa63c441474933b40a123ef69ae7ad73812bc9a7129daded7cb6b",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-062",
+    "teacher_characters": 40,
+    "displayed_characters": 48,
+    "teacher_sha256": "648468c9e1a9390a2c0b1ca9f99108f47ece7850ff0bf97db7ae711ea210ea99",
+    "displayed_sha256": "ac34a2af69a5f36636b69b9e3b4f7e3052ed82169654aba8755752e736f93de2",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-063",
+    "teacher_characters": 40,
+    "displayed_characters": 48,
+    "teacher_sha256": "6ad49f8ef94c4ba2e17b15b6d9b198247db765578263acadd6b27af4c62e78e6",
+    "displayed_sha256": "5f2ec5382eac9f349e7b2d3458f1909b2e2288445f08ee45fe57ea57b08f56ac",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-064",
+    "teacher_characters": 40,
+    "displayed_characters": 49,
+    "teacher_sha256": "1d47b49c9172ec67d8c4d9acccb9eeef0a3e556eb2ba3e7a4eb4d1857642620b",
+    "displayed_sha256": "6aec0a615a9c4a0b27a33703386cf887703f27e87ad4949f35b2a7831bf7ea6c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-065",
+    "teacher_characters": 50,
+    "displayed_characters": 58,
+    "teacher_sha256": "e55cab8c3fb493789c152dfa27bc0d860d348b819e7b7addf7ecc620835463f9",
+    "displayed_sha256": "1e2ab049b1fdd0e07063649103795fc02b749430a4f3fb451bab4903af1c5430",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-066",
+    "teacher_characters": 42,
+    "displayed_characters": 51,
+    "teacher_sha256": "6a148a43d94422614ce8e0c096f4be16096777a3724af3f78e037d1cf5aefad1",
+    "displayed_sha256": "23c6bf5df954fa016e5f00f9f7529fef2090c0a3a49158cfb4826e8c42a57486",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-067",
+    "teacher_characters": 35,
+    "displayed_characters": 52,
+    "teacher_sha256": "e36fcb80b364e9b3fb4d9b48163a538e9d9a4ffa099b8e350c0a0fb2473c7cb0",
+    "displayed_sha256": "a5012ccd7b15669fc9e201c1f70fea0640bce9e15fec73721463fcce95ecdfc4",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-068",
+    "teacher_characters": 37,
+    "displayed_characters": 53,
+    "teacher_sha256": "2468ce86a92107818afd3f043d267734d8bcfb7ad3a722fa2ed68f5b9ae27be5",
+    "displayed_sha256": "67785598fd6512de0067f799462b2d37e079d07a36f517288f487c3bee3b3166",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-069",
+    "teacher_characters": 34,
+    "displayed_characters": 50,
+    "teacher_sha256": "d3deb3a91817a7ef730220ab8d174201194fb7717b14df8e8ad986f937182bd4",
+    "displayed_sha256": "4bbd16bf14d75a032a7e88be81105542f3191c8f358d536db7fcda7ec3cce3c0",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-070",
+    "teacher_characters": 37,
+    "displayed_characters": 53,
+    "teacher_sha256": "605f68faafb66b032550738cb5179b53f2ba407fa4f7d437509c26f4e2daf9c2",
+    "displayed_sha256": "e3db2061f67a9ea8ae095f09088286b2394a4af4b25a79d76d631f8852e6f3c0",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-072",
+    "teacher_characters": 37,
+    "displayed_characters": 53,
+    "teacher_sha256": "fd313a8be0f6cde5bd7fc4ced158ba8ff33a09f7d4dba6660f1256e62da487d1",
+    "displayed_sha256": "de28ba1cd14115784b0f44a57ad186e1534984dd62f9e111b9c29463c7c5b269",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-073",
+    "teacher_characters": 118,
+    "displayed_characters": 126,
+    "teacher_sha256": "01986e9f4749f5abaa09098b221262e72dc98b8d77a392e0c6d314aa908e5358",
+    "displayed_sha256": "001e532d8abfd9adf21d32d2e78a13f40917ff352ea9f3c41e42d5f80e8dc2a2",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-075",
+    "teacher_characters": 91,
+    "displayed_characters": 99,
+    "teacher_sha256": "3a9b485abb13c478e3196426f7bd7ec8526e243d9c8d9a0263d7dcc556dbe288",
+    "displayed_sha256": "12524e474944cfaebcdfd97a5b2996140899b1219bae0f28e5ef301a6f97423e",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-076",
+    "teacher_characters": 66,
+    "displayed_characters": 74,
+    "teacher_sha256": "ab41d7eef7d9fd0afdb77445cf3eebca7e783f897d66148178eafa75b19cc957",
+    "displayed_sha256": "756ac10faf25fae3124816a25d6e13ce18a664d2d0254c30eff8fd979dc7f480",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-077",
+    "teacher_characters": 723,
+    "displayed_characters": 740,
+    "teacher_sha256": "ff6efe858d99eba57d8bdfeb3410cfad5949bfea6231f93d9b0f170212efc590",
+    "displayed_sha256": "8408ecb93635b1242d38c42f30869bf042c81f872aaf6f83faa964724a235a87",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-078",
+    "teacher_characters": 78,
+    "displayed_characters": 87,
+    "teacher_sha256": "7eceba4c4838c342fbd9f63bb122f5fe2ae860c623211598ddd620358b5ff620",
+    "displayed_sha256": "b82d78f73ec20c7b2fbf9fd4a54a1e12a55536db85591e76a2b8a7d44839ac38",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-079",
+    "teacher_characters": 263,
+    "displayed_characters": 272,
+    "teacher_sha256": "c97a92fcace1a76ddc0d4f34983fd3bee888115a02fecf8eb0679c585bb5239b",
+    "displayed_sha256": "ea74498e884ff9bdc60093937bb76ed002b335e3068d035d7f906d3b415eef85",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-080",
+    "teacher_characters": 222,
+    "displayed_characters": 239,
+    "teacher_sha256": "cd366693f5925055e2e851ddbf35f9a3cc34ef1ff14102563d9f01be3f70c19d",
+    "displayed_sha256": "5a7efa3cf99edffa84e0d0fe93ccfce4f9a36b862388690ad37b2ffe8f97a3f4",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-083",
+    "teacher_characters": 132,
+    "displayed_characters": 140,
+    "teacher_sha256": "1027e3ca55c1ff0f22b9d05f9712c1349183db7910fab9131d0eceee28a43c15",
+    "displayed_sha256": "d556df039fd6d61053c17c941ba9dfc1fd48b474a4ce502bcb17dcc47c684fb5",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-084",
+    "teacher_characters": 48,
+    "displayed_characters": 56,
+    "teacher_sha256": "8badc6ec4ae719031d1d8a2285db220a0fc7a333c73eecd430ba7ccb2907d6b8",
+    "displayed_sha256": "c03b7a22761aa8f40c4ad55c4515a01b37718d92f84955e2f458c3b27f964395",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-085",
+    "teacher_characters": 83,
+    "displayed_characters": 91,
+    "teacher_sha256": "5678718592fcf0bd7b175a0edcd9268aedd2fe489e702df36856a9da9e194157",
+    "displayed_sha256": "03da7dc709cb147f5bf92de620e165b5ff61e346f83ff5b64d67c9f12e526337",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-086",
+    "teacher_characters": 139,
+    "displayed_characters": 147,
+    "teacher_sha256": "333f82b88fa9a0311362b24a1562b7b1bb4581462be8e2b14574481da02b2ddd",
+    "displayed_sha256": "2e6b71f9dfbaa391a64f7023629cae2592aa7c740165e728bc5bd7feef1c0527",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-090",
+    "teacher_characters": 91,
+    "displayed_characters": 99,
+    "teacher_sha256": "b3a4c2f0d79dbfa717fa0ecee650ead464c0290d280390a27383ba96921033ce",
+    "displayed_sha256": "83e62f8f6514511a0a43757405267e01a7ecedaa7dd2cbde8fb6bc8ec772a297",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-091",
+    "teacher_characters": 71,
+    "displayed_characters": 80,
+    "teacher_sha256": "639df05c6b7751d649aa8dde9c4cc51d821006beb4ab7e03041a280ea47abe66",
+    "displayed_sha256": "ab67245c9eec2b15612635c5bf37ee1467260387756aa4c95e193b3cc8128005",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-092",
+    "teacher_characters": 63,
+    "displayed_characters": 72,
+    "teacher_sha256": "4c97eeeaad724de9c708a25c9170fb08aef67a78ea5d9efaa348e2e5c39e86b7",
+    "displayed_sha256": "d44939fdb236da3e144db4c7ca8486bfea8fe7720d8a158d8032e582810df294",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-093",
+    "teacher_characters": 128,
+    "displayed_characters": 137,
+    "teacher_sha256": "9becc48822b0729d0cb6f06c4cba74f21c1420bd8cbf82a5f5d382a56435813a",
+    "displayed_sha256": "9a230e9f47e43e3d4d8e55836df92ec0b6d942ae7cf32de9935c47a0bbb2f6ae",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-095",
+    "teacher_characters": 146,
+    "displayed_characters": 155,
+    "teacher_sha256": "720eb8aae743c304db380594f7db9eef2554511fb71ca14230f99efcce8559a0",
+    "displayed_sha256": "277cc85843bcc41fab83a86b7ac0dc66c45911ec9851c39368f957e1df48d5e8",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-098",
+    "teacher_characters": 38,
+    "displayed_characters": 47,
+    "teacher_sha256": "b1cc67e488c89a234d6353df663e327d423e9c19f075f308833a035469c991b5",
+    "displayed_sha256": "8ba008c7e29173a716ffa50ac8026274c29a6b4fee6395a0fb4e19600bf1ce0b",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-099",
+    "teacher_characters": 9,
+    "displayed_characters": 18,
+    "teacher_sha256": "8f92004b11fd80d39fbcb4dccfa8aa7f8375cc7672da83696bef2a9b77d90ead",
+    "displayed_sha256": "2c72d73abfcf4ff3491028ada0e294e691aa9eb2288bf5625ec969a9385d8ac1",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-100",
+    "teacher_characters": 82,
+    "displayed_characters": 91,
+    "teacher_sha256": "1f076d35d80b6cd8bd13701cb415f26a2bc7f7918486b463e5633161fb5a2aa9",
+    "displayed_sha256": "8167d274c70a579c5a13602ce184b3c9e7c7576074955f913535f8c5b6f9500c",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-101",
+    "teacher_characters": 94,
+    "displayed_characters": 103,
+    "teacher_sha256": "85bf630e2beba65f1fd16a45df2d835bb4b769c07594864e4f2fe3b9756e53c0",
+    "displayed_sha256": "6ee0e37a7a16b5aeca4eac3be57351ef5304d909d8ec97ce51821b5a814ced84",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-103",
+    "teacher_characters": 90,
+    "displayed_characters": 99,
+    "teacher_sha256": "96704bbd508c06861fed5d50d83e3b1e2bd32264df1b98ae6c42762828fd9df3",
+    "displayed_sha256": "4fbd289ff93f9c92e630d6fa09236534849efe4f0896c7a644a70f954abb4322",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-104",
+    "teacher_characters": 114,
+    "displayed_characters": 131,
+    "teacher_sha256": "c9003391d86afc37d5d18fb3a7e0d35998b7ce48732383f5322bb81b36eb9788",
+    "displayed_sha256": "d90814bc4af5077d7efc751036d40330c523c7be474dd248574197068d7d739e",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-105",
+    "teacher_characters": 68,
+    "displayed_characters": 85,
+    "teacher_sha256": "b6d795527d9e5f60b123526db50fa1dcd16979025af23376d80f2cea680ff009",
+    "displayed_sha256": "622659f1b67289bf9b2f477e049c65d7698ba347cad237906d4f382b4e55a400",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  },
+  {
+    "id": "T-106",
+    "teacher_characters": 51,
+    "displayed_characters": 60,
+    "teacher_sha256": "39e9dde7ce7c39ae07e10655e62e8a6a5488b522d67fc61b8cb5fa2b5b0be1ad",
+    "displayed_sha256": "5dda495b2357e35566cc1d553e1076529b58fb6d6396ccf7f51e18efc7ac182d",
+    "teacher_body_identical": true,
+    "routes": [
+      "verified_teacher"
+    ]
+  }
+]

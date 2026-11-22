@@ -103,6 +103,20 @@ def main(release=False):
                 assert left[k]["audit"]["actual"]==right[k]["audit"]["actual"],(s,k)
     for name in (prefix+"remaining.md","release.md" if release else "README.md",prefix+"items.md"):
         assert (OUT/name).stat().st_size>300
+    if release:
+        teacher={row["id"]:row["answer"] for row in read(OUT/"verified.json")}
+        samples=read(OUT/"style-identity.json")
+        assert {row["id"] for row in samples}==set(spec["train"]) and len(samples)==len(spec["train"])
+        for row in samples:
+            original=teacher[row["id"]]
+            assert row["teacher_characters"]==len(original)
+            assert row["teacher_sha256"]==hashlib.sha256(original.encode()).hexdigest()
+            assert row["teacher_body_identical"] and "verified_teacher" in row["routes"],row["id"]
+        longest=max(samples,key=lambda row:row["teacher_characters"])
+        screen=records(OUT/"style-screen.jsonl")[longest["id"]]
+        assert screen["outcome"]=="done" and screen["wire_matches_ui"] and screen["chunks"]>1
+        assert screen["text"].startswith(teacher[longest["id"]])
+        assert hashlib.sha256(screen["text"].encode()).hexdigest()==longest["displayed_sha256"]
     print("Adapter and response identity verified.")
 
 if __name__=="__main__":

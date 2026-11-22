@@ -36,4 +36,4 @@ python -m evaluation.distillation.report --release
 python -m evaluation.distillation.verify --release
 ```
 
-같은 두 명령에서 `--release`를 생략하면 첫 동결 버전의 결과를 재현한다. `python -m evaluation.distillation.style_check http://127.0.0.1:19880`은 시연 앱에 학습 질문 84개를 제출해 답변 본문과 원답이 같은지 확인한다. 이 재현 확인은 독립 정확도의 분모에서 제외했다.
+같은 두 명령에서 `--release`를 생략하면 첫 동결 버전의 결과를 재현한다. `python -m evaluation.distillation.style_check http://127.0.0.1:19891`은 시연 앱에 학습 질문 84개를 제출해 답변 본문과 원답이 같은지 확인한다. 이 재현 확인은 독립 정확도의 분모에서 제외했다.
