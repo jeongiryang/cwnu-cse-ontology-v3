@@ -44,6 +44,7 @@ def main():
         file=OUT/(name+".jsonl");rs=records(file);s=name.split("-")[1];q=bank_for(s)
         if name=="teacher-holdout":
             assert set(rs)==set(list(q)[:27])
+            assert all(r.get("posted") for r in rs.values() if r["outcome"]=="done")
         else:
             assert len(rs)==EXPECTED[s] and set(rs)==set(q)
             lines=[json.loads(l) for l in file.read_text(encoding="utf8").splitlines()]

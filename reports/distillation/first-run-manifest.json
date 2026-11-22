@@ -1,0 +1,67 @@
+{
+  "baseline": "b08b55f",
+  "candidate": "fc4dfc5",
+  "adapter_sha256": "da06d7e7de42ce3a5cb90d83684b730ad6cf18e2b5b74d5d1f5cd3046ec0432a",
+  "runs": {
+    "base-630": {
+      "sha256": "e219cb4ace3bd9eb9c922b758fe6e8c6c75d43e04366ad2edb60117ed9234987",
+      "count": 630,
+      "outcomes": {
+        "done": 630
+      }
+    },
+    "student-630": {
+      "sha256": "3f877d10e979aae88fa8d125eec86eff7f567a7e10a9970519924c5ab6112968",
+      "count": 630,
+      "outcomes": {
+        "done": 422,
+        "error": 208
+      }
+    },
+    "base-holdout": {
+      "sha256": "1c59f261fa397cecec556169eb7b57509d12812c525cde17e7690b21e7bdf98c",
+      "count": 40,
+      "outcomes": {
+        "done": 40
+      }
+    },
+    "student-holdout": {
+      "sha256": "1dcc1175f6048fe4c32fe02c1012fcd280706e691984a345d3077a77e0472cb6",
+      "count": 40,
+      "outcomes": {
+        "done": 35,
+        "error": 5
+      }
+    },
+    "base-blind": {
+      "sha256": "64e5bfe8205e50627e6bad0510f24534d39ebf3aeaa652df6d0569a73e5ab9f5",
+      "count": 24,
+      "outcomes": {
+        "done": 24
+      }
+    },
+    "student-blind": {
+      "sha256": "e3b265f73e6ebd34c72a5b6f4053e9eabccf3d62f134785f4bb1597d96ae92e3",
+      "count": 24,
+      "outcomes": {
+        "done": 22,
+        "error": 2
+      }
+    },
+    "rules-blind": {
+      "sha256": "41c90700eb1ca50724c30a4de9a4699a206be96994a060f47ea890b7aec2bfab",
+      "count": 24,
+      "outcomes": {
+        "done": 22,
+        "error": 2
+      }
+    },
+    "teacher-holdout": {
+      "sha256": "2efaf6458cd1f3ff2459c7b916acab260a2302d1edbbc80755d11f94959a789c",
+      "count": 27,
+      "outcomes": {
+        "done": 27
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"id":"D2-01","utc":"2026-11-22T07:36:15.268Z","browser":"158.0.4370.33","outcome":"error","text":"","error":"TimeoutError: page.waitForFunction: Timeout 155000ms exceeded."}
+{"event": "driver_stopped", "utc": "2026-11-22T07:40:26.372926+00:00", "possible_in_flight": "D2-02", "reason": "Hydrating a new browser chat cleared the typed draft before the Send button became enabled; a no-submit screen probe reproduced the empty input. No response or POST receipt was captured for these attempts."}

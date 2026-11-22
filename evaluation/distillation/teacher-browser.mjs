@@ -16,15 +16,23 @@ try{
   for(const q of bank){
     if(done.has(q.id))continue;
     const ctx=await browser.newContext({viewport:{width:1000,height:850}});
-    const row={id:q.id,utc:new Date().toISOString(),browser:browser.version()};
+    const row={id:q.id,utc:new Date().toISOString(),browser:browser.version(),posted:false};
     try{
       const page=await ctx.newPage();
+      page.on("request",request=>{
+        if(request.method()==="POST"&&new URL(request.url()).pathname==="/api/query")row.posted=true;
+      });
       await page.addInitScript(()=>{
         const b=window.measurePublic={};
-        document.addEventListener("submit",e=>{if(e.target.id==="form")b.start=performance.now();},true);
+        document.addEventListener("submit",e=>{
+          if(e.target.id==="form"&&document.getElementById("question").value.trim()){
+            b.start=performance.now();
+            b.previous=document.querySelectorAll("article.message.assistant").length;
+          }
+        },true);
         new MutationObserver(()=>{
           if(b.start===undefined)return;
-          const card=document.querySelector("article.message.assistant");
+          const card=document.querySelectorAll("article.message.assistant")[b.previous];
           const answer=card?.querySelector(".answer")?.textContent;
           const payload=card?._archive?.payload;
           const finished=document.getElementById("send")?.disabled===false;
@@ -38,7 +46,9 @@ try{
         }).observe(document,{subtree:true,childList:true,characterData:true,attributes:true});
       });
       await page.goto("https://tokyo-discussing-circle-model.trycloudflare.com/",{waitUntil:"domcontentloaded"});
+      await page.waitForFunction(()=>document.getElementById("send")?.disabled===false,null,{timeout:45000});
       await page.locator("#question").fill(q.question);
+      if(await page.locator("#question").inputValue()!==q.question)throw Error("Question did not remain in the ready composer");
       await page.locator("#send").click({timeout:45000});
       await page.waitForFunction(()=>window.measurePublic.done!==undefined,null,{timeout:155000});
       const data=await page.evaluate(()=>window.measurePublic);
