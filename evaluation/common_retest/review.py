@@ -113,6 +113,22 @@ def literal(q,r):
             if all(n in re.findall(r"\d+",s) for n in map(str,(num["limit"],num["earned"]))):return passed()
     if q.get("labeled_numbers") and all(re.search(squeeze(k)+r"(?:은|는|이|가)?"+str(v)+"학점",flat) for k,v in q["labeled_numbers"].items()):
         return passed()
+    if "membership" in q:
+        if "threshold" in q:
+            if not re.search(r"(?<!\d)"+str(q["threshold"])+r"점",flat):return None
+            negative=bool(re.search("기준에미달|충족하지(?:못|않)|미충족|대상이아닙|면제(?:받을수없|불가)",flat))
+            positive=bool(re.search("기준.{0,8}충족합니다|면제대상입니다|면제받을수있",flat))
+        else:
+            cohort=re.search(r"\d{4}(?=학번|교육과정)",squeeze(q["question"]))
+            if not cohort or cohort[0] not in flat:return None
+            negative=bool(re.search("조항의적용대상이아닙|조항이적용되지않|해제대상이아닙",flat))
+            positive=bool(re.search("조항의적용대상입니다|해제대상입니다",flat))
+        if (positive,negative)==(q["membership"],not q["membership"]):return passed()
+    if "balance_values" in q:
+        diff,unmet=q["balance_values"]
+        gap=re.search(r"부족분은(\d+)학점",flat)
+        covered="영역별과목조건은충족" in flat if unmet==0 else f"영역요건은{unmet}개영역이남" in flat
+        if gap and int(gap[1])==diff and covered:return passed()
     if "cap_values" in q:
         accepted,extra=q["cap_values"]
         if re.search(r"졸업에\s*"+str(accepted)+r"학점\s*인정",s) and re.search(r"초과분\s*"+str(extra)+r"학점",s):return passed()

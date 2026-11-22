@@ -14,7 +14,7 @@ from evaluation.policy_compare.review import OUT as PREV
 from .review import all_marks,bank,runs_ready,save,rubric
 from .measure import ROOT,OUT,BANKS
 
-LABELS={"630":"기존 630","common":"이전 공통 36와 성적표 4","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"수정 후 처음 공개한 40"}
+LABELS={"630":"기존 630","common":"기존 공통 36문항과 성적표 4문항","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"추가 수정 후 첫 평가 40"}
 VERSIONS={"baseline":"수정 전","candidate":"6건 원인 수정 후","final":"독립 평가 후 추가 수정","teacher":"팀원"}
 PROD={"baseline":"cf60c18","candidate":"77f3fdc"}
 def write(path,lines):
@@ -96,6 +96,7 @@ def summarize(final):
               "- 기존 630에는 교수·조교·학생 질문, 표현 변형, 서비스 안전성과 성적표가 들어 있다. 미학습 40, 별도 독립 500, 최종 검증 40은 서로 겹치지 않게 고정했다. 독립 500은 PDF 19쪽 전부를 다루고 서로 다른 원문 행 373개를 참조한다. 한 규정은 대상이나 연산을 바꾸어 다시 물을 수 있다.",
               "- 교양·전공 표 셀과 연계 기호의 원문 대조는 원본 PDF에서 별도로 실행했다. 교수·조교 정답과 엑셀 판정 기준을 함께 사용했다. 어순·답변 길이·특정 형식은 채점 기준에서 제외했다.",
               "- 모델은 원래 27B 체크포인트와 같은 어댑터로 고정했다. 학습 또는 정답 캐시 추가 없이 조회·계산·판정 연결 코드를 수정했다. 독립 500은 추가 수정 전 성능을 볼 때만 완전한 미관측 집합이다. 추가 수정 후 같은 문항 수치는 회귀 확인용이다.",
+              "- 한국어 생성 온도는 0.3이다. 구조화된 조회 경로 밖의 생성 답변과 네트워크 지연은 실행마다 달라질 수 있다. 측정값은 해당 회차의 한 사용자 기준이다.",
               "- 정답과 합치 여부가 불명확한 응답은 문항과 응답을 대조했다. 로그에서 처음 틀린 내부 단계를 식별할 수 없는 경우 관측 범위를 명시했다."]
     groupnotes=[]
     for group in ("교수","조교"):
@@ -104,7 +105,7 @@ def summarize(final):
     summary+=["","기존 출제자별 완전정답은 "+" / ".join(groupnotes)+"이다.","",
               "[남은 오답·부분정답 문항별 원문](remaining.md) · [모든 문항과 실제 응답](items.md) · [측정 원본 목록](manifest.json) · [원본 PDF 셀 대조](source-check.json)"]
     fixnote=OUT/"changes.md"
-    if fixnote.exists():summary+=["","[평가 종료 후 수정한 원인과 범위](changes.md)"]
+    if fixnote.exists():summary+=["","[첫 회차 오답 원문·단계](first-pass-remaining.md) · [평가 종료 후 수정한 원인과 범위](changes.md)"]
     write("README.md",summary)
     common=["# 공통 36문항의 실제 답변","","팀원 원문은 직전 공개 서비스 측정에서 저장한 값이다. 시간은 첫 본문 / 완료 초다."]
     for k,tr in teacher.items():
@@ -141,6 +142,7 @@ def summarize(final):
         if not fail_count:failures+=["전 문항 완전정답."]
         write("items-"+tag+".md",lines);all_items.append("- ["+LABELS[tag]+"](items-"+tag+".md)")
     write("items.md",all_items);write("remaining.md",failures)
+    if not final:write("first-pass-remaining.md",["# 추가 수정 전 첫 회차 오답과 부분정답",*failures[1:]])
     for name,rs in runs.items():
         path=OUT/(name+".jsonl")
         with path.open(encoding="utf8") as f:header=json.loads(f.readline())
