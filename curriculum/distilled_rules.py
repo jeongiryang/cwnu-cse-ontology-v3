@@ -2,6 +2,7 @@
 import re
 
 from .distilled import Answer,canonical,course_rows
+from .retrieval import norm
 
 def matches(rows,kind):
     return [r for r in rows if r["kind"]==kind]
