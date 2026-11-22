@@ -118,6 +118,15 @@ def scoped_lookup(knowledge,question):
     if historical and not re.search("26학번|2026학번",q):
         return history_answer(knowledge,q,question)
     courses=course_rows(knowledge,question)
+    if courses and "부전공" in q and re.search("단일전공|주전공|본전공",q) and re.search("필수|의무|반드시",q) and not re.search("부전공능력|대체|학점합",q):
+        fields=knowledge.query_topics.get("program-course-obligations",{}).get("edge_fields",{}).get("PROGRAM_COURSE_RULE",{})
+        if all(c["id"] in fields for c in courses):
+            parts=[]
+            for c in courses:
+                condition=fields[c["id"]]
+                minor="부전공에서는 ※ 표시가 있어 필수 이수 대상입니다." if condition["minor_marked"] else "부전공 필수 표시(※)는 없습니다."
+                parts.append(f"{c['course_name']}({c['course_code']})의 단일전공 이수구분은 {condition['single_category']}입니다. {minor}")
+            return table_answer(" ".join(parts),courses,["category","minor_required"])
     if re.search("연계|관계강도|매트릭스",q):
         cells=[r for r in rules if r["kind"]=="Alignment" and norm(r["subject"].split(" (")[0]) in q and norm(r["target"]) in q]
         if cells:

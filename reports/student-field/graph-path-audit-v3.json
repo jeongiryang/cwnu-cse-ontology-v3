@@ -1,0 +1,623 @@
+{
+  "total": 59,
+  "matched": 59,
+  "rows": [
+    {
+      "topic": "department-courses",
+      "relation": "CURRENT_RECOMMENDATION",
+      "source_id": "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "page": 16,
+      "pdf_literal": "균형교양(4영역) | GEA7260 | 컴퓨터개론 | 3 | 3 | 1-1 | 컴퓨터공학과",
+      "matched": true
+    },
+    {
+      "topic": "department-courses",
+      "relation": "CURRENT_RECOMMENDATION",
+      "source_id": "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "page": 16,
+      "pdf_literal": "균형교양(1영역) | GEA7261 | 컴퓨터프로그래밍 | 3 | 4 | 1-2 | 컴퓨터공학과",
+      "matched": true
+    },
+    {
+      "topic": "department-courses",
+      "relation": "CURRENT_RECOMMENDATION",
+      "source_id": "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation",
+      "page": 16,
+      "pdf_literal": "균형교양(4영역) | GEA7301 | 공업수학 | 3 | 3 | 2-1 | 컴퓨터공학과",
+      "matched": true
+    },
+    {
+      "topic": "department-courses",
+      "relation": "HISTORICAL_RELEASE",
+      "source_id": "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1",
+      "page": 19,
+      "pdf_literal": [
+        "2021 ~ 2024",
+        "▸교양 및 전공 이수 학점을 아래와 같이 소급 적용한다.\n교육과정 적용년도 교양 전공필수 전공선택\n2021~2024 26 21 57(35)\n* ( )학점: 최소전공인정학점\n▸학과지정 교과목 이수 해제"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:001:cell:05:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅웹프로그래밍\n⋅피지컬AI입문",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:001:cell:05:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅웹프로그래밍\n⋅피지컬AI입문",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:002:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅이산수학",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:002:cell:06:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅컴퓨터공학\n기술세미나",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:003:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅자료구조\n⋅논리설계",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:003:cell:02:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅자료구조\n⋅논리설계",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:003:cell:03:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅컴퓨터\n그래픽스",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅객체지향\n프로그래밍\n⋅오픈소스\n소프트웨어",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅객체지향\n프로그래밍\n⋅오픈소스\n소프트웨어",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅고급자료구조*\n⋅프로그래밍\n언어론\n⋅시스템\n프로그래밍\n⋅임베디드\n시스템",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅고급자료구조*\n⋅프로그래밍\n언어론\n⋅시스템\n프로그래밍\n⋅임베디드\n시스템",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:2",
+      "page": 15,
+      "pdf_literal": "⋅고급자료구조*\n⋅프로그래밍\n언어론\n⋅시스템\n프로그래밍\n⋅임베디드\n시스템",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:3",
+      "page": 15,
+      "pdf_literal": "⋅고급자료구조*\n⋅프로그래밍\n언어론\n⋅시스템\n프로그래밍\n⋅임베디드\n시스템",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:004:cell:05:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅모바일\n프로그래밍",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅컴퓨터구조*",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅알고리즘*\n⋅데이타베이스\n개론*",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅알고리즘*\n⋅데이타베이스\n개론*",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅소프트웨어\n공학*",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:05:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅네트워크\n프로그래밍\n⋅빅데이터",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:005:cell:05:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅네트워크\n프로그래밍\n⋅빅데이터",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅운영체제*\n⋅데이타통신*\n⋅영상처리",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅운영체제*\n⋅데이타통신*\n⋅영상처리",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:2",
+      "page": 15,
+      "pdf_literal": "⋅운영체제*\n⋅데이타통신*\n⋅영상처리",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅산학캡스톤\n디자인1\n⋅데이터마이닝",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅산학캡스톤\n디자인1\n⋅데이터마이닝",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:006:cell:05:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅소프트웨어\n설계",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:007:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅컴파일러",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:007:cell:03:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅컴퓨터\n네트워크",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:007:cell:04:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅산학캡스톤\n디자인2",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅인공지능\n⋅클라우드\n컴퓨팅",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅인공지능\n⋅클라우드\n컴퓨팅",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅정보보안\n⋅컴퓨터비전",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅정보보안\n⋅컴퓨터비전",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:008:cell:03:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅사물인터넷\n⋅딥러닝과\n자연어처리",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:008:cell:03:placement:1",
+      "page": 15,
+      "pdf_literal": "⋅사물인터넷\n⋅딥러닝과\n자연어처리",
+      "matched": true
+    },
+    {
+      "topic": "roadmap-calendar",
+      "relation": "ROADMAP_ENTRY",
+      "source_id": "pdf19:curriculum:2026:page:15:table:02:row:008:cell:06:placement:0",
+      "page": 15,
+      "pdf_literal": "⋅졸업논문*",
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "DEGREE_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "page": 16,
+      "pdf_literal": [
+        "컴퓨터공학과",
+        "단일전공",
+        "9",
+        "12",
+        "",
+        "13",
+        "34",
+        "",
+        "21",
+        "24",
+        "33",
+        "78",
+        "18",
+        "130",
+        "○"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "DEGREE_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:16:table:02:row:004:track",
+      "page": 16,
+      "pdf_literal": [
+        null,
+        "부전공",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "DEGREE_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:16:table:02:row:005:track",
+      "page": 16,
+      "pdf_literal": [
+        null,
+        "복수전공",
+        "9",
+        "12",
+        "",
+        "13",
+        "34",
+        "",
+        "21",
+        "24",
+        "-",
+        "45",
+        "51",
+        "130",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "DEGREE_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:16:table:02:row:006:track",
+      "page": 16,
+      "pdf_literal": [
+        null,
+        "연계전공",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "DEGREE_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:16:table:02:row:007:track",
+      "page": 16,
+      "pdf_literal": [
+        null,
+        "융합전공",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "degree-credit-targets",
+      "relation": "BALANCED_THRESHOLD",
+      "source_id": "pdf19:curriculum:2026:page:01:table:01:row:007:cell:04:credit-group:required",
+      "page": 1,
+      "pdf_literal": [
+        "12"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "restricted-enrollment",
+      "relation": "RESTRICTED_OFFERING",
+      "source_id": "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:0",
+      "page": 2,
+      "pdf_literal": [
+        "법",
+        "범죄와인권",
+        "3/3"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "restricted-enrollment",
+      "relation": "RESTRICTED_OFFERING",
+      "source_id": "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:1",
+      "page": 2,
+      "pdf_literal": [
+        "행정",
+        "지방자치의이해",
+        "3/3"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "restricted-enrollment",
+      "relation": "RESTRICTED_OFFERING",
+      "source_id": "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:2",
+      "page": 2,
+      "pdf_literal": [
+        "행정",
+        "행정학의이해",
+        "3/3"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "restricted-enrollment",
+      "relation": "RESTRICTED_OFFERING",
+      "source_id": "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:3",
+      "page": 2,
+      "pdf_literal": [
+        "경영/회계",
+        "경영학의이해",
+        "3/3"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "restricted-enrollment",
+      "relation": "RESTRICTED_OFFERING",
+      "source_id": "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4",
+      "page": 2,
+      "pdf_literal": [
+        "세무",
+        "현대생활과세금",
+        "3/3"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:001:exemption",
+      "page": 1,
+      "pdf_literal": [
+        "영어",
+        "TOEIC",
+        "700점",
+        "졸업인증(필수인증)\n영문학과 자(自)학과 학생\n인증기준과 동일"
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:002:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "TOEIC Speaking",
+        "Level 130점",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:003:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "TOEFL",
+        "79(IBT)",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:004:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "TEPS",
+        "494(New TEPS: 264)",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:005:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "OPIc",
+        "IM1(Intermediate Mid)",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:006:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "G-TELP",
+        "Level 2: 65",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:007:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "G-TELP",
+        "Level 3: 85",
+        null
+      ],
+      "matched": true
+    },
+    {
+      "topic": "english-exemption-scales",
+      "relation": "EXEMPTION_SCORE",
+      "source_id": "pdf19:curriculum:2026:page:01:table:02:row:008:exemption",
+      "page": 1,
+      "pdf_literal": [
+        null,
+        "FLEX",
+        "630",
+        null
+      ],
+      "matched": true
+    }
+  ]
+}

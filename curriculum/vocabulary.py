@@ -6,10 +6,12 @@ from pathlib import Path
 
 PATH=Path(__file__).resolve().parents[1]/"data/query-vocabulary.json"
 PROJECT="cwnu-cse-ontology-v3"
-RELATIONS={"CURRENT_RECOMMENDATION","HISTORICAL_RELEASE","ROADMAP_ENTRY","DEGREE_THRESHOLD","BALANCED_THRESHOLD","RESTRICTED_OFFERING","EXEMPTION_SCORE"}
+RELATIONS={"CURRENT_RECOMMENDATION","HISTORICAL_RELEASE","ROADMAP_ENTRY","DEGREE_THRESHOLD","BALANCED_THRESHOLD","RESTRICTED_OFFERING","EXEMPTION_SCORE","PROGRAM_COURSE_RULE"}
 
 
 def source_fields(relation,row):
+    if relation=="PROGRAM_COURSE_RULE":
+        return {"single_category":row["category"],"single_required":row["category"]=="전공필수","minor_marked":row["minor_required"]}
     if relation=="RESTRICTED_OFFERING":
         credit,hours=map(int,row["credits_hours_literal"].split("/"))
         return {"credits":credit,"contact_hours":hours,"department":row["restricted_department"]}
@@ -24,7 +26,10 @@ def source_fields(relation,row):
 
 def linked_rules(knowledge,topic,relation):
     ids=knowledge.query_topics.get(topic,{}).get('links',{}).get(relation,[])
-    return [knowledge.rule_by_id[ident] for ident in ids]
+    source=knowledge.rule_by_id
+    if any(ident not in source for ident in ids):
+        source={**source,**{c["id"]:c for c in knowledge.courses}}
+    return [source[ident] for ident in ids]
 
 
 def specification():

@@ -1,6 +1,6 @@
 {
   "project": "cwnu-cse-ontology-v3",
-  "revision": 3,
+  "revision": 4,
   "topics": [
     {
       "id": "department-courses",
@@ -60,6 +60,16 @@
       "aliases": ["면제점수", "공인영어성적", "대학영어면제선", "지텔프"],
       "alias_source": "PDF 1쪽 글로벌의사소통 면제 기준 점수표",
       "links": [{"relation":"EXEMPTION_SCORE","kind":"Exemption","page":1}]
+    },
+    {
+      "id": "program-course-obligations",
+      "label": "단일전공 이수구분과 부전공 필수 표시",
+      "aliases": ["부전공필수", "부전공표시", "부전공에서는", "컴공부전공", "단일전공과부전공"],
+      "alias_source": "PDF 17~18쪽 교과목표의 이수구분과 과목명 옆 ※, 17쪽 부전공 필수 범례",
+      "links": [
+        {"relation":"PROGRAM_COURSE_RULE","kind":"CourseOffering","page":17},
+        {"relation":"PROGRAM_COURSE_RULE","kind":"CourseOffering","page":18}
+      ]
     }
   ]
 }

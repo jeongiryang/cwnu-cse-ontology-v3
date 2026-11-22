@@ -106,7 +106,9 @@ def catalog_answer(knowledge,question,plan):
     q=canonical(question)
     if any(sum(r["course_code"]==o["course_code"] for o in rows)>1 for r in rows):
         return None
-    if DECISIONS.search(q) or re.search("몇(?:개|과목)|목록|모두나열|전공능력별",q):
+    bounded_document=bool(re.search("영문명|영문교과목명|영어이름|학수번호|국문명",q) and re.search("지원서|신청서|서류|수강목록",q))
+    intent_text=q.replace("자격증신청서","신청서") if bounded_document else q
+    if DECISIONS.search(intent_text) or re.search("몇(?:개|과목)|모두나열|전공능력별",q) or ("목록" in q and not bounded_document):
         return None
     if any(r["course_code"].startswith("GEA") for r in rows) and re.search("법학과|학과생|수강해도|들을수|제한",q):return None
     if len(rows)>1 and re.search("더한|학점(?:을)?더하|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점",q):

@@ -55,7 +55,7 @@ def applicability(knowledge, question):
         if re.search("2025|25학번",q) and re.search("졸업요건|졸업기준|전체요건",ask):
             return cited(["continuing"], transitions,
                          "이 2026 발췌본으로는 2025학번의 전체 졸업요건을 확정할 수 없습니다. 2025 적용 교육과정을 확인해야 합니다.")
-    if re.search("폐지|폐강", q) and re.search("대체|동일교과", q):
+    if re.search("폐지|폐강|없어진|사라진", q) and re.search("대체|동일교과", q):
         return cited(["replacements"])
     if all(word in ask for word in ("대체","경과","예외")):
         return cited(["separate"], transitions)

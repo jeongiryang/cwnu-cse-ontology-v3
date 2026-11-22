@@ -70,6 +70,15 @@ def policy_math(knowledge, question):
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
         regular=min(gen,cap['credits']);arts=min(gen,cap['arts_credits'])
         return planned(f"컴공은 {regular}학점, 예술대는 {arts}학점까지 인정되어 차이는 {abs(regular-arts)}학점입니다.",[cap],"credits","arts_credits")
+    current=not re.search(r"소급|경과|과거|편입|야간|사범|간호|재직|성인학습|계약학과|면제|20(?:0\d|1\d|2[0-5])|(?<!\d)(?:0\d|1\d|2[0-5])학번",q)
+    if current and not one and "교양" in q:
+        cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
+        arts="예술대" in q;limit=cap["arts_credits"] if arts else cap["credits"]
+        if gen is not None and re.search("성적표|총취득|취득총",q) and re.search("졸업.{0,8}인정|졸업.{0,4}잡히|인정상한",q) and not re.search("기초|균형|잔여|비교",q):
+            counted=min(gen,limit);excess=gen-counted
+            return planned(f"성적표의 교양 취득학점은 {gen}학점이고 졸업 교양 인정학점은 {counted}학점입니다. 상한 {limit}학점을 넘는 {excess}학점은 졸업소요학점에 산입되지 않습니다.",[cap],"credits","arts_credits")
+        if gen is None and "최소" in q and re.search("최대|상한",q) and not arts and not re.search("기초|균형|전공.{0,6}최소",q):
+            return planned(f"컴퓨터공학과 일반 기준으로 교양은 최소 {general}학점을 이수해야 하고 졸업학점으로 인정되는 상한은 {limit}학점입니다.",[track,cap],"general_total_credits","credits")
     claimed=[]
     for r in matches(knowledge.rules,"Exemption"):
         test=r['test'];aliases={'TOEIC':r"토익|toeic",'TOEFL':r"토플|toefl(?:ibt)?",'FLEX':r"플렉스|flex"}

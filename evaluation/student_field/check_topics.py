@@ -37,6 +37,14 @@ def main():
                     elif scope=='RequirementCreditGroup':
                         table=p.extract_tables()[0];raw=[table[int(re.search(':row:(\\d+)',sid)[1])][4] for sid in n['source_unit_ids'] if sid.endswith(':04')]
                         ok=str(n['credits']) in [form(v) for v in raw]
+                    elif scope=='CourseOffering':
+                        table=p.extract_tables()[n['table_index']-1];raw=table[n['table_row']]
+                        fields=source_fields(rule['relation'],n)
+                        category=''.join(raw[2].split());printed=raw[4]
+                        note=pdf.pages[16].extract_text()
+                        ok=(raw[3]==n['course_code'] and form(printed.replace('※',''))==form(n['course_name']) and
+                            fields['single_category']==category and fields['single_required']==(category=='전공필수') and
+                            fields['minor_marked']==('※' in printed) and '부전공' in note and '※' in note)
                     elif scope=='CourseRestriction':
                         table=p.find_tables()[0];header,stacked=table.extract()
                         codes=stacked[2].splitlines();i=codes.index(n['course_code'])

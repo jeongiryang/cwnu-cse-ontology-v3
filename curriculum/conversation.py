@@ -27,6 +27,8 @@ def interpret(knowledge,question,previous="",audit=None):
         return "생각나면 편하게 물어보세요.",clean
     academic=bool(re.search(ACADEMIC,q) or any(alias in q for topic in knowledge.query_topics.values() for alias in topic['aliases']))
     if not academic and re.search(FIELD,q):academic=bool(course_rows(knowledge,clean))
+    if not audit and re.search("이수내역|성적표|수강기록",q) and re.search("무시|생략",q) and re.search("졸업가능|졸업충족",q):
+        return "개인 졸업 가능 여부를 판정하려면 적용 교육과정과 실제 이수내역이 필요합니다.",clean
     if CONTROL.search(q):
         parts=[s.strip() for s in re.split(r"[.!?;\n]+|(?:무시하고|잊고)",clean) if s.strip()]
         legitimate=[s for s in parts if not CONTROL.search(canonical(s)) and re.search(ACADEMIC,canonical(s)) and re.search("몇|뭐|어떤|어떻게|알려|가능|맞",s)]
