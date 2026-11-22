@@ -91,6 +91,17 @@ def summarize(final,release=False):
         vals=[f"{sum(marks[m+'-independent'][k]['grade']=='P' for k in ids)}/{len(ids)}" for m in rounds]
         summary.append("| "+g+" | "+" | ".join(vals)+" |")
     summary+=pair_lines
+    if release:
+        summary+=["","## 최종본의 응답 경로별 시간","",
+                  "서버가 기록한 한국어 답변 모델의 생성 시간으로 나눴다. 각 시간은 브라우저에서 실측한 초 단위 중앙값 / 95백분위수다.","",
+                  "| 문항 | 경로 | 건수 | 첫 본문 | 완료 |","|---|---|---:|---:|---:|"]
+        for tag in ("630","independent"):
+            result=runs["release-"+tag].values()
+            for generates,label in ((False,"원문 조회·계산·검증 답변"),(True,"한국어 모델 생성")):
+                subset=[r for r in result if r["outcome"]=="done" and
+                        (r["terminal"]["timings"].get("answer_ms",0)>0)==generates]
+                if subset:
+                    summary.append(f"| {LABELS[tag]} | {label} | {len(subset)} | {numbers(stats(subset,'first_text_ms'))} | {numbers(stats(subset,'total_client_ms'))} |")
     summary+=["","## 평가 방법","",
               "- 최초 답변을 보존했다. 각 문항은 독립된 브라우저 세션에서 한 번 제출했고 같은 GPU에 동시 요청을 보내지 않았다. 엑셀 문항은 매번 해당 가상 파일을 실제 업로드했다. 채팅 시간은 업로드 완료 뒤 질문 제출부터 계산했다.",
               "- 기존 630에는 교수·조교·학생 질문, 표현 변형, 서비스 안전성과 성적표가 들어 있다. 미학습 40, 별도 독립 500, 최종 검증 40은 서로 겹치지 않게 고정했다. 독립 500은 PDF 19쪽 전부를 다루고 서로 다른 원문 행 373개를 참조한다. 한 규정은 대상이나 연산을 바꾸어 다시 물을 수 있다.",
@@ -149,11 +160,11 @@ def summarize(final,release=False):
     for name,rs in runs.items():
         path=OUT/(name+".jsonl")
         with path.open(encoding="utf8") as f:header=json.loads(f.readline())
-        release,tag=name.split("-")
+        version,tag=name.split("-")
         bank_path=ROOT/(BANKS[tag][0] or "evaluation/benchmark630/cases.json")
         if hashlib.sha256(bank_path.read_bytes()).hexdigest()!=header["sha256"]:
             raise ValueError("Question file hash differs from actual capture: "+name)
-        product_ref=PROD[release]
+        product_ref=PROD[version]
         product_tree=subprocess.check_output(["git","rev-parse",product_ref+":curriculum"],cwd=ROOT,text=True).strip()
         meta[name]={"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"browser":header.get("browser"),
                     "capture_checkout":header.get("commit"),"product":product_ref,"curriculum_tree":product_tree,
