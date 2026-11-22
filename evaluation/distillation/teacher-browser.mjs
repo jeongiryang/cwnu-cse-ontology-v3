@@ -6,10 +6,10 @@ import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
 const req=createRequire(process.env.BENCH_PLAYWRIGHT_ROOT?path.join(process.env.BENCH_PLAYWRIGHT_ROOT,"package.json"):import.meta.url);
 const {chromium}=req("playwright");
-const all=JSON.parse(fs.readFileSync(path.join(root,"evaluation/distillation/holdout.json")));
-const bank=all.slice(0,27);
+const all=JSON.parse(fs.readFileSync(process.env.PUBLIC_ACADEMIC_CASES || path.join(root,"evaluation/distillation/holdout.json")));
+const bank=process.env.PUBLIC_ACADEMIC_CASES ? all.filter(q=>!q.fixture) : all.slice(0,27);
 if(bank.some(q=>q.fixture||["서비스","범위"].includes(q.group)))throw Error("Public academic questions only");
-const out=path.join(root,"reports/distillation/teacher-holdout.jsonl");
+const out=process.env.PUBLIC_ACADEMIC_RESULTS || path.join(root,"reports/distillation/teacher-holdout.jsonl");
 const done=new Set(fs.existsSync(out)?fs.readFileSync(out,"utf8").trim().split("\n").map(x=>JSON.parse(x).id):[]);
 const browser=await chromium.launch({headless:true,executablePath:process.env.BENCH_BROWSER,args:["--disable-background-timer-throttling","--disable-renderer-backgrounding","--disable-backgrounding-occluded-windows"]});
 try{
