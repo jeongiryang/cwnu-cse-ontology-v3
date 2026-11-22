@@ -1,0 +1,84 @@
+[
+  {
+    "id": "F6-01",
+    "group": "교과목",
+    "pages": [
+      10
+    ],
+    "question": "GEA8803을 수강계획서에 옮겨. 과목 이름과 담당 학과를 적고 싶은데 표에는 어떻게 나와?",
+    "gold": "course_name=과학기술사, related_department=공학융합학부",
+    "expected_values": {
+      "course_name": "과학기술사",
+      "related_department": "공학융합학부"
+    },
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:016:offering"
+    ]
+  },
+  {
+    "id": "F6-02",
+    "group": "교과목",
+    "pages": [
+      8
+    ],
+    "question": "영문 칸을 채워야 해. NH와함께하는협동조합론의 영어 이름이랑 수강신청 번호가 뭐였지?",
+    "gold": "english_name=Cooperative theory with NH, course_code=GEA8836",
+    "expected_values": {
+      "english_name": "Cooperative theory with NH",
+      "course_code": "GEA8836"
+    },
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:027:offering"
+    ]
+  },
+  {
+    "id": "F6-03",
+    "group": "교과목",
+    "pages": [
+      8
+    ],
+    "question": "글로벌리더십과문화이해Ⅱ은 이론만 있는 수업이야? 이론이랑 실기 시간을 각각 알려줘.",
+    "gold": "theory_hours=3, practical_hours=0",
+    "expected_values": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    },
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:026:offering"
+    ]
+  },
+  {
+    "id": "F6-04",
+    "group": "복합",
+    "pages": [
+      11,
+      13
+    ],
+    "question": "시간표 후보가 공학계열전공탐색Ⅰ, 한국어기초말하기와문법Ⅱ 이렇게 두 과목이야. 둘을 마치면 몇 학점을 얻어?",
+    "gold": "2+3=5학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:012:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:018:offering"
+    ]
+  },
+  {
+    "id": "F6-05",
+    "group": "규정",
+    "pages": [
+      1
+    ],
+    "question": "토익스피킹 115점으로는 대영 면제에 몇 점 모자라?",
+    "gold": "TOEIC Speaking 기준은 130점이고 15점 부족."
+  },
+  {
+    "id": "F6-06",
+    "group": "성적표",
+    "pages": [
+      1,
+      16
+    ],
+    "question": "첨부 파일 기준으로 기초교양을 얼마나 인정받았고, 기초를 포함한 교양 전체 인정 학점은 몇이야?",
+    "gold": "기초교양 6학점, 교양 전체 31학점 인정.",
+    "fixture": "XLS-16"
+  }
+]
