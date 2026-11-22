@@ -1,9 +1,9 @@
 {
-  "records": 23220,
-  "text_answers": 20761,
+  "records": 25655,
+  "text_answers": 22971,
   "unresolved_questions": [],
   "systems": {
-    "우리": 22795,
+    "우리": 25230,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -429,6 +429,41 @@
       "sha256": "dbe457486221321af1b621f7d120712eafd47ce907fc12eb00002b0381e3eed7"
     },
     {
+      "raw": "reports/performance/base-generation.jsonl",
+      "archive": "runs/performance/base-generation.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "abf579b81256f268ff116e3e432e18ab812e0c3f930a2aded0026300fae61b62"
+    },
+    {
+      "raw": "reports/performance/base-load.jsonl",
+      "archive": "runs/performance/base-load.jsonl.gz",
+      "records": 96,
+      "text_answers": 96,
+      "sha256": "b153dc3eb0b2f1543a1da9b44cae3e156c47abd2e95bd62993517599bbf3e692"
+    },
+    {
+      "raw": "reports/performance/final-generation.jsonl",
+      "archive": "runs/performance/final-generation.jsonl.gz",
+      "records": 16,
+      "text_answers": 16,
+      "sha256": "8a9142697821a98f9bc8efdb9bc1e463e3b83f4f44c42d105a72a2e6a3715050"
+    },
+    {
+      "raw": "reports/performance/final-load.jsonl",
+      "archive": "runs/performance/final-load.jsonl.gz",
+      "records": 96,
+      "text_answers": 96,
+      "sha256": "878caaea432052adbbe27f2c5fbda10911a21eafe03afd61e370aeea0cbc6d0b"
+    },
+    {
+      "raw": "reports/performance/new-load.jsonl",
+      "archive": "runs/performance/new-load.jsonl.gz",
+      "records": 96,
+      "text_answers": 96,
+      "sha256": "b0a4ee9b3319db450c6637d88c084873eefee4873de935967a95fe171d09a184"
+    },
+    {
       "raw": "reports/policy-compare/after-630.jsonl",
       "archive": "runs/policy-compare/after-630.jsonl.gz",
       "records": 705,
@@ -658,6 +693,27 @@
       "records": 12,
       "text_answers": 12,
       "sha256": "93db9cbc1f2815d5832e0fcdbb4497cf30f8845ce9cc67f77b47c70876e84cb3"
+    },
+    {
+      "raw": "reports/student-field/perf-base-630.jsonl",
+      "archive": "runs/student-field/perf-base-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "bd50b289ac645a24d5369886ead848218bf7f9b6d79a4ca54ab100e3a8e076d4"
+    },
+    {
+      "raw": "reports/student-field/perf-final-630.jsonl",
+      "archive": "runs/student-field/perf-final-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "257141e8c3dd3c9a17351ab069ba77b71c6b2c0b7e26e0c21a3c9563bb40668a"
+    },
+    {
+      "raw": "reports/student-field/perf-new-630.jsonl",
+      "archive": "runs/student-field/perf-new-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "4cfa18a183a9a84ce8b27a6454b4ffa8825dd3905df62902871d1334b533c937"
     },
     {
       "raw": "reports/student-field/promoted-100.jsonl",

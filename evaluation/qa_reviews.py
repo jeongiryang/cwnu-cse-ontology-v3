@@ -24,6 +24,8 @@ def decision(entry):
         return {'teacher_accepted':r.get('accept'),'reason':r.get('reason')} if r else {}
     if area.name=='student-field':
         return document(area/(tag+'-judgments.json')).get(ident,{})
+    if area.name=='performance':
+        return document(area/(tag+'-judgments.json')).get(entry.get("attempt_key"),{})
     for name in ['verified-judgments.json','release-judgments.json','final-judgments.json','judgments.json']:
         g=document(area/name)
         if not isinstance(g,dict):continue

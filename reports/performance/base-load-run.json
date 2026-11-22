@@ -1,0 +1,41 @@
+{
+  "product": "a31f5a76d8fb48692fd1b6cf32663e44e3e82ebf",
+  "student": {
+    "configured": true,
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+  },
+  "model_digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+  "bank_sha256": "c232b9bc5748a9e804306ae7b2acaa1d3cf4bbd2049b8e48fd5bfe6eff22a3ba",
+  "panel_sha256": "9c7e659c26a7bd55c6ccc53fef341195a8a2fba3d0d91cfd0aeb3996436d3760",
+  "inference_slots": 1,
+  "panel": {
+    "loads": [
+      1,
+      4,
+      8
+    ],
+    "repetitions": 2,
+    "cases": [
+      "S20-C",
+      "COMMON-L1-003",
+      "S42-N",
+      "TA-07-02",
+      "D60-N",
+      "TA-04-04",
+      "TA-03-01",
+      "COMMON-L6-002",
+      "D42-C",
+      "COMMON-L4-003",
+      "IND-20",
+      "IND-15",
+      "TA-10-04",
+      "S01-N",
+      "D43-T",
+      "S09-N"
+    ],
+    "scope": "기존 기록의 모델 생성 질문 8개와 직접 조회 질문 8개를 섞은 동시접속 진단 패널. 모집단의 무작위 표본이 아님.",
+    "slow_at_completion_ms": 5000
+  },
+  "url": "http://127.0.0.1:19916"
+}

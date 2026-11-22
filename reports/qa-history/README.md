@@ -1,6 +1,6 @@
 # 테스트 질문·실제 답변 이력
 
-실행 기록 139묶음, 보관 행 23220개. 실제 답변 본문이 있는 행은 20761개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
+실행 기록 147묶음, 보관 행 25655개. 실제 답변 본문이 있는 행은 22971개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
 
 같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.
 
@@ -74,6 +74,11 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [distillation/teacher.jsonl](../distillation/teacher.jsonl) | 106 | 106 |
 | [excel-first.jsonl](../excel-first.jsonl) | 10 | 0 |
 | [legacy-first.jsonl](../legacy-first.jsonl) | 26 | 20 |
+| [performance/base-generation.jsonl](../performance/base-generation.jsonl) | 16 | 16 |
+| [performance/base-load.jsonl](../performance/base-load.jsonl) | 96 | 96 |
+| [performance/final-generation.jsonl](../performance/final-generation.jsonl) | 16 | 16 |
+| [performance/final-load.jsonl](../performance/final-load.jsonl) | 96 | 96 |
+| [performance/new-load.jsonl](../performance/new-load.jsonl) | 96 | 96 |
 | [policy-compare/after-630.jsonl](../policy-compare/after-630.jsonl) | 705 | 630 |
 | [policy-compare/after-holdout.jsonl](../policy-compare/after-holdout.jsonl) | 44 | 40 |
 | [policy-compare/before-630.jsonl](../policy-compare/before-630.jsonl) | 705 | 630 |
@@ -107,6 +112,9 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [student-field/frozen-noise.jsonl](../student-field/frozen-noise.jsonl) | 56 | 56 |
 | [student-field/frozen-repeat.jsonl](../student-field/frozen-repeat.jsonl) | 24 | 24 |
 | [student-field/frozen-terms.jsonl](../student-field/frozen-terms.jsonl) | 12 | 12 |
+| [student-field/perf-base-630.jsonl](../student-field/perf-base-630.jsonl) | 705 | 630 |
+| [student-field/perf-final-630.jsonl](../student-field/perf-final-630.jsonl) | 705 | 630 |
+| [student-field/perf-new-630.jsonl](../student-field/perf-new-630.jsonl) | 705 | 630 |
 | [student-field/promoted-100.jsonl](../student-field/promoted-100.jsonl) | 120 | 100 |
 | [student-field/promoted-20.jsonl](../student-field/promoted-20.jsonl) | 24 | 20 |
 | [student-field/promoted-50.jsonl](../student-field/promoted-50.jsonl) | 60 | 50 |

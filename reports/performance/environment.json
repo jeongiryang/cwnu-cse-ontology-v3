@@ -1,0 +1,24 @@
+{
+  "runner": {
+    "executable": "llama-server",
+    "parallel_slots": 1,
+    "context_size": 65536
+  },
+  "host_gpus": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+  ],
+  "observed_utc": "2026-11-22T16:42:22.379100+00:00",
+  "runtime_version": {
+    "version": "0.34.0"
+  },
+  "resident": {
+    "name": "qwen3.8:27b-q4_K_M",
+    "digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "context_length": 65536,
+    "size": 20582015958,
+    "size_vram": 20582015958
+  }
+}
