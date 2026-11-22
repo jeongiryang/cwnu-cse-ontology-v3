@@ -168,9 +168,13 @@ def scoped_lookup(knowledge,question):
     if re.search("연계표|연계성|교육목표.*기호",q) and re.search("기호|빈원|공란|이중원|동그라미|범례",q):
         rows=[r for r in rules if r["kind"]=="SourceStatement" and "연계성 높음" in r["text"]]
         if rows:return table_answer(rows[0]["text"]+".",rows[:1],["legend"])
-    if re.search("진로|졸업후진출|졸업후.*일자리",q) and not courses:
+    if re.search("진로|진출|졸업후.*일자리|학과안내.*창업",q) and not courses:
         rows=[r for r in rules if r["kind"]=="CareerField"]
-        if re.search("하나|한개|한가지",q):rows=rows[:1]
+        startup=re.search("창업|사업을?시작|회사를?차리|사업을?차리",q)
+        if startup and not re.search("전체|전부|모두|또는|말고|이외|외에|포함.*목록",q):
+            rows=[r for r in rows if "창업" in r["definition"]]
+        elif re.search("하나|한개|한가지",q):
+            rows=rows[:1]
         if rows:return table_answer("학과 안내의 졸업 후 진로에는 "+", ".join(r["definition"].strip("- ") for r in rows)+" 등이 있습니다.",rows,["definition"])
     if "목표" in q and not re.search("연계|기호|관계|매핑",q):
         m=re.search(r"목표(\d)|(\d)번.*목표",q)
