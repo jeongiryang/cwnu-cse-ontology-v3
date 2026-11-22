@@ -6,7 +6,7 @@ import json
 import re
 from statistics import median, quantiles
 
-from .assess import BANK, EXPECTED, GRADES, OUT, ROOT, RUNS, bank_for, body, capture, gold, initial, pages, records
+from .assess import BANK, EXPECTED, GRADES, OUT, ROOT, RUNS, bank_for, body, capture, comparisons, datasets, gold, initial, pages, records
 from .collect import read
 
 def save(name,lines):
@@ -117,10 +117,12 @@ def teacher_review():
 
 def main(release=False):
     teacher_review()
-    names={n:capture(n,release) for n in RUNS}
+    runs=comparisons(release)
+    sets=datasets(release)
+    names={n:capture(n,release) for n in runs}
     prefix="release-" if release else ""
-    rs={n:records(OUT/(names[n]+".jsonl")) for n in RUNS}
-    js={n:initial(names[n],rs[n]) for n in RUNS}
+    rs={n:records(OUT/(names[n]+".jsonl")) for n in runs}
+    js={n:initial(names[n],rs[n]) for n in runs}
     for name,rows in rs.items():
         kind=name.split('-')[1];bank=bank_for(kind)
         keys=list(bank)[:27] if name=="teacher-holdout" else list(bank)
@@ -139,14 +141,19 @@ def main(release=False):
     def one(tag,name,ks=None):
         keys=rs[name] if ks is None else ks
         return entry(tag,title[name.split('-')[0]],[rs[name][k] for k in keys],[js[name][k] for k in keys])
-    for name in RUNS[:-1]:
+    for name in runs:
+        if name=="teacher-holdout":continue
         dataset=name.split('-')[1]
-        lines.append(one({"630":"기존 630","holdout":"신규 사전 고정 40","blind":"제품 고정 후 신규 24"}[dataset],name))
+        lines.append(one({"630":"기존 630","holdout":"신규 사전 고정 40","blind":"첫 제품 고정 후 신규 24","final6":"최종 수정 후 신규 6"}[dataset],name))
     for m in ('base','student'):
-        both=[(rs[m+'-'+s][k],j) for s in ('holdout','blind') for k,j in js[m+'-'+s].items()]
-        lines.append(entry("신규 전체 64",title[m],[r for r,_ in both],[j for _,j in both]))
+        both=[(rs[m+'-'+s][k],j) for s in sets[1:] for k,j in js[m+'-'+s].items()]
+        lines.append(entry(f"신규 전체 {sum(EXPECTED[s] for s in sets[1:])}",title[m],[r for r,_ in both],[j for _,j in both]))
+    if release:
+        enabled=sum(j["grade"]=="P" for j in js["student-blind"].values())
+        disabled=sum(j["grade"]=="P" for j in js["rules-blind"].values())
+        lines+=["",f"같은 코드의 신규 24문항에서 증류 모델·모범답안 사용 시 {enabled}/24, 사용을 끄면 {disabled}/24가 완전정답이었다. 기존 앱과 시연 앱의 차이에는 표·예외 규정 조회와 성적표 후속 질문 처리 변경이 함께 포함된다."]
     lines+=["","## 양쪽에서 정상 완료한 같은 문항","","실행 오류가 한쪽에만 있으면 다음 표의 분모가 전체 문항보다 작다.","","| 세트 | 구성 | 완전정답 | 부분 | 오답 | 검토 | 실행 오류 | 첫 본문 | 완료 |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for s in BANK:
+    for s in sets:
         ids=[k for k in rs["base-"+s] if all(rs[m+"-"+s][k]["outcome"]=="done" for m in ("base","student"))]
         if ids:
             for m in ("base","student"):lines.append(one(s,m+"-"+s,ids))
@@ -163,17 +170,17 @@ def main(release=False):
         keys=[k for k,q in b.items() if q['group']==group]
         lines.append("| "+group+" | "+" | ".join(pct(sum(js[m+'-630'][k]["grade"]=='P' for k in keys),len(keys)) for m in ('base','student'))+" |")
     lines+=["","## 가상 성적표 업로드와 후속 질문","","각 파일에 사전 지정한 판정 필드와, 학생이 실제로 물어본 후속 질문의 답을 따로 확인했다. 업로드 시간은 질문 제출부터의 응답 시간과 별개다.","","| 세트 | 구성 | 파일 판정 필드 일치 | 후속 질문 완전정답 | 업로드·판정 중앙값 / p95(초) |","|---|---|---:|---:|---:|"]
-    for s in BANK:
+    for s in sets:
         keys=[k for k,q in bank_for(s).items() if q.get("fixture")]
         for m in ('base','student'):
             name=m+'-'+s; audits=[rs[name][k].get("audit") or {} for k in keys]
             lines.append(f"| {s} | {title[m]} | {sum(bool(a) and a.get('differences')==[] for a in audits)}/{len(keys)} | {pct(sum(js[name][k]['grade']=='P' for k in keys),len(keys))} | {timing([a['ms'] for a in audits if a.get('ms') is not None])} |")
     lines+=["","## 같은 문항에서 바뀐 판정","","| 세트 | 둘 다 정답 | 개선 | 정답에서 이탈 | 둘 다 완전정답 미달 |","|---|---:|---:|---:|---:|"]
-    for s in BANK:
+    for s in sets:
         pairs=Counter((js['base-'+s][k]['grade']=='P',g['grade']=='P') for k,g in js['student-'+s].items())
         lines.append(f"| {s} | {pairs[1,1]} | {pairs[0,1]} | {pairs[1,0]} | {pairs[0,0]} |")
     lines+=["","## 실제 추론 경로","","| 세트 | 경로 | 건수 | 정답 | 첫 본문 | 완료 |","|---|---|---:|---:|---:|---:|"]
-    for s in BANK:
+    for s in sets:
         by={}
         for k,r in rs['student-'+s].items():
             t=trace(r);routes=t.get("routes",[]);d=t.get("teacher_demonstration")
@@ -184,10 +191,10 @@ def main(release=False):
         for route,keys in by.items():
             rows=[rs['student-'+s][k] for k in keys]
             lines.append(f"| {s} | {route} | {len(keys)} | {sum(js['student-'+s][k]['grade']=='P' for k in keys)} | {timecol(rows,'first_text_ms')} | {timecol(rows,'total_client_ms')} |")
-    lines+=["","## 단계별 호출 시간","","기존 630문항과 신규 64문항을 합쳤다. 해당 단계를 실제 호출하고 완료한 요청의 서버 소요시간이다. 각 칸은 호출 건수와 중앙값 / p95(초)다. 27B 의도 시간에서 먼저 실행한 소형 모델의 대기 시간을 뺐다.","","| 구성 | 소형 모델 의도·열 선택 | 27B 의도 분석 | 27B Cypher 생성 | 27B 한국어 생성 |","|---|---:|---:|---:|---:|"]
+    lines+=["","## 단계별 호출 시간","",f"기존 630문항과 신규 {sum(EXPECTED[s] for s in sets[1:])}문항을 합쳤다. 해당 단계를 실제 호출하고 완료한 요청의 서버 소요시간이다. 각 칸은 호출 건수와 중앙값 / p95(초)다. 27B 의도 시간에서 먼저 실행한 소형 모델의 대기 시간을 뺐다.","","| 구성 | 소형 모델 의도·열 선택 | 27B 의도 분석 | 27B Cypher 생성 | 27B 한국어 생성 |","|---|---:|---:|---:|---:|"]
     for m in ("base","student"):
         samples={key:[] for key in ("student","intent","cypher","answer")}
-        for s in BANK:
+        for s in sets:
             for r in rs[m+"-"+s].values():
                 if r["outcome"]!="done":continue
                 t=trace(r);times=r["terminal"].get("timings",{})
@@ -200,21 +207,26 @@ def main(release=False):
                 if times.get("answer_ms",0)>0:
                     samples["answer"].append(times["answer_ms"])
         lines.append("| "+title[m]+" | "+" | ".join(f"{len(v)}건 · {timing(v)}" if v else "0건" for v in samples.values())+" |")
-    all_samples=[r for s in BANK for r in rs['student-'+s].values() if 'student' in trace(r)]
+    all_samples=[r for s in sets for r in rs['student-'+s].values() if 'student' in trace(r)]
     active=[r for r in all_samples if trace(r)['student'].get('adapter')]
     lines+=["",f"소형 모델을 호출하는 경로 {len(all_samples)}건 중 동결한 어댑터의 응답이 기록된 건은 {len(active)}건이다. 그 응답 시간 중앙값 / p95는 {timing([(r['terminal']['timings']['student_ms']) for r in active if 'student_ms' in r['terminal']['timings']])}초다. 성적표·서비스 직접 응답은 소형 모델을 호출하지 않는다.","","[평가 조건 및 범위](../../evaluation/distillation/README.md) · [모델 및 학습 기록](../../lab/distilled/README.md) · [문항별 남은 원인](remaining.md) · [전후 전체 답변](items.md) · [교사 답변 채택 판독](teacher-review.md)"]
     if release:
         lines[0]="# 시연 버전의 정확도와 응답 시간"
-        lines[2:2]=["최초 694문항의 실행 오류를 공개한 뒤 규정 조회에 누락된 함수 import 한 줄을 추가했다. 27B·소형 모델 가중치·프롬프트·그래프·정답지는 그대로 두고 694개 전 문항을 재측정했다. 기존 27B와 팀원 결과는 같은 비교 시점에 수집한 최초 응답을 사용했다. [첫 동결 버전의 전후 측정](README.md) · [첫 실행 오류 215건](first-runtime-incidents.md)",""]
+        lines[2:2]=["최초 694문항의 실행 오류를 공개한 뒤 규정 조회에 누락된 함수 import 한 줄을 추가했다. 27B·소형 모델 가중치·프롬프트·그래프·정답지는 그대로 두고 694개 전 문항을 재측정했다. 이후 고정한 신규 6개까지 두 앱에서 실행해 총 700문항을 비교했다. 기존 27B와 팀원 결과는 같은 비교 시점에 수집한 최초 응답을 사용했다. [첫 동결 버전의 전후 측정](README.md) · [첫 실행 오류 215건](first-runtime-incidents.md)",""]
         lines[-1]=lines[-1].replace("(remaining.md)","(release-remaining.md)").replace("(items.md)","(release-items.md)")
+        if (OUT/"style-identity.json").is_file():
+            samples=read(OUT/"style-identity.json")
+            longest=max(samples,key=lambda row:row["teacher_characters"])
+            lines[-1:-1]=["## 모범답안 분량과 형식 보존","",
+                f"시연 앱에 학습에 쓴 질문을 다시 제출해 출처 표지 앞의 본문을 교사 원답과 글자 단위로 비교했다. {len(samples)}건 중 {sum(r['teacher_body_identical'] for r in samples)}건이 일치했다. 가장 긴 원답은 {longest['id']}로 {longest['teacher_characters']}자다. 이 재현 검사는 미학습 문항의 정답률에 포함하지 않았다. [문항별 본문 비교](style-identity.json) · [가장 긴 응답의 브라우저 기록](style-screen.jsonl)",""]
     else:
         lines[2:2]=["첫 동결 버전 fc4dfc5의 최초 응답을 보존한 기록이다. [실행 오류 215건](first-runtime-incidents.md) · [실행 오류 보완 후 전체 재측정](release.md)",""]
     save("release.md" if release else "README.md",lines)
     failures=["# 수정 후 완전정답에 미달한 문항","","각 문항의 실제 화면 본문, 기준 답, 원자료, 실패 단계와 로그 관찰을 기록했다. 부분 정답과 사람이 판단할 항목을 오답과 구분했다. [19쪽 PDF](../../sources/curriculum-2026.pdf) · [교수 정답지](../../evaluation/professor-public-dev.yaml) · [조교 인터뷰 원답](../../evaluation/questions.json)"]
-    breakdown=Counter(j["stage"] for s in BANK for j in js["student-"+s].values() if j["grade"]!="P")
+    breakdown=Counter(j["stage"] for s in sets for j in js["student-"+s].values() if j["grade"]!="P")
     failures+=["","| 관측한 단계 | 문항 수 |","|---|---:|"]+[f"| {st} | {num} |" for st,num in breakdown.most_common()]
     all_items=["# 전후 전체 문항의 실제 답변"]
-    for s in BANK:
+    for s in sets:
         bank=bank_for(s);n='student-'+s
         failed=Counter(v['grade'] for v in js[n].values() if v["grade"]!="P")
         failures+=["",f"## {s} · {sum(failed.values())}문항",""," · ".join(f"{GRADES[g]} {failed[g]}" for g in ("S","F","H","E"))]

@@ -10,9 +10,9 @@ import unicodedata
 
 from .collect import ROOT, OUT, read
 
-BANK = {"630":"benchmark630/cases.json","holdout":"distillation/holdout.json","blind":"distillation/blind.json"}
+BANK = {"630":"benchmark630/cases.json","holdout":"distillation/holdout.json","blind":"distillation/blind.json","final6":"distillation/final6.json"}
 RUNS=("base-630","student-630","base-holdout","student-holdout","base-blind","student-blind","rules-blind","teacher-holdout")
-EXPECTED={"630":630,"holdout":40,"blind":24}
+EXPECTED={"630":630,"holdout":40,"blind":24,"final6":6}
 GRADES={"P":"완전정답","S":"부분 정답","F":"오답","H":"사람 검토","E":"실행 오류"}
 
 def capture(run,release=False):
@@ -20,6 +20,12 @@ def capture(run,release=False):
     if run.startswith("student-"):return "release-"+run.split("-")[1]
     if run=="rules-blind":return "releaseRules-blind"
     return run
+
+def comparisons(release):
+    return RUNS+("base-final6","student-final6") if release else RUNS
+
+def datasets(release):
+    return tuple(BANK) if release else ("630","holdout","blind")
 
 def records(path):
     if not path.exists():return {}
@@ -45,7 +51,7 @@ def signature(s):
 def fingerprint(s):
     return hashlib.sha256(signature(s).encode()).hexdigest()
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def bank_for(s):
     return {q["id"]:q for q in read(ROOT/"evaluation"/BANK[s])}
 

@@ -4,7 +4,7 @@ import json
 import re
 import subprocess
 
-from .assess import BANK,EXPECTED,OUT,ROOT,RUNS,bank_for,capture,records,read
+from .assess import BANK,EXPECTED,OUT,ROOT,RUNS,bank_for,capture,comparisons,datasets,fingerprint,records,read
 from .collect import normalized
 
 def digest(path):
@@ -44,6 +44,8 @@ def verify_inputs():
         assert fix not in old and new.count(fix)==1 and new.replace(fix,"")==old
         assert not diff("9e7e030","--",*dirs).strip(),"working release diverges from the measured repair"
     manifest=read(OUT/"first-run-manifest.json")
+    assert manifest["adapter_sha256"]==spec["adapter_sha256"]
+    assert set(manifest["runs"])==set(RUNS)
     for run,item in manifest["runs"].items():
         assert digest(OUT/(run+".jsonl"))==item["sha256"],run
     return spec
@@ -53,7 +55,8 @@ def main(release=False):
     prefix="release-" if release else ""
     judged=read(OUT/(prefix+"judgments.json"))
     fixtures={f["id"]:f for f in read(ROOT/"evaluation/benchmark630/sheets/cases.json")}
-    for name in RUNS:
+    shared_grades={}
+    for name in comparisons(release):
         file=OUT/(capture(name,release)+".jsonl");rs=records(file);s=name.split("-")[1];q=bank_for(s)
         if name=="teacher-holdout":
             assert set(rs)==set(list(q)[:27])
@@ -70,6 +73,9 @@ def main(release=False):
             if r["outcome"]=="done":
                 assert r.get("text") and 0<=r["first_text_ms"]<=r["total_client_ms"]+1,(name,k)
                 if not name.startswith("teacher"):assert r["wire_matches_ui"]
+                key=(k,fingerprint(r["text"]))
+                score=judged[name][k]["grade"]
+                assert shared_grades.setdefault(key,score)==score,(name,k)
             if q[k].get("fixture") and r["outcome"]=="done":
                 audit=r["audit"];f=fixtures[q[k]["fixture"]];actual=audit["actual"]
                 assert audit["fixture"]==f["id"] and audit["visible"],(name,k)
@@ -90,7 +96,7 @@ def main(release=False):
             if name.startswith("student") and judged[name][k]["grade"]!="P":
                 assert all(judged[name][k].get(col) for col in ("stage","reason","observation"))
         print(name,len(rs),flush=True)
-    for s in BANK:
+    for s in datasets(release):
         left,right=[records(OUT/(capture(m+"-"+s,release)+".jsonl")) for m in ("base","student")]
         for k,q in bank_for(s).items():
             if q.get("fixture") and left[k].get("audit") and right[k].get("audit"):
