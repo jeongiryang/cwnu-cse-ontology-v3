@@ -1,0 +1,576 @@
+{
+  "T-001": {
+    "accept": true,
+    "answer_sha256": "6320fc968139c350448a1f56fb4103a556520b70e5dd82b457006486a71585de",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-002": {
+    "accept": true,
+    "answer_sha256": "8b702f68695ba7b480f259b158cfb41b85a3ea8aee2e392df3f4e4c597b06132",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-003": {
+    "accept": true,
+    "answer_sha256": "5d6f819fc965712c4a303be7ee84bbd17fd1deb3dfb3c89968e60ee68269165d",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-004": {
+    "accept": true,
+    "answer_sha256": "d371541c0dd6eefcf655982b688f86484b9ecd71e32e9144ca4d9a2681afebc0",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-005": {
+    "accept": true,
+    "answer_sha256": "c741a5de36b76d1c1fbd5197fadc150a61039e5cdaef3ca50f1b5fe29ea9ae29",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-006": {
+    "accept": false,
+    "answer_sha256": "928c8fc7e7d709304f2671d5ebabfcbbdc375676ac7393e183344b9753c82bde",
+    "reason": "실용적융복합 역량을 확인하지 못했다."
+  },
+  "T-007": {
+    "accept": true,
+    "answer_sha256": "9ad9d8299a1ded0b8296019c40b3104fa377d25a66ace1f9d8cb32c253679ebc",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-008": {
+    "accept": true,
+    "answer_sha256": "6dcb13fd80c2104da97e6a41fdd9fabbd954234bff04ef6058c1c22f9a45a1a7",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-009": {
+    "accept": true,
+    "answer_sha256": "5634729a551017a6c6937d9e215b4972f58b778f21597a4e740842eda9dacae3",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-010": {
+    "accept": true,
+    "answer_sha256": "17c898c5736ecbf093305ad317c219da40c1f2027123afddf22b3f247b6bf050",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-011": {
+    "accept": true,
+    "answer_sha256": "5d10caecdd5f58c87b391bf0dbbebeb686464c0185c89727116c2c0b19091ed5",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-012": {
+    "accept": true,
+    "answer_sha256": "12daabed43a53f6ec503ff01cd56b1fc72573cc695b5e9457d3d4b0d98ebe807",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-013": {
+    "accept": true,
+    "answer_sha256": "81172c90a6b92ea7a2ab526b0aa282e8113593a9c8d0ed6876a605f4edb23c55",
+    "reason": "정식명칭을 풀어 쓴 표현과 균형교양 구분이 해당 과목 행에 부합한다."
+  },
+  "T-014": {
+    "accept": true,
+    "answer_sha256": "9d3f6862a2f0de6abdbfc0701f2c2691dbff3ab5eb7d021f2e1ecd5c0dfb2507",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-015": {
+    "accept": true,
+    "answer_sha256": "15c5b01203fc249285ce0ca7c789ef5b92018e08bec1362397d70a19e84cc34c",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-016": {
+    "accept": true,
+    "answer_sha256": "15368aab87a7e2b99ef1aec6b02f102d5fab9ad995fff0cf94e5aeb16f69d5eb",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-017": {
+    "accept": true,
+    "answer_sha256": "dbf99d6601f2827788e91297d1e196c660cf24e22caca4deee0d0b07820049e7",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-018": {
+    "accept": true,
+    "answer_sha256": "8ced0c36de4b0ac8d9422690b84993fafc4cddbe9f9f05c22821e20e7476fb19",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-019": {
+    "accept": true,
+    "answer_sha256": "b7d88bdbe8a2d2b2a7e6f70970b31a107fc92f4a904ebe1e1c718324dfb160a2",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-020": {
+    "accept": true,
+    "answer_sha256": "a1355ad242f480f308d757c613d5b3143fec003a74ced25b1ada845b9f6dbb0a",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-021": {
+    "accept": true,
+    "answer_sha256": "53b48b4c43abd8121d85fb86ef765f355e1e348ca7f4af7b17f63cef7fee4211",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-022": {
+    "accept": true,
+    "answer_sha256": "db7f3992738edf44fe32e31adf8b8565ab60c90ccf89cff2de768d2b52116111",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-023": {
+    "accept": true,
+    "answer_sha256": "04f1f0a223c786f644d2c30022bdbc03aca712eec020bb8032935c03a7314000",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-024": {
+    "accept": true,
+    "answer_sha256": "c485971fa31151270b3f7551176ea42572cb1c1a8ef0d4e31ec3dc24941d92eb",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-025": {
+    "accept": true,
+    "answer_sha256": "d5eaf2a6cb7e15679dfc5f1a676e90d276d2bf63405f66a34a79bc6046f2a352",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-026": {
+    "accept": true,
+    "answer_sha256": "c12934c7387404b0578f06a2c9d4492abe2284852e52a2f07d2b1ebc929520bd",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-027": {
+    "accept": true,
+    "answer_sha256": "8b077c3d04e2c2e2ff1f0417b743ecc6c4d558b6912dcb15055b3ef2b21da1aa",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-028": {
+    "accept": false,
+    "answer_sha256": "81c2ab804f66fe8ccdd6692cb7ea6462ea77edf514dd1b843869226342c65e23",
+    "reason": "원문상 의사소통인데 확인할 수 없다고 답했다."
+  },
+  "T-029": {
+    "accept": true,
+    "answer_sha256": "9d8ec225847073256617e5bff934d6d1cd3f0bc251fe329d496e3bacab2f6c5b",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-030": {
+    "accept": true,
+    "answer_sha256": "c71f86cd3fe55d44fd03213badc4cee7afbbf0a1fc8f0fee71b25a442082c373",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-031": {
+    "accept": true,
+    "answer_sha256": "6b0663291da98bccbc37686b599682485ff9cff1858740282ac38d0b68130095",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-032": {
+    "accept": true,
+    "answer_sha256": "4a1f7625d64a1b1f84b9e500bfa50a5afe87189f87d25ab259ce6815c411e9a6",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-033": {
+    "accept": true,
+    "answer_sha256": "f596a6bd1db5c5f554c15fdb0c6d0d6afb10f00d31f26bf88fed3d93f515bd1b",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-034": {
+    "accept": true,
+    "answer_sha256": "d33054680e0b0d2e50a3d614588fe8e664ec6d9edd3276ebde31b2027d1894e5",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-035": {
+    "accept": true,
+    "answer_sha256": "5f6110fd1ff5217e27cb4e017c322f92a4f9688e670095676169d45c2103d93c",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-036": {
+    "accept": true,
+    "answer_sha256": "ed1d50b7e2e6d6723f876293481b8f23179af1182475deb6a6263663d7a37157",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-037": {
+    "accept": true,
+    "answer_sha256": "672474731ba73ab4b94036ca31884cc941c8a86b320613471077081a741d56b8",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-038": {
+    "accept": true,
+    "answer_sha256": "9a15fa683393a72454ed7eb3c874af31ebc30c1d9389df2a3e332e3a983d6586",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-039": {
+    "accept": true,
+    "answer_sha256": "e8a1a4081385ca0895a4ae2683881854f90acf471e04bf4394e51f052584b350",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-040": {
+    "accept": true,
+    "answer_sha256": "fb275d77c50b20b260fac85b1057b6535f24b56dadabc24c274355897a44a691",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-041": {
+    "accept": true,
+    "answer_sha256": "87f0d184126fb67ed50cae868ef030c2813d94a2f4f0103e9aae4c1c986ec374",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-042": {
+    "accept": true,
+    "answer_sha256": "85b9ff93076a2437d372fa7b2d82131e3ee4acfcaa7d682ad302602316751090",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-043": {
+    "accept": true,
+    "answer_sha256": "d400791011894a64e98419c76cca33a0daea59402f6e94b36c502a53b22d953c",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-044": {
+    "accept": true,
+    "answer_sha256": "bc65a0336b0b531539c1b3c1562e70dde0df991156e572bbed196e2a94fd4c64",
+    "reason": "추가로 언급한 영문명까지 해당 행과 대조했다."
+  },
+  "T-045": {
+    "accept": true,
+    "answer_sha256": "7297382e231af3ee1b848eea82d6bf93869d04ce665c333e540b2378b435af8d",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-046": {
+    "accept": true,
+    "answer_sha256": "588a46331dac4235b57509b7b94d6528f68ddf496e36bde01ce39e770af08c3a",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-047": {
+    "accept": true,
+    "answer_sha256": "b5ae71e4d92cc0db94621ee26b6e149f609634c538f6d147618919a6c60014e7",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-048": {
+    "accept": true,
+    "answer_sha256": "e9bb7e2f049a7d7396b73749335dfeebb04b5f652bdae85f3fad0c63d781205f",
+    "reason": "추가로 언급한 하계·동계 편성까지 해당 행과 대조했다."
+  },
+  "T-049": {
+    "accept": true,
+    "answer_sha256": "87909992f17a461abe13dd5497e2387ddd945cbb204cff9014e10d076512caa8",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-050": {
+    "accept": true,
+    "answer_sha256": "bc3da600a79503264be439352dfe071b916d2f3c83966b95ab5b7d02dc8507bb",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-051": {
+    "accept": true,
+    "answer_sha256": "258ff969fc0ecffb0edcae4c26185e2ca2c653f1a987c85752f1792a508f0871",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-052": {
+    "accept": true,
+    "answer_sha256": "f15cb1c6a4953573b3c0160303a179905bc0dc8c4797dd9b749606feea0b618b",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-053": {
+    "accept": true,
+    "answer_sha256": "52139878c4dbeab48494c969443548245caf3ece2c87560d5be66b2c887432c5",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-054": {
+    "accept": true,
+    "answer_sha256": "574a9cf4965ea00a3d7f39555082efe01d612bc96d9fbaabca56eced6fa7acee",
+    "reason": "직접 제공한 실기 0과 추가 이론 3시수 모두 원문 값이다. 제목을 생략한 형식도 채택한다."
+  },
+  "T-055": {
+    "accept": true,
+    "answer_sha256": "0031400b69e8d865a70a5360c99cac252f88379d67df5de31cf84b7e26071e1a",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-056": {
+    "accept": true,
+    "answer_sha256": "4446056d610adf9c7709d0b726ad3edc9ce43104e95ec3b7c399cf0b7b933134",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-057": {
+    "accept": true,
+    "answer_sha256": "f468fbbf99c998f2a971722dcc6239ab3f23e10e080e4961f6440b03633c3751",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-058": {
+    "accept": true,
+    "answer_sha256": "297c0decb4cf3c354d421611d703abf6c09a2892bf921fdfa2781046654f3a1c",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-059": {
+    "accept": true,
+    "answer_sha256": "14ddd3e2edcd4c3abf821d9f5de56c5a7bce28d36fdc09a53be1c22b593b09fd",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-060": {
+    "accept": true,
+    "answer_sha256": "55b6a281dd1ba76c1b3521bcc47ec0ed1ce4655f2a7ab14df3871a757ade33db",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-061": {
+    "accept": true,
+    "answer_sha256": "bbfdf9d3cbe60046cdffe7adc97592ccbb53793529817183bd596366b8257ee7",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-062": {
+    "accept": true,
+    "answer_sha256": "648468c9e1a9390a2c0b1ca9f99108f47ece7850ff0bf97db7ae711ea210ea99",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-063": {
+    "accept": true,
+    "answer_sha256": "6ad49f8ef94c4ba2e17b15b6d9b198247db765578263acadd6b27af4c62e78e6",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-064": {
+    "accept": true,
+    "answer_sha256": "1d47b49c9172ec67d8c4d9acccb9eeef0a3e556eb2ba3e7a4eb4d1857642620b",
+    "reason": "답변에 있는 이론 2, 실기 0시수 모두 해당 행과 일치한다."
+  },
+  "T-065": {
+    "accept": true,
+    "answer_sha256": "e55cab8c3fb493789c152dfa27bc0d860d348b819e7b7addf7ecc620835463f9",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-066": {
+    "accept": true,
+    "answer_sha256": "6a148a43d94422614ce8e0c096f4be16096777a3724af3f78e037d1cf5aefad1",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-067": {
+    "accept": true,
+    "answer_sha256": "e36fcb80b364e9b3fb4d9b48163a538e9d9a4ffa099b8e350c0a0fb2473c7cb0",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-068": {
+    "accept": true,
+    "answer_sha256": "2468ce86a92107818afd3f043d267734d8bcfb7ad3a722fa2ed68f5b9ae27be5",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-069": {
+    "accept": true,
+    "answer_sha256": "d3deb3a91817a7ef730220ab8d174201194fb7717b14df8e8ad986f937182bd4",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-070": {
+    "accept": true,
+    "answer_sha256": "605f68faafb66b032550738cb5179b53f2ba407fa4f7d437509c26f4e2daf9c2",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-071": {
+    "accept": true,
+    "answer_sha256": "3bd6961f3918b0c7e97cd36eb8ed1f741fa3c3d6dcfc6c12d4730da0dcae087d",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-072": {
+    "accept": true,
+    "answer_sha256": "fd313a8be0f6cde5bd7fc4ced158ba8ff33a09f7d4dba6660f1256e62da487d1",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-073": {
+    "accept": true,
+    "answer_sha256": "01986e9f4749f5abaa09098b221262e72dc98b8d77a392e0c6d314aa908e5358",
+    "reason": "상한 42 및 초과분 처리의 설명이 PDF와 일치한다. 직접 차감하지 않은 원답 그대로 채택한다.",
+    "extra_sources": [
+      "COMMON-L1-002"
+    ]
+  },
+  "T-074": {
+    "accept": false,
+    "answer_sha256": "b59b2d693449b59c483562731e0dee41c5c7aa6966667d9c57336f7286070881",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-075": {
+    "accept": true,
+    "answer_sha256": "3a9b485abb13c478e3196426f7bd7ec8526e243d9c8d9a0263d7dcc556dbe288",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-076": {
+    "accept": true,
+    "answer_sha256": "ab41d7eef7d9fd0afdb77445cf3eebca7e783f897d66148178eafa75b19cc957",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-077": {
+    "accept": true,
+    "answer_sha256": "ff6efe858d99eba57d8bdfeb3410cfad5949bfea6231f93d9b0f170212efc590",
+    "reason": "자료 목록의 78·45·33·24·21학점과 AI융합기초 선택지가 모두 원자료에 있다. 목록 전체를 채택한다.",
+    "extra_sources": [
+      "Requirement:AI융합기초",
+      "COMMON-L4-001"
+    ]
+  },
+  "T-078": {
+    "accept": true,
+    "answer_sha256": "7eceba4c4838c342fbd9f63bb122f5fe2ae860c623211598ddd620358b5ff620",
+    "reason": "추가 언급한 지정 전필 9과목도 확인했다. / TA-10-07",
+    "extra_sources": [
+      "TA-10-07"
+    ]
+  },
+  "T-079": {
+    "accept": true,
+    "answer_sha256": "c97a92fcace1a76ddc0d4f34983fd3bee888115a02fecf8eb0679c585bb5239b",
+    "reason": "총량 130과 적용대상·전과·편입·경과조치 부가 설명이 원자료와 일치한다.",
+    "extra_sources": [
+      "TA-10-01",
+      "TA-08-01",
+      "COMMON-L1-001"
+    ]
+  },
+  "T-080": {
+    "accept": true,
+    "answer_sha256": "cd366693f5925055e2e851ddbf35f9a3cc34ef1ff14102563d9f01be3f70c19d",
+    "reason": "34학점과 면제 뒤 교양 보충 이수 설명이 사실에 맞는다.",
+    "extra_sources": [
+      "ExemptionCondition",
+      "COMMON-L1-002"
+    ]
+  },
+  "T-081": {
+    "accept": true,
+    "answer_sha256": "85bb94bfcc563154b411affe35f2d976829aefaadfda4e0e17011d37623be6f7",
+    "reason": "기초 최소 9학점이라는 설명은 정확하다. 형식과 계산 생략은 채택을 막지 않는다."
+  },
+  "T-082": {
+    "accept": false,
+    "answer_sha256": "0a63f25bc772a4ade0b4585a0c7e58a396a6f064ad456b4a498d057378d96fc0",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-083": {
+    "accept": true,
+    "answer_sha256": "1027e3ca55c1ff0f22b9d05f9712c1349183db7910fab9131d0eceee28a43c15",
+    "reason": "면제와 교양 최소에 관한 추가 설명도 원문 각주와 맞는다. / ExemptionCondition",
+    "extra_sources": [
+      "ExemptionCondition"
+    ]
+  },
+  "T-084": {
+    "accept": true,
+    "answer_sha256": "8badc6ec4ae719031d1d8a2285db220a0fc7a333c73eecd430ba7ccb2907d6b8",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-085": {
+    "accept": true,
+    "answer_sha256": "5678718592fcf0bd7b175a0edcd9268aedd2fe489e702df36856a9da9e194157",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-086": {
+    "accept": true,
+    "answer_sha256": "333f82b88fa9a0311362b24a1562b7b1bb4581462be8e2b14574481da02b2ddd",
+    "reason": "추가 이수 조건도 원문과 맞는다. / ExemptionCondition",
+    "extra_sources": [
+      "ExemptionCondition"
+    ]
+  },
+  "T-087": {
+    "accept": true,
+    "answer_sha256": "c5535ffbaf1065a48770ec254c636e717af772f5a8218c61001ac63b8192e6c9",
+    "reason": "교양 34, 면제는 학점 인정 아님, 추가 이수 문구가 원자료와 일치한다.",
+    "extra_sources": [
+      "COMMON-L1-002"
+    ]
+  },
+  "T-088": {
+    "accept": false,
+    "answer_sha256": "0300e1a57a36fa6e646dd5fb24eeeefa4917d8531667e0a0c9f67f41af9fc8d5",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-089": {
+    "accept": false,
+    "answer_sha256": "7c0fff336749857c7dfcc1bc2543823a3bafca16f7537c9a77c9c439cc8660b1",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-090": {
+    "accept": true,
+    "answer_sha256": "b3a4c2f0d79dbfa717fa0ecee650ead464c0290d280390a27383ba96921033ce",
+    "reason": "컴퓨터공학과 일반 적용과 성인학습자 관련 학과 예외를 구별했다. / TA-03-04",
+    "extra_sources": [
+      "TA-03-04"
+    ]
+  },
+  "T-091": {
+    "accept": true,
+    "answer_sha256": "639df05c6b7751d649aa8dde9c4cc51d821006beb4ab7e03041a280ea47abe66",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-092": {
+    "accept": true,
+    "answer_sha256": "4c97eeeaad724de9c708a25c9170fb08aef67a78ea5d9efaa348e2e5c39e86b7",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-093": {
+    "accept": true,
+    "answer_sha256": "9becc48822b0729d0cb6f06c4cba74f21c1420bd8cbf82a5f5d382a56435813a",
+    "reason": "19쪽은 전문교양·MSC의 교양 일괄 인정과 초과분 잔여 인정을 명시한다. 해당 과목의 세부 영역·상한 배분을 따로 특정하지 않는다는 단서를 문맥대로 채택한다.",
+    "extra_sources": [
+      "TransitionClause:교양 최대 상한"
+    ]
+  },
+  "T-094": {
+    "accept": true,
+    "answer_sha256": "95235b91af5fb1c23f7735cf58ce8db0a4bd7041a86e94b80e3a075711226d05",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-095": {
+    "accept": true,
+    "answer_sha256": "720eb8aae743c304db380594f7db9eef2554511fb71ca14230f99efcce8559a0",
+    "reason": "19쪽 경과규정의 괄호 적용연도까지 확인했다."
+  },
+  "T-096": {
+    "accept": false,
+    "answer_sha256": "fce0eca78b6d702f7fc2b20e8ba62b949be79a641ad510002c2049fa8a96ede4",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-097": {
+    "accept": false,
+    "answer_sha256": "b90eda5866e0d4c697342a80fe885a13a8bbb60868802df27a74ca9efcf1a513",
+    "reason": "교사 서비스의 단일전공 전용 범위 안내다. 우리 서비스는 PDF 19쪽 전체를 다루므로 해당 제한을 사실로 학습할 수 없다."
+  },
+  "T-098": {
+    "accept": true,
+    "answer_sha256": "b1cc67e488c89a234d6353df663e327d423e9c19f075f308833a035469c991b5",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-099": {
+    "accept": true,
+    "answer_sha256": "8f92004b11fd80d39fbcb4dccfa8aa7f8375cc7672da83696bef2a9b77d90ead",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-100": {
+    "accept": true,
+    "answer_sha256": "1f076d35d80b6cd8bd13701cb415f26a2bc7f7918486b463e5633161fb5a2aa9",
+    "reason": "요청한 값을 원자료와 전체 문장 단위로 대조했다."
+  },
+  "T-101": {
+    "accept": true,
+    "answer_sha256": "85bf630e2beba65f1fd16a45df2d835bb4b769c07594864e4f2fe3b9756e53c0",
+    "reason": "조교 문답의 자유선택 및 중복 불가를 확인했다."
+  },
+  "T-102": {
+    "accept": true,
+    "answer_sha256": "76d33b5f04cca33a62bd194241cb7bf9756c02b201f1af997cc93969047dc9f8",
+    "reason": "복학생 원칙과 재입학 선택 조건이 두 조교 원답과 일치한다."
+  },
+  "T-103": {
+    "accept": true,
+    "answer_sha256": "96704bbd508c06861fed5d50d83e3b1e2bd32264df1b98ae6c42762828fd9df3",
+    "reason": "질문에 특정 폐지과목이나 조회 위치가 제시되지 않았다. 대체 조회 및 동일교과목 지정 확인을 안내한 답은 문맥상 타당하다."
+  },
+  "T-104": {
+    "accept": true,
+    "answer_sha256": "c9003391d86afc37d5d18fb3a7e0d35998b7ce48732383f5322bb81b36eb9788",
+    "reason": "추가 언급한 편입생 예외도 1쪽 각주와 대조했다. / RequirementException:교양 영역별 / TA-03-04",
+    "extra_sources": [
+      "RequirementException:교양 영역별",
+      "TA-03-04"
+    ]
+  },
+  "T-105": {
+    "accept": true,
+    "answer_sha256": "b6d795527d9e5f60b123526db50fa1dcd16979025af23376d80f2cea680ff009",
+    "reason": "단일전공 전공 최소 78학점이 필요하다는 결론을 확인했다. / COMMON-L4-001",
+    "extra_sources": [
+      "COMMON-L4-001"
+    ]
+  },
+  "T-106": {
+    "accept": true,
+    "answer_sha256": "39e9dde7ce7c39ae07e10655e62e8a6a5488b522d67fc61b8cb5fa2b5b0be1ad",
+    "reason": "총량 130과 4학점 부족을 확인했다. / COMMON-L1-001",
+    "extra_sources": [
+      "COMMON-L1-001"
+    ]
+  }
+}

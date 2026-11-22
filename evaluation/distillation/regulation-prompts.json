@@ -1,0 +1,285 @@
+[
+  {
+    "kind": "cap",
+    "question": "일반 컴공 교육과정인데 교양으로만 56학점을 채웠어요. 졸업에 들어가는 교양분과 넘치는 양을 알려 주세요.",
+    "reference": "42학점 인정, 14학점 초과. 초과분은 졸업잔여로 산입되지 않음.",
+    "sources": [
+      "CreditRecognitionCap"
+    ]
+  },
+  {
+    "kind": "cap",
+    "question": "예술대학 소속이라고 할 때 교양 58학점 중 몇 학점이 남고 몇 학점까지 인정인가요?",
+    "reference": "교양 50학점 상한, 8학점 초과.",
+    "sources": [
+      "CreditRecognitionCap"
+    ]
+  },
+  {
+    "kind": "cap",
+    "question": "2026 컴공 학생이 교양 40학점을 마치면 인정 상한을 이미 넘긴 상태인가요?",
+    "reference": "아니오, 상한 42학점 이내. 초과 0.",
+    "sources": [
+      "CreditRecognitionCap"
+    ]
+  },
+  {
+    "kind": "cap",
+    "question": "일반 학과와 예술대학, 교양 인정 상한의 차이는 몇 학점이야?",
+    "reference": "42 대 50, 8학점 차이.",
+    "sources": [
+      "CreditRecognitionCap"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "2026 컴공 단일전공 학생이 전공을 68학점 채웠다면 최소 전공 요구량까지 몇 학점 비나요?",
+    "reference": "78 기준, 10학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "단일전공 전공필수를 12학점 취득한 가상의 학생은 학점으로 얼마를 더 들어야 해요?",
+    "reference": "21학점까지 9학점 부족. 필수 과목 이수 여부는 별도.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "26년 컴공 단일로 총 117학점이라면 총량 기준만으로 몇 점 모자란 상태입니까?",
+    "reference": "130학점까지 13학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "창원대 컴공 교양을 현재 28학점 채운 상황, 공통 최소 기준까지 추가 몇 점인가요?",
+    "reference": "34 기준, 6학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "단일전공의 기초교양을 현재 4학점 이수했다면 기초교양 총량에서 모자란 학점은?",
+    "reference": "9 기준, 5학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "threshold",
+    "question": "연계전공 학생이 졸업 잔여학점을 39학점 취득했으면 잔여에서 부족한 건 몇 학점이야?",
+    "reference": "51 기준, 12학점 부족.",
+    "sources": [
+      "CurriculumTrack:연계전공"
+    ]
+  },
+  {
+    "kind": "exemption",
+    "question": "공인영어성적이 TOEIC 721 하나예요. 2026년 대학영어 필수 이수 면제선을 충족해요?",
+    "reference": "TOEIC 700 기준을 충족한다.",
+    "sources": [
+      "Exemption:TOEIC 700"
+    ]
+  },
+  {
+    "kind": "exemption",
+    "question": "TOEFL iBT 성적 76으로는 글로벌의사소통 면제 기준에서 몇 점 모자라나요?",
+    "reference": "79 기준으로 3점 부족.",
+    "sources": [
+      "Exemption:TOEFL"
+    ]
+  },
+  {
+    "kind": "exemption",
+    "question": "지텔프 레벨 3 성적 81이면 대학영어 면제 기준까지 얼마나 더 올려야 돼?",
+    "reference": "85까지 4점.",
+    "sources": [
+      "Exemption:Level 3"
+    ]
+  },
+  {
+    "kind": "exemption",
+    "question": "FLEX 642점 한 장이 있어요. 2026학년도 영어 면제선에 도달했는지만 알려주세요.",
+    "reference": "630 이상이므로 도달.",
+    "sources": [
+      "Exemption:FLEX"
+    ]
+  },
+  {
+    "kind": "exemption",
+    "question": "영어 교과목 면제 후 지금까지 교양을 29학점만 이수했어. 최소량을 맞추려면 몇 학점을 더 수강하니?",
+    "reference": "34학점까지 5학점. 면제로 학점을 주지 않는다.",
+    "sources": [
+      "ExemptionCondition",
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "exception",
+    "question": "간호학과와 야간학과의 교양 최소 총량이 서로 다른가요? 두 기준을 같이 적어주세요.",
+    "reference": "둘 모두 26학점.",
+    "sources": [
+      "RequirementException:교양 최소 26"
+    ]
+  },
+  {
+    "kind": "exception",
+    "question": "계약학과의 영역별 최소이수 규정 적용 여부와 교양 최소 총량은 어떻게 나뉘어요?",
+    "reference": "영역별 최소 적용 제외, 교양 최소 26학점.",
+    "sources": [
+      "RequirementException:교양 영역별",
+      "RequirementException:교양 최소 26"
+    ]
+  },
+  {
+    "kind": "exception",
+    "question": "성인학습자 관련 학과는 26학점만 취득하면 되는 거랑 영역 최소도 그대로인 거랑 어떤 문구가 맞아요?",
+    "reference": "교양 최소 26학점, 영역별 최소 적용 제외.",
+    "sources": [
+      "RequirementException:교양 영역별",
+      "RequirementException:교양 최소 26"
+    ]
+  },
+  {
+    "kind": "history",
+    "question": "2013 교육과정 표에 있는 전공필수랑 교양 소급 학점을 각각 알려주세요.",
+    "reference": "전공필수 21학점, 교양 26학점.",
+    "sources": [
+      "TransitionClause:2002~2010"
+    ]
+  },
+  {
+    "kind": "history",
+    "question": "2004학년도 컴공 적용자 전선, 전필, 교양 요건을 경과표 순서와 달리 적어줘.",
+    "reference": "전선 48, 전필 15, 교양 26학점.",
+    "sources": [
+      "TransitionClause:2002~2010"
+    ]
+  },
+  {
+    "kind": "history",
+    "question": "2005 교육과정에서 이미 딴 MSC와 전문교양을 어디 학점으로 인정하는지가 궁금해요.",
+    "reference": "기이수한 전문교양·MSC 교과목은 교양학점으로 일괄 인정.",
+    "sources": [
+      "TransitionClause:기 이수한 전문교양"
+    ]
+  },
+  {
+    "kind": "history",
+    "question": "2016 교육과정을 적용받으면 현장실습 최소 4학점 의무하고 설계학점 12학점 의무는 각각 유지돼?",
+    "reference": "둘 다 해제. 현장실습 4학점은 2012~2016 대상.",
+    "sources": [
+      "TransitionClause:현장실습 4",
+      "TransitionClause:설계학점 12"
+    ]
+  },
+  {
+    "kind": "history",
+    "question": "2015 교육과정 적용자의 핵심교양 인문예술 한국사의 이해 과목은 경과표상 필수로 남았나요?",
+    "reference": "2014~2017 적용자의 해당 교과목 이수 해제.",
+    "sources": [
+      "TransitionClause:한국사의 이해"
+    ]
+  },
+  {
+    "kind": "track",
+    "question": "연계전공에서 전공필수·전공 합계·졸업 잔여 학점을 한꺼번에 적어주실래요?",
+    "reference": "전필 21, 전공 합계 45, 졸업 잔여 51.",
+    "sources": [
+      "CurriculumTrack:연계전공"
+    ]
+  },
+  {
+    "kind": "track",
+    "question": "융합전공 기초교양과 균형교양 학점 합만 계산하면 얼마죠?",
+    "reference": "9+12=21학점.",
+    "sources": [
+      "CurriculumTrack:융합전공"
+    ]
+  },
+  {
+    "kind": "track",
+    "question": "단일전공의 심화전공과 최소전공 전공선택 학점 차이가 얼마예요?",
+    "reference": "33-24=9학점.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  },
+  {
+    "kind": "concept",
+    "question": "학과 교육목표의 첫째 항목과 둘째 항목 중에 미래지향적인 정보 기술인 양성을 말하는 건 몇 번이야?",
+    "reference": "첫째(1번) 항목.",
+    "sources": [
+      "EducationalGoal:학과 교육목표 1",
+      "EducationalGoal:학과 교육목표 2"
+    ]
+  },
+  {
+    "kind": "concept",
+    "question": "전공능력 문제해결이랑 팀워크는 정의에서 어떤 점이 달라요?",
+    "reference": "전공지식을 이용한 체계적인 문제해결, 팀워크를 통해 다양한 구성원 능력을 최대한 살리는 능력.",
+    "sources": [
+      "MajorAbilityDefinition:문제해결 능력",
+      "MajorAbilityDefinition:팀워크 능력"
+    ]
+  },
+  {
+    "kind": "ta",
+    "question": "단일전공 학생이 졸업 잔여를 채울 때 전공 필수에 이미 산입한 과목 학점을 두 번 기재해도 되나요? 남은 건 어느 종류로 적어야 해요?",
+    "reference": "중복 계산 불가. 졸업 잔여는 자유선택 교과목.",
+    "sources": [
+      "TA-02-04",
+      "TA-02-05"
+    ]
+  },
+  {
+    "kind": "ta",
+    "question": "복학과 재입학은 적용 교육과정을 고를 수 있는지 차이가 있나요?",
+    "reference": "복학생은 입학연도 기준. 재입학생은 입학·재입학 교육과정 중 선택.",
+    "sources": [
+      "TA-01-02",
+      "TA-01-03"
+    ]
+  },
+  {
+    "kind": "ta",
+    "question": "2026 컴공에서 대체교과목과 동일교과목은 폐지과목 확인할 때 어떤 부분을 조회해야 하나요?",
+    "reference": "대체교과목 조회와 동일교과목 지정 여부를 확인.",
+    "sources": [
+      "TA-08-03"
+    ]
+  },
+  {
+    "kind": "ta",
+    "question": "교양 균형에서 같은 수업 하나로 서로 다른 두 영역을 채울 수 있는지, 그리고 몇 영역을 따로 채워야 하는지 알려줘.",
+    "reference": "한 과목으로 두 영역 중복 불가, 네 영역 각각 한 과목 이상.",
+    "sources": [
+      "TA-03-01",
+      "TA-03-02",
+      "TA-10-05"
+    ]
+  },
+  {
+    "kind": "advice",
+    "question": "일반 학생이 130학점만 전부 교양으로 채우면 전공을 전혀 안 들어도 단일전공 졸업 가능할까요?",
+    "reference": "불가. 전공 78 및 지정 요건, 일반 교양 인정 상한 42.",
+    "sources": [
+      "CurriculumTrack:단일전공",
+      "CreditRecognitionCap"
+    ]
+  },
+  {
+    "kind": "advice",
+    "question": "단일전공 학생이 교양 34와 전공 78을 모두 채웠더라도 졸업 총량이 126이라면 총량상 몇 학점 더 있어야 할까?",
+    "reference": "총량 130까지 4학점 부족.",
+    "sources": [
+      "CurriculumTrack:단일전공"
+    ]
+  }
+]

@@ -88,6 +88,20 @@ function assessAudit(actual,f){
 }
 async function attempt(item,key) {
   if(finished.has(key))return;
+  if(process.env.BENCH_RESIDENT_URL) {
+    const pausedAt=Date.now();
+    let waits=0;
+    for(;;){
+      try {
+        const ps=await (await fetch(process.env.BENCH_RESIDENT_URL,{signal:AbortSignal.timeout(5000)})).json();
+        if(ps.models?.some(m=>m.digest===process.env.BENCH_RESIDENT_DIGEST&&m.context_length===65536))break;
+      }catch{}
+      if(++waits===1)append({event:"availability_wait",key,t:new Date().toISOString()});
+      if(Date.now()-pausedAt>1800000)throw Error("Model unavailable for 30 minutes before submission");
+      await new Promise(resolve=>setTimeout(resolve,10000));
+    }
+    if(waits)append({event:"availability_resumed",key,wait_ms:Date.now()-pausedAt});
+  }
   const ctx=await browser.newContext({viewport:{width:1000,height:850}});
   let started=false;
   try{

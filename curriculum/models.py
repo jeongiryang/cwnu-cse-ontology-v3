@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+from time import monotonic
 
 import httpx
 
@@ -31,6 +32,26 @@ class Models:
     def __init__(self, roles=None):
         self.roles = roles or role_config()
         self.http = httpx.AsyncClient(timeout=httpx.Timeout(75,connect=6),trust_env=False)
+        self.student_url=os.environ.get("V3_DISTILLED_PLANNER","http://127.0.0.1:19792").rstrip("/")
+        self.student_retry_at=0.0
+        spec=Path(__file__).resolve().parents[1]/"lab/distilled/artifact/training.json"
+        self.student_spec=json.loads(spec.read_text(encoding="utf8")) if spec.is_file() else {}
+
+    async def plan(self, question):
+        if not self.student_url or monotonic()<self.student_retry_at:
+            return {}
+        try:
+            reply=await self.http.post(self.student_url+"/plan",json={"question":question},
+                                       timeout=httpx.Timeout(2.5,connect=.35))
+            reply.raise_for_status()
+            plan=reply.json()
+            if (plan.get("adapter")!=self.student_spec.get("adapter_sha256") or not self.student_spec
+                or not isinstance(plan.get("fields"),dict) or not isinstance(plan.get("confidence"),(int,float))):
+                raise ValueError("Unexpected student response")
+            return plan
+        except (httpx.HTTPError,ValueError):
+            self.student_retry_at=monotonic()+10
+            return {}
 
     async def close(self):
         await self.http.aclose()

@@ -47,7 +47,11 @@ def source_file():
 
 @app.get("/api/health")
 def health():
-    return {"source_pages":19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in app.state.models.roles.items()}}
+    models=app.state.models
+    return {"source_pages":19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
+            "distilled_planner":{"configured":bool(getattr(models,"student_url","")),
+                                 "base":getattr(models,"student_spec",{}).get("base"),
+                                 "adapter":getattr(models,"student_spec",{}).get("adapter_sha256")}}
 
 
 @app.get("/api/pages/{page}")

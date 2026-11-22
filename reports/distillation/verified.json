@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "T-001",
+    "question": "수강계획에 쓸 건데 글로벌리더십과문화이해Ⅰ의 학수번호 알려줄래?",
+    "answer": "글로벌리더십과문화이해Ⅰ의 학수번호는 GEA8828입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:025:offering"
+    ],
+    "answer_sha256": "6320fc968139c350448a1f56fb4103a556520b70e5dd82b457006486a71585de"
+  },
+  {
+    "id": "T-002",
+    "question": "편성표 기준으로 GEA7500은(는) 정식 명칭가 어떻게 나오나요?",
+    "answer": "GEA7500 과목의 정식 명칭은 세계와한국입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:010:offering"
+    ],
+    "answer_sha256": "8b702f68695ba7b480f259b158cfb41b85a3ea8aee2e392df3f4e4c597b06132"
+  },
+  {
+    "id": "T-003",
+    "question": "옷으로보는한국사회와문화 관련해서 영문 성적표에 적힐 이름만 한 줄로 부탁해.",
+    "answer": "옷으로보는한국사회와문화 과목의 영문명은 Korean Society and Culture through Clothing입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:025:offering"
+    ],
+    "answer_sha256": "5d6f819fc965712c4a303be7ee84bbd17fd1deb3dfb3c89968e60ee68269165d"
+  },
+  {
+    "id": "T-004",
+    "question": "수강계획에 쓸 건데 씨네프로머시:영화로배우는글로벌공공외교의 이수구분 알려줄래?",
+    "answer": "씨네프로머시:영화로배우는글로벌공공외교 과목의 이수구분은 균형교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:013:offering"
+    ],
+    "answer_sha256": "d371541c0dd6eefcf655982b688f86484b9ecd71e32e9144ca4d9a2681afebc0"
+  },
+  {
+    "id": "T-005",
+    "question": "편성표 기준으로 중국의어제와오늘은(는) 영역 이름가 어떻게 나오나요?",
+    "answer": "중국의어제와오늘 과목의 영역 이름은 사회와문화입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:015:offering"
+    ],
+    "answer_sha256": "c741a5de36b76d1c1fbd5197fadc150a61039e5cdaef3ca50f1b5fe29ea9ae29"
+  },
+  {
+    "id": "T-007",
+    "question": "수강계획에 쓸 건데 프로그래밍입문의 학점 알려줄래?",
+    "answer": "프로그래밍입문 과목의 학점은 3학점입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering"
+    ],
+    "answer_sha256": "9ad9d8299a1ded0b8296019c40b3104fa377d25a66ace1f9d8cb32c253679ebc"
+  },
+  {
+    "id": "T-008",
+    "question": "편성표 기준으로 우주항공현장실무융합세미나은(는) 담당 학과 표기가 어떻게 나오나요?",
+    "answer": "우주항공현장실무융합세미나의 담당 학과 표기는 공학융합학부입니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:014:offering"
+    ],
+    "answer_sha256": "6dcb13fd80c2104da97e6a41fdd9fabbd954234bff04ef6058c1c22f9a45a1a7"
+  },
+  {
+    "id": "T-009",
+    "question": "너와나의인권 관련해서 이론 수업 시간 수만 한 줄로 부탁해.",
+    "answer": "너와나의인권 과목의 이론 수업 시간은 3시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:026:offering"
+    ],
+    "answer_sha256": "5634729a551017a6c6937d9e215b4972f58b778f21597a4e740842eda9dacae3"
+  },
+  {
+    "id": "T-010",
+    "question": "수강계획에 쓸 건데 뉴스포츠의 실기 시수 알려줄래?",
+    "answer": "뉴스포츠의 실기 시수는 2시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:016:offering"
+    ],
+    "answer_sha256": "17c898c5736ecbf093305ad317c219da40c1f2027123afddf22b3f247b6bf050"
+  },
+  {
+    "id": "T-011",
+    "question": "편성표 기준으로 현대민주주의이해은(는) 몇 학기에 열리는지가 어떻게 나오나요?",
+    "answer": "현대민주주의이해 과목은 1, 2학기에 편성됩니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:007:offering"
+    ],
+    "answer_sha256": "5d10caecdd5f58c87b391bf0dbbebeb686464c0185c89727116c2c0b19091ed5"
+  },
+  {
+    "id": "T-012",
+    "question": "편성표 기준으로 사림아너스디딤돌은(는) 과목 코드가 어떻게 나오나요?",
+    "answer": "사림아너스디딤돌 과목의 학수번호는 GEA8687입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:003:offering"
+    ],
+    "answer_sha256": "12daabed43a53f6ec503ff01cd56b1fc72573cc695b5e9457d3d4b0d98ebe807"
+  },
+  {
+    "id": "T-013",
+    "question": "GEA8548 관련해서 어떤 수업인지만 한 줄로 부탁해.",
+    "answer": "GEA8548은 영상을 통해 본 동아시아 문명과 철학을 다루는 균형교양 과목입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:024:offering"
+    ],
+    "answer_sha256": "81172c90a6b92ea7a2ab526b0aa282e8113593a9c8d0ed6876a605f4edb23c55"
+  },
+  {
+    "id": "T-014",
+    "question": "수강계획에 쓸 건데 GEA8665의 영문명 알려줄래?",
+    "answer": "GEA8665 과목의 영문명은 Reading Modern Literature Through Keywords입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:007:offering"
+    ],
+    "answer_sha256": "9d3f6862a2f0de6abdbfc0701f2c2691dbff3ab5eb7d021f2e1ecd5c0dfb2507"
+  },
+  {
+    "id": "T-015",
+    "question": "편성표 기준으로 GEA5052은(는) 교과 구분가 어떻게 나오나요?",
+    "answer": "GEA5052 과목의 교과 구분은 확대교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:020:offering"
+    ],
+    "answer_sha256": "15c5b01203fc249285ce0ca7c789ef5b92018e08bec1362397d70a19e84cc34c"
+  },
+  {
+    "id": "T-016",
+    "question": "GEA8598 관련해서 교양의 세부 영역만 한 줄로 부탁해.",
+    "answer": "GEA8598 과목이 속한 교양 세부 영역은 4.자연과학기술의이해입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:013:offering"
+    ],
+    "answer_sha256": "15368aab87a7e2b99ef1aec6b02f102d5fab9ad995fff0cf94e5aeb16f69d5eb"
+  },
+  {
+    "id": "T-017",
+    "question": "수강계획에 쓸 건데 GEA8578의 핵심역량 알려줄래?",
+    "answer": "GEA8578 과목의 주 핵심역량은 지역형리더입니다.",
+    "kind": "catalog",
+    "fields": [
+      "competency"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:007:offering"
+    ],
+    "answer_sha256": "dbf99d6601f2827788e91297d1e196c660cf24e22caca4deee0d0b07820049e7"
+  },
+  {
+    "id": "T-018",
+    "question": "편성표 기준으로 GEA8694은(는) 몇 학점인지가 어떻게 나오나요?",
+    "answer": "GEA8694 과목의 학점은 2학점입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:018:offering"
+    ],
+    "answer_sha256": "8ced0c36de4b0ac8d9422690b84993fafc4cddbe9f9f05c22821e20e7476fb19"
+  },
+  {
+    "id": "T-019",
+    "question": "GEA8583 관련해서 어느 학과로 적혀 있는지만 한 줄로 부탁해.",
+    "answer": "GEA8583 과목은 국어국문 관련학과로 적혀 있습니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:022:offering"
+    ],
+    "answer_sha256": "b7d88bdbe8a2d2b2a7e6f70970b31a107fc92f4a904ebe1e1c718324dfb160a2"
+  },
+  {
+    "id": "T-020",
+    "question": "수강계획에 쓸 건데 GEA7331의 이론 시수 알려줄래?",
+    "answer": "GEA7331 과목의 이론 시수는 3시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:026:offering"
+    ],
+    "answer_sha256": "a1355ad242f480f308d757c613d5b3143fec003a74ced25b1ada845b9f6dbb0a"
+  },
+  {
+    "id": "T-021",
+    "question": "편성표 기준으로 GEA8596은(는) 실기 시간가 어떻게 나오나요?",
+    "answer": "GEA8596 과목의 실기 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:009:offering"
+    ],
+    "answer_sha256": "53b48b4c43abd8121d85fb86ef765f355e1e348ca7f4af7b17f63cef7fee4211"
+  },
+  {
+    "id": "T-022",
+    "question": "GEA5045 관련해서 개설표상 학기만 한 줄로 부탁해.",
+    "answer": "GEA5045 과목의 편성 학기는 1,2학기입니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:009:offering"
+    ],
+    "answer_sha256": "db7f3992738edf44fe32e31adf8b8565ab60c90ccf89cff2de768d2b52116111"
+  },
+  {
+    "id": "T-023",
+    "question": "도시속의문화예술과디자인 관련해서 수강 신청에 입력할 번호만 한 줄로 부탁해.",
+    "answer": "도시속의문화예술과디자인 과목의 수강신청용 학수번호는 GEA7505입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:004:offering"
+    ],
+    "answer_sha256": "04f1f0a223c786f644d2c30022bdbc03aca712eec020bb8032935c03a7314000"
+  },
+  {
+    "id": "T-024",
+    "question": "수강계획에 쓸 건데 GEA4006의 과목명 알려줄래?",
+    "answer": "GEA4006의 과목명은 생명의이해입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:006:offering"
+    ],
+    "answer_sha256": "c485971fa31151270b3f7551176ea42572cb1c1a8ef0d4e31ec3dc24941d92eb"
+  },
+  {
+    "id": "T-025",
+    "question": "편성표 기준으로 재미있는인공지능이야기은(는) 영어 이름가 어떻게 나오나요?",
+    "answer": "재미있는인공지능이야기의 영문명은 Artificial Intelligence for Everyone입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:010:offering"
+    ],
+    "answer_sha256": "d5eaf2a6cb7e15679dfc5f1a676e90d276d2bf63405f66a34a79bc6046f2a352"
+  },
+  {
+    "id": "T-026",
+    "question": "재미있게이해하는글로벌핫이슈 관련해서 어느 교양 구분인지만 한 줄로 부탁해.",
+    "answer": "재미있게이해하는글로벌핫이슈 과목의 이수구분은 균형교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:009:offering"
+    ],
+    "answer_sha256": "c12934c7387404b0578f06a2c9d4492abe2284852e52a2f07d2b1ebc929520bd"
+  },
+  {
+    "id": "T-027",
+    "question": "수강계획에 쓸 건데 한지조형예술의 교양영역 알려줄래?",
+    "answer": "한지조형예술의 교양 영역은 인문예술입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:023:offering"
+    ],
+    "answer_sha256": "8b077c3d04e2c2e2ff1f0417b743ecc6c4d558b6912dcb15055b3ef2b21da1aa"
+  },
+  {
+    "id": "T-029",
+    "question": "탐방실습 관련해서 편성 학점만 한 줄로 부탁해.",
+    "answer": "탐방실습 과목의 편성 학점은 1학점입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:008:offering"
+    ],
+    "answer_sha256": "9d8ec225847073256617e5bff934d6d1cd3f0bc251fe329d496e3bacab2f6c5b"
+  },
+  {
+    "id": "T-030",
+    "question": "수강계획에 쓸 건데 한국어문법1(초급)의 관련학과 알려줄래?",
+    "answer": "한국어문법1(초급)의 관련학과는 교양교육원(국제처)입니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:007:offering"
+    ],
+    "answer_sha256": "c71f86cd3fe55d44fd03213badc4cee7afbbf0a1fc8f0fee71b25a442082c373"
+  },
+  {
+    "id": "T-031",
+    "question": "편성표 기준으로 증권투자의기초은(는) 이론 시간가 어떻게 나오나요?",
+    "answer": "증권투자의기초 과목의 이론 시수는 3시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:013:offering"
+    ],
+    "answer_sha256": "6b0663291da98bccbc37686b599682485ff9cff1858740282ac38d0b68130095"
+  },
+  {
+    "id": "T-032",
+    "question": "문학과인간 관련해서 실습 시간 수만 한 줄로 부탁해.",
+    "answer": "문학과인간 과목의 실기 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:003:offering"
+    ],
+    "answer_sha256": "4a1f7625d64a1b1f84b9e500bfa50a5afe87189f87d25ab259ce6815c411e9a6"
+  },
+  {
+    "id": "T-033",
+    "question": "수강계획에 쓸 건데 디자인의이해의 편성 학기 알려줄래?",
+    "answer": "디자인의이해 과목의 편성 학기는 1학기입니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:024:offering"
+    ],
+    "answer_sha256": "f596a6bd1db5c5f554c15fdb0c6d0d6afb10f00d31f26bf88fed3d93f515bd1b"
+  },
+  {
+    "id": "T-034",
+    "question": "수강계획에 쓸 건데 생활속의수학의 학수번호하고 영어 이름 알려줄래?",
+    "answer": "생활속의수학의 학수번호는 GEA8701이며, 영문명은 Mathematics for Humanities and Social Sciences입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code",
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:017:offering"
+    ],
+    "answer_sha256": "d33054680e0b0d2e50a3d614588fe8e664ec6d9edd3276ebde31b2027d1894e5"
+  },
+  {
+    "id": "T-035",
+    "question": "편성표 기준으로 GEA7518은(는) 정식 명칭하고 어느 교양 구분인지가 어떻게 나오나요?",
+    "answer": "GEA7518 과목의 정식 명칭은 한국경제의이해이며, 교양 구분은 확대교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name",
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:003:offering"
+    ],
+    "answer_sha256": "5f6110fd1ff5217e27cb4e017c322f92a4f9688e670095676169d45c2103d93c"
+  },
+  {
+    "id": "T-036",
+    "question": "GEA5046 관련해서 영문 성적표에 적힐 이름하고 교양영역만 한 줄로 부탁해.",
+    "answer": "영문 성적표에는 A Japaness culture from an Image로 표기되며, 교양 영역은 인문예술입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name",
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:013:offering"
+    ],
+    "answer_sha256": "ed1d50b7e2e6d6723f876293481b8f23179af1182475deb6a6263663d7a37157"
+  },
+  {
+    "id": "T-037",
+    "question": "수강계획에 쓸 건데 GEA8007의 이수구분하고 핵심 역량 알려줄래?",
+    "answer": "GEA8007 과목의 이수구분은 균형교양이며, 주 핵심역량은 창의적사고입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category",
+      "competency"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:016:offering"
+    ],
+    "answer_sha256": "672474731ba73ab4b94036ca31884cc941c8a86b320613471077081a741d56b8"
+  },
+  {
+    "id": "T-038",
+    "question": "편성표 기준으로 GEA8639은(는) 영역 이름하고 편성 학점가 어떻게 나오나요?",
+    "answer": "GEA8639 과목의 영역 이름은 자연·과학·기술의이해이며, 편성 학점은 3학점입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area",
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:020:offering"
+    ],
+    "answer_sha256": "9a15fa683393a72454ed7eb3c874af31ebc30c1d9389df2a3e332e3a983d6586"
+  },
+  {
+    "id": "T-039",
+    "question": "GEA7537 관련해서 표의 핵심역량 칸하고 관련학과만 한 줄로 부탁해.",
+    "answer": "GEA7537 과목의 주 핵심역량은 지역형리더이며, 관련학과는 교양교육원(문화테크노)입니다.",
+    "kind": "catalog",
+    "fields": [
+      "competency",
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:017:offering"
+    ],
+    "answer_sha256": "e8a1a4081385ca0895a4ae2683881854f90acf471e04bf4394e51f052584b350"
+  },
+  {
+    "id": "T-040",
+    "question": "수강계획에 쓸 건데 GEA3012의 학점하고 이론 시간 알려줄래?",
+    "answer": "GEA3012 과목의 학점은 3학점이며, 이론 시수는 3시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits",
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:016:offering"
+    ],
+    "answer_sha256": "fb275d77c50b20b260fac85b1057b6535f24b56dadabc24c274355897a44a691"
+  },
+  {
+    "id": "T-041",
+    "question": "편성표 기준으로 GEA3022은(는) 담당 학과 표기하고 실습 시간 수가 어떻게 나오나요?",
+    "answer": "GEA3022 과목의 담당 학과는 특수교육이며, 실습 시간 수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department",
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:021:offering"
+    ],
+    "answer_sha256": "87f0d184126fb67ed50cae868ef030c2813d94a2f4f0103e9aae4c1c986ec374"
+  },
+  {
+    "id": "T-042",
+    "question": "GEA3032 관련해서 이론 수업 시간 수하고 편성 학기만 한 줄로 부탁해.",
+    "answer": "GEA3032 과목의 이론 수업 시간은 3시간이며, 편성 학기는 1, 2학기입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours",
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:012:offering"
+    ],
+    "answer_sha256": "85b9ff93076a2437d372fa7b2d82131e3ee4acfcaa7d682ad302602316751090"
+  },
+  {
+    "id": "T-043",
+    "question": "수강계획에 쓸 건데 디지털혁신과일상의공간환경디자인의 실기 시수하고 과목 코드 알려줄래?",
+    "answer": "디지털혁신과일상의공간환경디자인 과목의 실기 시수는 0시간이며, 학수번호는 GEA8672입니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours",
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:007:offering"
+    ],
+    "answer_sha256": "d400791011894a64e98419c76cca33a0daea59402f6e94b36c502a53b22d953c"
+  },
+  {
+    "id": "T-044",
+    "question": "편성표 기준으로 GEA8821은(는) 몇 학기에 열리는지하고 어떤 수업인지가 어떻게 나오나요?",
+    "answer": "GEA8821 과목은 1학기에 편성되어 있으며, 과목명은 한국어기초말하기와문법Ⅰ, 영문명은 Basic Korean Speaking and GrammarⅠ입니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms",
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:017:offering"
+    ],
+    "answer_sha256": "bc65a0336b0b531539c1b3c1562e70dde0df991156e572bbed196e2a94fd4c64"
+  },
+  {
+    "id": "T-045",
+    "question": "편성표 기준으로 결혼과가족은(는) 과목 코드하고 어느 교양 구분인지가 어떻게 나오나요?",
+    "answer": "결혼과가족 과목의 학수번호는 GEA8514이며, 교양 구분은 균형교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code",
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:025:offering"
+    ],
+    "answer_sha256": "7297382e231af3ee1b848eea82d6bf93869d04ce665c333e540b2378b435af8d"
+  },
+  {
+    "id": "T-046",
+    "question": "GEA6006 관련해서 어떤 수업인지하고 교양영역만 한 줄로 부탁해.",
+    "answer": "GEA6006은 미술의이해및감상 과목이며, 교양 영역은 인문예술입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name",
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:022:offering"
+    ],
+    "answer_sha256": "588a46331dac4235b57509b7b94d6528f68ddf496e36bde01ce39e770af08c3a"
+  },
+  {
+    "id": "T-047",
+    "question": "수강계획에 쓸 건데 자연과학과노벨상수상자들의 영문명하고 핵심 역량 알려줄래?",
+    "answer": "자연과학과노벨상수상자들의 영문명은 Natural science and the Nobel prize winners이며, 주 핵심역량은 창의적사고입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name",
+      "competency"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:010:offering"
+    ],
+    "answer_sha256": "b5ae71e4d92cc0db94621ee26b6e149f609634c538f6d147618919a6c60014e7"
+  },
+  {
+    "id": "T-048",
+    "question": "편성표 기준으로 초급한국어은(는) 교과 구분하고 편성 학점가 어떻게 나오나요?",
+    "answer": "초급한국어의 교과 구분은 확대교양이며, 편성 학점은 1학점입니다. 편성 학기는 하계동계입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category",
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:016:offering"
+    ],
+    "answer_sha256": "e9bb7e2f049a7d7396b73749335dfeebb04b5f652bdae85f3fad0c63d781205f"
+  },
+  {
+    "id": "T-049",
+    "question": "일반물리학 관련해서 교양의 세부 영역하고 관련학과만 한 줄로 부탁해.",
+    "answer": "일반물리학의 교양 세부 영역은 자연·과학·기술의이해이며, 관련학과는 반도체물리입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:023:offering"
+    ],
+    "answer_sha256": "87909992f17a461abe13dd5497e2387ddd945cbb204cff9014e10d076512caa8"
+  },
+  {
+    "id": "T-050",
+    "question": "수강계획에 쓸 건데 운동재활과다이어트의 핵심역량하고 이론 시간 알려줄래?",
+    "answer": "운동재활과다이어트 과목의 주 핵심역량은 실용적융복합이며, 이론 시수는 2시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "competency",
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:018:offering"
+    ],
+    "answer_sha256": "bc3da600a79503264be439352dfe071b916d2f3c83966b95ab5b7d02dc8507bb"
+  },
+  {
+    "id": "T-051",
+    "question": "편성표 기준으로 자기주도융합탐구은(는) 몇 학점인지하고 실습 시간 수가 어떻게 나오나요?",
+    "answer": "자기주도융합탐구 과목은 1학점이며, 실기 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits",
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:019:offering"
+    ],
+    "answer_sha256": "258ff969fc0ecffb0edcae4c26185e2ca2c653f1a987c85752f1792a508f0871"
+  },
+  {
+    "id": "T-052",
+    "question": "문화와사회 관련해서 어느 학과로 적혀 있는지하고 편성 학기만 한 줄로 부탁해.",
+    "answer": "문화와사회 과목은 사회 학과에 속해 있으며, 편성 학기는 1학기입니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department",
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:019:offering"
+    ],
+    "answer_sha256": "f15cb1c6a4953573b3c0160303a179905bc0dc8c4797dd9b749606feea0b618b"
+  },
+  {
+    "id": "T-053",
+    "question": "수강계획에 쓸 건데 국제통상과세계문화의 이론 시수하고 과목 코드 알려줄래?",
+    "answer": "국제통상과세계문화 과목의 이론 시수는 3시간이며, 학수번호는 GEA3042입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours",
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:004:offering"
+    ],
+    "answer_sha256": "52139878c4dbeab48494c969443548245caf3ece2c87560d5be66b2c887432c5"
+  },
+  {
+    "id": "T-054",
+    "question": "편성표 기준으로 GEA8661은(는) 실기 시간하고 어떤 수업인지가 어떻게 나오나요?",
+    "answer": "GEA8661 과목의 실기 시수는 0시간이며, 이론 시수는 3시간으로 표기되어 있습니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours",
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:011:offering"
+    ],
+    "answer_sha256": "574a9cf4965ea00a3d7f39555082efe01d612bc96d9fbaabca56eced6fa7acee"
+  },
+  {
+    "id": "T-055",
+    "question": "디지털시대의실용글쓰기 관련해서 개설표상 학기하고 영문명만 한 줄로 부탁해.",
+    "answer": "디지털시대의실용글쓰기 과목은 2학기에 개설되며, 영문명은 The Practical Writing in the Digital Age입니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms",
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:018:offering"
+    ],
+    "answer_sha256": "0031400b69e8d865a70a5360c99cac252f88379d67df5de31cf84b7e26071e1a"
+  },
+  {
+    "id": "T-056",
+    "question": "한국의문화유산 관련해서 수강 신청에 입력할 번호하고 교양영역만 한 줄로 부탁해.",
+    "answer": "한국의문화유산 과목의 학수번호는 GEA7322이며, 교양 영역은 2.인문예술입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_code",
+      "area"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:015:offering"
+    ],
+    "answer_sha256": "4446056d610adf9c7709d0b726ad3edc9ce43104e95ec3b7c399cf0b7b933134"
+  },
+  {
+    "id": "T-057",
+    "question": "수강계획에 쓸 건데 GEA8601의 과목명하고 핵심 역량 알려줄래?",
+    "answer": "GEA8601의 과목명은 힘의전달과이해이며, 핵심 역량은 실용적융복합입니다.",
+    "kind": "catalog",
+    "fields": [
+      "course_name",
+      "competency"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:011:offering"
+    ],
+    "answer_sha256": "f468fbbf99c998f2a971722dcc6239ab3f23e10e080e4961f6440b03633c3751"
+  },
+  {
+    "id": "T-058",
+    "question": "편성표 기준으로 GEA8838은(는) 영어 이름하고 편성 학점가 어떻게 나오나요?",
+    "answer": "GEA8838 과목의 영어 이름은 Applied AI Global Marketing이며, 편성 학점은 3학점입니다.",
+    "kind": "catalog",
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:023:offering"
+    ],
+    "answer_sha256": "297c0decb4cf3c354d421611d703abf6c09a2892bf921fdfa2781046654f3a1c"
+  },
+  {
+    "id": "T-059",
+    "question": "GEA8679 관련해서 어느 교양 구분인지하고 관련학과만 한 줄로 부탁해.",
+    "answer": "GEA8679 과목의 이수구분은 확대교양이며, 관련학과는 교양교육원(국제처)*유학생대상입니다.",
+    "kind": "catalog",
+    "fields": [
+      "category",
+      "related_department"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:022:offering"
+    ],
+    "answer_sha256": "14ddd3e2edcd4c3abf821d9f5de56c5a7bce28d36fdc09a53be1c22b593b09fd"
+  },
+  {
+    "id": "T-060",
+    "question": "수강계획에 쓸 건데 GEA7006의 교양영역하고 이론 시간 알려줄래?",
+    "answer": "GEA7006 과목의 교양 영역은 자연·과학·기술의이해이며, 이론 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "area",
+      "theory_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:025:offering"
+    ],
+    "answer_sha256": "55b6a281dd1ba76c1b3521bcc47ec0ed1ce4655f2a7ab14df3871a757ade33db"
+  },
+  {
+    "id": "T-061",
+    "question": "편성표 기준으로 GEA8535은(는) 핵심 역량하고 실습 시간 수가 어떻게 나오나요?",
+    "answer": "GEA8535 과목의 주 핵심역량은 글로벌이며, 실기 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "competency",
+      "practical_hours"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:006:offering"
+    ],
+    "answer_sha256": "bbfdf9d3cbe60046cdffe7adc97592ccbb53793529817183bd596366b8257ee7"
+  },
+  {
+    "id": "T-062",
+    "question": "GEA8827 관련해서 편성 학점하고 편성 학기만 한 줄로 부탁해.",
+    "answer": "GEA8827 과목의 편성 학점은 3학점이며, 편성 학기는 2학기입니다.",
+    "kind": "catalog",
+    "fields": [
+      "credits",
+      "offering_terms"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:024:offering"
+    ],
+    "answer_sha256": "648468c9e1a9390a2c0b1ca9f99108f47ece7850ff0bf97db7ae711ea210ea99"
+  },
+  {
+    "id": "T-063",
+    "question": "수강계획에 쓸 건데 물리학실험2의 관련학과하고 과목 코드 알려줄래?",
+    "answer": "물리학실험2의 관련학과는 반도체물리이며, 학수번호는 GEA7008입니다.",
+    "kind": "catalog",
+    "fields": [
+      "related_department",
+      "course_code"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:027:offering"
+    ],
+    "answer_sha256": "6ad49f8ef94c4ba2e17b15b6d9b198247db765578263acadd6b27af4c62e78e6"
+  },
+  {
+    "id": "T-064",
+    "question": "편성표 기준으로 GEA8628은(는) 이론 시간하고 어떤 수업인지가 어떻게 나오나요?",
+    "answer": "GEA8628 과목의 이론 시수는 2시간이며, 실기 시수는 0시간입니다.",
+    "kind": "catalog",
+    "fields": [
+      "theory_hours",
+      "course_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:008:offering"
+    ],
+    "answer_sha256": "1d47b49c9172ec67d8c4d9acccb9eeef0a3e556eb2ba3e7a4eb4d1857642620b"
+  },
+  {
+    "id": "T-065",
+    "question": "GEA3052 관련해서 실습 시간 수하고 영문명만 한 줄로 부탁해.",
+    "answer": "GEA3052 과목의 실습 시간 수는 0시간이며, 영문명은 Life Taxation입니다.",
+    "kind": "catalog",
+    "fields": [
+      "practical_hours",
+      "english_name"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:016:offering"
+    ],
+    "answer_sha256": "e55cab8c3fb493789c152dfa27bc0d860d348b819e7b7addf7ecc620835463f9"
+  },
+  {
+    "id": "T-066",
+    "question": "수강계획에 쓸 건데 GEA8531의 편성 학기하고 교과 구분 알려줄래?",
+    "answer": "GEA8531 과목의 편성 학기는 1,2학기이며, 이수구분은 확대교양입니다.",
+    "kind": "catalog",
+    "fields": [
+      "offering_terms",
+      "category"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:024:offering"
+    ],
+    "answer_sha256": "6a148a43d94422614ce8e0c096f4be16096777a3724af3f78e037d1cf5aefad1"
+  },
+  {
+    "id": "T-067",
+    "question": "학점 계획을 짜고 있어요. 소프트웨어기초코딩와 케이팝댄스를 모두 이수하면 총 몇 학점인가요?",
+    "answer": "소프트웨어기초코딩과 케이팝댄스를 모두 이수하면 총 3학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:009:offering"
+    ],
+    "answer_sha256": "e36fcb80b364e9b3fb4d9b48163a538e9d9a4ffa099b8e350c0a0fb2473c7cb0"
+  },
+  {
+    "id": "T-068",
+    "question": "GEA7548 + GEA7558, 두 과목 더한 학점만 알려 줘.",
+    "answer": "GEA7548과 GEA7558 두 과목의 학점 합계는 6학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:011:offering"
+    ],
+    "answer_sha256": "2468ce86a92107818afd3f043d267734d8bcfb7ad3a722fa2ed68f5b9ae27be5"
+  },
+  {
+    "id": "T-069",
+    "question": "학점 계획을 짜고 있어요. 현대경영의이해와 기계학습기초를 모두 이수하면 총 몇 학점인가요?",
+    "answer": "현대경영의이해와 기계학습기초를 모두 이수하면 총 5학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:021:offering"
+    ],
+    "answer_sha256": "d3deb3a91817a7ef730220ab8d174201194fb7717b14df8e8ad986f937182bd4"
+  },
+  {
+    "id": "T-070",
+    "question": "GEA8627 + GEA8565, 두 과목 더한 학점만 알려 줘.",
+    "answer": "GEA8627과 GEA8565 두 과목의 학점 합계는 6학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:017:offering"
+    ],
+    "answer_sha256": "605f68faafb66b032550738cb5179b53f2ba407fa4f7d437509c26f4e2daf9c2"
+  },
+  {
+    "id": "T-071",
+    "question": "학점 계획을 짜고 있어요. 디지털4.0시대의글로벌사이버이슈와 사회계열전공탐색를 모두 이수하면 총 몇 학점인가요?",
+    "answer": "두 과목을 모두 이수하면 총 6학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:010:offering"
+    ],
+    "answer_sha256": "3bd6961f3918b0c7e97cd36eb8ed1f741fa3c3d6dcfc6c12d4730da0dcae087d"
+  },
+  {
+    "id": "T-072",
+    "question": "GEA8616 + GEA3009, 두 과목 더한 학점만 알려 줘.",
+    "answer": "GEA8616과 GEA3009 두 과목의 학점 합계는 6학점입니다.",
+    "kind": "sum",
+    "fields": [
+      "sum"
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:010:offering"
+    ],
+    "answer_sha256": "fd313a8be0f6cde5bd7fc4ced158ba8ff33a09f7d4dba6660f1256e62da487d1"
+  },
+  {
+    "id": "T-073",
+    "question": "일반 컴공 교육과정인데 교양으로만 56학점을 채웠어요. 졸업에 들어가는 교양분과 넘치는 양을 알려 주세요.",
+    "answer": "졸업학점에 산입되는 교양 학점은 42학점이며, 42학점을 초과하여 이수한 학점은 졸업소요학점으로 산입되지 않습니다. 초과 이수한 학점은 총 학점 및 성적은 인정되나, 졸업에 필요한 잔여학점으로 인정하지 않습니다.",
+    "kind": "cap",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
+      "COMMON-L1-002"
+    ],
+    "answer_sha256": "01986e9f4749f5abaa09098b221262e72dc98b8d77a392e0c6d314aa908e5358"
+  },
+  {
+    "id": "T-075",
+    "question": "2026 컴공 학생이 교양 40학점을 마치면 인정 상한을 이미 넘긴 상태인가요?",
+    "answer": "교양 졸업학점 인정 상한인 42학점을 초과하지 않았으므로 인정 상한을 넘긴 상태가 아닙니다. 컴퓨터공학과 단일전공 학생의 교양 졸업학점 인정 상한은 42학점입니다.",
+    "kind": "cap",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "answer_sha256": "3a9b485abb13c478e3196426f7bd7ec8526e243d9c8d9a0263d7dcc556dbe288"
+  },
+  {
+    "id": "T-076",
+    "question": "일반 학과와 예술대학, 교양 인정 상한의 차이는 몇 학점이야?",
+    "answer": "일반 학과와 예술대학의 교양 인정 상한 차이는 8학점입니다. 일반 학과는 42학점, 예술대학은 50학점까지 인정됩니다.",
+    "kind": "cap",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "answer_sha256": "ab41d7eef7d9fd0afdb77445cf3eebca7e783f897d66148178eafa75b19cc957"
+  },
+  {
+    "id": "T-077",
+    "question": "2026 컴공 단일전공 학생이 전공을 68학점 채웠다면 최소 전공 요구량까지 몇 학점 비나요?",
+    "answer": "자료에서 찾은 내용입니다.\n- 전공 78학점 이상 (반드시 충족): 기준값 78, 단위 학점, 기준 방식 이상, 전공 계 기준값 78\n- 최소전공 소계 45학점 (전공필수 + 최소전공 전공선택): 기준값 45, 단위 학점, 기준 방식 이상, 배분 계획의 총계 45\n- 심화전공 전공선택 33학점: 기준값 33, 단위 학점, 기준 방식 이상, 심화전공 기준값 33\n- 최소전공 전공선택 24학점: 기준값 24, 단위 학점, 기준 방식 이상, 전공선택 기준값 24\n- 전공필수 21학점: 기준값 21, 단위 학점, 기준 방식 이상, 전공필수 기준값 21\n- 이공계열: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문']\n- 계열에 따라 AI융합기초 입문 과목 선택 가능: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문'], 규정 원문 인공지능시대의파이썬프로그래밍, 인공지능과디지털사회, 인공지능데이터활용기초 2. AI융합기초 택1 3 기초 (인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문 교양 (이공계열)자연공학계열을위한인공지능입문\n- 인문·사회·경영·예체능계열: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문']",
+    "kind": "threshold",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:table:01:row:003:requirement",
+      "pdf19:curriculum:2026:page:01:table:01:row:004:requirement",
+      "COMMON-L4-001"
+    ],
+    "answer_sha256": "ff6efe858d99eba57d8bdfeb3410cfad5949bfea6231f93d9b0f170212efc590"
+  },
+  {
+    "id": "T-078",
+    "question": "단일전공 전공필수를 12학점 취득한 가상의 학생은 학점으로 얼마를 더 들어야 해요?",
+    "answer": "전공필수 요건을 충족하기 위해 9학점을 더 이수해야 합니다. 단일전공의 전공필수는 21학점 이상이며, 지정된 9과목을 모두 이수해야 합니다.",
+    "kind": "threshold",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "TA-10-07"
+    ],
+    "answer_sha256": "7eceba4c4838c342fbd9f63bb122f5fe2ae860c623211598ddd620358b5ff620"
+  },
+  {
+    "id": "T-079",
+    "question": "26년 컴공 단일로 총 117학점이라면 총량 기준만으로 몇 점 모자란 상태입니까?",
+    "answer": "자료에서 찾은 내용입니다.\n- 졸업학점 130학점 이상: 기준값 130, 단위 학점, 기준 방식 이상, 졸업 학점 기준값 130\n- 2026학번: \n- 2026 교육과정 적용 대상: 2026학번과 2028년도에 3학년으로 전과/편입하는 학생: 적용 조건 [{'대상': ['2026학번']}, {'대상': ['전과생', '편입생'], '연도': 2028, '학년': 3}]\n- 전과생: \n- 편입생: 편입생 원문 명칭 편입생\n- 2026학번에 대한 경과조치는 현재 없음: ",
+    "kind": "threshold",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "TA-10-01",
+      "TA-08-01",
+      "COMMON-L1-001"
+    ],
+    "answer_sha256": "c97a92fcace1a76ddc0d4f34983fd3bee888115a02fecf8eb0679c585bb5239b"
+  },
+  {
+    "id": "T-080",
+    "question": "창원대 컴공 교양을 현재 28학점 채운 상황, 공통 최소 기준까지 추가 몇 점인가요?",
+    "answer": "자료에서 찾은 내용입니다.\n- 교양 최소 34학점: 기준값 34, 단위 학점, 기준 방식 이상, 교양 계 기준값 34\n- 영어 이수면제는 학점 인정이 아님 → 면제 학점만큼 다른 교양 추가 이수, 교양 34학점 충족: 면제와 학점 인정의 구분 학점 인정이 아니므로, 면제 시 교양학점 보충 이수 면제 받은 학점만큼 다른 교양 교과목을 추가 이수하여 교양과목 최소 이수학점 34학점 이상은 충족해야함",
+    "kind": "threshold",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:policy:def9dff42579",
+      "COMMON-L1-002"
+    ],
+    "answer_sha256": "cd366693f5925055e2e851ddbf35f9a3cc34ef1ff14102563d9f01be3f70c19d"
+  },
+  {
+    "id": "T-081",
+    "question": "단일전공의 기초교양을 현재 4학점 이수했다면 기초교양 총량에서 모자란 학점은?",
+    "answer": "자료에서 찾은 내용입니다.\n- 기초교양 9학점: 기준값 9, 단위 학점, 기준 방식 이상, 기초교양 기준값 9",
+    "kind": "threshold",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "answer_sha256": "85bb94bfcc563154b411affe35f2d976829aefaadfda4e0e17011d37623be6f7"
+  },
+  {
+    "id": "T-083",
+    "question": "공인영어성적이 TOEIC 721 하나예요. 2026년 대학영어 필수 이수 면제선을 충족해요?",
+    "answer": "TOEIC 721점은 2026학년도 대학영어 필수 이수 면제 기준인 700점을 충족합니다. 다만, 이수 면제는 학점 인정이 아니므로 면제받은 학점만큼 다른 교양 교과목을 추가로 이수하여 교양과목 최소 이수학점 34학점을 충족해야 합니다.",
+    "kind": "exemption",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:001:exemption",
+      "pdf19:curriculum:2026:page:01:policy:def9dff42579"
+    ],
+    "answer_sha256": "1027e3ca55c1ff0f22b9d05f9712c1349183db7910fab9131d0eceee28a43c15"
+  },
+  {
+    "id": "T-084",
+    "question": "TOEFL iBT 성적 76으로는 글로벌의사소통 면제 기준에서 몇 점 모자라나요?",
+    "answer": "TOEFL iBT 성적 76점은 글로벌의사소통 면제 기준인 79점보다 3점 모자랍니다.",
+    "kind": "exemption",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:003:exemption"
+    ],
+    "answer_sha256": "8badc6ec4ae719031d1d8a2285db220a0fc7a333c73eecd430ba7ccb2907d6b8"
+  },
+  {
+    "id": "T-085",
+    "question": "지텔프 레벨 3 성적 81이면 대학영어 면제 기준까지 얼마나 더 올려야 돼?",
+    "answer": "G-TELP Level 3 성적 81점에서 85점까지 4점을 더 올려야 합니다. G-TELP Level 3의 영어 이수면제 기준 점수는 85점입니다.",
+    "kind": "exemption",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:007:exemption"
+    ],
+    "answer_sha256": "5678718592fcf0bd7b175a0edcd9268aedd2fe489e702df36856a9da9e194157"
+  },
+  {
+    "id": "T-086",
+    "question": "FLEX 642점 한 장이 있어요. 2026학년도 영어 면제선에 도달했는지만 알려주세요.",
+    "answer": "FLEX 642점은 2026학년도 영어(글로벌의사소통) 필수이수 면제 기준인 630점을 충족합니다. 단, 이수 면제는 학점 인정이 아니므로 면제 받은 학점만큼 다른 교양 교과목을 추가 이수하여 교양과목 최소 이수학점 34학점 이상을 충족해야 합니다.",
+    "kind": "exemption",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:008:exemption",
+      "pdf19:curriculum:2026:page:01:policy:def9dff42579"
+    ],
+    "answer_sha256": "333f82b88fa9a0311362b24a1562b7b1bb4581462be8e2b14574481da02b2ddd"
+  },
+  {
+    "id": "T-087",
+    "question": "영어 교과목 면제 후 지금까지 교양을 29학점만 이수했어. 최소량을 맞추려면 몇 학점을 더 수강하니?",
+    "answer": "자료에서 찾은 내용입니다.\n- 교양 최소 34학점: 기준값 34, 단위 학점, 기준 방식 이상, 교양 계 기준값 34\n- 영어 이수면제는 학점 인정이 아님 → 면제 학점만큼 다른 교양 추가 이수, 교양 34학점 충족: 면제와 학점 인정의 구분 학점 인정이 아니므로, 면제 시 교양학점 보충 이수 면제 받은 학점만큼 다른 교양 교과목을 추가 이수하여 교양과목 최소 이수학점 34학점 이상은 충족해야함\n- 영어 공인시험성적이 기준을 만족하면 글로벌의사소통 필수이수 면제: 규정 원문 나. 기초교양 글로벌의사소통 영역 <대학영어 I, II> 교과목 이수 면제 요건 영어 공인시험성적이 해당 기준을 만족할 경우 글로벌의사소통 영역의 필수이수를 면제함. 단, 학점 인정이 아니므로 이수 면제 받은 학점만큼 다른 교양 교과목을 추가 이수하여 교양과목 최소 이수학점 34학점 이상은 충족해야함, 영어 과목 이수 면제 영어 공인시험성적이 해당 기준을 만족할 경우 글로벌의사소통 영역의 필수이수를 면제함",
+    "kind": "exemption",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:def9dff42579",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "COMMON-L1-002"
+    ],
+    "answer_sha256": "c5535ffbaf1065a48770ec254c636e717af772f5a8218c61001ac63b8192e6c9"
+  },
+  {
+    "id": "T-090",
+    "question": "성인학습자 관련 학과는 26학점만 취득하면 되는 거랑 영역 최소도 그대로인 거랑 어떤 문구가 맞아요?",
+    "answer": "성인학습자 관련 학과는 최소 26학점 이상 이수하며, 영역별 최소이수학점 적용은 제외됩니다. 다만, 해당 규정은 컴퓨터공학과 단일전공 학생에게는 적용되지 않습니다.",
+    "kind": "exception",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:cd364238a076",
+      "pdf19:curriculum:2026:page:01:policy:74b34225cc80",
+      "TA-03-04"
+    ],
+    "answer_sha256": "b3a4c2f0d79dbfa717fa0ecee650ead464c0290d280390a27383ba96921033ce"
+  },
+  {
+    "id": "T-091",
+    "question": "2013 교육과정 표에 있는 전공필수랑 교양 소급 학점을 각각 알려주세요.",
+    "answer": "2013학번은 2011~2020 교육과정 적용 범위에 해당하여 전공필수 소급 학점은 21학점, 교양 소급 학점은 26학점입니다.",
+    "kind": "history",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:0"
+    ],
+    "answer_sha256": "639df05c6b7751d649aa8dde9c4cc51d821006beb4ab7e03041a280ea47abe66"
+  },
+  {
+    "id": "T-092",
+    "question": "2004학년도 컴공 적용자 전선, 전필, 교양 요건을 경과표 순서와 달리 적어줘.",
+    "answer": "2004학년도 컴퓨터공학과 단일전공 학생의 졸업요건은 전공선택 48학점, 전공필수 15학점, 교양 26학점입니다.",
+    "kind": "history",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:0"
+    ],
+    "answer_sha256": "4c97eeeaad724de9c708a25c9170fb08aef67a78ea5d9efaa348e2e5c39e86b7"
+  },
+  {
+    "id": "T-093",
+    "question": "2005 교육과정에서 이미 딴 MSC와 전문교양을 어디 학점으로 인정하는지가 궁금해요.",
+    "answer": "2005학번 학생이 이미 이수한 전문교양 및 MSC 교과목은 교양학점으로 일괄 인정됩니다. 다만, 인정된 학점이 교양 최대 상한 학점 계산에 포함되는지 또는 기초·균형·확대 중 어느 영역으로 분류되는지는 원문이 정하지 않았습니다.",
+    "kind": "history",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:2",
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:4"
+    ],
+    "answer_sha256": "9becc48822b0729d0cb6f06c4cba74f21c1420bd8cbf82a5f5d382a56435813a"
+  },
+  {
+    "id": "T-094",
+    "question": "2016 교육과정을 적용받으면 현장실습 최소 4학점 의무하고 설계학점 12학점 의무는 각각 유지돼?",
+    "answer": "2016 교육과정을 적용받는 학생은 현장실습 4학점 이상 이수 의무와 설계학점 12학점 이수 의무가 모두 해제됩니다.\n\n현장실습 4학점 이상 이수 해제(2012~2016학년도)와 설계학점 12학점 이수 해제 규정이 2002~2020 교육과정 경과조치에 포함되어 있습니다.",
+    "kind": "history",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:7",
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:5"
+    ],
+    "answer_sha256": "95235b91af5fb1c23f7735cf58ce8db0a4bd7041a86e94b80e3a075711226d05"
+  },
+  {
+    "id": "T-095",
+    "question": "2015 교육과정 적용자의 핵심교양 인문예술 한국사의 이해 과목은 경과표상 필수로 남았나요?",
+    "answer": "2002~2020 교육과정 적용 대상 학생 중 2014~2017학년도 해당 학생은 핵심교양-인문예술영역 ‘한국사의 이해’ 교과목 이수가 해제됩니다. 다만, 2002~2013 및 2018~2020 적용 학생에게 해당 과목 의무가 있었는지는 자료에 근거가 없습니다.",
+    "kind": "history",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:8"
+    ],
+    "answer_sha256": "720eb8aae743c304db380594f7db9eef2554511fb71ca14230f99efcce8559a0"
+  },
+  {
+    "id": "T-098",
+    "question": "단일전공의 심화전공과 최소전공 전공선택 학점 차이가 얼마예요?",
+    "answer": "심화전공 전공선택과 최소전공 전공선택의 학점 차이는 9.0학점입니다.",
+    "kind": "track",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "answer_sha256": "b1cc67e488c89a234d6353df663e327d423e9c19f075f308833a035469c991b5"
+  },
+  {
+    "id": "T-099",
+    "question": "학과 교육목표의 첫째 항목과 둘째 항목 중에 미래지향적인 정보 기술인 양성을 말하는 건 몇 번이야?",
+    "answer": "첫째 항목입니다.",
+    "kind": "concept",
+    "fields": [],
+    "source_ids": [
+      "concept:EducationalGoal:9806fd0d52abe698a9",
+      "pdf19:curriculum:2026:page:14:line:0009:meaning",
+      "concept:EducationalGoal:492d20f20790ff87c7",
+      "pdf19:curriculum:2026:page:14:line:0010:meaning"
+    ],
+    "answer_sha256": "8f92004b11fd80d39fbcb4dccfa8aa7f8375cc7672da83696bef2a9b77d90ead"
+  },
+  {
+    "id": "T-100",
+    "question": "전공능력 문제해결이랑 팀워크는 정의에서 어떤 점이 달라요?",
+    "answer": "팀워크 능력은 팀워크를 통해 다양한 구성원의 능력을 최대한 살릴 수 있는 능력이며, 문제해결 능력은 전공지식을 이용한 체계적인 문제해결 능력입니다.",
+    "kind": "concept",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0034:meaning",
+      "pdf19:curriculum:2026:page:14:line:0033:meaning"
+    ],
+    "answer_sha256": "1f076d35d80b6cd8bd13701cb415f26a2bc7f7918486b463e5633161fb5a2aa9"
+  },
+  {
+    "id": "T-101",
+    "question": "단일전공 학생이 졸업 잔여를 채울 때 전공 필수에 이미 산입한 과목 학점을 두 번 기재해도 되나요? 남은 건 어느 종류로 적어야 해요?",
+    "answer": "교양·전공 과목은 졸업 잔여학점에 중복 계산되지 않으므로 이미 산입한 과목 학점을 두 번 기재할 수 없습니다. 남은 졸업 잔여학점은 자유선택 교과목으로 충족해야 합니다.",
+    "kind": "ta",
+    "fields": [],
+    "source_ids": [
+      "TA-02-04",
+      "TA-02-05"
+    ],
+    "answer_sha256": "85bf630e2beba65f1fd16a45df2d835bb4b769c07594864e4f2fe3b9756e53c0"
+  },
+  {
+    "id": "T-102",
+    "question": "복학과 재입학은 적용 교육과정을 고를 수 있는지 차이가 있나요?",
+    "answer": "복학생은 입학연도 교육과정을 따르며, 재입학생은 입학교육과정 또는 재입학교육과정 중 선택할 수 있어 차이가 있습니다.",
+    "kind": "ta",
+    "fields": [],
+    "source_ids": [
+      "TA-01-02",
+      "TA-01-03"
+    ],
+    "answer_sha256": "76d33b5f04cca33a62bd194241cb7bf9756c02b201f1af997cc93969047dc9f8"
+  },
+  {
+    "id": "T-103",
+    "question": "2026 컴공에서 대체교과목과 동일교과목은 폐지과목 확인할 때 어떤 부분을 조회해야 하나요?",
+    "answer": "폐지된 과목의 대체교과목 조회와 동일교과목 지정 여부를 확인해야 합니다. 어디서 조회하는지나 어떤 과목이 대체교과목인지에 대해서는 제공된 자료에 근거가 없습니다.",
+    "kind": "ta",
+    "fields": [],
+    "source_ids": [
+      "TA-08-03"
+    ],
+    "answer_sha256": "96704bbd508c06861fed5d50d83e3b1e2bd32264df1b98ae6c42762828fd9df3"
+  },
+  {
+    "id": "T-104",
+    "question": "교양 균형에서 같은 수업 하나로 서로 다른 두 영역을 채울 수 있는지, 그리고 몇 영역을 따로 채워야 하는지 알려줘.",
+    "answer": "균형교양에서 한 과목으로 서로 다른 두 영역을 동시에 충족할 수 없습니다. 따라서 4개 영역에 대해 각각 1과목 이상씩, 총 4개의 서로 다른 영역을 따로 채워야 합니다. 편입생은 이 규칙에서 제외됩니다.",
+    "kind": "ta",
+    "fields": [],
+    "source_ids": [
+      "TA-03-01",
+      "TA-03-02",
+      "TA-10-05",
+      "pdf19:curriculum:2026:page:01:policy:cd364238a076",
+      "TA-03-04"
+    ],
+    "answer_sha256": "c9003391d86afc37d5d18fb3a7e0d35998b7ce48732383f5322bb81b36eb9788"
+  },
+  {
+    "id": "T-105",
+    "question": "일반 학생이 130학점만 전부 교양으로 채우면 전공을 전혀 안 들어도 단일전공 졸업 가능할까요?",
+    "answer": "전공을 전혀 이수하지 않고 졸업할 수 없습니다. 컴퓨터공학과 단일전공 학생은 전공 78학점 이상을 반드시 충족해야 합니다.",
+    "kind": "advice",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
+      "COMMON-L4-001"
+    ],
+    "answer_sha256": "b6d795527d9e5f60b123526db50fa1dcd16979025af23376d80f2cea680ff009"
+  },
+  {
+    "id": "T-106",
+    "question": "단일전공 학생이 교양 34와 전공 78을 모두 채웠더라도 졸업 총량이 126이라면 총량상 몇 학점 더 있어야 할까?",
+    "answer": "총량상 4학점이 더 있어야 합니다. 컴퓨터공학과 단일전공의 졸업학점은 130학점 이상입니다.",
+    "kind": "advice",
+    "fields": [],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "COMMON-L1-001"
+    ],
+    "answer_sha256": "39e9dde7ce7c39ae07e10655e62e8a6a5488b522d67fc61b8cb5fa2b5b0be1ad"
+  }
+]
