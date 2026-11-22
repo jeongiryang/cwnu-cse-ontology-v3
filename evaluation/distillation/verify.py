@@ -17,6 +17,11 @@ def verify_inputs():
     assert spec["teacher_sha256"]==digest(OUT/"verified.json")
     training={r["id"]:r for r in read(OUT/"verified.json")}
     teacher={x["id"]:x for x in map(json.loads,(OUT/"teacher.jsonl").read_text(encoding="utf8").splitlines())}
+    review=read(OUT/"teacher-review.json")
+    assert set(review)==set(teacher)
+    assert {k for k,v in review.items() if v["accept"]}==set(training)
+    for k,decision in review.items():
+        assert decision["reason"] and decision["answer_sha256"]==hashlib.sha256(teacher[k]["text"].encode()).hexdigest()
     allq=[q for s in BANK for q in bank_for(s).values()]
     bank_text={normalized(q["question"]) for q in allq}
     train_q={normalized(q["question"]) for q in read(OUT/"requests.json")}
@@ -34,6 +39,7 @@ def verify_inputs():
 def main():
     spec=verify_inputs()
     judged=read(OUT/"judgments.json")
+    fixtures={f["id"]:f for f in read(ROOT/"evaluation/benchmark630/sheets/cases.json")}
     for name in RUNS:
         file=OUT/(name+".jsonl");rs=records(file);s=name.split("-")[1];q=bank_for(s)
         if name=="teacher-holdout":
@@ -51,7 +57,18 @@ def main():
                 assert r.get("text") and 0<=r["first_text_ms"]<=r["total_client_ms"]+1,(name,k)
                 if not name.startswith("teacher"):assert r["wire_matches_ui"]
             if q[k].get("fixture") and r["outcome"]=="done":
-                assert r["audit"] and not r["audit"]["differences"],(name,k)
+                audit=r["audit"];f=fixtures[q[k]["fixture"]];actual=audit["actual"]
+                assert audit["fixture"]==f["id"] and audit["visible"],(name,k)
+                matched=actual["status"]==f["expected"]
+                rows={row["key"]:row for row in actual["rules"]}
+                for key,fields in f["rules"].items():
+                    for field,expected in fields.items():
+                        value=rows.get(key,{}).get(field)
+                        if isinstance(value,list) and isinstance(expected,list):matched &= sorted(value)==sorted(expected)
+                        else:matched &= value==expected
+                if f.get("issue"):
+                    matched &= any(f["issue"] in issue["reason"] for issue in actual["issues"])
+                assert matched==(not audit["differences"]),(name,k)
             student=(r.get("terminal") or {}).get("trace",{}).get("student",{}).get("adapter")
             if student:assert name.startswith("student") and student==spec["adapter_sha256"]
             if name.startswith("student"):

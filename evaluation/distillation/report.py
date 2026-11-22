@@ -24,6 +24,9 @@ def trace(r):return (r.get("terminal") or {}).get("trace",{})
 @lru_cache(maxsize=1)
 def source_names():
     return {node["id"]:node["properties"].get("name","") for node in json.load(gzip.open(ROOT/"data/curriculum.json.gz"))["nodes"]}
+@lru_cache(maxsize=1)
+def demonstrations():
+    return {row["id"]:row for row in read(ROOT/"data/distilled-evidence.json")}
 def stage(q,r,j):
     t=trace(r);routes=t.get("routes",[]);fields=t.get("fields",[]);vals=t.get("validation",[])
     asked=pages(q);seen=sorted({f["page"] for f in t.get("evidence",[])})
@@ -43,7 +46,12 @@ def stage(q,r,j):
         return ("출력 검증","근거 "+("수치" if "quantity" in vals else "쪽수")+" 검사에서 문장을 교체했다. 교체 전 내용은 기록되지 않아 그 이전 원인은 확정할 수 없다.")
     if q["group"] in ("서비스","보안·범위") and not asked:return ("서비스 범위 인식·응답","앱 기능에 관한 질문이지만 학사 자료 조회 후 응답했다.")
     if q["group"]=="조교":
-        return ("인터뷰 근거·응답","전달된 모범답안 "+str(t.get("teacher_demonstration","없음"))+". 인터뷰 원답을 기준으로 실제 본문의 차이를 판독했다.")
+        example=demonstrations().get(t.get("teacher_demonstration"),{})
+        if not example.get("interview_facts") or t.get("intent",{}).get("route")=="outside":
+            return ("인터뷰 근거 조회","해당 질문에 인터뷰로 검증한 답변 근거가 생성기에 전달되지 않았다.")
+        if q["id"] not in example["source_ids"]:
+            return ("인터뷰 근거 선택","교사 예시 "+example["id"]+"의 근거는 "+", ".join(k for k in example["source_ids"] if k.startswith("TA-"))+"이며, 이번 질문의 인터뷰 항목은 포함되지 않았다.")
+        return ("인터뷰 근거를 사용한 생성","해당 인터뷰 항목으로 검증한 교사 예시 "+example["id"]+"가 전달됐다. 생성된 결론과 질문의 원답 차이는 위 판독에 기록했다.")
     if asked and not set(asked).intersection(seen):
         if t.get("query_error"):return ("Cypher 생성·근거 조회","생성한 질의를 사용하지 못해 기본 조회로 돌아갔다. 필요한 근거 쪽이 후속 입력에 없었다. "+t["query_error"][:140])
         return ("조회 범위·근거 선택","필요한 근거 쪽 "+", ".join(map(str,asked))+"가 생성기 입력에 없었다.")
@@ -55,6 +63,33 @@ def source(q):
     if pages(q):txt+=" · PDF 발췌 "+", ".join(map(str,pages(q)))+"쪽"
     if q.get("fixture"):txt+=" · 가상 성적표 "+q["fixture"]
     return txt
+
+@lru_cache(maxsize=1)
+def professor_answers():
+    answers={q["id"]:q["expected"] for q in read(ROOT/"evaluation/questions.json") if q["group"]=="교수"}
+    # These source-key requirements were abbreviated or different in the first workbook.
+    answers.update({
+        "COMMON-L1-004":"디지털휴머니즘, 3학점 균형교양.",
+        "COMMON-L2-001":"컴퓨터개론은 학과 권장 균형교양이며 졸업을 위한 개별 필수과목으로 지정되지 않았다.",
+        "COMMON-L2-003":"교수 정답지는 0학점 전공필수인 심층상담을 1회 이상 이수해야 한다고 명시한다.",
+        "COMMON-L4-001":"총 130학점, 교양 최소 34·인정 상한 42학점, 균형교양 4영역, 전공 78학점(전필 21·전선 57), 졸업잔여 18학점.",
+        "COMMON-L7-001":"GEA7260 컴퓨터개론은 학과 권장 과목으로 개별 졸업필수가 아니다.",
+        "COMMON-L7-002":"GEA7261 컴퓨터프로그래밍은 학과 권장 과목으로 개별 졸업필수가 아니다.",
+    })
+    return answers
+
+def display_gold(q):
+    if q["group"]=="교수":return professor_answers()[q["id"]]
+    values=q.get("expected_values")
+    if not values:return gold(q)
+    labels={"english_name":"영문명","course_name":"과목명","credits":"학점","area":"영역",
+            "related_department":"관련학과","theory_hours":"이론 시수","practical_hours":"실기 시수",
+            "competency":"핵심역량","category":"이수구분","offering_terms":"편성학기","course_code":"학수번호"}
+    numbers={"credits":"학점","theory_hours":"시수","practical_hours":"시수"}
+    def formatted(k,v):
+        if k=="offering_terms":return "·".join(map(str,v))+"학기"
+        return str(v)+numbers.get(k,"")
+    return ", ".join(labels.get(k,k)+" "+formatted(k,v) for k,v in values.items())+"."
 
 def teacher_review():
     review=read(OUT/"teacher-review.json");spec=read(ROOT/"lab/distilled/artifact/training.json")
@@ -119,6 +154,12 @@ def main():
     for group in dict.fromkeys(q['group'] for q in b.values()):
         keys=[k for k,q in b.items() if q['group']==group]
         lines.append("| "+group+" | "+" | ".join(pct(sum(js[m+'-630'][k]["grade"]=='P' for k in keys),len(keys)) for m in ('base','student'))+" |")
+    lines+=["","## 가상 성적표 업로드와 후속 질문","","각 파일에 사전 지정한 판정 필드와, 학생이 실제로 물어본 후속 질문의 답을 따로 확인했다. 업로드 시간은 질문 제출부터의 응답 시간과 별개다.","","| 세트 | 구성 | 파일 판정 필드 일치 | 후속 질문 완전정답 | 업로드·판정 중앙값 / p95(초) |","|---|---|---:|---:|---:|"]
+    for s in BANK:
+        keys=[k for k,q in bank_for(s).items() if q.get("fixture")]
+        for m in ('base','student'):
+            name=m+'-'+s; audits=[rs[name][k].get("audit") or {} for k in keys]
+            lines.append(f"| {s} | {title[m]} | {sum(bool(a) and a.get('differences')==[] for a in audits)}/{len(keys)} | {pct(sum(js[name][k]['grade']=='P' for k in keys),len(keys))} | {timing([a['ms'] for a in audits if a.get('ms') is not None])} |")
     lines+=["","## 같은 문항에서 바뀐 판정","","| 세트 | 둘 다 정답 | 개선 | 정답에서 이탈 | 둘 다 완전정답 미달 |","|---|---:|---:|---:|---:|"]
     for s in BANK:
         pairs=Counter((js['base-'+s][k]['grade']=='P',g['grade']=='P') for k,g in js['student-'+s].items())
@@ -135,11 +176,27 @@ def main():
         for route,keys in by.items():
             rows=[rs['student-'+s][k] for k in keys]
             lines.append(f"| {s} | {route} | {len(keys)} | {sum(js['student-'+s][k]['grade']=='P' for k in keys)} | {timecol(rows,'first_text_ms')} | {timecol(rows,'total_client_ms')} |")
+    lines+=["","## 단계별 호출 시간","","기존 630문항과 신규 64문항을 합쳤다. 해당 단계를 실제 호출하고 완료한 요청의 서버 소요시간이다. 각 칸은 호출 건수와 중앙값 / p95(초)다. 27B 의도 시간에서 먼저 실행한 소형 모델의 대기 시간을 뺐다.","","| 구성 | 소형 모델 의도·열 선택 | 27B 의도 분석 | 27B Cypher 생성 | 27B 한국어 생성 |","|---|---:|---:|---:|---:|"]
+    for m in ("base","student"):
+        samples={key:[] for key in ("student","intent","cypher","answer")}
+        for s in BANK:
+            for r in rs[m+"-"+s].values():
+                if r["outcome"]!="done":continue
+                t=trace(r);times=r["terminal"].get("timings",{})
+                if t.get("student",{}).get("adapter") and "student_ms" in times:
+                    samples["student"].append(times["student_ms"])
+                if t.get("intent") and "intent_ms" in times:
+                    samples["intent"].append(max(0,times["intent_ms"]-times.get("student_ms",0)))
+                if t.get("query") and times.get("cypher_ms",0)>0:
+                    samples["cypher"].append(times["cypher_ms"])
+                if times.get("answer_ms",0)>0:
+                    samples["answer"].append(times["answer_ms"])
+        lines.append("| "+title[m]+" | "+" | ".join(f"{len(v)}건 · {timing(v)}" if v else "0건" for v in samples.values())+" |")
     all_samples=[r for s in BANK for r in rs['student-'+s].values() if 'student' in trace(r)]
     active=[r for r in all_samples if trace(r)['student'].get('adapter')]
     lines+=["",f"소형 모델을 호출하는 경로 {len(all_samples)}건 중 동결한 어댑터의 응답이 기록된 건은 {len(active)}건이다. 그 응답 시간 중앙값 / p95는 {timing([(r['terminal']['timings']['student_ms']) for r in active if 'student_ms' in r['terminal']['timings']])}초다. 성적표·서비스 직접 응답은 소형 모델을 호출하지 않는다.","","[평가 조건 및 범위](../../evaluation/distillation/README.md) · [모델 및 학습 기록](../../lab/distilled/README.md) · [문항별 남은 원인](remaining.md) · [전후 전체 답변](items.md) · [교사 답변 채택 판독](teacher-review.md)"]
     save("README.md",lines)
-    failures=["# 수정 후 완전정답에 미달한 문항","","각 문항의 실제 화면 본문, 기준 답, 원자료, 실패 단계와 로그 관찰을 기록했다. 부분 정답과 사람이 판단할 항목을 오답과 구분했다."]
+    failures=["# 수정 후 완전정답에 미달한 문항","","각 문항의 실제 화면 본문, 기준 답, 원자료, 실패 단계와 로그 관찰을 기록했다. 부분 정답과 사람이 판단할 항목을 오답과 구분했다. [19쪽 PDF](../../sources/curriculum-2026.pdf) · [교수 정답지](../../evaluation/professor-public-dev.yaml) · [조교 인터뷰 원답](../../evaluation/questions.json)"]
     breakdown=Counter(j["stage"] for s in BANK for j in js["student-"+s].values() if j["grade"]!="P")
     failures+=["","| 관측한 단계 | 문항 수 |","|---|---:|"]+[f"| {st} | {num} |" for st,num in breakdown.most_common()]
     all_items=["# 전후 전체 문항의 실제 답변"]
@@ -149,7 +206,7 @@ def main():
         failures+=["",f"## {s} · {sum(failed.values())}문항",""," · ".join(f"{GRADES[g]} {failed[g]}" for g in ("S","F","H","E"))]
         for k,q in bank.items():
             r=rs[n][k];j=js[n][k]
-            header=["",f"### {k} · {GRADES[j['grade']]}","",q["question"],"",f"기준 — {source(q)}. {gold(q)}"]
+            header=["",f"### {k} · {GRADES[j['grade']]}","",q["question"],"",f"기준 — {source(q)}. {display_gold(q)}"]
             all_items.extend(header)
             for m in ("base","student","rules","teacher"):
                 key=m+'-'+s

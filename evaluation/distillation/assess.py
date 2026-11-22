@@ -86,9 +86,8 @@ def prior(q,r):
     if q["id"] not in bank_for("630"):return None
     found,families=archive();s=signature(r["text"])
     same=found.get((q["id"],s),[])
-    if same and len({j['grade'] for j in same})==1:
-        j=same[0]
-        return label(j["grade"],j["reason"],"같은 질문·같은 본문의 기존 원자료 판독")
+    if same and all(j["grade"]=="P" for j in same):
+        return label("P",same[0]["reason"],"같은 질문·같은 본문의 기존 원자료 판독")
     same=families.get((q.get('family'),gold(q),s),[])
     if same and all(j["grade"]=="P" for j in same):
         return label("P","같은 의미·같은 원답을 가진 질문의 검토된 정답과 본문이 일치한다.","변형 질문의 동일 정답")
@@ -97,7 +96,7 @@ def prior(q,r):
 def short_literal(q,r):
     family=q.get("family","");s=body(r["text"])
     if not re.fullmatch(r"[DS]\d\d",family) or q.get("fixture") or len(s)>145:return None
-    if re.search("확인|불가|아니|다만|아닙|따라서|단,|하지만|어렵|없|제외|반면|추정|수강해야|수강하지|대체|보장|불충족",s):return None
+    if re.search("확인|불가|아니|다만|아닙|따라서|단,|하지만|어렵|없|제외|반면|추정|수강|대체|보장|불충족|않|제한|에게만|전공자|학년|학번|학과번호",s):return None
     g=gold(q);v=squeeze(s);n=int(family[1:]);ok=False
     def phrase(t):return len(squeeze(t))>=2 and squeeze(t) in v
     def codes(t):return set(re.findall(r"(?:CDA|GEA)\d{4}",t.upper()))
@@ -173,6 +172,55 @@ def verified_form(q,r):
         if all(checks):return passed()
     return None
 
+def simple_rule_value(q, r):
+    """Score an unambiguous affirmative single-value answer against the source key."""
+    reference = {
+        "S06": ("점", 264, "newteps|뉴텝스"),
+        "S07": ("점", 630, "flex|플렉스"),
+        "S08": ("점", 65, "gtelp|지텔프"),
+        "S09": ("점", 85, "gtelp|지텔프"),
+        "S11": ("점", 130, "toeic|토익|스피킹"),
+        "S17": ("학점", 26, "야간"),
+        "S18": ("학점", 50, "예술"),
+        "S20": ("학점", 33, "심화"),
+        "S21": ("학점", 24, "전공선택|전선"),
+        "S24": ("학점", 78, "부전공"),
+        "S25": ("학점", 51, "융합"),
+        "S26": ("학점", 130, "연계"),
+        "S32": ("학점", 15, "전공필수|전필"),
+        "S33": ("학점", 21, "전공필수|전필"),
+        "S34": ("학점", 48, "전공선택|전선"),
+        "S35": ("학점", 26, "교양"),
+        "D38": ("학점", 3, "열린사고와표현"),
+    }
+    family = q.get("family")
+    rule = reference.get(family)
+    if not rule:
+        return None
+    unit, expected, name = rule
+    answer = body(r["text"]).strip().rstrip(".")
+    if len(answer)>125 or any(mark in answer for mark in (".","?","!",",",";","\n")):
+        return None
+    if re.search("확인|미달|부족|가능성|아니|아닙|없|다만|다르|예외|추정|미만|이하|모르|불가|잠정|초과", answer):
+        return None
+    if "학기" in answer or (family in ("S17","S35") and re.search("상한|최대",answer)) or (
+            family=="S18" and re.search("최소|하한",answer)):
+        return None
+    other_numbers = set(re.findall(r"\d+",re.sub(rf"(?<!\d){expected}\s*{unit}", "", answer)))
+    allowed_numbers = {"S08":{"2"},"S09":{"3"},"S32":{"2002","2009","2010"},
+                       "S33":{"2011","2015","2020"},"S34":{"2011","2019","2020"},
+                       "S35":{"2021","2023","2024"}}.get(family,{"2026"})
+    if other_numbers - allowed_numbers:
+        return None
+    values = re.findall(r"(?<!\d)(\d+)\s*"+unit, answer)
+    if values != [str(expected)]:
+        return None
+    short = re.fullmatch(rf"{expected}\s*{unit}(?:입니다|이에요|예요)?", answer)
+    if not short and not (re.search(name, squeeze(answer)) and
+                          re.search(rf"{expected}\s*{unit}(?:\s*이상)?(?:입니다|이에요|예요|이다)?$",answer)):
+        return None
+    return label("P",f"질문에서 요구한 {expected}{unit}을 원자료와 같은 의미로 답했다.","단일 기준값 대조")
+
 def initial(run,rows=None):
     rows=records(OUT/(run+".jsonl")) if rows is None else rows
     bank=bank_for(run.split("-")[1]);marks=manual()
@@ -194,7 +242,7 @@ def initial(run,rows=None):
             result[k]=label("E","사용자에게 완료된 본문이 전달되지 않았다.","실행 로그")
         elif (q.get("family"),gold(q),sig) in positive_variants:
             result[k]=label("P","같은 뜻·정답지를 가진 변형 질문의 검토된 정답 본문과 일치한다.","이번 판독의 동일 변형 응답")
-        else:result[k]=prior(q,r) or short_literal(q,r) or verified_form(q,r)
+        else:result[k]=prior(q,r) or short_literal(q,r) or verified_form(q,r) or simple_rule_value(q,r)
     return result
 
 def leftovers(names=RUNS):

@@ -26,11 +26,14 @@ try{
           if(b.start===undefined)return;
           const card=document.querySelector("article.message.assistant");
           const answer=card?.querySelector(".answer")?.textContent;
-          if(answer&&card?._archive?.payload?.answer_text===answer){
+          const payload=card?._archive?.payload;
+          const finished=document.getElementById("send")?.disabled===false;
+          if(answer&&payload&&(payload.answer_text===answer||finished)){
             if(b.first===undefined)b.first=performance.now()-b.start;
             b.text=answer;
-            b.status=card._archive.payload.answer_status;
-            if(document.getElementById("send")?.disabled===false&&b.done===undefined)b.done=performance.now()-b.start;
+            b.status=payload.answer_status||payload.request_metrics?.status;
+            b.technical=!!payload.error&&!payload.answer_text;
+            if(finished&&b.done===undefined)b.done=performance.now()-b.start;
           }
         }).observe(document,{subtree:true,childList:true,characterData:true,attributes:true});
       });
@@ -39,7 +42,7 @@ try{
       await page.locator("#send").click({timeout:45000});
       await page.waitForFunction(()=>window.measurePublic.done!==undefined,null,{timeout:155000});
       const data=await page.evaluate(()=>window.measurePublic);
-      Object.assign(row,{text:data.text,outcome:"done",first_text_ms:data.first,total_client_ms:data.done,status:data.status});
+      Object.assign(row,{text:data.text,outcome:data.technical?"error":"done",first_text_ms:data.first,total_client_ms:data.done,status:data.status});
     }catch(e){Object.assign(row,{outcome:"error",text:"",error:String(e).slice(0,220)});}
     finally{await ctx.close();}
     fs.appendFileSync(out,JSON.stringify(row)+"\n","utf8");
