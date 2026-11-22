@@ -1,0 +1,48 @@
+/** Compare the public teacher UI on academic questions without a student file. */
+import fs from "node:fs";
+import path from "node:path";
+import {createRequire} from "node:module";
+import {fileURLToPath} from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
+const req=createRequire(process.env.BENCH_PLAYWRIGHT_ROOT?path.join(process.env.BENCH_PLAYWRIGHT_ROOT,"package.json"):import.meta.url);
+const {chromium}=req("playwright");
+const all=JSON.parse(fs.readFileSync(path.join(root,"evaluation/distillation/holdout.json")));
+const bank=all.slice(0,27);
+if(bank.some(q=>q.fixture||["서비스","범위"].includes(q.group)))throw Error("Public academic questions only");
+const out=path.join(root,"reports/distillation/teacher-holdout.jsonl");
+const done=new Set(fs.existsSync(out)?fs.readFileSync(out,"utf8").trim().split("\n").map(x=>JSON.parse(x).id):[]);
+const browser=await chromium.launch({headless:true,executablePath:process.env.BENCH_BROWSER,args:["--disable-background-timer-throttling","--disable-renderer-backgrounding","--disable-backgrounding-occluded-windows"]});
+try{
+  for(const q of bank){
+    if(done.has(q.id))continue;
+    const ctx=await browser.newContext({viewport:{width:1000,height:850}});
+    const row={id:q.id,utc:new Date().toISOString(),browser:browser.version()};
+    try{
+      const page=await ctx.newPage();
+      await page.addInitScript(()=>{
+        const b=window.measurePublic={};
+        document.addEventListener("submit",e=>{if(e.target.id==="form")b.start=performance.now();},true);
+        new MutationObserver(()=>{
+          if(b.start===undefined)return;
+          const card=document.querySelector("article.message.assistant");
+          const answer=card?.querySelector(".answer")?.textContent;
+          if(answer&&card?._archive?.payload?.answer_text===answer){
+            if(b.first===undefined)b.first=performance.now()-b.start;
+            b.text=answer;
+            b.status=card._archive.payload.answer_status;
+            if(document.getElementById("send")?.disabled===false&&b.done===undefined)b.done=performance.now()-b.start;
+          }
+        }).observe(document,{subtree:true,childList:true,characterData:true,attributes:true});
+      });
+      await page.goto("https://tokyo-discussing-circle-model.trycloudflare.com/",{waitUntil:"domcontentloaded"});
+      await page.locator("#question").fill(q.question);
+      await page.locator("#send").click({timeout:45000});
+      await page.waitForFunction(()=>window.measurePublic.done!==undefined,null,{timeout:155000});
+      const data=await page.evaluate(()=>window.measurePublic);
+      Object.assign(row,{text:data.text,outcome:"done",first_text_ms:data.first,total_client_ms:data.done,status:data.status});
+    }catch(e){Object.assign(row,{outcome:"error",text:"",error:String(e).slice(0,220)});}
+    finally{await ctx.close();}
+    fs.appendFileSync(out,JSON.stringify(row)+"\n","utf8");
+    await new Promise(resolve=>setTimeout(resolve,400));
+  }
+}finally{await browser.close();}

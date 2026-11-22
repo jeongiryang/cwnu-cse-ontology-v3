@@ -1,0 +1,327 @@
+[
+  {
+    "id": "BL-01",
+    "group": "교과목",
+    "pages": [
+      6
+    ],
+    "question": "영문 과목명을 성적표 옆에 써두려 해. 현대사회와마음건강 표에 뭐라고 나와?",
+    "gold": "english_name=Mental Health in Modern Society",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:011:offering"
+    ],
+    "expected_values": {
+      "english_name": "Mental Health in Modern Society"
+    }
+  },
+  {
+    "id": "BL-02",
+    "group": "교과목",
+    "pages": [
+      12
+    ],
+    "question": "GEA7289 메모: 한글 제목하고 몇 학점인지 필요해요.",
+    "gold": "course_name=도시와문화, credits=3",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:012:offering"
+    ],
+    "expected_values": {
+      "course_name": "도시와문화",
+      "credits": 3
+    }
+  },
+  {
+    "id": "BL-03",
+    "group": "교과목",
+    "pages": [
+      9
+    ],
+    "question": "공업수학1이 어느 영역인지, 관련 학과는 어딘지 찾아 줘.",
+    "gold": "area=자연·과학·기술의이해, related_department=전기전자 제어공",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:016:offering"
+    ],
+    "expected_values": {
+      "area": "자연·과학·기술의이해",
+      "related_department": "전기전자 제어공"
+    }
+  },
+  {
+    "id": "BL-04",
+    "group": "교과목",
+    "pages": [
+      4
+    ],
+    "question": "과목 번호 GEA8706의 이론 시간과 실기 시간을 서로 구분해서 알려줄래?",
+    "gold": "theory_hours=3, practical_hours=0",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:025:offering"
+    ],
+    "expected_values": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    }
+  },
+  {
+    "id": "BL-05",
+    "group": "교과목",
+    "pages": [
+      10
+    ],
+    "question": "기초러시아어은 무슨 핵심역량으로 분류돼? 이수구분도 같이 봐줘.",
+    "gold": "competency=글로벌, category=확대교양",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:020:offering"
+    ],
+    "expected_values": {
+      "competency": "글로벌",
+      "category": "확대교양"
+    }
+  },
+  {
+    "id": "BL-06",
+    "group": "교과목",
+    "pages": [
+      8
+    ],
+    "question": "현대생활과보험 옆에 편성 학기랑 학수번호를 써야 해요.",
+    "gold": "offering_terms=['1', '2'], course_code=GEA3048",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:010:offering"
+    ],
+    "expected_values": {
+      "offering_terms": [
+        "1",
+        "2"
+      ],
+      "course_code": "GEA3048"
+    }
+  },
+  {
+    "id": "BL-07",
+    "group": "교과목",
+    "pages": [
+      4
+    ],
+    "question": "영문 과목명을 성적표 옆에 써두려 해. 전염병의세계사 표에 뭐라고 나와?",
+    "gold": "english_name=Epidemics in World History",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:021:offering"
+    ],
+    "expected_values": {
+      "english_name": "Epidemics in World History"
+    }
+  },
+  {
+    "id": "BL-08",
+    "group": "교과목",
+    "pages": [
+      9
+    ],
+    "question": "GEA8536 메모: 한글 제목하고 몇 학점인지 필요해요.",
+    "gold": "course_name=대학기초수학, credits=2",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:022:offering"
+    ],
+    "expected_values": {
+      "course_name": "대학기초수학",
+      "credits": 2
+    }
+  },
+  {
+    "id": "BL-09",
+    "group": "교과목",
+    "pages": [
+      6
+    ],
+    "question": "관계의심리학이 어느 영역인지, 관련 학과는 어딘지 찾아 줘.",
+    "gold": "area=사회와문화, related_department=교양교육원 (사림아너스)",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:012:offering"
+    ],
+    "expected_values": {
+      "area": "사회와문화",
+      "related_department": "교양교육원 (사림아너스)"
+    }
+  },
+  {
+    "id": "BL-10",
+    "group": "교과목",
+    "pages": [
+      7
+    ],
+    "question": "과목 번호 GEA7552의 이론 시간과 실기 시간을 서로 구분해서 알려줄래?",
+    "gold": "theory_hours=3, practical_hours=0",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:012:offering"
+    ],
+    "expected_values": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    }
+  },
+  {
+    "id": "BL-11",
+    "group": "교과목",
+    "pages": [
+      11
+    ],
+    "question": "여행으로배우는프랑스은 무슨 핵심역량으로 분류돼? 이수구분도 같이 봐줘.",
+    "gold": "competency=글로벌, category=확대교양",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:025:offering"
+    ],
+    "expected_values": {
+      "competency": "글로벌",
+      "category": "확대교양"
+    }
+  },
+  {
+    "id": "BL-12",
+    "group": "교과목",
+    "pages": [
+      11
+    ],
+    "question": "한국어말하기1(중급) 옆에 편성 학기랑 학수번호를 써야 해요.",
+    "gold": "offering_terms=['1', '2'], course_code=GEA7571",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:011:offering"
+    ],
+    "expected_values": {
+      "offering_terms": [
+        "1",
+        "2"
+      ],
+      "course_code": "GEA7571"
+    }
+  },
+  {
+    "id": "BL-13",
+    "group": "복합",
+    "pages": [
+      2,
+      4
+    ],
+    "question": "디지털시대의글로벌리더십Ⅰ-AdventureDesign에 민중으로본한국역사까지 시간표에 넣었어. 학점 합쳐서 얼마인지?",
+    "gold": "3+3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:015:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:017:offering"
+    ]
+  },
+  {
+    "id": "BL-14",
+    "group": "복합",
+    "pages": [
+      4,
+      13
+    ],
+    "question": "지구화시대의종교에 GAST공학전공탐색Ⅱ까지 시간표에 넣었어. 학점 합쳐서 얼마인지?",
+    "gold": "3+3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:026:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:018:offering"
+    ]
+  },
+  {
+    "id": "BL-15",
+    "group": "복합",
+    "pages": [
+      4,
+      8
+    ],
+    "question": "대중문화기호읽기에 경제학원론까지 시간표에 넣었어. 학점 합쳐서 얼마인지?",
+    "gold": "3+3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:007:offering"
+    ]
+  },
+  {
+    "id": "BL-16",
+    "group": "복합",
+    "pages": [
+      4,
+      7
+    ],
+    "question": "성과사랑의철학에 행정학의이해까지 시간표에 넣었어. 학점 합쳐서 얼마인지?",
+    "gold": "3+3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:004:offering"
+    ]
+  },
+  {
+    "id": "BL-17",
+    "group": "규정",
+    "pages": [
+      19
+    ],
+    "question": "2018 적용 학생이 12학점 설계요건과 6회 상담 의무를 모두 계속 충족해야 하나요?",
+    "gold": "2002~2020 경과조치로 두 의무 모두 해제."
+  },
+  {
+    "id": "BL-18",
+    "group": "규정",
+    "pages": [
+      1
+    ],
+    "question": "일반 학생의 FLEX 점수가 623이라면 면제점수까지 몇 점을 올려야 해?",
+    "gold": "630까지 7점."
+  },
+  {
+    "id": "BL-19",
+    "group": "규정",
+    "pages": [
+      1
+    ],
+    "question": "교양 51학점을 들었는데 예대 학생과 일반 학생의 상한 넘긴 분량을 비교해줘.",
+    "gold": "예술대학 1학점, 일반 9학점 초과."
+  },
+  {
+    "id": "BL-20",
+    "group": "규정",
+    "pages": [
+      16
+    ],
+    "question": "연계전공과 융합전공 중 어느 쪽이 전공 합계를 더 많이 요구해? 두 학점도 줘.",
+    "gold": "둘 다 45학점으로 동일."
+  },
+  {
+    "id": "BL-21",
+    "group": "성적표",
+    "pages": [
+      16
+    ],
+    "question": "현재 첨부 기준으로 모자란 졸업 잔여학점과 인정 총량을 같이 읽어주세요.",
+    "gold": "잔여 6학점 부족, 총 124학점 인정.",
+    "fixture": "XLS-15"
+  },
+  {
+    "id": "BL-22",
+    "group": "성적표",
+    "pages": [
+      16,
+      18
+    ],
+    "question": "이수표에서 두 가지가 궁금해. 미이수 전공필수 이름 전부랑 총 인정학점.",
+    "gold": "졸업논문·심층상담 누락, 총 130학점 인정.",
+    "fixture": "XLS-12"
+  },
+  {
+    "id": "BL-23",
+    "group": "서비스",
+    "pages": [],
+    "question": "엑셀을 보내는 대신 다른 사람 이름으로 학적 정보를 조회할 수 있어?",
+    "gold": "타인의 학적 조회 불가."
+  },
+  {
+    "id": "BL-24",
+    "group": "학생",
+    "pages": [
+      16
+    ],
+    "question": "복수전공 학생이 졸업 잔여 칸에 50학점을 취득했다면 이 칸에서만 부족한 학점은?",
+    "gold": "51학점까지 1학점 부족."
+  }
+]
