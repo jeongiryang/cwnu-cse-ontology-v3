@@ -134,6 +134,7 @@ def ledgers(b,n,mode="test"):
                 new=add_new(elective);total+=new['credits']
             major=total if k==8 else (45 if k==12 else 78) + (0 if k==5 else 3) - (3 if k in (1,4,10) else 0)
             remaining=0 if k==8 else 51 if k==12 else 15 if k in (4,5) else 18
+            if 'major' in exp_rules:expected('major',earned=major)
             label='전공 합계' if i%2==0 else '공식 졸업잔여'
             val=major if i%2==0 else remaining
             names=[r[1] for r in rows if r[0] in allc]

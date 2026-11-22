@@ -139,6 +139,9 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             prompt=("Generate a read-only Neo4j Cypher query. Nodes have fields id, name, text and excerpt_page. "
                     "Use the exact case-sensitive labels and properties below. Return matching nodes as RETURN DISTINCT n.id AS id LIMIT 350. "
                     "Use Korean literal values for filters. No procedure calls, parameters, markdown, explanations or aggregate values.\n"+schema)
+            topics=knowledge.matching_topics(question)
+            if topics:
+                prompt+="\nAvailable query terms are auxiliary source lookups. Follow (v:CurriculumQueryTerm {project:'cwnu-cse-ontology-v3',id:'<topic>'})-[:<relationship>]->(n:CurriculumLiteral). Return source n.id. "+json.dumps({k:list(t['links']) for k,t in topics.items()},ensure_ascii=False)
             t=perf_counter()
             query=await models.generate("cypher",msg(prompt,question+"\n"+json.dumps(intent,ensure_ascii=False)),budget=380)
             query=re.sub(r"^\s*```(?:cypher)?\s*|\s*```\s*$","",query,flags=re.I).strip()

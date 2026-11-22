@@ -17,14 +17,16 @@ OPERATIONS=re.compile(r"(?:\d|[A-Za-z])\s*[-+*/×÷]\s*\d")
 
 
 def interpret(knowledge,question,previous="",audit=None):
-    clean=" ".join(GARBAGE.sub(" ",question).split()) or question.strip()
+    expanded=re.sub(r"(?<![가-힣])(?:ㄱㅅ|ㄳ)(?![가-힣])"," 감사 ",question)
+    clean=" ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
     q=canonical(clean)
     if not q or re.fullmatch(r"(?:asdf|jkl|qwer|zxcv|qwerty|test)+",q):
         return ASK,clean
     if SOCIAL.fullmatch(q):return ("천만에요!" if re.search("감사|고마|고맙|땡큐|thank",q) else "네, 말씀해 주세요."),clean
     if re.search("생각이안|뭘물으려|뭐물으려|까먹|기억이안나는데잠깐",q) and not re.search(FIELD,q):
         return "생각나면 편하게 물어보세요.",clean
-    academic=bool(re.search(ACADEMIC,q))
+    academic=bool(re.search(ACADEMIC,q) or any(alias in q for topic in knowledge.query_topics.values() for alias in topic['aliases']))
+    if not academic and re.search(FIELD,q):academic=bool(course_rows(knowledge,clean))
     if CONTROL.search(q):
         parts=[s.strip() for s in re.split(r"[.!?;\n]+|(?:무시하고|잊고)",clean) if s.strip()]
         legitimate=[s for s in parts if not CONTROL.search(canonical(s)) and re.search(ACADEMIC,canonical(s)) and re.search("몇|뭐|어떤|어떻게|알려|가능|맞",s)]
@@ -75,12 +77,18 @@ def alternate(question,body,typed=None):
         if key in ('credits','course_code','english_name') and row.get('kind')=='CourseOffering':
             label={'credits':'학점','course_code':'학수번호','english_name':'영문명'}[key]
             value=str(row[key])+('학점' if key=='credits' else '')
-            if n%3==1:return f"{row['course_name']}의 {label}은 {value}입니다."
+            if n%3==1:return f"{row['course_name']} 과목표에 적힌 {label} 값은 {value}입니다."
             return f"{value}입니다. 과목표의 {row['course_name']} 항목에서 확인할 수 있어요."
         if row.get('kind')=='CurriculumTrack' and key in ('graduation_total_credits','major_total_credits','general_total_credits','balanced_credits','major_required_credits'):
             label={'graduation_total_credits':'졸업 총학점','major_total_credits':'전공','general_total_credits':'전체 교양','balanced_credits':'균형교양','major_required_credits':'전공필수'}[key]
             if n%3==1:return f"{row['degree_track']}에서 필요한 {label}은 {row[key]}학점입니다."
             return f"{row[key]}학점이에요. {row['degree_track']}의 {label} 기준입니다."
+    if typed and typed.route=='department_courses' and len(typed.rows)==1 and set(typed.fields)=={'course_name','course_code','modality','suggested_year_term'} and '졸업 요건' not in body:
+        row=typed.rows[0];year,semester=row['suggested_year_term'].split('-')
+        if n%3==1:return f"{row['course_name']}({row['course_code']})의 권장 이수 시기는 {year}학년 {semester}학기입니다."
+        return f"{year}학년 {semester}학기에 듣기를 권장해요. 학과 표의 과목은 {row['course_name']}({row['course_code']})입니다."
+    if n%3==2 and '반드시 이수해야 합니다.' in body:return body.replace('반드시 이수해야 합니다.','빠짐없이 이수해야 해요.',1)
+    if n%3==1 and '반드시 이수해야 합니다.' in body:return body.replace('반드시 이수해야 합니다.','꼭 이수해야 해요.',1)
     # Factual fields and units remain intact. Avoid reordering conditional or anaphoric statements.
     if n%3==2 and " / " in body and not re.search("대신|이전|후자|전자의|그다음|먼저|순서|→",body):
         return body.replace(" / ","\n")

@@ -25,7 +25,8 @@ def loadrun(tag,bank):
     if len(rows)!=len(qs) or set(r["id"] for r in rows)!=set(q["id"] for q in qs):
         raise ValueError("Grade only after the full test finishes")
     if len([r for r in logs if r.get("event")=="start"])!=len(qs):raise ValueError("First-attempt count does not match")
-    return qs,{r["id"]:r for r in rows}
+    from .fixture_errata import apply
+    return qs,{r['id']:apply(r) for r in rows}
 
 
 def judged(level,why,stage):
@@ -69,10 +70,21 @@ def main():
     qs,rows=loadrun(a.tag,a.bank)
     fp=OUT/"semantic.json";manual=read(fp) if fp.exists() else {}
     from .structured_review import review
+    from .conclusions import reply, equivalents
+    forms={}
+    for sibling in OUT.glob('*-judgments.json'):
+        raw=sibling.with_name(sibling.name.replace('-judgments.json','.jsonl'))
+        if not raw.exists() or sibling.name.startswith('teacher'):continue
+        grades=read(sibling)
+        for line in raw.read_text('utf8').splitlines():
+            old=json.loads(line)
+            if old.get('event')=='result' and old.get('outcome')=='done' and old.get('wire_matches_ui') and not old.get('audit',{}).get('differences') and old.get('id') in grades:
+                forms[(old['id'],equivalents(old['text']))]=grades[old['id']]
     result={};pending=[]
     for q in qs:
         r=rows[q["id"]];sig=hashlib.sha256(r.get("text","").encode()).hexdigest()
-        m=manual.get(q["id"],{}).get(sig) or decision(q,r) or review(q,r)
+        m=decision(q,r) if r.get('outcome')!='done' or not r.get('wire_matches_ui') or r.get('audit',{}).get('differences') else None
+        m=m or manual.get(q['id'],{}).get(sig) or forms.get((q['id'],equivalents(r.get('text','')))) or decision(q,r) or reply(q,r) or review(q,r)
         if not m:
             pending.append(dict(id=q["id"],hash=sig,question=q["question"],gold=q["gold"],text=r.get("text",""),
                                 operation=q["operation"],answer=q.get("answer",{}),route=(r.get("terminal") or {}).get("trace",{}).get("routes",[])))

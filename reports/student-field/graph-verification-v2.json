@@ -1,0 +1,11 @@
+{
+  "pdf_sha256": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bundle_sha256": "9da3307a6e215156c02c2dfbfa6c55e86cf14a813c0d8e5473d2325d2697cb99",
+  "nodes_verified": 9352,
+  "relationships_verified": 18777,
+  "import_markers": 1,
+  "vocabulary_sha256": "f3623161067d56d244da2b2a3dc61fb0cad485a2db6ef232dba3b61c482ef09e",
+  "topics": 3,
+  "source_links": 46,
+  "aliases": 16
+}

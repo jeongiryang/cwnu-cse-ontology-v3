@@ -5,7 +5,12 @@ from pathlib import Path
 
 PATH=Path(__file__).resolve().parents[1]/"data/query-vocabulary.json"
 PROJECT="cwnu-cse-ontology-v3"
-RELATIONS={"CURRENT_RECOMMENDATION","HISTORICAL_RELEASE"}
+RELATIONS={"CURRENT_RECOMMENDATION","HISTORICAL_RELEASE","ROADMAP_ENTRY","DEGREE_THRESHOLD","BALANCED_THRESHOLD"}
+
+
+def linked_rules(knowledge,topic,relation):
+    ids=knowledge.query_topics.get(topic,{}).get('links',{}).get(relation,[])
+    return [knowledge.rule_by_id[ident] for ident in ids]
 
 
 def specification():

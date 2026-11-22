@@ -99,6 +99,10 @@ class Knowledge:
     def session(self):
         return self.driver.session(database=self.database, default_access_mode=READ_ACCESS)
 
+    def matching_topics(self,question):
+        focus=norm(question)
+        return {name:topic for name,topic in self.query_topics.items() if any(alias in focus for alias in topic['aliases'])}
+
     def rank(self, question, intent, limit=12):
         keywords = " ".join(intent.get("keywords", []))
         q = terms(question+" "+keywords)
@@ -106,12 +110,14 @@ class Knowledge:
         tags = set(intent.get("labels", []))
         pages = set(intent.get("pages", []))
         focus = norm(question)
+        related={v for t in self.matching_topics(question).values() for ids in t['links'].values() for v in ids}
         scored = []
         for r in self.records:
             if r["kind"] == "SourcePage" and r["page"] not in pages:
                 continue
             bag = self.tokens[r["id"]]
             score = sum(self.idf[t]*(min(q[t],3)**0.5)*(count/(count+1.2)) for t in q if (count:=bag.get(t,0)))
+            if r['id'] in related:score+=6
             if r["kind"] in tags:
                 score += 5
             if r["page"] in pages:

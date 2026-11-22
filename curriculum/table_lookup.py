@@ -107,7 +107,7 @@ def track_answer(knowledge, q):
                     value=vals.pop()
                     return table_answer(f"{r['degree_track']} {LABEL[key]} 기준 {limit}학점에서 취득 {value}학점을 빼면 {max(0,limit-value)}학점 부족합니다.",selected,[key,"shortfall"])
             elif not re.search(r"\d+(?:학점|점)|차이|나머지|졸업가능|어디|어떤|의미|이유|무슨",q):
-                return table_answer(f"{r['degree_track']}의 {LABEL[key]}는 {limit}학점입니다.",selected,[key])
+                return table_answer(f"{r['degree_track']}의 {LABEL[key]} 기준은 {limit}학점입니다.",selected,[key])
     return None
 
 

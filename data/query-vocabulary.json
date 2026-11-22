@@ -1,6 +1,6 @@
 {
   "project": "cwnu-cse-ontology-v3",
-  "revision": 1,
+  "revision": 2,
   "topics": [
     {
       "id": "department-courses",
@@ -28,6 +28,23 @@
           "page": 19,
           "name": "학과지정 교과목 이수 해제"
         }
+      ]
+    },
+    {
+      "id": "roadmap-calendar",
+      "label": "로드맵 학년·학기 배치",
+      "aliases": ["로드맵", "학년별배치", "진로포트폴리오", "정규학기간격"],
+      "alias_source": "PDF 15쪽 학년·학기별 배치표",
+      "links": [{"relation":"ROADMAP_ENTRY","kind":"RoadmapPlacement","page":15}]
+    },
+    {
+      "id": "degree-credit-targets",
+      "label": "졸업 인정 총량과 균형교양 기준",
+      "aliases": ["졸업인정학점", "총인정학점", "졸업총량", "균형교양합계"],
+      "alias_source": "PDF 1쪽 교양 이수표 및 16쪽 이수유형별 총량",
+      "links": [
+        {"relation":"DEGREE_THRESHOLD","kind":"CurriculumTrack","page":16},
+        {"relation":"BALANCED_THRESHOLD","kind":"RequirementCreditGroup","page":1,"name":"균형교양 필수학점란 공유 합계"}
       ]
     }
   ]

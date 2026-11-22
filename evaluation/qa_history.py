@@ -6,7 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, gettempdir
+from contextlib import closing
+import sqlite3
 
 ROOT=Path(__file__).resolve().parents[1]
 REPORTS=ROOT/"reports"
@@ -123,6 +125,14 @@ def archived(path):
 
 
 def build():
+    # Multiple browser suites can finish concurrently. SQLite releases this lock on process exit.
+    lock=Path(gettempdir())/('cwnu-qa-history-'+digest(str(ROOT.resolve()).encode())[:20]+'.sqlite3')
+    with closing(sqlite3.connect(lock,timeout=300)) as conn:
+        conn.execute('BEGIN IMMEDIATE')
+        return _build()
+
+
+def _build():
     ids,hashes=banks();HISTORY.mkdir(exist_ok=True)
     files=[*sorted(REPORTS.rglob('*.jsonl')),REPORTS/'rc12-historical-professor.json']
     index=[];counts=Counter();missing=[]
@@ -170,6 +180,9 @@ def find(query,limit,model=None):
         for r in archived(f):
             if model and r.get('system')!=model:continue
             if query not in (r.get('input') or "") and query not in r['id']:continue
+            if r.get('system')=='팀원' and Path(r['source']).parent.name=='student-field' and not r.get('product'):
+                identity=read(REPORTS/'student-field/teacher-identity.json')
+                r={**r,'observed_teacher_snapshot':identity['snapshot'],'observed_teacher_models':identity['identity']}
             print(json.dumps({**r,'review':decision(r)},ensure_ascii=False));hits+=1
             if hits>=limit:return
     if not hits:print('검색 결과가 없습니다.')

@@ -81,9 +81,16 @@ def policy_math(knowledge, question):
 def joined_policies(knowledge,question):
     q=canonical(question)
     exceptions=matches(knowledge.rules,"RequirementException")
+    if re.search("과목명|수업이름|과목이름",q) and re.search("두줄|별도학점|중복인정|두번인정",q):
+        return cited(["retake"],prefix="이름이 다르다는 이유만으로 두 번 인정되지는 않습니다. 학교의 동일·대체교과목 지정 시점과 최종 인정 이력을 확인하세요.")
+    if re.search("다른대학|타대학",q) and "편입" in q and re.search("이름이같|같은과목|과목명이같",q):
+        return cited(["returning","separate"],prefix="과목 이름만으로 편입 학점 인정을 확정할 수 없습니다. 개인별 공식 인정 내역을 확인해야 합니다.")
+    if re.search("졸업장|졸업시점|졸업연도",q) and re.search("학번|교육과정",q) and re.search("선택|자동|적용",q):
+        return cited(["cohort","readmission"],prefix="졸업하는 연도만으로 그해 신입생 교육과정으로 바뀌지 않습니다.")
     if "편입" in q and re.search("전공필수.*면제|일반신입생.*영역|균형교양.*0과목",q):
         bal=next(r for r in knowledge.rules if r['kind']=='RequirementCreditGroup' and r.get('credit_role')=='required' and '균형교양' in r.get('categories',[]))
-        return cited(["exceptions","returning"],exceptions+[bal],f"일반 신입생이 균형교양을 전혀 이수하지 않았다면 {len(bal['areas'])}개 영역이 남습니다. 편입생의 교양 의무 면제가 전공필수 전체 면제를 뜻하지는 않습니다.")
+        general=f"일반 신입생이 균형교양을 전혀 이수하지 않았다면 {len(bal['areas'])}개 영역이 남습니다. " if "일반" in q else ""
+        return cited(["exceptions","returning"],exceptions+[bal],general+"편입생의 교양 의무 면제가 전공필수 전체 면제를 뜻하지는 않습니다.")
     if "복학" in q and re.search("졸업|경과",q) and re.search("수강|과목을고|편성표",q):
         return cited(["returning","enrollment"],prefix="수강 학기가 과거 경과조치의 적용 대상을 바꾸지는 않습니다. " if "경과" in q else "")
     if "재입학" in q and re.search("재수강|다시들|두배",q):return cited(["retake","readmission"])
@@ -93,7 +100,14 @@ def joined_policies(knowledge,question):
             return cited(["retake"],prefix=f"같은 과목을 다시 통과해도 그 과목은 한 번, {val[0]}학점만 인정합니다.")
     if "부전공" in q and re.search("학년|학기",q) and ("※" in question or "필수표시" in q):
         return cited(["minor"],prefix="부전공 필수 표시는 이수 대상 과목을 가리킵니다. 표시만으로 특정 학년의 이수만 인정된다고 볼 수 없습니다.")
-    if re.search("0학점|영학점",q) and re.search("필수|전공필수",q):
+    if re.search("자유선택|잔여학점",q) and "균형교양" in q and re.search("빈영역|남은영역|없는영역",q):
+        group=next(r for r in knowledge.rules if r['kind']=='RequirementCreditGroup' and '균형교양' in r.get('categories',[]) and r.get('credit_role')=='required')
+        return cited(["balanced"],[group],prefix="자유선택 학점으로 비어 있는 균형교양 영역을 채울 수 없습니다. 각 영역에서 편성된 과목을 이수해야 합니다.")
+    if "같은영역" in q and re.search("옮겨|다른영역에|다른영역으로",q):
+        vals=[int(v) for v in re.findall(r"(\d{1,2})학점",q)]
+        if len(vals)==2 and re.search('둘다|두과목',q):
+            return cited(["balanced"],prefix=f"같은 영역의 두 과목은 {vals[0]} + {vals[1]} = {sum(vals)}학점, 1개 영역으로 인정됩니다. 다른 영역으로 옮길 수 없습니다.")
+    if re.search("0학점|영학점|학점0",q) and (re.search("필수|전공필수",q) or re.search("지워|삭제|뺐",q)):
         zero=[r for r in knowledge.courses if r['category']=='전공필수' and r['credits']==0]
         named=[r for r in zero if canonical(r['course_name']) in q]
         if named and re.search("다른0학점|나머지.*과목",q):

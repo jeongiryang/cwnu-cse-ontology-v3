@@ -4,6 +4,7 @@ import re
 
 from .distilled import Answer, canonical, course_rows
 from .retrieval import norm
+from .vocabulary import linked_rules
 
 
 def planned(body, rows, *fields):
@@ -49,7 +50,7 @@ def domain_labels(rows, question, key):
 
 def dates(knowledge, question, q):
     if not re.search("로드맵|학년별배치|진로포트폴리오",q):return None
-    all_rows=[r for r in knowledge.rules if r['kind']=='RoadmapPlacement' and r.get('placement_kind')=='course']
+    all_rows=[r for r in linked_rules(knowledge,'roadmap-calendar','ROADMAP_ENTRY') if r.get('placement_kind')=='course']
     rows=ordered([r for r in all_rows if norm(r['course_name']) in q],question)
     if len(rows)<2:return None
     # A shorter title embedded in a longer one is not a second named course.
@@ -78,7 +79,8 @@ def dates(knowledge, question, q):
     if re.search("먼저|순서|앞서|빠른|앞선",q):
         first=min(map(slot,rows))
         return selection(rows,[r for r in rows if slot(r)==first],placements,*fields)
-    term=target_term(q)
+    event=re.search(r"(봄|가을|[12]학기)(?:에는|에만|에)(?:교환|인턴|실습|휴학|복학|출국)",q)
+    term={'봄':'1','가을':'2','1학기':'1','2학기':'2'}.get(event[1]) if event else target_term(q)
     if term and re.search("겹|해당|선택|배치",q):
         return selection(rows,[r for r in rows if r['term']==term+"학기"],placements,*fields)
     return None
@@ -180,6 +182,30 @@ def workload(rows,q):
     return None
 
 
+def target_gap(knowledge,rows,q):
+    if not re.search("몇학점(?:이|을)?(?:더필요|남|부족|모자)|학점이남나",q):return None
+    limits=linked_rules(knowledge,'degree-credit-targets','DEGREE_THRESHOLD')
+    programs=[r for r in limits if r['degree_track'] in q]
+    tracks=programs or limits
+    if not tracks or re.search("재수강|중복|미인정|공식인정여부",q):return None
+    have=re.search(r"(?:총인정학점|총취득학점|현재총학점|현재인정된학점)(?:은현재|이현재|은|이)?(\d{1,3})(?!\d)",q)
+    balanced='균형교양' in q and re.search('처음|아직0학점',q)
+    if have and re.search('새로인정|신규인정|모두통과|둘다통과',q):
+        targets={r['graduation_total_credits'] for r in tracks}
+        if len(targets)!=1:return None
+        limit=targets.pop();earned=int(have[1]);refs=tracks;label='졸업 총학점';fields=('credits','graduation_total_credits')
+    elif balanced and all(r['category']=='균형교양' for r in rows):
+        refs=linked_rules(knowledge,'degree-credit-targets','BALANCED_THRESHOLD')
+        if len(refs)!=1:return None
+        limit=refs[0]['credits'];earned=0;label='균형교양';fields=('credits',)
+    else:return None
+    goal=re.search(r"(\d{1,3})(?:학점)?까지",q)
+    if goal and int(goal[1])!=limit:return None
+    total=earned+sum(r['credits'] for r in rows);gap=max(0,limit-total)
+    expression=' + '.join(str(x) for x in [earned,*[r['credits'] for r in rows]])
+    return planned(f"{label} 기준 {limit}학점까지 {gap}학점 남습니다. 제시한 과목을 포함하면 {expression} = {total}학점입니다.",rows+refs,*fields)
+
+
 def credit_plan(rows, question,q):
     val=[r['credits'] for r in rows]
     amounts=[int(x) for x in re.findall(r"(?<!\d)(\d{1,3})\s*학점",question)]
@@ -238,6 +264,9 @@ def plan_courses(knowledge,question):
         if len(vals)==1 and re.search("분류되는|어느쪽|뭘신청|골라|택하|고를",remaining):
             return selection(rows,repeated(vals[0],rows,key),f"원문 {label} 표기는 {vals[0]}입니다.",key)
         if all(r.get(key) for r in rows) and re.search("공통|바꾸|무엇에서무엇",remaining):
-            return planned(" / ".join(f"{r['course_name']}의 {label}은 {r[key]}" for r in rows)+".",rows,key)
-    if '학점' in remaining:return credit_plan(rows,question,remaining)
+            if len({r[key] for r in rows})==1:return planned(f"공통 {label} 표기는 {rows[0][key]}입니다.",rows,key)
+            return planned(" / ".join(f"{r['course_name']} — {label} {r[key]}" for r in rows)+".",rows,key)
+    if '학점' in remaining:
+        missing=target_gap(knowledge,rows,remaining)
+        return missing or credit_plan(rows,question,remaining)
     return None

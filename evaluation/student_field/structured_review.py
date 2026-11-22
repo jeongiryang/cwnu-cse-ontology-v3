@@ -14,6 +14,8 @@ def review(q,r):
         return judged('F','학생이 직접 제시한 두 집단의 가상 수치를 타인 기록 조회 요청으로 분류했다.','의도·개인정보 범위')
     if op in ('동학점최소시수','묶음실기부담','교체전체시수차','동학점역량선택') and fields=={'credits','sum'}:
         return judged('F','비교·합산할 열을 선택하기 전에 학점 합산으로 종료했다. 요청한 시수나 역량이 답변에 없다.','표 열 선택')
+    if op=='두입학연도경과학점차' and re.search(r'차이는(?:전공선택|전공필수|교양)'+str(a['value'])+'학점',flat):
+        return judged('P','두 입학연도의 같은 열을 읽고 올바른 차이까지 표시했다.','경과표 수치 대조')
     if op=='동시수강편성교집합' and 'suggested_year_term' in fields:
         return judged('F','교과목 편성학기 두 행 대신 학과 권장 시기 한 행을 조회했다.','표 선택')
     if op in ('열고정약한연계선택','행고정높은연계선택') and fields=={'definition'}:

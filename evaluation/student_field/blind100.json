@@ -1,0 +1,2977 @@
+[
+  {
+    "group": "교양 배분",
+    "operation": "동학점대안영역선택",
+    "question": "『문화와사회』 대신 같은 학점 과목을 찾는데, 『시사영어연습』으로 바꾸면 원래의 사회와문화 영역은 유지되나요? 바뀌는 영역도 말해 주세요.",
+    "gold": "유지되지 않는다. 새 영역은 언어의세계.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:024:offering"
+    ],
+    "pages": [
+      7,
+      10
+    ],
+    "signature": "동학점대안영역선택/pdf19:curriculum:2026:page:07:table:01:row:019:offering/pdf19:curriculum:2026:page:10:table:01:row:024:offering",
+    "answer": {
+      "concepts": [
+        [
+          "언어의세계"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-001"
+  },
+  {
+    "group": "역량 포트폴리오",
+    "operation": "대체후역량이동",
+    "question": "『자연공학계열을위한인공지능입문』에서 『컴퓨터개론』으로 바꾸면 신청서의 핵심역량 칸을 무엇에서 무엇으로 고치면 되나요?",
+    "gold": "창의적사고에서 실용적융복합로 변경.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:005:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:012:offering"
+    ],
+    "pages": [
+      2,
+      9
+    ],
+    "signature": "대체후역량이동/pdf19:curriculum:2026:page:02:table:02:row:005:offering/pdf19:curriculum:2026:page:09:table:01:row:012:offering",
+    "answer": {
+      "concepts": [
+        [
+          "창의적사고"
+        ],
+        [
+          "실용적융복합"
+        ]
+      ]
+    },
+    "check_fields": [
+      "competency"
+    ],
+    "id": "J5-002"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보불가능한학기제외",
+    "question": "휴학 전 1학기 장바구니가 『심화글쓰기』, 『AI글로벌마케팅응용』, 『인생론』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+    "gold": "AI글로벌마케팅응용를 제외한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:023:offering"
+    ],
+    "pages": [
+      3,
+      4,
+      11
+    ],
+    "signature": "세후보불가능한학기제외/pdf19:curriculum:2026:page:03:table:01:row:023:offering/pdf19:curriculum:2026:page:04:table:01:row:022:offering/pdf19:curriculum:2026:page:11:table:01:row:023:offering",
+    "answer": {
+      "choose": [
+        [
+          "AI글로벌마케팅응용",
+          "GEA8838"
+        ]
+      ],
+      "others": [
+        [
+          "인생론",
+          "GEA2013"
+        ],
+        [
+          "심화글쓰기",
+          "GEA5053"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-003"
+  },
+  {
+    "group": "역량 포트폴리오",
+    "operation": "대체후역량이동",
+    "question": "『뉴미디어시대의국어맞춤법』에서 『컴퓨터그래픽스』로 바꾸면 신청서의 핵심역량 칸을 무엇에서 무엇으로 고치면 되나요?",
+    "gold": "의사소통에서 실용적융복합로 변경.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:008:offering"
+    ],
+    "pages": [
+      4,
+      17
+    ],
+    "signature": "대체후역량이동/pdf19:curriculum:2026:page:04:table:01:row:006:offering/pdf19:curriculum:2026:page:17:table:01:row:008:offering",
+    "answer": {
+      "concepts": [
+        [
+          "의사소통"
+        ],
+        [
+          "실용적융복합"
+        ]
+      ]
+    },
+    "check_fields": [
+      "competency"
+    ],
+    "id": "J5-004"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/10",
+    "question": "심층상담와 컴퓨터구조 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "확인 필요. 졸업 인정 총학점 130학점, 전공 합계 78학점. 최종 판정 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/10/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:023:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X011-10",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "130학점"
+        ],
+        [
+          "78학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X011",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-005"
+  },
+  {
+    "group": "졸업 총량 계획",
+    "operation": "실제두과목후졸업총량",
+    "question": "총 인정학점이 122이고 『지구촌시대의성공과행복의철학』과 『디지털시대의e-헬스리터러시』 학점은 모두 새로 인정될 예정이에요. 둘 다 통과하면 130까지 몇 학점 더 필요해요?",
+    "gold": "122+3+2=127, 부족 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      3,
+      5,
+      16
+    ],
+    "signature": "실제두과목후졸업총량/pdf19:curriculum:2026:page:03:table:01:row:009:offering/pdf19:curriculum:2026:page:05:table:01:row:002:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track/122",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-006"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "두영역취득후학점부족",
+    "question": "균형교양으로 처음 『범죄와인권』과 『언어,매체그리고커뮤니케이션』을 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+    "gold": "12−3−3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      3,
+      6,
+      16
+    ],
+    "signature": "두영역취득후학점부족/pdf19:curriculum:2026:page:03:table:01:row:025:offering/pdf19:curriculum:2026:page:06:table:01:row:022:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {
+      "value": 6,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-007"
+  },
+  {
+    "group": "역량 포트폴리오",
+    "operation": "대체후역량이동",
+    "question": "『문화와사회』에서 『요가』로 바꾸면 신청서의 핵심역량 칸을 무엇에서 무엇으로 고치면 되나요?",
+    "gold": "창의적사고에서 지역형리더로 변경.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:008:offering"
+    ],
+    "pages": [
+      5,
+      7
+    ],
+    "signature": "대체후역량이동/pdf19:curriculum:2026:page:05:table:01:row:008:offering/pdf19:curriculum:2026:page:07:table:01:row:019:offering",
+    "answer": {
+      "concepts": [
+        [
+          "창의적사고"
+        ],
+        [
+          "지역형리더"
+        ]
+      ]
+    },
+    "check_fields": [
+      "competency"
+    ],
+    "id": "J5-008"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "세과목영역동치쌍",
+    "question": "『국제관계의이해』, 『정치학의이해』, 『농구』 중 같은 교양 영역으로 묶이는 두 수업 이름을 말해 주세요. 팀원과 영역별로 분류할 거예요.",
+    "gold": "국제관계의이해와 정치학의이해는 사회와문화.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:015:offering"
+    ],
+    "pages": [
+      5,
+      7
+    ],
+    "signature": "세과목영역동치쌍/pdf19:curriculum:2026:page:05:table:01:row:015:offering/pdf19:curriculum:2026:page:07:table:01:row:008:offering/pdf19:curriculum:2026:page:07:table:01:row:010:offering",
+    "answer": {
+      "choose": [
+        [
+          "국제관계의이해"
+        ],
+        [
+          "정치학의이해"
+        ]
+      ],
+      "others": [
+        [
+          "농구"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-009"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "인턴학기충돌",
+    "question": "로드맵의 3학년 봄과 가을 중 가을에 인턴을 갈 예정이에요. 『소프트웨어공학』과 『데이타통신』 중 로드맵상 인턴 학기와 겹치는 쪽은요?",
+    "gold": "데이타통신가 3학년 2학기에 배치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "인턴학기충돌/pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:1",
+    "answer": {
+      "choose": [
+        [
+          "데이타통신"
+        ]
+      ],
+      "others": [
+        [
+          "소프트웨어공학"
+        ]
+      ]
+    },
+    "id": "J5-010"
+  },
+  {
+    "group": "재수강 계획",
+    "operation": "재수강제외신규학점",
+    "question": "이미 통과한 『철학의문제와이론들』은 같은 학점으로 재수강해 기존 성적을 대체하고, 『증권투자의기초』는 처음으로 통과할 예정입니다. 제 총 취득학점 순증가는 몇 학점인가요?",
+    "gold": "재수강 순증가 0, 처음 이수한 증권투자의기초의 3학점만 증가.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:013:offering"
+    ],
+    "pages": [
+      4,
+      8
+    ],
+    "signature": "재수강제외신규학점/pdf19:curriculum:2026:page:04:table:01:row:025:offering/pdf19:curriculum:2026:page:08:table:01:row:013:offering",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "source": "조교 인터뷰 재수강 규정",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-011"
+  },
+  {
+    "group": "학점 조정",
+    "operation": "계획목표남은칸",
+    "question": "이번 목표는 15학점입니다. 『여행으로배우는프랑스』와 『한국어말하기(고급)』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+    "gold": "15−3−3=9학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:014:offering"
+    ],
+    "pages": [
+      11
+    ],
+    "signature": "계획목표남은칸/pdf19:curriculum:2026:page:11:table:01:row:014:offering/pdf19:curriculum:2026:page:11:table:01:row:025:offering/15",
+    "answer": {
+      "value": 9,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-012"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "두영역취득후학점부족",
+    "question": "균형교양으로 처음 『프랑스문화산책』과 『AI융합아카데미』를 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+    "gold": "12−3−2=7학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:017:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      2,
+      6,
+      16
+    ],
+    "signature": "두영역취득후학점부족/pdf19:curriculum:2026:page:02:table:02:row:017:offering/pdf19:curriculum:2026:page:06:table:01:row:020:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {
+      "value": 7,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-013"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보불가능한학기제외",
+    "question": "휴학 전 2학기 장바구니가 『보험과위험관리』, 『자료구조』, 『인문사회계열을위한인공지능입문』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+    "gold": "자료구조를 제외한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:004:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering"
+    ],
+    "pages": [
+      2,
+      8,
+      17
+    ],
+    "signature": "세후보불가능한학기제외/pdf19:curriculum:2026:page:02:table:02:row:004:offering/pdf19:curriculum:2026:page:08:table:01:row:008:offering/pdf19:curriculum:2026:page:17:table:01:row:006:offering",
+    "answer": {
+      "choose": [
+        [
+          "자료구조",
+          "CDA0008"
+        ]
+      ],
+      "others": [
+        [
+          "보험과위험관리",
+          "GEA8593"
+        ],
+        [
+          "인문사회계열을위한인공지능입문",
+          "GEA8811"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-014"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "두영역취득후학점부족",
+    "question": "균형교양으로 처음 『생활속의화학소재』와 『도시속의문화예술과디자인』을 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+    "gold": "12−3−3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      6,
+      10,
+      16
+    ],
+    "signature": "두영역취득후학점부족/pdf19:curriculum:2026:page:06:table:01:row:004:offering/pdf19:curriculum:2026:page:10:table:01:row:013:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {
+      "value": 6,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-015"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/12",
+    "question": "인공지능과디지털사회와 딥러닝과자연어처리 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "확인 필요. 졸업 인정 총학점 133학점, 전공 합계 48학점. 최종 판정 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:005:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/12/pdf19:curriculum:2026:page:16:table:02:row:005:track/pdf19:curriculum:2026:page:17:table:01:row:022:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X013-12",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "48학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X013",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-016"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "두과목정확예산조합",
+    "question": "장바구니 후보 『한국어말하기1(중급)』, 『프랑스문화산책』, 『호신술』 중 딱 두 과목으로 정확히 6학점을 채워야 해요. 가능한 조합을 골라주세요.",
+    "gold": "프랑스문화산책와 한국어말하기1(중급) 합계 6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering"
+    ],
+    "pages": [
+      5,
+      6,
+      11
+    ],
+    "signature": "두과목정확예산조합/pdf19:curriculum:2026:page:05:table:01:row:009:offering/pdf19:curriculum:2026:page:06:table:01:row:020:offering/pdf19:curriculum:2026:page:11:table:01:row:011:offering",
+    "answer": {
+      "choose": [
+        [
+          "프랑스문화산책"
+        ],
+        [
+          "한국어말하기1(중급)"
+        ]
+      ],
+      "others": [
+        [
+          "호신술"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-017"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/6",
+    "question": "고급자료구조와 오픈소스소프트웨어 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "충족. 졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/6/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X007-6",
+    "answer": {
+      "audit_status": "충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "81학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X007",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-018"
+  },
+  {
+    "group": "졸업 총량 계획",
+    "operation": "실제두과목후졸업총량",
+    "question": "총 인정학점이 120이고 『유럽문학기행』과 『요가』 학점은 모두 새로 인정될 예정이에요. 둘 다 통과하면 130까지 몇 학점 더 필요해요?",
+    "gold": "120+3+1=124, 부족 6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:012:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      4,
+      5,
+      16
+    ],
+    "signature": "실제두과목후졸업총량/pdf19:curriculum:2026:page:04:table:01:row:012:offering/pdf19:curriculum:2026:page:05:table:01:row:008:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track/120",
+    "answer": {
+      "value": 6,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-019"
+  },
+  {
+    "group": "학점 조정",
+    "operation": "계획목표남은칸",
+    "question": "이번 목표는 12학점입니다. 『문학과인간』과 『케이팝댄스』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+    "gold": "12−3−1=8학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:009:offering"
+    ],
+    "pages": [
+      4,
+      12
+    ],
+    "signature": "계획목표남은칸/pdf19:curriculum:2026:page:04:table:01:row:003:offering/pdf19:curriculum:2026:page:12:table:01:row:009:offering/12",
+    "answer": {
+      "value": 8,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-020"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "같은학년두학기계획",
+    "question": "『운영체제』와 『컴퓨터구조』를 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+    "gold": "둘 다 3학년.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:02:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학년두학기계획/pdf19:curriculum:2026:page:15:table:02:row:005:cell:02:placement:0/pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:0",
+    "answer": {
+      "value": 3,
+      "unit": "학년"
+    },
+    "id": "J5-021"
+  },
+  {
+    "group": "수강 문의",
+    "operation": "공통학과한곳찾기",
+    "question": "『야구』와 『배드민턴』을 함께 문의하려고 합니다. 두 과목 표에 공통으로 적힌 관련학과는 어디인가요?",
+    "gold": "두 과목 모두 체육.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:007:offering"
+    ],
+    "pages": [
+      5
+    ],
+    "signature": "공통학과한곳찾기/pdf19:curriculum:2026:page:05:table:01:row:007:offering/pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+    "answer": {
+      "concepts": [
+        [
+          "체육"
+        ]
+      ]
+    },
+    "check_fields": [
+      "related_department"
+    ],
+    "id": "J5-022"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "세과목영역동치쌍",
+    "question": "『콘텐츠로보는서양예술문화사』, 『현대생활과보험』, 『야구』 중 같은 교양 영역으로 묶이는 두 수업 이름을 말해 주세요. 팀원과 영역별로 분류할 거예요.",
+    "gold": "야구와 콘텐츠로보는서양예술문화사는 인문예술.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:010:offering"
+    ],
+    "pages": [
+      4,
+      5,
+      8
+    ],
+    "signature": "세과목영역동치쌍/pdf19:curriculum:2026:page:04:table:01:row:019:offering/pdf19:curriculum:2026:page:05:table:01:row:017:offering/pdf19:curriculum:2026:page:08:table:01:row:010:offering",
+    "answer": {
+      "choose": [
+        [
+          "야구"
+        ],
+        [
+          "콘텐츠로보는서양예술문화사"
+        ]
+      ],
+      "others": [
+        [
+          "현대생활과보험"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-023"
+  },
+  {
+    "group": "학점 조정",
+    "operation": "계획목표남은칸",
+    "question": "이번 목표는 15학점입니다. 『국제관계와문화융합실습』과 『가루야놀자』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+    "gold": "15−3−3=9학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:018:offering"
+    ],
+    "pages": [
+      12
+    ],
+    "signature": "계획목표남은칸/pdf19:curriculum:2026:page:12:table:01:row:018:offering/pdf19:curriculum:2026:page:12:table:01:row:022:offering/15",
+    "answer": {
+      "value": 9,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-024"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "학점이다른항목찾기",
+    "question": "장학 신청서에 쓸 세 과목 『SF영화로배우는철학과미래사회:새로운삶의양식』, 『인공지능시대의파이썬프로그래밍』, 『테니스』 중 학점이 유일하게 다른 한 과목은 뭐예요?",
+    "gold": "테니스만 1학점, 나머지는 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:003:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:003:offering"
+    ],
+    "pages": [
+      2,
+      5,
+      6
+    ],
+    "signature": "학점이다른항목찾기/pdf19:curriculum:2026:page:02:table:02:row:003:offering/pdf19:curriculum:2026:page:05:table:01:row:003:offering/pdf19:curriculum:2026:page:06:table:01:row:019:offering",
+    "answer": {
+      "choose": [
+        [
+          "테니스",
+          "GEA6009"
+        ]
+      ],
+      "others": [
+        [
+          "SF영화로배우는철학과미래사회:새로운삶의양식",
+          "GEA8710"
+        ],
+        [
+          "인공지능시대의파이썬프로그래밍",
+          "GEA8810"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-025"
+  },
+  {
+    "group": "수업 시간 관리",
+    "operation": "서로다른시수부분합",
+    "question": "제 유급 실습 계획서에는 두 칸만 들어갑니다. 『통계학및연습1』 이론 시수와 『물리학실험1』 실기 시수, 이 두 칸만 더하면 몇 시수인가요?",
+    "gold": "3+2=5시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:025:offering"
+    ],
+    "pages": [
+      9
+    ],
+    "signature": "서로다른시수부분합/pdf19:curriculum:2026:page:09:table:01:row:003:offering/pdf19:curriculum:2026:page:09:table:01:row:025:offering",
+    "answer": {
+      "value": 5,
+      "unit": "시수"
+    },
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "id": "J5-026"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/8",
+    "question": "컴퓨터네트워크와 정보보안 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "확인 필요. 졸업 인정 총학점 12학점, 전공 합계 12학점. 최종 판정 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/8/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X009-8",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "12학점"
+        ],
+        [
+          "12학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X009",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-027"
+  },
+  {
+    "group": "수강 문의",
+    "operation": "공통학과한곳찾기",
+    "question": "『한자의미와지혜』와 『심화글쓰기』를 함께 문의하려고 합니다. 두 과목 표에 공통으로 적힌 관련학과는 어디인가요?",
+    "gold": "두 과목 모두 국어국문.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:023:offering"
+    ],
+    "pages": [
+      10,
+      11
+    ],
+    "signature": "공통학과한곳찾기/pdf19:curriculum:2026:page:10:table:01:row:022:offering/pdf19:curriculum:2026:page:11:table:01:row:023:offering",
+    "answer": {
+      "concepts": [
+        [
+          "국어국문"
+        ]
+      ]
+    },
+    "check_fields": [
+      "related_department"
+    ],
+    "id": "J5-028"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/2",
+    "question": "이산수학와 인공지능을위한기초수학 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/2/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:009:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X018-17",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X018",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-029"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "세과목영역동치쌍",
+    "question": "『재미있게이해하는글로벌핫이슈』, 『물리학2』, 『문명과수학』 중 같은 교양 영역으로 묶이는 두 수업 이름을 말해 주세요. 팀원과 영역별로 분류할 거예요.",
+    "gold": "문명과수학와 물리학2는 자연·과학·기술의이해.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:026:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:009:offering"
+    ],
+    "pages": [
+      7,
+      9,
+      10
+    ],
+    "signature": "세과목영역동치쌍/pdf19:curriculum:2026:page:07:table:01:row:009:offering/pdf19:curriculum:2026:page:09:table:01:row:026:offering/pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+    "answer": {
+      "choose": [
+        [
+          "문명과수학"
+        ],
+        [
+          "물리학2"
+        ]
+      ],
+      "others": [
+        [
+          "재미있게이해하는글로벌핫이슈"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-030"
+  },
+  {
+    "group": "재수강 계획",
+    "operation": "재수강제외신규학점",
+    "question": "이미 통과한 『웹프로그래밍』은 같은 학점으로 재수강해 기존 성적을 대체하고, 『경제학의이해』는 처음으로 통과할 예정입니다. 제 총 취득학점 순증가는 몇 학점인가요?",
+    "gold": "재수강 순증가 0, 처음 이수한 경제학의이해의 3학점만 증가.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:005:offering"
+    ],
+    "pages": [
+      8,
+      17
+    ],
+    "signature": "재수강제외신규학점/pdf19:curriculum:2026:page:08:table:01:row:005:offering/pdf19:curriculum:2026:page:17:table:01:row:002:offering",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "source": "조교 인터뷰 재수강 규정",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-031"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/14",
+    "question": "한국어문법1(초급)와 신입생역량디딤돌 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/14/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X015-14",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "81학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X015",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-032"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "같은영역유지선택",
+    "question": "제가 들은 『소프트웨어기초코딩』의 영역을 유지하려고 재수강 대신 다른 한 과목을 생각 중입니다. 『프로그래밍입문』, 『현대한국생활의이해Ⅰ』 중 같은 영역인 과목이 어느 쪽인가요? 공식 대체 여부는 묻지 않아요.",
+    "gold": "프로그래밍입문가 자연·과학·기술의이해로 같은 영역.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:014:offering"
+    ],
+    "pages": [
+      6,
+      9
+    ],
+    "signature": "같은영역유지선택/pdf19:curriculum:2026:page:06:table:01:row:014:offering/pdf19:curriculum:2026:page:09:table:01:row:013:offering/pdf19:curriculum:2026:page:09:table:01:row:014:offering",
+    "answer": {
+      "choose": [
+        [
+          "프로그래밍입문",
+          "GEA8562"
+        ]
+      ],
+      "others": [
+        [
+          "현대한국생활의이해Ⅰ",
+          "GEA8819"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-033"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "같은영역유지선택",
+    "question": "제가 들은 『뉴스포츠』의 영역을 유지하려고 재수강 대신 다른 한 과목을 생각 중입니다. 『중국의어제와오늘』, 『호신술』 중 같은 영역인 과목이 어느 쪽인가요? 공식 대체 여부는 묻지 않아요.",
+    "gold": "호신술가 인문예술로 같은 영역.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:015:offering"
+    ],
+    "pages": [
+      5,
+      7
+    ],
+    "signature": "같은영역유지선택/pdf19:curriculum:2026:page:05:table:01:row:009:offering/pdf19:curriculum:2026:page:05:table:01:row:016:offering/pdf19:curriculum:2026:page:07:table:01:row:015:offering",
+    "answer": {
+      "choose": [
+        [
+          "호신술",
+          "GEA8804"
+        ]
+      ],
+      "others": [
+        [
+          "중국의어제와오늘",
+          "GEA2008"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-034"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/5",
+    "question": "시스템프로그래밍와 자기주도융합탐구 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 135학점, 공식 졸업잔여 15학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/5/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:022:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X006-5",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "135학점"
+        ],
+        [
+          "15학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X006",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-035"
+  },
+  {
+    "group": "재수강 계획",
+    "operation": "재수강제외신규학점",
+    "question": "이미 통과한 『축구』는 같은 학점으로 재수강해 기존 성적을 대체하고, 『논리설계』는 처음으로 통과할 예정입니다. 제 총 취득학점 순증가는 몇 학점인가요?",
+    "gold": "재수강 순증가 0, 처음 이수한 논리설계의 3학점만 증가.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:007:offering"
+    ],
+    "pages": [
+      5,
+      17
+    ],
+    "signature": "재수강제외신규학점/pdf19:curriculum:2026:page:05:table:01:row:010:offering/pdf19:curriculum:2026:page:17:table:01:row:007:offering",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "source": "조교 인터뷰 재수강 규정",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-036"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보동시수강두과목",
+    "question": "1학기에 교환을 와요. 『기초스페인어』, 『디지털시대의미디어와개인』, 『통계적사고』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+    "gold": "디지털시대의미디어와개인와 기초스페인어.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:009:offering"
+    ],
+    "pages": [
+      3,
+      9,
+      10
+    ],
+    "signature": "세후보동시수강두과목/pdf19:curriculum:2026:page:03:table:01:row:003:offering/pdf19:curriculum:2026:page:09:table:01:row:009:offering/pdf19:curriculum:2026:page:10:table:01:row:018:offering",
+    "answer": {
+      "choose": [
+        [
+          "디지털시대의미디어와개인",
+          "GEA8660"
+        ],
+        [
+          "기초스페인어",
+          "GEA8543"
+        ]
+      ],
+      "others": [
+        [
+          "통계적사고",
+          "GEA8596"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-037"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "동학점대안영역선택",
+    "question": "『법학개론』 대신 같은 학점 과목을 찾는데, 『컴퓨터언어응용』으로 바꾸면 원래의 사회와문화 영역은 유지되나요? 바뀌는 영역도 말해 주세요.",
+    "gold": "유지되지 않는다. 새 영역은 자연·과학·기술의이해.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:015:offering"
+    ],
+    "pages": [
+      6,
+      9
+    ],
+    "signature": "동학점대안영역선택/pdf19:curriculum:2026:page:06:table:01:row:023:offering/pdf19:curriculum:2026:page:09:table:01:row:015:offering",
+    "answer": {
+      "concepts": [
+        [
+          "자연·과학·기술의이해"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-038"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "동학점대안영역선택",
+    "question": "『한국사의이해』 대신 같은 학점 과목을 찾는데, 『시사영어연습』으로 바꾸면 원래의 인문예술 영역은 유지되나요? 바뀌는 영역도 말해 주세요.",
+    "gold": "유지되지 않는다. 새 영역은 언어의세계.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:024:offering"
+    ],
+    "pages": [
+      4,
+      10
+    ],
+    "signature": "동학점대안영역선택/pdf19:curriculum:2026:page:04:table:01:row:016:offering/pdf19:curriculum:2026:page:10:table:01:row:024:offering",
+    "answer": {
+      "concepts": [
+        [
+          "언어의세계"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-039"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "인턴학기충돌",
+    "question": "로드맵의 3학년 봄과 가을 중 가을에 인턴을 갈 예정이에요. 『소프트웨어공학』과 『영상처리』 중 로드맵상 인턴 학기와 겹치는 쪽은요?",
+    "gold": "영상처리가 3학년 2학기에 배치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:2"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "인턴학기충돌/pdf19:curriculum:2026:page:15:table:02:row:005:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:2",
+    "answer": {
+      "choose": [
+        [
+          "영상처리"
+        ]
+      ],
+      "others": [
+        [
+          "소프트웨어공학"
+        ]
+      ]
+    },
+    "id": "J5-040"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "동학점대안영역선택",
+    "question": "『인공지능데이터활용기초』 대신 같은 학점 과목을 찾는데, 『통계학』으로 바꾸면 원래의 AI융합기초 영역은 유지되나요? 바뀌는 영역도 말해 주세요.",
+    "gold": "유지되지 않는다. 새 영역은 자연·과학·기술의이해.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:006:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:005:offering"
+    ],
+    "pages": [
+      2,
+      9
+    ],
+    "signature": "동학점대안영역선택/pdf19:curriculum:2026:page:02:table:02:row:006:offering/pdf19:curriculum:2026:page:09:table:01:row:005:offering",
+    "answer": {
+      "concepts": [
+        [
+          "자연·과학·기술의이해"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-041"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "같은학년두학기계획",
+    "question": "『모바일프로그래밍』과 『객체지향프로그래밍』을 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+    "gold": "둘 다 2학년.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:004:cell:05:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학년두학기계획/pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:004:cell:05:placement:0",
+    "answer": {
+      "value": 2,
+      "unit": "학년"
+    },
+    "id": "J5-042"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/1",
+    "question": "GAST공학전공탐색Ⅱ와 초급영어읽기 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 130학점, 전공 합계 78학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/1/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X017-16",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "130학점"
+        ],
+        [
+          "78학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X017",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-043"
+  },
+  {
+    "group": "수강 문의",
+    "operation": "공통학과한곳찾기",
+    "question": "『풋살』과 『야구』를 함께 문의하려고 합니다. 두 과목 표에 공통으로 적힌 관련학과는 어디인가요?",
+    "gold": "두 과목 모두 체육.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering"
+    ],
+    "pages": [
+      5
+    ],
+    "signature": "공통학과한곳찾기/pdf19:curriculum:2026:page:05:table:01:row:006:offering/pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+    "answer": {
+      "concepts": [
+        [
+          "체육"
+        ]
+      ]
+    },
+    "check_fields": [
+      "related_department"
+    ],
+    "id": "J5-044"
+  },
+  {
+    "group": "역량 포트폴리오",
+    "operation": "대체후역량이동",
+    "question": "『한국어글쓰기2(중급)』에서 『현대생활과세금』으로 바꾸면 신청서의 핵심역량 칸을 무엇에서 무엇으로 고치면 되나요?",
+    "gold": "의사소통에서 실용적융복합로 변경.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:005:offering"
+    ],
+    "pages": [
+      11,
+      12
+    ],
+    "signature": "대체후역량이동/pdf19:curriculum:2026:page:11:table:01:row:010:offering/pdf19:curriculum:2026:page:12:table:01:row:005:offering",
+    "answer": {
+      "concepts": [
+        [
+          "의사소통"
+        ],
+        [
+          "실용적융복합"
+        ]
+      ]
+    },
+    "check_fields": [
+      "competency"
+    ],
+    "id": "J5-045"
+  },
+  {
+    "group": "수강 문의",
+    "operation": "공통학과한곳찾기",
+    "question": "『한국어듣기와읽기Ⅰ』와 『글로벌리더십과문화이해Ⅰ』를 함께 문의하려고 합니다. 두 과목 표에 공통으로 적힌 관련학과는 어디인가요?",
+    "gold": "두 과목 모두 글로벌 자율전공학부.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:025:offering"
+    ],
+    "pages": [
+      8,
+      11
+    ],
+    "signature": "공통학과한곳찾기/pdf19:curriculum:2026:page:08:table:01:row:025:offering/pdf19:curriculum:2026:page:11:table:01:row:019:offering",
+    "answer": {
+      "concepts": [
+        [
+          "글로벌 자율전공학부"
+        ]
+      ]
+    },
+    "check_fields": [
+      "related_department"
+    ],
+    "id": "J5-046"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "같은영역유지선택",
+    "question": "제가 들은 『저출산·고령사회와노인장기요양보장론』의 영역을 유지하려고 재수강 대신 다른 한 과목을 생각 중입니다. 『동아시아역사와문화』, 『젠더이슈로보는사회』 중 같은 영역인 과목이 어느 쪽인가요? 공식 대체 여부는 묻지 않아요.",
+    "gold": "젠더이슈로보는사회가 사회와문화로 같은 영역.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering"
+    ],
+    "pages": [
+      4,
+      7
+    ],
+    "signature": "같은영역유지선택/pdf19:curriculum:2026:page:04:table:01:row:020:offering/pdf19:curriculum:2026:page:07:table:01:row:006:offering/pdf19:curriculum:2026:page:07:table:01:row:020:offering",
+    "answer": {
+      "choose": [
+        [
+          "젠더이슈로보는사회",
+          "GEA8557"
+        ]
+      ],
+      "others": [
+        [
+          "동아시아역사와문화",
+          "GEA8637"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-047"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보불가능한학기제외",
+    "question": "휴학 전 1학기 장바구니가 『한국어말하기1(중급)』, 『보험과위험관리』, 『현대사회와마음건강』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+    "gold": "보험과위험관리를 제외한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:008:offering"
+    ],
+    "pages": [
+      6,
+      8,
+      11
+    ],
+    "signature": "세후보불가능한학기제외/pdf19:curriculum:2026:page:06:table:01:row:011:offering/pdf19:curriculum:2026:page:08:table:01:row:008:offering/pdf19:curriculum:2026:page:11:table:01:row:011:offering",
+    "answer": {
+      "choose": [
+        [
+          "보험과위험관리",
+          "GEA8593"
+        ]
+      ],
+      "others": [
+        [
+          "현대사회와마음건강",
+          "GEA8692"
+        ],
+        [
+          "한국어말하기1(중급)",
+          "GEA7571"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-048"
+  },
+  {
+    "group": "재수강 계획",
+    "operation": "재수강제외신규학점",
+    "question": "이미 통과한 『딥러닝과자연어처리』는 같은 학점으로 재수강해 기존 성적을 대체하고, 『GAST이학전공탐색Ⅰ』은 처음으로 통과할 예정입니다. 제 총 취득학점 순증가는 몇 학점인가요?",
+    "gold": "재수강 순증가 0, 처음 이수한 GAST이학전공탐색Ⅰ의 3학점만 증가.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:015:offering"
+    ],
+    "pages": [
+      13,
+      18
+    ],
+    "signature": "재수강제외신규학점/pdf19:curriculum:2026:page:13:table:01:row:015:offering/pdf19:curriculum:2026:page:18:table:01:row:011:offering",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "source": "조교 인터뷰 재수강 규정",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-049"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보불가능한학기제외",
+    "question": "휴학 전 1학기 장바구니가 『한국의문화유산』, 『보험과위험관리』, 『경영계열전공탐색』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+    "gold": "보험과위험관리를 제외한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:008:offering"
+    ],
+    "pages": [
+      4,
+      8,
+      13
+    ],
+    "signature": "세후보불가능한학기제외/pdf19:curriculum:2026:page:04:table:01:row:015:offering/pdf19:curriculum:2026:page:08:table:01:row:008:offering/pdf19:curriculum:2026:page:13:table:01:row:011:offering",
+    "answer": {
+      "choose": [
+        [
+          "보험과위험관리",
+          "GEA8593"
+        ]
+      ],
+      "others": [
+        [
+          "한국의문화유산",
+          "GEA7322"
+        ],
+        [
+          "경영계열전공탐색",
+          "GEA8684"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-050"
+  },
+  {
+    "group": "졸업 총량 계획",
+    "operation": "실제두과목후졸업총량",
+    "question": "총 인정학점이 122이고 『사물인터넷』과 『기초아랍어』 학점은 모두 새로 인정될 예정이에요. 둘 다 통과하면 130까지 몇 학점 더 필요해요?",
+    "gold": "122+3+2=127, 부족 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      10,
+      16,
+      18
+    ],
+    "signature": "실제두과목후졸업총량/pdf19:curriculum:2026:page:10:table:01:row:021:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:18:table:01:row:009:offering/122",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-051"
+  },
+  {
+    "group": "역량 포트폴리오",
+    "operation": "대체후역량이동",
+    "question": "『한국어회화1(초급)』에서 『컴퓨터언어응용』으로 바꾸면 신청서의 핵심역량 칸을 무엇에서 무엇으로 고치면 되나요?",
+    "gold": "의사소통에서 창의적사고로 변경.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:015:offering"
+    ],
+    "pages": [
+      9,
+      11
+    ],
+    "signature": "대체후역량이동/pdf19:curriculum:2026:page:09:table:01:row:015:offering/pdf19:curriculum:2026:page:11:table:01:row:015:offering",
+    "answer": {
+      "concepts": [
+        [
+          "의사소통"
+        ],
+        [
+          "창의적사고"
+        ]
+      ]
+    },
+    "check_fields": [
+      "competency"
+    ],
+    "id": "J5-052"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보동시수강두과목",
+    "question": "1학기에 교환을 와요. 『대학미적분학2』, 『공학과기술경영』, 『옷으로보는한국사회와문화』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+    "gold": "옷으로보는한국사회와문화와 공학과기술경영.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:021:offering"
+    ],
+    "pages": [
+      5,
+      9,
+      12
+    ],
+    "signature": "세후보동시수강두과목/pdf19:curriculum:2026:page:05:table:01:row:025:offering/pdf19:curriculum:2026:page:09:table:01:row:021:offering/pdf19:curriculum:2026:page:12:table:01:row:013:offering",
+    "answer": {
+      "choose": [
+        [
+          "옷으로보는한국사회와문화",
+          "GEA8641"
+        ],
+        [
+          "공학과기술경영",
+          "GEA8602"
+        ]
+      ],
+      "others": [
+        [
+          "대학미적분학2",
+          "GEA8640"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-053"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보불가능한학기제외",
+    "question": "휴학 전 2학기 장바구니가 『배구』, 『현대사회와회계』, 『운영체제』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+    "gold": "배구를 제외한다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:011:offering"
+    ],
+    "pages": [
+      5,
+      8,
+      17
+    ],
+    "signature": "세후보불가능한학기제외/pdf19:curriculum:2026:page:05:table:01:row:011:offering/pdf19:curriculum:2026:page:08:table:01:row:015:offering/pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+    "answer": {
+      "choose": [
+        [
+          "배구",
+          "GEA8645"
+        ]
+      ],
+      "others": [
+        [
+          "운영체제",
+          "CDA0017"
+        ],
+        [
+          "현대사회와회계",
+          "GEA3043"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-054"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/0",
+    "question": "웹프로그래밍와 컴파일러 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "충족. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/0/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X016-15",
+    "answer": {
+      "audit_status": "충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X016",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-055"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "학점이다른항목찾기",
+    "question": "장학 신청서에 쓸 세 과목 『GAST공학전공탐색Ⅰ』, 『도전과창조』, 『일반화학』 중 학점이 유일하게 다른 한 과목은 뭐예요?",
+    "gold": "도전과창조만 2학점, 나머지는 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:009:offering"
+    ],
+    "pages": [
+      6,
+      10,
+      13
+    ],
+    "signature": "학점이다른항목찾기/pdf19:curriculum:2026:page:06:table:01:row:009:offering/pdf19:curriculum:2026:page:10:table:01:row:015:offering/pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+    "answer": {
+      "choose": [
+        [
+          "도전과창조",
+          "GEA8002"
+        ]
+      ],
+      "others": [
+        [
+          "GAST공학전공탐색Ⅰ",
+          "GEA8697"
+        ],
+        [
+          "일반화학",
+          "GEA8670"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-056"
+  },
+  {
+    "group": "학점 조정",
+    "operation": "계획목표남은칸",
+    "question": "이번 목표는 18학점입니다. 『기업가정신』과 『컴퓨터활용과학통계학』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+    "gold": "18−3−2=13학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:012:offering"
+    ],
+    "pages": [
+      8,
+      10
+    ],
+    "signature": "계획목표남은칸/pdf19:curriculum:2026:page:08:table:01:row:019:offering/pdf19:curriculum:2026:page:10:table:01:row:012:offering/18",
+    "answer": {
+      "value": 13,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-057"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "두영역취득후학점부족",
+    "question": "균형교양으로 처음 『생활속의화학소재』와 『동아시아역사와문화』를 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+    "gold": "12−3−3=6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      4,
+      10,
+      16
+    ],
+    "signature": "두영역취득후학점부족/pdf19:curriculum:2026:page:04:table:01:row:020:offering/pdf19:curriculum:2026:page:10:table:01:row:013:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {
+      "value": 6,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-058"
+  },
+  {
+    "group": "수강 문의",
+    "operation": "공통학과한곳찾기",
+    "question": "『테니스』와 『야구』를 함께 문의하려고 합니다. 두 과목 표에 공통으로 적힌 관련학과는 어디인가요?",
+    "gold": "두 과목 모두 체육.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering"
+    ],
+    "pages": [
+      5
+    ],
+    "signature": "공통학과한곳찾기/pdf19:curriculum:2026:page:05:table:01:row:003:offering/pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+    "answer": {
+      "concepts": [
+        [
+          "체육"
+        ]
+      ]
+    },
+    "check_fields": [
+      "related_department"
+    ],
+    "id": "J5-059"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/2",
+    "question": "컴퓨터네트워크와 피지컬AI입문 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/2/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:016:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X003-2",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "81학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X003",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-060"
+  },
+  {
+    "group": "수업 시간 관리",
+    "operation": "서로다른시수부분합",
+    "question": "제 유급 실습 계획서에는 두 칸만 들어갑니다. 『증권투자의기초』 이론 시수와 『농구』 실기 시수, 이 두 칸만 더하면 몇 시수인가요?",
+    "gold": "3+2=5시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:015:offering"
+    ],
+    "pages": [
+      5,
+      8
+    ],
+    "signature": "서로다른시수부분합/pdf19:curriculum:2026:page:05:table:01:row:015:offering/pdf19:curriculum:2026:page:08:table:01:row:013:offering",
+    "answer": {
+      "value": 5,
+      "unit": "시수"
+    },
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "id": "J5-061"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보동시수강두과목",
+    "question": "1학기에 교환을 와요. 『패션과테크놀로지』, 『중국어기초회화』, 『고급자료구조』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+    "gold": "중국어기초회화와 패션과테크놀로지.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:009:offering"
+    ],
+    "pages": [
+      3,
+      11,
+      17
+    ],
+    "signature": "세후보동시수강두과목/pdf19:curriculum:2026:page:03:table:01:row:015:offering/pdf19:curriculum:2026:page:11:table:01:row:006:offering/pdf19:curriculum:2026:page:17:table:01:row:009:offering",
+    "answer": {
+      "choose": [
+        [
+          "중국어기초회화",
+          "GEA8535"
+        ],
+        [
+          "패션과테크놀로지",
+          "GEA8806"
+        ]
+      ],
+      "others": [
+        [
+          "고급자료구조",
+          "CDA0143"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-062"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/9",
+    "question": "한국어글쓰기1(중급)와 논리설계 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "확인 필요. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 확인 필요.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/9/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:017:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X010-9",
+    "answer": {
+      "audit_status": "확인 필요",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X010",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-063"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/11",
+    "question": "컴퓨터그래픽스와 디자인의이해 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/11/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:017:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X012-11",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X012",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-064"
+  },
+  {
+    "group": "재수강 계획",
+    "operation": "재수강제외신규학점",
+    "question": "이미 통과한 『경영경제학』은 같은 학점으로 재수강해 기존 성적을 대체하고, 『과학기술사』는 처음으로 통과할 예정입니다. 제 총 취득학점 순증가는 몇 학점인가요?",
+    "gold": "재수강 순증가 0, 처음 이수한 과학기술사의 3학점만 증가.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:016:offering"
+    ],
+    "pages": [
+      8,
+      10
+    ],
+    "signature": "재수강제외신규학점/pdf19:curriculum:2026:page:08:table:01:row:014:offering/pdf19:curriculum:2026:page:10:table:01:row:016:offering",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "source": "조교 인터뷰 재수강 규정",
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-065"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "세과목영역동치쌍",
+    "question": "『영양과건강』, 『데이터과학과인공지능입문코딩』, 『디지털혁신과일상의공간환경디자인』 중 같은 교양 영역으로 묶이는 두 수업 이름을 말해 주세요. 팀원과 영역별로 분류할 거예요.",
+    "gold": "디지털혁신과일상의공간환경디자인와 데이터과학과인공지능입문코딩는 디지털커뮤니케이션.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:008:offering"
+    ],
+    "pages": [
+      3,
+      9
+    ],
+    "signature": "세과목영역동치쌍/pdf19:curriculum:2026:page:03:table:01:row:007:offering/pdf19:curriculum:2026:page:03:table:01:row:011:offering/pdf19:curriculum:2026:page:09:table:01:row:008:offering",
+    "answer": {
+      "choose": [
+        [
+          "디지털혁신과일상의공간환경디자인"
+        ],
+        [
+          "데이터과학과인공지능입문코딩"
+        ]
+      ],
+      "others": [
+        [
+          "영양과건강"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-066"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/13",
+    "question": "소프트웨어설계와 알고리즘 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/13/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X014-13",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X014",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-067"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/4",
+    "question": "데이타통신와 인공지능데이터활용기초 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 127학점, 전공 합계 78학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/4/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:016:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X005-4",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "127학점"
+        ],
+        [
+          "78학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X005",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-068"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "두과목정확예산조합",
+    "question": "장바구니 후보 『현대노동법의이해』, 『창업아이디어발굴』, 『대학영어Ⅰ』 중 딱 두 과목으로 정확히 4학점을 채워야 해요. 가능한 조합을 골라주세요.",
+    "gold": "대학영어Ⅰ와 창업아이디어발굴 합계 4학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:012:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:002:offering"
+    ],
+    "pages": [
+      2,
+      8,
+      13
+    ],
+    "signature": "두과목정확예산조합/pdf19:curriculum:2026:page:02:table:02:row:012:offering/pdf19:curriculum:2026:page:08:table:01:row:018:offering/pdf19:curriculum:2026:page:13:table:01:row:002:offering",
+    "answer": {
+      "choose": [
+        [
+          "대학영어Ⅰ"
+        ],
+        [
+          "창업아이디어발굴"
+        ]
+      ],
+      "others": [
+        [
+          "현대노동법의이해"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-069"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "인턴학기충돌",
+    "question": "로드맵의 4학년 봄과 가을 중 가을에 인턴을 갈 예정이에요. 『산학캡스톤디자인2』와 『정보보안』 중 로드맵상 인턴 학기와 겹치는 쪽은요?",
+    "gold": "정보보안가 4학년 2학기에 배치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "인턴학기충돌/pdf19:curriculum:2026:page:15:table:02:row:007:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:0",
+    "answer": {
+      "choose": [
+        [
+          "정보보안"
+        ]
+      ],
+      "others": [
+        [
+          "산학캡스톤디자인2"
+        ]
+      ]
+    },
+    "id": "J5-070"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "두영역취득후학점부족",
+    "question": "균형교양으로 처음 『생성형AI기초』와 『지구촌시대의성공과행복의철학』을 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+    "gold": "12−1−3=8학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      3,
+      5,
+      16
+    ],
+    "signature": "두영역취득후학점부족/pdf19:curriculum:2026:page:03:table:01:row:022:offering/pdf19:curriculum:2026:page:05:table:01:row:002:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track",
+    "answer": {
+      "value": 8,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-071"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "같은학년두학기계획",
+    "question": "『정보보안』과 『컴파일러』를 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+    "gold": "둘 다 4학년.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:02:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학년두학기계획/pdf19:curriculum:2026:page:15:table:02:row:007:cell:02:placement:0/pdf19:curriculum:2026:page:15:table:02:row:008:cell:02:placement:0",
+    "answer": {
+      "value": 4,
+      "unit": "학년"
+    },
+    "id": "J5-072"
+  },
+  {
+    "group": "수업 시간 관리",
+    "operation": "서로다른시수부분합",
+    "question": "제 유급 실습 계획서에는 두 칸만 들어갑니다. 『철학의문제와이론들』 이론 시수와 『농구』 실기 시수, 이 두 칸만 더하면 몇 시수인가요?",
+    "gold": "3+2=5시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:015:offering"
+    ],
+    "pages": [
+      4,
+      5
+    ],
+    "signature": "서로다른시수부분합/pdf19:curriculum:2026:page:04:table:01:row:025:offering/pdf19:curriculum:2026:page:05:table:01:row:015:offering",
+    "answer": {
+      "value": 5,
+      "unit": "시수"
+    },
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "id": "J5-073"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/3",
+    "question": "이산수학와 사림아너스디딤돌 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/3/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:017:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X004-3",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X004",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-074"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/4",
+    "question": "심층상담와 임베디드시스템 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 127학점, 공식 졸업잔여 15학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/4/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X020-19",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "127학점"
+        ],
+        [
+          "15학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X020",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-075"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/3",
+    "question": "컴퓨터네트워크와 한국어기초말하기와문법Ⅱ 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/3/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:016:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X019-18",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "81학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X019",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-076"
+  },
+  {
+    "group": "수업 시간 관리",
+    "operation": "서로다른시수부분합",
+    "question": "제 유급 실습 계획서에는 두 칸만 들어갑니다. 『인간과교육』 이론 시수와 『탁구』 실기 시수, 이 두 칸만 더하면 몇 시수인가요?",
+    "gold": "3+2=5시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:004:offering"
+    ],
+    "pages": [
+      5,
+      6
+    ],
+    "signature": "서로다른시수부분합/pdf19:curriculum:2026:page:05:table:01:row:004:offering/pdf19:curriculum:2026:page:06:table:01:row:021:offering",
+    "answer": {
+      "value": 5,
+      "unit": "시수"
+    },
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "id": "J5-077"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보동시수강두과목",
+    "question": "2학기에 교환을 와요. 『대학영어Ⅰ』, 『대학미적분학2』, 『융합글로벌리더십』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+    "gold": "대학영어Ⅰ와 대학미적분학2.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:012:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:021:offering"
+    ],
+    "pages": [
+      2,
+      8,
+      9
+    ],
+    "signature": "세후보동시수강두과목/pdf19:curriculum:2026:page:02:table:02:row:012:offering/pdf19:curriculum:2026:page:08:table:01:row:021:offering/pdf19:curriculum:2026:page:09:table:01:row:021:offering",
+    "answer": {
+      "choose": [
+        [
+          "대학영어Ⅰ",
+          "GEA8704"
+        ],
+        [
+          "대학미적분학2",
+          "GEA8640"
+        ]
+      ],
+      "others": [
+        [
+          "융합글로벌리더십",
+          "GEA8573"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-078"
+  },
+  {
+    "group": "졸업 총량 계획",
+    "operation": "실제두과목후졸업총량",
+    "question": "총 인정학점이 122이고 『공간의이해』와 『NH와함께하는협동조합론』 학점은 모두 새로 인정될 예정이에요. 둘 다 통과하면 130까지 몇 학점 더 필요해요?",
+    "gold": "122+3+2=127, 부족 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:027:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      8,
+      12,
+      16
+    ],
+    "signature": "실제두과목후졸업총량/pdf19:curriculum:2026:page:08:table:01:row:027:offering/pdf19:curriculum:2026:page:12:table:01:row:011:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track/122",
+    "answer": {
+      "value": 3,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-079"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "두과목정확예산조합",
+    "question": "장바구니 후보 『통계학』, 『스키』, 『야구』 중 딱 두 과목으로 정확히 2학점을 채워야 해요. 가능한 조합을 골라주세요.",
+    "gold": "스키와 야구 합계 2학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:005:offering"
+    ],
+    "pages": [
+      5,
+      9
+    ],
+    "signature": "두과목정확예산조합/pdf19:curriculum:2026:page:05:table:01:row:005:offering/pdf19:curriculum:2026:page:05:table:01:row:017:offering/pdf19:curriculum:2026:page:09:table:01:row:005:offering",
+    "answer": {
+      "choose": [
+        [
+          "스키"
+        ],
+        [
+          "야구"
+        ]
+      ],
+      "others": [
+        [
+          "통계학"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-080"
+  },
+  {
+    "group": "학점 조정",
+    "operation": "계획목표남은칸",
+    "question": "이번 목표는 15학점입니다. 『지방자치의이해』와 『도시속의문화예술과디자인』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+    "gold": "15−3−3=9학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:004:offering"
+    ],
+    "pages": [
+      6,
+      7
+    ],
+    "signature": "계획목표남은칸/pdf19:curriculum:2026:page:06:table:01:row:004:offering/pdf19:curriculum:2026:page:07:table:01:row:003:offering/15",
+    "answer": {
+      "value": 9,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-081"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "학점이다른항목찾기",
+    "question": "장학 신청서에 쓸 세 과목 『경영학의이해』, 『기초아랍어』, 『환경생태학의이해』 중 학점이 유일하게 다른 한 과목은 뭐예요?",
+    "gold": "기초아랍어만 2학점, 나머지는 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:12:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:021:offering"
+    ],
+    "pages": [
+      10,
+      12
+    ],
+    "signature": "학점이다른항목찾기/pdf19:curriculum:2026:page:10:table:01:row:007:offering/pdf19:curriculum:2026:page:10:table:01:row:021:offering/pdf19:curriculum:2026:page:12:table:01:row:006:offering",
+    "answer": {
+      "choose": [
+        [
+          "기초아랍어",
+          "GEA8561"
+        ]
+      ],
+      "others": [
+        [
+          "환경생태학의이해",
+          "GEA4020"
+        ],
+        [
+          "경영학의이해",
+          "GEA3066"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-082"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "같은학년두학기계획",
+    "question": "『딥러닝과자연어처리』와 『클라우드컴퓨팅』을 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+    "gold": "둘 다 4학년.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:1",
+      "pdf19:curriculum:2026:page:15:table:02:row:008:cell:03:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학년두학기계획/pdf19:curriculum:2026:page:15:table:02:row:007:cell:05:placement:1/pdf19:curriculum:2026:page:15:table:02:row:008:cell:03:placement:1",
+    "answer": {
+      "value": 4,
+      "unit": "학년"
+    },
+    "id": "J5-083"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "학점이다른항목찾기",
+    "question": "장학 신청서에 쓸 세 과목 『통합창원시도시인문학의이해』, 『교류분석:AI시대내마음의열쇠찾기』, 『컴퓨터활용과학통계학』 중 학점이 유일하게 다른 한 과목은 뭐예요?",
+    "gold": "컴퓨터활용과학통계학만 2학점, 나머지는 3학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:012:offering"
+    ],
+    "pages": [
+      6,
+      10
+    ],
+    "signature": "학점이다른항목찾기/pdf19:curriculum:2026:page:06:table:01:row:003:offering/pdf19:curriculum:2026:page:06:table:01:row:008:offering/pdf19:curriculum:2026:page:10:table:01:row:012:offering",
+    "answer": {
+      "choose": [
+        [
+          "컴퓨터활용과학통계학",
+          "GEA8605"
+        ]
+      ],
+      "others": [
+        [
+          "통합창원시도시인문학의이해",
+          "GEA7503"
+        ],
+        [
+          "교류분석:AI시대내마음의열쇠찾기",
+          "GEA8675"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-084"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/1",
+    "question": "대학생활의설계(CDP-C)와 빅데이터 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 130학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/1/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/pdf19:curriculum:2026:page:18:table:01:row:013:offering/J5-X002-1",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "130학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X002",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-085"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "인턴학기충돌",
+    "question": "로드맵의 3학년 봄과 가을 중 가을에 인턴을 갈 예정이에요. 『컴퓨터구조』와 『데이터마이닝』 중 로드맵상 인턴 학기와 겹치는 쪽은요?",
+    "gold": "데이터마이닝가 3학년 2학기에 배치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:02:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "인턴학기충돌/pdf19:curriculum:2026:page:15:table:02:row:005:cell:02:placement:0/pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1",
+    "answer": {
+      "choose": [
+        [
+          "데이터마이닝"
+        ]
+      ],
+      "others": [
+        [
+          "컴퓨터구조"
+        ]
+      ]
+    },
+    "id": "J5-086"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "같은학년두학기계획",
+    "question": "『고급자료구조』와 『객체지향프로그래밍』을 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+    "gold": "둘 다 2학년.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:0",
+      "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:0"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "같은학년두학기계획/pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:0/pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:0",
+    "answer": {
+      "value": 2,
+      "unit": "학년"
+    },
+    "id": "J5-087"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "두과목정확예산조합",
+    "question": "장바구니 후보 『융합글로벌리더십』, 『기계학습기초』, 『문명과수학』 중 딱 두 과목으로 정확히 6학점을 채워야 해요. 가능한 조합을 골라주세요.",
+    "gold": "융합글로벌리더십와 문명과수학 합계 6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:021:offering"
+    ],
+    "pages": [
+      3,
+      8,
+      10
+    ],
+    "signature": "두과목정확예산조합/pdf19:curriculum:2026:page:03:table:01:row:021:offering/pdf19:curriculum:2026:page:08:table:01:row:021:offering/pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+    "answer": {
+      "choose": [
+        [
+          "융합글로벌리더십"
+        ],
+        [
+          "문명과수학"
+        ]
+      ],
+      "others": [
+        [
+          "기계학습기초"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-088"
+  },
+  {
+    "group": "수업 시간 관리",
+    "operation": "서로다른시수부분합",
+    "question": "제 유급 실습 계획서에는 두 칸만 들어갑니다. 『GAST공학전공탐색Ⅰ』 이론 시수와 『배드민턴』 실기 시수, 이 두 칸만 더하면 몇 시수인가요?",
+    "gold": "3+2=5시수.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:007:offering"
+    ],
+    "pages": [
+      5,
+      13
+    ],
+    "signature": "서로다른시수부분합/pdf19:curriculum:2026:page:05:table:01:row:007:offering/pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+    "answer": {
+      "value": 5,
+      "unit": "시수"
+    },
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "id": "J5-089"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/0",
+    "question": "산학캡스톤디자인2와 일반화학 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 전공 합계 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "충족. 졸업 인정 총학점 133학점, 전공 합계 81학점. 최종 판정 충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/0/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:018:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X001-0",
+    "answer": {
+      "audit_status": "충족",
+      "concepts": [
+        [
+          "133학점"
+        ],
+        [
+          "81학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X001",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-090"
+  },
+  {
+    "group": "졸업 총량 계획",
+    "operation": "실제두과목후졸업총량",
+    "question": "총 인정학점이 123이고 『데이타베이스개론』과 『기계학습기초』 학점은 모두 새로 인정될 예정이에요. 둘 다 통과하면 130까지 몇 학점 더 필요해요?",
+    "gold": "123+3+2=128, 부족 2학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "pages": [
+      3,
+      16,
+      17
+    ],
+    "signature": "실제두과목후졸업총량/pdf19:curriculum:2026:page:03:table:01:row:021:offering/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:019:offering/123",
+    "answer": {
+      "value": 2,
+      "unit": "학점"
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-091"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "동학점대안영역선택",
+    "question": "『언어와사유』 대신 같은 학점 과목을 찾는데, 『문명과수학』으로 바꾸면 원래의 사회와문화 영역은 유지되나요? 바뀌는 영역도 말해 주세요.",
+    "gold": "유지되지 않는다. 새 영역은 자연·과학·기술의이해.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:014:offering"
+    ],
+    "pages": [
+      7,
+      10
+    ],
+    "signature": "동학점대안영역선택/pdf19:curriculum:2026:page:07:table:01:row:017:offering/pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+    "answer": {
+      "concepts": [
+        [
+          "자연·과학·기술의이해"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits",
+      "area"
+    ],
+    "id": "J5-092"
+  },
+  {
+    "group": "진로 일정",
+    "operation": "인턴학기충돌",
+    "question": "로드맵의 3학년 봄과 가을 중 가을에 인턴을 갈 예정이에요. 『빅데이터』와 『데이터마이닝』 중 로드맵상 인턴 학기와 겹치는 쪽은요?",
+    "gold": "데이터마이닝가 3학년 2학기에 배치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:05:placement:1",
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1"
+    ],
+    "pages": [
+      15
+    ],
+    "signature": "인턴학기충돌/pdf19:curriculum:2026:page:15:table:02:row:005:cell:05:placement:1/pdf19:curriculum:2026:page:15:table:02:row:006:cell:03:placement:1",
+    "answer": {
+      "choose": [
+        [
+          "데이터마이닝"
+        ]
+      ],
+      "others": [
+        [
+          "빅데이터"
+        ]
+      ]
+    },
+    "id": "J5-093"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "같은영역유지선택",
+    "question": "제가 들은 『지역문화기획』의 영역을 유지하려고 재수강 대신 다른 한 과목을 생각 중입니다. 『노동의과거와현재이해』, 『생명의이해』 중 같은 영역인 과목이 어느 쪽인가요? 공식 대체 여부는 묻지 않아요.",
+    "gold": "노동의과거와현재이해가 사회와문화로 같은 영역.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:006:offering"
+    ],
+    "pages": [
+      7,
+      8,
+      10
+    ],
+    "signature": "같은영역유지선택/pdf19:curriculum:2026:page:07:table:01:row:014:offering/pdf19:curriculum:2026:page:08:table:01:row:017:offering/pdf19:curriculum:2026:page:10:table:01:row:006:offering",
+    "answer": {
+      "choose": [
+        [
+          "노동의과거와현재이해",
+          "GEA8837"
+        ]
+      ],
+      "others": [
+        [
+          "생명의이해",
+          "GEA4006"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-094"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "학점이다른항목찾기",
+    "question": "장학 신청서에 쓸 세 과목 『영양과건강』, 『인문학탐색』, 『대학미적분학1』 중 학점이 유일하게 다른 한 과목은 뭐예요?",
+    "gold": "대학미적분학1만 3학점, 나머지는 2학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:020:offering"
+    ],
+    "pages": [
+      9,
+      13
+    ],
+    "signature": "학점이다른항목찾기/pdf19:curriculum:2026:page:09:table:01:row:008:offering/pdf19:curriculum:2026:page:09:table:01:row:020:offering/pdf19:curriculum:2026:page:13:table:01:row:009:offering",
+    "answer": {
+      "choose": [
+        [
+          "대학미적분학1",
+          "GEA8639"
+        ]
+      ],
+      "others": [
+        [
+          "인문학탐색",
+          "GEA8682"
+        ],
+        [
+          "영양과건강",
+          "GEA7283"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-095"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "같은영역유지선택",
+    "question": "제가 들은 『현대한국생활의이해Ⅱ』의 영역을 유지하려고 재수강 대신 다른 한 과목을 생각 중입니다. 『아시아공동체와문화다양성의이해』, 『콘텐츠로보는서양예술문화사』 중 같은 영역인 과목이 어느 쪽인가요? 공식 대체 여부는 묻지 않아요.",
+    "gold": "아시아공동체와문화다양성의이해가 사회와문화로 같은 영역.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:019:offering"
+    ],
+    "pages": [
+      4,
+      6,
+      7
+    ],
+    "signature": "같은영역유지선택/pdf19:curriculum:2026:page:04:table:01:row:019:offering/pdf19:curriculum:2026:page:06:table:01:row:015:offering/pdf19:curriculum:2026:page:07:table:01:row:022:offering",
+    "answer": {
+      "choose": [
+        [
+          "아시아공동체와문화다양성의이해",
+          "GEA8634"
+        ]
+      ],
+      "others": [
+        [
+          "콘텐츠로보는서양예술문화사",
+          "GEA8638"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-096"
+  },
+  {
+    "group": "교양 배분",
+    "operation": "세과목영역동치쌍",
+    "question": "『문명과수학』, 『디지털혁신과일상의공간환경디자인』, 『물리학2』 중 같은 교양 영역으로 묶이는 두 수업 이름을 말해 주세요. 팀원과 영역별로 분류할 거예요.",
+    "gold": "물리학2와 문명과수학는 자연·과학·기술의이해.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:026:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:007:offering"
+    ],
+    "pages": [
+      3,
+      9,
+      10
+    ],
+    "signature": "세과목영역동치쌍/pdf19:curriculum:2026:page:03:table:01:row:007:offering/pdf19:curriculum:2026:page:09:table:01:row:026:offering/pdf19:curriculum:2026:page:10:table:01:row:014:offering",
+    "answer": {
+      "choose": [
+        [
+          "물리학2"
+        ],
+        [
+          "문명과수학"
+        ]
+      ],
+      "others": [
+        [
+          "디지털혁신과일상의공간환경디자인"
+        ]
+      ]
+    },
+    "check_fields": [
+      "area"
+    ],
+    "id": "J5-097"
+  },
+  {
+    "group": "실제 수강 선택",
+    "operation": "세후보동시수강두과목",
+    "question": "1학기에 교환을 와요. 『과학기술과인문예술의융합』, 『호신술』, 『소프트웨어설계』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+    "gold": "과학기술과인문예술의융합와 호신술.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:002:offering"
+    ],
+    "pages": [
+      5,
+      12,
+      18
+    ],
+    "signature": "세후보동시수강두과목/pdf19:curriculum:2026:page:05:table:01:row:009:offering/pdf19:curriculum:2026:page:12:table:01:row:016:offering/pdf19:curriculum:2026:page:18:table:01:row:002:offering",
+    "answer": {
+      "choose": [
+        [
+          "과학기술과인문예술의융합",
+          "GEA7536"
+        ],
+        [
+          "호신술",
+          "GEA8804"
+        ]
+      ],
+      "others": [
+        [
+          "소프트웨어설계",
+          "CDA0154"
+        ]
+      ]
+    },
+    "check_fields": [
+      "offering_terms"
+    ],
+    "id": "J5-098"
+  },
+  {
+    "group": "예산 조합",
+    "operation": "두과목정확예산조합",
+    "question": "장바구니 후보 『클라우드컴퓨팅』, 『현대한국생활의이해Ⅰ』, 『우리시대의윤리』 중 딱 두 과목으로 정확히 6학점을 채워야 해요. 가능한 조합을 골라주세요.",
+    "gold": "현대한국생활의이해Ⅰ와 클라우드컴퓨팅 합계 6학점.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:024:offering"
+    ],
+    "pages": [
+      3,
+      6,
+      18
+    ],
+    "signature": "두과목정확예산조합/pdf19:curriculum:2026:page:03:table:01:row:024:offering/pdf19:curriculum:2026:page:06:table:01:row:014:offering/pdf19:curriculum:2026:page:18:table:01:row:008:offering",
+    "answer": {
+      "choose": [
+        [
+          "현대한국생활의이해Ⅰ"
+        ],
+        [
+          "클라우드컴퓨팅"
+        ]
+      ],
+      "others": [
+        [
+          "우리시대의윤리"
+        ]
+      ]
+    },
+    "check_fields": [
+      "credits"
+    ],
+    "id": "J5-099"
+  },
+  {
+    "group": "가상 엑셀 졸업 심사",
+    "operation": "이수표/7",
+    "question": "현지프랑스언어·문화와 모바일프로그래밍 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 공식 졸업잔여 학점은 각각 얼마죠? 그 두 숫자와 별개로 전체 판정도 알려주세요.",
+    "gold": "미충족. 졸업 인정 총학점 131학점, 공식 졸업잔여 18학점. 최종 판정 미충족.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+      "pdf19:curriculum:2026:page:17:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "signature": "이수표/7/pdf19:curriculum:2026:page:16:table:02:row:003:track/pdf19:curriculum:2026:page:17:table:01:row:023:offering/pdf19:curriculum:2026:page:18:table:01:row:021:offering/J5-X008-7",
+    "answer": {
+      "audit_status": "미충족",
+      "concepts": [
+        [
+          "131학점"
+        ],
+        [
+          "18학점"
+        ]
+      ]
+    },
+    "fixture": "J5-X008",
+    "source": "가상 성적표 독립 정답표",
+    "id": "J5-100"
+  }
+]
