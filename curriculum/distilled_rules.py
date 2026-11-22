@@ -169,13 +169,13 @@ def general_conditions(knowledge,q):
     if "대학영어" in q and re.search("택1|하나만|둘다|모두이수",q):
         row=next(r for r in rules if r["kind"]=="Requirement" and r.get("area")=="글로벌의사소통")
         return Answer(f"대학영어Ⅰ·Ⅱ 중 하나를 선택해 {row['credits']}학점을 이수합니다.",[row],["method","credits"])
-    if re.search(r"대학영어면제(?:니까|라서)?\d{1,2}(?:면|만|이면)",q):
-        value=int(re.search(r"면제(?:니까|라서)?(\d{1,2})",q)[1])
+    if re.search(r"대학영어면제(?:니까|라서)?(?:그냥)?\d{1,2}(?:면|만|이면)",q):
+        value=int(re.search(r"면제(?:니까|라서)?(?:그냥)?(\d{1,2})",q)[1])
         minimum=track["general_total_credits"]
         return Answer(f"영어 면제로 학점이 부여되지는 않습니다. 교양 {value}학점이면 최소 {minimum}학점까지 {max(0,minimum-value)}학점 더 이수해야 합니다.",matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
     if "교양" not in q:return None
     cap=next(r for r in rules if r["kind"]=="CreditRecognitionCap")
-    if re.search("상한|초과|넘긴|넘는|넘겼|잔여로",q):
+    if re.search("상한|초과|넘긴|넘는|넘겼|잔여로",q) or (amounts and re.search("졸업.{0,9}인정|졸업학점.{0,12}인정",q) and not re.search("면제|편입|이전|과거|단일.*전공.*교양",q)):
         arts=re.search("예술대학|예대",q); compare=arts and re.search("일반|컴공|비교|차이",q)
         if re.search(r"\d+(?:학점|점)(?:을)?초과(?:한|하는|하면|했다면)",q) and re.search("표시|총취득|성적",q):
             return Answer(f"상한 초과분도 총 취득학점과 성적에는 표시됩니다. 졸업 교양 인정은 일반 {cap['credits']}학점(예술대학 {cap['arts_credits']}학점)까지이며 초과분은 졸업 잔여에 포함되지 않습니다.",[cap],["credits","arts_credits","transcript"])

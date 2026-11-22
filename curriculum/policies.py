@@ -99,6 +99,15 @@ def applicability(knowledge, question):
                           exceptions + areas, ["area", "method"], route="policy",
                           interview_ids=tuple(dict.fromkeys(interview_index()["exceptions"]["references"] + interview_index()["balanced"]["references"])))
         return cited(["exceptions"],exceptions)
+    if re.search("겹쳐|겹치|중복|동시|양쪽|둘다|두영역",ask) and re.search("한과목|한수업|같은과목|같은수업|한강의|하나의과목|한번",ask):
+        areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
+        mentioned=[r for r in areas if canonical(r["area"]) in ask]
+        if ("균형" in q or len(mentioned)>=2) and not re.search("학점.*부족|합계|영역마다.*씩",ask):
+            evidence=[c for c in course_rows(knowledge,explicit) if c.get("category")=="균형교양"]
+            named=" ".join(f"{c['course_name']}({c['course_code']})의 편성 영역은 {c['area']}입니다." for c in evidence)
+            body="한 과목은 편성된 한 영역에서만 인정됩니다. 두 영역을 채우려면 각 영역의 과목을 따로 이수해야 합니다."
+            return Answer(" ".join(filter(None,(body,named))),areas+evidence,["area","method"],route="policy",
+                          interview_ids=tuple(interview_index()["balanced"]["references"]))
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
         groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]
         return cited(["balanced"],groups,"영역 이수와 전체 학점 조건은 별개입니다. 균형교양은 합계 "+str(groups[0]["credits"])+"학점 이상이어야 합니다." if groups else "")

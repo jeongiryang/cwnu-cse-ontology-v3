@@ -136,6 +136,10 @@ def scoped_lookup(knowledge,question):
     if len(courses)==1 and "심층상담" in q and re.search("신청|수강가능",q):
         notes=[r for r in rules if r["kind"]=="OfferingPolicy" and "심층상담" in r["name"]]
         if notes:return table_answer("심층상담은 1학년을 포함한 전 학년이 1·2학기에 신청할 수 있습니다.",notes,["offering_policy"])
+    if len(courses)==1 and re.search("선택이라|필수라(?:고|는)|선택으로써|선택이라고|전공필수냐",q) and not re.search("부전공|권장|대체|대신",q):
+        c=courses[0]
+        if c["category"] in ("전공필수","전공선택"):
+            return table_answer(f"{c['course_name']}({c['course_code']})의 이수구분은 {c['category']}이며 {c['credits']}학점입니다.",[c],["category","credits"])
     result=recommendation(knowledge,question,courses) or obligation(knowledge,question,courses)
     if result:return result
     if "전공능력" in q and re.search("총|전체|합계|과목수표의계|능력별계",q) and not re.search("주전공능력|부전공능력",q):
