@@ -88,6 +88,10 @@ def select_audit(question, result):
         selected.append("required_courses")
     for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제"),("db개론","데이타베이스개론")):q=q.replace(alias,full)
     named = [x for x in result["recognized"] if (norm(x["name"]) and norm(x["name"]) in q) or (norm(x["code"]) and norm(x["code"]) in q)]
+    named = [x for x in named if norm(x["code"]) in q or not any(
+        norm(x["name"]) != norm(y["name"]) and norm(x["name"]) in norm(y["name"])
+        and q.count(norm(x["name"])) == q.count(norm(y["name"])) for y in named)]
+    course_amounts = bool(named and re.search("과목자체|과목.{0,8}몇학점|각각.{0,6}학점|개별.{0,5}학점|과목별|인정학점|인정된학점",q))
     if len(named)>1 and not (overall or selected) and (re.search("합|더하|두과목|인정몇",q) or "+" in question):
         return (", ".join(x["name"] for x in named)+f" 인정학점 합계는 {sum(x['credits'] for x in named):g}학점입니다.",
                 sorted({x["page"] for x in named if x["page"]}),["recognized"])
@@ -95,6 +99,13 @@ def select_audit(question, result):
     if not excluded and re.search("철회|수강중|f때문|낙제",q) and re.search("과목|이름|전공필수|전필",q):
         if len(result["excluded"])==1:excluded=result["excluded"]
     prefix=" ".join(filter(None,[issue_text,*(f"인정에서 제외된 과목은 {x['course']}입니다." for x in excluded)]))
+    course_pages = set()
+    if course_amounts and (overall or selected):
+        parts = [f"{x['name']}({x['code']}) 인정학점은 {x['credits']:g}학점입니다." for x in named]
+        if len(named)>1 and re.search("합계|더하면|두과목의합",q):
+            parts.append(f"이 과목들의 인정학점 합계는 {sum(x['credits'] for x in named):g}학점입니다.")
+        prefix = " ".join(filter(None,[prefix,*parts]))
+        course_pages.update(x['page'] for x in named if x['page'])
     if overall and not selected:
         selected=[k for k,row in rules.items() if row['status']!="충족"] or ["total"]
     if selected:
@@ -106,10 +117,10 @@ def select_audit(question, result):
                 body+=" "+render_rule(rules["required_courses"])
         if any(row["status"]=="확인 필요" for row in rows) or not result.get("record_complete",True):
             body+=" 확인된 행 기준이며 전체 이수내역 확인이 필요합니다."
-        return (" ".join(filter(None,[prefix,body])),sorted({p for row in rows for p in row["pages"]}),selected)
+        return (" ".join(filter(None,[prefix,body])),sorted(course_pages | {p for row in rows for p in row["pages"]}),selected+(["recognized"] if course_pages else []))
     if prefix: return prefix,result["pages"],["excluded"]
     if named:
-        return " ".join(f"{x['name']}은 {x['credits']:g}학점 인정됐습니다." for x in named),sorted({x["page"] for x in named if x["page"]}),["recognized"]
+        return " ".join(f"{x['name']}({x['code']}) 인정학점은 {x['credits']:g}학점입니다." for x in named),sorted({x["page"] for x in named if x["page"]}),["recognized"]
     if re.search("충족|졸업|판정|통과|만족|다채|됐|됐나|채웠",q):
         needs=[x["label"] for x in rules.values() if x["status"]!="충족"]
         body=f"{result['scope']} 판정은 {result['status']}입니다."

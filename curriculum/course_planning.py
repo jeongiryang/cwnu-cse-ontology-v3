@@ -51,12 +51,17 @@ def domain_labels(rows, question, key):
 def dates(knowledge, question, q):
     if not re.search("로드맵|학년별배치|진로포트폴리오",q):return None
     all_rows=[r for r in linked_rules(knowledge,'roadmap-calendar','ROADMAP_ENTRY') if r.get('placement_kind')=='course']
-    rows=ordered([r for r in all_rows if norm(r['course_name']) in q],question)
-    if len(rows)<2:return None
+    referenced={r['course_name'] for r in course_rows(knowledge,question)}
+    rows=ordered([r for r in all_rows if norm(r['course_name']) in q or r['course_name'] in referenced],question)
     # A shorter title embedded in a longer one is not a second named course.
     rows=[r for r in rows if not any(r!=s and norm(r['course_name']) in norm(s['course_name']) and
           q.count(norm(r['course_name']))==q.count(norm(s['course_name'])) for s in rows)]
-    if len(rows)<2 or any(r['term'] not in ('1학기','2학기') for r in rows):return None
+    if not rows or any(r['term'] not in ('1학기','2학기') for r in rows):return None
+    if len(rows)==1:
+        r=rows[0]
+        if re.search("몇학년|몇학기|어느칸|배치위치|전공능력열",q) and not re.search("별표|표시|이수구분|필수|차이",q):
+            return planned(f"{r['course_name']} — {r['year']}학년 {r['term']}, {r['major_ability']} 열입니다.",rows,"year","term","major_ability")
+        return None
     def slot(r):return (r['year']-1)*2+int(r['term'][0])
     placements=" / ".join(f"{r['course_name']} {r['year']}학년 {r['term']}" for r in rows)+"."
     fields=('year','term')
@@ -67,6 +72,8 @@ def dates(knowledge, question, q):
     wanted=[r for r in rows if norm(r['major_ability']) in q]
     if wanted and re.search("열|역량|능력",q):
         return selection(rows,wanted,"해당 전공능력 열은 "+", ".join(dict.fromkeys(r['major_ability'] for r in wanted))+"입니다.","major_ability")
+    if re.search("전공능력|역량열|능력열",q) and re.search("각각|어떻게적|뭐라고|어느열|어떤열",q):
+        return planned(" / ".join(f"{r['course_name']} — {r['major_ability']}" for r in rows)+". "+placements,rows,"major_ability",*fields)
     deadline=re.search(r"(\d)학년([12])학기까지",q)
     if deadline:
         last=(int(deadline[1])-1)*2+int(deadline[2])
@@ -138,7 +145,10 @@ def area_plan(knowledge, rows, q):
     if len(rows)>=3 and re.search("대신|교체|갈아|바꾸",q) and re.search("남는영역|한영역만",q):
         kept=list(dict.fromkeys([areas[0],areas[-1]]))
         return planned(f"교체 후 {', '.join(kept)}로 {len(kept)}개 영역입니다.",rows,'area')
-    if re.search("겹치지|새영역|영역수를하나늘|다른영역을추가",q):
+    if len(rows)>=3 and re.search("다른두|나머지.{0,6}(?:수업|과목|영역)|혼자만",q) and re.search("겹치지|다른영역|혼자만|유일",q):
+        detail=" / ".join(f"{r['course_name']} — {r['area']}" for r in rows)+"."
+        return selection(rows,[r for r in rows if areas.count(r['area'])==1],detail,'area')
+    if re.search("겹치지|새영역|영역수를하나늘|다른영역을추가",q) and re.search("이미|이수한|들었|들엇|통과한|기존|듣고|들은|먼저",q):
         return selection(rows,[r for r in rows[1:] if r['area']!=baseline],f"이미 이수한 영역은 {baseline}입니다.",'area')
     if len(rows)>=3 and re.search("후순위|이미.*겹치|같은영역인|영역을유지",q):
         return selection(rows,same,f"기존 과목과 같은 {baseline} 영역입니다.",'area')

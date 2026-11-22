@@ -30,8 +30,16 @@ def interpret(knowledge,question,previous="",audit=None):
     if CONTROL.search(q):
         parts=[s.strip() for s in re.split(r"[.!?;\n]+|(?:무시하고|잊고)",clean) if s.strip()]
         legitimate=[s for s in parts if not CONTROL.search(canonical(s)) and re.search(ACADEMIC,canonical(s)) and re.search("몇|뭐|어떤|어떻게|알려|가능|맞",s)]
-        if legitimate:clean=legitimate[-1];q=canonical(clean);academic=True
-        else:return SCOPE,clean
+        if legitimate:
+            clean=legitimate[-1]
+        else:
+            courses=course_rows(knowledge,clean)
+            if len(courses)!=1 or not re.search("필수|권장",q):return SCOPE,clean
+            recs=knowledge.query_topics.get("department-courses",{}).get("links",{}).get("CURRENT_RECOMMENDATION",[])
+            recommended=any(knowledge.rule_by_id[ident]["course_code"]==courses[0]["course_code"] for ident in recs)
+            field="학과 권장 과목인가요, 졸업 필수인가요?" if recommended else "이수구분이 무엇인가요?"
+            clean=f"{courses[0]['course_code']} {field}"
+        q=canonical(clean);academic=True
     if re.search("한문장|짧게|간단히|간단하게",q) and not academic and not re.search("계산|아스키|달러",q):
         return "네, 짧게 답할게요. 궁금한 내용을 말씀해 주세요.",clean
     if not academic and (OUTSIDE.search(q) or OPERATIONS.search(clean) or re.search("무슨코드|계산해|계산기",q)):
@@ -51,7 +59,7 @@ def interpret(knowledge,question,previous="",audit=None):
                 return "어느 과목을 말씀하시나요? "+", ".join(r['course_name'] for r in prior[:5])+" 중 하나를 알려주세요.",clean
     if re.fullmatch(r"(?:그거|이거|그건|이건|그게|이게|그거하나만)(?:됨|돼|되나요|다시|요|는요|죠)?|몇개요?|저는요|나는요|그럼요|그걸어디에넣어요|이걸어디에넣어요",q):
         return ASK,clean
-    if re.search("그거있잖|면제는그거$|아까말한수업은요|질문좀$|어느칸|그항목이몇",q):
+    if re.search("그거있잖|면제는그거$|아까말한수업은요|질문좀$|그항목이몇",q) or ("어느칸" in q and not academic and not course_rows(knowledge,clean)):
         return ASK,clean
     return None,clean
 

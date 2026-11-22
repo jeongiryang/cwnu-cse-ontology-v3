@@ -1,6 +1,6 @@
 {
   "project": "cwnu-cse-ontology-v3",
-  "revision": 2,
+  "revision": 3,
   "topics": [
     {
       "id": "department-courses",
@@ -46,6 +46,20 @@
         {"relation":"DEGREE_THRESHOLD","kind":"CurriculumTrack","page":16},
         {"relation":"BALANCED_THRESHOLD","kind":"RequirementCreditGroup","page":1,"name":"균형교양 필수학점란 공유 합계"}
       ]
+    },
+    {
+      "id": "restricted-enrollment",
+      "label": "교양 수강제한 학과 및 학점·시수",
+      "aliases": ["수강제한", "제한학과", "제한대상학과"],
+      "alias_source": "PDF 2쪽 학과별 수강제한 교양교과목",
+      "links": [{"relation":"RESTRICTED_OFFERING","kind":"CourseRestriction","page":2}]
+    },
+    {
+      "id": "english-exemption-scales",
+      "label": "대학영어 면제 시험별 점수 척도",
+      "aliases": ["면제점수", "공인영어성적", "대학영어면제선", "지텔프"],
+      "alias_source": "PDF 1쪽 글로벌의사소통 면제 기준 점수표",
+      "links": [{"relation":"EXEMPTION_SCORE","kind":"Exemption","page":1}]
     }
   ]
 }

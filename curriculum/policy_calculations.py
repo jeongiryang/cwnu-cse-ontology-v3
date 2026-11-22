@@ -5,6 +5,7 @@ from .course_planning import planned
 from .distilled import canonical, course_rows
 from .distilled_rules import matches
 from .policies import cited
+from .vocabulary import linked_rules
 
 
 def tagged_amount(q,label):
@@ -12,8 +13,41 @@ def tagged_amount(q,label):
     return int(m[1]) if m else None
 
 
+def score_and_restriction(knowledge,q):
+    if re.search("수강제한|제한대상|제한학과",q) and re.search("정원|자리|잔여석|학점시수|몇명",q):
+        topic="restricted-enrollment";rel="RESTRICTED_OFFERING"
+        selected=[r for r in linked_rules(knowledge,topic,rel) if canonical(r["course_name"]) in q or r["course_code"].lower() in q]
+        if selected:
+            values=knowledge.query_topics[topic]["edge_fields"][rel]
+            detail=[]
+            for row in selected:
+                fields=values[row["id"]]
+                detail.append(f"{row['course_name']}의 수강제한 대상 학과는 {fields['department']}입니다. 표의 {row['credits_hours_literal']}은 {fields['credits']}학점·{fields['contact_hours']}시수입니다.")
+            if re.search("정원|자리|잔여석|몇명",q):
+                detail.append("실제 정원과 남은 자리는 해당 학기 수강신청 시스템에서 확인해야 합니다.")
+            return planned(" ".join(detail),selected,"restricted_department","credits_hours_literal")
+    if re.search("gtelp|지텔프",q):
+        topic="english-exemption-scales";rel="EXEMPTION_SCORE"
+        rows=[r for r in linked_rules(knowledge,topic,rel) if r["test"]=="G-TELP"]
+        values=knowledge.query_topics.get(topic,{}).get("edge_fields",{}).get(rel,{})
+        readings=re.findall(r"(?:level|레벨|등급)([23])(?:성적|점수)?(?:이|가|은|는)?(\d{2,3})점|([23])(?:급|등급|레벨)(?:성적|점수)?(?:이|가|은|는)?(\d{2,3})점",q)
+        results=[];evidence=[]
+        for a,b,c,d in readings:
+            level=int(a or c);score=int(b or d)
+            row=next((r for r in rows if values[r["id"]]["level"]==level),None)
+            if row is None:continue
+            limit=values[row["id"]]["minimum_score"]
+            outcome="충족" if score>=limit else "미달"
+            results.append(f"G-TELP {level}급 {score}점은 기준 {limit}점에 {outcome}합니다.")
+            evidence.append(row)
+        if results:return planned(" ".join(results),evidence,"test","score_literal")
+    return None
+
+
 def policy_math(knowledge, question):
     q=canonical(question)
+    specific=score_and_restriction(knowledge,q)
+    if specific:return specific
     one=course_rows(knowledge,question)
     if len(one)==1 and re.search("과목표에있는지|편성표에있나|과목표에있나|개설목록에있는",q):
         course=one[0]
@@ -89,8 +123,10 @@ def joined_policies(knowledge,question):
         return cited(["cohort","readmission"],prefix="졸업하는 연도만으로 그해 신입생 교육과정으로 바뀌지 않습니다.")
     if "편입" in q and re.search("전공필수.*면제|일반신입생.*영역|균형교양.*0과목",q):
         bal=next(r for r in knowledge.rules if r['kind']=='RequirementCreditGroup' and r.get('credit_role')=='required' and '균형교양' in r.get('categories',[]))
-        general=f"일반 신입생이 균형교양을 전혀 이수하지 않았다면 {len(bal['areas'])}개 영역이 남습니다. " if "일반" in q else ""
-        return cited(["exceptions","returning"],exceptions+[bal],general+"편입생의 교양 의무 면제가 전공필수 전체 면제를 뜻하지는 않습니다.")
+        general=f"일반 신입생은 균형교양 {len(bal['areas'])}개 영역에서 각각 1과목 이상 이수해야 합니다. 한 과목도 이수하지 않았다면 {len(bal['areas'])}개 영역이 남습니다. " if "일반" in q else ""
+        detail="편입생은 교양 영역별 의무이수가 면제됩니다."
+        if "전공필수" in q:detail+=" 전공필수에 대한 일괄 면제는 아닙니다."
+        return cited(["exceptions","returning"],exceptions+[bal],general+detail)
     if "복학" in q and re.search("졸업|경과",q) and re.search("수강|과목을고|편성표",q):
         return cited(["returning","enrollment"],prefix="수강 학기가 과거 경과조치의 적용 대상을 바꾸지는 않습니다. " if "경과" in q else "")
     if "재입학" in q and re.search("재수강|다시들|두배",q):return cited(["retake","readmission"])

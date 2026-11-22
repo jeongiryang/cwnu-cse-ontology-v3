@@ -54,7 +54,7 @@ def obligation(knowledge, question, courses):
     # A section can list nine course codes even if only one is asked about.
     targets=course_rows(knowledge,ask) if " / " in question else courses
     if 1<=len(targets)<=3 and all(c["category"] in ("전공필수","전공선택") for c in targets):
-        return table_answer(" ".join(f"{c['course_name']}은 {c['credits']}학점 {c['category']} 과목으로 "+
+        return table_answer(" ".join(f"{c['course_name']}({c['course_code']}) — {c['credits']}학점 {c['category']} 과목으로 "+
                            ("반드시 이수해야 합니다." if c["category"]=="전공필수" else "개별 졸업필수 과목은 아닙니다.") for c in targets),
                            targets,["course_name","category","credits"])
     return None
@@ -156,7 +156,7 @@ def scoped_lookup(knowledge,question):
                             return table_answer(total+" "+needed,[r]+tracks,[f"column:{col}","major_total_credits"])
                         if not re.search("비교|차이",q):
                             return table_answer(total,[r],[f"column:{col}"])
-    if "로드맵" in q and (re.search("별표|별무늬|별모양|별표시|별의",q) or "*" in question) and not courses:
+    if "로드맵" in q and (re.search("별표|별무늬|별모양|별표시|별의|별(?:이)?붙|옆별",q) or "*" in question) and not courses:
         rows=[r for r in rules if r["kind"]=="Requirement" and "필수교과목" in r["text"] and r["excerpt_page"]==15]
         if rows:
             body = "로드맵에서 과목명 뒤 별표(*)는 필수교과목 표시입니다."
@@ -175,7 +175,13 @@ def scoped_lookup(knowledge,question):
             rows=[r for r in rows if "창업" in r["definition"]]
         elif re.search("하나|한개|한가지",q):
             rows=rows[:1]
-        if rows:return table_answer("학과 안내의 졸업 후 진로에는 "+", ".join(r["definition"].strip("- ") for r in rows)+" 등이 있습니다.",rows,["definition"])
+        if rows:
+            requested=[r for r in rows if "공무원" in q and "공무원" in r["definition"]]
+            rows=requested or rows
+            body="학과 안내의 졸업 후 진로에는 "+", ".join(r["definition"].strip("- ") for r in rows)+" 등이 있습니다."
+            if re.search("공채|채용|취업",q) and re.search("일정|접수일|날짜|기한",q):
+                body+=" 실제 접수일과 채용 일정은 해당 기관의 모집 공고를 확인해야 합니다."
+            return table_answer(body,rows,["definition"])
     if "목표" in q and not re.search("연계|기호|관계|매핑",q):
         m=re.search(r"목표(\d)|(\d)번.*목표",q)
         if m:
