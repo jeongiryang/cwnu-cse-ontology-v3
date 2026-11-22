@@ -6,7 +6,7 @@ import json
 import re
 from statistics import median, quantiles
 
-from .assess import BANK, EXPECTED, GRADES, OUT, ROOT, RUNS, bank_for, body, gold, initial, pages, records
+from .assess import BANK, EXPECTED, GRADES, OUT, ROOT, RUNS, bank_for, body, capture, gold, initial, pages, records
 from .collect import read
 
 def save(name,lines):
@@ -32,15 +32,21 @@ def stage(q,r,j):
     asked=pages(q);seen=sorted({f["page"] for f in t.get("evidence",[])})
     if r["outcome"]!="done":
         err=r.get("terminal") or {}
+        if err.get("type")=="NameError" and "'norm'" in err.get("detail",""):
+            return ("규정 조회 전 문자열 처리","규정 분기에서 norm 함수를 가져오지 않아 실제 학점·이수유형을 조회하거나 답변을 출력하기 전에 종료됐다.")
         return ((err.get("stage") or "브라우저")+" 실행",str(err.get("type") or r.get("error") or r["outcome"]).splitlines()[0][:150])
     if j["grade"]=="H":return ("사람 검토","원자료·질문 해석의 경계는 문항별 판독에 기재했다.")
     if q.get("fixture"):
         if not r.get("audit") or r["audit"].get("differences"):return ("성적표 판정","파일 판정 반환값이나 기준 대조에서 차이가 있다.")
-        if "audit" not in routes:return ("성적표 질문 연결","엑셀 판정값은 기준과 일치했지만 후속 질문이 판정표 응답 경로를 선택하지 않았다.")
+        if "audit" not in routes:
+            branches={"service":"서비스 이용 안내","table":"일반 교육과정 표","distilled":"일반 교육과정 규정·과목",
+                      "generated":"생성한 Cypher","parameterized":"일반 교육과정 근거 검색"}
+            chosen=" → ".join(branches.get(r,r) for r in routes) or "선택된 경로 없음"
+            return ("성적표 질문 연결","엑셀 판정값은 기준과 일치했다. 후속 질문은 "+chosen+"로 가서 파일 판정값을 사용하지 않았다.")
         return ("성적표 판정값 선택·표현","파일 판정값은 기준과 일치했다. 응답에 선택한 필드는 "+", ".join(fields)+"이다.")
     if "service" in routes:return ("서비스 범위 응답","서비스 기능 안내 경로에서 응답했다.")
     if "typed_projection" in vals and "audit" not in routes:
-        names=[source_names().get(e["id"],"") for e in t.get("evidence",[])[:5]]
+        names=[source_names().get(e["id"]) or e["id"] for e in t.get("evidence",[])[:5]]
         return ("표·규정 선택과 응답","조회한 행 "+", ".join(n for n in names if n)+". 선택한 열·연산 "+", ".join(f.split("#")[-1] for f in fields)+".")
     if "quantity" in vals or "source_page" in vals:
         return ("출력 검증","근거 "+("수치" if "quantity" in vals else "쪽수")+" 검사에서 문장을 교체했다. 교체 전 내용은 기록되지 않아 그 이전 원인은 확정할 수 없다.")
@@ -109,10 +115,12 @@ def teacher_review():
                 "원자료 대조 — "+str(q['reference'])+". "+" / ".join(dict.fromkeys(loc)),"","판독 — "+rev["reason"].split(" / ")[0]]
     save("teacher-review.md",lines)
 
-def main():
+def main(release=False):
     teacher_review()
-    rs={n:records(OUT/(n+".jsonl")) for n in RUNS}
-    js={n:initial(n,rs[n]) for n in RUNS}
+    names={n:capture(n,release) for n in RUNS}
+    prefix="release-" if release else ""
+    rs={n:records(OUT/(names[n]+".jsonl")) for n in RUNS}
+    js={n:initial(names[n],rs[n]) for n in RUNS}
     for name,rows in rs.items():
         kind=name.split('-')[1];bank=bank_for(kind)
         keys=list(bank)[:27] if name=="teacher-holdout" else list(bank)
@@ -122,7 +130,7 @@ def main():
             for k,j in js[name].items():
                 if j["grade"]!="P":
                     j["stage"],j["observation"]=stage(bank[k],rows[k],j)
-    (OUT/"judgments.json").write_text(json.dumps(js,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
+    (OUT/(prefix+"judgments.json")).write_text(json.dumps(js,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     title={"base":"기존 27B","student":"증류 적용","rules":"같은 코드, 증류 끔","teacher":"팀원 웹"}
     lines=["# 교육과정 챗봇 증류 실측","","정답률 분모에 모든 최초 시도를 포함했다. 첫 본문과 완료 시간은 정상 응답의 브라우저 시간 중앙값 / p95(초)다. 부분 정답은 질문에서 요구한 사실의 누락·상충을 뜻한다. 말투나 답변 길이로 감점하지 않았다.","","| 세트 | 구성 | 완전정답 | 부분 | 오답 | 검토 | 실행 오류 | 첫 본문 | 완료 |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     def entry(tag,what,rows,grades):
@@ -195,7 +203,13 @@ def main():
     all_samples=[r for s in BANK for r in rs['student-'+s].values() if 'student' in trace(r)]
     active=[r for r in all_samples if trace(r)['student'].get('adapter')]
     lines+=["",f"소형 모델을 호출하는 경로 {len(all_samples)}건 중 동결한 어댑터의 응답이 기록된 건은 {len(active)}건이다. 그 응답 시간 중앙값 / p95는 {timing([(r['terminal']['timings']['student_ms']) for r in active if 'student_ms' in r['terminal']['timings']])}초다. 성적표·서비스 직접 응답은 소형 모델을 호출하지 않는다.","","[평가 조건 및 범위](../../evaluation/distillation/README.md) · [모델 및 학습 기록](../../lab/distilled/README.md) · [문항별 남은 원인](remaining.md) · [전후 전체 답변](items.md) · [교사 답변 채택 판독](teacher-review.md)"]
-    save("README.md",lines)
+    if release:
+        lines[0]="# 시연 버전의 정확도와 응답 시간"
+        lines[2:2]=["최초 694문항의 실행 오류를 공개한 뒤 규정 조회에 누락된 함수 import 한 줄을 추가했다. 27B·소형 모델 가중치·프롬프트·그래프·정답지는 그대로 두고 694개 전 문항을 재측정했다. 기존 27B와 팀원 결과는 같은 비교 시점에 수집한 최초 응답을 사용했다. [첫 동결 버전의 전후 측정](README.md) · [첫 실행 오류 215건](first-runtime-incidents.md)",""]
+        lines[-1]=lines[-1].replace("(remaining.md)","(release-remaining.md)").replace("(items.md)","(release-items.md)")
+    else:
+        lines[2:2]=["첫 동결 버전 fc4dfc5의 최초 응답을 보존한 기록이다. [실행 오류 215건](first-runtime-incidents.md) · [실행 오류 보완 후 전체 재측정](release.md)",""]
+    save("release.md" if release else "README.md",lines)
     failures=["# 수정 후 완전정답에 미달한 문항","","각 문항의 실제 화면 본문, 기준 답, 원자료, 실패 단계와 로그 관찰을 기록했다. 부분 정답과 사람이 판단할 항목을 오답과 구분했다. [19쪽 PDF](../../sources/curriculum-2026.pdf) · [교수 정답지](../../evaluation/professor-public-dev.yaml) · [조교 인터뷰 원답](../../evaluation/questions.json)"]
     breakdown=Counter(j["stage"] for s in BANK for j in js["student-"+s].values() if j["grade"]!="P")
     failures+=["","| 관측한 단계 | 문항 수 |","|---|---:|"]+[f"| {st} | {num} |" for st,num in breakdown.most_common()]
@@ -216,6 +230,10 @@ def main():
             common=["","증류 적용 후 실제 답변","",quoted(r.get("text")),"",f"판독 — {j['reason']}","",f"단계 — {j['stage']}. {j['observation']}"]
             failures.extend(header+common)
             all_items+=["",f"판독 — {j['reason']} · {j['stage']}"]
-    save("remaining.md",failures);save("items.md",all_items)
+    save(prefix+"remaining.md",failures);save(prefix+"items.md",all_items)
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--release",action="store_true")
+    main(parser.parse_args().release)

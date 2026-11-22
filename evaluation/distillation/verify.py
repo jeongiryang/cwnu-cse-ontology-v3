@@ -4,7 +4,7 @@ import json
 import re
 import subprocess
 
-from .assess import BANK,EXPECTED,OUT,ROOT,RUNS,bank_for,records,read
+from .assess import BANK,EXPECTED,OUT,ROOT,RUNS,bank_for,capture,records,read
 from .collect import normalized
 
 def digest(path):
@@ -32,16 +32,29 @@ def verify_inputs():
     assert all(t["answer"]==teacher[k]["text"] and t["answer_sha256"]==hashlib.sha256(t["answer"].encode()).hexdigest()
                for k,t in training.items())
     assert {r["id"] for r in read(OUT/"requests.json")}==set(teacher)
-    for attr in ("curriculum","web","data","lab/distilled"):
-        assert not subprocess.check_output(["git","diff","fc4dfc5","--",attr],cwd=ROOT).strip(),attr
+    dirs=("curriculum","web","data","lab/distilled")
+    diff=lambda *args:subprocess.check_output(["git","diff",*args],cwd=ROOT)
+    if diff("fc4dfc5","--",*dirs).strip():
+        path="curriculum/distilled_rules.py"
+        assert diff("--name-only","fc4dfc5","9e7e030","--",*dirs).decode().splitlines()==[path]
+        def frozen(ref):
+            return subprocess.check_output(["git","show",ref+":"+path],cwd=ROOT).decode("utf8")
+        old,new=frozen("fc4dfc5"),frozen("9e7e030")
+        fix="from .retrieval import norm\n"
+        assert fix not in old and new.count(fix)==1 and new.replace(fix,"")==old
+        assert not diff("9e7e030","--",*dirs).strip(),"working release diverges from the measured repair"
+    manifest=read(OUT/"first-run-manifest.json")
+    for run,item in manifest["runs"].items():
+        assert digest(OUT/(run+".jsonl"))==item["sha256"],run
     return spec
 
-def main():
+def main(release=False):
     spec=verify_inputs()
-    judged=read(OUT/"judgments.json")
+    prefix="release-" if release else ""
+    judged=read(OUT/(prefix+"judgments.json"))
     fixtures={f["id"]:f for f in read(ROOT/"evaluation/benchmark630/sheets/cases.json")}
     for name in RUNS:
-        file=OUT/(name+".jsonl");rs=records(file);s=name.split("-")[1];q=bank_for(s)
+        file=OUT/(capture(name,release)+".jsonl");rs=records(file);s=name.split("-")[1];q=bank_for(s)
         if name=="teacher-holdout":
             assert set(rs)==set(list(q)[:27])
             assert all(r.get("posted") for r in rs.values() if r["outcome"]=="done")
@@ -78,12 +91,16 @@ def main():
                 assert all(judged[name][k].get(col) for col in ("stage","reason","observation"))
         print(name,len(rs),flush=True)
     for s in BANK:
-        left,right=[records(OUT/(m+"-"+s+".jsonl")) for m in ("base","student")]
+        left,right=[records(OUT/(capture(m+"-"+s,release)+".jsonl")) for m in ("base","student")]
         for k,q in bank_for(s).items():
             if q.get("fixture") and left[k].get("audit") and right[k].get("audit"):
                 assert left[k]["audit"]["actual"]==right[k]["audit"]["actual"],(s,k)
-    for name in ("remaining.md","README.md","items.md"):
+    for name in (prefix+"remaining.md","release.md" if release else "README.md",prefix+"items.md"):
         assert (OUT/name).stat().st_size>300
     print("Adapter and response identity verified.")
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--release",action="store_true")
+    main(parser.parse_args().release)

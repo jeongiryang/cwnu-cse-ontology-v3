@@ -15,6 +15,12 @@ RUNS=("base-630","student-630","base-holdout","student-holdout","base-blind","st
 EXPECTED={"630":630,"holdout":40,"blind":24}
 GRADES={"P":"완전정답","S":"부분 정답","F":"오답","H":"사람 검토","E":"실행 오류"}
 
+def capture(run,release=False):
+    if not release:return run
+    if run.startswith("student-"):return "release-"+run.split("-")[1]
+    if run=="rules-blind":return "releaseRules-blind"
+    return run
+
 def records(path):
     if not path.exists():return {}
     result={}
