@@ -3,7 +3,8 @@
   "checks": {
     "fresh": 85,
     "independent": 1065,
-    "sealed": 81
+    "sealed": 81,
+    "confirmation": 48
   },
   "differences": []
 }

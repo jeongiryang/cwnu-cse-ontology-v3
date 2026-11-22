@@ -20,7 +20,7 @@ def main():
     nodes={n["properties"]["id"]:n["properties"] for n in bundle["nodes"]}
     with pdfplumber.open(pdf) as doc:tables={i:p.extract_tables() for i,p in enumerate(doc.pages,1)}
     counts=Counter(); differences=[]
-    for bank in ("fresh","independent","sealed"):
+    for bank in ("fresh","independent","sealed","confirmation"):
         qs=json.loads((Path(__file__).parent/(bank+".json")).read_text("utf8"))
         for q in qs:
             for ident in q["source_ids"]:
@@ -37,7 +37,7 @@ def main():
                              "category":2,"competency":9,"major_ability_main":10,"minor_required":4} if is_major else
                             {"course_code":2,"course_name":3,"english_name":4,"credits":5,"theory_hours":6,"practical_hours":7,
                              "category":0,"area":1,"competency":9,"related_department":10})
-                    fields=set(q.get("expected_values",{}))|{"course_code"}
+                    fields=set(q.get("expected_values",{}))|set(q.get("check_fields",[]))|{"course_code"}
                     if q.get("numeric",{}).get("kind")=="sum":fields.add("credits")
                     if q.get("pair_field"):fields.add(q["pair_field"])
                     cells=[]

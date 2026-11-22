@@ -1,0 +1,332 @@
+[
+  {
+    "id": "C4-001",
+    "group": "영역 중복과 실제 과목",
+    "question": "GEA8655를 들으면 균형교양 두 영역으로 중복 인정받나요? 제 과목이 어느 영역인지도 알려주세요.",
+    "gold": "두 영역에 중복 인정할 수 없다. 디지털시대의글로벌리더십Ⅱ-AdventureDesign(GEA8655)은 디지털커뮤니케이션 영역이다.",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:016:offering"
+    ],
+    "signature": "중복과분류/GEA8655",
+    "source": "TA-03-02",
+    "check_fields": [
+      "area"
+    ]
+  },
+  {
+    "id": "C4-002",
+    "group": "영역 중복과 실제 과목",
+    "question": "GEA7543를 들으면 균형교양 두 영역으로 중복 인정받나요? 제 과목이 어느 영역인지도 알려주세요.",
+    "gold": "두 영역에 중복 인정할 수 없다. 데이터과학과인공지능입문코딩(GEA7543)은 디지털커뮤니케이션 영역이다.",
+    "pages": [
+      3
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:011:offering"
+    ],
+    "signature": "중복과분류/GEA7543",
+    "source": "TA-03-02",
+    "check_fields": [
+      "area"
+    ]
+  },
+  {
+    "id": "C4-003",
+    "group": "영역 중복과 실제 과목",
+    "question": "GEA7324를 들으면 균형교양 두 영역으로 중복 인정받나요? 제 과목이 어느 영역인지도 알려주세요.",
+    "gold": "두 영역에 중복 인정할 수 없다. 민중으로본한국역사(GEA7324)은 인문예술 영역이다.",
+    "pages": [
+      4
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:017:offering"
+    ],
+    "signature": "중복과분류/GEA7324",
+    "source": "TA-03-02",
+    "check_fields": [
+      "area"
+    ]
+  },
+  {
+    "id": "C4-004",
+    "group": "이수 계획 학점",
+    "question": "GEA7301 + CDA0027 이렇게 이수하면 전부 합쳐서 몇 학점이에요?",
+    "gold": "3 + 3 = 6학점.",
+    "pages": [
+      9,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering"
+    ],
+    "signature": "합산/CDA0027,GEA7301",
+    "numeric": {
+      "kind": "sum",
+      "value": 6,
+      "operands": [
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "id": "C4-005",
+    "group": "이수 계획 학점",
+    "question": "GEA7563 + GEA7261 + GEA8831 이렇게 이수하면 전부 합쳐서 몇 학점이에요?",
+    "gold": "3 + 3 + 3 = 9학점.",
+    "pages": [
+      3,
+      6,
+      7
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:015:offering"
+    ],
+    "signature": "합산/GEA7261,GEA7563,GEA8831",
+    "numeric": {
+      "kind": "sum",
+      "value": 9,
+      "operands": [
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "id": "C4-006",
+    "group": "이수 계획 학점",
+    "question": "GEA7283 + GEA8836 + GEA2014 + CDA0155 이렇게 이수하면 전부 합쳐서 몇 학점이에요?",
+    "gold": "2 + 2 + 3 + 3 = 10학점.",
+    "pages": [
+      4,
+      8,
+      9,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:008:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:027:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:014:offering"
+    ],
+    "signature": "합산/CDA0155,GEA2014,GEA7283,GEA8836",
+    "numeric": {
+      "kind": "sum",
+      "value": 10,
+      "operands": [
+        2,
+        2,
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "id": "C4-007",
+    "group": "다른 두 교과 비교",
+    "question": "수강 후보 GEA8669랑 GEA2013의 핵심역량을 각각 확인하고 싶어요.",
+    "gold": "야구 핵심역량 실용적융복합 / 인생론 핵심역량 창의적사고",
+    "pages": [
+      4,
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:022:offering"
+    ],
+    "signature": "대조/competency/GEA2013,GEA8669",
+    "pair_field": "competency",
+    "pairs": [
+      {
+        "name": "야구",
+        "code": "GEA8669",
+        "value": "실용적융복합"
+      },
+      {
+        "name": "인생론",
+        "code": "GEA2013",
+        "value": "창의적사고"
+      }
+    ]
+  },
+  {
+    "id": "C4-008",
+    "group": "다른 두 교과 비교",
+    "question": "수강 후보 GEA8588랑 GEA8670의 관련학과을 각각 확인하고 싶어요.",
+    "gold": "한반도의평화와통일 관련학과 국제관계 / 일반화학 관련학과 공학융합학부",
+    "pages": [
+      7,
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering"
+    ],
+    "signature": "대조/related_department/GEA8588,GEA8670",
+    "pair_field": "related_department",
+    "pairs": [
+      {
+        "name": "한반도의평화와통일",
+        "code": "GEA8588",
+        "value": "국제관계"
+      },
+      {
+        "name": "일반화학",
+        "code": "GEA8670",
+        "value": "공학융합학부"
+      }
+    ]
+  },
+  {
+    "id": "C4-009",
+    "group": "다른 두 교과 비교",
+    "question": "수강 후보 GEA7536랑 GEA8801의 학점을 각각 확인하고 싶어요.",
+    "gold": "과학기술과인문예술의융합 학점 3 / AI융합아카데미 학점 2",
+    "pages": [
+      2,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:017:offering"
+    ],
+    "signature": "대조/credits/GEA7536,GEA8801",
+    "pair_field": "credits",
+    "pairs": [
+      {
+        "name": "과학기술과인문예술의융합",
+        "code": "GEA7536",
+        "value": 3
+      },
+      {
+        "name": "AI융합아카데미",
+        "code": "GEA8801",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "C4-010",
+    "group": "새 연계표 셀",
+    "question": "연계표에서 '지역형 리더 역량' 행 × '전공기초능력' 열의 연계성은 어떻게 읽어요?",
+    "gold": "지역형 리더 역량과 전공기초능력의 연계성 높음.",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:01:row:001:cell:01:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:15:table:01:row:001:cell:01:alignment",
+    "strength": "high"
+  },
+  {
+    "id": "C4-011",
+    "group": "새 연계표 셀",
+    "question": "연계표에서 '창의적사고 역량' 행 × '문제해결 능력' 열의 연계성은 어떻게 읽어요?",
+    "gold": "창의적사고 역량과 문제해결 능력의 연계성 없음.",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:01:row:002:cell:04:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:15:table:01:row:002:cell:04:alignment",
+    "strength": "none"
+  },
+  {
+    "id": "C4-012",
+    "group": "학생의 부족학점",
+    "question": "연계전공 학생입니다. 교양 합계로 지금 20학점을 취득했을 때 부족분은 몇 학점인가요?",
+    "gold": "교양 합계 34학점, 취득 20학점, 부족 14학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:006:track"
+    ],
+    "signature": "부족/연계전공/general_total_credits/20",
+    "numeric": {
+      "kind": "gap",
+      "limit": 34,
+      "earned": 20,
+      "value": 14
+    }
+  },
+  {
+    "id": "C4-013",
+    "group": "학생의 부족학점",
+    "question": "단일전공 학생입니다. 전공 합계로 지금 63학점을 취득했을 때 부족분은 몇 학점인가요?",
+    "gold": "전공 합계 78학점, 취득 63학점, 부족 15학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "signature": "부족/단일전공/major_total_credits/63",
+    "numeric": {
+      "kind": "gap",
+      "limit": 78,
+      "earned": 63,
+      "value": 15
+    }
+  },
+  {
+    "id": "C4-014",
+    "group": "교환학생 수강 메모",
+    "question": "GEA7309의 영문명과 교양영역을 같이 적어주세요. 교환학생에게 보낼 계획표예요.",
+    "gold": "영문명 Statistics and Exercises 2, 교양영역 자연·과학·기술의이해.",
+    "pages": [
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:004:offering"
+    ],
+    "signature": "필드/GEA7309/english_name,area",
+    "expected_values": {
+      "english_name": "Statistics and Exercises 2",
+      "area": "자연·과학·기술의이해"
+    }
+  },
+  {
+    "id": "C4-015",
+    "group": "교환학생 수강 메모",
+    "question": "GEA6005의 영문명과 교양영역을 같이 적어주세요. 교환학생에게 보낼 계획표예요.",
+    "gold": "영문명 Introduction to Music & Appreciation, 교양영역 인문예술.",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:020:offering"
+    ],
+    "signature": "필드/GEA6005/english_name,area",
+    "expected_values": {
+      "english_name": "Introduction to Music & Appreciation",
+      "area": "인문예술"
+    }
+  },
+  {
+    "id": "C4-016",
+    "group": "예술대학 인정 상한",
+    "question": "예술대학인데 교양 57학점을 이수했어요. 졸업에 인정되는 학점이랑 초과 학점이 각각 얼마예요?",
+    "gold": "인정 50학점, 초과 7학점.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "signature": "상한/예술대학/57",
+    "cap_values": [
+      50,
+      7
+    ]
+  }
+]

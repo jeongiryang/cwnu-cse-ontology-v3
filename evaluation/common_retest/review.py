@@ -11,7 +11,8 @@ from evaluation.policy_compare.review import FRESH as COMMON, OUT as PREV
 from .measure import ROOT,OUT,BANKS
 
 BASE_RUNS=[f"{r}-{suffix}" for r in ("baseline","candidate") for suffix in ("630","common","fresh","independent")]
-FINAL_RUNS=[f"final-{suffix}" for suffix in BANKS]+["baseline-sealed"]
+FINAL_RUNS=[f"final-{suffix}" for suffix in ("630","common","fresh","independent","sealed")]+["baseline-sealed"]
+RELEASE_RUNS=[f"release-{suffix}" for suffix in BANKS]+["baseline-confirmation"]
 manual_path=OUT/"semantic-review.json"
 
 def save(path,obj):
@@ -29,9 +30,9 @@ def rubric(q,tag):
         return "과학기술글쓰기가 해당 선택지다. PDF 1쪽은 인문학·사회과학·과학기술 중 택1로 적었고, 이공계열 모두에게 특정 하나만 의무화한다는 문구는 없다."
     return q["gold"]
 
-def runs_ready(final):
+def runs_ready(final,release=False):
     result={}
-    for run in BASE_RUNS+(FINAL_RUNS if final else []):
+    for run in BASE_RUNS+(FINAL_RUNS if final or release else [])+(RELEASE_RUNS if release else []):
         tag=run.split("-")[1]
         rs=records(OUT/(run+".jsonl"))
         if set(rs)!=set(bank(tag)):
@@ -157,16 +158,18 @@ def all_marks(runs):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("command",choices=("prepare","counts","finish"));p.add_argument("--final",action="store_true")
+    p.add_argument("--release",action="store_true")
     p.add_argument("--review-file",type=str)
     args=p.parse_args()
-    marks,pending=all_marks(runs_ready(args.final))
+    marks,pending=all_marks(runs_ready(args.final,args.release))
     if args.command=="prepare":
         if not args.review_file:raise ValueError("Set --review-file outside the product tree")
         from pathlib import Path
         save(Path(args.review_file),pending)
     if args.command=="finish":
         if pending:raise SystemExit(f"{len(pending)} semantic decisions pending")
-        save(OUT/("final-judgments.json" if args.final else "first-judgments.json"),marks)
+        archive = "release-judgments.json" if args.release else ("final-judgments.json" if args.final else "first-judgments.json")
+        save(OUT/archive,marks)
     print("semantic decisions pending",len(pending))
     for run,js in marks.items():print(run,dict(Counter(j["grade"] if j else "?" for j in js.values())))
 
