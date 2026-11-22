@@ -23,6 +23,12 @@ def bank(tag):
     if tag=="common":return COMMON
     return {q["id"]:q for q in read(ROOT/BANKS[tag][0])}
 
+def rubric(q,tag):
+    if tag=="630":return display_gold(q)
+    if q.get("signature")=="안내/15":
+        return "과학기술글쓰기가 해당 선택지다. PDF 1쪽은 인문학·사회과학·과학기술 중 택1로 적었고, 이공계열 모두에게 특정 하나만 의무화한다는 문구는 없다."
+    return q["gold"]
+
 def runs_ready(final):
     result={}
     for run in BASE_RUNS+(FINAL_RUNS if final else []):
@@ -64,6 +70,11 @@ def literal(q,r):
         pos=bool(re.search("표시(?:가|는)?있|표시되어있|필수(?:이수)?과목입니다",flat))
         if (neg,pos)==(not values["minor_required"],values["minor_required"]):return passed()
     elif values:
+        if "course_code" in values and set(re.findall(r"(?:GEA|CDA)\d{4}", s.upper()))!={values["course_code"]}:
+            return None
+        if "category" in values:
+            categories={v for v in ("기초교양","균형교양","확대교양","전공선택","전공필수") if v in flat}
+            if categories!={values["category"]}:return None
         projected=verified_form(q,r)
         if projected:return projected
     if "placement" in q:
@@ -124,7 +135,7 @@ def all_marks(runs):
             else:
                 j=reviewed.get(k,{}).get(sig) or past().get((k,sig)) or legacy.get(k) or literal(q,r)
             result[run][k]=j
-            if not j:pending[k+"@"+sig]=dict(id=k,question=q["question"],gold=display_gold(q) if tag=="630" else q["gold"],text=r["text"])
+            if not j:pending[k+"@"+sig]=dict(id=k,question=q["question"],gold=rubric(q,tag),text=r["text"])
     return result,dict(sorted(pending.items()))
 
 def main():

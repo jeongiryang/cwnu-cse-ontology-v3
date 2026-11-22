@@ -11,7 +11,7 @@ from evaluation.distillation.assess import GRADES,records
 from evaluation.distillation.report import display_gold,quoted,stage,trace
 from evaluation.policy_compare.report import source as legacy_source
 from evaluation.policy_compare.review import OUT as PREV
-from .review import all_marks,bank,runs_ready,save
+from .review import all_marks,bank,runs_ready,save,rubric
 from .measure import ROOT,OUT,BANKS
 
 LABELS={"630":"기존 630","common":"이전 공통 36와 성적표 4","fresh":"미학습 신규 40","independent":"별도 독립 500","sealed":"수정 후 처음 공개한 40"}
@@ -50,7 +50,7 @@ def summarize(final):
     if pending:raise SystemExit(f"{len(pending)} questions still need a decision")
     rounds=["baseline","candidate"]+(["final"] if final else [])
     last=rounds[-1]
-    meta={}; summary=[
+    meta={}; paired={}; summary=[
         "# 정확도와 브라우저 스트리밍 시간","",
         "첫 본문은 전송 버튼을 누른 뒤 사용자가 읽을 수 있는 글자가 처음 화면에 나타난 시점이다. 완료는 브라우저에서 한 답변의 스트림이 끝나고 다시 입력할 수 있게 된 시점이다. 시간은 초 단위 중앙값 / 95백분위수다. 완전정답만 정확도 분자에 포함했다.","",
         "| 문항·버전 | 완전정답 | 부분 | 오답 | 판단 보류 | 실행 오류 | 첫 본문 중앙 / p95 (초) | 완료 중앙 / p95 (초) |",
@@ -67,6 +67,22 @@ def summarize(final):
     for version in rounds:
         rs=runs[version+"-common"];js=marks[version+"-common"];trows.append(row(VERSIONS[version],js,{k:rs[k] for k in teacher}))
     summary.extend(trows)
+    pair_lines=["","## 같은 질문에 대한 시간 변화","",
+                "| 질문 집합 | 비교 | 첫 본문 차이 중앙값 (초) | 완료 차이 중앙값 (초) | 완료가 더 빠른 문항 |",
+                "|---|---|---:|---:|---:|"]
+    for tag in ("630","fresh","independent","sealed"):
+        for v in rounds[1:]:
+            prev="baseline-"+tag;now=v+"-"+tag
+            if now not in runs or prev not in runs:continue
+            ids=[k for k,r in runs[now].items() if r["outcome"]=="done" and runs[prev][k]["outcome"]=="done" and
+                 all(r.get(f)!=None and runs[prev][k].get(f)!=None for f in ("first_text_ms","total_client_ms"))]
+            if not ids:continue
+            delta={f:[(runs[now][k][f]-runs[prev][k][f])/1000 for k in ids] for f in ("first_text_ms","total_client_ms")}
+            faster=sum(t<0 for t in delta["total_client_ms"])
+            first,done=(median(delta[f]) for f in ("first_text_ms","total_client_ms"))
+            paired[now]=dict(n=len(ids),first_delta_s=first,done_delta_s=done,faster=faster)
+            pair_lines.append(f"| {LABELS[tag]} | {VERSIONS[v]} − 수정 전 | {first:+.4f} | {done:+.4f} | {faster}/{len(ids)} |")
+    pair_lines+=["","음수는 수정본이 빨랐다는 뜻이다. 각 문항의 두 실측값을 짝지어 뺐다."]
     summary+=["","팀원 수치는 직전 공개 서비스 측정 당시의 동일 질문과 실제 답변이다. 우리 앱은 같은 PC에서 두 버전 모두 같은 연구실 27B와 동일한 의도 분류 어댑터를 사용했다. 서로 다른 네트워크 경로를 포함한 학생 체감 시간이다.","",
               "[팀원만 맞힌 6건의 원문·원인](six.md) · [공통 36문항의 실제 답변 비교](common36.md)","","## 독립 500문항의 구성","",
               "| 유형 | 수정 전 | 6건 원인 수정 후 |"+(" 추가 수정 후 |" if final else ""),"|---|---:|---:|"+("---:|" if final else "")]
@@ -74,6 +90,7 @@ def summarize(final):
         ids=[k for k,q in bank("independent").items() if q["group"]==g]
         vals=[f"{sum(marks[m+'-independent'][k]['grade']=='P' for k in ids)}/{len(ids)}" for m in rounds]
         summary.append("| "+g+" | "+" | ".join(vals)+" |")
+    summary+=pair_lines
     summary+=["","## 평가 방법","",
               "- 최초 답변을 보존했다. 각 문항은 독립된 브라우저 세션에서 한 번 제출했고 같은 GPU에 동시 요청을 보내지 않았다. 엑셀 문항은 매번 해당 가상 파일을 실제 업로드했다. 채팅 시간은 업로드 완료 뒤 질문 제출부터 계산했다.",
               "- 기존 630에는 교수·조교·학생 질문, 표현 변형, 서비스 안전성과 성적표가 들어 있다. 미학습 40, 별도 독립 500, 최종 검증 40은 서로 겹치지 않게 고정했다. 독립 500은 PDF 19쪽 전부를 다루고 서로 다른 원문 행 373개를 참조한다. 한 규정은 대상이나 연산을 바꾸어 다시 물을 수 있다.",
@@ -107,7 +124,7 @@ def summarize(final):
         fail_count=0
         for k,q in bank(tag).items():
             j=marks[lname][k];r=runs[lname][k]
-            gold=display_gold(q) if tag=="630" else q["gold"]
+            gold=rubric(q,tag)
             top=heading(k+" · "+GRADES[j["grade"]])
             common_lines=[q["question"],"","기준 답　"+gold,"","원자료　"+reference(q,tag)]
             lines+=top+common_lines
@@ -125,11 +142,20 @@ def summarize(final):
         write("items-"+tag+".md",lines);all_items.append("- ["+LABELS[tag]+"](items-"+tag+".md)")
     write("items.md",all_items);write("remaining.md",failures)
     for name,rs in runs.items():
-        path=OUT/(name+".jsonl");header=json.loads(path.open(encoding="utf8").readline())
+        path=OUT/(name+".jsonl")
+        with path.open(encoding="utf8") as f:header=json.loads(f.readline())
+        release,tag=name.split("-")
+        bank_path=ROOT/(BANKS[tag][0] or "evaluation/benchmark630/cases.json")
+        if hashlib.sha256(bank_path.read_bytes()).hexdigest()!=header["sha256"]:
+            raise ValueError("Question file hash differs from actual capture: "+name)
+        product_ref=PROD.get(release) or (OUT/"final-product.txt").read_text("utf8").strip()
+        product_tree=subprocess.check_output(["git","rev-parse",product_ref+":curriculum"],cwd=ROOT,text=True).strip()
         meta[name]={"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"browser":header.get("browser"),
-                    "capture_checkout":header.get("commit"),"case_hash":header.get("sha256"),"start":header.get("start"),
+                    "capture_checkout":header.get("commit"),"product":product_ref,"curriculum_tree":product_tree,
+                    "case_hash":header.get("sha256"),"start":header.get("start"),
                     **score(marks[name],rs)}
     save(OUT/"manifest.json",meta)
+    save(OUT/"paired-latency.json",paired)
     print("\n".join(summary[4:next(i for i,x in enumerate(summary) if i>4 and "독립 500문항의 구성" in x)]))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--final",action="store_true");summarize(p.parse_args().final)
