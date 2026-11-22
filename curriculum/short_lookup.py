@@ -10,14 +10,9 @@ from .table_lookup import table_answer
 YEAR_RANGE = re.compile(r"(?<!\d)((?:19|20)?\d{2})(?:학년도|년)?\s*[~∼～–—-]\s*((?:19|20)?\d{2})(?!\d)")
 
 
-def year_interval(question):
-    match = YEAR_RANGE.search(question)
-    if not match:
-        return None
-    lo, hi = (int(value) for value in match.groups())
-    lo = lo + 2000 if lo < 100 else lo
-    hi = hi + 2000 if hi < 100 else hi
-    return (lo, hi) if lo <= hi else None
+def curriculum_year(value):
+    year = int(value)
+    return year+2000 if year<100 else year
 
 
 def historical_cells(rules, question, q, interval):
@@ -68,13 +63,14 @@ def general_row(rules, q):
             names = group["areas"]
             empty = next((area for area in names if re.search(re.escape(norm(area))+r"(?:영역)?(?:이|은|에서)?0(?:개|과목)", q)
                           or ("자연영역0" in q and area.startswith("자연"))), None)
-            rule = (f"균형교양은 {', '.join(names)}의 {len(names)}개 영역에서 각각 1과목 이상, "
-                    f"합계 {group['credits']}학점 이상 이수해야 합니다.")
+            rule = (f"균형교양 영역은 {', '.join(names)}입니다. {group['method']}해야 하며, "
+                    f"합계 {group['credits']}학점 이상이 필요합니다.")
             if empty:
                 return table_answer(f"{empty} 영역을 아직 이수하지 않아 영역 요건은 미충족입니다. "+rule, [group], ["areas", "credits"])
             if re.search("각각|각영역|영역별|영역마다", q) and re.search("과목", q) and not re.search("학점씩|중복|둘|두과목|부족|남은|몇개더|다른", q):
                 return table_answer(rule, [group], ["areas", "credits"])
-    if re.search("인공지능입문|ai입문", q) and re.search("이공계|인문사회계", q):
+    needs_other_columns = re.search("학수번호|코드|시수|학기|학점|영문|선수|대체",q)
+    if re.search("인공지능입문|ai입문", q) and re.search("이공계|인문사회계", q) and not needs_other_columns:
         audience = "이공계열" if "이공계" in q else "인문·사회"
         if "이공계" in q and "인문사회" in q:
             return None
@@ -150,9 +146,12 @@ def track_cell(rules, q):
 def short_lookup(knowledge, question):
     q = canonical(question)
     rules = knowledge.rules
-    interval = year_interval(question)
-    if interval:
-        return historical_cells(rules, question, q, interval)
+    intervals = YEAR_RANGE.findall(question)
+    if intervals:
+        if len(intervals)!=1:
+            return None
+        lo, hi = map(curriculum_year,intervals[0])
+        return historical_cells(rules,question,q,(lo,hi)) if lo<=hi else None
     if re.search(r"20(?:0\d|1\d|2[0-5])|(?:\d\d)학번",q) and not re.search("26학번|2026",q):
         return None
     if "전공필수" in q and re.search(r"0(?:인|점|학점)|학점(?:이|은)?0",q) and re.search("과목명|이름|목록",q) and not re.search("제외|빼고|말고|대체",q):

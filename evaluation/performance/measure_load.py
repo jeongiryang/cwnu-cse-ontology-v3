@@ -17,10 +17,11 @@ def main():
     parser.add_argument("url")
     parser.add_argument("product")
     parser.add_argument("node")
+    parser.add_argument("--panel",type=Path,default=ROOT/"evaluation/performance/panel.json")
     args = parser.parse_args()
     out = ROOT/"reports/performance"
     out.mkdir(parents=True,exist_ok=True)
-    panel = ROOT/"evaluation/performance/panel.json"
+    panel = args.panel.resolve()
     bank = ROOT/"evaluation/benchmark630/cases.json"
     with urlopen(args.url+"/api/health",timeout=5) as response:
         health = json.load(response)
@@ -39,7 +40,7 @@ def main():
     if meta_path.exists() and json.loads(meta_path.read_bytes())!=meta:
         raise ValueError("Measurement conditions changed")
     save(meta_path,meta)
-    env = {**os.environ, "BENCH_RESIDENT_URL":resident,"BENCH_RESIDENT_DIGEST":DIGEST}
+    env = {**os.environ, "BENCH_PANEL":str(panel),"BENCH_RESIDENT_URL":resident,"BENCH_RESIDENT_DIGEST":DIGEST}
     raw = out/(args.tag+".jsonl")
     subprocess.run([args.node,"evaluation/benchmark630/browser.mjs","control",args.url,str(raw),"load"],
                    cwd=ROOT,env=env,check=True)

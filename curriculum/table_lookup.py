@@ -198,7 +198,9 @@ def scoped_lookup(knowledge,question):
         if m:
             rows=[r for r in rules if r["kind"]=="EducationalGoal" and r["name"].endswith(m[1] or m[2])]
             if rows:return table_answer(rows[0]["text"],rows[:1],["definition"])
-    if re.search("뜻|어떤|말해|무엇|정의|구체적|의미|설명",q) and not re.search("로드맵|몇과목|몇학점|연계",q):
+    definition_request = re.search("뜻|어떤|말해|무엇|정의|구체적|의미|설명",q)
+    quoted_definition = not courses and re.search("뭐라(?:고)?(?:풀|적|되|돼)|어떻게(?:풀|적혀|정의)",q)
+    if (definition_request or quoted_definition) and not re.search("로드맵|몇과목|몇학점|연계",q):
         rows=[r for r in rules if r["kind"]=="MajorAbilityDefinition" and norm(r["name"].split(" ",2)[1]).removesuffix("능력") in q]
         if rows:return table_answer(" / ".join(r["text"] for r in rows),rows,["definition"])
     if "확대교양" in q and "영역" in q and not courses and re.search("이름|종류|두영역|하위|뭐|무엇",q):
