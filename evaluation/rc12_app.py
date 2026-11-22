@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 import os
 
 from curriculum import web
+from curriculum.model_queue import ModelSlots
 from curriculum.models import Endpoint,Models,RC12_TAG
 
 class RC12Transport(Models):
@@ -25,7 +26,7 @@ class RC12Transport(Models):
 async def with_original_transport(app):
     async with web.lifespan(app):
         original=app.state.models
-        app.state.models=RC12Transport()
+        app.state.models=ModelSlots(RC12Transport(),RC12_TAG)
         try:yield
         finally:
             await app.state.models.close()

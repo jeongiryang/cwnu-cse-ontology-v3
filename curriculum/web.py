@@ -11,7 +11,8 @@ from pydantic import BaseModel, Field
 
 from .chat import answer
 from .audit_context import AuditResults
-from .models import Models
+from .models import Models, RC12_TAG
+from .model_queue import ModelSlots, observed_answer
 from .retrieval import Knowledge
 from .store import ROOT, SOURCE, connection
 from .transcript import audit
@@ -26,7 +27,7 @@ class Question(BaseModel):
 async def lifespan(app):
     driver,database=connection()
     app.state.knowledge=await asyncio.to_thread(Knowledge,driver,database)
-    app.state.models=Models()
+    app.state.models=ModelSlots(Models(), RC12_TAG)
     app.state.build=os.environ.get("V3_BUILD_ID","")
     app.state.audits=AuditResults()
     try: yield
@@ -72,7 +73,7 @@ async def chat(item:Question):
     if item.audit_id and result is None:
         raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
     async def events():
-        async for event,payload in answer(app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question):
+        async for event,payload in observed_answer(answer,app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question):
             yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
 

@@ -15,6 +15,7 @@ from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import alternate, interpret, unsupported_identity
 from .distilled_rules import rules_answer
+from .short_lookup import short_lookup
 from .teacher_evidence import supporting_example
 from .teacher_style import exact_example
 from .policies import applicability
@@ -75,7 +76,11 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         focus=academic_focus(knowledge,question) if not (local or service or typed) else None
         if focus and focus.body and course_rows(knowledge,question) and not any(":offering#" in x for x in focus.cells):
             focus.body=""
+        if not (service or local or typed or focus.body):
+            typed=short_lookup(knowledge,question)
         if service or local or typed or focus.body:
+            timings["intent_ms"]=span(t)
+            evidence_start=perf_counter()
             if local:
                 body,pages,fields=local
                 evidence=[]
@@ -101,7 +106,8 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
                 evidence=[{"id":f["id"],"page":f["page"]} for f in facts]
                 route="table"
             trace.update(routes=[route],evidence=evidence,fields=fields,validation=["typed_projection"])
-            timings.update(intent_ms=0,cypher_ms=0,db_ms=span(t))
+            timings.update(cypher_ms=0,db_ms=span(evidence_start))
+            writer_start=perf_counter()
             yield "sources",{"pages":pages}
             body=alternate(question,body,typed)
             if pages:body+=" "+" ".join(f"[발췌 {p}쪽]" for p in pages)
@@ -109,7 +115,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             timings["first_body_ms"]=elapsed()
             for offset in range(0,len(body),40):
                 yield "delta",{"text":body[offset:offset+40]}
-            timings.update(total_ms=elapsed(),answer_ms=0)
+            timings.update(total_ms=elapsed(),answer_ms=span(writer_start))
             yield "done",{"timings":timings,"trace":trace}
             return
         direct=knowledge.course_ids(question,[])

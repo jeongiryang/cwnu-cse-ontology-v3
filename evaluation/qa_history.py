@@ -103,13 +103,15 @@ def evidence(file, byid, byhash):
             fixture=ident;answer=clean_actual(row['actual'])
         if answer is None and row.get('status') is not None and not file.stem.endswith('-transport'):continue
         metrics=row.get('metrics') or {};elapsed=metrics.get('elapsed_seconds')
+        model_wait=(row.get("terminal") or {}).get("timings",{}).get("model_queue_ms")
+        queued=metrics.get("queued_seconds",row.get("queued_seconds")) if model_wait is None else model_wait/1000
         yield line,dict(id=ident,attempt_key=key,input=inp,answer=answer,workbook=fixture,purpose=purpose,
                 system='팀원' if is_teacher else '11월 시연' if file.stem.startswith('legacy') else '우리',
                 product=run.get('product') or header.get('snapshot') or header.get('commit') or row.get('identity') or row.get('snapshot') or header.get('build'),
                 models=header.get('models'),adapter=(run.get('student') or {}).get('adapter'),utc=row.get('utc') or row.get('started_at') or previous.get('t') or header.get('started_at'),
                 expected=q.get('gold',q.get('expected',row.get('gold',row.get('expected')))),source_ids=q.get('source_ids'),pages=q.get('pages'),
                 first_ms=row.get('first_text_ms'),complete_ms=row.get('total_client_ms'),request_elapsed_ms=row.get('elapsed_ms'),
-                queue_s=metrics.get('queued_seconds',row.get('queued_seconds')),service_s=elapsed if elapsed is not None else row.get('server_elapsed_seconds'),
+                queue_s=queued,service_s=elapsed if elapsed is not None else row.get('server_elapsed_seconds'),
                 http_status=row.get('http_status',row.get('status')),outcome=row.get('outcome') or row.get('request_status') or row.get('status') or ('file_result' if fixture else None),
                 error=row.get('error'),raw_answer_sha256=digest((answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,sort_keys=True)).encode()) if answer is not None else None)
 

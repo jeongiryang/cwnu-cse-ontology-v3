@@ -16,7 +16,7 @@ const expectedModels={
   hybrid:{intent:q27,cypher:q27,answer:q4},
   roles:{intent:q4,cypher:"neo4j/text-to-cypher-Gemma-3-4B-Instruct-2025.04.0",answer:q4}
 };
-if(!Object.hasOwn(expectedModels,model)||!base||!out||!["single","panel","probe"].includes(mode))throw Error("Use control|hybrid|roles URL output.jsonl single|panel|probe");
+if(!Object.hasOwn(expectedModels,model)||!base||!out||!["single","panel","probe","load"].includes(mode))throw Error("Unknown model, endpoint or benchmark mode");
 const raw=fs.readFileSync(process.env.BENCH_CASES || path.join(dir,"cases.json"));
 const cases=JSON.parse(raw), idMap=new Map(cases.map(x=>[x.id,x]));
 const fixturePath=process.env.BENCH_FIXTURES || path.join(dir,"sheets","cases.json");
@@ -90,7 +90,7 @@ function assessAudit(actual,f){
   if(f.issue&&!actual?.issues?.some(i=>i.reason.includes(f.issue)))diffs.push({field:"issue",expected:f.issue});
   return diffs;
 }
-async function attempt(item,key) {
+async function attempt(item,key,ready=null) {
   if(finished.has(key))return;
   if(process.env.BENCH_RESIDENT_URL) {
     const pausedAt=Date.now();
@@ -138,13 +138,21 @@ async function attempt(item,key) {
       prior={question:item.primer,text:await page.locator(".turn .answer").last().textContent()};
     }
     await page.locator("#q").fill(item.question);
-    await page.locator("#send").click();
+    let submittedAt=null;
+    if(ready){
+      const deadline=await ready();
+      submittedAt=await page.evaluate(async at=>{
+        await new Promise(resolve=>setTimeout(resolve,Math.max(0,at-Date.now())));
+        document.querySelector("#chat").requestSubmit(document.querySelector("#send"));
+        return performance.timeOrigin+window.bench.chatStart;
+      },deadline);
+    } else await page.locator("#send").click();
     await page.waitForFunction(()=>!document.querySelector("#send").disabled,null,{timeout:240000});
     const ui=await page.evaluate(async()=>({text:document.querySelectorAll(".turn .answer")[window.bench.turn].textContent,ui_status:document.querySelector("#cs").textContent,
       first_text_ms:window.bench.first??null,total_client_ms:window.bench.done??null,wire:await window.bench.wire||""}));
     const server=decode(ui.wire);delete ui.wire;
     server.wire_matches_ui=server.body===ui.text;delete server.body;
-    append({event:"result",key,id:item.id,question:item.question,...ui,...server,...(audit?{audit}:{}),...(prior?{prior}:{})});
+    append({event:"result",key,id:item.id,question:item.question,...ui,...server,...(submittedAt===null?{}:{submit_epoch_ms:submittedAt}),...(audit?{audit}:{}),...(prior?{prior}:{})});
   }catch(error){
     if(!started)throw error;
     append({event:"result",key,id:item.id,outcome:"client_error",text:"",error:String(error).slice(0,550)});
@@ -154,6 +162,29 @@ async function attempt(item,key) {
 try{
   if(mode==="single"){for(const id of params.order)await attempt(idMap.get(id),id);}
   if(mode==="probe")await attempt({id:"probe",question:"이 서비스에서 어떤 질문을 할 수 있나요?"},"probe");
+  if(mode==="load"){
+    const panel=JSON.parse(fs.readFileSync(process.env.BENCH_PANEL || path.join(dir,"../performance/panel.json")));
+    if(panel.cases.some(id=>!idMap.has(id)))throw Error("Unknown load panel question");
+    for(let rep=1;rep<=panel.repetitions;rep++){
+      for(const load of panel.loads){
+        for(let i=0;i<panel.cases.length;i+=load){
+          const ids=panel.cases.slice(i,i+load);
+          const key=id=>[rep,load,id].join("/");
+          if(ids.every(id=>finished.has(key(id))))continue;
+          if(ids.some(id=>finished.has(key(id))))throw Error("Incomplete past batch cannot be resubmitted");
+          let arrived=0,release,timer;
+          const waiting=new Promise((resolve,reject)=>{
+            release=resolve;
+            timer=setTimeout(()=>reject(Error("Browser session synchronization timed out")),25000);
+          });
+          waiting.catch(()=>{});
+          const ready=()=>{if(++arrived===ids.length)release(Date.now()+300);return waiting;};
+          try{await Promise.all(ids.map(id=>attempt(idMap.get(id),key(id),ready)));}
+          finally{clearTimeout(timer);}
+        }
+      }
+    }
+  }
   if(mode==="panel"){
     for(let rep=1;rep<=3;rep++){
       for(const concurrency of [1,4]){
