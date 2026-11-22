@@ -1,0 +1,701 @@
+[
+  {
+    "group": "규정 적용·계산",
+    "question": "예술대학 학생이 교양 53학점을 취득했다면 상한을 적용한 졸업 인정학점과 초과분은 각각 얼마인가요?",
+    "gold": "50학점 인정, 초과 3학점.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "signature": "상한/예술대학/53",
+    "cap_values": [
+      50,
+      3
+    ],
+    "id": "V4-001"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "GEA7565 · CDA0014, 이 과목들 학점 더하면 몇 점이야?",
+    "gold": "2 + 3 = 5학점.",
+    "pages": [
+      3,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:012:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:008:offering"
+    ],
+    "signature": "합산/CDA0014,GEA7565",
+    "numeric": {
+      "kind": "sum",
+      "value": 5,
+      "operands": [
+        2,
+        3
+      ]
+    },
+    "id": "V4-002"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA8649 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",
+    "gold": "교양영역 인문예술, 핵심역량 실용적융복합",
+    "pages": [
+      6
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:002:offering"
+    ],
+    "signature": "필드/GEA8649/area,competency",
+    "expected_values": {
+      "area": "인문예술",
+      "competency": "실용적융복합"
+    },
+    "id": "V4-003"
+  },
+  {
+    "group": "로드맵",
+    "question": "로드맵에서 『데이타통신』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+    "gold": "3학년 2학기 전공기초능력",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:1"
+    ],
+    "signature": "배치/pdf19:curriculum:2026:page:15:table:02:row:006:cell:02:placement:1",
+    "placement": {
+      "year": 3,
+      "term": "2학기",
+      "major_ability": "전공기초능력"
+    },
+    "id": "V4-004"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "정보보안하고 디지털시대의미디어와개인의 이수구분을 각각 써 주실래요?",
+    "gold": "정보보안 이수구분 전공선택 / 디지털시대의미디어와개인 이수구분 균형교양",
+    "pages": [
+      3,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:003:offering"
+    ],
+    "signature": "대조/category/CDA0153,GEA8660",
+    "pair_field": "category",
+    "pairs": [
+      {
+        "name": "정보보안",
+        "code": "CDA0153",
+        "value": "전공선택"
+      },
+      {
+        "name": "디지털시대의미디어와개인",
+        "code": "GEA8660",
+        "value": "균형교양"
+      }
+    ],
+    "id": "V4-005"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "졸업 잔여을 12학점 채운 부전공 학생의 부족 학점은 얼마야?",
+    "gold": "졸업 잔여 기준 18학점, 인정 12학점. 부족 6학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:004:track"
+    ],
+    "signature": "부족/부전공/graduation_remaining_credits/12",
+    "numeric": {
+      "kind": "gap",
+      "value": 6,
+      "limit": 18,
+      "earned": 12
+    },
+    "id": "V4-006"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7309 수업은 어떤 핵심역량으로 분류되나요?",
+    "gold": "핵심역량 실용적융복합",
+    "pages": [
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:004:offering"
+    ],
+    "signature": "필드/GEA7309/competency",
+    "expected_values": {
+      "competency": "실용적융복합"
+    },
+    "id": "V4-007"
+  },
+  {
+    "group": "성적표",
+    "question": "편입 이력 있는 제 파일에서 일반 신입생과 똑같이 최종 충족을 확정할 수 있나요?",
+    "gold": "편입 인정내역·적용과정 확인 필요.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "판정/XLS-22",
+    "fixture": "XLS-22",
+    "source": "독립 정답표 evaluation/benchmark630/sheets/cases.json, XLS-22",
+    "id": "V4-008"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA3044 수업은 어떤 핵심역량으로 분류되나요?",
+    "gold": "핵심역량 실용적융복합",
+    "pages": [
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:005:offering"
+    ],
+    "signature": "필드/GEA3044/competency",
+    "expected_values": {
+      "competency": "실용적융복합"
+    },
+    "id": "V4-009"
+  },
+  {
+    "group": "과목 조회",
+    "question": "관련학과가 어디예요? 『환경생태학의이해』 문의하려고요.",
+    "gold": "관련학과 생물학 화학융합",
+    "pages": [
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:007:offering"
+    ],
+    "signature": "필드/GEA4020/related_department",
+    "expected_values": {
+      "related_department": "생물학 화학융합"
+    },
+    "id": "V4-010"
+  },
+  {
+    "group": "과목 조회",
+    "question": "제 계획표에 『성과사랑의철학』을 넣었는데 교양영역하고 학점 칸을 어떻게 채울까요?",
+    "gold": "교양영역 인문예술, 학점 3",
+    "pages": [
+      4
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:023:offering"
+    ],
+    "signature": "필드/GEA2014/area,credits",
+    "expected_values": {
+      "area": "인문예술",
+      "credits": 3
+    },
+    "id": "V4-011"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "수강 후보 두 개예요. GAST공학전공탐색Ⅰ와 우리시대의윤리, 각각의 관련학과이 뭔가요?",
+    "gold": "GAST공학전공탐색Ⅰ 관련학과 공학융합학부 / 우리시대의윤리 관련학과 교양교육원",
+    "pages": [
+      3,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:024:offering"
+    ],
+    "signature": "대조/related_department/GEA8697,GEA8703",
+    "pair_field": "related_department",
+    "pairs": [
+      {
+        "name": "GAST공학전공탐색Ⅰ",
+        "code": "GEA8697",
+        "value": "공학융합학부"
+      },
+      {
+        "name": "우리시대의윤리",
+        "code": "GEA8703",
+        "value": "교양교육원"
+      }
+    ],
+    "id": "V4-012"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "수강제한 교양 목록에서 『현대생활과세금』에 제한을 받는 학과가 어디예요? 과목이 제한된 이유도 궁금해요.",
+    "gold": "세무 학과, 주전공 성격의 교양교과목으로 해당학과 수강을 제한함",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4"
+    ],
+    "signature": "안내/pdf19:curriculum:2026:page:02:table:01:row:001:restriction:4",
+    "id": "V4-013"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "독일여행스케치하고 힘의전달과이해의 교양영역을 각각 써 주실래요?",
+    "gold": "독일여행스케치 교양영역 소양교육 / 힘의전달과이해 교양영역 자연·과학·기술의이해",
+    "pages": [
+      10,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:011:offering"
+    ],
+    "signature": "대조/area/GEA8533,GEA8601",
+    "pair_field": "area",
+    "pairs": [
+      {
+        "name": "독일여행스케치",
+        "code": "GEA8533",
+        "value": "소양교육"
+      },
+      {
+        "name": "힘의전달과이해",
+        "code": "GEA8601",
+        "value": "자연·과학·기술의이해"
+      }
+    ],
+    "id": "V4-014"
+  },
+  {
+    "group": "연계표",
+    "question": "교육과정 연계표 질문입니다. '학과 교육목표 3' 행과 '팀워크 능력' 열이 만나는 칸은 연계성이 어느 수준이에요?",
+    "gold": "학과 교육목표 3 → 팀워크 능력 연계성 없음.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:table:02:row:003:cell:03:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:14:table:02:row:003:cell:03:alignment",
+    "strength": "none",
+    "id": "V4-015"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "2026 교양 운영을 어느 기관이 맡는지 PDF에 쓰인 이름이 궁금해요.",
+    "gold": "교양교육원.",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:line:0013:meaning"
+    ],
+    "signature": "안내/10",
+    "source": "교양교과목 운영",
+    "id": "V4-016"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "수강 후보가 GEA8804 · GEA3003예요. 전부 이수한 학점 합계를 구해 주세요.",
+    "gold": "1 + 3 = 4학점.",
+    "pages": [
+      5,
+      6
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:022:offering"
+    ],
+    "signature": "합산/GEA3003,GEA8804",
+    "numeric": {
+      "kind": "sum",
+      "value": 4,
+      "operands": [
+        1,
+        3
+      ]
+    },
+    "id": "V4-017"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "이 안내지만 보고 다음 학기 등록금 액수를 바로 알 수 있나요?",
+    "gold": "등록금 액수는 교육과정 자료 범위 밖.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "안내/8",
+    "source": "범위",
+    "id": "V4-018"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "졸업 총학점을 129학점 채운 부전공 학생의 부족 학점은 얼마야?",
+    "gold": "졸업 총학점 기준 130학점, 인정 129학점. 부족 1학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:004:track"
+    ],
+    "signature": "부족/부전공/graduation_total_credits/129",
+    "numeric": {
+      "kind": "gap",
+      "value": 1,
+      "limit": 130,
+      "earned": 129
+    },
+    "id": "V4-019"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "제 이수유형은 단일전공이에요. 졸업 총학점 기준에서 121학점만 채웠다면 부족분은?",
+    "gold": "졸업 총학점 기준 130학점, 인정 121학점. 부족 9학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "signature": "부족/단일전공/graduation_total_credits/121",
+    "numeric": {
+      "kind": "gap",
+      "value": 9,
+      "limit": 130,
+      "earned": 121
+    },
+    "id": "V4-020"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "부전공 학생이고 전공필수로 13학점을 취득했어요. 이 항목에서 몇 학점이 더 필요한가요?",
+    "gold": "전공필수 기준 21학점, 인정 13학점. 부족 8학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:004:track"
+    ],
+    "signature": "부족/부전공/major_required_credits/13",
+    "numeric": {
+      "kind": "gap",
+      "value": 8,
+      "limit": 21,
+      "earned": 13
+    },
+    "id": "V4-021"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "GEA8637 · CDA0144 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+    "gold": "3 + 3 = 6학점.",
+    "pages": [
+      4,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:017:offering"
+    ],
+    "signature": "합산/CDA0144,GEA8637",
+    "numeric": {
+      "kind": "sum",
+      "value": 6,
+      "operands": [
+        3,
+        3
+      ]
+    },
+    "id": "V4-022"
+  },
+  {
+    "group": "성적표",
+    "question": "제 성적표에서 졸업 총학점 부족분과 잔여학점 부족분을 따로 말해 주세요.",
+    "gold": "졸업 총학점·잔여학점 각각 1학점 부족.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "판정/XLS-04",
+    "fixture": "XLS-04",
+    "source": "독립 정답표 evaluation/benchmark630/sheets/cases.json, XLS-04",
+    "id": "V4-023"
+  },
+  {
+    "group": "전공 편성",
+    "question": "전공 교과목 편성표에서 『자료구조』의 주 전공능력은 뭘로 분류돼요?",
+    "gold": "주 전공능력 전공기초",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering"
+    ],
+    "signature": "전공/CDA0008/major_ability_main",
+    "expected_values": {
+      "major_ability_main": "전공기초"
+    },
+    "id": "V4-024"
+  },
+  {
+    "group": "전공 편성",
+    "question": "전공 교과목 편성표에서 『현장실습1』의 주 전공능력은 뭘로 분류돼요?",
+    "gold": "주 전공능력 문제해결",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:017:offering"
+    ],
+    "signature": "전공/CDA0144/major_ability_main",
+    "expected_values": {
+      "major_ability_main": "문제해결"
+    },
+    "id": "V4-025"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "다정한사회다정한삶 · 일반화학실험1 · 자연과학과노벨상수상자들, 이 과목들 학점 더하면 몇 점이야?",
+    "gold": "3 + 1 + 3 = 7학점.",
+    "pages": [
+      6,
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:010:offering"
+    ],
+    "signature": "합산/GEA7528,GEA8609,GEA8807",
+    "numeric": {
+      "kind": "sum",
+      "value": 7,
+      "operands": [
+        3,
+        1,
+        3
+      ]
+    },
+    "id": "V4-026"
+  },
+  {
+    "group": "과목 조회",
+    "question": "교과목표에 GEA8803라고 된 행의 정식명칭과 교양 영역이 궁금해요.",
+    "gold": "과목명 과학기술사, 교양영역 자연·과학·기술의이해",
+    "pages": [
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:016:offering"
+    ],
+    "signature": "필드/GEA8803/course_name,area",
+    "expected_values": {
+      "course_name": "과학기술사",
+      "area": "자연·과학·기술의이해"
+    },
+    "id": "V4-027"
+  },
+  {
+    "group": "연계표",
+    "question": "'의사소통 역량'하고 '연구 능력'의 연계 강도가 높음·적음·없음 중 어디인지 표에서 읽어줘.",
+    "gold": "의사소통 역량 → 연구 능력 연계성 없음.",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:01:row:004:cell:05:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:15:table:01:row:004:cell:05:alignment",
+    "strength": "none",
+    "id": "V4-028"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "열린사고와표현에서 이공계열이 이수하는 글쓰기 과목은 어느 것인가요?",
+    "gold": "과학기술글쓰기.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:01:row:005:requirement"
+    ],
+    "signature": "안내/15",
+    "source": "열린사고와표현",
+    "id": "V4-029"
+  },
+  {
+    "group": "과목 조회",
+    "question": "관련학과가 어디예요? 『사회봉사』 문의하려고요.",
+    "gold": "관련학과 교양교육원 (학생과)",
+    "pages": [
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:019:offering"
+    ],
+    "signature": "필드/GEA7521/related_department",
+    "expected_values": {
+      "related_department": "교양교육원 (학생과)"
+    },
+    "id": "V4-030"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA8708라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+    "gold": "과목명 지구촌시대의성공과행복의철학, 이수구분 균형교양",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:002:offering"
+    ],
+    "signature": "필드/GEA8708/course_name,category",
+    "expected_values": {
+      "course_name": "지구촌시대의성공과행복의철학",
+      "category": "균형교양"
+    },
+    "id": "V4-031"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『콘텐츠로보는서양예술문화사』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+    "gold": "이수구분 균형교양, 학점 3",
+    "pages": [
+      4
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:019:offering"
+    ],
+    "signature": "필드/GEA8638/category,credits",
+    "expected_values": {
+      "category": "균형교양",
+      "credits": 3
+    },
+    "id": "V4-032"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7555 관련학과랑 이수구분, 둘 다 알 수 있을까요?",
+    "gold": "관련학과 경영, 이수구분 확대교양",
+    "pages": [
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:007:offering"
+    ],
+    "signature": "필드/GEA7555/related_department,category",
+    "expected_values": {
+      "related_department": "경영",
+      "category": "확대교양"
+    },
+    "id": "V4-033"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA2005 관련학과랑 이수구분, 둘 다 알 수 있을까요?",
+    "gold": "관련학과 사, 이수구분 균형교양",
+    "pages": [
+      4
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:014:offering"
+    ],
+    "signature": "필드/GEA2005/related_department,category",
+    "expected_values": {
+      "related_department": "사",
+      "category": "균형교양"
+    },
+    "id": "V4-034"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『표준현장실습1』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+    "gold": "이수구분 전공선택, 학점 3",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:019:offering"
+    ],
+    "signature": "필드/CDA0171/category,credits",
+    "expected_values": {
+      "category": "전공선택",
+      "credits": 3
+    },
+    "id": "V4-035"
+  },
+  {
+    "group": "로드맵",
+    "question": "진로 설계 중인데 로드맵에서 데이타베이스개론은 어느 전공능력 열에 있나요?",
+    "gold": "주체적 창의력",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:1"
+    ],
+    "signature": "배치/pdf19:curriculum:2026:page:15:table:02:row:005:cell:03:placement:1",
+    "placement": {
+      "major_ability": "주체적 창의력"
+    },
+    "id": "V4-036"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7019 강의 이수구분하고 관련학과를 수강 메모에 써줘.",
+    "gold": "이수구분 균형교양, 관련학과 반도체물리",
+    "pages": [
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:002:offering"
+    ],
+    "signature": "필드/GEA7019/category,related_department",
+    "expected_values": {
+      "category": "균형교양",
+      "related_department": "반도체물리"
+    },
+    "id": "V4-037"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "컴공 교육목표가 네 개라는데 1번 목표가 기르려는 건 뭔지 풀어줘.",
+    "gold": "학과 교육목표 1: 컴퓨터공학에 기반을 둔 미래지향적인 정보 기술인 양성",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "concept:EducationalGoal:9806fd0d52abe698a9"
+    ],
+    "signature": "안내/concept:EducationalGoal:9806fd0d52abe698a9",
+    "id": "V4-038"
+  },
+  {
+    "group": "연계표",
+    "question": "'학과 교육목표 2'하고 '연구능력'의 연계 강도가 높음·적음·없음 중 어디인지 표에서 읽어줘.",
+    "gold": "학과 교육목표 2 → 연구능력 연계성 적음.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:table:02:row:002:cell:05:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:14:table:02:row:002:cell:05:alignment",
+    "strength": "low",
+    "id": "V4-039"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『과학기술과사회』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+    "gold": "영문명 Science and Technology in Society, 학점 3",
+    "pages": [
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:017:offering"
+    ],
+    "signature": "필드/GEA8522/english_name,credits",
+    "expected_values": {
+      "english_name": "Science and Technology in Society",
+      "credits": 3
+    },
+    "id": "V4-040"
+  }
+]

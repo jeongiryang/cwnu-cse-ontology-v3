@@ -1,0 +1,693 @@
+[
+  {
+    "group": "규정 적용·계산",
+    "question": "단일전공 학생이고 전공 합계로 77학점을 취득했어요. 이 항목에서 몇 학점이 더 필요한가요?",
+    "gold": "전공 합계 기준 78학점, 인정 77학점. 부족 1학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "signature": "부족/단일전공/major_total_credits/77",
+    "numeric": {
+      "kind": "gap",
+      "value": 1,
+      "limit": 78,
+      "earned": 77
+    },
+    "id": "N4-001"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "지정 전공필수 하나를 다른 전공선택으로 바꿔 이수해도 된다는 규정인가요?",
+    "gold": "조교 문답상 지정 전공필수 대체 과목 없음.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "안내/29",
+    "source": "TA-04-05",
+    "id": "N4-002"
+  },
+  {
+    "group": "연계표",
+    "question": "매트릭스에서 '주체적 창조인'와 '학과 교육목표 4' 사이에 표시된 관계 강도를 알고 싶어요.",
+    "gold": "주체적 창조인 → 학과 교육목표 4 연계성 없음.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:table:01:row:001:cell:04:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:14:table:01:row:001:cell:04:alignment",
+    "strength": "none",
+    "id": "N4-003"
+  },
+  {
+    "group": "과목 조회",
+    "question": "이론 / 실기 순으로요. GEA3015의 두 시수는 각각 얼마죠?",
+    "gold": "이론 시수 3, 실기 시수 0",
+    "pages": [
+      7
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:018:offering"
+    ],
+    "signature": "필드/GEA3015/theory_hours,practical_hours",
+    "expected_values": {
+      "theory_hours": 3,
+      "practical_hours": 0
+    },
+    "id": "N4-004"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "재미있는인공지능이야기하고 통계적사고의 교양영역을 각각 써 주실래요?",
+    "gold": "재미있는인공지능이야기 교양영역 디지털커뮤니케이션 / 통계적사고 교양영역 자연·과학·기술의이해",
+    "pages": [
+      3,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:009:offering"
+    ],
+    "signature": "대조/area/GEA8596,GEA8631",
+    "pair_field": "area",
+    "pairs": [
+      {
+        "name": "재미있는인공지능이야기",
+        "code": "GEA8631",
+        "value": "디지털커뮤니케이션"
+      },
+      {
+        "name": "통계적사고",
+        "code": "GEA8596",
+        "value": "자연·과학·기술의이해"
+      }
+    ],
+    "id": "N4-005"
+  },
+  {
+    "group": "연계표",
+    "question": "'창의적사고 역량'하고 '주체적 창의력'의 연계 강도가 높음·적음·없음 중 어디인지 표에서 읽어줘.",
+    "gold": "창의적사고 역량 → 주체적 창의력 연계성 높음.",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:01:row:002:cell:02:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:15:table:01:row:002:cell:02:alignment",
+    "strength": "high",
+    "id": "N4-006"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『전염병의세계사』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+    "gold": "영문명 Epidemics in World History, 학점 3",
+    "pages": [
+      4
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:021:offering"
+    ],
+    "signature": "필드/GEA8651/english_name,credits",
+    "expected_values": {
+      "english_name": "Epidemics in World History",
+      "credits": 3
+    },
+    "id": "N4-007"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "제 장학금 지급일이 며칠인지 컴공 교육과정 문서로 확인해 주세요.",
+    "gold": "교육과정 자료에 장학금 지급일 근거 없음.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "안내/7",
+    "source": "범위",
+    "id": "N4-008"
+  },
+  {
+    "group": "연계표",
+    "question": "학과 표에서 학과 교육목표 3 → 문제해결능력 칸의 기호가 뜻하는 연계성은?",
+    "gold": "학과 교육목표 3 → 문제해결능력 연계성 높음.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:table:02:row:003:cell:04:alignment"
+    ],
+    "signature": "연계/pdf19:curriculum:2026:page:14:table:02:row:003:cell:04:alignment",
+    "strength": "high",
+    "id": "N4-009"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7301 관련학과랑 이수구분, 둘 다 알 수 있을까요?",
+    "gold": "관련학과 신소재공, 이수구분 균형교양",
+    "pages": [
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:018:offering"
+    ],
+    "signature": "필드/GEA7301/related_department,category",
+    "expected_values": {
+      "related_department": "신소재공",
+      "category": "균형교양"
+    },
+    "id": "N4-010"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "학과 설명을 기준으로 '문제해결 능력'이라는 전공능력이 뜻하는 내용을 알려 줘.",
+    "gold": "④ 문제해결 능력 전공지식을 이용한 체계적인 문제해결 능력",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0034:meaning"
+    ],
+    "signature": "안내/pdf19:curriculum:2026:page:14:line:0034:meaning",
+    "id": "N4-011"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA8643 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",
+    "gold": "교양영역 인문예술, 핵심역량 실용적융복합",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:010:offering"
+    ],
+    "signature": "필드/GEA8643/area,competency",
+    "expected_values": {
+      "area": "인문예술",
+      "competency": "실용적융복합"
+    },
+    "id": "N4-012"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "대학영어 면제 문의입니다. FLEX 630점이면 점수 기준을 충족하나요?",
+    "gold": "FLEX 기준 630점. 630점은 충족.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:008:exemption"
+    ],
+    "signature": "영어/FLEX/630",
+    "threshold": 630,
+    "membership": true,
+    "id": "N4-013"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『프로그래밍언어론』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+    "gold": "영문명 Programming Languages, 학점 3",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:011:offering"
+    ],
+    "signature": "필드/CDA0013/english_name,credits",
+    "expected_values": {
+      "english_name": "Programming Languages",
+      "credits": 3
+    },
+    "id": "N4-014"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "2014학번입니다. 19쪽 현장실습 이수 의무 해제 각주의 적용 대상인지 확인해 주세요.",
+    "gold": "2014학번은 이 조항 대상. 적용 범위 2012~2016학년도.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:7"
+    ],
+    "signature": "경과/현장실습/2014",
+    "membership": true,
+    "id": "N4-015"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "2024 교육과정의 경과표에서 전공선택와 교양 두 칸에 적힌 이수학점을 확인하고 싶어요.",
+    "gold": "전공선택 57학점, 교양 26학점.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:0"
+    ],
+    "signature": "경과표/2024/20",
+    "labeled_numbers": {
+      "전공선택": 57,
+      "교양": 26
+    },
+    "id": "N4-016"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "부전공 필수 과목이 정확히 어느 세 개인지 컴공 교과목표의 이름으로 써줘.",
+    "gold": "부전공 필수 표시 과목 자료구조, 컴퓨터구조, 운영체제.",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering"
+    ],
+    "signature": "안내/18",
+    "source": "부전공필수목록",
+    "id": "N4-017"
+  },
+  {
+    "group": "로드맵",
+    "question": "로드맵에서 『오픈소스소프트웨어』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+    "gold": "2학년 1학기 팀워크 능력",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:1"
+    ],
+    "signature": "배치/pdf19:curriculum:2026:page:15:table:02:row:003:cell:04:placement:1",
+    "placement": {
+      "year": 2,
+      "term": "1학기",
+      "major_ability": "팀워크 능력"
+    },
+    "id": "N4-018"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "신청서에 행정학의이해 · 인공지능데이터활용기초 · 컴퓨터언어 담았어. 전부 마치면 총 몇 학점?",
+    "gold": "3 + 3 + 2 = 8학점.",
+    "pages": [
+      2,
+      7,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:006:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:002:offering"
+    ],
+    "signature": "합산/GEA3069,GEA7033,GEA8813",
+    "numeric": {
+      "kind": "sum",
+      "value": 8,
+      "operands": [
+        3,
+        3,
+        2
+      ]
+    },
+    "id": "N4-019"
+  },
+  {
+    "group": "과목 조회",
+    "question": "학수번호를 잊었어요. 『정보보안』 번호랑 핵심역량을 알려 주세요.",
+    "gold": "학수번호 CDA0153, 핵심역량 실용적융복합",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:010:offering"
+    ],
+    "signature": "필드/CDA0153/course_code,competency",
+    "expected_values": {
+      "course_code": "CDA0153",
+      "competency": "실용적융복합"
+    },
+    "id": "N4-020"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『언어,매체그리고커뮤니케이션』의 학수번호와 이론 시수가 필요해요.",
+    "gold": "학수번호 GEA7559, 이론 시수 3",
+    "pages": [
+      3
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:025:offering"
+    ],
+    "signature": "필드/GEA7559/course_code,theory_hours",
+    "expected_values": {
+      "course_code": "GEA7559",
+      "theory_hours": 3
+    },
+    "id": "N4-021"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "GEA8831 · CDA0125, 이 과목들 학점 더하면 몇 점이야?",
+    "gold": "3 + 3 = 6학점.",
+    "pages": [
+      6,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:012:offering"
+    ],
+    "signature": "합산/CDA0125,GEA8831",
+    "numeric": {
+      "kind": "sum",
+      "value": 6,
+      "operands": [
+        3,
+        3
+      ]
+    },
+    "id": "N4-022"
+  },
+  {
+    "group": "학사·서비스",
+    "question": "학과 설명을 기준으로 '팀워크 능력'이라는 전공능력이 뜻하는 내용을 알려 줘.",
+    "gold": "③ 팀워크 능력 팀워크를 통해 다양한 구성원의 능력을 최대한 살릴 수 있는 능력",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14:line:0033:meaning"
+    ],
+    "signature": "안내/pdf19:curriculum:2026:page:14:line:0033:meaning",
+    "id": "N4-023"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7553라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+    "gold": "과목명 한지조형예술, 이수구분 균형교양",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:023:offering"
+    ],
+    "signature": "필드/GEA7553/course_name,category",
+    "expected_values": {
+      "course_name": "한지조형예술",
+      "category": "균형교양"
+    },
+    "id": "N4-024"
+  },
+  {
+    "group": "성적표",
+    "question": "일부 이수목록만 올렸는데 전공필수 인정학점은 얼마고 최종 졸업을 확정할 수 있어요?",
+    "gold": "전공필수 3학점 인정. 목록이 불완전해 졸업 판정 확인 필요.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "판정/XLS-07",
+    "fixture": "XLS-07",
+    "source": "독립 정답표 evaluation/benchmark630/sheets/cases.json, XLS-07",
+    "id": "N4-025"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA8703 강의 이수구분하고 관련학과를 수강 메모에 써줘.",
+    "gold": "이수구분 균형교양, 관련학과 교양교육원",
+    "pages": [
+      3
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:024:offering"
+    ],
+    "signature": "필드/GEA8703/category,related_department",
+    "expected_values": {
+      "category": "균형교양",
+      "related_department": "교양교육원"
+    },
+    "id": "N4-026"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7569 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",
+    "gold": "교양영역 언어의세계, 핵심역량 의사소통",
+    "pages": [
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:009:offering"
+    ],
+    "signature": "필드/GEA7569/area,competency",
+    "expected_values": {
+      "area": "언어의세계",
+      "competency": "의사소통"
+    },
+    "id": "N4-027"
+  },
+  {
+    "group": "전공 편성",
+    "question": "전공 교과목 편성표에서 『컴퓨터공학기술세미나』의 주 전공능력은 뭘로 분류돼요?",
+    "gold": "주 전공능력 연구",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:005:offering"
+    ],
+    "signature": "전공/CDA0170/major_ability_main",
+    "expected_values": {
+      "major_ability_main": "연구"
+    },
+    "id": "N4-028"
+  },
+  {
+    "group": "과목 조회",
+    "question": "『해양스포츠』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+    "gold": "이수구분 균형교양, 학점 1",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:012:offering"
+    ],
+    "signature": "필드/GEA8647/category,credits",
+    "expected_values": {
+      "category": "균형교양",
+      "credits": 1
+    },
+    "id": "N4-029"
+  },
+  {
+    "group": "로드맵",
+    "question": "로드맵에서 『시스템프로그래밍』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+    "gold": "2학년 2학기 전공기초능력",
+    "pages": [
+      15
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:2"
+    ],
+    "signature": "배치/pdf19:curriculum:2026:page:15:table:02:row:004:cell:02:placement:2",
+    "placement": {
+      "year": 2,
+      "term": "2학기",
+      "major_ability": "전공기초능력"
+    },
+    "id": "N4-030"
+  },
+  {
+    "group": "규정 적용·계산",
+    "question": "2013학번입니다. 19쪽 한국사 이수 의무 해제 각주의 적용 대상인지 확인해 주세요.",
+    "gold": "2013학번은 이 조항 대상 아님. 적용 범위 2014~2017학년도.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:8"
+    ],
+    "signature": "경과/한국사/2013",
+    "membership": false,
+    "id": "N4-031"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "수강 후보 두 개예요. 인간관계와의사소통와 공학계열전공탐색Ⅰ, 각각의 이론 시수이 뭔가요?",
+    "gold": "인간관계와의사소통 이론 시수 3 / 공학계열전공탐색Ⅰ 이론 시수 2",
+    "pages": [
+      8,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:012:offering"
+    ],
+    "signature": "대조/theory_hours/GEA8662,GEA8815",
+    "pair_field": "theory_hours",
+    "pairs": [
+      {
+        "name": "인간관계와의사소통",
+        "code": "GEA8662",
+        "value": 3
+      },
+      {
+        "name": "공학계열전공탐색Ⅰ",
+        "code": "GEA8815",
+        "value": 2
+      }
+    ],
+    "id": "N4-032"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA8824 수업의 영문 표기만 확인해 줄래?",
+    "gold": "영문명 Korean Listening and ReadingⅠ",
+    "pages": [
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:020:offering"
+    ],
+    "signature": "필드/GEA8824/english_name",
+    "expected_values": {
+      "english_name": "Korean Listening and ReadingⅠ"
+    },
+    "id": "N4-033"
+  },
+  {
+    "group": "성적표",
+    "question": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+    "gold": "교양 32학점 인정, 2학점 부족.",
+    "pages": [],
+    "source_ids": [],
+    "signature": "판정/XLS-08",
+    "fixture": "XLS-08",
+    "source": "독립 정답표 evaluation/benchmark630/sheets/cases.json, XLS-08",
+    "id": "N4-034"
+  },
+  {
+    "group": "과목 조회",
+    "question": "학수번호를 잊었어요. 『캘리그라피감성융합』 번호랑 핵심역량을 알려 주세요.",
+    "gold": "학수번호 GEA8570, 핵심역량 창의적사고",
+    "pages": [
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:008:offering"
+    ],
+    "signature": "필드/GEA8570/course_code,competency",
+    "expected_values": {
+      "course_code": "GEA8570",
+      "competency": "창의적사고"
+    },
+    "id": "N4-035"
+  },
+  {
+    "group": "전공 편성",
+    "question": "CDA0154 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+    "gold": "부전공 필수 표시 없음",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:002:offering"
+    ],
+    "signature": "전공/CDA0154/minor_required",
+    "expected_values": {
+      "minor_required": false
+    },
+    "id": "N4-036"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "아시아공동체와문화다양성의이해 · 현장실습4, 이 과목들 학점 더하면 몇 점이야?",
+    "gold": "2 + 12 = 14학점.",
+    "pages": [
+      7,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:015:offering"
+    ],
+    "signature": "합산/CDA0147,GEA8634",
+    "numeric": {
+      "kind": "sum",
+      "value": 14,
+      "operands": [
+        2,
+        12
+      ]
+    },
+    "id": "N4-037"
+  },
+  {
+    "group": "두 과목 대조",
+    "question": "CDA0017 / GEA8002. 두 수업의 학점을 순서대로 알고 싶어요.",
+    "gold": "운영체제 학점 3 / 도전과창조 학점 2",
+    "pages": [
+      6,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:009:offering"
+    ],
+    "signature": "대조/credits/CDA0017,GEA8002",
+    "pair_field": "credits",
+    "pairs": [
+      {
+        "name": "운영체제",
+        "code": "CDA0017",
+        "value": 3
+      },
+      {
+        "name": "도전과창조",
+        "code": "GEA8002",
+        "value": 2
+      }
+    ],
+    "id": "N4-038"
+  },
+  {
+    "group": "과목 조회",
+    "question": "GEA7300 수업은 어떤 핵심역량으로 분류되나요?",
+    "gold": "핵심역량 창의적사고",
+    "pages": [
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:019:offering"
+    ],
+    "signature": "필드/GEA7300/competency",
+    "expected_values": {
+      "competency": "창의적사고"
+    },
+    "id": "N4-039"
+  },
+  {
+    "group": "과목 조합 계산",
+    "question": "중국학개론 · 현대경영의이해 · 운영체제 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+    "gold": "3 + 3 + 3 = 9학점.",
+    "pages": [
+      7,
+      8,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:022:offering"
+    ],
+    "signature": "합산/CDA0017,GEA3012,GEA8594",
+    "numeric": {
+      "kind": "sum",
+      "value": 9,
+      "operands": [
+        3,
+        3,
+        3
+      ]
+    },
+    "id": "N4-040"
+  }
+]
