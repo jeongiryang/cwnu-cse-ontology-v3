@@ -47,6 +47,7 @@ def read_rows(raw):
     try:
         for sheet in book.worksheets:
             columns={}
+            official_column=False
             for line,values in enumerate(sheet.iter_rows(values_only=True),1):
                 if line>2500 or len(values)>180: raise ValueError("시트 범위가 너무 큽니다.")
                 if not columns:
@@ -54,12 +55,13 @@ def read_rows(raw):
                     test=header_map(values)
                     if "name" in test or "code" in test:
                         columns=test;found=True
+                        official_column=("category" in test and norm(values[test["category"]])=="공식인정구분")
                     continue
                 fields={k:values[i] if i<len(values) else None for k,i in columns.items()}
                 if not any(fields.values()):continue
                 if norm(fields.get("code")) in ("학수번호","과목코드") or norm(fields.get("name")) in ("과목명","교과목명","합계","소계","총계"): continue
                 if not fields.get("name") and not fields.get("code"): continue
-                rows.append({"row":f"{sheet.title}!{line}",**fields})
+                rows.append({"row":f"{sheet.title}!{line}","official_allocation":official_column and bool(fields.get("category")),**fields})
         if not found or not rows: raise ValueError("학수번호 또는 과목명이 있는 이수내역 표를 확인해 주세요.")
         return rows
     finally:book.close()
@@ -178,7 +180,9 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     remaining=credits["졸업잔여"]
     minimum("remaining","졸업 잔여학점",remaining,plan["graduation_remaining_credits"],[16],"성적표에서 졸업잔여로 인정된 학점")
     total=admitted+major+remaining
-    if remaining<plan["graduation_remaining_credits"] and (mode=="list" or general>plan["general_total_credits"] or major>plan["major_total_credits"]):
+    complete_allocation=(mode=="transcript" and complete and not pending and
+                         all(r["official_allocation"] for r in rows if earned(r,mode) is not False))
+    if not complete_allocation and remaining<plan["graduation_remaining_credits"] and (mode=="list" or general>plan["general_total_credits"] or major>plan["major_total_credits"]):
         rules[-1]["status"]=REVIEW
         rules[-1]["details"]="졸업 잔여학점으로 배정되는 학점을 성적표에서 확인해야 합니다."
     minimum("total","졸업 인정 총학점",total,plan["graduation_total_credits"],[1,16])

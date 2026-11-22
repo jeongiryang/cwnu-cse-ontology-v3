@@ -40,13 +40,16 @@ function observe() {
   window.bench={};
   const time=()=>performance.now();
   document.addEventListener("submit",e=>{
-    if(e.target.id==="chat")window.bench.chatStart=time();
+    if(e.target.id==="chat"){
+      const b=window.bench;b.chatStart=time();b.first=null;b.done=null;b.wire=null;
+      b.turn=document.querySelectorAll(".turn .answer").length;
+    }
     if(e.target.id==="upload")window.bench.uploadStart=time();
   },true);
   const obs=new MutationObserver(()=>{
     const b=window.bench;
     if(b.chatStart!=null){
-      const answer=document.querySelector(".turn .answer")?.textContent?.trim();
+      const answer=document.querySelectorAll(".turn .answer")[b.turn]?.textContent?.trim();
       if(answer&&b.first==null)b.first=time()-b.chatStart;
       if(document.querySelector("#send")?.disabled===false&&b.done==null)b.done=time()-b.chatStart;
     }
@@ -110,7 +113,7 @@ async function attempt(item,key) {
     page.setDefaultTimeout(20000);
     await page.addInitScript(observe);
     await page.goto(base,{waitUntil:"domcontentloaded"});
-    append({event:"start",key,id:item.id,t:new Date().toISOString()});started=true;
+    append({event:"start",key,id:item.id,question:item.question,fixture:item.fixture,t:new Date().toISOString()});started=true;
     let audit=null;
     if(item.fixture){
       const f=sheets[item.fixture];
@@ -127,14 +130,21 @@ async function attempt(item,key) {
       if(response.actual)delete response.actual.audit_id;
       audit={...response,fixture:f.id,differences:assessAudit(response.actual,f)};
     }
+    let prior=null;
+    if(item.primer){
+      await page.locator("#q").fill(item.primer);
+      await page.locator("#send").click();
+      await page.waitForFunction(()=>!document.querySelector("#send").disabled,null,{timeout:240000});
+      prior={question:item.primer,text:await page.locator(".turn .answer").last().textContent()};
+    }
     await page.locator("#q").fill(item.question);
     await page.locator("#send").click();
     await page.waitForFunction(()=>!document.querySelector("#send").disabled,null,{timeout:240000});
-    const ui=await page.evaluate(async()=>({text:document.querySelector(".turn .answer").textContent,ui_status:document.querySelector("#cs").textContent,
+    const ui=await page.evaluate(async()=>({text:document.querySelectorAll(".turn .answer")[window.bench.turn].textContent,ui_status:document.querySelector("#cs").textContent,
       first_text_ms:window.bench.first??null,total_client_ms:window.bench.done??null,wire:await window.bench.wire||""}));
     const server=decode(ui.wire);delete ui.wire;
     server.wire_matches_ui=server.body===ui.text;delete server.body;
-    append({event:"result",key,id:item.id,...ui,...server,...(audit?{audit}:{})});
+    append({event:"result",key,id:item.id,question:item.question,...ui,...server,...(audit?{audit}:{}),...(prior?{prior}:{})});
   }catch(error){
     if(!started)throw error;
     append({event:"result",key,id:item.id,outcome:"client_error",text:"",error:String(error).slice(0,550)});

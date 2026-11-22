@@ -36,5 +36,5 @@ def create(base,artifact):
     return app
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("base");p.add_argument("artifact",type=Path);p.add_argument("--port",type=int,default=19792)
+    p=argparse.ArgumentParser();p.add_argument("base");p.add_argument("artifact",type=Path);p.add_argument("--port",type=int,default=19804)
     a=p.parse_args();uvicorn.run(create(a.base,a.artifact),host="127.0.0.1",port=a.port,access_log=False)

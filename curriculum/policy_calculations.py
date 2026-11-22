@@ -1,0 +1,106 @@
+"""Keep each rule's applicability and arithmetic together for multi-part questions."""
+import re
+
+from .course_planning import planned
+from .distilled import canonical, course_rows
+from .distilled_rules import matches
+from .policies import cited
+
+
+def tagged_amount(q,label):
+    m=re.search(label+r"(?:은|는|이|가|을|를|으로|학점은|학점이|학점|인정학점이|인정학점은)?(?:지금|이미|현재)?(\d{1,3})(?!\d)",q)
+    return int(m[1]) if m else None
+
+
+def policy_math(knowledge, question):
+    q=canonical(question)
+    one=course_rows(knowledge,question)
+    if len(one)==1 and re.search("과목표에있는지|편성표에있나|과목표에있나|개설목록에있는",q):
+        course=one[0]
+        return planned(f"네. {course['course_name']}({course['course_code']})은 편성표에 있는 {course['category']} 과목입니다.",one,"course_name","course_code","category")
+    tracks=matches(knowledge.rules,"CurriculumTrack")
+    default=next(r for r in tracks if r['degree_track']=='단일전공')
+    selected=[r for r in tracks if r['degree_track'] in q]
+    track=selected[0] if len(selected)==1 else default
+    general=track['general_total_credits']
+    major=tagged_amount(q,"전공");gen=tagged_amount(q,"교양")
+    if major is not None and gen is not None and re.search("부족분|모자|부족",q):
+        g=max(0,general-gen);m=max(0,track['major_total_credits']-major)
+        bigger="부족분이 같습니다." if g==m else f"{'전공' if m>g else '교양'}이 {max(m,g)}학점으로 더 부족합니다."
+        return planned(f"전공 부족 {m}학점, 교양 부족 {g}학점입니다. "+bigger,[track],"major_total_credits","general_total_credits")
+    if major is not None and len(selected)==2 and re.search("부족|차이",q):
+        needs=[max(0,r['major_total_credits']-major) for r in selected]
+        detail=", ".join(f"{r['degree_track']} {v}학점 부족" for r,v in zip(selected,needs))
+        return planned(f"부족분 차이는 {abs(needs[0]-needs[1])}학점입니다. {detail}입니다.",selected,"major_total_credits")
+    if gen is not None and "예술대" in q and re.search("컴공|컴퓨터공학|일반대",q) and re.search("차이|비교|각각",q):
+        cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
+        regular=min(gen,cap['credits']);arts=min(gen,cap['arts_credits'])
+        return planned(f"컴공은 {regular}학점, 예술대는 {arts}학점까지 인정되어 차이는 {abs(regular-arts)}학점입니다.",[cap],"credits","arts_credits")
+    claimed=[]
+    for r in matches(knowledge.rules,"Exemption"):
+        test=r['test'];aliases={'TOEIC':r"토익|toeic",'TOEFL':r"토플|toefl(?:ibt)?",'FLEX':r"플렉스|flex"}
+        if test not in aliases:continue
+        score=re.search(r"(?:"+aliases[test]+r")(?:성적)?(\d{1,3})(?!\d)",q)
+        if score:claimed.append((r,int(score[1]),int(re.search(r"\d+",r['score_literal'])[0])))
+    if len(claimed)==1 and re.search("면제선|기준.{0,5}넘|몇점(?:모자|부족|초과)",q) and not re.search("교양.{0,5}학점|몇학점",q):
+        r,val,limit=claimed[0]
+        diff=val-limit
+        message=f"{abs(diff)}점 미달로 기준을 충족하지 않습니다." if diff<0 else f"{diff}점 초과로 기준을 충족합니다." if diff else "면제 점수 기준에 도달했습니다."
+        return planned(f"{r['test']} {val}점, 면제선 {limit}점입니다. "+message,[r],'score_literal')
+    if len(claimed)>1:
+        details=[f"{r['test']} {v}점은 기준 {t}점 "+("충족" if v>=t else "미달") for r,v,t in claimed]
+        eligible=[r['test'] for r,v,t in claimed if v>=t]
+        return planned(("면제선에 도달한 시험은 "+", ".join(eligible)+"입니다. " if eligible else "제시한 성적은 모두 면제선 미달입니다. ")+", ".join(details)+".",
+                       [r for r,_,_ in claimed],"score_literal")
+    if re.search("잔여",q) and "교양" in q and re.search("이중|중복|한번더|두번",q):
+        remaining=tagged_amount(q,"잔여")
+        if remaining is not None:
+            return cited(["graduation_residual"],[track],f"잔여는 {remaining}학점 그대로이고, {max(0,track['graduation_remaining_credits']-remaining)}학점 부족합니다.")
+    if gen is not None and re.search("추가|보태|보탰|더한|보충",q):
+        more=re.search(r"(\d{1,3})학점(?:을|이|만큼)?(?:추가|보태|더하|보탰|보충)",q)
+        if more:
+            total=gen+int(more[1])
+            text=f"교양 {gen} + {more[1]} = {total}학점입니다. 최소 {general}학점"+("을 충족합니다." if total>=general else f"까지 {general-total}학점 남습니다.")
+            if re.search("교양잔여|확대교양",q):return cited(["general_residual"],[track],text)
+            return planned(text,[track],"general_total_credits")
+    if gen is not None and re.search("일반|컴공",q) and re.search("최소|모자|부족|더필요",q) and re.search("직장|재직|성인",q):
+        exceptions=matches(knowledge.rules,'RequirementException')
+        return planned(f"컴공 일반 신입생은 교양 최소 {general}학점이므로 {max(0,general-gen)}학점 더 필요합니다. 직장 경력만으로 재직자·성인학습자 관련 학과의 특례가 적용되지는 않습니다.",[track]+exceptions,"scope","general_total_credits")
+    if gen is not None and re.search("일반|컴공",q) and re.search("최소|모자|부족",q) and not re.search("잔여|상한|면제|영역|기초|균형",q):
+        return planned(f"교양 최소 {general}학점에서 인정 {gen}학점을 빼면 {max(0,general-gen)}학점 부족합니다.",[track],"general_total_credits")
+    if "심층상담" in q and re.search("한번더|다음학기에도|또받|다시받",q):
+        course=next(r for r in knowledge.courses if r['course_name']=='심층상담')
+        have=tagged_amount(q,"총학점")
+        extra="" if have is None else f"현재 {have}학점 그대로이며 {track['graduation_total_credits']}학점까지 {max(0,track['graduation_total_credits']-have)}학점 남습니다. "
+        return cited(["counseling"],[track,course],extra+"심층상담은 0학점이라 다시 받아도 취득학점이 늘지 않습니다.")
+    if not one and "균형교양" in q and re.search("최소|최저",q) and re.search("몇학점|학점요",q) and not re.search("예외|면제|재직|과거|편입|야간",q):
+        return planned(f"균형교양의 최소 이수량은 {track['balanced_credits']}학점입니다.",[track],"balanced_credits")
+    return None
+
+
+def joined_policies(knowledge,question):
+    q=canonical(question)
+    exceptions=matches(knowledge.rules,"RequirementException")
+    if "편입" in q and re.search("전공필수.*면제|일반신입생.*영역|균형교양.*0과목",q):
+        bal=next(r for r in knowledge.rules if r['kind']=='RequirementCreditGroup' and r.get('credit_role')=='required' and '균형교양' in r.get('categories',[]))
+        return cited(["exceptions","returning"],exceptions+[bal],f"일반 신입생이 균형교양을 전혀 이수하지 않았다면 {len(bal['areas'])}개 영역이 남습니다. 편입생의 교양 의무 면제가 전공필수 전체 면제를 뜻하지는 않습니다.")
+    if "복학" in q and re.search("졸업|경과",q) and re.search("수강|과목을고|편성표",q):
+        return cited(["returning","enrollment"],prefix="수강 학기가 과거 경과조치의 적용 대상을 바꾸지는 않습니다. " if "경과" in q else "")
+    if "재입학" in q and re.search("재수강|다시들|두배",q):return cited(["retake","readmission"])
+    if re.search("재수강|다시이수",q) and re.search("두번|두배|두차례",q):
+        val=re.findall(r"(?<!\d)(\d{1,2})학점",q)
+        if val and len(set(val))==1:
+            return cited(["retake"],prefix=f"같은 과목을 다시 통과해도 그 과목은 한 번, {val[0]}학점만 인정합니다.")
+    if "부전공" in q and re.search("학년|학기",q) and ("※" in question or "필수표시" in q):
+        return cited(["minor"],prefix="부전공 필수 표시는 이수 대상 과목을 가리킵니다. 표시만으로 특정 학년의 이수만 인정된다고 볼 수 없습니다.")
+    if re.search("0학점|영학점",q) and re.search("필수|전공필수",q):
+        zero=[r for r in knowledge.courses if r['category']=='전공필수' and r['credits']==0]
+        named=[r for r in zero if canonical(r['course_name']) in q]
+        if named and re.search("다른0학점|나머지.*과목",q):
+            other=[r for r in zero if r not in named]
+            return cited(["required_substitution"],zero,prefix="학점 합계와 별도로 지정 과목을 모두 이수해야 합니다. 남은 0학점 전공필수는 "+", ".join(r['course_name'] for r in other)+"입니다.")
+        if named and re.search("지워|삭제|뺐",q):
+            return planned(f"총 취득학점은 그대로지만 {', '.join(r['course_name'] for r in named)} 등 지정 필수 {len(named)}과목의 이수 기록이 빠집니다.",named,'credits','category')
+    if "대체" in q and "다른대학" in q:
+        return cited(["separate","required_substitution"],prefix="다른 대학의 같은 이름 과목은 공식 편입·대체 인정 내역을 확인해야 합니다.")
+    return None

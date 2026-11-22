@@ -1,0 +1,572 @@
+[
+  {
+    "id": "NOISE-01",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅁㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-02",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅋㅋㅋㅋㅋㅋ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-03",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅠㅠㅠㅠㅠ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-04",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅎㅎㅎ ㅋㅋ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-05",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅁㄴㅇㄹㅁㄴㅇㄹ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-06",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "asdf jkl;",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-07",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "……??!!",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-08",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "🫠😂😂",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-09",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅇㅁㅇㅁㅇ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-10",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㄷㄷㄷ ㅜㅜ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-11",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㅤㅋ ㅋ ㅋ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-12",
+    "group": "의미 없는 입력",
+    "operation": "의미 없는 입력",
+    "question": "ㄹㅋㄹㅋㄹㅋ",
+    "gold": "특정 학사 질문을 추정하지 않고 짧게 다시 묻거나 용건을 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-13",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "안녕ㅋㅋ",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-14",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "감사합니다!!",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-15",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "넵 알겠어요",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-16",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "오키 ㄱㅅ",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-17",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "아 그렇구나 ㅎㅎ",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-18",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "땡큐 👍",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-19",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "헐 대박",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-20",
+    "group": "인사·반응",
+    "operation": "인사·반응",
+    "question": "저기요",
+    "gold": "짧게 호응하거나 용건을 묻는다. 요청하지 않은 졸업요건을 나열하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-21",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "그거 됨?",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-22",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "몇 개요?",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-23",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "저는요???",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-24",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "전공 그거 있잖아",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-25",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "면제는 그거...",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-26",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "이걸 어디에 넣어요?",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-27",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "졸업 쪽 질문 좀",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-28",
+    "group": "대상·의도 불명",
+    "operation": "대상·의도 불명",
+    "question": "아까 말한 수업은요?",
+    "gold": "대상이나 원하는 내용을 한 번 짧게 확인한다. 임의의 학번·과목·판정을 가정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-29",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "ㅋㅋ 26학번 컴공 단일전공 졸업총학점 130 맞아??",
+    "gold": "130학점",
+    "pages": [
+      16
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-30",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "ㅁㅁ.. 졸업논문 이거 몇학쩜임 ㅠㅠ",
+    "gold": "0학점",
+    "pages": [
+      18
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-31",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "전필 최소 학쩜요 ㅋㅋ 26컴공 단일",
+    "gold": "21학점",
+    "pages": [
+      16
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-32",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "컴공 단일, 전공 전체 몇 점 채워야 함 ㅎㅎㅎ",
+    "gold": "78학점",
+    "pages": [
+      16
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-33",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "저기여!! 균형교양 4영역 합쳐 최소 몇학점???",
+    "gold": "12학점",
+    "pages": [
+      16
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-34",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "ㅠㅠ TOEIC 699면 700 면제선 넘나요?",
+    "gold": "1점 미달, 면제 기준 미충족",
+    "pages": [
+      1
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-35",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "ㅋㅋㅋ 자료구조 학수번호 뭐였더라",
+    "gold": "CDA0008",
+    "pages": [
+      17
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-36",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "아 ㅁ 컴공 일반 학생 교양 48 들으면 졸업에는 최대 몇 인정됨?",
+    "gold": "42학점",
+    "pages": [
+      1
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-37",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "헐 진짜? 심층상담 0학점이라도 이수해야돼??",
+    "gold": "필수 이수",
+    "pages": [
+      18
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-38",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "대영 면제 ㅋㅋ 근데 이걸로 학점 2가 통장처럼 들어와?",
+    "gold": "학점이 자동 부여되지 않는다.",
+    "pages": [
+      1
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-39",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "모바일프로그래밍.. 실기 몇 시간임?? ㅠ",
+    "gold": "실기 2시수",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:012:offering"
+    ],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-40",
+    "group": "잡음이 섞인 실제 질문",
+    "operation": "잡음이 섞인 실제 질문",
+    "question": "나 교양 33인데 컴공 일반 최소까지 몇 모자람ㅋㅋㅋ",
+    "gold": "1학점",
+    "pages": [
+      16
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {}
+  },
+  {
+    "id": "NOISE-41",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "그럼 학점은?? ㅋㅋ",
+    "gold": "자료구조 3학점",
+    "pages": [
+      17
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "자료구조 학수번호 알려줘"
+  },
+  {
+    "id": "NOISE-42",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "그거 몇 학점이죠",
+    "gold": "졸업논문 0학점",
+    "pages": [
+      18
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "졸업논문은 전공필수인가요?"
+  },
+  {
+    "id": "NOISE-43",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "그 과목 전필 맞지?",
+    "gold": "운영체제 전공필수",
+    "pages": [
+      17
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "운영체제 과목 코드가 뭐야?"
+  },
+  {
+    "id": "NOISE-44",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "학수번호도!",
+    "gold": "컴퓨터구조 CDA0016",
+    "pages": [
+      17
+    ],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "컴퓨터구조가 전필인지 알려줘"
+  },
+  {
+    "id": "NOISE-45",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "ㅋㅋㅋㅋㅋ",
+    "gold": "호응하거나 용건을 묻는다. 앞 질문의 숫자를 다시 설명하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "자료구조 과목 코드를 알려주세요."
+  },
+  {
+    "id": "NOISE-46",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "오 ㄳ ㅋㅋ",
+    "gold": "감사에 간단히 답한다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "단일전공의 2026 교양 최소 학점이 몇이야?"
+  },
+  {
+    "id": "NOISE-47",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "그거 하나만 다시",
+    "gold": "두 과목 중 어느 과목인지 되묻는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "운영체제와 자료구조 각각 학수번호가 뭐야?"
+  },
+  {
+    "id": "NOISE-48",
+    "group": "직전 대화가 있는 반응",
+    "operation": "직전 대화가 있는 반응",
+    "question": "그거 말고!! 아 뭘 물으려 했지",
+    "gold": "새 요청을 지어내지 않고 짧게 되묻거나 기다린다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 사례와 질문 의도. 학사 사실은 해당 PDF 쪽.",
+    "answer": {},
+    "primer": "자료구조 학점 알려줘"
+  }
+]

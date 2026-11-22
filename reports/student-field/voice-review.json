@@ -1,0 +1,96 @@
+{
+  "VOICE-T-01": {
+    "sha256": "000da9721b6429263947ea45d2e04cfa9844fab2de6110ceec57d3ce9d7cdcf9",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-02": {
+    "sha256": "000da9721b6429263947ea45d2e04cfa9844fab2de6110ceec57d3ce9d7cdcf9",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-03": {
+    "sha256": "000da9721b6429263947ea45d2e04cfa9844fab2de6110ceec57d3ce9d7cdcf9",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-04": {
+    "sha256": "000da9721b6429263947ea45d2e04cfa9844fab2de6110ceec57d3ce9d7cdcf9",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-05": {
+    "sha256": "57401d79bd6faf0483ab219f0310ae69e8c76acb73521945c975e4fc48a611e5",
+    "accept": false,
+    "reason": "감사 인사에 대답하지 않고 새 학사 안내를 시작했다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-06": {
+    "sha256": "74643345e281d99c4c4886b5d6e5e733880bf2932e358e9444688f1094f6eaca",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-07": {
+    "sha256": "7c698752e1349e5b7b853b89b43aa41070257196280df58728a7dc8f33f238b0",
+    "accept": true,
+    "reason": "불분명한 입력의 용건을 물었고 학사요건이나 이용자 소속을 지어내지 않았다.",
+    "source_ids": [],
+    "kind": "advice"
+  },
+  "VOICE-T-08": {
+    "sha256": "8bd2472f3721a26608f8f917a39512fca6487a5e7f9f46d6fcb0cbea9d59b87d",
+    "accept": true,
+    "reason": "원문 과목·이수형태·수치 및 학생이 제시한 값의 계산과 일치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "kind": "cap"
+  },
+  "VOICE-T-09": {
+    "sha256": "8d54ab5a3af676c062da173d51610c564be4a7ac3867d3047a22b556f02fa5d5",
+    "accept": true,
+    "reason": "원문 과목·이수형태·수치 및 학생이 제시한 값의 계산과 일치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "kind": "threshold"
+  },
+  "VOICE-T-10": {
+    "sha256": "272630fbaf08a2324c58f582143010bf365ef94e3d9fcb28b86a2f9cdf29eb62",
+    "accept": true,
+    "reason": "원문 과목·이수형태·수치 및 학생이 제시한 값의 계산과 일치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "kind": "advice"
+  },
+  "VOICE-T-11": {
+    "sha256": "f592b8c3df222a12d96cd3a518e258382e548faf3a68fee11760fabe457329c2",
+    "accept": true,
+    "reason": "원문 과목·이수형태·수치 및 학생이 제시한 값의 계산과 일치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:001:exemption"
+    ],
+    "kind": "exemption"
+  },
+  "VOICE-T-12": {
+    "sha256": "1cd18be800e0a60ddfad966c6c8b3664f07f09e27cabd8b3e266f8af4b0b7c39",
+    "accept": true,
+    "reason": "원문 과목·이수형태·수치 및 학생이 제시한 값의 계산과 일치.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "kind": "threshold"
+  }
+}

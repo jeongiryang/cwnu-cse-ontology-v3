@@ -1,0 +1,184 @@
+[
+  {
+    "id": "TERM-01",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "26학번인데 학과지정교과목이 뭐뭐예요?",
+    "gold": "컴퓨터개론, 컴퓨터프로그래밍, 공업수학",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-02",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "컴퓨터프로그래밍은 학과지정교과목이라던데 몇 학년 몇 학기에 권하나요?",
+    "gold": "1학년 2학기.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-03",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "컴공 학과지정교과목 세 개를 전부 이수해야만 졸업할 수 있나요?",
+    "gold": "학과 권장 과목. 그 세 과목 자체가 개별 필수는 아님.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-04",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "2023학번 학과지정교과목의 이수 의무가 경과조치로 어떻게 됐어요?",
+    "gold": "학과지정 교과목 이수 해제 (2021~2024 교육과정)",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-05",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "공업수학이 학과지정교과목인 건 알겠는데 거기 적힌 학수번호랑 학점은요?",
+    "gold": "GEA7301, 3학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-06",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "26학번인데 학과 권장 교과목이 뭐뭐예요?",
+    "gold": "컴퓨터개론, 컴퓨터프로그래밍, 공업수학",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-07",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "컴퓨터프로그래밍은 학과 권장 교과목이라던데 몇 학년 몇 학기에 권하나요?",
+    "gold": "1학년 2학기.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-08",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "컴공 학과 권장 교과목 세 개를 전부 이수해야만 졸업할 수 있나요?",
+    "gold": "학과 권장 과목. 그 세 과목 자체가 개별 필수는 아님.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-09",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "2023학번 학과 권장 교과목의 이수 의무가 경과조치로 어떻게 됐어요?",
+    "gold": "학과지정 교과목 이수 해제 (2021~2024 교육과정)",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19:table:01:row:004:transition:clause:1"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-10",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "공업수학이 학과 권장 교과목인 건 알겠는데 거기 적힌 학수번호랑 학점은요?",
+    "gold": "GEA7301, 3학점.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-11",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "2026년 컴공에서 학과지정교과목이라고 부르는 거랑 학과권장교과목 목록이 다른가요?",
+    "gold": "같은 권장 과목 목록. 컴퓨터개론, 컴퓨터프로그래밍, 공업수학",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation"
+    ],
+    "answer": {}
+  },
+  {
+    "id": "TERM-12",
+    "group": "학과지정·권장 용어",
+    "operation": "학과지정·권장 용어",
+    "question": "2026 컴공 졸업논문도 학과지정교과목 세 개 중 하나인가요? 전필이라서 헷갈립니다.",
+    "gold": "졸업논문은 0학점 전공필수. 세 권장 과목 목록에 없음.",
+    "pages": [
+      16,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:01:row:001:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:002:recommendation",
+      "pdf19:curriculum:2026:page:16:table:01:row:003:recommendation",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "answer": {}
+  }
+]

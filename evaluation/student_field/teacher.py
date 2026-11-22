@@ -93,7 +93,7 @@ def main():
                         break
                     time.sleep(min(60,float(response.headers.get("retry-after",str(5*(attempt+1)))) if status==429 else 5*(attempt+1)))
             text=data.get("answer_text") or ""
-            item=dict(id=q["id"],utc=datetime.now(timezone.utc).isoformat(),identity=identity,request_status=data.get("answer_status"),
+            item=dict(id=q["id"],question=q["question"],utc=datetime.now(timezone.utc).isoformat(),identity=identity,request_status=data.get("answer_status"),
                       elapsed_ms=round((time.perf_counter()-started)*1000,2),metrics=data.get("request_metrics"),request_id=request_id,answer=text,sha256=hashlib.sha256(text.encode()).hexdigest())
             with capture.open("a",encoding="utf8",newline="\n") as f:f.write(json.dumps(item,ensure_ascii=False)+"\n")
             time.sleep(.3)

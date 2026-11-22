@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 import asyncio
 import json
+import os
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
@@ -18,6 +19,7 @@ from .transcript import audit
 class Question(BaseModel):
     question: str = Field(min_length=1,max_length=3000)
     audit_id: str | None = Field(default=None,max_length=80)
+    previous_question: str = Field(default="",max_length=3000)
 
 
 @asynccontextmanager
@@ -25,6 +27,7 @@ async def lifespan(app):
     driver,database=connection()
     app.state.knowledge=await asyncio.to_thread(Knowledge,driver,database)
     app.state.models=Models()
+    app.state.build=os.environ.get("V3_BUILD_ID","")
     app.state.audits=AuditResults()
     try: yield
     finally:
@@ -49,6 +52,7 @@ def source_file():
 def health():
     models=app.state.models
     return {"source_pages":19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
+            "build":app.state.build,"query_topics":sorted(app.state.knowledge.query_topics),
             "distilled_planner":{"configured":bool(getattr(models,"student_url","")),
                                  "base":getattr(models,"student_spec",{}).get("base"),
                                  "adapter":getattr(models,"student_spec",{}).get("adapter_sha256")}}
@@ -68,7 +72,7 @@ async def chat(item:Question):
     if item.audit_id and result is None:
         raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
     async def events():
-        async for event,payload in answer(app.state.knowledge,app.state.models,item.question.strip(),result):
+        async for event,payload in answer(app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question):
             yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
 

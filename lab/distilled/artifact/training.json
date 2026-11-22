@@ -2,21 +2,53 @@
   "base": "Qwen/Qwen2.5-0.5B-Instruct",
   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
   "method": "verified answer-token cross entropy + query intent/field supervision; LoRA Q,V, last 8 layers, rank 8, scale 2",
-  "selected_epoch": 12,
+  "selected_epoch": 11,
   "seed": 914,
   "train": [
-    "T-001",
-    "T-002",
-    "T-003",
-    "T-004",
-    "T-005",
+    "FIELD-T-001",
+    "FIELD-T-002",
+    "FIELD-T-003",
+    "FIELD-T-004",
+    "FIELD-T-005",
+    "FIELD-T-007",
+    "FIELD-T-008",
+    "FIELD-T-009",
+    "FIELD-T-010",
+    "FIELD-T-011",
+    "FIELD-T-012",
+    "FIELD-T-013",
+    "FIELD-T-015",
+    "FIELD-T-016",
+    "FIELD-T-017",
+    "FIELD-T-018",
+    "FIELD-T-019",
+    "FIELD-T-020",
+    "FIELD-T-021",
+    "FIELD-T-022",
+    "FIELD-T-023",
+    "FIELD-T-024",
+    "FIELD-T-025",
+    "FIELD-T-026",
+    "FIELD-T-027",
+    "FIELD-T-028",
+    "FIELD-T-029",
+    "FIELD-T-030",
+    "FIELD-T-031",
+    "FIELD-T-032",
+    "FIELD-T-034",
+    "FIELD-T-035",
+    "FIELD-T-036",
+    "FIELD-T-037",
+    "FIELD-T-038",
+    "FIELD-T-039",
+    "FIELD-T-040",
+    "LABELED-PORT-01-2",
     "T-007",
     "T-010",
     "T-011",
     "T-012",
     "T-014",
     "T-015",
-    "T-016",
     "T-017",
     "T-019",
     "T-020",
@@ -60,53 +92,51 @@
     "T-064",
     "T-065",
     "T-066",
-    "T-067",
-    "T-068",
     "T-069",
     "T-070",
+    "T-071",
     "T-072",
-    "T-073",
-    "T-075",
     "T-076",
-    "T-077",
-    "T-078",
     "T-079",
     "T-080",
-    "T-083",
-    "T-084",
+    "T-081",
     "T-085",
     "T-086",
     "T-090",
-    "T-091",
-    "T-092",
     "T-093",
     "T-095",
-    "T-098",
-    "T-099",
-    "T-100",
-    "T-101",
-    "T-103",
     "T-104",
-    "T-105",
-    "T-106"
+    "VOICE-T-02",
+    "VOICE-T-03",
+    "VOICE-T-04",
+    "VOICE-T-06",
+    "VOICE-T-07",
+    "VOICE-T-08",
+    "VOICE-T-10",
+    "VOICE-T-11",
+    "VOICE-T-12"
   ],
   "dev": [
+    "FIELD-T-006",
+    "FIELD-T-033",
+    "FIELD-T-042",
     "T-008",
     "T-009",
     "T-013",
+    "T-016",
     "T-018",
     "T-025",
     "T-027",
     "T-029",
     "T-036",
     "T-039",
-    "T-071",
-    "T-081",
     "T-087",
     "T-094",
-    "T-102"
+    "T-102",
+    "VOICE-T-01",
+    "VOICE-T-09"
   ],
-  "teacher_sha256": "ef1fbbdd626100127d7783ba8a13b7b1bc862f7271228d1845e9c2356b1303b8",
+  "teacher_sha256": "01ded3995ad23a432736ee1eef3e704f93523f5fa4abda49588b624fd50335a1",
   "trainable_parameters": 199958,
   "gpu": "NVIDIA GeForce RTX 4070 Ti",
   "versions": {
@@ -115,76 +145,76 @@
   "history": [
     {
       "epoch": 1,
-      "dev_loss": 4.01229,
-      "dev_kind_correct": 9,
-      "dev_fields_exact": 5
+      "dev_loss": 3.78699,
+      "dev_kind_correct": 11,
+      "dev_fields_exact": 7
     },
     {
       "epoch": 2,
-      "dev_loss": 3.62459,
-      "dev_kind_correct": 9,
-      "dev_fields_exact": 5
+      "dev_loss": 3.2848,
+      "dev_kind_correct": 13,
+      "dev_fields_exact": 7
     },
     {
       "epoch": 3,
-      "dev_loss": 3.14782,
-      "dev_kind_correct": 10,
-      "dev_fields_exact": 5
+      "dev_loss": 2.64925,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 8
     },
     {
       "epoch": 4,
-      "dev_loss": 2.77575,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 6
+      "dev_loss": 2.21292,
+      "dev_kind_correct": 17,
+      "dev_fields_exact": 10
     },
     {
       "epoch": 5,
-      "dev_loss": 2.40651,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 9
+      "dev_loss": 2.02016,
+      "dev_kind_correct": 16,
+      "dev_fields_exact": 11
     },
     {
       "epoch": 6,
-      "dev_loss": 2.19121,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 9
+      "dev_loss": 1.90061,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 12
     },
     {
       "epoch": 7,
-      "dev_loss": 2.1397,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 8
+      "dev_loss": 1.78905,
+      "dev_kind_correct": 16,
+      "dev_fields_exact": 12
     },
     {
       "epoch": 8,
-      "dev_loss": 2.07269,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 8
+      "dev_loss": 1.79952,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 12
     },
     {
       "epoch": 9,
-      "dev_loss": 1.96903,
-      "dev_kind_correct": 12,
-      "dev_fields_exact": 8
+      "dev_loss": 1.88052,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 12
     },
     {
       "epoch": 10,
-      "dev_loss": 1.98435,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 9
+      "dev_loss": 1.78567,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 12
     },
     {
       "epoch": 11,
-      "dev_loss": 1.97851,
-      "dev_kind_correct": 13,
-      "dev_fields_exact": 8
+      "dev_loss": 1.68521,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 11
     },
     {
       "epoch": 12,
-      "dev_loss": 1.96273,
-      "dev_kind_correct": 12,
-      "dev_fields_exact": 8
+      "dev_loss": 1.76617,
+      "dev_kind_correct": 15,
+      "dev_fields_exact": 12
     }
   ],
-  "adapter_sha256": "da06d7e7de42ce3a5cb90d83684b730ad6cf18e2b5b74d5d1f5cd3046ec0432a"
+  "adapter_sha256": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
 }

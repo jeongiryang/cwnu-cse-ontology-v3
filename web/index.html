@@ -17,25 +17,25 @@
 <div class="bar"><span class="status" id="us" role="status"></span><button id="runAudit">판정하기</button></div></form><div id="auditResult"></div></details>
 </main><script>
 const el=id=>document.getElementById(id);
-let auditId=null, auditVersion=0;
-el('upload').addEventListener('change',()=>{auditId=null;auditVersion++;el('auditResult').replaceChildren();el('us').textContent='';});
+let auditId=null, auditVersion=0, previousQuestion='';
+el('upload').addEventListener('change',()=>{auditId=null;previousQuestion='';auditVersion++;el('auditResult').replaceChildren();el('us').textContent='';});
 function add(parent,tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n}
 function refs(parent,pages){const r=add(parent,'div',undefined,'refs');for(const p of pages){const a=add(r,'a',p+'쪽');a.href='/source.pdf#page='+p;a.target='_blank';a.rel='noopener'}}
 function table(parent,headers,rows){const box=add(parent,'div',undefined,'scroll');const t=add(box,'table');const h=add(t,'tr');for(const c of headers)add(h,'th',c);for(const row of rows){const tr=add(t,'tr');for(const x of row)add(tr,'td',String(x??''))}}
 el('chat').onsubmit=async e=>{e.preventDefault();const question=el('q').value.trim();if(!question)return;el('send').disabled=true;
 const turn=add(el('chatlog'),'article',undefined,'turn');add(turn,'h3',question);const a=add(turn,'div','', 'answer');let pages=[],rows=[],finished=false;
-try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:auditId})});if(!response.ok){const error=await response.json();throw Error(error.detail||'요청 실패 '+response.status)}
+try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:auditId,previous_question:previousQuestion})});if(!response.ok){const error=await response.json();throw Error(error.detail||'요청 실패 '+response.status)}
 el('q').value='';const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();let buffer='';
 while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=chunk.value;let at;
 while((at=buffer.indexOf('\n\n'))!==-1){const lines=buffer.slice(0,at).split('\n');buffer=buffer.slice(at+2);const event=lines[0].slice(7);const data=JSON.parse(lines[1].slice(6));
 if(event==='delta'){el('cs').textContent='답변 중';a.append(document.createTextNode(data.text))}
 else if(event==='status')el('cs').textContent=data.stage+' 중';
 else if(event==='sources')pages=data.pages;else if(event==='rows')rows=data.rows;
-else if(event==='done'){finished=true;el('cs').textContent='답변 완료'}else if(event==='error')throw Error(data.stage+' 단계 오류 · '+data.type)}}if(!finished)throw Error('응답 연결이 중단됐습니다.');
+else if(event==='done'){finished=true;previousQuestion=data.trace?.followup_anchor||'';el('cs').textContent='답변 완료'}else if(event==='error')throw Error(data.stage+' 단계 오류 · '+data.type)}}if(!finished)throw Error('응답 연결이 중단됐습니다.');
 refs(turn,pages);if(rows.length){const d=add(turn,'details');add(d,'summary','조회한 전체 목록 ('+rows.length+')');table(d,['쪽','항목'],rows.map(r=>[r.page,r.text]))}
 }catch(err){el('cs').textContent=err.message}finally{el('send').disabled=false;el('q').focus()}};
 el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);for(const k of ['complete','english_exempt','international'])fd.set(k,String(form.elements[k].checked));
-auditId=null;const version=++auditVersion;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
+auditId=null;previousQuestion='';const version=++auditVersion;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
 try{const r=await fetch('/api/audit',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'입력을 확인해 주세요.');
 if(version!==auditVersion)return;auditId=data.audit_id;add(box,'h3',data.scope?data.scope+' · '+data.status:data.status,data.status==='충족'?'ok':data.status==='미충족'?'fail':'review');add(box,'p',data.profile);
 if(data.rules.length)table(box,['요건','판정','인정 / 필요','부족·확인 항목','원문'],data.rules.map(x=>[x.label,x.status,x.earned!=null?x.earned+' / '+x.required:'',x.missing_items?.join(', ')||[x.missing?x.missing+'학점':'',x.details].filter(Boolean).join(' · '),x.pages.join(', ')+'쪽']));

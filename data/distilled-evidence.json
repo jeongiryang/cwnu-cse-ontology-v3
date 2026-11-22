@@ -1,6 +1,6 @@
 [
   {
-    "id": "T-001",
+    "id": "FIELD-T-001",
     "kind": "catalog",
     "question": "수강계획에 쓸 건데 글로벌리더십과문화이해Ⅰ의 학수번호 알려줄래?",
     "answer": "글로벌리더십과문화이해Ⅰ의 학수번호는 GEA8828입니다.",
@@ -14,35 +14,35 @@
     "interview_facts": []
   },
   {
-    "id": "T-002",
+    "id": "FIELD-T-002",
     "kind": "catalog",
     "question": "편성표 기준으로 GEA7500은(는) 정식 명칭가 어떻게 나오나요?",
-    "answer": "GEA7500 과목의 정식 명칭은 세계와한국입니다.",
+    "answer": "GEA7500의 정식 명칭은 세계와한국입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:04:table:01:row:010:offering"
     ],
     "fields": [
       "course_name"
     ],
-    "template": "{course_code} 과목의 정식 명칭은 {course_name}입니다.",
+    "template": "{course_code}의 정식 명칭은 {course_name}입니다.",
     "interview_facts": []
   },
   {
-    "id": "T-003",
+    "id": "FIELD-T-003",
     "kind": "catalog",
     "question": "옷으로보는한국사회와문화 관련해서 영문 성적표에 적힐 이름만 한 줄로 부탁해.",
-    "answer": "옷으로보는한국사회와문화 과목의 영문명은 Korean Society and Culture through Clothing입니다.",
+    "answer": "옷으로보는한국사회와문화 과목의 영문 성적표 표기명은 Korean Society and Culture through Clothing입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:05:table:01:row:025:offering"
     ],
     "fields": [
       "english_name"
     ],
-    "template": "{course_name} 과목의 영문명은 {english_name}입니다.",
+    "template": "{course_name} 과목의 영문 성적표 표기명은 {english_name}입니다.",
     "interview_facts": []
   },
   {
-    "id": "T-004",
+    "id": "FIELD-T-004",
     "kind": "catalog",
     "question": "수강계획에 쓸 건데 씨네프로머시:영화로배우는글로벌공공외교의 이수구분 알려줄래?",
     "answer": "씨네프로머시:영화로배우는글로벌공공외교 과목의 이수구분은 균형교양입니다.",
@@ -56,7 +56,7 @@
     "interview_facts": []
   },
   {
-    "id": "T-005",
+    "id": "FIELD-T-005",
     "kind": "catalog",
     "question": "편성표 기준으로 중국의어제와오늘은(는) 영역 이름가 어떻게 나오나요?",
     "answer": "중국의어제와오늘 과목의 영역 이름은 사회와문화입니다.",
@@ -151,20 +151,6 @@
       "category"
     ],
     "template": "{course_code} 과목의 교과 구분은 {category}입니다.",
-    "interview_facts": []
-  },
-  {
-    "id": "T-016",
-    "kind": "catalog",
-    "question": "GEA8598 관련해서 교양의 세부 영역만 한 줄로 부탁해.",
-    "answer": "GEA8598 과목이 속한 교양 세부 영역은 4.자연과학기술의이해입니다.",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:10:table:01:row:013:offering"
-    ],
-    "fields": [
-      "area"
-    ],
-    "template": null,
     "interview_facts": []
   },
   {
@@ -801,21 +787,7 @@
     "interview_facts": []
   },
   {
-    "id": "T-067",
-    "kind": "sum",
-    "question": "학점 계획을 짜고 있어요. 소프트웨어기초코딩와 케이팝댄스를 모두 이수하면 총 몇 학점인가요?",
-    "answer": "소프트웨어기초코딩과 케이팝댄스를 모두 이수하면 총 3학점입니다.",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:09:table:01:row:013:offering",
-      "pdf19:curriculum:2026:page:12:table:01:row:009:offering"
-    ],
-    "fields": [
-      "sum"
-    ],
-    "interview_facts": []
-  },
-  {
-    "id": "T-068",
+    "id": "FIELD-T-007",
     "kind": "sum",
     "question": "GEA7548 + GEA7558, 두 과목 더한 학점만 알려 줘.",
     "answer": "GEA7548과 GEA7558 두 과목의 학점 합계는 6학점입니다.",
@@ -857,6 +829,20 @@
     "interview_facts": []
   },
   {
+    "id": "T-071",
+    "kind": "sum",
+    "question": "학점 계획을 짜고 있어요. 디지털4.0시대의글로벌사이버이슈와 사회계열전공탐색를 모두 이수하면 총 몇 학점인가요?",
+    "answer": "두 과목을 모두 이수하면 총 6학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:010:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "interview_facts": []
+  },
+  {
     "id": "T-072",
     "kind": "sum",
     "question": "GEA8616 + GEA3009, 두 과목 더한 학점만 알려 줘.",
@@ -871,10 +857,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-073",
+    "id": "FIELD-T-008",
     "kind": "cap",
     "question": "일반 컴공 교육과정인데 교양으로만 56학점을 채웠어요. 졸업에 들어가는 교양분과 넘치는 양을 알려 주세요.",
-    "answer": "졸업학점에 산입되는 교양 학점은 42학점이며, 42학점을 초과하여 이수한 학점은 졸업소요학점으로 산입되지 않습니다. 초과 이수한 학점은 총 학점 및 성적은 인정되나, 졸업에 필요한 잔여학점으로 인정하지 않습니다.",
+    "answer": "졸업학점에 산입되는 교양 학점은 42학점이며, 상한을 초과하여 졸업학점에 미산입되는 학점은 14학점입니다. 42학점을 초과하여 이수한 교양 학점은 졸업소요학점으로 산입되지 않으나, 총 학점 및 성적은 인정됩니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
       "COMMON-L1-002"
@@ -883,10 +869,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-075",
+    "id": "FIELD-T-009",
     "kind": "cap",
     "question": "2026 컴공 학생이 교양 40학점을 마치면 인정 상한을 이미 넘긴 상태인가요?",
-    "answer": "교양 졸업학점 인정 상한인 42학점을 초과하지 않았으므로 인정 상한을 넘긴 상태가 아닙니다. 컴퓨터공학과 단일전공 학생의 교양 졸업학점 인정 상한은 42학점입니다.",
+    "answer": "초과한 상태가 아닙니다. 컴퓨터공학과 단일전공의 교양 졸업학점 인정 상한은 42학점이며, 40학점은 이 상한 범위 내에 있습니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
     ],
@@ -905,10 +891,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-077",
+    "id": "FIELD-T-010",
     "kind": "threshold",
     "question": "2026 컴공 단일전공 학생이 전공을 68학점 채웠다면 최소 전공 요구량까지 몇 학점 비나요?",
-    "answer": "자료에서 찾은 내용입니다.\n- 전공 78학점 이상 (반드시 충족): 기준값 78, 단위 학점, 기준 방식 이상, 전공 계 기준값 78\n- 최소전공 소계 45학점 (전공필수 + 최소전공 전공선택): 기준값 45, 단위 학점, 기준 방식 이상, 배분 계획의 총계 45\n- 심화전공 전공선택 33학점: 기준값 33, 단위 학점, 기준 방식 이상, 심화전공 기준값 33\n- 최소전공 전공선택 24학점: 기준값 24, 단위 학점, 기준 방식 이상, 전공선택 기준값 24\n- 전공필수 21학점: 기준값 21, 단위 학점, 기준 방식 이상, 전공필수 기준값 21\n- 이공계열: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문']\n- 계열에 따라 AI융합기초 입문 과목 선택 가능: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문'], 규정 원문 인공지능시대의파이썬프로그래밍, 인공지능과디지털사회, 인공지능데이터활용기초 2. AI융합기초 택1 3 기초 (인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문 교양 (이공계열)자연공학계열을위한인공지능입문\n- 인문·사회·경영·예체능계열: 조건이 붙은 이수 선택지 원문 ['(인문·사회·경영예· 체능계열)인문사회계열을위한인공지능입문', '(이공계열)자연공학계열을위한인공지능입문']",
+    "answer": "말씀하신 학점이 맞다면 다음과 같습니다.\n\n- **전공** 68학점 · 최소 78학점 · 10학점 부족합니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:16:table:02:row:003:track",
       "pdf19:curriculum:2026:page:01:table:01:row:003:requirement",
@@ -919,10 +905,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-078",
+    "id": "FIELD-T-011",
     "kind": "threshold",
     "question": "단일전공 전공필수를 12학점 취득한 가상의 학생은 학점으로 얼마를 더 들어야 해요?",
-    "answer": "전공필수 요건을 충족하기 위해 9학점을 더 이수해야 합니다. 단일전공의 전공필수는 21학점 이상이며, 지정된 9과목을 모두 이수해야 합니다.",
+    "answer": "전공필수 요건을 충족하기 위해 9학점을 더 이수해야 합니다. 전공필수 최소 이수학점은 21학점 이상이며, 현재 12학점을 취득했으므로 차액인 9학점을 추가로 이수해야 합니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:16:table:02:row:003:track",
       "TA-10-07"
@@ -958,10 +944,21 @@
     "interview_facts": []
   },
   {
-    "id": "T-083",
+    "id": "T-081",
+    "kind": "threshold",
+    "question": "단일전공의 기초교양을 현재 4학점 이수했다면 기초교양 총량에서 모자란 학점은?",
+    "answer": "자료에서 찾은 내용입니다.\n- 기초교양 9학점: 기준값 9, 단위 학점, 기준 방식 이상, 기초교양 기준값 9",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
+    ],
+    "fields": [],
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-012",
     "kind": "exemption",
     "question": "공인영어성적이 TOEIC 721 하나예요. 2026년 대학영어 필수 이수 면제선을 충족해요?",
-    "answer": "TOEIC 721점은 2026학년도 대학영어 필수 이수 면제 기준인 700점을 충족합니다. 다만, 이수 면제는 학점 인정이 아니므로 면제받은 학점만큼 다른 교양 교과목을 추가로 이수하여 교양과목 최소 이수학점 34학점을 충족해야 합니다.",
+    "answer": "TOEIC 721점으로 글로벌의사소통(대학영어) 필수이수 면제 기준을 충족합니다. 다만, 영어 이수면제는 학점 인정이 아니므로 이수 면제 받은 학점만큼 다른 교양 교과목을 추가 이수하여 교양과목 최소 이수학점 34학점 이상을 충족해야 합니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:01:table:02:row:001:exemption",
       "pdf19:curriculum:2026:page:01:policy:def9dff42579"
@@ -970,7 +967,7 @@
     "interview_facts": []
   },
   {
-    "id": "T-084",
+    "id": "FIELD-T-013",
     "kind": "exemption",
     "question": "TOEFL iBT 성적 76으로는 글로벌의사소통 면제 기준에서 몇 점 모자라나요?",
     "answer": "TOEFL iBT 성적 76점은 글로벌의사소통 면제 기준인 79점보다 3점 모자랍니다.",
@@ -1017,10 +1014,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-091",
+    "id": "FIELD-T-015",
     "kind": "history",
     "question": "2013 교육과정 표에 있는 전공필수랑 교양 소급 학점을 각각 알려주세요.",
-    "answer": "2013학번은 2011~2020 교육과정 적용 범위에 해당하여 전공필수 소급 학점은 21학점, 교양 소급 학점은 26학점입니다.",
+    "answer": "2013 교육과정 적용 대상 학생의 소급 학점은 교양 26학점, 전공필수 21학점입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:0"
     ],
@@ -1028,10 +1025,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-092",
+    "id": "FIELD-T-016",
     "kind": "history",
     "question": "2004학년도 컴공 적용자 전선, 전필, 교양 요건을 경과표 순서와 달리 적어줘.",
-    "answer": "2004학년도 컴퓨터공학과 단일전공 학생의 졸업요건은 전공선택 48학점, 전공필수 15학점, 교양 26학점입니다.",
+    "answer": "2004학년도 교육과정 적용 대상자의 졸업요건은 전공선택 48학점, 전공필수 15학점, 교양 26학점입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:19:table:01:row:003:transition:clause:0"
     ],
@@ -1062,10 +1059,10 @@
     "interview_facts": []
   },
   {
-    "id": "T-098",
+    "id": "FIELD-T-017",
     "kind": "track",
     "question": "단일전공의 심화전공과 최소전공 전공선택 학점 차이가 얼마예요?",
-    "answer": "심화전공 전공선택과 최소전공 전공선택의 학점 차이는 9.0학점입니다.",
+    "answer": "심화전공 전공선택은 33학점 이상, 최소전공 전공선택은 24학점 이상으로 두 항목의 차이는 9학점입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:16:table:02:row:003:track"
     ],
@@ -1073,7 +1070,7 @@
     "interview_facts": []
   },
   {
-    "id": "T-099",
+    "id": "FIELD-T-018",
     "kind": "concept",
     "question": "학과 교육목표의 첫째 항목과 둘째 항목 중에 미래지향적인 정보 기술인 양성을 말하는 건 몇 번이야?",
     "answer": "첫째 항목입니다.",
@@ -1087,7 +1084,7 @@
     "interview_facts": []
   },
   {
-    "id": "T-100",
+    "id": "FIELD-T-019",
     "kind": "concept",
     "question": "전공능력 문제해결이랑 팀워크는 정의에서 어떤 점이 달라요?",
     "answer": "팀워크 능력은 팀워크를 통해 다양한 구성원의 능력을 최대한 살릴 수 있는 능력이며, 문제해결 능력은 전공지식을 이용한 체계적인 문제해결 능력입니다.",
@@ -1099,30 +1096,30 @@
     "interview_facts": []
   },
   {
-    "id": "T-101",
+    "id": "FIELD-T-020",
     "kind": "ta",
     "question": "단일전공 학생이 졸업 잔여를 채울 때 전공 필수에 이미 산입한 과목 학점을 두 번 기재해도 되나요? 남은 건 어느 종류로 적어야 해요?",
-    "answer": "교양·전공 과목은 졸업 잔여학점에 중복 계산되지 않으므로 이미 산입한 과목 학점을 두 번 기재할 수 없습니다. 남은 졸업 잔여학점은 자유선택 교과목으로 충족해야 합니다.",
+    "answer": "전공 필수에 이미 산입한 과목 학점을 졸업 잔여학점에 중복으로 기재할 수 없습니다. 졸업 잔여학점은 자유선택 교과목으로 충족해야 합니다.",
     "source_ids": [
       "TA-02-04",
       "TA-02-05"
     ],
     "fields": [],
     "interview_facts": [
-      "교양·전공 과목은 졸업 잔여학점에 중복 계산되지 않으므로 이미 산입한 과목 학점을 두 번 기재할 수 없습니다. 남은 졸업 잔여학점은 자유선택 교과목으로 충족해야 합니다."
+      "전공 필수에 이미 산입한 과목 학점을 졸업 잔여학점에 중복으로 기재할 수 없습니다. 졸업 잔여학점은 자유선택 교과목으로 충족해야 합니다."
     ]
   },
   {
-    "id": "T-103",
+    "id": "FIELD-T-021",
     "kind": "ta",
     "question": "2026 컴공에서 대체교과목과 동일교과목은 폐지과목 확인할 때 어떤 부분을 조회해야 하나요?",
-    "answer": "폐지된 과목의 대체교과목 조회와 동일교과목 지정 여부를 확인해야 합니다. 어디서 조회하는지나 어떤 과목이 대체교과목인지에 대해서는 제공된 자료에 근거가 없습니다.",
+    "answer": "폐지 과목의 대체교과목 조회와 동일교과목 지정 여부를 확인해야 합니다. 대체교과목은 조회할 수 있으며, 이수 방법 확인을 위해 동일교과목 지정 여부도 함께 확인이 필요합니다.",
     "source_ids": [
       "TA-08-03"
     ],
     "fields": [],
     "interview_facts": [
-      "폐지된 과목의 대체교과목 조회와 동일교과목 지정 여부를 확인해야 합니다. 어디서 조회하는지나 어떤 과목이 대체교과목인지에 대해서는 제공된 자료에 근거가 없습니다."
+      "폐지 과목의 대체교과목 조회와 동일교과목 지정 여부를 확인해야 합니다. 대체교과목은 조회할 수 있으며, 이수 방법 확인을 위해 동일교과목 지정 여부도 함께 확인이 필요합니다."
     ]
   },
   {
@@ -1143,10 +1140,10 @@
     ]
   },
   {
-    "id": "T-105",
+    "id": "FIELD-T-022",
     "kind": "advice",
     "question": "일반 학생이 130학점만 전부 교양으로 채우면 전공을 전혀 안 들어도 단일전공 졸업 가능할까요?",
-    "answer": "전공을 전혀 이수하지 않고 졸업할 수 없습니다. 컴퓨터공학과 단일전공 학생은 전공 78학점 이상을 반드시 충족해야 합니다.",
+    "answer": "전공을 전혀 이수하지 않고 교양으로만 130학점을 채워도 컴퓨터공학과 단일전공 졸업은 불가능합니다. 컴퓨터공학과 단일전공 학생은 전공 78학점 이상을 반드시 충족해야 하며, 교양 졸업학점 인정 상한은 42학점입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:16:table:02:row:003:track",
       "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae",
@@ -1156,13 +1153,295 @@
     "interview_facts": []
   },
   {
-    "id": "T-106",
+    "id": "FIELD-T-023",
     "kind": "advice",
     "question": "단일전공 학생이 교양 34와 전공 78을 모두 채웠더라도 졸업 총량이 126이라면 총량상 몇 학점 더 있어야 할까?",
-    "answer": "총량상 4학점이 더 있어야 합니다. 컴퓨터공학과 단일전공의 졸업학점은 130학점 이상입니다.",
+    "answer": "총 4학점이 더 필요합니다. 졸업 총학점 요건은 130학점 이상이며, 현재 총량 126학점에서 130학점을 채우기 위해 부족한 학점은 4학점입니다.",
     "source_ids": [
       "pdf19:curriculum:2026:page:16:table:02:row:003:track",
       "COMMON-L1-001"
+    ],
+    "fields": [],
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-024",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8669의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8669의 정식 과목명은 야구이며, 학점은 1학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:017:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "template": "{course_code}의 정식 과목명은 {course_name}이며, 학점은 {credits}학점입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-025",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8818의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8818 과목의 교양 영역은 소양교육이며, 관련학과는 교양교육원(사림아너스)입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:007:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "template": "{course_code} 과목의 교양 영역은 {area}이며, 관련학과는 {related_department}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-026",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8637의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8637 과목의 이론 시수는 3시간이며, 실기 시수는 0시간입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "template": "{course_code} 과목의 이론 시수는 {theory_hours}시간이며, 실기 시수는 {practical_hours}시간입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-027",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA3069의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA3069 과목의 핵심역량은 실용적융복합이며, 이수구분은 균형교양입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:004:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "template": "{course_code} 과목의 핵심역량은 {competency}이며, 이수구분은 {category}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-028",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8643의 영문명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8643 과목의 영문명은 Soccer이며 학점은 1학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:010:offering"
+    ],
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "template": "{course_code} 과목의 영문명은 {english_name}이며 학점은 {credits}학점입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-029",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA7542의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA7542의 정식 과목명은 가족으로의특별한여행이며, 학점은 3학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:003:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "template": "{course_code}의 정식 과목명은 {course_name}이며, 학점은 {credits}학점입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-030",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA4020의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA4020 과목의 교양 영역은 자연·과학·기술의이해이며, 관련학과는 생물학화학융합입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:007:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "template": "{course_code} 과목의 교양 영역은 {area}이며, 관련학과는 {related_department}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-031",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8813의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8813(인공지능데이터활용기초) 과목의 이론 시수는 2시간이며, 실기 시수는 2시간입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:006:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "template": "{course_code}({course_name}) 과목의 이론 시수는 {theory_hours}시간이며, 실기 시수는 {practical_hours}시간입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-032",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8601의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8601 과목의 핵심역량은 실용적융복합이며, 이수구분은 균형교양입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:011:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "template": "{course_code} 과목의 핵심역량은 {competency}이며, 이수구분은 {category}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-034",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8562의 정식 과목명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8562의 정식 과목명은 프로그래밍입문이며, 학점은 3학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering"
+    ],
+    "fields": [
+      "course_name",
+      "credits"
+    ],
+    "template": "{course_code}의 정식 과목명은 {course_name}이며, 학점은 {credits}학점입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-035",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8670의 교양영역과 관련학과을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8670 과목의 교양 영역은 자연·과학·기술의이해이며, 관련학과는 공학융합학부입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:015:offering"
+    ],
+    "fields": [
+      "area",
+      "related_department"
+    ],
+    "template": "{course_code} 과목의 교양 영역은 {area}이며, 관련학과는 {related_department}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-036",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8641의 이론과 실기 시수을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8641 과목의 이론 시수는 3시간이며, 실기 시수는 0시간입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:025:offering"
+    ],
+    "fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "template": "{course_code} 과목의 이론 시수는 {theory_hours}시간이며, 실기 시수는 {practical_hours}시간입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-037",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA5027의 핵심역량과 이수구분을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA5027 과목의 핵심역량은 글로벌이며, 이수구분은 균형교양입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:012:offering"
+    ],
+    "fields": [
+      "competency",
+      "category"
+    ],
+    "template": "{course_code} 과목의 핵심역량은 {competency}이며, 이수구분은 {category}입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-038",
+    "kind": "catalog",
+    "question": "수강계획서에 GEA8612의 영문명과 학점을 써야 해요. 표를 보고 알려주세요.",
+    "answer": "GEA8612 과목의 영문명은 Experiments on General Chemistry 2이며, 학점은 1학점입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering"
+    ],
+    "fields": [
+      "english_name",
+      "credits"
+    ],
+    "template": "{course_code} 과목의 영문명은 {english_name}이며, 학점은 {credits}학점입니다.",
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-039",
+    "kind": "sum",
+    "question": "다음 학기에 대학영어Ⅰ하고 한국영화인문학의이해를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+    "answer": "대학영어Ⅰ과 한국영화인문학의이해 두 과목을 모두 마치면 총 5학점을 채울 수 있습니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:012:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:004:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "interview_facts": []
+  },
+  {
+    "id": "FIELD-T-040",
+    "kind": "sum",
+    "question": "다음 학기에 물리학실험1하고 현대한국생활의이해Ⅰ를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+    "answer": "두 과목으로 총 4학점을 채울 수 있습니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:014:offering"
+    ],
+    "fields": [
+      "sum"
+    ],
+    "interview_facts": []
+  },
+  {
+    "id": "VOICE-T-08",
+    "kind": "cap",
+    "question": "ㅎㅎㅎㅎ 일반 컴공인데 교양 인정 상한 42 맞죠",
+    "answer": "컴퓨터공학과 단일전공 학생의 교양 졸업학점 인정 상한은 42학점입니다. 42학점을 초과하여 이수한 교양 학점은 졸업소요학점으로 산입되지 않으며, 졸업에 필요한 잔여학점으로도 인정하지 않으나 총 학점 및 성적은 인정합니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:policy:d97cfcf24cae"
+    ],
+    "fields": [],
+    "interview_facts": []
+  },
+  {
+    "id": "VOICE-T-10",
+    "kind": "advice",
+    "question": "어.. 논문 0학점이어도 전필이죠? ㅠ",
+    "answer": "졸업논문(CDA0034)은 0학점 과목이지만 반드시 이수해야 하는 전공필수 과목입니다. 전공필수 9과목은 모두 이수해야 하며, 다른 과목으로 대체할 수 없습니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "fields": [],
+    "interview_facts": []
+  },
+  {
+    "id": "VOICE-T-11",
+    "kind": "exemption",
+    "question": "헷갈림ㅋ 토익 705면 대영 면제선 몇 점 넘긴 거죠?",
+    "answer": "TOEIC 705점은 영어 이수면제 기준인 700점을 5점 초과한 점수입니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01:table:02:row:001:exemption"
+    ],
+    "fields": [],
+    "interview_facts": []
+  },
+  {
+    "id": "VOICE-T-12",
+    "kind": "threshold",
+    "question": "음,, 일반 컴공 교양 31이면 최소까지 몇 부족?",
+    "answer": "교양 최소 요건인 34학점까지 3학점이 부족합니다. 컴퓨터공학과 단일전공 학생은 교양을 34학점 이상 이수해야 합니다.",
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16:table:02:row:003:track"
     ],
     "fields": [],
     "interview_facts": []

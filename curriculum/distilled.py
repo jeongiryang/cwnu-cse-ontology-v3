@@ -131,6 +131,24 @@ def catalog_answer(knowledge,question,plan):
 
 def service_answer(question):
     q=canonical(question)
+    grade=re.search(r"(?<![a-zA-Z0-9])([ABCD][+0-])",question,re.I)
+    if grade and re.search("성적|미이수|취득|낙제|이수처리",q) and re.search("f처럼|f와|미이수로|취득처리|통과여부",q):
+        from .transcript import earned
+        accepted=earned({"grade":grade[1]}, "transcript")
+        if accepted:return f"성적표 판정에서 {grade[1].upper()}는 취득 성적으로 처리하고 F는 미이수로 제외해요."
+    if re.search("학점합산|취득.*모두.*인정|취득.*전부.*인정",q) and re.search("더한|합계|합산|총몇",q):
+        amounts=re.findall(r"(?<!\d)(\d{1,3})\s*학점",question)
+        if len(amounts)==2:
+            return f"두 학점이 모두 새로 인정되면 {amounts[0]} + {amounts[1]} = {sum(map(int,amounts))}학점이 추가돼요."
+    operational=[
+        ("성적 정정 메뉴와 일정","정정기간|정정.*메뉴|점수.*이의"),
+        ("실제 수강 대기·분반 현황","수강.*대기번호|수강대기|분반.*합쳐|실제원격수업|비대면.*분반"),
+        ("강의 운영 및 시설","공결.*서류|출석.*취업계|승강기|대여.*신청|평가비율|지각.*결석|강의언어|영어로만강의"),
+        ("해당 학기의 행정·선발 공지","고지서|계좌|환불.*며칠|지급액|지원금액|재료비.*금액|선발.*몇석|선발인원|제출마감시간|언제.*성적.*반영|성적.*예정날짜"),
+        ("개별 승인·증명 발급 일정","실제전산승인번호|실제첫발급날짜|증명서.*발급날짜"),
+        ("해당 제도의 별도 규정","산재보험|기숙사.*성적기준|재수강.*최고등급|군복무.*접수처|교환학생.*어학성적심사")]
+    for topic,pattern in operational:
+        if re.search(pattern,q):return f"이 교육과정 자료만으로는 확인하기 어려워요. {topic}에서 확인해야 합니다."
     if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
         return "본인의 졸업 판정에는 본인의 이수내역을 사용합니다. 다른 학생의 성적표는 필요하지 않습니다."
     if re.search("앞사람|이전사용자|전사용자|다른사용자|다른사람|타인|선배|졸업생|딴학생",q) and re.search("성적|엑셀|졸업가능|졸업여부",q):

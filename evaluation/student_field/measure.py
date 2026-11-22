@@ -22,6 +22,8 @@ def main():
     file=a.bank.resolve();fixtures=a.parse_fixtures.resolve();items=read(file)
     with urlopen(a.url+"/api/health",timeout=10) as f:health=json.load(f)
     commit=subprocess.check_output(["git","rev-parse",a.product],cwd=ROOT,text=True).strip()
+    if health.get("build") and health["build"]!=commit:
+        raise RuntimeError("Serving build differs from the requested revision")
     fixed_adapter=json.loads(subprocess.check_output(["git","show",commit+":lab/distilled/artifact/training.json"],cwd=ROOT,encoding="utf8"))["adapter_sha256"]
     if health["distilled_planner"]["adapter"]!=fixed_adapter:raise RuntimeError("Serving adapter differs from the requested product")
     if len(set(q["id"] for q in items))!=len(items):raise ValueError("Duplicate trial IDs")
@@ -35,6 +37,8 @@ def main():
     subprocess.run([a.node,"evaluation/benchmark630/browser.mjs","control",a.url,str(dest),"single"],cwd=ROOT,env=env,check=True)
     rows=[json.loads(s) for s in dest.read_text('utf8').splitlines()]
     assert [r["id"] for r in rows if r.get("event")=="result"]==[q["id"] for q in items]
-    print("completed",a.tag,len(items))
+    from evaluation.qa_history import build
+    build()
+    print("completed and archived",a.tag,len(items))
 
 if __name__=="__main__":main()

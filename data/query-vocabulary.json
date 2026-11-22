@@ -1,0 +1,34 @@
+{
+  "project": "cwnu-cse-ontology-v3",
+  "revision": 1,
+  "topics": [
+    {
+      "id": "department-courses",
+      "label": "학과 권장 교과목",
+      "aliases": [
+        "학과지정교과목",
+        "학과권장교과목",
+        "학과지정과목",
+        "학과권장과목",
+        "학과지정",
+        "학과권장",
+        "학부지정교과목",
+        "학부권장교과목"
+      ],
+      "alias_source": "사용자 용어 확인, 2026-11-22",
+      "links": [
+        {
+          "relation": "CURRENT_RECOMMENDATION",
+          "kind": "Recommendation",
+          "page": 16
+        },
+        {
+          "relation": "HISTORICAL_RELEASE",
+          "kind": "TransitionClause",
+          "page": 19,
+          "name": "학과지정 교과목 이수 해제"
+        }
+      ]
+    }
+  ]
+}

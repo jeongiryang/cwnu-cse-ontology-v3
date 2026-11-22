@@ -71,7 +71,7 @@ def history_answer(knowledge,q,question=None):
     if not years:return None
     measures=[(t,k) for t,k in [("교양","교양"),("전필|전공필수","전공필수"),("전선|전공선택","전공선택")] if re.search(t,q)]
     if measures and re.search("몇|학점|소급|비교|얼마|경과표",q) and not re.search("상한|초과|설계|영역|의무|면제|해제|중복|잔여|msc|전문교양",q):
-        vals=[];used=[]
+        vals=[];used=[];numeric=[]
         for y in years:
             relevant=[r for r in clauses if r["curriculum_year_from"]<=y<=r["curriculum_year_to"] and "교양 및 전공 이수 학점" in r["text"]]
             if len(relevant)!=1:return None
@@ -79,9 +79,13 @@ def history_answer(knowledge,q,question=None):
             candidates=re.findall(r"(\d{4})\s*~\s*(\d{4})\s+(\d+)\s+(\d+)\s+(\d+)(?:\((\d+)\))?",row["text"])
             cell=next((v for v in candidates if int(v[0])<=y<=int(v[1])),None)
             if cell is None:return None
-            parts=[f"{key} {cell[{'교양':2,'전공필수':3,'전공선택':4}[key]]}학점" for _,key in measures]
+            cols={'교양':2,'전공필수':3,'전공선택':4}
+            numeric.append([int(cell[cols[key]]) for _,key in measures])
+            parts=[f"{key} {cell[cols[key]]}학점" for _,key in measures]
             if cell[5] and re.search("최소|괄호",q):parts.append(f"최소전공인정학점 {cell[5]}학점")
             vals.append(f"{y} 교육과정은 "+", ".join(parts)+"입니다.");used.append(row)
+        if len(years)==2 and re.search("차이|얼마나차|몇학점차",q):
+            vals.append("두 연도의 차이는 "+", ".join(f"{key} {abs(a-b)}학점" for (_,key),a,b in zip(measures,*numeric))+"입니다.")
         return Answer(" ".join(vals),used,[k for _,k in measures])
     topics=[("상한|초과|넘친","교양 최대 상한"),("상담","심층상담 6회"),("설계학점","설계학점"),
             ("현장실습","현장실습 4"),("한국사","한국사의 이해"),("학과지정","학과지정 교과목"),

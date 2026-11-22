@@ -125,6 +125,24 @@ def ledgers(b,n,mode="test"):
             detail+=f" 기초교양 인정 {basic}학점."
             expected("foundation",earned=basic)
             caps.append(str(basic)+"학점")
+        if mode=="holdout":
+            if k==8:
+                available=[c for c in elective if c['course_code'] not in {r[0] for r in rows}]
+                new=raw_choice(available);rows.append([new['course_code'],new['course_name']])
+                total+=3;expected('major',earned=total)
+            elif k!=5:
+                new=add_new(elective);total+=new['credits']
+            major=total if k==8 else (45 if k==12 else 78) + (0 if k==5 else 3) - (3 if k in (1,4,10) else 0)
+            remaining=0 if k==8 else 51 if k==12 else 15 if k in (4,5) else 18
+            label='전공 합계' if i%2==0 else '공식 졸업잔여'
+            val=major if i%2==0 else remaining
+            names=[r[1] for r in rows if r[0] in allc]
+            subject="와 ".join(b.r.sample(names,2))
+            question=(f"{subject} 등이 보이는 제 새 이수표를 올렸어요. 학업계획서에 적을 인정 총학점과 {label} 학점은 각각 얼마죠? "
+                      +"그 두 숫자와 별개로 전체 판정도 알려주세요.")
+            detail=f"졸업 인정 총학점 {total}학점, {label} {val}학점. 최종 판정 {status}."
+            caps=[str(total)+'학점',str(val)+'학점'];missing=[]
+            expected('major' if i%2==0 else 'remaining',earned=val)
         b.r.shuffle(rows)
         if i%3==1:
             ix=list(reversed(range(len(headers))));headers=[headers[k] for k in ix];rows=[[q[k] for k in ix] for q in rows]
