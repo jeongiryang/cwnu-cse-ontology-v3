@@ -250,7 +250,7 @@ def credit_plan(rows, question,q):
 
 def plan_courses(knowledge,question):
     q=canonical(question)
-    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니",q):return None
+    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성",q):return None
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
     rows=ordered(course_rows(knowledge,question),question)

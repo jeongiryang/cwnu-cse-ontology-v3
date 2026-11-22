@@ -160,6 +160,8 @@ def scoped_lookup(knowledge,question):
         rows=[r for r in rules if r["kind"]=="Requirement" and "필수교과목" in r["text"] and r["excerpt_page"]==15]
         if rows:
             body = "로드맵에서 과목명 뒤 별표(*)는 필수교과목 표시입니다."
+            if re.search("선수|앞학기|먼저들",q):
+                body+=" 이 표시만으로 선수 과목이나 수강 순서를 정할 수는 없습니다."
             if "부전공" in q or "※" in question:
                 minor = [r for r in rules if r["kind"] == "SourceStatement" and "※" in r["text"] and "부전공" in r["text"]]
                 if minor:

@@ -37,8 +37,8 @@ def score_and_restriction(knowledge,q):
             row=next((r for r in rows if values[r["id"]]["level"]==level),None)
             if row is None:continue
             limit=values[row["id"]]["minimum_score"]
-            outcome="충족" if score>=limit else "미달"
-            results.append(f"G-TELP {level}급 {score}점은 기준 {limit}점에 {outcome}합니다.")
+            outcome=f"기준 {limit}점을 충족합니다" if score>=limit else f"기준 {limit}점에 {limit-score}점 미달합니다"
+            results.append(f"G-TELP {level}급 {score}점은 {outcome}.")
             evidence.append(row)
         if results:return planned(" ".join(results),evidence,"test","score_literal")
     return None
@@ -97,6 +97,18 @@ def policy_math(knowledge, question):
             text=f"교양 {gen} + {more[1]} = {total}학점입니다. 최소 {general}학점"+("을 충족합니다." if total>=general else f"까지 {general-total}학점 남습니다.")
             if re.search("교양잔여|확대교양",q):return cited(["general_residual"],[track],text)
             return planned(text,[track],"general_total_credits")
+    english=bool("면제" in q and re.search("영어|토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q))
+    explicit_years=re.findall(r"(?<!\d)(\d{2}|(?:19|20)\d{2})(?=학번|학년도|년교육과정)",q) if english else []
+    if english and all(y in ("26","2026") for y in explicit_years) and "교양" in q and re.search("부족|모자|남|더들|더필요|맞아요|계산",q) and not re.search("편입|예외|사범|간호|야간|계약학과|재직|성인학습|소급|상한|과거",q):
+        held=gen
+        if held is None:
+            match=re.search(r"교양(?:이수표|이수내역|성적표|인정내역|취득내역|총취득학점|취득학점|인정학점|이수학점)(?:에|에는|에서|상|은|이|이현재|으로)?(\d{1,3})학점",q)
+            if match:held=int(match[1])
+        if held is not None:
+            rows=[r for r in linked_rules(knowledge,"english-exemption-scales","EXEMPTION_SCORE") if r.get("replacement_general_credits_required")]
+            if rows:
+                deficit=max(0,general-held)
+                return planned(f"교양 {held}학점을 이미 이수했다면 최소 {general}학점까지 {deficit}학점 더 필요합니다. 대학영어 수업을 면제받아도 별도 학점이 부여되지 않아 교양 최소학점은 그대로입니다.",[track,rows[0]],"general_total_credits","credit_recognition","replacement_general_credits_required")
     if gen is not None and re.search("일반|컴공",q) and re.search("최소|모자|부족|더필요",q) and re.search("직장|재직|성인",q):
         exceptions=matches(knowledge.rules,'RequirementException')
         return planned(f"컴공 일반 신입생은 교양 최소 {general}학점이므로 {max(0,general-gen)}학점 더 필요합니다. 직장 경력만으로 재직자·성인학습자 관련 학과의 특례가 적용되지는 않습니다.",[track]+exceptions,"scope","general_total_credits")

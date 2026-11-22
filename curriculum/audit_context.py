@@ -87,11 +87,17 @@ def select_audit(question, result):
     if re.search("필수과목|졸업논문|심층상담|알고리즘|운영체제|컴퓨터구조",q) and re.search("안채|미이수|빠[졌진]|누락|못채|없[어는나]",q):
         selected.append("required_courses")
     for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제"),("db개론","데이타베이스개론")):q=q.replace(alias,full)
-    named = [x for x in result["recognized"] if (norm(x["name"]) and norm(x["name"]) in q) or (norm(x["code"]) and norm(x["code"]) in q)]
-    named = [x for x in named if norm(x["code"]) in q or not any(
-        norm(x["name"]) != norm(y["name"]) and norm(x["name"]) in norm(y["name"])
-        and q.count(norm(x["name"])) == q.count(norm(y["name"])) for y in named)]
-    course_amounts = bool(named and re.search("과목자체|과목.{0,8}몇학점|각각.{0,6}학점|개별.{0,5}학점|과목별|인정학점|인정된학점",q))
+    titles = {norm(x["name"]) for x in result["recognized"]}
+    titles.update(norm(x.get("course")) for x in [*result["excluded"],*issues])
+    titles.update(norm(v) for v in rules.get("required_courses",{}).get("missing_items",[]))
+    spans=[(m.start(),m.end(),title) for title in titles if title for m in re.finditer(re.escape(title),q)]
+    mentioned={title for a,b,title in spans if not any(c<=a and b<=d and (a,b)!=(c,d) for c,d,_ in spans)}
+    named=[x for x in result["recognized"] if norm(x["name"]) in mentioned or (x["code"] and norm(x["code"]) in q)]
+    explicit_course=re.search("과목자체|한과목.{0,6}몇학점|두과목.{0,6}각각|개별.{0,5}학점|과목별",q)
+    targeted=[x for x in named if any(re.search(re.escape(t)+r"(?:은|는|의|만|도|하나|한과목|에서|으로){0,3}(?:몇학점|인정학점|취득학점)",q)
+              for t in (norm(x["name"]),norm(x["code"])) if t)]
+    credit_rows=named if explicit_course else targeted
+    course_amounts=bool(credit_rows)
     if len(named)>1 and not (overall or selected) and (re.search("합|더하|두과목|인정몇",q) or "+" in question):
         return (", ".join(x["name"] for x in named)+f" 인정학점 합계는 {sum(x['credits'] for x in named):g}학점입니다.",
                 sorted({x["page"] for x in named if x["page"]}),["recognized"])
@@ -101,11 +107,11 @@ def select_audit(question, result):
     prefix=" ".join(filter(None,[issue_text,*(f"인정에서 제외된 과목은 {x['course']}입니다." for x in excluded)]))
     course_pages = set()
     if course_amounts and (overall or selected):
-        parts = [f"{x['name']}({x['code']}) 인정학점은 {x['credits']:g}학점입니다." for x in named]
-        if len(named)>1 and re.search("합계|더하면|두과목의합",q):
-            parts.append(f"이 과목들의 인정학점 합계는 {sum(x['credits'] for x in named):g}학점입니다.")
+        parts = [f"{x['name']}({x['code']}) 인정학점은 {x['credits']:g}학점입니다." for x in credit_rows]
+        if len(credit_rows)>1 and re.search("합계|더하면|두과목의합",q):
+            parts.append(f"이 과목들의 인정학점 합계는 {sum(x['credits'] for x in credit_rows):g}학점입니다.")
         prefix = " ".join(filter(None,[prefix,*parts]))
-        course_pages.update(x['page'] for x in named if x['page'])
+        course_pages.update(x['page'] for x in credit_rows if x['page'])
     if overall and not selected:
         selected=[k for k,row in rules.items() if row['status']!="충족"] or ["total"]
     if selected:
