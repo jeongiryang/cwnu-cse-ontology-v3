@@ -29,6 +29,11 @@ def applicability(knowledge, question):
     transitions = [r for r in rules if r["kind"] == "TransitionProvision"]
     exceptions = [r for r in rules if r["kind"] == "RequirementException" and "편입" in r["text"]]
     curriculum = bool(re.search("교육과정|학번|졸업요건|졸업기준|적용과정|커리큘럼", q))
+    # A student's graduation cohort and the term used to look up an offering are separate scopes.
+    term_table = re.search("편성표|개설표|과목표|개설목록|수강목록", ask)
+    attending = re.search("이수|수강|듣|들으|들을|수업|개설", ask)
+    if term_table and attending and re.search("어느학기|어떤학기|이번학기|수강학기|예전학번|이전학번|과거학번", ask):
+        return cited(["enrollment"])
     if curriculum:
         if re.search("복학|복학생", ask) and not re.search("수강신청일|등록금", ask):
             return cited(["returning"])
@@ -79,6 +84,13 @@ def applicability(knowledge, question):
     if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목",ask):
         return cited(["graduation_residual"])
     if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용",ask):
+        regular = re.search("일반(?:학생|신입생|입학생)|신입생|신입학|일반입학|정상입학", ask)
+        if regular and "균형" in ask:
+            areas = [r for r in rules if r["kind"] == "Requirement" and r.get("category") == "균형교양"]
+            names = ", ".join(r["area"] for r in areas)
+            return Answer(f"편입생은 교양 이수 의무가 없습니다. 일반 신입생은 균형교양 {len(areas)}개 영역({names})에서 각각 1과목 이상 이수해야 합니다.",
+                          exceptions + areas, ["area", "method"], route="policy",
+                          interview_ids=tuple(dict.fromkeys(interview_index()["exceptions"]["references"] + interview_index()["balanced"]["references"])))
         return cited(["exceptions"],exceptions)
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
         groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]

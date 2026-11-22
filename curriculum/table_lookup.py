@@ -81,7 +81,7 @@ def track_answer(knowledge, q):
             return table_answer(f"교양 {r['general_total_credits']} + 전공 {r['major_total_credits']} = {total}학점이고, 졸업 총 {r['graduation_total_credits']}학점까지 {r['graduation_total_credits']-total}학점 남습니다.",selected,["general_total_credits","major_total_credits","sum"])
         if len(keys)==1 and isinstance(r.get(keys[0]),int):
             key=keys[0]; limit=r[key]
-            if re.search("부족|더들|모자|남아|남았|더채",q):
+            if re.search("부족|더들|모자|남아|남았|더채|더필요|추가로필요",q):
                 amounts=re.findall(r"(?:전공필수|전공|교양|잔여|취득|이수|학점이)(\d{1,3})(?!\d)|(?<!\d)(\d{1,3})(?:학점|점인데|점이면)",q)
                 vals={int(a or b) for a,b in amounts}
                 if len(vals)==1:
@@ -97,20 +97,33 @@ def scoped_lookup(knowledge,question):
     if re.search("성적표|내파일|내엑셀|포털",q):return None
     historical=re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)\d\d(?:학번|교육과정)|경과조치|소급",q)
     if historical and not re.search("26학번|2026학번",q):
-        return history_answer(knowledge,q)
+        return history_answer(knowledge,q,question)
     courses=course_rows(knowledge,question)
     result=recommendation(knowledge,question,courses) or obligation(knowledge,question,courses)
     if result:return result
-    if "전공능력" in q and re.search("총|전체|합계|과목수표의계|능력별계",q) and not re.search("비교|주전공능력|부전공능력",q):
+    if "전공능력" in q and re.search("총|전체|합계|과목수표의계|능력별계",q) and not re.search("주전공능력|부전공능력",q):
         for r in rules:
             if r["kind"]=="TableAggregate" and r["name"]=="전공과목(학점)":
                 for label,val,col in knowledge.aggregates[r["id"]]:
                     if label.strip() in ("합계","계"):
                         match=re.fullmatch(r"(\d+)\s*\((\d+)\)",val)
-                        if match:return table_answer(f"전공능력별 편성 합계는 {match[1]}과목, {match[2]}학점입니다.",[r],[f"column:{col}"])
+                        if not match:continue
+                        total = f"전공능력별 편성 합계는 {match[1]}과목, {match[2]}학점입니다."
+                        tracks = [t for t in rules if t["kind"]=="CurriculumTrack" and t["degree_track"] in q]
+                        if tracks and re.search("이수|졸업|채워|실제|전공합계|같|차이|비교", q):
+                            needed = " ".join(f"{t['degree_track']} 학생이 졸업하려면 전공 {t['major_total_credits']}학점을 이수해야 합니다." for t in tracks)
+                            return table_answer(total+" "+needed,[r]+tracks,[f"column:{col}","major_total_credits"])
+                        if not re.search("비교|차이",q):
+                            return table_answer(total,[r],[f"column:{col}"])
     if "로드맵" in q and (re.search("별표|별무늬|별모양|별표시|별의",q) or "*" in question) and not courses:
         rows=[r for r in rules if r["kind"]=="Requirement" and "필수교과목" in r["text"] and r["excerpt_page"]==15]
-        if rows:return table_answer("로드맵에서 과목명 뒤 별표(*)는 필수교과목 표시입니다.",rows,["legend"])
+        if rows:
+            body = "로드맵에서 과목명 뒤 별표(*)는 필수교과목 표시입니다."
+            if "부전공" in q or "※" in question:
+                minor = [r for r in rules if r["kind"] == "SourceStatement" and "※" in r["text"] and "부전공" in r["text"]]
+                if minor:
+                    return table_answer(body+" 교과목표에서 ※는 부전공 학생의 필수 이수 교과목을 표시합니다.",rows+minor,["legend","minor_required"])
+            return table_answer(body,rows,["legend"])
     if re.search("연계표|연계성|교육목표.*기호",q) and re.search("기호|빈원|공란|이중원|동그라미|범례",q):
         rows=[r for r in rules if r["kind"]=="SourceStatement" and "연계성 높음" in r["text"]]
         if rows:return table_answer(rows[0]["text"]+".",rows[:1],["legend"])

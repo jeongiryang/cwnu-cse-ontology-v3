@@ -31,12 +31,40 @@ LABEL={"graduation_total_credits":"졸업 총학점","graduation_remaining_credi
        "general_total_credits":"교양 합계","foundation_credits":"기초교양","balanced_credits":"균형교양",
        "major_required_credits":"전공필수","major_elective_credits":"최소전공 전공선택","major_advanced_credits":"심화전공","major_total_credits":"전공 합계"}
 
-def history_answer(knowledge,q):
+def dated_clause(clauses, question, q):
+    """Distinguish a cited validity interval from the cohorts the student asks about."""
+    if not re.search("면제|해제|의무|적용|대상|해당|경과|필수", q):
+        return None
+    subjects = {"현장실습": "현장실습", "한국사": "한국사의 이해"}
+    subject = next((title for term, title in subjects.items() if term in q), None)
+    if not subject:
+        return None
+    row = next((r for r in clauses if subject in r["text"] and re.search(r"\(\d{4}~\d{4}학년도\)", r["text"])), None)
+    if not row:
+        return None
+    first, last = map(int, re.search(r"\((\d{4})~(\d{4})학년도\)", row["text"]).groups())
+    interval = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:년(?:도)?|학년도)?\s*[~∼～–—-]\s*((?:19|20)\d{2})(?!\d)")
+    # Remove only the quoted rule's interval. A different interval can itself be the requested cohort.
+    rest = interval.sub(lambda m: " " if tuple(map(int, m.groups())) == (first, last) else m[0], question)
+    years = [int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)", rest)]
+    years += [2000 + int(y) for y in re.findall(r"(?<!\d)(\d{2})\s*(?:학번|교육과정|년도과정)", rest)]
+    if interval.search(rest):  # Nonmatching intervals may straddle an effective boundary.
+        return Answer(f"이 조항은 {first}~{last} 교육과정에만 적용됩니다. {row['text']}.", [row], ["effective_interval"])
+    if not years and not interval.search(question):
+        return None
+    parts = [f"{y} 교육과정은 이 면제 조항의 적용 대상{'입니다' if first <= y <= last else '이 아닙니다'}."
+             for y in dict.fromkeys(years)]
+    return Answer(" ".join(parts + [f"적용 범위는 {first}~{last}학년도입니다. {row['text']}."]), [row], ["effective_interval"])
+
+
+def history_answer(knowledge,q,question=None):
+    clauses=matches(knowledge.rules,"TransitionClause")
+    dated=dated_clause(clauses, question or q, q)
+    if dated:return dated
     years=[int(v) for v in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",q)]
     years += [2000+int(v) for v in re.findall(r"(?<!\d)(\d{2})(?:학번|학년도교육과정|교육과정|년도과정|과정)",q)]
     years=list(dict.fromkeys(y for y in years if 2002<=y<=2024))
     if not years:return None
-    clauses=matches(knowledge.rules,"TransitionClause")
     measures=[(t,k) for t,k in [("교양","교양"),("전필|전공필수","전공필수"),("전선|전공선택","전공선택")] if re.search(t,q)]
     if measures and re.search("몇|학점|소급|비교|얼마|경과표",q) and not re.search("상한|초과|설계|영역|의무|면제|해제|중복|잔여|msc|전문교양",q):
         vals=[];used=[]
@@ -106,10 +134,22 @@ def general_conditions(knowledge,q):
     if "균형" in q or sum(word in q for word in ("디지털커뮤니케이션","인문예술","사회와문화"))>=2:
         rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         required=track["balanced_credits"]
-        per=re.search(r"(\d{1,2})(?:학점|점)씩",q)
-        if per and re.search("네영역|4영역|4개영역|네개영역|모든영역|각영역",q):
-            total=len(rows)*int(per[1])
-            return Answer(f"{len(rows)}개 영역 × {per[1]}학점 = {total}학점입니다. 균형교양 기준 {required}학점까지 {max(0,required-total)}학점 부족합니다.",rows+[track],["area","balanced_credits","shortfall"])
+        allocation = re.search(r"(\d{1,2})(?:학점|점)(?:씩|짜리)", q)
+        if allocation and re.search("각각|모든영역|각영역|영역마다|영역별|씩", q):
+            numerals = {"한":1, "두":2, "세":3, "네":4}
+            def number(token):
+                return int(token) if token.isdigit() else numerals[token]
+            count = re.search(r"(\d+|한|두|세|네)(?:개)?(?:모든)?영역", q)
+            area_count = number(count[1]) if count else len(rows) if re.search("모든영역|각영역|영역마다|영역별|전영역", q) else None
+            course_count = re.search(r"(\d+|한|두|세|네)(?:개)?과목씩", q)
+            if area_count and 0 < area_count <= len(rows):
+                per_area = number(course_count[1]) if course_count else 1
+                each = int(allocation[1])
+                total = area_count * per_area * each
+                coverage = "영역별 과목 조건은 충족합니다." if area_count == len(rows) else f"영역 요건은 {len(rows)-area_count}개 영역이 남습니다."
+                gap = max(0, required-total)
+                return Answer(f"{area_count}개 영역 × {per_area}과목 × {each}학점 = {total}학점입니다. {coverage} 균형교양 {required}학점 기준으로 부족분은 {gap}학점입니다.",
+                              rows+[track],["area","balanced_credits","shortfall"])
         mentioned=[r for r in rows if norm(r["area"]) in q]
         missing=[r["area"] for r in rows if r not in mentioned]
         if len(mentioned)>=2 and missing and re.search("충족|채웠|됐나|되나",q) and not re.search("없|안들|말고|제외",q):
@@ -143,7 +183,7 @@ def general_conditions(knowledge,q):
 def rules_answer(knowledge,question,plan):
     q=canonical(question); rules=knowledge.rules
     if re.search("성적표|내파일|내엑셀|포털|비밀번호",q):return None
-    history=history_answer(knowledge,q)
+    history=history_answer(knowledge,q,question)
     if history:return history
     if re.search(r"경과|소급|20(?:0\d|1\d|2[0-5])|(?<!\d)\d\d교육과정",q):return None
     condition=general_conditions(knowledge,q)
