@@ -117,6 +117,12 @@ def academic_payload(knowledge, rows, fields, verified, claims, question):
             payload["질문의학수번호순서"]=[r["course_code"] for r in rows]
         requested=[COLUMNS[k][0] for k in fields if k in COLUMNS and re.search(COLUMNS[k][1],q)]
         if len(requested)>1:payload["요청한응답항목"]=requested
+    if rows and "definition" in fields:
+        payload["요청한항목"]="해당 정의에 들어 있는 동작과 대상"
+    if rows and all(r.get("kind")=="RoadmapPlacement" for r in rows):
+        q=canonical(question)
+        if "로드맵" in q and re.search("어디칸|어느칸|배치위치|전공능력열",q):
+            payload["요청한로드맵위치"]=[KEYS[k] for k in ("year","term","major_ability") if k in fields]
     return payload
 
 
@@ -140,6 +146,8 @@ def writer_input(question, payload, pages, interview=False):
         question=""
     elif service:
         system+=" 서비스 이용 문의는 가능한지 직접 말하고 필요한 절차만 덧붙인다."
+    if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
+        system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     if interview:evidence["조교인터뷰근거"]=True
     if pages and any(s in question for s in ("쪽","출처","페이지")):evidence["출처쪽"]=pages
     text=json.dumps(evidence,ensure_ascii=False,separators=(",",":"))

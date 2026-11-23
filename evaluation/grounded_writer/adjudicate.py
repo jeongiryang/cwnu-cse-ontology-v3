@@ -46,11 +46,11 @@ def grade_records(run, overrides=None, stages=None):
         if grade != "P" and stages:
             if not row.get("done"):
                 verdict.update(stage="모델 전송", cause=str(row.get("error")))
+            elif key in changes and "stage" in changes[key]:
+                verdict.update(stage=changes[key]["stage"], cause=changes[key]["cause"])
             else:
                 stage = diagnoses[key]
                 verdict.update(stage=stage["stage"], cause=stage["why"])
-            if key in changes and "stage" in changes[key]:
-                verdict.update(stage=changes[key]["stage"], cause=changes[key]["cause"])
         result[key] = verdict
     return result
 

@@ -89,18 +89,6 @@ def requested_fields(question,rows,plan):
             keys.extend(k for k,p in inferred if p>=.91 and k not in keys)
     return keys
 
-def display(row,key):
-    val=row.get(key)
-    if val is None or val==[] or val=="":return None
-    if key=="minor_required":return "표시 있음" if val else "표시 없음"
-    if key in ("offering_years","offering_terms"):
-        unit="학년" if key=="offering_years" else "학기"
-        return "·".join(str(x)+unit if str(x).isdigit() else str(x) for x in val)
-    if key=="credits":return f"{val}학점"
-    if key in ("theory_hours","practical_hours"):return f"{val}시수"
-    if key=="practical_weeks":return f"{val}주"
-    return str(val)
-
 def catalog_answer(knowledge,question,plan):
     rows=course_rows(knowledge,question)
     if not rows or len(rows)>4:return None

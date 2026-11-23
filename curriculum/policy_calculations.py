@@ -98,6 +98,16 @@ def policy_math(knowledge, question):
     if current and not one and "교양" in q:
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
         arts="예술대" in q;limit=cap["arts_credits"] if arts else cap["credits"]
+        if re.search("상한|한도",q) and not re.search("추가|새로|잔여|기초|균형|최소|최저",q):
+            if gen is not None and re.search("초과|넘은|넘친",q) and not re.search("컴공.{0,8}예술대|예술대.{0,8}컴공",q):
+                return planned(dict(제시한교양학점=gen,적용한상한=limit,초과학점=max(0,gen-limit)),[cap],"credits","arts_credits")
+            if gen is None and arts and re.search("일반|컴공|컴퓨터공학",q) and "차이" in q:
+                return planned(dict(일반상한=cap["credits"],예술대상한=cap["arts_credits"],
+                                    상한차이학점=cap["arts_credits"]-cap["credits"]),[cap],"credits","arts_credits")
+        if (len(selected)==1 and "전공" in q and re.search("전부교양|모두교양|교양(?:으로만|만으로)",q)
+                and re.search("전공을전혀|전공없이|전공을안|전공을하나도",q)):
+            return planned(dict(제시한전공취득=0,전공최소충족=track["major_total_credits"]==0,
+                                교양인정상한=limit),[track,cap],"major_total_credits","general_total_credits","credits")
         if gen is not None and re.search("성적표|총취득|취득총",q) and re.search("졸업.{0,8}인정|졸업.{0,4}잡히|인정상한",q) and not re.search("기초|균형|잔여|비교",q):
             counted=min(gen,limit);excess=gen-counted
             return planned(dict(성적표취득학점=gen,졸업교양인정=counted,초과학점=excess),[cap],"credits","arts_credits")
@@ -159,8 +169,10 @@ def policy_math(knowledge, question):
     if "심층상담" in q and re.search("한번더|다음학기에도|또받|다시받",q):
         course=next(r for r in knowledge.courses if r['course_name']=='심층상담')
         have=tagged_amount(q,"총학점")
-        extra="" if have is None else f"현재 {have}학점 그대로이며 {track['graduation_total_credits']}학점까지 {max(0,track['graduation_total_credits']-have)}학점 남습니다. "
-        return cited(knowledge,["counseling"],[track,course],dict(재이수시추가학점=course['credits']))
+        facts={"재이수시추가학점":course["credits"]}
+        if have is not None:
+            facts.update(현재이수학점=have,부족학점=max(0,track["graduation_total_credits"]-have))
+        return cited(knowledge,["counseling"],[track,course],facts)
     if not one and "균형교양" in q and re.search("최소|최저",q) and re.search("몇학점|학점요",q) and not re.search("예외|면제|재직|과거|편입|야간",q):
         return planned({},[track],"balanced_credits")
     return None
@@ -173,6 +185,18 @@ def joined_policies(knowledge,question):
     exceptions=matches(knowledge.rules,"RequirementException")
     if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
         return cited(knowledge,["general_residual","graduation_residual"])
+    filled=re.search(r"(?:영역(?:네개|4개)|네영역|4개영역)(?:을|이)?(?:이미|모두|다)*채웠",q)
+    short=re.search(r"(\d{1,2})학점(?:이)?(?:모자|부족)",q)
+    extra=re.search(r"(\d{1,2})학점짜리(?:의)?(?:다른|새로운|별도)",q)
+    if filled and short and extra and "균형교양" in q and re.search("이미들은영역|같은영역",q) and "재수강" not in q:
+        group=next(r for r in matches(knowledge.rules,"RequirementCreditGroup")
+                   if r.get("credit_role")=="required" and "균형교양" in r.get("categories",[]))
+        if len(group["areas"])==4:
+            deficit=max(0,int(short[1])-int(extra[1]))
+            facts={"서로다른과목":True,"필요영역수":len(group["areas"]),"영역수충족":True,
+                   "균형교양필요학점":group["credits"],"현재부족":int(short[1]),"추가학점":int(extra[1]),
+                   "추가이수후부족학점":deficit,"총량충족":deficit==0}
+            return cited(knowledge,["balanced"],[group],facts)
     if "균형교양" in q and re.search("네영역|4개영역|4영역",q) and re.search("각각하나|한과목씩|각각한과목",q) and re.search("총|합계",q) and not re.search("편입|소급|예외",q):
         taken=re.search(r"(?:총|합계)(?:가|는)?(\d{1,2})학점",q)
         group=next((r for r in knowledge.rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[])),None)

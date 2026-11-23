@@ -129,6 +129,10 @@ def timetable(rows,q):
     term=target_term(q)
     if term and re.search("복학|복귀|맞을|그때|수강할수|들을수|신청할|함께만족|편성상|편성표|편성인|편성된|골라|선택|그학기|먼저|겹치|장바구니",q):
         fits=[r for r,t in zip(rows,terms) if term in t]
+        if len(rows)==2 and re.search("로바꾸면|으로바꾸면|로교체하면|으로교체하면",q):
+            replacement=rows[-1]
+            return planned(dict(변경전과목=rows[0]["course_name"],변경후과목=replacement["course_name"],
+                                복학예정학기=term,변경후해당학기편성=replacement in fits),rows,"offering_terms","credits")
         if re.search("안잡|없는과목|편성되지않|제외|빼려",q):fits=[r for r in rows if r not in fits]
         return selection(rows,fits,'offering_terms')
     return None
@@ -172,6 +176,10 @@ def workload(rows,q):
     both=[t+p for t,p in zip(theoretical,practical)]
 
     fields=('theory_hours','practical_hours')
+    for name, readings, column in (("실기",practical,"practical_hours"),("이론",theoretical,"theory_hours")):
+        if len(rows)==2 and re.search(name+r"(?:수업)?(?:시간|시수)?(?:까지|도|이|가)?(?:같|동일)",q):
+            return planned({"비교한시수":name,"동일여부":readings[0]==readings[1],
+                            "과목별시수":{row["course_name"]:v for row,v in zip(rows,readings)}},rows,column,"credits")
     if re.search("실기(?:가|수업이)?(?:아예)?없|실기가0|무실기",q):
         return selection(rows,[r for r in rows if r['practical_hours']==0],*fields)
     if re.search("이론보다실기|실기보다이론",q):
@@ -272,6 +280,17 @@ def plan_courses(knowledge,question):
         if re.search("겨울|동계",q):requested_terms.add("동계")
         if not requested_terms and "계절" in q:requested_terms={"하계","동계"}
         if not requested_terms and target_term(q):requested_terms={target_term(q)}
+        if len(rows)==2 and re.search("이어서|이어가|다음(?:해|봄|가을|학기)|이듬해",q):
+            term_names={"봄":"1","가을":"2","1학기":"1","2학기":"2","여름":"하계","하계":"하계","겨울":"동계","동계":"동계"}
+            periods=[term_names[t] for t in re.findall("여름|하계|겨울|동계|봄|가을|[12]학기",q)]
+            periods=[t for i,t in enumerate(periods) if i==0 or t!=periods[i-1]]
+            if len(periods)==2:
+                years=[year,year+int(next_spring or "이듬해" in q)]
+                asked=[{"과목":row["course_name"],"신청학년":y,"신청학기":term,
+                        "편성대상":y in row["offering_years"] and term in row["offering_terms"]}
+                       for row,y,term in zip(rows,years,periods)]
+                return planned({"순서별신청":asked,"두신청모두편성":all(v["편성대상"] for v in asked)},
+                               rows,"offering_years","offering_terms")
         eligible={r["course_name"]:year in r["offering_years"] and
                   (not requested_terms or bool(requested_terms.intersection(r["offering_terms"]))) for r in rows}
         facts={"현재학년":year,"요청학기":sorted(requested_terms),"현재편성대상여부":eligible,

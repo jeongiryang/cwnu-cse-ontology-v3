@@ -71,11 +71,7 @@ def academic_focus(knowledge, question):
             if selected:
                 result.add(row)
                 if not historical and not re.search("로드맵|학기|기호|기준|왜|목록|과목명|학년|연계성|정의|중복|합하면|차이",q):
-                    values=[]
-                    for label,value,col in selected:
-                        m=re.fullmatch(r"(\d+)\s*\((\d+)\)",value)
-                        if m: values.append(f"{label}은 {m[1]}과목, {m[2]}학점")
-                    if values:
+                    if any(re.fullmatch(r"\d+\s*\(\d+\)",value) for _,value,_ in selected):
                         result.cells=[f"{ident.split(':aggregate')[0]}:cell:{col:02}" for _,_,col in selected]
         elif norm(row["name"]) in q and len(norm(row["name"]))>=3:
             result.add(row)
