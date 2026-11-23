@@ -23,11 +23,18 @@ def verify_inputs(base, candidate):
 
 
 def verify_sheets(source, baseline, books):
-    baseline={r["id"]:r for r in baseline};out={}
-    if set(source)!=set(baseline) or set(source)!={r["id"] for r in books}:raise ValueError("Workbook set changed")
+    if len(source) != len(baseline) or len(source) != len(books):
+        raise ValueError("Different number of workbook submissions")
+    baseline = {r["id"]: r for r in baseline}
+    if set(source) != set(baseline) or set(source) != {r["id"] for r in books}:
+        raise ValueError("Workbook set changed")
+    out = {}
     for r in books:
-        key=r["id"];old=baseline[key]
-        if r["sha256"]!=old["sha256"] or r["form"]!=old["form"]:raise ValueError("Workbook input changed")
+        key = r["id"]
+        old = baseline[key]
+        for field in ("sha256", "form"):
+            if not r[field] == old[field] == source[key][field]:
+                raise ValueError(f"Workbook input changed in {key}: {field}")
         differences=compare_sheet(source[key],r["actual"])
         checked=correct_sheet_key({"audit":{"fixture":key,"differences":differences}})["audit"]
         out[key]={"status":r["actual"]["status"],"matches_full_baseline":r["actual"]==old["actual"],

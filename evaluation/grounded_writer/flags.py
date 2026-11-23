@@ -4,8 +4,13 @@ import argparse
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 from .review import read_jsonl, references
+
+
+def source_text(value):
+    return re.sub(r"[^가-힣a-z0-9]", "", unicodedata.normalize("NFKC", value).casefold())
 
 
 def flags(row, reference):
@@ -14,10 +19,17 @@ def flags(row, reference):
     a=re.sub(r"[\s*]+","",text)
     notes=[]
     for rubric in reference["references"]:
-        if isinstance(rubric,dict) and "sum" in rubric:
-            amount=str(rubric["sum"])
-            if not re.search(r"(?<![\d.])"+re.escape(amount)+r"(?:\.0)?(?![\d.])",text):
-                notes.append("질문한 학점 합계의 숫자 확인")
+        if not isinstance(rubric, dict):
+            continue
+        for field, value in rubric.items():
+            if isinstance(value, (int, float)):
+                pattern = r"(?<![\d.])" + re.escape(str(value)) + r"(?:\.0)?(?![\d.])"
+                if not re.search(pattern, text):
+                    notes.append("질문한 학점 합계의 숫자 확인" if field == "sum" else f"원래 채점 기준의 표 값 확인 · {field} {value}")
+            elif isinstance(value, str):
+                expected = source_text(value)
+                if expected and expected not in source_text(text):
+                    notes.append(f"원래 채점 기준의 표 값 확인 · {field} {value}")
     if row.get("fixture") and re.search("0학점|영학점",q) and re.search("이수|인정|잡히",q):
         if re.search("교과목|전공필수|교육과정",a) and not re.search("제출|성적표|이력|기록|파일|완료|이수(?:했|됐|되었|한것|한과목)|인정(?:됐|되었|됩|되며|된|됩)",a):
             notes.append("개인 이수 여부와 편성표 분류 구별")

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+from curriculum.writer_evidence import calculated_value, contains_lookup_value, lookup_value, selected_value
+
 from evaluation.history_replay.inventory import signature
 from .metrics import summarize,verify_sheets
 from .review import ROOT,read_jsonl,references,digest
@@ -40,10 +42,9 @@ def publish(args):
     out=args.destination;out.mkdir(parents=True,exist_ok=True)
     for name in ("responses.jsonl","workbooks.jsonl"):copyfile(args.run/name,out/name)
     copyfile(args.judgments,out/"judgments.json")
-    (out/"metrics.json").write_bytes(encoded(metrics)+b"\n")
     (out/"workbook-judgments.json").write_bytes(encoded(checked)+b"\n")
     decisions={}
-    for name in ("reader4.jsonl","reader27.jsonl","manual.json","explicit.json","diagnoses.jsonl"):
+    for name in ("reader4.jsonl","reader27.jsonl","manual.json","explicit.json","flagged.json","diagnoses.jsonl"):
         path=args.run/name
         if path.is_file():
             decisions[name]=read_jsonl(path) if path.suffix==".jsonl" else json.loads(path.read_bytes())
@@ -51,10 +52,43 @@ def publish(args):
     all_ev=args.run/"all-evidence.jsonl"
     evidence=all_ev if all_ev.is_file() else args.run/"evidence.jsonl"
     if evidence.is_file():
-        misses=[e for e in read_jsonl(evidence) if marked[e["key"]]["grade"]!="P"]
+        source = {e["key"]: e for e in read_jsonl(evidence)}
+        misses = []
+        guard_counts = Counter()
+        retry_reasons = Counter()
+        for row in rows:
+            key = row["key"]
+            writer = row.get("writer") or {}
+            recorded = source.get(key)
+            retry = writer.get("lookup_retry")
+            if retry:
+                retry_reasons[retry["reason"]] += 1
+            if writer.get("guard") == "first_source_value":
+                if not recorded or not recorded.get("match"):
+                    raise ValueError(f"Unverified lookup evidence for {row['id']}")
+                packet = recorded["packet"]
+                trace = {"routes": row["routes"], "fields": row["fields"],
+                         "evidence": [{"id": item} for item in row["evidence_ids"]]}
+                question = recorded["question_after_routing"]
+                selection = (lookup_value(packet, trace) or calculated_value(question, packet, trace)
+                             or selected_value(question, packet, trace))
+                if not selection:
+                    raise ValueError(f"Cannot reconstruct the lookup writer input for {row['id']}")
+                _, value, data, mode = selection
+                if mode != writer["lookup_kind"] or not contains_lookup_value(value, row["answer"], finished=True):
+                    raise ValueError(f"Lookup writer and submitted value differ for {row['id']}")
+                guard_counts[mode] += 1
+                recorded = {**recorded, "lookup_writer_data": data, "verified_lookup_value": value}
+            if marked[key]["grade"] != "P":
+                if row.get("done") and recorded is None:
+                    raise ValueError(f"Missing evidence for {row['id']}")
+                misses.append(recorded or {"key": key, "id": row["id"], "match": False, "error": row.get("error")})
+        metrics["lookup_verification"] = {"checked": sum(guard_counts.values()), "kinds": dict(guard_counts),
+                                          "fallbacks": dict(retry_reasons)}
         (out/"failure-evidence.json.gz").write_bytes(gzip.compress(encoded(misses),mtime=0))
+    (out/"metrics.json").write_bytes(encoded(metrics)+b"\n")
     (out/"run-info.json").write_bytes(encoded({"purpose":"동일 기존 질문·첨부·대화 조건에서 LLM 스트리밍 비교","build":rows[0]["build"],"use_in_scores":True})+b"\n")
-    details=["# 문항별 불일치","","각 항목은 동일한 파일과 이전 발화로 얻은 첫 답변이다.",""]
+    details=["# 문항별 불일치","","각 항목은 동일한 파일과 이전 발화로 얻은 첫 답변이다. S는 부분정답, F는 오답, E는 응답 오류다.",""]
     slow=["# 첫 글자 또는 완료 시간이 95백분위 이상인 문항","","같은 질문과 파일을 제출한 단일 사용자의 HTTP 시간이다. 첫 글자까지의 단계와 답변 완료까지의 단계를 서버 계측값으로 비교했다.","",
           "| 문항 | 질문 | 해당 지표 | 첫 글자(초) | 완료(초) | 첫 글자까지 가장 긴 단계 | 완료까지 가장 긴 단계 |",
           "|---|---|---|---:|---:|---|---|"]
@@ -75,7 +109,7 @@ def publish(args):
                  f"- 검증된 기준답변 · {markdown_value(gold['after']['current'])}",
                  f"- 기준 근거 · {', '.join(reference_sources) or '서비스·제출 자료'}"+(f" / 원래 채점 기준 · {rubric}" if rubric else ""),
                  f"- 이번 답변에 표시된 근거 · {evidence or '서비스·제출 자료'}"+(f" / 입력 조건 · {inputs}" if inputs else ""),
-                 f"- 판정 · {g['reason']}",f"- 첫 불일치 단계 · {g.get('stage','판단 보류')} / {g.get('cause',g['reason'])}",""])
+                 f"- 판정 · {g['reason']}",f"- 첫 불일치 단계 · {g.get('stage','판단 보류')} / {g.get('cause',g['reason'])} ({g.get('stage_method','기록 대조')})",""])
             causes[g.get("stage","판단 보류")]+=1
     limits={k:metrics["candidate"][k]["p95"] for k in ("first_s","done_s")}
     for r in sorted((r for r in rows if r.get("done")),key=lambda x:-x["done_s"]):
