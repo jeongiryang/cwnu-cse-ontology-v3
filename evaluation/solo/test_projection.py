@@ -76,6 +76,30 @@ class ProjectionTests(unittest.TestCase):
             self.assertEqual([("delta",{"text":"한 학점"}),("delta",{"text":" 더 필요해요."})],transcript)
         asyncio.run(run())
 
+    def test_incorrect_scalar_prefix_never_reaches_the_stream(self):
+        import asyncio
+        from curriculum.writer_evidence import generate_body
+        question="자료구조는 몇 학점 과목인가요?"
+        row=next(c for c in self.k.courses if c["course_name"]=="자료구조")
+        trace={"routes":["distilled"],"fields":["credits"],"evidence":[{"id":row["id"],"page":row["excerpt_page"]}]}
+        evidence={"원문행":[{"과목":row["course_name"],"학수번호":row["course_code"],"학점":row["credits"]}]}
+
+        class Writer:
+            roles={"answer":SimpleNamespace(model="main"),"lookup_answer":SimpleNamespace(model="lookup")}
+            async def stream(self,messages,role="answer",**options):
+                if role=="lookup_answer":
+                    yield "13학점입니다."
+                else:
+                    yield "3학점"
+                    yield "입니다."
+
+        async def run():
+            events=[event async for event in generate_body(Writer(),question,evidence,[17],trace,{},lambda:0)]
+            self.assertEqual(["3학점","입니다."],[v["text"] for _,v in events])
+            self.assertEqual(trace["writer"]["model"],"main")
+            self.assertEqual(trace["writer"]["lookup_retry"]["model"],"lookup")
+        asyncio.run(run())
+
     def test_course_credit_sum_distinguishes_unresolved_rows(self):
         actual=self.ledger("XLS-20")
         answer=personal_course_answer(self.k,"엑셀에서 컴퓨터구조랑 운영체제가 각각 몇 학점 인정됐고 둘만 더하면 얼마야?",actual)

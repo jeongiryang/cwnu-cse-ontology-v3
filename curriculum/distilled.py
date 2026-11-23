@@ -15,7 +15,7 @@ class Answer:
 # Explicit wording disambiguates closely related PDF columns. Novel phrasing
 # can select fields through the trained student's multi-label head.
 COLUMNS = {
- "course_name":("과목명","과목명|무슨(?:수업|과목)|먼과목|과목이름|어떤수업|어떤과목|과목의이름|정식명칭"),
+ "course_name":("과목명","과목명|(?:한글|국문|한국어)(?:제목|이름|명칭|과목명)|무슨(?:수업|과목)|먼과목|과목이름|어떤수업|어떤과목|과목의이름|정식명칭"),
  "course_code":("학수번호","학수번호|학수코드|과목코드|교과목코드|신청.*번호"),
  "english_name":("영문명","영문|영어(?:로|명|이름|과목명)|영문성적표"),
  "category":("이수구분","이수구분|교과구분|교양구분|교양분류|무슨교양|어떤교양|교양종류|(?:균형|확대|기초)교양(?:이야|인가|인지|이냐|또는)(?:균형|확대|기초)교양|전필|전선|전공선택|전공필수|(?:필수|선택)과목|전공구분|어느교양구분"),
