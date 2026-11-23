@@ -105,9 +105,11 @@ def earned(row, mode):
 def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exempt=False, international=False):
     rows=read_rows(raw)
     if mode not in ("list","transcript"):raise ValueError("엑셀 종류를 선택해 주세요.")
-    tracks=[p for p in knowledge.rules if p["kind"]=="CurriculumTrack"]
-    plan=next((p for p in tracks if p["degree_track"]==track),None)
-    if year!=2026 or plan is None or admission!="일반":
+    editions={r["source_document_id"] for r in knowledge.rules
+              if r["kind"]=="Curriculum" and r["curriculum_year"]==year}
+    plan=next((r for r in knowledge.rules if r["kind"]=="CurriculumTrack" and
+               r["degree_track"]==track and r["source_document_id"] in editions),None)
+    if plan is None or admission!="일반":
         relevant=sorted({p["excerpt_page"] for p in knowledge.rules if p["kind"]=="TransitionProvision" and p["curriculum_year_from"]<=year<=p["curriculum_year_to"]})
         return {"status":REVIEW,"profile":f"{year} · {track} · {admission}","rules":[],
                 "issues":[{"reason":"이 프로필의 전체 개인 요건을 확인할 교육과정·학적 정보가 더 필요합니다."}],

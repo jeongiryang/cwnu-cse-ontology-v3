@@ -16,10 +16,13 @@ def department_courses(knowledge,question):
     if not recs or not clauses:return None
     years=[int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",q)]
     years += [2000+int(y) for y in re.findall(r"(?<!\d)(\d{2})학번",q)]
-    asks_old=any(y<2026 for y in years) or bool(re.search("경과|소급|해제|예전학번",q))
+    document=recs[0]["source_document_id"]
+    current_year=next(r["curriculum_year"] for r in knowledge.rules
+                      if r["kind"]=="Curriculum" and r["source_document_id"]==document)
+    asks_old=any(y<current_year for y in years) or bool(re.search("경과|소급|해제|예전학번",q))
     if asks_old:
         matches=[r for r in clauses if not years or any(r['curriculum_year_from']<=y<=r['curriculum_year_to'] for y in years)]
-        if 2026 not in years:
+        if current_year not in years:
             return Answer({"조회학년도":years,"지정의무해제해당":bool(matches)}, matches or clauses,
                           ["curriculum_year_from","curriculum_year_to","text"], route="department_courses")
     named=course_rows(knowledge,question)
