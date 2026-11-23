@@ -9,6 +9,7 @@ import unicodedata
 
 from neo4j import READ_ACCESS
 from .vocabulary import read_links
+from .interview_graph import checked_policies
 
 STOP = {"컴퓨터공학과", "알려주세요", "교육과정", "궁금해요", "무엇인가요", "있나요"}
 SCHEMA = {
@@ -52,6 +53,7 @@ class Knowledge:
         self.driver, self.database = driver, database
         with self.session() as session:
             self.query_topics=read_links(session)
+            self.interview_edition,self.interview_policies=checked_policies(session)
             self.records = []
             for row in session.run("""MATCH (n:CurriculumLiteral) WHERE n.answer_eligible OR n:SourcePage
                                       RETURN n.id AS id, coalesce(n.kind,'SourcePage') AS kind,

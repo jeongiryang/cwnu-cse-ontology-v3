@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .extract import build_literal_bundle
+from .interview_graph import install_interviews, verify_interviews
 from .vocabulary import install_vocabulary, verify_vocabulary
 from .store import ROOT, SNAPSHOT, SOURCE, connection, load_graph, read_bundle, save_bundle, verify_graph
 
@@ -27,7 +28,8 @@ def main():
             if args.operation == "load":
                 print(load_graph(session, bundle))
                 install_vocabulary(session,bundle)
-            report = {**verify_graph(session, bundle),**verify_vocabulary(session,bundle)}
+                install_interviews(session,bundle)
+            report = {**verify_graph(session, bundle),**verify_vocabulary(session,bundle),**verify_interviews(session)}
         print(json.dumps(report, ensure_ascii=False))
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

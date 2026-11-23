@@ -62,7 +62,9 @@ def source_file():
 def health():
     models=app.state.models
     return {"source_pages":19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
-            "build":app.state.build,"answer_mode":"grounded_llm_stream","query_topics":sorted(app.state.knowledge.query_topics),
+            "build":app.state.build,"answer_mode":"grounded_llm_stream",
+            "interview_graph":{"edition":app.state.knowledge.interview_edition,
+                               "policies":len(app.state.knowledge.interview_policies)},"query_topics":sorted(app.state.knowledge.query_topics),
             "distilled_planner":{"configured":bool(getattr(models,"student_url","")),
                                  "base":getattr(models,"student_spec",{}).get("base"),
                                  "adapter":getattr(models,"student_spec",{}).get("adapter_sha256")}}

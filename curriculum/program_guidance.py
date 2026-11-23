@@ -36,7 +36,6 @@ def guidance(knowledge, question, q):
     if "제한" in q and re.search("대상|근거",q) and not re.search("학점|시수|정원|전체목록",q):
         found=[r for r in rules if r["kind"]=="CourseRestriction" and (r.get("course_code","").lower() in q or re.sub(r"\s+","",r["course_name"]) in q)]
         if found:
-            detail=" / ".join(r["course_name"]+" — "+r["restricted_department"] for r in found)
             return answer({},found,"course_name","restricted_department")
     if "균형교양" in q and re.search("네영역|4개영역|영역네개|영역4개",q) and re.search("이미.{0,6}채|이미.{0,6}충족",q) and re.search("이미들은영역|같은영역",q) and re.search("총량|총학점|부족",q):
         track=next(r for r in rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공")

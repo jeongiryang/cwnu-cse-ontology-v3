@@ -29,18 +29,15 @@ def forecast(knowledge, courses, result, question):
         return dict(추가확인='복수 행에 해당하는 학수번호의 과목명'),result["pages"],["scenario_scope"]
     current=result["recognized"]
     rows=list(current)
-    notes=[]
     for course in courses:
         name, code=course["course_name"],course["course_code"]
         if course_entries(result["issues"],course,unresolved=True):
             return (dict(확인할과목=name,최종인정행확정전추가=False),
                     result["pages"],["issues","scenario_scope"])
         if course_entries(current,course):
-            notes.append(f"이미 이수한 {name} 학점은 중복 산입하지 않습니다")
             continue
         rows.append(dict(code=code,name=name,credits=course["credits"],category=course["category"],
                          area=course.get("area",""),page=course["excerpt_page"]))
-        notes.append(f"{name}({course['credits']}학점) 새 이수")
     plan=next(r for r in knowledge.rules if r["kind"]=="CurriculumTrack" and r["degree_track"]==ctx["track"])
     projected=evaluate_ledger(knowledge,plan,rows,result["issues"],result["excluded"],ctx)
     before={r["key"]:r for r in result["rules"]}
@@ -118,5 +115,4 @@ def personal_course_answer(knowledge, question, result):
     if excluded:
         marks=", ".join(dict.fromkeys(r.get("outcome","") for r in excluded if r.get("outcome")))
         return dict(과목=name,이수인정=False,제외사유=marks,인정학점=0),pages,["excluded","course_status"]
-    extra=" 일부 이수목록만으로 실제 미이수를 단정할 수는 없습니다." if not result.get("record_complete",True) else ""
     return dict(과목=name,파일에행없음=True,파일에서인정학점=0,전체내역=result.get('record_complete',True)),pages,["course_status"]

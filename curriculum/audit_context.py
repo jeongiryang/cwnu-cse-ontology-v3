@@ -50,18 +50,10 @@ class AuditResults:
             self.db.close()
 
 
-def render_rule(row):
-    if "earned" in row:
-        return f"{row['label']} · 인정 {row['earned']:g}학점, 필요 {row['required']:g}학점, 부족 {row['missing']:g}학점입니다."
-    missing = row.get("missing_items", [])
-    if missing:return f"{row['label']} 미이수 항목은 {', '.join(missing)}입니다."
-    return f"{row['label']} 판정은 {row['status']}입니다. "+row.get('details','')
-
-
 def listed_required_courses(q, result):
     """Summarize the submitted course rows when a short file is the subject of the question."""
-    recognized=result["recognized"]
-    excluded=result["excluded"]
+    recognized=result.get("recognized",[])
+    excluded=result.get("excluded",[])
     issues=result["issues"]
     if result.get("record_complete",True) or issues:
         return None
@@ -75,9 +67,6 @@ def listed_required_courses(q, result):
     if "전공필수" in q and re.search("업로드한|제기록|내기록|제전공필수취득|내전공필수취득",q) and re.search("몇과목|합계|f까지",q):
         if excluded and re.search("모두통과이면|모두통과하면",q):
             return None
-        body=f"제출한 행에서 취득한 전공필수는 {len(required)}과목, 합계 {sum(r['credits'] for r in required):g}학점입니다."
-        if required:body+=" 인정된 과목은 "+", ".join(r["name"] for r in required)+"입니다."
-        if excluded:body+=" "+", ".join(f"{r['course']}({r['outcome']})" for r in excluded)+"은 취득에서 제외했습니다."
         return dict(인정전공필수=[r['name'] for r in required],과목수=len(required),학점합계=sum(r['credits'] for r in required),제외=excluded),result["pages"],["recognized","excluded","major_required"]
     return None
 
@@ -102,17 +91,15 @@ def select_audit(question, result):
     if partial_verdict and not re.search("전공필수|전공선택|기초교양|균형교양|교양인정|잔여학점",q):
         total=rules.get("total",{})
         amount=total.get("earned")
-        confirmed=f" 이 파일에서 확인되는 총 이수학점은 {amount:g}학점입니다." if amount is not None else ""
         return dict(부분목록=True,전체졸업확정가능=False,확인된총학점=amount),result["pages"],["status","total","record_complete"]
     wants_amount = re.search("각각얼마|각각몇|몇학점|인정학점은|총학점과잔여",q)
     overall = bool(re.search("최종|전체(?:졸업|판정|결과)|졸업(?:판정|심사|확정|가능|이막히|이되는|이확정)|졸업.*(?:막히|확정|가능)|판정이|판정도|판정은|판정을|판정해|판정과|판정까지|(?:충족|미충족)으로판정|판정됐는지", q))
-    issue_text = ""
+    selected_issues = []
     if issues and re.search("확인|두번|두줄|중복|겹|외부|교류|인정구분|불명|코드|학수번호|gea|모호|재수강",q) and not wants_amount:
         rows = [row for row in issues if norm(row.get("course")) and norm(row["course"]) in q] or issues
-        text = " ".join(f"{row.get('course') or '미확인 행'} — {row['reason']}" for row in rows[:6])
         if not overall and not re.search("잔여.*(?:다채|몇학점|얼마|인정)|(?:확인된|확정된).*잔여",q):
             return dict(확인사항=rows[:6]),result["pages"],["issues"]
-        issue_text=text
+        selected_issues=rows[:6]
     selected = []
     if re.search("잔여|잔여분",q): selected.append("remaining")
     if re.search("총학점|총인정|인정총|졸업인정총|전체학점|전체인정|졸업총|전체취득|전체랑교양|총량|합쳐총몇|부족한학점이0",q): selected.append("total")
@@ -152,43 +139,33 @@ def select_audit(question, result):
     targeted=[x for x in named if any(re.search(re.escape(t)+r"(?:은|는|의|만|도|하나|한과목|에서|으로){0,3}(?:몇학점|인정학점|취득학점)",q)
               for t in (norm(x["name"]),norm(x["code"])) if t)]
     credit_rows=named if explicit_course else targeted
-    course_amounts=bool(credit_rows)
     if len(named)>1 and not (overall or selected) and (re.search("합|더하|두과목|인정몇",q) or "+" in question):
         return (dict(인정과목=named,인정학점합계=sum(x['credits'] for x in named)),
                 sorted({x["page"] for x in named if x["page"]}),["recognized"])
     excluded=[x for x in result["excluded"] if norm(x.get("course")) and norm(x["course"]) in q]
     if not excluded and re.search("철회|수강중|f때문|낙제",q) and re.search("과목|이름|전공필수|전필",q):
         if len(result["excluded"])==1:excluded=result["excluded"]
-    prefix=" ".join(filter(None,[issue_text,*(f"인정에서 제외된 과목은 {x['course']}입니다." for x in excluded)]))
-    course_pages = set()
-    if course_amounts and (overall or selected):
-        parts = [f"{x['name']}({x['code']}) 인정학점은 {x['credits']:g}학점입니다." for x in credit_rows]
-        if len(credit_rows)>1 and re.search("합계|더하면|두과목의합",q):
-            parts.append(f"이 과목들의 인정학점 합계는 {sum(x['credits'] for x in credit_rows):g}학점입니다.")
-        prefix = " ".join(filter(None,[prefix,*parts]))
-        course_pages.update(x['page'] for x in credit_rows if x['page'])
+    course_pages = {row["page"] for row in credit_rows if row.get("page")} if (overall or selected) else set()
     if overall and not selected:
         selected=[k for k,row in rules.items() if row['status']!="충족"] or ["total"]
     if overall and result["status"]=="충족" and re.search("이유|근거|왜",q) and not re.search("영역|기초|균형|전공필수|잔여",q):
         selected.extend(k for k in ("general","major","remaining","required_courses") if k in rules)
     if selected:
-        rows=[rules[k] for k in dict.fromkeys(selected)]
-        body=" ".join(render_rule(row) for row in rows)
-        if "우선" in q and any(k in selected and rules[k].get("missing_items") for k in ("balanced_areas","foundation_areas")):
-            body+=" 빠진 영역에 편성된 과목을 이수해야 합니다."
-        if overall:
-            body=f"전체 졸업요건 판정은 {result['status']}입니다. "+body
-            if "required_courses" not in selected and re.search("누락|필수.*(?:빠|철회)|필수.*못들",q):
-                body+=" "+render_rule(rules["required_courses"])
-        if any(row["status"]=="확인 필요" for row in rows) or not result.get("record_complete",True):
-            body+=" 확인된 행 기준이며 전체 이수내역 확인이 필요합니다."
-        return (dict(요건=rows,전체판정=result['status'] if overall else None,제외=excluded,확인사항=issues if issue_text else [],인정과목=credit_rows,전체내역=result.get('record_complete',True)),sorted(course_pages | {p for row in rows for p in row["pages"]}),selected+(["recognized"] if course_pages else []))
-    if prefix: return dict(제외=excluded,확인사항=issues if issue_text else []),result["pages"],["excluded"]
+        if overall and "required_courses" in rules and re.search("누락|필수.*(?:빠|철회)|필수.*못들",q):
+            selected.append("required_courses")
+        selected=list(dict.fromkeys(selected))
+        rows=[rules[k] for k in selected]
+        facts={"요건":rows, "전체판정":result["status"] if overall else None,
+               "제외":excluded,"확인사항":selected_issues,"인정과목":credit_rows,"전체내역":result.get("record_complete",True)}
+        if len(credit_rows)>1 and re.search("합계|더하면|두과목의합",q):
+            facts["인정학점합계"]=sum(x["credits"] for x in credit_rows)
+        pages=sorted(course_pages | {p for row in rows for p in row["pages"]})
+        return facts,pages,selected+(["recognized"] if course_pages else [])
+    if excluded or selected_issues:
+        return {"제외":excluded,"확인사항":selected_issues},result["pages"],["excluded"]
     if named:
         return dict(인정과목=named),sorted({x["page"] for x in named if x["page"]}),["recognized"]
     if re.search("충족|졸업|판정|통과|만족|다채|됐|됐나|채웠",q):
         needs=[x["label"] for x in rules.values() if x["status"]!="충족"]
-        body=f"{result['scope']} 판정은 {result['status']}입니다."
-        if needs: body+=" 확인할 요건은 "+", ".join(needs)+"입니다."
         return dict(범위=result['scope'],판정=result['status'],확인할요건=needs),result["pages"],["status"]
     return None

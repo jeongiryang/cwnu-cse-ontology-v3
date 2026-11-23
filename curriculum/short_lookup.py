@@ -42,11 +42,11 @@ def historical_cells(rules, question, q, interval):
                 r"(\d{4})\s*~\s*(\d{4})\s+(\d+)\s+(\d+)\s+(\d+)(?:\((\d+)\))?", row["text"]):
             if int(start) <= lo and hi <= int(end):
                 values = dict(zip(("교양", "전공필수", "전공선택"), (general, required, elective)))
-                parts = [f"{col} {values[col]}학점" for col in cols]
+
                 if re.search("괄호|최소전공인정", q):
                     if not minimum:
                         return None
-                    parts.append(f"괄호의 {minimum}학점은 최소전공인정학점")
+
                 return table_answer(dict(적용시작연도=int(start),적용종료연도=int(end),이수학점={k:values[k] for k in cols},최소전공인정=minimum or None), [row], cols)
     return None
 
@@ -63,8 +63,7 @@ def general_row(rules, q):
             names = group["areas"]
             empty = next((area for area in names if re.search(re.escape(norm(area))+r"(?:영역)?(?:이|은|에서)?0(?:개|과목)", q)
                           or ("자연영역0" in q and area.startswith("자연"))), None)
-            rule = (f"균형교양 영역은 {', '.join(names)}입니다. {group['method']}해야 하며, "
-                    f"합계 {group['credits']}학점 이상이 필요합니다.")
+
             if empty:
                 return table_answer(dict(미이수영역=empty), [group], ["areas", "credits"])
             if re.search("각각|각영역|영역별|영역마다", q) and re.search("과목", q) and not re.search("학점씩|중복|둘|두과목|부족|남은|몇개더|다른", q):
@@ -91,9 +90,6 @@ def general_row(rules, q):
             if len(limits)==1:
                 return table_answer({},tracks[:1]+[cap],["general_total_credits","credits"])
         if re.search("예술대|예대",q) and re.search("인정|상한",q):
-            body=f"컴퓨터공학과의 교양 인정 상한은 {cap['credits']}학점이고 예술대학의 상한은 {cap['arts_credits']}학점입니다."
-            if "차이" in q:
-                body+=f" 두 상한의 차이는 {abs(cap['arts_credits']-cap['credits'])}학점입니다."
             return table_answer({},[cap],["credits","arts_credits"])
         amount = re.search(r"교양(?:을|이|은)?(?:정확히|딱)?(\d{1,3})(?!\d)",q)
         if amount:
@@ -135,13 +131,13 @@ def track_cell(rules, q):
             amounts = re.findall(r"(?<!\d)(\d{1,3})(?:학점|점)",q)
             if len(amounts)==1:
                 earned, limit = int(amounts[0]), track[keys[0]]
-                result = f"{limit-earned}학점 부족합니다" if earned < limit else "총학점 요건을 충족합니다"
+
                 return table_answer(dict(기준학점=limit,취득=earned,부족학점=max(0,limit-earned)),selected,keys+["shortfall"])
         if len(keys)==1 and re.search(r"\d+(?:학점|점)",q):
             # A stated amount can be a student's earned credit, not the number they ask for.
             if not re.search("맞|기준|반드시|이상.*(?:해야|하는가)|졸업학점은",q):
                 return None
-        cells = ", ".join(f"{LABEL[k]} {track[k]}학점" for k in keys)
+
         return table_answer({}, selected, keys)
     return None
 

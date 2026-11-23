@@ -70,6 +70,7 @@ def main():
     p.add_argument("--transcripts",default="http://127.0.0.1:19853")
     p.add_argument("--config-reference",help="Compare the candidate model and curriculum configuration with the live release")
     p.add_argument("--grounded-writer",help="Verify the single named output model and LLM-only mode; retain all other live settings")
+    p.add_argument("--interview-edition",help="Check the explicitly staged graph edition against its source document")
     args=p.parse_args();root=args.root.resolve();d=args.directory
     cases=read(d/"cases.json");sheets=read(d/"sheets.json")
     log=d/"responses.jsonl";sheet_log=d/"workbooks.jsonl"
@@ -89,6 +90,11 @@ def main():
                 if args.grounded_writer:
                     expected["answer_mode"]="grounded_llm_stream"
                     expected["models"]={**expected["models"],"answer":args.grounded_writer}
+                if args.interview_edition:
+                    from curriculum.interview_graph import edition
+                    digest, policies=edition()
+                    if digest!=args.interview_edition:raise ValueError("Wrong interview edition")
+                    expected["interview_graph"]={"edition":digest,"policies":len(policies)}
                 if actual!=expected:raise RuntimeError("Candidate configuration differs from the live release")
         verify_build()
         def ensure_upload(fx):

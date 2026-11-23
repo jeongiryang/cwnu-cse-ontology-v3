@@ -18,7 +18,6 @@ def marked_question(rows, question):
 def select(rows, tests):
     picked=[r["course_name"] for r in rows if all(test(r) for _,_,test in tests)]
     condition=", ".join(label for _,label,_ in tests)
-    if not picked:return grounded(dict(선택과목=picked,조건=condition),rows,*(f for f,_,_ in tests))
     return grounded(dict(선택과목=picked,조건=condition),rows,*(f for f,_,_ in tests))
 
 
@@ -49,7 +48,7 @@ def course_constraints(rows, question, dimensions=None):
         if budget and re.search("실기|실습시간",q) and re.search("남|여유|더잡",q):
             used=sum(r["practical_hours"] for r in rows)
             left=int(budget[1])-used
-            body=f"남은 실기 시간은 {left}시수입니다." if left>=0 else f"실기 한도를 {-left}시수 초과합니다. 남은 시간은 0시수입니다."
+
             return grounded(dict(사용시수=used,남은시수=max(0,left),초과시수=max(0,-left)),rows,"practical_hours")
     if len(rows)<2:return None
     if "영역" in q and all(r.get("area") for r in rows) and re.search("영역.{0,14}(?:한번만세|한칸씩체크)|영역이름.{0,6}중복없이|같은영역을합치|중복없이.{0,6}영역",q) and not re.search("대신|빼고|바꾸",q):

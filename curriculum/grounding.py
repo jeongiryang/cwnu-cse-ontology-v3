@@ -108,32 +108,3 @@ def academic_focus(knowledge, question):
             result.add(row)
             result.cells=[f"{row['id']}#{key}" for key,_,_ in cols]
     return result
-
-
-CITE=re.compile(r"\[(?:발췌\s*)?(\d+)\s*쪽\]")
-QUANTITY=re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:학점|점|과목|시수|회|주)(?!년)")
-def validate_segment(text, facts, question=""):
-    """Validate explicit page references and quantified claims before making them visible."""
-    cited={int(x) for x in CITE.findall(text)}
-    pages={x["page"] for x in facts}
-    if cited-pages:
-        return False,"source_page"
-    relevant=[x for x in facts if not cited or x["page"] in cited]
-    source=" ".join(x["text"] for x in relevant)
-    numbers=set(re.findall(r"(?<!\d)\d+(?:\.\d+)?(?!\d)",source))
-    if question:
-        student=set(re.findall(r"(?<!\d)(\d{1,3})(?:\s*(?:점|학점)|(?=이고|인데|이면))",question))
-        # Accept an explicit, arithmetically verified derivation with grounded operands.
-        for left,sign,right,result in re.findall(r"(?<!\d)(\d{1,3})\s*(?:학점|점)?\s*([+−-])\s*(\d{1,3})\s*(?:학점|점)?\s*=\s*(\d{1,3})(?!\d)",text):
-            expected=int(left)+(1 if sign=="+" else -1)*int(right)
-            if left in numbers|student and right in numbers|student and expected==int(result):numbers.update((left,right,result))
-        for m in re.finditer(r"(?:현재|취득|보유|제시한|입력한|학생의)\s*(?:학점|성적)?(?:은|이|한)?\s*(\d{1,3})\s*(?:학점|점)",text):
-            if m[1] in student:numbers.add(m[1])
-    if any(number not in numbers for number in QUANTITY.findall(text)):
-        return False,"quantity"
-    return True,"verified"
-
-
-def segment_end(text):
-    match=re.search(r"(?:[.!?](?!\d)\s*(?:\[(?:발췌\s*)?\d+\s*쪽\])*(?:\s+|$)|\n)",text)
-    return match.end() if match else 0

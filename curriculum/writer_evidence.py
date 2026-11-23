@@ -44,7 +44,7 @@ def graph_rows(knowledge, rows, fields, verified):
         kind=row.get("kind")
         columns=list(fields)
         if kind=="CourseOffering":
-            selected={"과목":row["course_name"]}
+            selected={"과목":row["course_name"],"학수번호":row["course_code"]}
             if any(k in {"category","recommendation","obligation"} for k in fields):
                 columns.append("category")
         elif kind=="CurriculumTrack":
@@ -73,7 +73,7 @@ def graph_rows(knowledge, rows, fields, verified):
         if (kind in POLICY_KINDS or len(selected)==1 and kind not in ("TableAggregate","CourseOffering")
                 or "text" in fields or "definition" in fields):
             selected["원문"]=source[key]["text"]
-        if kind=="CourseOffering" and len(selected)==1 and "course_name" not in columns:
+        if kind=="CourseOffering" and len(selected)==2 and not {"course_name","course_code"}.intersection(columns):
             for name in ("course_code","category","credits"):
                 if row.get(name) is not None:selected[KEYS[name]]=row[name]
         result.append({"쪽":page,**selected})
