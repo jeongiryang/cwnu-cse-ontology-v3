@@ -1,0 +1,12 @@
+[Unit]
+Description=CWNU curriculum model %i
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/projects/cwnu-cse-ontology-v3/demo/control/model_service.py %i
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

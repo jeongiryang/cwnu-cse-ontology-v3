@@ -1,0 +1,12 @@
+[Unit]
+Description=CWNU curriculum graph
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/projects/cwnu-cse-ontology-v3/demo/control/database.py
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

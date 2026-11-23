@@ -205,6 +205,18 @@ def scoped_lookup(knowledge,question):
     if re.search("연계표|연계성|교육목표.*기호",q) and re.search("기호|빈원|공란|이중원|동그라미|범례",q):
         rows=[r for r in rules if r["kind"]=="SourceStatement" and "연계성 높음" in r["text"]]
         if rows:return table_answer(rows[0]["text"]+".",rows[:1],["legend"])
+    if re.search("마감|접수일|신청주소|신청링크|접수링크", q):
+        programs = [r for r in rules if r["kind"] == "ExtracurricularProgram" and norm(r["name"]) in q]
+        if programs:
+            names = ", ".join(r["name"] for r in programs)
+            return table_answer(f"{names}은 로드맵의 비교과 프로그램입니다. 이 자료에는 접수 날짜나 신청 주소가 기재되어 있지 않습니다.", programs, ["name"])
+    if re.search("진로|진출|취업|창업", q) and re.search("비율|퍼센트|실적|통계|몇명|취업률|창업률", q):
+        rows = [r for r in rules if r["kind"] == "CareerField"]
+        if "창업" in q:
+            rows = [r for r in rows if "창업" in r["definition"]]
+        if rows:
+            sample = rows[0]["definition"].strip("- ")
+            return table_answer(f"교육과정은 ‘{sample}’ 등을 진출분야로 제시합니다. 졸업생의 실제 인원이나 비율은 이 자료에서 확인할 수 없습니다.", rows, ["definition"])
     if re.search("진로|진출|졸업후.*일자리|학과안내.*창업",q) and not courses:
         rows=[r for r in rules if r["kind"]=="CareerField"]
         startup=re.search("창업|사업을?시작|회사를?차리|사업을?차리",q)
@@ -219,6 +231,19 @@ def scoped_lookup(knowledge,question):
             if re.search("공채|채용|취업",q) and re.search("일정|접수일|날짜|기한",q):
                 body+=" 실제 접수일과 채용 일정은 해당 기관의 모집 공고를 확인해야 합니다."
             return table_answer(body,rows,["definition"])
+    if re.search("대학.*목표|인재상", q) and not re.search("관계강도|매트릭스|기호|높은연계", q):
+        matched = []
+        for row in rules:
+            if row["kind"] != "UniversityEducationalGoal":
+                continue
+            title, _, detail = row["name"].partition("(")
+            for attribute in detail.rstrip(")").split(","):
+                parts = attribute.split()
+                keys = [norm(attribute), *(norm(p) for p in parts if len(p) >= 3)]
+                if any(len(key) >= 3 and key in q for key in keys):
+                    matched.append((row, f"{attribute.strip()} → {title.strip()}"))
+        if matched:
+            return table_answer(" / ".join(sentence for _, sentence in matched), [row for row, _ in matched], ["name", "attributes"])
     if "목표" in q and not re.search("연계|기호|관계|매핑",q):
         m=re.search(r"목표(\d)|(\d)번.*목표",q)
         if m:
@@ -228,7 +253,11 @@ def scoped_lookup(knowledge,question):
     quoted_definition = not courses and re.search("뭐라(?:고)?(?:풀|적|되|돼)|어떻게(?:풀|적혀|정의)",q)
     if (definition_request or quoted_definition) and not re.search("로드맵|몇과목|몇학점|연계",q):
         rows=[r for r in rules if r["kind"]=="MajorAbilityDefinition" and norm(r["name"].split(" ",2)[1]).removesuffix("능력") in q]
-        if rows:return table_answer(" / ".join(r["text"] for r in rows),rows,["definition"])
+        if rows:
+            body = " / ".join(r["text"] for r in rows)
+            if "대학원" in q and re.search("꼭|필수|의무|해야|가야", q):
+                body += ". 이 전공능력의 정의에는 대학원 진학 의무가 명시되어 있지 않습니다."
+            return table_answer(body, rows, ["definition"])
     if "확대교양" in q and "영역" in q and not courses and re.search("이름|종류|두영역|하위|뭐|무엇",q):
         rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="확대교양" and r.get("area")]
         if rows:return table_answer("확대교양의 영역은 "+", ".join(dict.fromkeys(r["area"] for r in rows))+"입니다.",rows,["area"])

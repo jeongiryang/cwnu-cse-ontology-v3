@@ -10,6 +10,7 @@ class Focus:
     ids: list = field(default_factory=list)
     body: str = ""
     cells: list = field(default_factory=list)
+    writing_sources: bool = False
 
     def add(self, row):
         if row["id"] not in self.ids:
@@ -25,6 +26,13 @@ def academic_focus(knowledge, question):
     for short,long in aliases.items():
         q=q.replace(short,long)
     rules=knowledge.rules
+    if "인재상" in q and not re.search("대학(?:전체|차원|교육목표|의?인재상)|학교전체", q) and re.search("문장|면접|자기소개|다듬|바꿔|써줘|풀어", q):
+        for row in rules:
+            if row["kind"] == "TalentProfile":
+                result.add(row)
+        if result.ids:
+            result.writing_sources = True
+            return result
     historical=bool(re.search(r"(?:19\d{2}|20(?:0\d|1\d|2[0-5]))|경과|소급|옛날|구교육과정",q))
     if historical:
         years=[int(x) for x in re.findall(r"(?:19|20)\d\d",q)]

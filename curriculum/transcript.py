@@ -24,13 +24,26 @@ PASSED = {"p","pass","s","이수","인정","취득","y","yes","합격"}
 DISCARDED = {"f","np","n","u","fail","w","미이수","철회","탈락","취소","취득취소","불합격","미인정","재수강삭제","수강중","수강예정"}
 
 
+def header_label(value):
+    if not isinstance(value, str):
+        return ""
+    # A bilingual export may put the English translation in brackets or on a second line.
+    label = re.sub(r"(?i)(?:\s*[（(][a-z][a-z ./_-]*[)）]|\s*\n\s*[a-z][a-z ./_-]*)\s*$", "", value.strip())
+    return norm(label)
+
+
 def header_map(row):
-    values = [norm(v) for v in row]
+    positions = {}
+    for index, value in enumerate(row):
+        label = header_label(value)
+        if label:
+            positions.setdefault(label, index)
     result = {}
-    for key, aliases in ALIASES.items():
-        for name in aliases:
-            if norm(name) in values:
-                result[key] = values.index(norm(name));break
+    for field, aliases in ALIASES.items():
+        for label in aliases:
+            if label in positions:
+                result[field] = positions[label]
+                break
     return result
 
 
@@ -50,16 +63,23 @@ def read_rows(raw):
             official_column=False
             for line,values in enumerate(sheet.iter_rows(values_only=True),1):
                 if line>2500 or len(values)>180: raise ValueError("시트 범위가 너무 큽니다.")
+                if not columns and line > 35:
+                    break
+                candidate = header_map(values)
+                if ("name" in candidate or "code" in candidate) and (
+                    not columns or len(candidate) > 1 or sum(v not in (None, "") for v in values) == 1
+                ):
+                    columns = candidate
+                    found = True
+                    official_column = "category" in columns and header_label(values[columns["category"]]) == "공식인정구분"
+                    continue
                 if not columns:
-                    if line>35:break
-                    test=header_map(values)
-                    if "name" in test or "code" in test:
-                        columns=test;found=True
-                        official_column=("category" in test and norm(values[test["category"]])=="공식인정구분")
                     continue
                 fields={k:values[i] if i<len(values) else None for k,i in columns.items()}
                 if not any(fields.values()):continue
-                if norm(fields.get("code")) in ("학수번호","과목코드") or norm(fields.get("name")) in ("과목명","교과목명","합계","소계","총계"): continue
+                labels = {norm(fields.get("code")), norm(fields.get("name"))}
+                if labels & {"합계", "소계", "총계", "학기소계", "학기합계", "학년소계", "학년합계", "전체합계"}:
+                    continue
                 if not fields.get("name") and not fields.get("code"): continue
                 rows.append({"row":f"{sheet.title}!{line}","official_allocation":official_column and bool(fields.get("category")),**fields})
         if not found or not rows: raise ValueError("학수번호 또는 과목명이 있는 이수내역 표를 확인해 주세요.")

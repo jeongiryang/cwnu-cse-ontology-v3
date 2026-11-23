@@ -1,0 +1,8 @@
+[Unit]
+Description=Check the CWNU public demo every ten minutes
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=10min
+AccuracySec=5s
+[Install]
+WantedBy=timers.target

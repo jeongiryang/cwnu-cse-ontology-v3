@@ -273,6 +273,17 @@ def plan_courses(knowledge,question):
     if decision:return decision
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
+    grade = re.search(r"(?<!\d)([1-6])학년", q)
+    if grade and rows and all(r.get("practical_weeks") and r.get("offering_years") for r in rows) and re.search("방학|학기|하계|동계", q) and not re.search("몇주|학점|보험|선발|대체", q):
+        year = int(grade[1])
+        parts = []
+        for course in rows:
+            terms = "·".join(t + "학기" if t in ("1", "2") else t for t in course["offering_terms"])
+            years = "·".join(str(v) for v in course["offering_years"])
+            parts.append(f"{course['course_name']}은 {years}학년 {terms}에 편성됩니다.")
+        if all(year in course["offering_years"] for course in rows):
+            parts.insert(0, f"{year}학년은 질문한 실습 과목의 신청 대상에 포함됩니다.")
+        return planned(" ".join(parts), rows, "offering_years", "offering_terms")
     if len(rows)>1 and all(r.get("practical_weeks") for r in rows) and re.search("여름|하계|겨울|동계|계절",q) and re.search("학기|표기",q) and not re.search("차이|며칠|몇주|학점",q):
         return planned(" / ".join(r["course_name"]+" — "+"·".join(t+"학기" if t in ("1","2") else t for t in r["offering_terms"]) for r in rows)+".",rows,"offering_terms")
     if len(rows)==1 and re.search("이론",q) and re.search("실기|실습",q) and re.search(r"주(?:당)?\d+시간|주당.*(?:합|몇시간)|시수합|수업시간.*(?:합|몇시간)",q):

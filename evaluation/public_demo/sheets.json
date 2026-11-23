@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P01",
+    "canonical": "XLS-01",
+    "scenario": "공식 열 순서 변경"
+  },
+  {
+    "id": "P02",
+    "canonical": "XLS-02",
+    "scenario": "영문 병기, 논문 누락"
+  },
+  {
+    "id": "P03",
+    "canonical": "XLS-01",
+    "scenario": "한 시트 안에서 학기별 열 위치 변경 및 소계"
+  },
+  {
+    "id": "P04",
+    "canonical": "XLS-02",
+    "scenario": "신청학점과 취득학점 병기, 논문 누락"
+  },
+  {
+    "id": "P05",
+    "canonical": "XLS-01",
+    "scenario": "원래 순서로 표제 반복"
+  },
+  {
+    "id": "P06",
+    "canonical": "XLS-01",
+    "scenario": "줄바꿈한 한국어·영어 병기"
+  }
+]

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check the CWNU main branch every minute
+[Timer]
+OnBootSec=25s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+[Install]
+WantedBy=timers.target

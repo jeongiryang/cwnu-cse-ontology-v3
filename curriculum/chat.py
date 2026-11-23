@@ -130,7 +130,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         scoped_ids=focus.ids+direct
         narrowed=bool(scoped_ids and len(scoped_ids)<=8 and plan.get("confidence",0)>=.65
                       and not re.search("전부|전체 목록|나열|관계|로드맵|선수|가능한 모든|어떤 과목들",question))
-        if narrowed:
+        if narrowed or focus.writing_sources:
             intent={"route":"course" if direct else "summary","labels":[],"keywords":[],"names":[],"track":"","pages":[]}
             trace["routes"].append("scoped_retrieval")
         else:
@@ -176,7 +176,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         extra_ids=[key for key in example["source_ids"] if key in knowledge.by_id] if example and example["kind"] not in ("catalog","sum") else []
         if example:trace["teacher_demonstration"]=example["id"]
         ordered=list(dict.fromkeys(focus.ids+direct+extra_ids+ids+candidates))
-        if intent["route"]=="outside": ordered=focus.ids
+        if intent["route"]=="outside" or focus.writing_sources: ordered=focus.ids
         facts=await asyncio.to_thread(knowledge.fetch,ordered)
         timings["db_ms"]=round(span(t)+timings.get("generated_db_ms",0),1)
         trace["routes"].append("parameterized")
@@ -201,7 +201,9 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         pending=""
         visible=[{**f,"text":entry} for f,entry in zip(facts,context)]
         writer=WRITER
-        if example:
+        if focus.writing_sources:
+            writer+="\n학과 인재상을 학생이 요청한 말투와 분량으로 바꿔 쓴다. 면접용 문장을 요청하면 바로 예시 문장을 한 개 제시한다."
+        if example and not focus.writing_sources:
             writer+="\n다음은 별도 사례의 검증된 모범답안이다. 이번 질문의 학생 정보나 수치로 복사하지 말고 현재 근거로 답한다.\n예시 질문: "+example["question"]+"\n예시 답변: "+example["answer"]
             if example.get("interview_facts") and intent["route"]!="outside":
                 user+="\n해당 주제의 조교 인터뷰 원답(인용 시 [조교 인터뷰]로 구별):\n"+"\n".join(example["interview_facts"])

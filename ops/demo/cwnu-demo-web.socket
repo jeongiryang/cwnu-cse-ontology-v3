@@ -1,0 +1,7 @@
+[Unit]
+Description=CWNU public demo HTTP socket
+[Socket]
+ListenStream=127.0.0.1:19929
+NoDelay=true
+[Install]
+WantedBy=sockets.target

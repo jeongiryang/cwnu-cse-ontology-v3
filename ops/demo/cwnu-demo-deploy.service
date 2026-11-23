@@ -1,0 +1,9 @@
+[Unit]
+Description=Check and deploy the CWNU main branch
+Wants=network-online.target cwnu-demo-graph.service
+After=network-online.target cwnu-demo-graph.service
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/bin/bash %h/projects/cwnu-cse-ontology-v3/demo/control/release.sh
+TimeoutStartSec=12min

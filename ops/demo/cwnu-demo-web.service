@@ -1,0 +1,14 @@
+[Unit]
+Description=CWNU curriculum streaming web app
+Requires=cwnu-demo-web.socket
+Wants=cwnu-demo-graph.service cwnu-demo-model@writer.service cwnu-demo-model@planner.service
+After=cwnu-demo-web.socket cwnu-demo-graph.service
+[Service]
+Type=simple
+ExecStart=/bin/bash %h/projects/cwnu-cse-ontology-v3/demo/control/serve.sh --fd 3
+Restart=always
+RestartSec=3
+UMask=0077
+TimeoutStopSec=110
+[Install]
+WantedBy=default.target

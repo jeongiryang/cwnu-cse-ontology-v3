@@ -1,0 +1,13 @@
+[Unit]
+Description=CWNU fixed public HTTPS endpoint
+Wants=network-online.target cwnu-demo-web.socket
+After=network-online.target cwnu-demo-web.socket
+[Service]
+Type=simple
+ExecStart=%h/projects/cwnu-cse-ontology-v3/demo/runtime/ngrok http --config %h/projects/cwnu-cse-ontology-v3/demo/private/ngrok.yml --url ${DEMO_PUBLIC_URL} --inspect=false http://127.0.0.1:19929
+Restart=always
+RestartSec=3
+UMask=0077
+EnvironmentFile=%h/projects/cwnu-cse-ontology-v3/demo/private/ingress.env
+[Install]
+WantedBy=default.target

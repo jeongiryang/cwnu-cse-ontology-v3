@@ -1,0 +1,8 @@
+[Unit]
+Description=Check CWNU chat availability through its public HTTPS endpoint
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 %h/projects/cwnu-cse-ontology-v3/demo/current/ops/demo/monitor.py
+TimeoutStartSec=3min
