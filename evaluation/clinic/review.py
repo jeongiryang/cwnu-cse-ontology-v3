@@ -50,7 +50,7 @@ def check(q,r):
         return None
     if kind=="selection":
         head=re.split(r"[.!?](?:\s|$)|\n|(?:입니다|이에요|예요)",text)[0]
-        if (not re.search(r"없|제외|않|아니|어렵|불가|가능성",head) and all(compact(n) in compact(head) for n in o["include"])
+        if (not re.search(r"제외|충족하지|불일치|아닙|어렵|불가|가능성",text) and not re.search(r"없|않|아니",head) and all(compact(n) in compact(head) for n in o["include"])
             and not any(compact(n) in compact(head) for n in o["exclude"]) and not any(compact(n) in s for n in o["exclude"])):
             return correct("두 조건 또는 편성 범위에 맞는 후보 전부를 골랐다.")
     if kind=="areas":

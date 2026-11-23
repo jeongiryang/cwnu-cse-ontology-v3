@@ -9,12 +9,12 @@ from .bank import HERE, ROOT, OUT, generate, source, write
 from evaluation.solo.overlap import grams, normalize
 
 
-def advising():
+def advising(file="advising.txt",prefix="CL-A"):
     courses=defaultdict(list)
     for r in source():courses[r["course_code"]].append(r)
     policies={r["id"]:r for r in json.loads((ROOT/"data/interview-policies.json").read_bytes())}
     result=[]
-    for line in (HERE/"advising.txt").read_text("utf8").splitlines():
+    for line in (HERE/file).read_text("utf8").splitlines():
         group,tokens,q,gold,*fixture=line.split("|");refs=[];pages=set();sources=[]
         for token in tokens.split(","):
             if token=="service":sources.append("사용자 제공 자료의 범위");continue
@@ -25,7 +25,7 @@ def advising():
                 assert token in courses,token
                 for row in courses[token]:
                     refs.append(row["id"]);pages.add(row["excerpt_page"])
-        case=dict(id=f"CL-A-{len(result)+1:02}",group=group,operation=group,question=q,gold=gold,
+        case=dict(id=f"{prefix}-{len(result)+1:02}",group=group,operation=group,question=q,gold=gold,
                   pages=sorted(pages),source_ids=refs,source=", ".join(sources),answer={})
         if fixture:case["fixture"]=fixture[0]
         result.append(case)
@@ -35,7 +35,7 @@ def advising():
 def overlap(cases):
     old={}
     for path in sorted((ROOT/"evaluation").rglob("*.json")):
-        if path.stem in ("clinic-dev400","clinic-blind100"):continue
+        if path.stem.startswith("clinic-"):continue
         data=json.loads(path.read_text("utf-8-sig"))
         if isinstance(data,list):
             for r in data:
