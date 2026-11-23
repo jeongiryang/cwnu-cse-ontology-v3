@@ -1,9 +1,9 @@
 {
-  "records": 40490,
-  "text_answers": 35830,
+  "records": 54956,
+  "text_answers": 49704,
   "unresolved_questions": [],
   "systems": {
-    "우리": 40065,
+    "우리": 54531,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -420,6 +420,90 @@
       "records": 10,
       "text_answers": 0,
       "sha256": "493468a95b2bde38add6cba4433ee16c74e6bfda57ab0bcf0a9d9f8bc704c85e"
+    },
+    {
+      "raw": "reports/history-replay/after/responses.jsonl",
+      "archive": "runs/history-replay/after/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "141fe651f935783b483c2944ddc31a0b64038c065324f9d81662ff90a3d4e2cd"
+    },
+    {
+      "raw": "reports/history-replay/after/workbooks.jsonl",
+      "archive": "runs/history-replay/after/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "72cf21d275a530600360cbe031a6c369702536ad28d44304982bedbee1910d14"
+    },
+    {
+      "raw": "reports/history-replay/before/responses.jsonl",
+      "archive": "runs/history-replay/before/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "17a291acdb21b34a90b481a1c6085d351535771926239bbba5b11440a33dcd9a"
+    },
+    {
+      "raw": "reports/history-replay/before/workbooks.jsonl",
+      "archive": "runs/history-replay/before/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "af0007c597f224910b805298f088d2637cde7083db401f3d316459ef79ba394f"
+    },
+    {
+      "raw": "reports/history-replay/diagnostics/all/responses.jsonl",
+      "archive": "runs/history-replay/diagnostics/all/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "092c62d7cac72bfc4056ab7ff8c7fe998ea8a6463cc277cd1999a9f28195a6ca"
+    },
+    {
+      "raw": "reports/history-replay/diagnostics/all/workbooks.jsonl",
+      "archive": "runs/history-replay/diagnostics/all/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "0719501500668aafeeceaf6c3e8c8740e91856f861636ee40c7595a9046c89eb"
+    },
+    {
+      "raw": "reports/history-replay/diagnostics/focused/responses.jsonl",
+      "archive": "runs/history-replay/diagnostics/focused/responses.jsonl.gz",
+      "records": 37,
+      "text_answers": 37,
+      "sha256": "1abbbd4e2e839b38970ebe9337902eb13a9ae1a6c543ff81499bd51dbdaf8f4e"
+    },
+    {
+      "raw": "reports/history-replay/diagnostics/focused/workbooks.jsonl",
+      "archive": "runs/history-replay/diagnostics/focused/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "27e1ac1c702af3e8b1a3ebd6817a392953af9d2326c7d6153cb4c660cee8657e"
+    },
+    {
+      "raw": "reports/history-replay/intermediate/responses.jsonl",
+      "archive": "runs/history-replay/intermediate/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "62974c35046f5d038947e255ea16f66d6b734a3493aa5f17e92356402be27141"
+    },
+    {
+      "raw": "reports/history-replay/intermediate/workbooks.jsonl",
+      "archive": "runs/history-replay/intermediate/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "4dd13eecaac96a076ccc4c06e4f5908fe65027ed4d6a25124791cfb90bf3cdd7"
+    },
+    {
+      "raw": "reports/history-replay/public/responses.jsonl",
+      "archive": "runs/history-replay/public/responses.jsonl.gz",
+      "records": 5,
+      "text_answers": 5,
+      "sha256": "e4c718bfb466388b4a8088c4b8b3ce6b7be6ce35627d1a3b3655aba4153310fe"
+    },
+    {
+      "raw": "reports/history-replay/public/workbooks.jsonl",
+      "archive": "runs/history-replay/public/workbooks.jsonl.gz",
+      "records": 2,
+      "text_answers": 0,
+      "sha256": "6ebefa74d6d20becff57f6502922e1b14ecfe05e622161a03baba84d47d91bd4"
     },
     {
       "raw": "reports/legacy-first.jsonl",

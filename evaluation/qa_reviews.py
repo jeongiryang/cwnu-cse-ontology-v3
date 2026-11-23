@@ -10,6 +10,8 @@ def document(path):
 
 def decision(entry):
     p=ROOT/entry['source'];ident=entry['id'];tag=p.stem;area=p.parent
+    if 'history-replay' in p.parts and not ident.endswith('/file'):
+        return document(area/'judgments.json').get(entry.get('attempt_key'),{}) if not ident.endswith('/prior') else {}
     if ident.endswith('/prior') or ident.endswith('/file'):return {}
     if area.name=='student-field' and tag.startswith('teacher'):
         key=(tag.rsplit('-',1)[-1].upper()+'-'+ident) if tag.startswith('teacher-personal') else ident

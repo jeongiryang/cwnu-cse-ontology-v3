@@ -1,0 +1,13 @@
+{
+  "archived": 40490,
+  "archived_utterances": 36112,
+  "additional_logged_smoke": 1,
+  "additional_pilot_attempts": 3,
+  "unique_questions": 3432,
+  "unique_scenarios": 3443,
+  "with_file": 434,
+  "with_primer": 15,
+  "distinct_workbooks": 118,
+  "archived_workbook_events": 4378,
+  "source_index_sha256": "696ddf05232a22544580eb0be765030a0bf78e8b57314d7a4926054b7ab34c2f"
+}

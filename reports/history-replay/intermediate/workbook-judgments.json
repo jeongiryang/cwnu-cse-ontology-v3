@@ -1,0 +1,475 @@
+{
+  "J5-X001": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "J5-X002": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X003": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X004": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X005": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X006": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X007": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "J5-X008": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X009": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "J5-X010": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "J5-X011": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "J5-X012": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X013": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "J5-X014": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X015": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X016": {
+    "status": "충족",
+    "grade": "P",
+    "reason": "전공 21+60=81. 엑셀 생성 뒤 증가한 전공선택 3학점이 부가 정답표 한 칸에서 누락됨."
+  },
+  "J5-X017": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X018": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X019": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "J5-X020": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X001": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "K5-X002": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X003": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X004": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X005": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X006": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X007": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "K5-X008": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "K5-X009": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "K5-X010": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "L5-X001": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "L5-X002": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "L5-X003": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "L5-X004": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "P01": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "P02": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "P03": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "P04": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "P05": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "P06": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "PORT-01": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "PORT-02": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "PORT-03": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "PORT-04": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "PORT-05": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "PORT-06": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "PORT-07": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "PORT-08": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X001": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X002": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X003": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X004": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X005": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X006": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X007": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X008": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X009": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X010": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X011": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X012": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X013": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X014": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X015": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X016": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X017": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X018": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X019": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X020": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X021": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X022": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X023": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X024": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X025": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X026": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X027": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X028": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X029": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X030": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X031": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X032": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X033": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X034": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X035": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X036": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X037": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "S5-X038": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X039": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X040": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X041": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X042": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X043": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "S5-X044": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "S5-X045": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-01": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "XLS-02": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-03": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-04": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-05": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-06": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-07": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-08": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-09": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-10": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-11": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-12": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-13": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-14": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-15": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-16": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-17": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-18": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-19": {
+    "status": "충족",
+    "grade": "P"
+  },
+  "XLS-20": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-21": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-22": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-23": {
+    "status": "확인 필요",
+    "grade": "P"
+  },
+  "XLS-24": {
+    "status": "미충족",
+    "grade": "P"
+  },
+  "XLS-25": {
+    "status": "충족",
+    "grade": "P"
+  }
+}

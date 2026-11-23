@@ -92,7 +92,38 @@ def public_demo_evidence(file):
                                outcome="done" if row.get("done", True) else "incomplete", error=row.get("error"))
 
 
+def history_replay_evidence(file):
+    """Preserve transcript context and each streamed reply from the regression suite."""
+    meta_file=file.parent/"run-info.json"
+    meta=read(meta_file) if meta_file.is_file() else {}
+    for line, row in lines(file):
+        common=dict(system="우리",product=row["build"],purpose=meta.get("purpose","기존 문항 회귀검증"))
+        if meta.get("use_in_scores") is False:
+            common.update(use_in_scores=False,planner=meta.get("configured_planner"))
+        if "question" not in row:
+            actual=row["actual"]
+            yield line,dict(common,id=row["id"]+"/file",answer=actual,workbook=row["id"]+".xlsx",
+                            expected=row["expected"],complete_ms=round(row["elapsed_s"]*1000,1),
+                            upload_differences=row.get("differences"),outcome="file_result")
+            continue
+        workbook=(row["fixture"]+".xlsx") if row["fixture"] else None
+        turns=[(row["id"],row["question"],row)]
+        if row.get("prior"):
+            turns.insert(0,(row["id"]+"/prior",row["primer"],row["prior"]))
+        for ident,question,turn in turns:
+            first=turn.get("first_s");end=turn.get("done_s");answer=turn["answer"]
+            yield line,dict(common,id=ident,attempt_key=row["key"],input=question,answer=answer,workbook=workbook,
+                            previous_input=row["primer"] if turn is row else None,
+                            raw_answer_sha256=digest(answer.encode()),pages=turn.get("source_pages"),
+                            first_ms=round(first*1000,1) if first is not None else None,
+                            complete_ms=round(end*1000,1) if end is not None else None,
+                            outcome="done" if turn["done"] and not turn.get("error") else "error",error=turn.get("error"))
+
+
 def evidence(file, byid, byhash):
+    if REPORTS / "history-replay" in file.parents:
+        yield from history_replay_evidence(file)
+        return
     if file.parent == REPORTS / "public-demo":
         yield from public_demo_evidence(file)
         return

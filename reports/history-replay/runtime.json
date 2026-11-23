@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M"
+    },
+    "build": "35ffce3e207d36c7e9f10b7dc539f334f6caf3fc",
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    }
+  },
+  "candidate": {
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M"
+    },
+    "build": "163fe473914cf091a49d420c1dfad72a8adeaf69",
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    }
+  },
+  "adapter_verified": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2",
+  "source_pdf_sha256": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "graph_export_sha256": "1061c9ca6f56717bb6c6e04176e50c12672f2a124947fdc72be0d16454313861",
+  "source_file_count": 1,
+  "access": "1인 순차 HTTP SSE, 운영과 동일한 그래프 및 모델 엔드포인트",
+  "intermediate": {
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M"
+    },
+    "build": "a4c237f3122d6fbcf4f553205424e216ca6f70d4",
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    }
+  }
+}

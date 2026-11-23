@@ -1,0 +1,39 @@
+[
+  {
+    "id": "public-restart-smoke",
+    "input": "졸업 최소학점이 몇인가요?",
+    "source": "2026-11-23 공개 서비스 재시작 진단 /api/chat 호출 기록",
+    "answer": null,
+    "prior_observation": "HTTP 200과 SSE done을 확인한 기록만 있으며 답변 본문은 보존되지 않았다."
+  },
+  {
+    "system": "우리",
+    "source": "work/probe-hybrid630.jsonl",
+    "input": "이 서비스에서 어떤 질문을 할 수 있나요?",
+    "id": "probe",
+    "line": 3,
+    "answer": "이 서비스에서는 국립창원대학교 컴퓨터공학과 교육과정과 관련된 질문을 할 수 있습니다.",
+    "outcome": "done",
+    "purpose": "초기 브라우저 점검"
+  },
+  {
+    "system": "우리",
+    "source": "work/probe630-control.jsonl",
+    "input": "이 서비스에서 어떤 질문을 할 수 있나요?",
+    "id": "probe",
+    "line": 3,
+    "answer": "국립창원대학교 컴퓨터공학과 교육과정 관련 상담입니다. [발췌 없음]",
+    "outcome": "done",
+    "purpose": "초기 브라우저 점검"
+  },
+  {
+    "system": "우리",
+    "source": "work/probe630-roles.jsonl",
+    "input": "이 서비스에서 어떤 질문을 할 수 있나요?",
+    "id": "probe",
+    "line": 3,
+    "answer": "이 서비스는 국립창원대학교 컴퓨터공학과 교육과정 관련 질문 (학점, 이수, 면제 등) 에 대한 답변을 제공하며, PDF 원문 근거를 바탕으로 결론부터 답변합니다.",
+    "outcome": "done",
+    "purpose": "초기 브라우저 점검"
+  }
+]

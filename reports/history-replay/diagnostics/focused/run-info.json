@@ -1,0 +1,10 @@
+{
+  "use_in_scores": false,
+  "purpose": "보조 모델 설정 불일치 진단 · 최종 정확도 집계 제외",
+  "reason": "검증용 배치에 보조 모델 식별 파일이 빠져 후보 서버 헬스의 base 및 adapter가 null이었다. 전체 Git 체크아웃으로 교체하고 운영과 설정이 일치하는지 검사한 뒤 전량 재실행했다.",
+  "configured_planner": {
+    "configured": true,
+    "base": null,
+    "adapter": null
+  }
+}
