@@ -44,10 +44,14 @@ def dated_clause(clauses, question, q):
             if title in row["text"] and match:
                 limits.append((row,*map(int,match.groups())))
                 break
+    if limits and re.search("capstonedesign2|산학캡스톤디자인2",q):
+        capstone=next((r for r in clauses if "Capstone Design2" in r["text"]),None)
+        if capstone:limits.append((capstone,capstone["curriculum_year_from"],capstone["curriculum_year_to"]))
     if not limits:return None
     interval=re.compile(r"(?<!\d)((?:19|20)\d{2})(?:년(?:도)?|학년도)?\s*[~∼～–—-]\s*((?:19|20)\d{2})(?!\d)")
     cited_ranges={(lo,hi) for _,lo,hi in limits}
     rest=interval.sub(lambda m:" " if tuple(map(int,m.groups())) in cited_ranges else m[0],question)
+    rest=re.sub(r"20\d{2}년?까지\s*(?:적용된|적용했던)", " ",rest)
     years=[int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",rest)]
     years += [2000+int(y) for y in re.findall(r"(?<!\d)(\d{2})\s*(?:학번|교육과정|년도과정)",rest)]
     if not years and not interval.search(question):return None
@@ -91,6 +95,12 @@ def history_answer(knowledge,q,question=None):
             if cell is None:return None
             cols={'교양':2,'전공필수':3,'전공선택':4}
             numeric.append([int(cell[cols[key]]) for _,key in measures])
+            held=re.findall(r"(?<!\d)(\d{1,3})\s*학점",question or "")
+            if len(years)==1 and len(measures)==1 and len(held)==1 and re.search("부족|남은학점|얼마나더",q) and re.search("지금|채웠|들었|이수했|취득했",q):
+                key=measures[0][1];limit=int(cell[cols[key]])
+                if key=="전공선택" and cell[5] and re.search("괄호속|괄호안|최소전공인정",q):limit=int(cell[5])
+                gap=max(0,limit-int(held[0]))
+                return Answer(f"{y} 과정의 {key} 기준은 {limit}학점입니다. {held[0]}학점을 인정받았다면 부족분은 {gap}학점입니다.",[row],["text","shortfall"],route="policy")
             parts=[f"{key} {cell[cols[key]]}학점" for _,key in measures]
             if cell[5] and re.search("최소|괄호",q):parts.append(f"최소전공인정학점 {cell[5]}학점")
             vals.append(f"{y} 교육과정은 "+", ".join(parts)+"입니다.");used.append(row)
@@ -113,6 +123,14 @@ def history_answer(knowledge,q,question=None):
         return Answer(f"{years[0]} 교육과정 — "+" / ".join(r["text"] for r in selected)+".",selected,targets)
     return None
 
+def score_forecast(question):
+    numbers=re.findall(r"(?<!\d)(\d{1,3})\s*점",question)
+    gain=re.search(r"(?<!\d)(\d{1,3})\s*점\s*(?:더\s*받|올리|올리는|높게|높아)",question)
+    if len(numbers)==2 and gain and gain[1]==numbers[1]:
+        return int(numbers[0]),int(numbers[1])
+    return None
+
+
 def score_answer(knowledge,q,question=None):
     # Compare only scores with an unambiguous scale. TEPS and G-TELP have multiple scales.
     exams=matches(knowledge.rules,"Exemption")
@@ -132,7 +150,9 @@ def score_answer(knowledge,q,question=None):
     if re.search("교양.*학점|면제받.*학점|대체이수|추가이수",q):return None
     candidates=re.findall(r"(?<!\d)(\d{2,3})(?!\d|학번|년도|학년도)",q)
     score_tokens=re.findall(r"(?<!\d)(\d{2,3})\s*점",question or "")
-    if len(score_tokens)==1:candidates=score_tokens
+    future=score_forecast(question or q)
+    if future:candidates=[str(sum(future))]
+    elif len(score_tokens)==1:candidates=score_tokens
     if len(candidates)>1:return None
     if name=="TEPS" and candidates:
         scale=re.findall(r"\d+",literal)
@@ -142,6 +162,8 @@ def score_answer(knowledge,q,question=None):
     num=re.search(r"\d+",literal.rsplit(":",1)[-1] if which[0]=="G-TELP" else literal)
     if candidates and num and which[0]!="OPIc":
         score=int(candidates[0]);threshold=int(num[0]);diff=threshold-score
+        if future:
+            return Answer(f"{name} 예상 {score}점, 면제 기준 {threshold}점입니다. 추가로 필요한 점수는 {max(0,diff)}점입니다.",[r],["score_literal","projected_score"])
         body=(f"{name} {score}점은 대학영어 면제 기준 {threshold}점을 충족합니다." if diff<=0 else
               f"{name} {score}점은 기준 {threshold}점에 {diff}점 부족해 대학영어 면제 대상이 아닙니다.")
     else:

@@ -3,7 +3,7 @@ import re
 
 from .course_planning import planned
 from .distilled import canonical, course_rows
-from .distilled_rules import matches
+from .distilled_rules import matches, score_answer, score_forecast
 from .policies import cited
 from .vocabulary import linked_rules
 
@@ -46,6 +46,9 @@ def score_and_restriction(knowledge,q):
 
 def policy_math(knowledge, question):
     q=canonical(question)
+    if score_forecast(question):
+        forecast=score_answer(knowledge,q,question)
+        if forecast:return forecast
     specific=score_and_restriction(knowledge,q)
     if specific:return specific
     one=course_rows(knowledge,question)
@@ -55,6 +58,19 @@ def policy_math(knowledge, question):
     tracks=matches(knowledge.rules,"CurriculumTrack")
     default=next(r for r in tracks if r['degree_track']=='단일전공')
     selected=[r for r in tracks if r['degree_track'] in q]
+    amounts=re.findall(r"(?<!\d)(\d{1,3})\s*학점",question)
+    current=not re.search(r"(?:20(?:0\d|1\d|2[0-5]))(?:학년도|학번|년과정)|과거|소급|경과조치",q)
+    if current and len(selected)>1 and len(amounts)==1 and re.search("전공총량|전공소계|전공으로인정|전공합계",q) and re.search("더필요|남는전공|부족분",q):
+        ordered=sorted(selected,key=lambda r:q.index(r["degree_track"]))
+        held=int(amounts[0])
+        body=" / ".join(f"{r['degree_track']} 전공 기준 {r['major_total_credits']}학점, 부족분은 {max(0,r['major_total_credits']-held)}학점" for r in ordered)
+        return planned(body+"입니다.",ordered,"major_total_credits","shortfall")
+    if current and len(one)==1 and one[0]["category"].endswith("교양") and len(amounts)==1 and "교양" in q and re.search("처음더들|추가이수|새로들",q) and re.search("졸업학점|상한|졸업소요학점",q):
+        cap=next(r for r in knowledge.rules if r["kind"]=="CreditRecognitionCap")
+        ceiling=cap["arts_credits"] if "예술대" in q else cap["credits"]
+        held=int(amounts[0]);credit=one[0]["credits"]
+        extra=min(ceiling,held+credit)-min(ceiling,held)
+        return planned(f"추가 산입되는 학점은 {extra}학점입니다. 기존 교양 {held}학점, 해당 과목 {credit}학점, 졸업 인정 상한 {ceiling}학점을 적용했습니다.",[cap,*one],"credits","excess_graduation_recognition","marginal_credits")
     track=selected[0] if len(selected)==1 else default
     general=track['general_total_credits']
     if "균형교양" in q and re.search("모두|전부|한영역에만",q) and re.search("영역을다|네영역|4개영역|영역이충족",q):
@@ -158,6 +174,20 @@ def policy_math(knowledge, question):
 def joined_policies(knowledge,question):
     q=canonical(question)
     exceptions=matches(knowledge.rules,"RequirementException")
+    if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
+        return cited(["general_residual","graduation_residual"])
+    if "균형교양" in q and re.search("네영역|4개영역|4영역",q) and re.search("각각하나|한과목씩|각각한과목",q) and re.search("총|합계",q) and not re.search("편입|소급|예외",q):
+        taken=re.search(r"(?:총|합계)(?:가|는)?(\d{1,2})학점",q)
+        group=next((r for r in knowledge.rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[])),None)
+        if taken and group:
+            need=max(0,group["credits"]-int(taken[1]))
+            return planned(f"네 영역의 과목 수 요건은 충족합니다. 균형교양 {group['credits']}학점 기준까지 부족한 학점은 {need}학점입니다.",[group],"areas","credits")
+    if re.search("개설과목수|편성과목수",q) and "계절수업" in q and re.search("합계|포함|들어가",q):
+        row=next((r for r in knowledge.rules if r["kind"]=="TableAggregate" and r["name"]=="개설 과목수"),None)
+        if row:
+            counts={k:v for k,v,_ in knowledge.aggregates.get(row["id"],[])}
+            if "계절수업" in counts and "합계" in counts:
+                return planned(f"합계 {counts['합계']}과목에는 계절수업 {counts['계절수업']}과목이 포함됩니다.",[row],"offering_terms","total_count")
     if re.search("과목명|수업이름|과목이름",q) and re.search("두줄|별도학점|중복인정|두번인정",q):
         return cited(["retake"],prefix="이름이 다르다는 이유만으로 두 번 인정되지는 않습니다. 학교의 동일·대체교과목 지정 시점과 최종 인정 이력을 확인하세요.")
     if re.search("다른대학|타대학",q) and "편입" in q and re.search("이름이같|같은과목|과목명이같",q):

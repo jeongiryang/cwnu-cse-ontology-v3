@@ -37,6 +37,8 @@ def department_courses(knowledge,question):
     details=[]
     for r in rows:
         parts=[]
+        if "영역" in q:
+            parts.append(r["area_literal"]);cols.append("area_literal")
         if re.search("학점|몇점",q):parts.append(f"{r['credits']}학점");cols.append('credits')
         if re.search("학년|학기|시기|언제",q):
             year,term=r['suggested_year_term'].split('-')
@@ -46,6 +48,9 @@ def department_courses(knowledge,question):
             if hours is None:return None
             parts.append(f"{hours}시수");cols.append('hours')
         details.append(f"{r['course_name']}({r['course_code']})"+(" "+", ".join(parts) if parts else ""))
+    if "영역" in q and len(rows)>1 and re.search("같|다른|중복|몇",q):
+        count=len({r["area_literal"] for r in rows})
+        body+=f" 제시한 권장 과목이 채우는 영역은 {count}개입니다."
     if re.search("몇개|몇과목|몇가지",q):body+=f" 학과 권장 과목은 {len(rows)}개입니다."
     if re.search("다른가|같은|동일|차이",q) and "지정" in q and "권장" in q:body+=" 두 표현은 같은 과목 목록을 가리킵니다."
     body+=" 2026 학과 권장 교과목은 "+", ".join(details)+"입니다."

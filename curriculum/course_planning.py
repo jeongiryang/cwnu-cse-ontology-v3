@@ -4,6 +4,7 @@ import re
 
 from .distilled import Answer, canonical, course_rows
 from .retrieval import norm
+from .course_constraints import course_constraints
 from .vocabulary import linked_rules
 
 
@@ -266,10 +267,12 @@ def credit_plan(rows, question,q):
 
 def plan_courses(knowledge,question):
     q=canonical(question)
-    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성|실습|몇주|주수|어느걸|어느쪽|중.{0,8}(?:고르|골라|넣|택)",q):return None
+    if not re.search("로드맵|포트폴리오|전공능력|두칸|모두일치|수강목록|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성|실습|몇주|주수|어느걸|어느쪽|중.{0,8}(?:고르|골라|넣|택)",q):return None
+    rows=ordered(course_rows(knowledge,question),question)
+    decision=course_constraints(rows,question,getattr(knowledge,"course_dimensions",None))
+    if decision:return decision
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
-    rows=ordered(course_rows(knowledge,question),question)
     if len(rows)==1 and re.search("이론",q) and re.search("실기|실습",q) and re.search(r"주(?:당)?\d+시간|주당.*(?:합|몇시간)|시수합|수업시간.*(?:합|몇시간)",q):
         r=rows[0];t,h=r.get("theory_hours"),r.get("practical_hours")
         if t is not None and h is not None:

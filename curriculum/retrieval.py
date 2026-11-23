@@ -73,6 +73,7 @@ class Knowledge:
                 value = session.run("MATCH (c:TableCell {id:$id}) RETURN c.text AS hours", id=cell).single(strict=True)
                 self.recommendation_hours[row["id"]] = int(value["hours"])
         self.course_index = [(row,norm(row["course_name"]),row["course_code"].lower()) for row in self.courses]
+        self.course_dimensions = {key:{r[key] for r in self.courses if r.get(key)} for key in ("area","competency")}
         self.rule_by_id = {r["id"]:r for r in self.rules}
         self.aggregates = {}
         for row in self.rules:
