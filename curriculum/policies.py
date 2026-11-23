@@ -22,11 +22,17 @@ def applicability(knowledge, question):
     curriculum = bool(re.search("교육과정|학번|졸업요건|졸업기준|적용과정|커리큘럼", q))
     if "복학" in q and "재입학" in q and re.search("과정|연도|학번",ask):
         return cited(knowledge,["returning","readmission"])
-    if re.search("전과|편입",q) and "3학년" in q and re.search("적용|누가|사례",q):
-        extra=knowledge.interview_policies["cohort"]
-        referral=re.search(r"(20\d{2})년에\s*3학년",extra["text"])
-        if referral and referral[1] in q and re.search("신입|1학년|처음들어",q):
-            return cited(knowledge,["cohort"],facts=dict(적용학년=3,대상=['전과','편입']))
+    if re.search("전과|편입",q) and re.search("적용|누가|사례|학번|교육과정",q):
+        text=knowledge.interview_policies["cohort"]["text"]
+        source=re.search(r"(20\d{2})\s*교육과정은\s*(20\d{2})학번과\s*(20\d{2})년에\s*(\d)학년",text)
+        stated={int(y) if len(y)==4 else 2000+int(y) for y in re.findall(r"(?<!\d)(20\d{2}|\d{2})(?=년)",q)}
+        if source:
+            edition,fresh,transfer,grade=map(int,source.groups())
+            if transfer in stated and str(grade)+"학년" in q:
+                facts={"조교의적용사례":{"전과·편입연도":transfer,"당시학년":grade,"적용교육과정연도":edition},
+                       "같은교육과정의일반신입학번":fresh}
+                if re.search("신입|1학년으로|처음들어",q):facts["전과편입연도의신입학도같은사례"]=transfer==fresh
+                return cited(knowledge,["cohort"],facts=facts)
     if re.search("없어진|없어지|폐지|사라진|사라지",q) and re.search("대체|다른수업|다른과목",q):
         if "전공필수" in q:return cited(knowledge,["replacements","required_substitution"])
         if not course_rows(knowledge,explicit) and re.search("확인|조회|찾아|어떻게",ask):
@@ -121,7 +127,9 @@ def applicability(knowledge, question):
         evidence=[c for c in course_rows(knowledge,explicit) if c.get("category")=="균형교양"]
         single=re.search("한과목|한수업|같은과목|같은수업|한강의|하나의과목|한번",ask) or len(evidence)==1
         if single and ("균형" in q or len(mentioned)>=2) and not re.search("학점.*부족|합계|영역마다.*씩",ask):
-            return Answer({'조교 규정':[knowledge.interview_policies['balanced']['text']],'한과목인정영역수':1},areas+evidence,["area","method"],route="policy",
+            facts={'조교 규정':[knowledge.interview_policies['balanced']['text']],'한과목인정영역수':1}
+            if evidence:facts["지목한과목의영역"]=[{"학수번호":r["course_code"],"과목":r["course_name"],"영역":r["area"]} for r in evidence]
+            return Answer(facts,areas+evidence,["area","method"],route="policy",
                           interview_ids=tuple(knowledge.interview_policies["balanced"]["references"]))
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
         groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]

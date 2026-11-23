@@ -37,12 +37,18 @@ async def run(a):
                                  "chat_template_kwargs":{"enable_thinking":False}}
                         for attempt in range(3):
                             try:
-                                reply=await client.post("/v1/chat/completions",json=payload);reply.raise_for_status()
+                                reply=await client.post("/v1/chat/completions",json=payload)
+                                if reply.status_code==400 and "maximum context length" in reply.text:
+                                    result={"stage":"판단 보류","why":"제공된 전체 근거가 보조 채점 모델의 입력 범위를 초과해 원자료 직접 대조가 필요하다."}
+                                    break
+                                reply.raise_for_status()
                                 result=json.loads(reply.json()["choices"][0]["message"]["content"])
                                 if result.get("stage") not in STAGES or not result.get("why"):raise ValueError("incomplete diagnosis")
                                 break
-                            except (httpx.HTTPError,ValueError,KeyError,IndexError):
-                                if attempt==2:raise
+                            except (httpx.HTTPError,ValueError,KeyError,IndexError) as exc:
+                                if attempt==2:
+                                    result={"stage":"판단 보류","why":f"오류 단계 보조 판독을 완료하지 못함 ({type(exc).__name__})."}
+                                    break
                                 await asyncio.sleep(1)
                     out.write(json.dumps({"key":key,"id":r["id"],**result},ensure_ascii=False,separators=(",",":"))+"\n");out.flush()
             await asyncio.gather(*(job() for _ in range(a.workers)))

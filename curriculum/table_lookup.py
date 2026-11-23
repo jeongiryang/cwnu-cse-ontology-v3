@@ -57,10 +57,14 @@ def track_answer(knowledge, q):
     selected=[r for r in tracks if r["degree_track"] in q or (r["degree_track"]=="단일전공" and re.search("컴공단일|단일컴공|단일인데",q))]
     unknown = re.search("모르|모름|몰라|모릅|안말|안적|말씀드리지|알려주지|말하지않",q)
     if unknown and re.search("학번|이수유형|전공유형|단일인지",q):
+        year_known=bool(re.search(r"(?:20\d{2}|(?<!\d)\d{2}(?:학번|컴공|년도))",q))
+        facts={"개인기준확정가능":False,"확인필요":["이수유형"] if year_known else ["적용 교육과정 연도","이수유형"]}
         if re.search("졸업잔여|잔여학점",q):
-            return table_answer({},tracks,["graduation_remaining_credits"])
+            listed=selected or tracks
+            facts["이수유형별졸업잔여학점"]={row["degree_track"]:row["graduation_remaining_credits"] for row in listed}
+            return table_answer(facts,listed,["graduation_remaining_credits"])
         if re.search("전공|졸업",q):
-            return table_answer({},tracks,["degree_track"])
+            return table_answer(facts,tracks,["degree_track"])
     keys=track_fields(q)
     if len(selected)>1 and keys==["major_total_credits"] and re.search("어느쪽|더많|두학점",q):
         amounts={row["major_total_credits"] for row in selected}
