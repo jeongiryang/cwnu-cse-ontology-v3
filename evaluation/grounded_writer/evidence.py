@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from curriculum import chat
+from curriculum import chat, writer_evidence
+from curriculum.conversation import interpret
+from curriculum.grounding import academic_focus
 from curriculum.models import Models
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
@@ -48,23 +50,48 @@ async def run(args):
                 if only is not None and row["key"] not in only:continue
                 observed={}
                 fields=row.get("fields",[])
+                archived=(row.get("writer") or {}).get("evidence_sha256")
+                fixture=row["fixture"]
+                if fixture and fixture not in ledgers:ledgers[fixture]=unpack_sheet(args.release,directory,sheets[fixture],knowledge)
+                anchor=(row.get("prior") or {}).get("followup_anchor","")
                 if not row.get("done"):
                     observed={"match":False,"error":row.get("error")}
                 elif "parameterized" in row.get("routes",[]):
                     ids=row["evidence_ids"]
                     records=knowledge.fetch(ids)
-                    observed={"match":ids==[r["id"] for r in records],"recorded_source_rows":records}
+                    if archived:
+                        _,question=interpret(knowledge,row["question"],anchor,ledgers.get(fixture))
+                        focus=academic_focus(knowledge,question)
+                        packet,visible=writer_evidence.passage_packet(records,row["intent_route"]=="document",focus.writing_sources)
+                        signature=writer_evidence.evidence_signature(question,packet,row["source_pages"],row.get("interview_refs"))
+                        observed={"match":signature==archived and ids==[r["id"] for r in visible],
+                                  "packet":packet,"verification":"writer_input_sha256"}
+                    else:
+                        # Earlier recordings did not store intent. Exclude long document passages
+                        # when the quote could have used a different truncation policy.
+                        left=6800
+                        short=[]
+                        uncertain=False
+                        for rec in records:
+                            if left<=0:break
+                            limit=min(left,650)
+                            uncertain|=rec["kind"]=="원문" and len(rec["text"])>limit
+                            entry=f"[발췌 {rec['page']}쪽] {rec['text'][:limit]}"
+                            short.append(entry);left-=len(entry)
+                        observed={"match":not uncertain and ids==[r["id"] for r in records[:len(short)]],
+                                  "packet":{"원문":short},"verification":"source_ids_and_visible_passages"}
                 else:
-                    fixture=row["fixture"]
-                    if fixture and fixture not in ledgers:ledgers[fixture]=unpack_sheet(args.release,directory,sheets[fixture],knowledge)
                     async def intercept(models,question,packet,pages,trace,timings,elapsed):
                         observed.update(packet=packet,question_after_routing=question,
                                         match=fields==trace.get("fields",[]) and
                                         row["evidence_ids"]==[r["id"] for r in trace.get("evidence",[])] and
                                         row["routes"]==trace.get("routes"))
+                        if archived:
+                            signature=writer_evidence.evidence_signature(question,packet,pages,trace.get("interview_refs"))
+                            observed.update(match=observed["match"] and signature==archived,verification="writer_input_sha256")
+                        else:observed["verification"]="source_ids_routes_and_fields"
                         return
                         yield
-                    anchor=(row.get("prior") or {}).get("followup_anchor","")
                     with patch.object(chat,"generate_body",intercept):
                         async for event,payload in chat.answer(knowledge,models,row["question"],ledgers.get(fixture),anchor):
                             if event=="error":observed.update(match=False,error=payload.get("detail"))

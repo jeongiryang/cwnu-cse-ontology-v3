@@ -17,7 +17,7 @@ from .conversation import interpret
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
-from .writer_evidence import academic_payload, compact, generate_body
+from .writer_evidence import academic_payload, compact, generate_body, passage_packet
 from .policies import applicability
 from .table_lookup import scoped_lookup
 
@@ -170,22 +170,13 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         trace["routes"].append("parameterized")
         # The facts list retains all result rows for explicit lists. Source pages
         # requested directly can use their complete text in the wider context.
-        context=[]; left=6800
-        for fact in facts:
-            text=fact["text"]
-            allowance=left if fact["kind"]=="원문" and intent["route"]=="document" else min(650,left)
-            if allowance<=0:break
-            entry=f"[발췌 {fact['page']}쪽] {text[:allowance]}"
-            context.append(entry);left-=len(entry)
-        sources=sorted({x["page"] for x in facts[:len(context)] if x["page"]})
-        trace["evidence"]=[{"id":x["id"],"page":x["page"]} for x in facts[:len(context)]]
+        packet,visible=passage_packet(facts,intent["route"]=="document",focus.writing_sources)
+        sources=sorted({x["page"] for x in visible if x["page"]})
+        trace["evidence"]=[{"id":x["id"],"page":x["page"]} for x in visible]
         yield "sources",{"pages":sources}
         if len(ids)>12:
             yield "rows",{"rows":[{"page":f["page"],"text":f["text"]} for f in facts if f["id"] in set(ids)]}
         stage="한국어 답변"
-        packet={"원문":context}
-        if focus.writing_sources:packet["요청형식"]="사용자가 요청한 말투와 분량의 문장"
-        if not context:packet["자료범위"]="조회된 원문 근거 없음"
         async for event in generate_body(models,question,packet,sources,trace,timings,elapsed):
             yield event
         timings["total_ms"]=elapsed()

@@ -1,5 +1,6 @@
 """Build the writer's inputs from graph properties, source passages and ledger outcomes."""
 from contextlib import aclosing
+from hashlib import sha256
 import json
 import re
 from time import perf_counter
@@ -81,6 +82,21 @@ def graph_rows(knowledge, rows, fields, verified):
                 if row.get(name) is not None:selected[KEYS[name]]=row[name]
         result.append({"쪽":page,**selected})
     return result
+
+
+def passage_packet(facts, document, writing_sources):
+    passages=[]
+    available=6800
+    for row in facts:
+        limit=available if document and row["kind"]=="원문" else min(650,available)
+        if limit<=0:break
+        cited=f"[발췌 {row['page']}쪽] {row['text'][:limit]}"
+        passages.append(cited)
+        available-=len(cited)
+    packet={"원문":passages}
+    if writing_sources:packet["요청형식"]="사용자가 요청한 말투와 분량의 문장"
+    if not passages:packet["자료범위"]="조회된 원문 근거 없음"
+    return packet,facts[:len(passages)]
 
 
 def academic_payload(knowledge, rows, fields, verified, claims):
@@ -173,9 +189,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         async for part in stream:yield part
 
 
+def evidence_signature(question, evidence, pages, interview):
+    value=[question,evidence,pages,list(interview or [])]
+    data=json.dumps(value,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode("utf8")
+    return sha256(data).hexdigest()
+
+
 async def generate_body(models, question, evidence, pages, trace, timings, elapsed):
     start=perf_counter()
-    info=trace["writer"]={"model":models.roles["answer"].model,"source":"model_stream","chunks":0}
+    info=trace["writer"]={"model":models.roles["answer"].model,"source":"model_stream","chunks":0,
+                          "evidence_sha256":evidence_signature(question,evidence,pages,trace.get("interview_refs"))}
     async with aclosing(writer_tokens(models,question,evidence,pages,trace,info)) as stream:
         async for piece in stream:
             if not piece or (not info["chunks"] and not piece.strip()):continue

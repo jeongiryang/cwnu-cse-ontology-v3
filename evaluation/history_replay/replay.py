@@ -59,7 +59,7 @@ def ask(client,question,ticket=None,anchor=""):
                 error={k:item.get(k) for k in ("stage","type","detail")}
                 trace=item.get("trace",{});timings=item.get("timings",{})
     return {"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
-            "writer":trace.get("writer"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
+            "writer":trace.get("writer"),"intent_route":(trace.get("intent") or {}).get("route"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
             "evidence_ids":[v["id"] for v in trace.get("evidence",[]) if isinstance(v,dict) and "id" in v],
             "followup_anchor":trace.get("followup_anchor",""),"first_s":round(first,4) if first is not None else None,
             "done_s":round(perf_counter()-t,4),"timings":timings}
