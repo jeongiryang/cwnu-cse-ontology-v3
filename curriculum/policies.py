@@ -72,11 +72,13 @@ def applicability(knowledge, question):
         if re.search("목록|이름|코드|번호|세과목|3개|어떤과목|어느과목",ask) and not course_rows(knowledge,explicit.rsplit(" / ",1)[-1]):
             return Answer(", ".join(f"{c['course_name']}({c['course_code']})" for c in flagged)+"에 부전공 필수 표시가 있습니다.",
                           flagged, ["minor_required","course_name","course_code"],route="policy")
-    if re.search("대체|대신|바꿔이수|바꾸어이수", ask) and ("전공필수" in q or "졸업논문" in q):
+    if re.search("대체|대신|바꿔이수|바꾸어이수", ask) and ("전공필수" in q or "졸업논문" in q or ("필수" in ask and not re.search("부전공|교양|선수",ask))):
         required = [c for c in course_rows(knowledge,question) if c["category"]=="전공필수"]
         if required or "전공필수" in q:
             rows = course_rows(knowledge,question)
-            description = ", ".join(c["course_name"]+"은 "+c["category"] for c in rows if c["category"].startswith("전공"))
+            description = ", ".join(f"{c['course_name']}({c['category']})" for c in rows if c["category"].startswith("전공"))
+            if len(rows)>1 and len(required)==len(rows):
+                description+=" — 각각 이수해야 합니다"
             return cited(["required_substitution"], rows, (description+". " if description else "")+"PDF에서 이 과목 간 대체 승인 근거를 확인할 수 없습니다.")
     if ("심층상담" in q or "cda0088" in q) and re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.*번|회이상",ask) and not re.search(r"20(?:0\d|1\d|20)|경과|소급",ask):
         rows=[c for c in knowledge.courses if c["course_name"]=="심층상담"]

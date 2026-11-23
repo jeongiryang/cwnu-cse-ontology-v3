@@ -62,6 +62,16 @@ def dated_clause(clauses, question, q):
 
 
 def history_answer(knowledge,q,question=None):
+    # A graduation date and an admission curriculum year serve different roles.
+    if "졸업" in q and re.search("과정|학번",q) and not re.search("비교|각각",q):
+        cohorts=[int(x) for x in re.findall(r"(?<!\d)(20\d{2})(?:학년도|년도|년)?(?:교육과정|과정|학번|입학)",q)]
+        date=re.search(r"(20\d{2})년(\d{1,2})월(?:이후|부터)",q)
+        if date:
+            for row in matches(knowledge.rules,"TransitionProvision"):
+                cut=re.search(r"(\d{4})년\s*(\d{1,2})월\s*이후\s*졸업대상자들은\s*(\d{4})학년도\s*교육과정\s*적용",row["text"])
+                if not cut or not any(row["curriculum_year_from"]<=y<=row["curriculum_year_to"] for y in cohorts):continue
+                if (int(date[1]),int(date[2]))>=(int(cut[1]),int(cut[2])):
+                    return Answer(f"{row['curriculum_year_from']}~{row['curriculum_year_to']}학년도 과정의 {cut[1]}년 {int(cut[2])}월 이후 졸업대상자는 {cut[3]}학년도 교육과정이 적용됩니다.",[row],["curriculum_year_from","curriculum_year_to","text"],route="policy")
     clauses=matches(knowledge.rules,"TransitionClause")
     dated=dated_clause(clauses, question or q, q)
     if dated:return dated

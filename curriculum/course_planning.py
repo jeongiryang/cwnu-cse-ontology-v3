@@ -36,8 +36,9 @@ def repeated(value, rows, key):
 
 def change(before, after, unit):
     direction="늘어납니다" if after>before else "줄어듭니다"
-    if before==after:return f"{before}{unit}으로 그대로입니다."
-    return f"{before}{unit}에서 {after}{unit}으로 {abs(after-before)}{unit} {direction}."
+    particle="로" if unit=="주" else "으로"
+    if before==after:return f"{before}{unit}{particle} 그대로입니다."
+    return f"{before}{unit}에서 {after}{unit}{particle} {abs(after-before)}{unit} {direction}."
 
 
 def domain_labels(rows, question, key):

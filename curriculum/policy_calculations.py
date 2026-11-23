@@ -119,6 +119,16 @@ def policy_math(knowledge, question):
             if re.search("교양잔여|확대교양",q):return cited(["general_residual"],[track],text)
             return planned(text,[track],"general_total_credits")
     english=bool("면제" in q and re.search("영어|토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q))
+    exams=re.search("토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q)
+    credited=re.search("학점(?:을|이)?(?:자동|넣|부여|인정)|자동.{0,5}학점|학점을주는",q)
+    exempt=english or (exams and re.search("기준.{0,4}넘|안들어도|면제기준",q))
+    current_scope=not re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)(?:0\d|1\d|2[0-5])학번|편입|소급|과거|경과|간호|사범|성인학습|재직자",q)
+    if current_scope and exempt and credited and not re.search(r"\d+점|각각|부족분|몇점|신청방법|구비서류",q):
+        clause=next((r for r in knowledge.rules if r.get("kind")=="Exemption" and r.get("credit_recognition") is False and r.get("replacement_general_credits_required")),None)
+        if clause:
+            return planned(f"면제 기준을 충족하면 대학영어 필수 이수가 면제됩니다. 성적표에 학점이 자동으로 부여되지는 않으므로 다른 교양으로 최소 {general}학점을 채워야 합니다.",[track,clause],"credit_recognition","replacement_general_credits_required","general_total_credits")
+    if "대학영어" in q and len(selected)==1 and re.search("졸업.{0,6}총학점|졸업최소|총학점목표",q) and re.search("목표|기준|최소",q) and re.search("내려가|줄어|낮아|감소",q) and current_scope:
+        return planned(f"대학영어의 학점과 관계없이 {track['degree_track']} 졸업 총학점 기준은 {track['graduation_total_credits']}학점입니다.",[track,*one],"graduation_total_credits")
     explicit_years=re.findall(r"(?<!\d)(\d{2}|(?:19|20)\d{2})(?=학번|학년도|년교육과정)",q) if english else []
     if english and all(y in ("26","2026") for y in explicit_years) and "교양" in q and re.search("부족|모자|남|더들|더필요|맞아요|계산",q) and not re.search("편입|예외|사범|간호|야간|계약학과|재직|성인학습|소급|상한|과거",q):
         held=gen
