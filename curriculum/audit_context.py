@@ -127,7 +127,7 @@ def select_audit(question, result):
     if "기초" in q and "전공기초" not in q:
         if re.search("기초(?:교양)?영역",q):selected.append("foundation_areas")
         if not "foundation_areas" in selected or re.search("기초교양인정학점|기초교양몇",q):selected.append("foundation")
-    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|(?<!균형)(?<!기초)교양인정|전체교양|교양전체",q)): selected.append("general")
+    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|교양인정|전체교양|교양전체",q)): selected.append("general")
     if re.search("전공선택|전선|심화",q): selected.append("major_elective")
     if re.search(r"전공필수|전필|필수상담|(?<!\d)0학점|영학점",q):
         names_needed=re.search(r"과목|두개|상담|무엇|이름|(?<!\d)0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
