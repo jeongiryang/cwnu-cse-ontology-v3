@@ -1,9 +1,9 @@
 {
-  "records": 39635,
-  "text_answers": 35043,
+  "records": 40490,
+  "text_answers": 35830,
   "unresolved_questions": [],
   "systems": {
-    "우리": 39210,
+    "우리": 40065,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -497,6 +497,83 @@
       "records": 36,
       "text_answers": 36,
       "sha256": "655400a8bc6674c60668a0e1d25bb62e110b442ce59a572250cd3dd61b6751c8"
+    },
+    {
+      "raw": "reports/public-demo/final-questions.jsonl",
+      "archive": "runs/public-demo/final-questions.jsonl.gz",
+      "records": 10,
+      "text_answers": 10,
+      "sha256": "23134278aeafabf43635dd9d0ac4f78cb497907eaee7facdd5576e55a9c1c778"
+    },
+    {
+      "raw": "reports/public-demo/final-sheets.jsonl",
+      "archive": "runs/public-demo/final-sheets.jsonl.gz",
+      "records": 12,
+      "text_answers": 6,
+      "sha256": "836586bd990db60fdc86db85efb2e2f42f05a0dec34243a64a35ee7099bf61ee"
+    },
+    {
+      "raw": "reports/public-demo/first-questions.jsonl",
+      "archive": "runs/public-demo/first-questions.jsonl.gz",
+      "records": 10,
+      "text_answers": 10,
+      "sha256": "9779df6da357bbffbb5cb2a0aa6fb9bed354dd80db9203d88c1dd16d13269c45"
+    },
+    {
+      "raw": "reports/public-demo/first-sheets.jsonl",
+      "archive": "runs/public-demo/first-sheets.jsonl.gz",
+      "records": 10,
+      "text_answers": 4,
+      "sha256": "fb54ff509c58de55086a7202fce85e4105a9dda686cb96dd821c69da2603ae49"
+    },
+    {
+      "raw": "reports/public-demo/production-500.jsonl",
+      "archive": "runs/public-demo/production-500.jsonl.gz",
+      "records": 587,
+      "text_answers": 587,
+      "sha256": "c7c75a5a489627fb082951909bc9b496b0cdf9901b005fd7415c3b72493db9f2"
+    },
+    {
+      "raw": "reports/public-demo/production-browser.jsonl",
+      "archive": "runs/public-demo/production-browser.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "d434c1431a1d12c50dea14e3894fcde050dcfbe6349f900e49fe39f763411214"
+    },
+    {
+      "raw": "reports/public-demo/production-questions.jsonl",
+      "archive": "runs/public-demo/production-questions.jsonl.gz",
+      "records": 10,
+      "text_answers": 10,
+      "sha256": "eda73e0663cc8a3dca615c9f029e733de2770c72b9db8e28f374d455606a3ded"
+    },
+    {
+      "raw": "reports/public-demo/production-references.jsonl",
+      "archive": "runs/public-demo/production-references.jsonl.gz",
+      "records": 95,
+      "text_answers": 70,
+      "sha256": "9700132b3c5ae6eddb997fea67482e8a65ac0b870a56e395d65f450170662f1c"
+    },
+    {
+      "raw": "reports/public-demo/production-sheets.jsonl",
+      "archive": "runs/public-demo/production-sheets.jsonl.gz",
+      "records": 12,
+      "text_answers": 6,
+      "sha256": "5838e4d5a96da6aa43e8e8bce26cf1f9da7b9cf0612245eddee88760198e735a"
+    },
+    {
+      "raw": "reports/public-demo/public-browser.jsonl",
+      "archive": "runs/public-demo/public-browser.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "a41ec0454b7f0876fd23dce81ec0c66f3bd8ed984ad1dba40ab8b20aade4b952"
+    },
+    {
+      "raw": "reports/public-demo/reference-checks.jsonl",
+      "archive": "runs/public-demo/reference-checks.jsonl.gz",
+      "records": 95,
+      "text_answers": 70,
+      "sha256": "bdd9034e76e09f2df3f868453c9b3a4d305c661b4452af3ec58b22ced2c1cd81"
     },
     {
       "raw": "reports/roles-c1-r2.jsonl",
@@ -1330,6 +1407,20 @@
       "records": 26,
       "text_answers": 26,
       "sha256": "52356167fb3a942ba9cd664b8a80c23d0fcd636ca06662cdda70d70f03100369"
+    },
+    {
+      "raw": "reports/public-demo/restart-check.json",
+      "archive": "runs/public-demo/restart-check.jsonl.gz",
+      "records": 1,
+      "text_answers": 1,
+      "sha256": "6e5db1ca6d391153107a69d462768d03fd9645c36305aec52ef7f2de575ce9c9"
+    },
+    {
+      "raw": "reports/public-demo/deploy-check.json",
+      "archive": "runs/public-demo/deploy-check.jsonl.gz",
+      "records": 1,
+      "text_answers": 1,
+      "sha256": "80436415a21d25815cf2011946ae300b35dca1cda2b76951b99ebcbe35dd7171"
     }
   ]
 }

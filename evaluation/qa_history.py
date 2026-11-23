@@ -82,7 +82,11 @@ def public_demo_evidence(file):
                                    workbook=ident + ".xlsx", product=product, first_ms=ms(followup["first_s"]),
                                    complete_ms=ms(followup["done_s"]), outcome="done" if followup["done"] else "incomplete")
         else:
-            yield line, record(ident, row["question"], row["answer"], product=product,
+            workbook = row.get("workbook_result") or {}
+            if workbook:
+                yield line, record(ident+"-file", workbook["file"], workbook["actual"], product=product,
+                                   workbook=workbook["file"], expected=workbook["expected"], outcome="file_result")
+            yield line, record(ident, row["question"], row["answer"], product=product, workbook=workbook.get("file"),
                                expected=row.get("reference", row.get("gold")), pages=row.get("source_pages", row.get("pages")),
                                first_ms=ms(row.get("first_s")), complete_ms=ms(row.get("done_s")),
                                outcome="done" if row.get("done", True) else "incomplete", error=row.get("error"))

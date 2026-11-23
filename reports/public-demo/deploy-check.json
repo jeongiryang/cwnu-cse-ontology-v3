@@ -1,0 +1,11 @@
+{
+  "public_url": "https://cwnu-cse-demo.vercel.app",
+  "prior_build": "8c52e87b9d41429fd99fda2bed3a331b6371795a",
+  "build": "d8ab00aed8446c496d585d535b0e5306dcccc9ce",
+  "file": "XLS-01.xlsx",
+  "status": "충족",
+  "same_session": true,
+  "uploads": 1,
+  "question": "방금 올린 성적표에서 졸업논문 과목은 이수됐나요?",
+  "answer": "제출한 파일에서 졸업논문 이수가 인정됐고, 이 과목의 인정학점은 0학점입니다. [발췌 18쪽]"
+}

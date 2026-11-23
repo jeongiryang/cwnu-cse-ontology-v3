@@ -1,6 +1,6 @@
 # 테스트 질문·실제 답변 이력
 
-실행 기록 189묶음, 보관 행 39635개. 실제 답변 본문이 있는 행은 35043개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
+실행 기록 202묶음, 보관 행 40490개. 실제 답변 본문이 있는 행은 35830개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
 
 같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.
 
@@ -84,6 +84,17 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [policy-compare/before-630.jsonl](../policy-compare/before-630.jsonl) | 705 | 630 |
 | [policy-compare/before-holdout.jsonl](../policy-compare/before-holdout.jsonl) | 44 | 40 |
 | [policy-compare/teacher-holdout.jsonl](../policy-compare/teacher-holdout.jsonl) | 36 | 36 |
+| [public-demo/final-questions.jsonl](../public-demo/final-questions.jsonl) | 10 | 10 |
+| [public-demo/final-sheets.jsonl](../public-demo/final-sheets.jsonl) | 12 | 6 |
+| [public-demo/first-questions.jsonl](../public-demo/first-questions.jsonl) | 10 | 10 |
+| [public-demo/first-sheets.jsonl](../public-demo/first-sheets.jsonl) | 10 | 4 |
+| [public-demo/production-500.jsonl](../public-demo/production-500.jsonl) | 587 | 587 |
+| [public-demo/production-browser.jsonl](../public-demo/production-browser.jsonl) | 6 | 6 |
+| [public-demo/production-questions.jsonl](../public-demo/production-questions.jsonl) | 10 | 10 |
+| [public-demo/production-references.jsonl](../public-demo/production-references.jsonl) | 95 | 70 |
+| [public-demo/production-sheets.jsonl](../public-demo/production-sheets.jsonl) | 12 | 6 |
+| [public-demo/public-browser.jsonl](../public-demo/public-browser.jsonl) | 6 | 6 |
+| [public-demo/reference-checks.jsonl](../public-demo/reference-checks.jsonl) | 95 | 70 |
 | [roles-c1-r2.jsonl](../roles-c1-r2.jsonl) | 8 | 8 |
 | [roles-c1-r3.jsonl](../roles-c1-r3.jsonl) | 8 | 8 |
 | [roles-c4-r1.jsonl](../roles-c4-r1.jsonl) | 8 | 8 |
@@ -203,3 +214,5 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [student-field/verified-repeat.jsonl](../student-field/verified-repeat.jsonl) | 24 | 24 |
 | [student-field/verified-terms.jsonl](../student-field/verified-terms.jsonl) | 12 | 12 |
 | [rc12-historical-professor.json](../rc12-historical-professor.json) | 26 | 26 |
+| [public-demo/restart-check.json](../public-demo/restart-check.json) | 1 | 1 |
+| [public-demo/deploy-check.json](../public-demo/deploy-check.json) | 1 | 1 |

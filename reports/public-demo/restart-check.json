@@ -1,0 +1,14 @@
+{
+  "public_url": "https://cwnu-cse-demo.vercel.app",
+  "build": "8c52e87b9d41429fd99fda2bed3a331b6371795a",
+  "file": "XLS-02.xlsx",
+  "status": "제공된 PDF의 이수요건 · 미충족",
+  "upload_http": 200,
+  "upload_cache_control": "no-store",
+  "web_restarted": true,
+  "ingress_restarted": true,
+  "same_tab": true,
+  "uploads": 1,
+  "question": "제 성적표에서 졸업논문은 이수한 것으로 나왔나요?",
+  "answer": "제출한 파일에서 졸업논문의 이수 행을 찾을 수 없습니다. 이 파일로 확인된 해당 과목 인정학점은 0학점입니다. [발췌 18쪽]"
+}
