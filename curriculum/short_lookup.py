@@ -91,7 +91,10 @@ def general_row(rules, q):
             if len(limits)==1:
                 return table_answer(f"컴퓨터공학과의 교양 최소 이수학점은 {limits.pop()}학점, 인정 상한은 {cap['credits']}학점입니다.",tracks[:1]+[cap],["general_total_credits","credits"])
         if re.search("예술대|예대",q) and re.search("인정|상한",q):
-            return table_answer(f"컴퓨터공학과의 교양 인정 상한은 {cap['credits']}학점이고 예술대학의 상한은 {cap['arts_credits']}학점입니다.", [cap], ["credits","arts_credits"])
+            body=f"컴퓨터공학과의 교양 인정 상한은 {cap['credits']}학점이고 예술대학의 상한은 {cap['arts_credits']}학점입니다."
+            if "차이" in q:
+                body+=f" 두 상한의 차이는 {abs(cap['arts_credits']-cap['credits'])}학점입니다."
+            return table_answer(body,[cap],["credits","arts_credits"])
         amount = re.search(r"교양(?:을|이|은)?(?:정확히|딱)?(\d{1,3})(?!\d)",q)
         if amount:
             earned = int(amount[1])

@@ -74,7 +74,7 @@ def personal_course_answer(knowledge, question, result):
     # Current file totals may also be mentioned in a general policy question.
     # With an active upload, a displayed verdict or marked grade identifies the ledger.
     shown=bool(re.search(r"(?:수강중|철회|미취득|낙제|누락|미충족|확인필요).{0,10}(?:적혀|적힌|표시|나오|떴|뜨|찍혀|기재)|(?:판정결과|이전판정|방금판정)",q))
-    personal=shown or bool(re.search("파일|성적표|첨부|올린|올려|올렸|제출|이수목록|내역|내기록|제기록|내표|제표|엑셀",q))
+    personal=shown or bool(re.search("파일|성적표|첨부|올린|올려|올렸|제출|이수목록|내역|[내제]이력|[내제]기록|내표|제표|이표로|엑셀",q))
     if hypothetical and (personal or re.search("(?:내|제)(?:총|졸업|전필|기초|성적|교양|전공)",q)) and re.search("이수|인정|취득|수강|다시들|한번더",q):
         courses=course_rows(knowledge,question)
         return forecast(knowledge,courses,result,question)
@@ -91,7 +91,7 @@ def personal_course_answer(knowledge, question, result):
             return (f"{c['course_name']}은 0학점 전공필수입니다. 빠져도 총 {total['earned']:g}학점은 그대로이지만 필수과목 미이수로 판정은 {result['status']}입니다.",
                     sorted(set(result["pages"])|{c["excerpt_page"]}),["required_courses","credits","total"])
     count_requested=bool(re.search("인정된(?:수업이몇|과목수)|몇(?:개가인정|과목.{0,5}인정)|인정.{0,5}몇과목",q))
-    sum_requested=bool(re.search("소계|합산|둘을합|둘만|더하면|두과목.{0,9}합|인정학점합계",q))
+    sum_requested=bool(re.search("소계|합산|둘을합|둘만|둘로취득한학점|더하면|두과목.{0,9}합|인정학점합계",q))
     multi=2<=len(courses)<=6 and (count_requested or sum_requested or re.search("둘다|각각|빠진쪽|빠진과목",q))
     if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총",q):
         lines=[];numbers=[];accepted=0;pages=[c["excerpt_page"] for c in courses]
@@ -112,12 +112,12 @@ def personal_course_answer(knowledge, question, result):
             if sum_requested and (not count_requested or not re.search("합계는필요없|학점말고|개수만",q)):
                 lines.append(f"이 과목들의 인정학점 합계는 {sum(numbers):g}학점입니다.")
         return " ".join(lines),sorted(set(pages)),["recognized","course_status"]
-    if re.search("총학점|합계|각각몇|부족|최종|전체|졸업가능|빠진모든|전공합|누락과목|학점과.*판정|판정과|판정도|교양최소|제외과목과",q):return None
+    if re.search("총학점|합계|각각몇|부족|최종|전체|졸업가능|졸업.{0,4}막히|빠진모든|전공합|누락과목|학점과.*판정|판정과|판정도|교양최소|제외과목과",q):return None
     if len(courses)!=1:return None
     course=courses[0];name=course["course_name"]
     # Leave questions about subject-wide totals and exemptions to the rule selector.
     if re.search("면제|영역.*충족|교양합|졸업잔여|잔여학점|전공필수몇학점|전공선택몇학점|전공필수인정학점",q):return None
-    if not shown and not re.search("이과목|이수한걸|이수한게|이수가|이수여부|실제로|실제잡|잡혔|취득한|인정됐|인정되었|인정에서|확인되|확인돼|확인됐|포함시|파일에서|파일의|엑셀에서|성적표에서|이수목록에|기록에서|두줄|한줄|기재하지않|이름이없|과목몫|포함시킬",q):return None
+    if not shown and not re.search("이과목|이수한걸|이수한게|이수가|이수여부|이미이수했다고|실제로|실제잡|잡혔|취득한|인정됐|인정되었|인정에서|확인되|확인돼|확인됐|포함시|파일에서|파일의|엑셀에서|성적표에서|이수목록에|기록에서|두줄|한줄|기재하지않|이름이없|과목몫|포함시킬",q):return None
     pages=[course["excerpt_page"]]
     issues=course_entries(result["issues"],course,unresolved=True)
     if issues:

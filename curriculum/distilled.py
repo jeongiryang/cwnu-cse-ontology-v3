@@ -20,7 +20,7 @@ COLUMNS = {
  "course_name":("과목명","과목명|무슨(?:수업|과목)|먼과목|과목이름|어떤수업|어떤과목|과목의이름|정식명칭"),
  "course_code":("학수번호","학수번호|학수코드|과목코드|교과목코드|신청.*번호"),
  "english_name":("영문명","영문|영어(?:로|명|이름|과목명)|영문성적표"),
- "category":("이수구분","이수구분|교과구분|교양구분|교양분류|무슨교양|어떤교양|교양종류|전필|전선|전공선택|전공필수|(?:필수|선택)과목|전공구분|어느교양구분"),
+ "category":("이수구분","이수구분|교과구분|교양구분|교양분류|무슨교양|어떤교양|교양종류|(?:균형|확대|기초)교양(?:이야|인가|인지|이냐|또는)(?:균형|확대|기초)교양|전필|전선|전공선택|전공필수|(?:필수|선택)과목|전공구분|어느교양구분"),
  "area":("교양영역","영역|어느교양에|인문예술로|언어의세계로|사회와문화로"),
  "competency":("핵심역량","핵심역량|핵심능력|핵씸역량"),
  "credits":("학점","학쩜|학점|몇점|몇짜리"),
@@ -43,7 +43,7 @@ def canonical(q):
     q=re.sub(r"(?<=지텔프)lvl(?=[23])|(?<=gtelp)lvl(?=[23])","레벨",q)
     q=re.sub(r"(?<!산학)캡스톤(?:디자인)?(?=[1-4])","산학캡스톤디자인",q)
     for short,full in ALIASES.items():q=q.replace(short,full)
-    for typo,word in (("몇쥬","몇주"),("몇쩜","몇점"),("번허","번호"),("면재","면제"),("졸논","졸업논문")):
+    for typo,word in (("몇쥬","몇주"),("몇쩜","몇점"),("번허","번호"),("면재","면제"),("데이터베이스개론","데이타베이스개론"),("졸논","졸업논문")):
         q=q.replace(typo,word)
     q=q.replace("학끼","학기").replace("컴터프로그래밍","컴퓨터프로그래밍").replace("캡디","산학캡스톤디자인")
     return re.sub(r"(산학캡스톤디자인|표준현장실습|현장실습)([1-4])(?:과|와|랑|이랑|하고|및)([1-4])",r"\1\2와\1\3",q)
@@ -114,11 +114,11 @@ def catalog_answer(knowledge,question,plan):
     if DECISIONS.search(intent_text) or re.search("몇(?:개|과목)|모두나열|전공능력별",q) or ("목록" in q and not bounded_document):
         return None
     if any(r["course_code"].startswith("GEA") for r in rows) and re.search("법학과|학과생|수강해도|들을수|제한",q):return None
-    if len(rows)>1 and re.search("더한|학점(?:을)?더하|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점",q):
+    if len(rows)>1 and re.search("더한|학점(?:을)?더하|합(?:쳐|계|산|치|은|이|얼마)|모두이수|둘다들|총몇학점|학점합|둘을마치|둘다마치|두과목.*(?:마치|끝내|이수).*몇학점|모두마치면.{0,12}몇학점",q):
         if re.search("편성표전체|전체과목수",q):return None
         parts=" + ".join(str(r["credits"]) for r in rows)
         return Answer(f"{', '.join(r['course_name'] for r in rows)}의 합계는 {parts} = {sum(r['credits'] for r in rows)}학점입니다.",rows,["credits","sum"])
-    if re.search("총졸업|졸업총|이수못|채웠|부족|전필목록|몇학점더|성적표|내엑셀",q):return None
+    if re.search("총졸업|졸업총|이수못|채웠|부족|전필목록|몇학점더|성적표|내엑셀",q.replace("영문성적표","영문")):return None
     keys=requested_fields(question,rows,plan)
     if not keys:return None
     if len(rows)==1 and plan and not re.search("주.*부|부전공능력|부능력",q):
@@ -196,7 +196,7 @@ def service_answer(question,knowledge=None):
         return "이 챗봇은 학교 성적표의 학점이나 성적을 변경할 수 없습니다."
     if re.search("합격할?확률|합격가능성|통과할확률",q) and re.search("퍼센트|예측|확률",q):
         return "교육과정에는 면제 기준이 기재되어 있습니다. 개인의 시험 합격 확률을 계산할 자료는 없습니다."
-    if re.search("요일|[월화수목금토일]요일",q) and re.search("강의|수업|시간표",q) and not re.search("학수번호와|영문명과|시수도",q):
+    if "요일" in question and re.search("강의|수업|시간표",q) and not re.search("학수번호와|영문명과|시수도",q):
         return "실제 수업 요일과 시간은 해당 학기 시간표에서 확인해야 합니다. 교육과정에는 편성 학기가 기재됩니다."
     for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마|액수|금액)"),
                           ("등록금 납부 정보","등록금.*(?:계좌|납부일|액수)"),("강의실 배정 정보","강의실.*(?:호수|배정)")):

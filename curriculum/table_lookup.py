@@ -70,7 +70,24 @@ def track_answer(knowledge, q):
         if re.search("전공|졸업",q):
             return table_answer("적용 교육과정 연도(학번)와 이수유형(단일·부·복수·연계·융합전공)을 알려주시면 해당 기준을 확인할 수 있습니다.",tracks,["degree_track"])
     keys=track_fields(q)
+    if len(selected)>1 and keys==["major_total_credits"] and re.search("어느쪽|더많|두학점",q):
+        amounts={row["major_total_credits"] for row in selected}
+        parts=", ".join(f"{row['degree_track']} {row['major_total_credits']}학점" for row in selected)
+        conclusion="전공 합계는 같습니다." if len(amounts)==1 else "가장 높은 기준은 "+", ".join(row["degree_track"] for row in selected if row["major_total_credits"]==max(amounts))+"입니다."
+        return table_answer(parts+"입니다. "+conclusion,selected,keys)
     if len(selected)==1:
+        row=selected[0]
+        earned_total=re.search(r"(?:총량|총학점)(?:이|은|이현재|은현재)?(\d{1,3})(?!\d)",q)
+        if earned_total and re.search("몇학점더|얼마나더|부족|모자",q) and "총량상" in q:
+            limit=row["graduation_total_credits"]; held=int(earned_total[1])
+            return table_answer(f"졸업 총 {limit}학점까지 {max(0,limit-held)}학점 부족합니다.",selected,["graduation_total_credits","shortfall"])
+        components=[k for k in keys if k in ("foundation_credits","balanced_credits")]
+        if len(components)==2 and re.search("학점합|합산|합만|더하",q) and not re.search("부족|이수한|취득한|영역",q):
+            detail=" + ".join(f"{LABEL[k]} {row[k]}학점" for k in components)
+            return table_answer(f"{row['degree_track']}은 {detail} = {sum(row[k] for k in components)}학점입니다.",selected,components+["sum"])
+        if len(keys)>1 and re.search("한꺼번에|각항목|각각의기준",q) and not re.search("부족|예외|상한|경과|소급|차이|면제",q) and all(isinstance(row.get(k),int) for k in keys):
+            detail=", ".join(f"{LABEL[k]} {row[k]}학점" for k in keys)
+            return table_answer(f"{row['degree_track']} 이수 기준은 {detail}입니다.",selected,keys)
         track=selected[0]
         if len(keys)>1 and re.search("두칸|표의칸|바로잡|잘못적|잘못옮|행의값",q) and not re.search("부족|더필요|초과|교체",q):
             if all(isinstance(track.get(k),int) for k in keys):
@@ -121,7 +138,7 @@ def check_identifier(knowledge, question, q):
     codes={norm(value).upper() for value in IDENTIFIER.findall(question)}
     if not codes or not re.search("번호|코드|짝|원문에어떤과목|구분돼|어느과목|맞는지|신청서|적었|찍혔|입력",q):
         return None
-    if re.search("학점|시수|영문|선수|면제|권장|전공필수|이수구분|이수대상|학기|학년|영역",q):
+    if re.search("학점|시수|(?:이론|실기|실습)(?:수업)?시간|영문|선수|면제|권장|전공필수|이수구분|이수대상|학기|학년|영역",q):
         return None
     named=course_rows(knowledge,IDENTIFIER.sub(" ",question))
     coded=[c for c in knowledge.courses if c["course_code"] in codes]

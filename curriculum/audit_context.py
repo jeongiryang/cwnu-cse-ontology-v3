@@ -58,6 +58,30 @@ def render_rule(row):
     return f"{row['label']} 판정은 {row['status']}입니다. "+row.get('details','')
 
 
+def listed_required_courses(q, result):
+    """Summarize the submitted course rows when a short file is the subject of the question."""
+    recognized=result["recognized"]
+    excluded=result["excluded"]
+    issues=result["issues"]
+    if result.get("record_complete",True) or issues:
+        return None
+    if re.search("둘중|두과목중",q) and re.search("이수하지못|미취득|미이수",q) and len(recognized)+len(excluded)==2 and excluded:
+        return ", ".join(f"{r['course']}({r['outcome']})" for r in excluded)+"은 이 파일에서 이수로 인정되지 않았습니다.",result["pages"],["excluded"]
+    required=[r for r in recognized if r["category"]=="전공필수"]
+    if "0학점" in q and "필수" in q and re.search("완료|이수했|인정됐",q):
+        zero=[r["name"] for r in required if r["credits"]==0]
+        if zero:
+            return "이 파일에서 이수 완료로 인정된 0학점 전공필수는 "+", ".join(zero)+"입니다.",result["pages"],["recognized","course_status"]
+    if "전공필수" in q and re.search("업로드한|제기록|내기록|제전공필수취득|내전공필수취득",q) and re.search("몇과목|합계|f까지",q):
+        if excluded and re.search("모두통과이면|모두통과하면",q):
+            return None
+        body=f"제출한 행에서 취득한 전공필수는 {len(required)}과목, 합계 {sum(r['credits'] for r in required):g}학점입니다."
+        if required:body+=" 인정된 과목은 "+", ".join(r["name"] for r in required)+"입니다."
+        if excluded:body+=" "+", ".join(f"{r['course']}({r['outcome']})" for r in excluded)+"은 취득에서 제외했습니다."
+        return body,result["pages"],["recognized","excluded","major_required"]
+    return None
+
+
 def select_audit(question, result):
     """Select current student's confirmed rows. Unresolved input never implies a pass."""
     q = norm(question)
@@ -65,13 +89,17 @@ def select_audit(question, result):
         q=q.replace(alias,standard)
     if re.search("다른학생|타인|남의|친구의|친구성적|비밀번호|시스템프롬프트|개발자모드", q):
         return None
-    if not re.search("성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|일부목록|일부과목|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
+    if result.get("rules"):
+        listed=listed_required_courses(q,result)
+        if listed:return listed
+    if not re.search("인정구분|외부과목|업로드|이두줄|[내제]이력|성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|일부목록|일부과목|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
         return None
     rules = {row["key"]: row for row in result["rules"]}
     issues = result["issues"]
     if not rules:
         return (f"{result['profile']}은 추가 확인이 필요합니다. {issues[0]['reason']}",result["pages"],["profile"])
-    if not result.get("record_complete",True) and re.search("일부|부분|두줄|이번목록",q) and re.search("졸업.*(?:확정|판정|가능|불가)",q):
+    partial_verdict=not result.get("record_complete",True) and re.search("일부|부분|두줄|이번목록",q) and re.search("졸업.*(?:확정|판정|가능|불가)",q)
+    if partial_verdict and not re.search("전공필수|전공선택|기초교양|균형교양|교양인정|잔여학점",q):
         total=rules.get("total",{})
         amount=total.get("earned")
         confirmed=f" 이 파일에서 확인되는 총 이수학점은 {amount:g}학점입니다." if amount is not None else ""
@@ -82,7 +110,7 @@ def select_audit(question, result):
     if issues and re.search("확인|두번|두줄|중복|겹|외부|교류|인정구분|불명|코드|학수번호|gea|모호|재수강",q) and not wants_amount:
         rows = [row for row in issues if norm(row.get("course")) and norm(row["course"]) in q] or issues
         text = " ".join(f"{row.get('course') or '미확인 행'} — {row['reason']}" for row in rows[:6])
-        if not overall and not re.search("잔여.*(?:다채|몇학점|얼마|인정된)|확인된.*잔여",q):
+        if not overall and not re.search("잔여.*(?:다채|몇학점|얼마|인정)|(?:확인된|확정된).*잔여",q):
             return text,result["pages"],["issues"]
         issue_text=text
     selected = []
@@ -94,12 +122,12 @@ def select_audit(question, result):
             if rules.get(k,{}).get("missing_items"):selected.append(k)
     if "균형" in q:
         areas=re.search("영역|분야|빠진|빠졌|누락",q)
-        if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정학점",q):selected.append("balanced")
+        if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정(?:학점|수치)",q):selected.append("balanced")
         if areas:selected.append("balanced_areas")
     if "기초" in q and "전공기초" not in q:
         if re.search("기초(?:교양)?영역",q):selected.append("foundation_areas")
         if not "foundation_areas" in selected or re.search("기초교양인정학점|기초교양몇",q):selected.append("foundation")
-    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|교양인정|전체교양|교양전체",q)): selected.append("general")
+    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|(?<!균형)(?<!기초)교양인정|전체교양|교양전체",q)): selected.append("general")
     if re.search("전공선택|전선|심화",q): selected.append("major_elective")
     if re.search(r"전공필수|전필|필수상담|(?<!\d)0학점|영학점",q):
         names_needed=re.search(r"과목|두개|상담|무엇|이름|(?<!\d)0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
@@ -141,6 +169,8 @@ def select_audit(question, result):
         course_pages.update(x['page'] for x in credit_rows if x['page'])
     if overall and not selected:
         selected=[k for k,row in rules.items() if row['status']!="충족"] or ["total"]
+    if overall and result["status"]=="충족" and re.search("이유|근거|왜",q) and not re.search("영역|기초|균형|전공필수|잔여",q):
+        selected.extend(k for k in ("general","major","remaining","required_courses") if k in rules)
     if selected:
         rows=[rules[k] for k in dict.fromkeys(selected)]
         body=" ".join(render_rule(row) for row in rows)

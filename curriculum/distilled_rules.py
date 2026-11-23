@@ -78,7 +78,8 @@ def history_answer(knowledge,q,question=None):
                     return Answer(f"{row['curriculum_year_from']}~{row['curriculum_year_to']}학년도 과정의 {cut[1]}년 {int(cut[2])}월 이후 졸업대상자는 {cut[3]}학년도 교육과정이 적용됩니다.",[row],["curriculum_year_from","curriculum_year_to","text"],route="policy")
     clauses=matches(knowledge.rules,"TransitionClause")
     dated=dated_clause(clauses, question or q, q)
-    if dated:return dated
+    design_and_other=re.search("설계(?:학점|요건)|학점설계",q) and re.search("상담|현장실습|한국사",q)
+    if dated and not design_and_other:return dated
     years=[int(v) for v in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",q)]
     years += [2000+int(v) for v in re.findall(r"(?<!\d)(\d{2})(?:학번|학년도교육과정|교육과정|년도과정|과정)",q)]
     years=list(dict.fromkeys(y for y in years if 2002<=y<=2024))
@@ -109,7 +110,7 @@ def history_answer(knowledge,q,question=None):
         if len(years)==2 and re.search("차이|얼마나차|몇학점차",q):
             vals.append("두 연도의 차이는 "+", ".join(f"{key} {abs(a-b)}학점" for (_,key),a,b in zip(measures,*numeric))+"입니다.")
         return Answer(" ".join(vals),used,[k for _,k in measures])
-    topics=[("상한|초과|넘친","교양 최대 상한"),("상담","심층상담 6회"),("설계학점","설계학점"),
+    topics=[("상한|초과|넘친","교양 최대 상한"),("상담","심층상담 6회"),("설계(?:학점|요건)|학점설계","설계학점"),
             ("현장실습","현장실습 4"),("한국사","한국사의 이해"),("학과지정","학과지정 교과목"),
             ("msc|전문교양","기 이수한 전문교양" if re.search("어디|어느|인정",q) else "MSC(30학점)"),
             ("기초|균형","기초교양 및 균형교양"),("캡스톤|capstone","Capstone Design2")]
@@ -213,7 +214,7 @@ def general_conditions(knowledge,q):
         return Answer(f"영어 면제로 학점이 부여되지는 않습니다. 교양 {value}학점이면 최소 {minimum}학점까지 {max(0,minimum-value)}학점 더 이수해야 합니다.",matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
     if "교양" not in q:return None
     cap=next(r for r in rules if r["kind"]=="CreditRecognitionCap")
-    if re.search("상한|초과|넘긴|넘는|넘겼|잔여로",q) or (amounts and re.search("졸업.{0,9}인정|졸업학점.{0,12}인정",q) and not re.search("면제|편입|이전|과거|단일.*전공.*교양",q)):
+    if re.search("상한|초과|넘긴|넘는|넘겼|넘치|잔여로",q) or (amounts and re.search("졸업.{0,9}인정|졸업학점.{0,12}인정",q) and not re.search("면제|편입|이전|과거|단일.*전공.*교양",q)):
         arts=re.search("예술대학|예대",q); compare=arts and re.search("일반|컴공|비교|차이",q)
         if re.search(r"\d+(?:학점|점)(?:을)?초과(?:한|하는|하면|했다면)",q) and re.search("표시|총취득|성적",q):
             return Answer(f"상한 초과분도 총 취득학점과 성적에는 표시됩니다. 졸업 교양 인정은 일반 {cap['credits']}학점(예술대학 {cap['arts_credits']}학점)까지이며 초과분은 졸업 잔여에 포함되지 않습니다.",[cap],["credits","arts_credits","transcript"])
@@ -233,8 +234,12 @@ def general_conditions(knowledge,q):
             if len(values)==1:amounts=[int(values[0])]
         extra=f" 교양 {amounts[0]}학점 취득 시 부족분은 {max(0,minimum-amounts[0])}학점입니다." if len(amounts)==1 else ""
         if not re.search("몇점|점수기준|점이면.*(?:면제되|면제가능)",q):
+            fields=["credit_recognition","general_total_credits","shortfall"]
+            if "graduation_total_credits" in track_fields(q):
+                extra+=f" 졸업 총학점 기준은 {track['graduation_total_credits']}학점입니다."
+                fields.append("graduation_total_credits")
             return Answer(f"대학영어 이수 면제는 학점 인정이 아닙니다. 다른 교양과목으로 최소 {minimum}학점을 채워야 합니다."+extra,
-                          matches(rules,"ExemptionCondition")+[track],["credit_recognition","general_total_credits","shortfall"])
+                          matches(rules,"ExemptionCondition")+[track],fields)
     return None
 
 def rules_answer(knowledge,question,plan):

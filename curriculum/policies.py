@@ -46,7 +46,8 @@ def applicability(knowledge, question):
     # A student's graduation cohort and the term used to look up an offering are separate scopes.
     term_table = re.search("편성표|개설표|과목표|개설목록|수강목록", ask)
     attending = re.search("이수|수강|듣|들으|들을|수업|개설", ask)
-    if term_table and attending and re.search("어느학기|어떤학기|이번학기|수강학기|예전학번|이전학번|과거학번", ask):
+    if (term_table and attending and re.search("어느학기|어떤학기|이번학기|수강학기|예전학번|이전학번|과거학번",ask)
+            and (re.search("학번|복학|입학|교육과정적용",ask) or not course_rows(knowledge,explicit))):
         return cited(["enrollment"])
     if re.search("재입학",q) and re.search("과정|학번|졸업요건",ask):
         return cited(["readmission"])
@@ -99,7 +100,7 @@ def applicability(knowledge, question):
         return cited(["counseling"],rows,"심층상담은 0학점 전공필수입니다.")
     if re.search("교양잔여|남은교양", q) and re.search("확대|균형|기초교양|어느영역|어떤영역|어느교양|영역제한",ask):
         return cited(["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
-    if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목",ask):
+    if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목|이미센.*동시|동시에잡",ask):
         return cited(["graduation_residual"])
     if "교양" in q and re.search("계약학과|야간학과|성인학습자관련학과|재직자관련학과",ask) and re.search("최소|면제|제외|의무|영역|상한",ask) and "상한" not in ask:
         minimum = next(r for r in rules if r["kind"]=="RequirementException" and "26학점" in r["text"])
@@ -123,6 +124,8 @@ def applicability(knowledge, question):
         if single and ("균형" in q or len(mentioned)>=2) and not re.search("학점.*부족|합계|영역마다.*씩",ask):
             named=" ".join(f"{c['course_name']}({c['course_code']})의 편성 영역은 {c['area']}입니다." for c in evidence)
             body="한 과목은 편성된 한 영역에서만 인정됩니다. 두 영역을 채우려면 각 영역의 과목을 따로 이수해야 합니다."
+            if re.search("몇영역|몇개영역|몇가지영역",ask):
+                body+=f" 균형교양은 {len(areas)}개 영역에서 각각 한 과목 이상 이수해야 합니다."
             return Answer(" ".join(filter(None,(body,named))),areas+evidence,["area","method"],route="policy",
                           interview_ids=tuple(interview_index()["balanced"]["references"]))
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
