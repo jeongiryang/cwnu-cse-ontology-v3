@@ -185,7 +185,7 @@ def joined_policies(knowledge,question):
     exceptions=matches(knowledge.rules,"RequirementException")
     if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
         return cited(knowledge,["general_residual","graduation_residual"])
-    filled=re.search(r"(?:영역(?:네개|4개)|네영역|4개영역)(?:을|이)?(?:이미|모두|다)*채웠",q)
+    filled=re.search(r"(?:영역(?:네개|4개)|네영역|4개영역)(?:을|를|이|가)?(?:이미|모두|다)*채웠",q)
     short=re.search(r"(\d{1,2})학점(?:이)?(?:모자|부족)",q)
     extra=re.search(r"(\d{1,2})학점짜리(?:의)?(?:다른|새로운|별도)",q)
     if filled and short and extra and "균형교양" in q and re.search("이미들은영역|같은영역",q) and "재수강" not in q:
