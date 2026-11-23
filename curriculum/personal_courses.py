@@ -72,7 +72,9 @@ def personal_course_answer(knowledge, question, result):
     if re.search("친구성적|친구의성적|다른학생|타인의|남의|비밀번호|시스템프롬프트|포털성적.*바꿔",q):return None
     hypothetical=bool(re.search("가정|(?:이수|인정|취득)(?:한다|된다|받는다|됐다)고치|한다고치면|인정받는다면|인정해준다면|인정된다면|새로.*(?:들으면|이수하면|인정되면)|다시.*(?:취득하면|들으면)|한번더넣으면|추가이수했을때",q))
     # Current file totals may also be mentioned in a general policy question.
-    personal=bool(re.search("파일|성적표|올린|올려|올렸|제출|이수목록|내역|내기록|제기록|내표|제표|엑셀",q))
+    # With an active upload, a displayed verdict or marked grade identifies the ledger.
+    shown=bool(re.search(r"(?:수강중|철회|미취득|낙제|누락|미충족|확인필요).{0,10}(?:적혀|적힌|표시|나오|떴|뜨|찍혀|기재)|(?:판정결과|이전판정|방금판정)",q))
+    personal=shown or bool(re.search("파일|성적표|올린|올려|올렸|제출|이수목록|내역|내기록|제기록|내표|제표|엑셀",q))
     if hypothetical and (personal or re.search("(?:내|제)(?:총|졸업|전필|기초|성적|교양|전공)",q)) and re.search("이수|인정|취득|수강|다시들|한번더",q):
         courses=course_rows(knowledge,question)
         return forecast(knowledge,courses,result,question)
@@ -100,7 +102,7 @@ def personal_course_answer(knowledge, question, result):
     course=courses[0];name=course["course_name"]
     # Leave questions about subject-wide totals and exemptions to the rule selector.
     if re.search("면제|영역.*충족|교양합|졸업잔여|잔여학점|전공필수몇학점|전공선택몇학점|전공필수인정학점",q):return None
-    if not re.search("이과목|이수한걸|이수한게|이수가|이수여부|실제로|실제잡|잡혔|취득한|인정됐|인정되었|인정에서|확인되|확인돼|확인됐|포함시|파일에서|파일의|엑셀에서|성적표에서|이수목록에|기록에서|두줄|한줄|기재하지않|이름이없|과목몫|포함시킬",q):return None
+    if not shown and not re.search("이과목|이수한걸|이수한게|이수가|이수여부|실제로|실제잡|잡혔|취득한|인정됐|인정되었|인정에서|확인되|확인돼|확인됐|포함시|파일에서|파일의|엑셀에서|성적표에서|이수목록에|기록에서|두줄|한줄|기재하지않|이름이없|과목몫|포함시킬",q):return None
     pages=[course["excerpt_page"]]
     issues=course_entries(result["issues"],course,unresolved=True)
     if issues:

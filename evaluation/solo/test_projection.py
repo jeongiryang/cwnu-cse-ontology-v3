@@ -75,3 +75,10 @@ class ProjectionTests(unittest.TestCase):
               dict(course_name="둘째 수업",theory_hours=0,practical_hours=2,offering_terms=["2","하계"])]
         self.assertTrue(workload(rows,"실기시간이적은쪽").body.startswith("첫 수업."))
         self.assertIn("공통 편성 학기가 없습니다",timetable(rows,"같이들을수있는정규학기").body)
+
+    def test_implicit_reference_only_uses_an_active_ledger(self):
+        question="데이타베이스개론이 수강중으로 표시됐어요. 현재 졸업 계산에서 제외되었나요?"
+        self.assertIsNone(personal_course_answer(self.k,question,None))
+        text=personal_course_answer(self.k,question,self.ledger("XLS-24"))[0]
+        self.assertIn("0학점",text)
+        self.assertIn("제외",text)

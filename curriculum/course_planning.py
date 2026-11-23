@@ -136,7 +136,7 @@ def timetable(rows,q):
         text="공통 편성은 "+", ".join(x+"학기" if x in ('1','2') else x for x in sorted(both))+"입니다." if both else "공통 편성 학기가 없습니다."
         return planned(text+" "+desc,rows,'offering_terms')
     term=target_term(q)
-    if term and re.search("복학|복귀|맞을|그때|수강할수|들을수|신청할|함께만족|편성상|편성표|그학기|먼저|겹치|장바구니",q):
+    if term and re.search("복학|복귀|맞을|그때|수강할수|들을수|신청할|함께만족|편성상|편성표|편성인|편성된|골라|선택|그학기|먼저|겹치|장바구니",q):
         fits=[r for r,t in zip(rows,terms) if term in t]
         if re.search("안잡|없는과목|편성되지않|제외|빼려",q):fits=[r for r in rows if r not in fits]
         return selection(rows,fits,desc,'offering_terms')
@@ -253,23 +253,27 @@ def credit_plan(rows, question,q):
         return planned((f"가능한 조합은 {' / '.join(groups)}입니다." if groups else "이 후보에는 목표 학점에 맞는 조합이 없습니다.")+" "+desc,rows,'credits')
     if re.search("유일하게다른|혼자만다른",q):
         return selection(rows,[r for r in rows if val.count(r['credits'])==1],desc,'credits')
-    if re.search("빼고|취소|대신|바[꾸꿔꿀]|교체|지우고|갈아",q) and re.search("늘|줄|변동|차이|감소|증가",q) and len(rows)==2:
+    if re.search("빼고|취소|대신|바[꾸꿔꿀]|교체|지우고|갈아",q) and re.search("늘|줄|변동|차이|감소|증가|달라|변하",q) and len(rows)==2:
         if re.search("남길|남겨|유지할",q) and re.search("빼고|취소",q):
             return planned(f"{rows[0]['course_name']}을 빼면 {val[0]}학점 줄어듭니다. "+desc,rows,'credits')
         return planned(change(val[0],val[1],"학점")+" "+desc,rows,'credits')
     if re.search("적은학점|더적은학점|학점이(?:가장|더)적|최저학점",q):
         return selection(rows,[r for r in rows if r['credits']==min(val)],f"가장 큰 후보와의 차이는 {max(val)-min(val)}학점입니다. "+desc,'credits')
-    if amounts and re.search("목표.*몇학점.*더|다른과목으로몇학점",q):
+    if amounts and re.search("목표.*몇학점.*(?:더|비나|남|모자|부족)|다른과목으로몇학점",q):
         return planned(f"두 과목 합계 {sum(val)}학점이므로 목표 {amounts[0]}학점까지 {max(0,amounts[0]-sum(val))}학점 남습니다.",rows,'credits')
     return None
 
 
 def plan_courses(knowledge,question):
     q=canonical(question)
-    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성|실습|몇주|주수",q):return None
+    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성|실습|몇주|주수|어느걸|어느쪽|중.{0,8}(?:고르|골라|넣|택)",q):return None
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
     rows=ordered(course_rows(knowledge,question),question)
+    if len(rows)==1 and re.search("이론",q) and re.search("실기|실습",q) and re.search(r"주(?:당)?\d+시간|주당.*(?:합|몇시간)|시수합|수업시간.*(?:합|몇시간)",q):
+        r=rows[0];t,h=r.get("theory_hours"),r.get("practical_hours")
+        if t is not None and h is not None:
+            return planned(f"{r['course_name']} — {r['credits']}학점이고, 이론 {t}시수와 실기 {h}시수를 더한 주당 수업은 {t+h}시수입니다.",rows,"credits","theory_hours","practical_hours","sum")
     if rows and len(rows)<=3 and all(r.get("practical_weeks") for r in rows) and re.search("주당|몇주|[0-9]주|실습기간|실기칸|실습주수",q) and not re.search("선수|대체|신청자격|선발|인정기준|보험",q):
         detail=" / ".join(f"{r['course_name']} — {r['credits']}학점, 실습 기간 {r['practical_weeks']}주" for r in rows)+"입니다."
         if len(rows)==2:
@@ -291,7 +295,7 @@ def plan_courses(knowledge,question):
     if re.search("학기|봄|가을",remaining):
         result=timetable(rows,remaining)
         if result:return result
-    if "영역" in remaining:
+    if "영역" in remaining or any(r.get("area") and norm(r["area"]) in remaining for r in rows):
         result=area_plan(knowledge,rows,remaining)
         if result:return result
     for key,label in (("competency","핵심역량"),("related_department","관련학과")):
