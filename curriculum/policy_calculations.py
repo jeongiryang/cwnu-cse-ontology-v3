@@ -134,7 +134,7 @@ def policy_math(knowledge, question):
             total=gen+int(more[1])
             text=f"교양 {gen} + {more[1]} = {total}학점입니다. 최소 {general}학점"+("을 충족합니다." if total>=general else f"까지 {general-total}학점 남습니다.")
             if re.search("교양잔여|확대교양",q):return cited(["general_residual"],[track],text)
-            return planned({},[track],"general_total_credits")
+            return planned(dict(합계학점=total,부족학점=max(0,general-total)),[track],"general_total_credits")
     english=bool("면제" in q and re.search("영어|토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q))
     exams=re.search("토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q)
     credited=re.search("학점(?:을|이)?(?:자동|넣|부여|인정)|학점.{0,12}자동(?:인정|부여|산입)|자동.{0,5}학점|자동적립|학점을주는",q)

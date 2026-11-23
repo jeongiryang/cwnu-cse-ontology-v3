@@ -243,7 +243,7 @@ def credit_plan(rows, question,q):
         current,limit=amounts[:2]
         if re.search("넘기|초과|넘어",q):
             total=current+val[0]
-            return planned(dict(기존학점=current,총학점=total,한도=limit,초과학점=max(0,total-limit)),rows,'credits')
+            return planned(dict(추가과목=rows[0]["course_name"],기존학점=current,총학점=total,한도=limit,초과학점=max(0,total-limit)),rows[:1],'credits')
         if re.search("맞게|정확|한과목|부족분",q):
             return selection(rows,[r for r in rows if current+r['credits']==limit],f"목표까지 {limit-current}학점 남았습니다. "+desc,'credits')
     if amounts and re.search("부족분이0|한과목만.*채우|한과목만끝내",q):

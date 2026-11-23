@@ -47,7 +47,7 @@ def historical_cells(rules, question, q, interval):
                     if not minimum:
                         return None
                     parts.append(f"괄호의 {minimum}학점은 최소전공인정학점")
-                return table_answer({}, [row], cols)
+                return table_answer(dict(적용시작연도=int(start),적용종료연도=int(end),이수학점={k:values[k] for k in cols},최소전공인정=minimum or None), [row], cols)
     return None
 
 

@@ -108,7 +108,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
                 packet=academic_payload(knowledge,rows,fields,facts,claims)
             trace.update(routes=[route],evidence=evidence,fields=fields)
             timings.update(cypher_ms=0,db_ms=span(evidence_start))
-            yield "sources",{"pages":pages}
+            yield "sources",{"pages":pages,"interview_refs":trace.get("interview_refs",[])}
             stage="한국어 답변"
             async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
                 yield event
