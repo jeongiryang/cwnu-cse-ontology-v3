@@ -76,6 +76,7 @@ def main():
     qs,rows=loadrun(a.tag,a.bank)
     fp=OUT/"semantic.json";manual=read(fp) if fp.exists() else {}
     from .structured_review import review
+    from evaluation.solo.review import check as source_calculation
     from .conclusions import reply, equivalents
     forms={}
     for sibling in OUT.glob('*-judgments.json'):
@@ -95,7 +96,7 @@ def main():
         r=rows[q["id"]];sig=hashlib.sha256(r.get("text","").encode()).hexdigest()
         m=decision(q,r) if r.get('outcome')!='done' or not r.get('wire_matches_ui') or r.get('audit',{}).get('differences') else None
         m=m or manual.get(q['id'],{}).get(sig) or forms.get((q['id'],equivalents(r.get('text','')))) or old_marks.get(q['id'])
-        if not m and a.bank not in ('legacy630','common40'):m=decision(q,r) or reply(q,r) or review(q,r)
+        if not m and a.bank not in ('legacy630','common40'):m=source_calculation(q,r) or decision(q,r) or reply(q,r) or review(q,r)
         if not m:
             pending.append(dict(id=q["id"],hash=sig,question=q["question"],gold=q["gold"],text=r.get("text",""),
                                 operation=q["operation"],answer=q.get("answer",{}),route=(r.get("terminal") or {}).get("trace",{}).get("routes",[])))

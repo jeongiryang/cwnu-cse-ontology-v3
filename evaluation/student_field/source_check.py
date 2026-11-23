@@ -23,6 +23,10 @@ def main(bank):
     for q in read(HERE/(bank+".json")):
         for ref in q["source_ids"]:
             r=nodes[ref];page=r['excerpt_page'];data=[]
+            if re.fullmatch(r"pdf19:curriculum:2026:page:\d{2}",ref):
+                if page not in tables:raise ValueError(f"Missing PDF page {page}")
+                checked["page_reference"]+=1
+                continue
             if r['kind']=='CourseOffering':
                 major=page in (17,18)
                 lookup=({"course_code":3,"credits":6,"theory_hours":7,"practical_hours":8,"competency":9,"category":2,"offering_terms":1}

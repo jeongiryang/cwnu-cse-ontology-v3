@@ -1,0 +1,17 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "solo-independent500",
+  "checks": {
+    "course_code": 699,
+    "credits": 333,
+    "practical_hours": 111,
+    "theory_hours": 37,
+    "area": 74,
+    "offering_terms": 74,
+    "english_name": 37,
+    "page_reference": 20,
+    "category": 37
+  },
+  "total": 1422,
+  "differences": []
+}
