@@ -34,14 +34,14 @@ activate() {
     mv -Tf "$base/current.next" "$base/current"
 }
 activate "$stage"
-if ! systemctl --user restart cwnu-demo-web.service || ! "$venv/bin/python" ops/demo/check.py http://127.0.0.1:19929 "$sha"; then
+if ! bash ops/demo/install-units.sh || ! systemctl --user restart cwnu-demo-web.service || ! "$venv/bin/python" ops/demo/check.py http://127.0.0.1:19929 "$sha"; then
     if [[ -d "$old" && "$old" != "$base/current" ]]; then
         activate "$old"
+        if [[ -f "$old/ops/demo/install-units.sh" ]]; then bash "$old/ops/demo/install-units.sh"; fi
         systemctl --user restart cwnu-demo-web.service
     fi
     exit 1
 fi
-bash ops/demo/install-units.sh
 if [[ -d "$old" && "$old" != "$base/current" ]]; then
     ln -sfn "$old" "$base/previous"
 fi

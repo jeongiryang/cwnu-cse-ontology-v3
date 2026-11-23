@@ -55,7 +55,43 @@ def clean_actual(a):
     return {k:v for k,v in a.items() if k!='audit_id'} if isinstance(a,dict) else a
 
 
+def public_demo_evidence(file):
+    def record(identifier, question, answer, **details):
+        content = answer if isinstance(answer, str) else json.dumps(answer, ensure_ascii=False, sort_keys=True)
+        return dict(id=identifier, input=question, answer=answer, system="우리", purpose="공개 시연 검증",
+                    raw_answer_sha256=digest(content.encode()), **details)
+    def ms(value):
+        return round(value * 1000, 1) if value is not None else None
+    source = [(1, read(file))] if file.suffix == ".json" else lines(file)
+    for line, row in source:
+        product = row.get("build")
+        if "same_tab" in row or "prior_build" in row:
+            yield line, record(file.stem+"-followup", row["question"], row["answer"], product=product,
+                               workbook=row["file"], outcome="done")
+            continue
+        ident = row["id"]
+        if "canonical" in row or row.get("group") == "원본 성적표":
+            status = row.get("actual", row.get("answer"))
+            result = dict(status=status, rules=row.get("rules"), issues=row.get("issues"))
+            yield line, record(ident, row.get("scenario") or row["title"], result,
+                               workbook=ident + ".xlsx", product=product, expected=row["expected"],
+                               outcome="file_result", http_status=row.get("http"),
+                               complete_ms=ms(row.get("elapsed_s", row.get("done_s"))))
+            if followup := row.get("followup"):
+                yield line, record(ident + "-followup", followup["question"], followup["answer"],
+                                   workbook=ident + ".xlsx", product=product, first_ms=ms(followup["first_s"]),
+                                   complete_ms=ms(followup["done_s"]), outcome="done" if followup["done"] else "incomplete")
+        else:
+            yield line, record(ident, row["question"], row["answer"], product=product,
+                               expected=row.get("reference", row.get("gold")), pages=row.get("source_pages", row.get("pages")),
+                               first_ms=ms(row.get("first_s")), complete_ms=ms(row.get("done_s")),
+                               outcome="done" if row.get("done", True) else "incomplete", error=row.get("error"))
+
+
 def evidence(file, byid, byhash):
+    if file.parent == REPORTS / "public-demo":
+        yield from public_demo_evidence(file)
+        return
     header={};run={};pending={};catalog={}
     meta=file.with_name(file.stem+'-run.json')
     if meta.exists():run=read(meta)
@@ -140,6 +176,10 @@ def build():
 def _build():
     ids,hashes=banks();HISTORY.mkdir(exist_ok=True)
     files=[*sorted(REPORTS.rglob('*.jsonl')),REPORTS/'rc12-historical-professor.json']
+    for capture in ("restart-check.json", "deploy-check.json"):
+        recovery = REPORTS / "public-demo" / capture
+        if recovery.exists():
+            files.append(recovery)
     index=[];counts=Counter();missing=[]
     for file in files:
         if HISTORY in file.parents:continue

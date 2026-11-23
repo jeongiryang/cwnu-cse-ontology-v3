@@ -5,7 +5,7 @@ Wants=cwnu-demo-graph.service cwnu-demo-model@writer.service cwnu-demo-model@pla
 After=cwnu-demo-web.socket cwnu-demo-graph.service
 [Service]
 Type=simple
-ExecStart=/bin/bash %h/projects/cwnu-cse-ontology-v3/demo/control/serve.sh --fd 3
+ExecStart=/bin/bash %h/projects/cwnu-cse-ontology-v3/demo/current/ops/demo/serve.sh --fd 3
 Restart=always
 RestartSec=3
 UMask=0077
