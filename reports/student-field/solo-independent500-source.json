@@ -3,7 +3,8 @@
   "bank": "solo-independent500",
   "checks": {
     "course_code": 699,
-    "credits": 333,
+    "course_name": 699,
+    "credits": 699,
     "practical_hours": 111,
     "theory_hours": 37,
     "area": 74,
@@ -12,6 +13,6 @@
     "page_reference": 20,
     "category": 37
   },
-  "total": 1422,
+  "total": 2487,
   "differences": []
 }

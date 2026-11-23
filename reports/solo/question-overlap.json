@@ -1,0 +1,4507 @@
+{
+  "previous_unique": 2249,
+  "current_unique": 500,
+  "normalized_duplicates": 0,
+  "nearest_pairs": [
+    {
+      "id": "SO-X-079",
+      "nearest": "I4-285",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 디지털시대의글로벌리더십Ⅱ-AdventureDesign 옆에 균형교양, 2학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "『디지털시대의글로벌리더십Ⅰ-AdventureDesign』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.3333
+    },
+    {
+      "id": "SO-X-247",
+      "nearest": "D06-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 인공지능과TED강의로배우는글로벌커뮤니케이션와 중국의어제와오늘 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "인공지능과TED강의로배우는글로벌커뮤니케이션 코드머엿죠",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.3043
+    },
+    {
+      "id": "SO-X-226",
+      "nearest": "I4-285",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 인체와질병와 디지털시대의글로벌리더십Ⅱ-AdventureDesign 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『디지털시대의글로벌리더십Ⅰ-AdventureDesign』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2874
+    },
+    {
+      "id": "SO-X-133",
+      "nearest": "I4-285",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 디지털시대의글로벌리더십Ⅱ-AdventureDesign하고 지역문화기획뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『디지털시대의글로벌리더십Ⅰ-AdventureDesign』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2874
+    },
+    {
+      "id": "SO-X-139",
+      "nearest": "I4-285",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 한국어듣기와읽기Ⅰ하고 디지털시대의글로벌리더십Ⅱ-AdventureDesign뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『디지털시대의글로벌리더십Ⅰ-AdventureDesign』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2747
+    },
+    {
+      "id": "SO-X-066",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "인공지능시대의파이썬프로그래밍 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2615
+    },
+    {
+      "id": "SO-X-343",
+      "nearest": "I4-356",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "SF영화로배우는철학과미래사회:새로운삶의양식 수업의 수강 대기번호를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "신청서에 SF영화로배우는철학과미래사회:새로운삶의양식 · 과학기술글쓰기 담았어. 전부 마치면 총 몇 학점?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2597
+    },
+    {
+      "id": "SO-X-148",
+      "nearest": "I4-356",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 한국어글쓰기1(중급)하고 SF영화로배우는철학과미래사회:새로운삶의양식뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "신청서에 SF영화로배우는철학과미래사회:새로운삶의양식 · 과학기술글쓰기 담았어. 전부 마치면 총 몇 학점?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.25
+    },
+    {
+      "id": "SO-X-055",
+      "nearest": "D03-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "디지털협력기반문제중심학습(DC-PBL) 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "디지털협력기반문제중심학습(DC-PBL)은 어느 핵심역량으로 찍혀 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2424
+    },
+    {
+      "id": "SO-X-057",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "인간과교육 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2414
+    },
+    {
+      "id": "SO-X-054",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "결혼과가족 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2414
+    },
+    {
+      "id": "SO-X-049",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "관계의심리학 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2373
+    },
+    {
+      "id": "SO-X-073",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "운동과웰니스 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2373
+    },
+    {
+      "id": "SO-X-043",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "경제학의이해 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2373
+    },
+    {
+      "id": "SO-X-051",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "현대경영의이해 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2333
+    },
+    {
+      "id": "SO-X-064",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "통계학및연습2 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2333
+    },
+    {
+      "id": "SO-X-045",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "과학기술글쓰기 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2333
+    },
+    {
+      "id": "SO-X-058",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "현대생활과세금 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2333
+    },
+    {
+      "id": "SO-X-072",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "중국의어제와오늘 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2295
+    },
+    {
+      "id": "SO-X-039",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "산학캡스톤디자인2 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2258
+    },
+    {
+      "id": "SO-X-042",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "가족으로의특별한여행 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2222
+    },
+    {
+      "id": "SO-X-070",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "현대한국의삶과가치Ⅱ 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2188
+    },
+    {
+      "id": "SO-X-231",
+      "nearest": "S5-376",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 디지털휴머니즘와 영상을통해본동아시아문명과철학 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "인문예술 한 영역만 아직 안 들었어요. 『영상을통해본동아시아문명과철학』, 『배드민턴』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2184
+    },
+    {
+      "id": "SO-X-046",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "GAST공학전공탐색Ⅱ 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2154
+    },
+    {
+      "id": "SO-X-239",
+      "nearest": "I4-255",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 디지털협력기반문제중심학습(DC-PBL)와 영상을통해본동아시아문명과철학 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "관련학과가 어디예요? 『디지털협력기반문제중심학습(DC-PBL)』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2152
+    },
+    {
+      "id": "SO-X-312",
+      "nearest": "I4-341",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 GAST이학전공탐색Ⅱ의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『GAST이학전공탐색Ⅱ』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2143
+    },
+    {
+      "id": "SO-X-067",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "인공지능의진화와인간의미래 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2121
+    },
+    {
+      "id": "SO-X-052",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "미디어중독과디지털리터러시 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2121
+    },
+    {
+      "id": "SO-X-040",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "언어,매체그리고커뮤니케이션 신청 메모에 3학점, 이론 3시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2121
+    },
+    {
+      "id": "SO-X-278",
+      "nearest": "S5-400",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 창업아이디어발굴 한 과목을 빼고 창업디자인 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『웨이트트레이닝』을 빼고 『창업아이디어발굴』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2113
+    },
+    {
+      "id": "SO-X-200",
+      "nearest": "I4-356",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "GAST공학전공탐색Ⅰ하고 SF영화로배우는철학과미래사회:새로운삶의양식를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "신청서에 SF영화로배우는철학과미래사회:새로운삶의양식 · 과학기술글쓰기 담았어. 전부 마치면 총 몇 학점?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2105
+    },
+    {
+      "id": "SO-X-394",
+      "nearest": "D03-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 디지털협력기반문제중심학습(DC-PBL) 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "디지털협력기반문제중심학습(DC-PBL)은 어느 핵심역량으로 찍혀 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2105
+    },
+    {
+      "id": "SO-X-191",
+      "nearest": "S5-274",
+      "source": "evaluation/student_field/first500.json",
+      "question": "미술의이해및감상하고 창의적공학설계(어드벤처디자인)를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『현대경영의이해』, 『창의적공학설계(어드벤처디자인)』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2105
+    },
+    {
+      "id": "SO-X-303",
+      "nearest": "BL-12",
+      "source": "evaluation/distillation/blind.json",
+      "question": "학교 밖에 낼 서류라서 한국어말하기1(중급)의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "한국어말하기1(중급) 옆에 편성 학기랑 학수번호를 써야 해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2034
+    },
+    {
+      "id": "SO-X-273",
+      "nearest": "S5-394",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 자기주도융합탐구 한 과목을 빼고 빅데이터 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『자기주도융합탐구』를 빼고 『컴퓨터비전』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2029
+    },
+    {
+      "id": "SO-I-030",
+      "nearest": "D60-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "2006학년도 과정에서 2012년 2월 이후에 졸업하는 경우, 오래 다녔다고 무조건 2026 과정인가요?",
+      "previous": "2002~2007 교육과정에서 2012년 2월 이후 졸업대상자에게 적용하는 교육과정은 몇 학년도인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2
+    },
+    {
+      "id": "SO-X-243",
+      "nearest": "FIELD-T-004",
+      "source": "evaluation/student_field/teacher-questions.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 씨네프로머시:영화로배우는글로벌공공외교와 디지털시대의e-헬스리터러시 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "수강계획에 쓸 건데 씨네프로머시:영화로배우는글로벌공공외교의 이수구분 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2
+    },
+    {
+      "id": "SO-X-005",
+      "nearest": "D13-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 교류분석:AI시대내마음의열쇠찾기로 확정했어요. 수강신청 메모에 쓴 GEA8675가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "교류분석:AI시대내마음의열쇠찾기 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2
+    },
+    {
+      "id": "SO-X-403",
+      "nearest": "I4-268",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 인공지능시대의파이썬프로그래밍 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "『인공지능시대의파이썬프로그래밍』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.2
+    },
+    {
+      "id": "SO-X-338",
+      "nearest": "R3-04",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "포스트모던시대청년의삶과미래설계 수업의 이번 학기 강의실 호수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "포스트모던시대청년의삶과미래설계 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1972
+    },
+    {
+      "id": "SO-X-212",
+      "nearest": "I4-357",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "프로그래밍언어론하고 교류분석:AI시대내마음의열쇠찾기를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『교류분석:AI시대내마음의열쇠찾기』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1923
+    },
+    {
+      "id": "SO-X-262",
+      "nearest": "D04-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "장바구니에서 디자인과디지털기술그리고미래상상 한 과목을 빼고 컴퓨터시스템입문 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "디자인과디지털기술그리고미래상상 학점은 몇 점이고 이론이랑 실기는 얼마나 돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1918
+    },
+    {
+      "id": "SO-X-259",
+      "nearest": "D13-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 교류분석:AI시대내마음의열쇠찾기와 융복합시대의미학,예술과사상 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "교류분석:AI시대내마음의열쇠찾기 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1918
+    },
+    {
+      "id": "SO-X-107",
+      "nearest": "I4-351",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 사회적경제와기술창업의이해 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "『사회적경제와기술창업의이해』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1884
+    },
+    {
+      "id": "SO-X-244",
+      "nearest": "N4-037",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 아시아공동체와문화다양성의이해와 뉴스포츠 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "아시아공동체와문화다양성의이해 · 현장실습4, 이 과목들 학점 더하면 몇 점이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1884
+    },
+    {
+      "id": "SO-X-364",
+      "nearest": "R3-08",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "사회적경제와기술창업의이해 수업의 수강 대기번호를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "사회적경제와기술창업의이해 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1875
+    },
+    {
+      "id": "SO-X-241",
+      "nearest": "R3-15",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 현대사회와회계와 인간지능과인공지능 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "시간표에 인간지능과인공지능와 현대사회와커뮤니케이션를 담았어. 두 과목 합계가 어떻게 돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1842
+    },
+    {
+      "id": "SO-X-264",
+      "nearest": "S5-400",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 웨이트트레이닝 한 과목을 빼고 고전문학에서찾은사랑 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『웨이트트레이닝』을 빼고 『창업아이디어발굴』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1842
+    },
+    {
+      "id": "SO-I-038",
+      "nearest": "S45-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "계열통합글쓰기 외국인반을 보고 한국 학생인 저도 같은 반으로 신청하려 했는데 이 반의 지정 대상이 누구예요?",
+      "previous": "계열통합글쓰기 외국인반 대상누구에여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1837
+    },
+    {
+      "id": "SO-X-277",
+      "nearest": "I4-052",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 디지털4.0시대의글로벌사이버이슈 한 과목을 빼고 패션과테크놀로지 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "학수번호를 잊었어요. 『디지털4.0시대의글로벌사이버이슈』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1818
+    },
+    {
+      "id": "SO-X-103",
+      "nearest": "I4-157",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 자연공학계열을위한인공지능입문 옆에 기초교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "학수번호를 잊었어요. 『자연공학계열을위한인공지능입문』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1818
+    },
+    {
+      "id": "SO-X-294",
+      "nearest": "I4-337",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 NH와함께하는협동조합론 한 과목을 빼고 데이터과학과인공지능입문코딩 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "『데이터과학과인공지능입문코딩』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1806
+    },
+    {
+      "id": "SO-X-154",
+      "nearest": "F6-03",
+      "source": "evaluation/distillation/final6.json",
+      "question": "모바일프로그래밍와 글로벌리더십과문화이해Ⅱ는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "글로벌리더십과문화이해Ⅱ은 이론만 있는 수업이야? 이론이랑 실기 시간을 각각 알려줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1806
+    },
+    {
+      "id": "SO-X-050",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "통계적사고 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1803
+    },
+    {
+      "id": "SO-X-190",
+      "nearest": "S5-163",
+      "source": "evaluation/student_field/first500.json",
+      "question": "디지털시대의e-헬스리터러시하고 대학미적분학1를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『디지털시대의e-헬스리터러시』, 『통합창원시도시인문학의이해』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.18
+    },
+    {
+      "id": "SO-X-337",
+      "nearest": "D36-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "GAST이학전공탐색Ⅱ 수업의 이번 학기 담당 교수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "GAST이학전공탐색Ⅰ의 학수번호가 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1786
+    },
+    {
+      "id": "SO-X-362",
+      "nearest": "I4-188",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "우주항공현장실무융합세미나 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "관련학과가 어디예요? 『우주항공현장실무융합세미나』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1774
+    },
+    {
+      "id": "SO-X-013",
+      "nearest": "I4-157",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 자연공학계열을위한인공지능입문로 확정했어요. 수강신청 메모에 쓴 GEA8812가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "학수번호를 잊었어요. 『자연공학계열을위한인공지능입문』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1772
+    },
+    {
+      "id": "SO-X-290",
+      "nearest": "S5-400",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 창업아이디어발굴 한 과목을 빼고 고급자료구조 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『웨이트트레이닝』을 빼고 『창업아이디어발굴』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1757
+    },
+    {
+      "id": "SO-X-131",
+      "nearest": "I4-268",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 너와나의인권하고 인공지능시대의파이썬프로그래밍뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『인공지능시대의파이썬프로그래밍』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1757
+    },
+    {
+      "id": "SO-X-208",
+      "nearest": "N4-032",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "인간관계와의사소통하고 공학계열전공탐색Ⅱ를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "수강 후보 두 개예요. 인간관계와의사소통와 공학계열전공탐색Ⅰ, 각각의 이론 시수이 뭔가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.175
+    },
+    {
+      "id": "SO-X-065",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "민주시민과헌법 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1746
+    },
+    {
+      "id": "SO-X-053",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "국제관계의이해 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1746
+    },
+    {
+      "id": "SO-X-074",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "사회학에의초대 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1746
+    },
+    {
+      "id": "SO-X-295",
+      "nearest": "I4-328",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 물리학2 한 과목을 빼고 영상을통해본동아시아문명과철학 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "영상을통해본동아시아문명과철학 · 유럽문학기행 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1733
+    },
+    {
+      "id": "SO-X-238",
+      "nearest": "I4-471",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 소프트웨어기초코딩와 융복합시대의미학,예술과사상 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "학수번호를 잊었어요. 『융복합시대의미학,예술과사상』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1733
+    },
+    {
+      "id": "SO-X-171",
+      "nearest": "I4-328",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "한지조형예술와 영상을통해본동아시아문명과철학는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "영상을통해본동아시아문명과철학 · 유럽문학기행 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1733
+    },
+    {
+      "id": "SO-X-130",
+      "nearest": "R3-04",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 한국어글쓰기2(중급)하고 포스트모던시대청년의삶과미래설계뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "포스트모던시대청년의삶과미래설계 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1728
+    },
+    {
+      "id": "SO-X-225",
+      "nearest": "S5-345",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 한지조형예술와 생성형AI기초 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "디지털커뮤니케이션 한 영역만 아직 안 들었어요. 『생성형AI기초』, 『데이터과학과인공지능입문코딩』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.172
+    },
+    {
+      "id": "SO-X-368",
+      "nearest": "N4-021",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "언어,매체그리고커뮤니케이션 수업의 수업에 필요한 교재 가격를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "『언어,매체그리고커뮤니케이션』의 학수번호와 이론 시수가 필요해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1719
+    },
+    {
+      "id": "SO-X-068",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "컴퓨터활용디자인 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1719
+    },
+    {
+      "id": "SO-I-013",
+      "nearest": "X20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 보내드린 이수목록에서 컴퓨터구조로 인정된 학점이 몇 개인지만 알려주세요.",
+      "previous": "제 일부 이수목록에서 컴퓨터구조와 운영체제의 인정학점 합계는 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1698
+    },
+    {
+      "id": "SO-X-047",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "한국SF문학의이해 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1692
+    },
+    {
+      "id": "SO-X-056",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "한국어말하기2(중급) 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1692
+    },
+    {
+      "id": "SO-X-252",
+      "nearest": "S5-345",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 미술의이해및감상와 생성형AI기초 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "디지털커뮤니케이션 한 영역만 아직 안 들었어요. 『생성형AI기초』, 『데이터과학과인공지능입문코딩』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1684
+    },
+    {
+      "id": "SO-X-193",
+      "nearest": "S5-358",
+      "source": "evaluation/student_field/first500.json",
+      "question": "아시아공동체와문화다양성의이해하고 여행으로배우는프랑스를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "휴학 전에 2학기만 학교에 다녀요. 『아시아공동체와문화다양성의이해』, 『심화글쓰기』 중 편성표상 그때 들을 수 있는 쪽은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1684
+    },
+    {
+      "id": "SO-X-304",
+      "nearest": "I4-476",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 메이커문화와창업의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『메이커문화와창업』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1667
+    },
+    {
+      "id": "SO-X-062",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "영상을통해본일본문화 신청 메모에 3학점, 이론 3시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1667
+    },
+    {
+      "id": "SO-X-267",
+      "nearest": "S5-400",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 컴파일러 한 과목을 빼고 웨이트트레이닝 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『웨이트트레이닝』을 빼고 『창업아이디어발굴』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1667
+    },
+    {
+      "id": "SO-X-396",
+      "nearest": "I4-328",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 영상을통해본동아시아문명과철학 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "영상을통해본동아시아문명과철학 · 유럽문학기행 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1667
+    },
+    {
+      "id": "SO-X-324",
+      "nearest": "I4-181",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 현대사회와마음건강의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "학수번호를 잊었어요. 『현대사회와마음건강』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1667
+    },
+    {
+      "id": "SO-X-235",
+      "nearest": "S5-250",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. 디지털시대의e-헬스리터러시와 대학미적분학1 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "자연·과학·기술의이해 한 영역만 아직 안 들었어요. 『물리학1』, 『대학미적분학2』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1648
+    },
+    {
+      "id": "SO-X-209",
+      "nearest": "I4-157",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "공학계열전공탐색Ⅱ하고 인문사회계열을위한인공지능입문를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "학수번호를 잊었어요. 『자연공학계열을위한인공지능입문』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1647
+    },
+    {
+      "id": "SO-X-232",
+      "nearest": "S5-250",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. AI+디지털리터러시와 물리학2 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "자연·과학·기술의이해 한 영역만 아직 안 들었어요. 『물리학1』, 『대학미적분학2』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1647
+    },
+    {
+      "id": "SO-X-307",
+      "nearest": "I4-340",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 지구촌시대의성공과행복의철학의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "수강 후보가 케이팝댄스 · 지구촌시대의성공과행복의철학예요. 전부 이수한 학점 합계를 구해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1646
+    },
+    {
+      "id": "SO-X-269",
+      "nearest": "S5-400",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 영양과건강 한 과목을 빼고 웨이트트레이닝 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『웨이트트레이닝』을 빼고 『창업아이디어발굴』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1644
+    },
+    {
+      "id": "SO-X-263",
+      "nearest": "S5-298",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 전공오딧세이 한 과목을 빼고 이산수학 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『전공오딧세이』를 빼고 『국제관계와문화융합실습』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1644
+    },
+    {
+      "id": "SO-X-268",
+      "nearest": "I4-427",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 계열통합글쓰기(외국인) 한 과목을 빼고 현대사회와인간 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "『계열통합글쓰기(외국인)』의 학수번호와 이론 시수가 필요해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1639
+    },
+    {
+      "id": "SO-X-316",
+      "nearest": "I4-073",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 산학캡스톤디자인1의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『산학캡스톤디자인2』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1618
+    },
+    {
+      "id": "SO-X-150",
+      "nearest": "D01-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "인공지능데이터활용기초와 기업가정신는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "인공지능데이터활용기초 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1607
+    },
+    {
+      "id": "SO-X-106",
+      "nearest": "I4-471",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 융복합시대의미학,예술과사상 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "학수번호를 잊었어요. 『융복합시대의미학,예술과사상』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.16
+    },
+    {
+      "id": "SO-X-012",
+      "nearest": "R3-08",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "과목명은 사회적경제와기술창업의이해로 확정했어요. 수강신청 메모에 쓴 GEA8634가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "사회적경제와기술창업의이해 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.16
+    },
+    {
+      "id": "SO-X-206",
+      "nearest": "I4-309",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "우주항공현장실무융합세미나하고 한반도의평화와통일를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "우주항공현장실무융합세미나하고 미술의이해및감상의 교양영역을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1585
+    },
+    {
+      "id": "SO-X-285",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 우리시대의윤리 한 과목을 빼고 한국어기초말하기와문법Ⅰ 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1579
+    },
+    {
+      "id": "SO-X-255",
+      "nearest": "I4-351",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. 사회적경제와기술창업의이해와 생명의이해 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『사회적경제와기술창업의이해』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1571
+    },
+    {
+      "id": "SO-X-188",
+      "nearest": "I4-188",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "케이팝댄스하고 우주항공현장실무융합세미나를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "관련학과가 어디예요? 『우주항공현장실무융합세미나』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1528
+    },
+    {
+      "id": "SO-I-021",
+      "nearest": "X24-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "수강중인 데이타베이스개론이 끝나서 3학점을 정상 취득했다고 가정하면 이 성적표의 졸업 인정 총학점은요?",
+      "previous": "제 파일에서 수강 중인 데이타베이스개론까지 전공필수를 이수한 것으로 인정되나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1515
+    },
+    {
+      "id": "SO-X-140",
+      "nearest": "I4-328",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 영상을통해본동아시아문명과철학하고 한국영화인문학의이해뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "영상을통해본동아시아문명과철학 · 유럽문학기행 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1512
+    },
+    {
+      "id": "SO-X-342",
+      "nearest": "S73-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "딥러닝과자연어처리 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "딥러닝과자연어처리 수업 시간은 이론과 실기에 각각 얼마나 배정됐나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.15
+    },
+    {
+      "id": "SO-X-201",
+      "nearest": "I4-328",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "자기주도융합탐구하고 영상을통해본동아시아문명과철학를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "영상을통해본동아시아문명과철학 · 유럽문학기행 이 과목들을 이수하면 취득학점 합이 몇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1494
+    },
+    {
+      "id": "SO-I-036",
+      "nearest": "I4-477",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "산학캡스톤디자인1을 지우고 2로 바꿔 담으면 내 바구니의 학점은 몇 학점 늘어나?",
+      "previous": "로드맵상 『산학캡스톤디자인1』 배치는 몇 학년 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1489
+    },
+    {
+      "id": "SO-X-147",
+      "nearest": "S5-158",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 저출산·고령사회와노인장기요양보장론하고 우주항공현장실무융합세미나뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번에 11학점 담았고 스스로 정한 상한은 13학점이에요. 『저출산·고령사회와노인장기요양보장론』까지 신청하면 한도를 몇 학점 넘기게 되나요? 『기초베트남어』도 대안으로 보고 있어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1488
+    },
+    {
+      "id": "SO-I-034",
+      "nearest": "S01-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "26학번 컴공 일반 학생이 교양 45학점을 따면 그중 3학점을 졸업 잔여로 돌려서 살릴 수 있을까요?",
+      "previous": "26학번컴공 교양44인데 초과2점 졸업잔여로 넘어가나여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1481
+    },
+    {
+      "id": "SO-X-129",
+      "nearest": "FIELD-T-039",
+      "source": "evaluation/student_field/teacher-questions.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 대학기초수학하고 한국영화인문학의이해뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "다음 학기에 대학영어Ⅰ하고 한국영화인문학의이해를 모두 마치면 두 과목으로 몇 학점을 채울 수 있어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1481
+    },
+    {
+      "id": "SO-X-288",
+      "nearest": "I4-306",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 컴퓨터활용과학통계학 한 과목을 빼고 인간과교육 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "『컴퓨터활용과학통계학』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1475
+    },
+    {
+      "id": "SO-X-203",
+      "nearest": "I4-238",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "미디어중독과디지털리터러시하고 한국어문법1(초급)를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "관련학과가 어디예요? 『미디어중독과디지털리터러시』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1467
+    },
+    {
+      "id": "SO-X-205",
+      "nearest": "I4-188",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "융합창작스튜디오하고 우주항공현장실무융합세미나를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "관련학과가 어디예요? 『우주항공현장실무융합세미나』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1467
+    },
+    {
+      "id": "SO-X-248",
+      "nearest": "I4-358",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. 현대생활과보험와 인공지능을위한기초수학 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "학수번호를 잊었어요. 『인공지능을위한기초수학』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1467
+    },
+    {
+      "id": "SO-X-274",
+      "nearest": "S5-290",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 GAST공학전공탐색Ⅰ 한 과목을 빼고 기초베트남어 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "두 과목 모두 신청하려던 계획에서 『GAST공학전공탐색Ⅰ』만 빼고 『대학영어Ⅰ』는 남길 거예요. 신청 학점이 원래 계획보다 얼마나 줄어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1461
+    },
+    {
+      "id": "SO-I-012",
+      "nearest": "X24-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "올린 성적표의 데이타베이스개론 줄이 아직 수강중이에요. 지금 시점에 이 과목으로 실제 잡힌 학점만 말해 줘요.",
+      "previous": "내성적표 데이타베이스개론 수강중 전필이수처리댐?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1455
+    },
+    {
+      "id": "SO-X-111",
+      "nearest": "I4-222",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 생활속의재난 옆에 확대교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "생활속의재난하고 대학영어Ⅰ의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1452
+    },
+    {
+      "id": "SO-X-330",
+      "nearest": "BL-12",
+      "source": "evaluation/distillation/blind.json",
+      "question": "학교 밖에 낼 서류라서 한국어말하기2(중급)의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "한국어말하기1(중급) 옆에 편성 학기랑 학수번호를 써야 해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1452
+    },
+    {
+      "id": "SO-X-390",
+      "nearest": "F6-04",
+      "source": "evaluation/distillation/final6.json",
+      "question": "제가 제출한 파일에서 한국어기초말하기와문법Ⅱ 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "시간표 후보가 공학계열전공탐색Ⅰ, 한국어기초말하기와문법Ⅱ 이렇게 두 과목이야. 둘을 마치면 몇 학점을 얻어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1444
+    },
+    {
+      "id": "SO-I-024",
+      "nearest": "S12-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "대학영어Ⅰ을 새로 이수하면 이 파일에서 글로벌의사소통과 총 인정학점이 어떻게 되는지 예상해줘.",
+      "previous": "글로벌의사소통에서 대학영어 I과 II를 모두 이수해야 하나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-251",
+      "nearest": "I4-358",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. 민중으로본한국역사와 인공지능을위한기초수학 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "학수번호를 잊었어요. 『인공지능을위한기초수학』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-158",
+      "nearest": "S5-405",
+      "source": "evaluation/student_field/first500.json",
+      "question": "한국어기초말하기와문법Ⅱ와 컴퓨터프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "둘 다 같은 학점이라 알바 시간을 더 남기고 싶어요. 『소프트웨어설계』, 『한국어기초말하기와문법Ⅱ』 중 이론+실기 시수 합이 더 적은 수업은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-313",
+      "nearest": "N4-028",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "학교 밖에 낼 서류라서 컴퓨터공학기술세미나의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "전공 교과목 편성표에서 『컴퓨터공학기술세미나』의 주 전공능력은 뭘로 분류돼요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-027",
+      "nearest": "S5-346",
+      "source": "evaluation/student_field/first500.json",
+      "question": "과목명은 저출산·고령사회와노인장기요양보장론로 확정했어요. 수강신청 메모에 쓴 GEA7551가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "『저출산·고령사회와노인장기요양보장론』과 『성과사랑의철학』을 신청해 뒀는데 『성과사랑의철학』 대신 『인간관계와의사소통』을 넣으면 한 영역만 남게 되나요? 남는 영역 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-I-022",
+      "nearest": "SO-D-015",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "과학기술글쓰기를 이번에 새로 인정받는다고 가정하면 제 기초교양 부족분하고 총학점이 어떻게 바뀌나요?",
+      "previous": "이 엑셀에서 졸업논문만 새로 이수했다고 가정하면 총 인정학점하고 졸업 판정이 어떻게 바뀌나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-326",
+      "nearest": "IND-10",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "학교 밖에 낼 서류라서 문명과수학의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "문명과수학의 학수번호를 알려줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1429
+    },
+    {
+      "id": "SO-X-141",
+      "nearest": "J5-024",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 공학계열전공탐색Ⅱ하고 국제관계와문화융합실습뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번 목표는 15학점입니다. 『국제관계와문화융합실습』과 『가루야놀자』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1414
+    },
+    {
+      "id": "SO-X-060",
+      "nearest": "I4-248",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "NH와함께하는협동조합론 신청 메모에 2학점, 이론 2시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "『NH와함께하는협동조합론』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1408
+    },
+    {
+      "id": "SO-I-015",
+      "nearest": "TA-10-08",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제 기록에서 졸업논문과 심층상담은 둘 다 확인됐나요? 130학점 줄은 이미 봤어요.",
+      "previous": "[2026학년도 컴퓨터공학과 단일전공] 졸업논문과 심층상담은 0학점이어도 반드시 이수해야 하는가?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1406
+    },
+    {
+      "id": "SO-X-003",
+      "nearest": "S56-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 오픈소스소프트웨어로 확정했어요. 수강신청 메모에 쓴 CDA0156가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "수강신청 검색하려는데 오픈소스소프트웨어 번호 뭐야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1406
+    },
+    {
+      "id": "SO-X-156",
+      "nearest": "S55-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지구과학와 객체지향프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "객체지향프로그래밍 시간표 이론이랑 실기 각각 몇 시간이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1404
+    },
+    {
+      "id": "SO-X-159",
+      "nearest": "S5-275",
+      "source": "evaluation/student_field/first500.json",
+      "question": "전염병의세계사와 국제관계와문화융합실습는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『옷으로보는한국사회와문화』, 『전염병의세계사』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘실용적융복합’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1398
+    },
+    {
+      "id": "SO-X-044",
+      "nearest": "S5-298",
+      "source": "evaluation/student_field/first500.json",
+      "question": "국제관계와문화융합실습 신청 메모에 3학점, 이론 0시수, 실기 7시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "장바구니에서 『전공오딧세이』를 빼고 『국제관계와문화융합실습』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1392
+    },
+    {
+      "id": "SO-X-380",
+      "nearest": "S5-268",
+      "source": "evaluation/student_field/first500.json",
+      "question": "제가 제출한 파일에서 디지털시대의e-헬스리터러시 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "『한국사회의패러다임전환』, 『디지털시대의e-헬스리터러시』를 1년 안에 과목표 순서대로 나눠 듣고 싶어요. 봄에 먼저 신청할 과목이 어느 쪽일까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1386
+    },
+    {
+      "id": "SO-X-025",
+      "nearest": "D01-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 인공지능데이터활용기초로 확정했어요. 수강신청 메모에 쓴 GEA8813가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "인공지능데이터활용기초 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1385
+    },
+    {
+      "id": "SO-X-088",
+      "nearest": "I4-129",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 중국의어제와오늘 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "필라테스하고 중국의어제와오늘의 교양영역을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1385
+    },
+    {
+      "id": "SO-X-223",
+      "nearest": "S5-431",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 철학의문제와이론들와 정치학의이해 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "제가 들은 균형교양이 『통합창원시도시인문학의이해』, 『테니스』, 『철학의문제와이론들』 세 과목뿐이에요. 영역으로 묶어 중복을 빼면 몇 영역을 채운 건가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1383
+    },
+    {
+      "id": "SO-X-099",
+      "nearest": "S5-158",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이수계획서에서 저출산·고령사회와노인장기요양보장론 옆에 균형교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "이번에 11학점 담았고 스스로 정한 상한은 13학점이에요. 『저출산·고령사회와노인장기요양보장론』까지 신청하면 한도를 몇 학점 넘기게 되나요? 『기초베트남어』도 대안으로 보고 있어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1379
+    },
+    {
+      "id": "SO-X-275",
+      "nearest": "D2-03",
+      "source": "evaluation/distillation/holdout.json",
+      "question": "장바구니에서 뉴미디어시대의국어맞춤법 한 과목을 빼고 일반화학실험1 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "뉴미디어시대의국어맞춤법을 영문 이수표에 기재하려고 해. 영문 교과목명만 부탁해.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.137
+    },
+    {
+      "id": "SO-X-167",
+      "nearest": "I4-384",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "오픈소스소프트웨어와 현대한국생활의이해Ⅱ는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『현대한국생활의이해Ⅱ』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1364
+    },
+    {
+      "id": "SO-I-049",
+      "nearest": "S59-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "데이타통신이랑 데이타베이스개론 중에 하나만 전필인 줄 알았는데 두 과목 구분을 각각 써줄래?",
+      "previous": "데이타베이스개론 몇학끼 편성인지좀",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1364
+    },
+    {
+      "id": "SO-X-041",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "융합창작스튜디오 신청 메모에 3학점, 이론 1시수, 실기 3시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1364
+    },
+    {
+      "id": "SO-X-078",
+      "nearest": "I4-069",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 지구화시대의종교 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "지구화시대의종교하고 경제학원론의 교양영역을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1364
+    },
+    {
+      "id": "SO-X-172",
+      "nearest": "S5-245",
+      "source": "evaluation/student_field/first500.json",
+      "question": "인문학글쓰기와 캘리그라피감성융합는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인문학글쓰기』, 『컴파일러』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘의사소통’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1358
+    },
+    {
+      "id": "SO-X-165",
+      "nearest": "S55-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "객체지향프로그래밍와 경제학의이해는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "객체지향프로그래밍 시간표 이론이랑 실기 각각 몇 시간이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1356
+    },
+    {
+      "id": "SO-I-016",
+      "nearest": "NEW-32",
+      "source": "evaluation/structured27/independent.json",
+      "question": "제 성적표에 과학기술글쓰기라는 이름이 없는데 이 과목 몫으로 현재 인정된 학점이 있나요?",
+      "previous": "엑셀에 과학기술글쓰기가 없는데 기초교양 인정학점이랑 전체 교양 인정학점은 각각 얼마야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1356
+    },
+    {
+      "id": "SO-I-025",
+      "nearest": "X20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "일부 이수목록에 이미 있는 컴퓨터구조를 또 들었다고 가정하면 여기에 적힌 합계도 3 더 커져요?",
+      "previous": "제 일부 이수목록에서 컴퓨터구조와 운영체제의 인정학점 합계는 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1356
+    },
+    {
+      "id": "SO-X-256",
+      "nearest": "S5-104",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 경제학원론와 디지털시대의실용글쓰기 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "제가 들은 균형교양이 『힘의전달과이해』, 『디지털시대의실용글쓰기』, 『범죄와인권』 세 과목뿐이에요. 영역으로 묶어 중복을 빼면 몇 영역을 채운 건가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1354
+    },
+    {
+      "id": "SO-I-050",
+      "nearest": "S29-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "심층상담을 1학년이라 신청 못 한다던데 원문에 적힌 신청 가능 학년은요?",
+      "previous": "컴공 1학년2학끼 심층상담 신청가능?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1351
+    },
+    {
+      "id": "SO-X-331",
+      "nearest": "D2-03",
+      "source": "evaluation/distillation/holdout.json",
+      "question": "학교 밖에 낼 서류라서 뉴미디어시대의국어맞춤법의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "뉴미디어시대의국어맞춤법을 영문 이수표에 기재하려고 해. 영문 교과목명만 부탁해.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1351
+    },
+    {
+      "id": "SO-I-006",
+      "nearest": "SO-D-003",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "융합프로젝트Ⅰ이라는 과목명까지 적었어요. 수식없는물리로보는세상이랑 번호가 겹쳐도 이 이름에 GEA8617을 쓰는 건 맞나요?",
+      "previous": "친구한테 융합프로젝트Ⅰ 번호만 받았는데 GEA8617 하나로 딱 구분돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1351
+    },
+    {
+      "id": "SO-X-242",
+      "nearest": "D18-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 젠더이슈로보는사회와 한국사의이해 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "젠더이슈로보는사회 코드머엿죠",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1346
+    },
+    {
+      "id": "SO-I-007",
+      "nearest": "D47-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "산학캡스톤디자인2는 앞에 1 붙은 과목처럼 학점도 0이라고 보면 될까요? 2의 학점만 고쳐 적으려고요.",
+      "previous": "산학캡스톤디자인2 로드맵 학년학끼랑 능력열?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1346
+    },
+    {
+      "id": "SO-I-004",
+      "nearest": "S56-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "오픈소스소프트웨어 코드가 cda0156이라고 소문자로 써 있는데 과목표 기준으로는 맞는 짝인가요?",
+      "previous": "오픈소스소프트웨어 학수번허좀 알려주세여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1346
+    },
+    {
+      "id": "SO-X-358",
+      "nearest": "I4-079",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "현대한국의삶과가치Ⅱ 수업의 이번 학기 담당 교수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "학수번호를 잊었어요. 『현대한국의삶과가치Ⅱ』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1343
+    },
+    {
+      "id": "SO-X-136",
+      "nearest": "D01-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 인공지능데이터활용기초하고 오픈소스소프트웨어뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "인공지능데이터활용기초 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1343
+    },
+    {
+      "id": "SO-X-365",
+      "nearest": "I4-042",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "현대한국의삶과가치Ⅰ 수업의 이번 학기 담당 교수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "『현대한국의삶과가치Ⅰ』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1333
+    },
+    {
+      "id": "SO-X-227",
+      "nearest": "S5-354",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 자연·과학·기술의이해 영역이 비었어요. 영화속법이야기와 컴퓨터개론 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "자연·과학·기술의이해 한 영역만 아직 안 들었어요. 『문명과수학』, 『컴퓨터활용과학통계학』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1333
+    },
+    {
+      "id": "SO-X-182",
+      "nearest": "S55-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "객체지향프로그래밍와 컴퓨터그래픽스는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "객체지향프로그래밍 시간표 이론이랑 실기 각각 몇 시간이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1333
+    },
+    {
+      "id": "SO-I-014",
+      "nearest": "J5-021",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "엑셀에 담긴 운영체제와 컴퓨터구조가 각각 몇 학점 잡히고 둘만 더하면 몇이에요?",
+      "previous": "『운영체제』와 『컴퓨터구조』를 로드맵상 같은 학년에 연달아 들으려면 몇 학년을 비워두는 게 맞나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1333
+    },
+    {
+      "id": "SO-X-113",
+      "nearest": "S45-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 계열통합글쓰기(외국인)하고 현대노동법의이해뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "계열통합글쓰기 외국인반 대상누구에여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1333
+    },
+    {
+      "id": "SO-X-233",
+      "nearest": "S5-051",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 생성형AI기초와 한국사회와생활문화Ⅱ 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "신청 계획이 이미 13학점이고 이번 목표가 15학점이에요. 『디지털시대의e-헬스리터러시』, 『한국사회와생활문화Ⅱ』 중 딱 맞게 채울 한 과목을 골라주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1327
+    },
+    {
+      "id": "SO-X-366",
+      "nearest": "S53-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "모바일프로그래밍 수업의 이번 학기 강의실 호수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "모바일프로그래밍의 편성 학기는 언제인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1321
+    },
+    {
+      "id": "SO-X-169",
+      "nearest": "S56-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "오픈소스소프트웨어와 과학기술사는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "오픈소스소프트웨어 학수번허좀 알려주세여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1321
+    },
+    {
+      "id": "SO-X-221",
+      "nearest": "J5-078",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "생활속의수학하고 대학미적분학2를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "2학기에 교환을 와요. 『대학영어Ⅰ』, 『대학미적분학2』, 『융합글로벌리더십』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1319
+    },
+    {
+      "id": "SO-X-085",
+      "nearest": "I4-245",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 자연과학과노벨상수상자들 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "『자연과학과노벨상수상자들 · 현대한국생활의이해Ⅱ』를 다 들었을 때 합산 학점은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1316
+    },
+    {
+      "id": "SO-X-328",
+      "nearest": "I4-278",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 과학기술과인문예술의융합의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "수강 후보 두 개예요. 대학영어Ⅰ와 과학기술과인문예술의융합, 각각의 관련학과이 뭔가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1316
+    },
+    {
+      "id": "SO-X-115",
+      "nearest": "D01-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 현대한국의삶과가치Ⅱ하고 인공지능데이터활용기초뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "인공지능데이터활용기초 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1304
+    },
+    {
+      "id": "SO-X-157",
+      "nearest": "S5-132",
+      "source": "evaluation/student_field/first500.json",
+      "question": "국제관계와문화융합실습와 지구화시대의종교는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『GAST이학전공탐색Ⅰ』을 『국제관계와문화융합실습』으로 바꾸면 편성학점은 유지되죠? 제가 궁금한 건 실기 시간이 몇 시수 더 생기는지예요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1304
+    },
+    {
+      "id": "SO-X-097",
+      "nearest": "SO-D-007",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 사물인터넷 옆에 전공선택, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "졸업논문을 전공선택 3학점이라고 적어 뒀는데 맞는 구분이랑 학점을 같이 알려줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1304
+    },
+    {
+      "id": "SO-X-091",
+      "nearest": "J5-015",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "이수계획서에서 도시속의문화예술과디자인 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "균형교양으로 처음 『생활속의화학소재』와 『도시속의문화예술과디자인』을 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.13
+    },
+    {
+      "id": "SO-X-236",
+      "nearest": "I4-248",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 음악의이해및감상와 NH와함께하는협동조합론 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『NH와함께하는협동조합론』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1299
+    },
+    {
+      "id": "SO-X-128",
+      "nearest": "I4-248",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 NH와함께하는협동조합론하고 현지독일어뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『NH와함께하는협동조합론』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1299
+    },
+    {
+      "id": "SO-X-166",
+      "nearest": "S56-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "행정학의이해와 오픈소스소프트웨어는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "오픈소스소프트웨어 학수번허좀 알려주세여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1296
+    },
+    {
+      "id": "SO-X-061",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "사회봉사 신청 메모에 2학점, 이론 0시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.129
+    },
+    {
+      "id": "SO-X-197",
+      "nearest": "J5-098",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "소프트웨어설계하고 생활속의수학를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "1학기에 교환을 와요. 『과학기술과인문예술의융합』, 『호신술』, 『소프트웨어설계』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.129
+    },
+    {
+      "id": "SO-X-176",
+      "nearest": "S56-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "영화속법이야기와 오픈소스소프트웨어는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "오픈소스소프트웨어 학수번허좀 알려주세여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1273
+    },
+    {
+      "id": "SO-X-180",
+      "nearest": "S56-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "현대생활과세금와 오픈소스소프트웨어는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "오픈소스소프트웨어 학수번허좀 알려주세여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1273
+    },
+    {
+      "id": "SO-I-010",
+      "nearest": "NOISE-29",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "대학영어Ⅰ이 2학점인 건 아는데 이것 때문에 졸업 총학점 목표 자체가 내려가진 않죠? 단일전공 26학번이에요.",
+      "previous": "ㅋㅋ 26학번 컴공 단일전공 졸업총학점 130 맞아??",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1273
+    },
+    {
+      "id": "SO-X-001",
+      "nearest": "SO-D-002",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "과목명은 웹프로그래밍로 확정했어요. 수강신청 메모에 쓴 CDA0163가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "웹프로그래밍을 신청할 때 적을 게 CDA0163이라는데 내가 옮긴 번호 맞아?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1268
+    },
+    {
+      "id": "SO-X-249",
+      "nearest": "R3-10",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 컴퓨터시스템입문와 한반도의평화와통일 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "컴퓨터시스템입문을 넣으면 어떤 교양 영역을 채우고 몇 학점을 얻을 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1268
+    },
+    {
+      "id": "SO-X-213",
+      "nearest": "I4-306",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "한국어회화1(초급)하고 컴퓨터활용과학통계학를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『컴퓨터활용과학통계학』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-063",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "인문학탐색 신청 메모에 2학점, 이론 2시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-210",
+      "nearest": "J5-053",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "공학과기술경영하고 문학과인간를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "1학기에 교환을 와요. 『대학미적분학2』, 『공학과기술경영』, 『옷으로보는한국사회와문화』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-I-023",
+      "nearest": "S5-004",
+      "source": "evaluation/student_field/first500.json",
+      "question": "대학생활의설계(CDP-C)가 빠진 파일에 그 수업 1학점을 이수한 걸로 가정하면 졸업 판정은요?",
+      "previous": "이번엔 실기가 아예 없는 과목으로 고르려고요. 『풋살』, 『대학생활의설계(CDP-C)』 중 표에서 실기가 0인 과목은 뭐예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-034",
+      "nearest": "S5-360",
+      "source": "evaluation/student_field/first500.json",
+      "question": "과목명은 인문사회계열을위한인공지능입문로 확정했어요. 수강신청 메모에 쓴 GEA7007가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "학점 예산을 아끼고 싶어요. 『인문사회계열을위한인공지능입문』, 『화법과토론』 중 더 적은 학점인 과목으로 정하면 다른 쪽보다 몇 학점을 비워둘 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-261",
+      "nearest": "S5-394",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 현장실습1 한 과목을 빼고 컴퓨터언어 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『자기주도융합탐구』를 빼고 『컴퓨터비전』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-389",
+      "nearest": "D17-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 노동의과거와현재이해 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "노동의과거와현재이해이랑 연결된 학과가 표에는 어디라고 돼 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-260",
+      "nearest": "I4-414",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 도전과창조 한 과목을 빼고 현대사회와회계 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "『현대사회와회계』의 학수번호와 이론 시수가 필요해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-185",
+      "nearest": "S5-055",
+      "source": "evaluation/student_field/first500.json",
+      "question": "피지컬AI입문와 캘리그라피감성융합는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『피지컬AI입문』, 『교류분석:AI시대내마음의열쇠찾기』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘실용적융복합’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-344",
+      "nearest": "V4-012",
+      "source": "evaluation/common_retest/sealed.json",
+      "question": "GAST공학전공탐색Ⅰ 수업의 이번 학기 담당 교수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "수강 후보 두 개예요. GAST공학전공탐색Ⅰ와 우리시대의윤리, 각각의 관련학과이 뭔가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-228",
+      "nearest": "S5-274",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 창의적공학설계(어드벤처디자인)와 한국의역사와기억 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『현대경영의이해』, 『창의적공학설계(어드벤처디자인)』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.125
+    },
+    {
+      "id": "SO-X-194",
+      "nearest": "J5-053",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "지역문화기획하고 공학과기술경영를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "1학기에 교환을 와요. 『대학미적분학2』, 『공학과기술경영』, 『옷으로보는한국사회와문화』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1237
+    },
+    {
+      "id": "SO-X-332",
+      "nearest": "S5-186",
+      "source": "evaluation/student_field/first500.json",
+      "question": "학교 밖에 낼 서류라서 디지털시대의e-헬스리터러시의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『디지털시대의e-헬스리터러시』에서 『명저읽기』로 바꿀까 해요. 이론과 실기를 더한 수업 시수가 몇 시수 늘어나는지 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1236
+    },
+    {
+      "id": "SO-X-017",
+      "nearest": "D18-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 젠더이슈로보는사회로 확정했어요. 수강신청 메모에 쓴 GEA8557가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "젠더이슈로보는사회 코드머엿죠",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1228
+    },
+    {
+      "id": "SO-I-039",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "다음 학기에 이번 교육과정 과목이 어느 강의실에서 시작하는지 PDF만 보고 강의실 번호를 정할 수 있어?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1228
+    },
+    {
+      "id": "SO-X-137",
+      "nearest": "J5-024",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 유럽문화이야기하고 국제관계와문화융합실습뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번 목표는 15학점입니다. 『국제관계와문화융합실습』과 『가루야놀자』만 일단 확정했을 때, 다른 과목으로 몇 학점을 더 담으면 목표에 딱 맞나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1224
+    },
+    {
+      "id": "SO-X-028",
+      "nearest": "BL-14",
+      "source": "evaluation/distillation/blind.json",
+      "question": "과목명은 GAST공학전공탐색Ⅱ로 확정했어요. 수강신청 메모에 쓴 GEA8636가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "지구화시대의종교에 GAST공학전공탐색Ⅱ까지 시간표에 넣었어. 학점 합쳐서 얼마인지?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.122
+    },
+    {
+      "id": "SO-X-125",
+      "nearest": "I4-167",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 한국어글쓰기1(중급)하고 모바일프로그래밍뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "한국어글쓰기1(중급)하고 한국의역사와기억의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1216
+    },
+    {
+      "id": "SO-X-011",
+      "nearest": "N4-024",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "과목명은 한지조형예술로 확정했어요. 수강신청 메모에 쓴 GEA7553가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA7553라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1216
+    },
+    {
+      "id": "SO-X-010",
+      "nearest": "I4-176",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 기초러시아어로 확정했어요. 수강신청 메모에 쓴 CDA0175가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "CDA0175라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1216
+    },
+    {
+      "id": "SO-X-029",
+      "nearest": "I4-094",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 초급영어읽기로 확정했어요. 수강신청 메모에 쓴 GEA8528가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8528라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1216
+    },
+    {
+      "id": "SO-X-048",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "생성형AI기초 신청 메모에 1학점, 이론 1시수, 실기 0시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1212
+    },
+    {
+      "id": "SO-I-053",
+      "nearest": "X15-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "올려둔 성적표에서 졸업잔여 칸에 제가 실제로 인정받은 숫자를 알고 싶어요. 전체 졸업최소는 안 물었어요.",
+      "previous": "제 성적표에서 졸업 잔여 인정학점과 부족한 학점을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1207
+    },
+    {
+      "id": "SO-X-280",
+      "nearest": "S5-394",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 신입생역량디딤돌 한 과목을 빼고 컴퓨터구조 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『자기주도융합탐구』를 빼고 『컴퓨터비전』을 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.12
+    },
+    {
+      "id": "SO-X-317",
+      "nearest": "REP-05-1",
+      "source": "evaluation/student_field/repetition24.json",
+      "question": "학교 밖에 낼 서류라서 운영체제의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "운영체제의 학수번호를 알려줄래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.12
+    },
+    {
+      "id": "SO-X-292",
+      "nearest": "S5-199",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 기초아랍어 한 과목을 빼고 한국어회화1(초급) 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『사회봉사』를 빼고 『한국어듣기와읽기Ⅰ』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.12
+    },
+    {
+      "id": "SO-X-291",
+      "nearest": "I4-318",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "장바구니에서 생활속의수학 한 과목을 빼고 가족으로의특별한여행 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "가족으로의특별한여행 · 보험과위험관리, 이 과목들 학점 더하면 몇 점이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1194
+    },
+    {
+      "id": "SO-X-122",
+      "nearest": "IND-06",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 현대한국생활의이해Ⅰ하고 창업아이디어발굴뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "현대한국생활의이해Ⅰ 과목에 별도로 적힌 수강 대상은?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1194
+    },
+    {
+      "id": "SO-X-229",
+      "nearest": "I4-008",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 민주시민과헌법와 한국의역사와기억 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "학수번호를 잊었어요. 『한국의역사와기억』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1194
+    },
+    {
+      "id": "SO-X-173",
+      "nearest": "I4-200",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "데이터마이닝와 한국어글쓰기2(중급)는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『한국어글쓰기2(중급)』의 학수번호와 이론 시수가 필요해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1186
+    },
+    {
+      "id": "SO-X-371",
+      "nearest": "N4-018",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "제가 제출한 파일에서 오픈소스소프트웨어 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "로드맵에서 『오픈소스소프트웨어』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1184
+    },
+    {
+      "id": "SO-X-218",
+      "nearest": "S5-384",
+      "source": "evaluation/student_field/first500.json",
+      "question": "융합창작스튜디오하고 대학미적분학1를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『지속가능성과패션』 대신 『융합창작스튜디오』를 담으면 학점은 같은데 이론 수업 부담은 얼마나 줄까요? 과목표 시수로 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1183
+    },
+    {
+      "id": "SO-X-204",
+      "nearest": "S5-168",
+      "source": "evaluation/student_field/first500.json",
+      "question": "한국어회화1(초급)하고 공업수학2를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『공업수학2』, 『컴퓨터개론』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1176
+    },
+    {
+      "id": "SO-X-369",
+      "nearest": "IND-18",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "표준현장실습4 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "표준현장실습4는 몇 주이고 몇 학점인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1176
+    },
+    {
+      "id": "SO-X-401",
+      "nearest": "S52-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 프로그래밍언어론 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "단일전공에서 프로그래밍언어론을 전공필수로 분류하나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1176
+    },
+    {
+      "id": "SO-X-289",
+      "nearest": "SO-D-008",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "장바구니에서 현대사회와회계 한 과목을 빼고 산학캡스톤디자인1 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "산학캡스톤디자인1은 학점이 0이니까 전필이라고 생각했어. 실제 구분은?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1176
+    },
+    {
+      "id": "SO-X-384",
+      "nearest": "I4-079",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 현대한국의삶과가치Ⅰ 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "학수번호를 잊었어요. 『현대한국의삶과가치Ⅱ』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1169
+    },
+    {
+      "id": "SO-X-127",
+      "nearest": "S61-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 배드민턴하고 네트워크프로그래밍뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "네트워크프로그래밍 이론/실기 각각 몇시수에여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1167
+    },
+    {
+      "id": "SO-I-005",
+      "nearest": "COMMON-L2-002",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "CDA0034가 심층상담일 거라고 적었습니다. 졸업논문과 심층상담 두 줄이랑 대조해서 바르게 적어주세요.",
+      "previous": "CDA0034 졸업논문은 0학점인데 이수하지 않아도 되나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1167
+    },
+    {
+      "id": "SO-X-240",
+      "nearest": "S5-337",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 한국사의이해와 중국의어제와오늘 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "사회와문화가 비었고 1학기에만 수강할 수 있어요. 『경영경제학』, 『중국의어제와오늘』 중 영역과 학기를 함께 만족하는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1163
+    },
+    {
+      "id": "SO-X-349",
+      "nearest": "IND-13",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "경영계열전공탐색 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "경영계열전공탐색의 학수번호와 학점을 알려줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1154
+    },
+    {
+      "id": "SO-X-151",
+      "nearest": "D53-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "인공지능와 컴퓨터프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "권장표 컴퓨터프로그래밍, 몇 학점에 몇 시수야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1154
+    },
+    {
+      "id": "SO-X-175",
+      "nearest": "S5-194",
+      "source": "evaluation/student_field/first500.json",
+      "question": "융합창작스튜디오와 과학기술글쓰기는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "이론보다 실기 시간이 많은 수업을 찾고 있습니다. 『소프트웨어공학』, 『융합창작스튜디오』 중 제 조건에 해당하는 건?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1154
+    },
+    {
+      "id": "SO-X-071",
+      "nearest": "S5-377",
+      "source": "evaluation/student_field/first500.json",
+      "question": "공학계열전공탐색Ⅱ 신청 메모에 2학점, 이론 2시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "『한국사회의문화이해』, 『공학계열전공탐색Ⅱ』을 1년 안에 과목표 순서대로 나눠 듣고 싶어요. 봄에 먼저 신청할 과목이 어느 쪽일까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1149
+    },
+    {
+      "id": "SO-X-035",
+      "nearest": "D07-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 글로컬문화비교로 확정했어요. 수강신청 메모에 쓴 GEA8667가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8667의 영문 교과목명은 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1148
+    },
+    {
+      "id": "SO-X-192",
+      "nearest": "I4-069",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "지구화시대의종교하고 생명의이해를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "지구화시대의종교하고 경제학원론의 교양영역을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1143
+    },
+    {
+      "id": "SO-X-258",
+      "nearest": "S5-337",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 지구화시대의종교와 중국의어제와오늘 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "사회와문화가 비었고 1학기에만 수강할 수 있어요. 『경영경제학』, 『중국의어제와오늘』 중 영역과 학기를 함께 만족하는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1136
+    },
+    {
+      "id": "SO-X-250",
+      "nearest": "S5-345",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 배드민턴와 AI+디지털리터러시 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "디지털커뮤니케이션 한 영역만 아직 안 들었어요. 『생성형AI기초』, 『데이터과학과인공지능입문코딩』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1134
+    },
+    {
+      "id": "SO-X-142",
+      "nearest": "D12-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 음악의이해및감상하고 컴퓨터언어뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "음악의이해및감상 코드머엿죠",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1132
+    },
+    {
+      "id": "SO-X-357",
+      "nearest": "S70-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "클라우드컴퓨팅 수업의 수강 대기번호를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "클라우드컴퓨팅 수강 고민 중인데 전필이야 전선이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1132
+    },
+    {
+      "id": "SO-X-287",
+      "nearest": "X17-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "장바구니에서 대학생활의설계(CDP-C) 한 과목을 빼고 독일어첫걸음 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "제 파일에서 대학생활의설계 미이수로 기초교양 이수학점이 몇 학점 부족한가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1127
+    },
+    {
+      "id": "SO-X-284",
+      "nearest": "K5-027",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "장바구니에서 탐방실습 한 과목을 빼고 피지컬AI입문 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "첨부표에서 『피지컬AI입문』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1125
+    },
+    {
+      "id": "SO-X-161",
+      "nearest": "S5-194",
+      "source": "evaluation/student_field/first500.json",
+      "question": "융합창작스튜디오와 한국어말하기2(중급)는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "이론보다 실기 시간이 많은 수업을 찾고 있습니다. 『소프트웨어공학』, 『융합창작스튜디오』 중 제 조건에 해당하는 건?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1125
+    },
+    {
+      "id": "SO-X-101",
+      "nearest": "R3-15",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "이수계획서에서 현대사회와커뮤니케이션 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "시간표에 인간지능과인공지능와 현대사회와커뮤니케이션를 담았어. 두 과목 합계가 어떻게 돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1125
+    },
+    {
+      "id": "SO-X-246",
+      "nearest": "S5-345",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 디지털커뮤니케이션 영역이 비었어요. 인간과교육와 컴퓨터프로그래밍 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "디지털커뮤니케이션 한 영역만 아직 안 들었어요. 『생성형AI기초』, 『데이터과학과인공지능입문코딩』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1122
+    },
+    {
+      "id": "SO-X-177",
+      "nearest": "D53-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "생활속의재난와 컴퓨터프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "권장표 컴퓨터프로그래밍, 몇 학점에 몇 시수야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-X-363",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "배드민턴 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-I-031",
+      "nearest": "IND-16",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "학과는 컴공이고 복수전공인데 졸업 잔여 51을 전공 합계로 착각했어. 두 칸을 바로잡아줄래?",
+      "previous": "컴공 복수전공 행에서 전공 합계와 졸업 잔여학점은 각각 얼마야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-X-356",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "영상처리 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-X-234",
+      "nearest": "S5-376",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 영상을통해본일본문화와 미래설계법 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "인문예술 한 영역만 아직 안 들었어요. 『영상을통해본동아시아문명과철학』, 『배드민턴』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-X-329",
+      "nearest": "I4-055",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 인공지능과디지털사회의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "수강 후보 두 개예요. 인공지능과디지털사회와 테니스, 각각의 이론 시수이 뭔가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1111
+    },
+    {
+      "id": "SO-X-183",
+      "nearest": "N4-035",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "빅데이터와 캘리그라피감성융합는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "학수번호를 잊었어요. 『캘리그라피감성융합』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1094
+    },
+    {
+      "id": "SO-X-353",
+      "nearest": "BL-01",
+      "source": "evaluation/distillation/blind.json",
+      "question": "현대사회와마음건강 수업의 실시간 분반 정원를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "영문 과목명을 성적표 옆에 써두려 해. 현대사회와마음건강 표에 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1094
+    },
+    {
+      "id": "SO-I-048",
+      "nearest": "L5-003",
+      "source": "evaluation/student_field/external20.json",
+      "question": "편입생도 컴공 일반 신입생처럼 기초교양 9부터 새로 들어야 하는 건지 교양 의무만 확인해 주세요.",
+      "previous": "편입한 제 친구도 일반 신입생처럼 균형교양 네 영역에서 한 과목씩 모두 들어야 하나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1094
+    },
+    {
+      "id": "SO-X-370",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "경영경제학 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1091
+    },
+    {
+      "id": "SO-X-120",
+      "nearest": "NOISE-39",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 경영경제학하고 모바일프로그래밍뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "모바일프로그래밍.. 실기 몇 시간임?? ㅠ",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1091
+    },
+    {
+      "id": "SO-X-189",
+      "nearest": "S5-163",
+      "source": "evaluation/student_field/first500.json",
+      "question": "한국영화인문학의이해하고 알고리즘를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『디지털시대의e-헬스리터러시』, 『통합창원시도시인문학의이해』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1089
+    },
+    {
+      "id": "SO-X-414",
+      "nearest": "K5-024",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 컴퓨터공학기술세미나 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부표에서 『컴퓨터공학기술세미나』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1083
+    },
+    {
+      "id": "SO-X-008",
+      "nearest": "I4-372",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 컴퓨터개론로 확정했어요. 수강신청 메모에 쓴 GEA8624가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8629라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1081
+    },
+    {
+      "id": "SO-X-023",
+      "nearest": "I4-313",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 컴퓨터구조로 확정했어요. 수강신청 메모에 쓴 CDA0016가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "CDA0010라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1081
+    },
+    {
+      "id": "SO-X-036",
+      "nearest": "I4-176",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 중국학개론로 확정했어요. 수강신청 메모에 쓴 CDA0176가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "CDA0175라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1081
+    },
+    {
+      "id": "SO-X-031",
+      "nearest": "BL-11",
+      "source": "evaluation/distillation/blind.json",
+      "question": "과목명은 여행으로배우는프랑스로 확정했어요. 수강신청 메모에 쓴 GEA5050가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "여행으로배우는프랑스은 무슨 핵심역량으로 분류돼? 이수구분도 같이 봐줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1081
+    },
+    {
+      "id": "SO-X-098",
+      "nearest": "S58-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이수계획서에서 소프트웨어기초코딩 옆에 전공필수, 2학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "단일전공에서 소프트웨어공학을 전공필수로 분류하나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1077
+    },
+    {
+      "id": "SO-X-014",
+      "nearest": "D09-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 동아시아역사와문화로 확정했어요. 수강신청 메모에 쓴 GEA8624가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "동아시아역사와문화은 어느 핵심역량으로 찍혀 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1077
+    },
+    {
+      "id": "SO-X-152",
+      "nearest": "N4-035",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "가루야놀자와 캘리그라피감성융합는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "학수번호를 잊었어요. 『캘리그라피감성융합』 번호랑 핵심역량을 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1077
+    },
+    {
+      "id": "SO-X-224",
+      "nearest": "S5-389",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 디지털사회의이해와 전염병의세계사 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "균형교양을 『디지털사회의이해』, 『키워드로읽는현대문학』, 『경영경제학』으로 채우려는데요. 컴공 일반 신입생 기준 네 영역 중 아직 몇 영역이 비나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1075
+    },
+    {
+      "id": "SO-X-245",
+      "nearest": "J5-053",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 대학미적분학2와 미래사회와행정 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "1학기에 교환을 와요. 『대학미적분학2』, 『공학과기술경영』, 『옷으로보는한국사회와문화』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1075
+    },
+    {
+      "id": "SO-X-334",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "알고리즘 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-X-168",
+      "nearest": "I4-327",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "생활세금의이해와 웹프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『웹프로그래밍』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-X-153",
+      "nearest": "D53-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "현대노동법의이해와 컴퓨터프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "권장표 컴퓨터프로그래밍, 몇 학점에 몇 시수야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-X-335",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "기초러시아어 수업의 기말고사 날짜를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-X-170",
+      "nearest": "I4-327",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "스타트업챌린지와 웹프로그래밍는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『웹프로그래밍』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-X-367",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "현장실습3 수업의 실시간 분반 정원를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1071
+    },
+    {
+      "id": "SO-I-019",
+      "nearest": "SO-D-017",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "심층상담 하나를 다음 학기에 이수해 인정받는다고 가정할게요. 제 파일에서 총학점과 최종 판정은 각각 어떻게 돼요?",
+      "previous": "제 파일에서 철회했던 운영체제를 다음에 정상 이수해 새로 인정받는다면 부족한 전필이 해소돼요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1067
+    },
+    {
+      "id": "SO-X-199",
+      "nearest": "S5-233",
+      "source": "evaluation/student_field/first500.json",
+      "question": "네트워크프로그래밍하고 현대생활과정보를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『소비와현대생활』 대신 『컴퓨터프로그래밍』을 담으면 학점은 같은데 이론 수업 부담은 얼마나 줄까요? 과목표 시수로 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1064
+    },
+    {
+      "id": "SO-X-146",
+      "nearest": "NEW-07",
+      "source": "evaluation/structured27/independent.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 인간관계와의사소통하고 취업과진로뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "‘인간관계와의사소통’의 관련학과 칸에 뭐라고 인쇄돼 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1061
+    },
+    {
+      "id": "SO-X-315",
+      "nearest": "I4-019",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 창업아이디어발굴의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『창업아이디어발굴』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1061
+    },
+    {
+      "id": "SO-X-302",
+      "nearest": "I4-446",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 취업핵심역량개발의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『취업핵심역량개발』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1061
+    },
+    {
+      "id": "SO-X-026",
+      "nearest": "I4-009",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 국제관계와문화융합실습로 확정했어요. 수강신청 메모에 쓴 GEA7548가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "신청서에 국제관계와문화융합실습 · 산학캡스톤디자인1 · 대학기초수학 담았어. 전부 마치면 총 몇 학점?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1059
+    },
+    {
+      "id": "SO-X-339",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "생활일본어2 수업의 실시간 분반 정원를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-336",
+      "nearest": "I4-265",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "한국어글쓰기(고급) 수업의 수강 대기번호를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "『한국어글쓰기(고급)』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-I-035",
+      "nearest": "S5-467",
+      "source": "evaluation/student_field/first500.json",
+      "question": "표준현장실습1을 생각했는데 3으로 바꾸면 실습 기간이 몇 주 늘어나는지 둘 다 놓고 비교해 줘.",
+      "previous": "원래 『대학미적분학1』을 생각했는데 2학기에 복학해요. 같은 학점인 『임베디드시스템』으로 바꾸면 편성 학기가 맞을까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-348",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "공업수학2 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-360",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "생활속의재난 수업의 실시간 분반 정원를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-187",
+      "nearest": "J5-098",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "과학기술과사회하고 생활일본어1를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "1학기에 교환을 와요. 『과학기술과인문예술의융합』, 『호신술』, 『소프트웨어설계』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-351",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "영양과건강 수업의 이번 학기 담당 교수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-I-017",
+      "nearest": "SO-D-030",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "엑셀 열 순서가 바뀌어 있는데 제 알고리즘 줄도 인정됐는지랑 인정학점을 확인해 주세요.",
+      "previous": "이수목록에는 알고리즘이 있는데 근거로 쓸 수 있는 인정학점만 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-354",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "인생론 수업의 수업에 필요한 교재 가격를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-346",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "운동과웰니스 수업의 실시간 분반 정원를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-347",
+      "nearest": "S58-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "소프트웨어공학 수업의 수업에 필요한 교재 가격를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "소프트웨어공학 수강 고민 중인데 전필이야 전선이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-007",
+      "nearest": "D57-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 현장실습1로 확정했어요. 수강신청 메모에 쓴 CDA0144가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "CDA0147 현장실습4 몇쥬 몇학쩜",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1053
+    },
+    {
+      "id": "SO-X-219",
+      "nearest": "S5-235",
+      "source": "evaluation/student_field/first500.json",
+      "question": "키워드로읽는현대문학하고 창업아이디어발굴를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『소비와현대생활』과 『키워드로읽는현대문학』을 신청해 뒀는데 『키워드로읽는현대문학』 대신 『국제관계의이해』를 넣으면 한 영역만 남게 되나요? 남는 영역 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1048
+    },
+    {
+      "id": "SO-X-253",
+      "nearest": "I4-209",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 힘의전달과이해와 법학개론 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "수강 후보 두 개예요. 힘의전달과이해와 인문학탐색, 각각의 이론 시수이 뭔가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1045
+    },
+    {
+      "id": "SO-X-391",
+      "nearest": "I4-458",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 피지컬AI입문 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "응용수학 · 피지컬AI입문, 이 과목들 학점 더하면 몇 점이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1045
+    },
+    {
+      "id": "SO-I-011",
+      "nearest": "NOISE-37",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "심층상담이 내 파일엔 없어요. 이게 원래 0학점이라서 목록에서 빠져도 자동 이수라고 보면 돼요?",
+      "previous": "헐 진짜? 심층상담 0학점이라도 이수해야돼??",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1042
+    },
+    {
+      "id": "SO-X-352",
+      "nearest": "M5-004",
+      "source": "evaluation/student_field/unseen8.json",
+      "question": "과학기술글쓰기 수업의 이번 학기 강의실 호수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "과학기술글쓰기 수업의 영문명과 학수번호를 교환학생 서류에 적으려고 해요. 원문 교과목표엔 어떻게 돼 있죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1039
+    },
+    {
+      "id": "SO-X-392",
+      "nearest": "J5-015",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "제가 제출한 파일에서 도시속의문화예술과디자인 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "균형교양으로 처음 『생활속의화학소재』와 『도시속의문화예술과디자인』을 통과하면 12학점 합계 기준에 몇 학점이 남나요? 영역 개수는 이번엔 빼주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1038
+    },
+    {
+      "id": "SO-X-341",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "너와나의인권 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-119",
+      "nearest": "S5-004",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 대학생활의설계(CDP-C)하고 영양과건강뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번엔 실기가 아예 없는 과목으로 고르려고요. 『풋살』, 『대학생활의설계(CDP-C)』 중 표에서 실기가 0인 과목은 뭐예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-319",
+      "nearest": "S50-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "학교 밖에 낼 서류라서 자료구조의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "고급자료구조을 신청할 때 찾을 학수번호를 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-350",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "컴퓨터시스템입문 수업의 수강 대기번호를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-359",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "문명과수학 수업의 이번 학기 강의실 호수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-059",
+      "nearest": "S5-377",
+      "source": "evaluation/student_field/first500.json",
+      "question": "공학계열전공탐색Ⅰ 신청 메모에 2학점, 이론 2시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "『한국사회의문화이해』, 『공학계열전공탐색Ⅱ』을 1년 안에 과목표 순서대로 나눠 듣고 싶어요. 봄에 먼저 신청할 과목이 어느 쪽일까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1034
+    },
+    {
+      "id": "SO-X-217",
+      "nearest": "J5-098",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "소프트웨어기초코딩하고 물리학실험1를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "1학기에 교환을 와요. 『과학기술과인문예술의융합』, 『호신술』, 『소프트웨어설계』 중 편성상 같은 학기에 들을 수 있는 두 과목 이름을 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1031
+    },
+    {
+      "id": "SO-X-037",
+      "nearest": "NEW-07",
+      "source": "evaluation/structured27/independent.json",
+      "question": "과목명은 인간관계와의사소통로 확정했어요. 수강신청 메모에 쓴 GEA8662가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "‘인간관계와의사소통’의 관련학과 칸에 뭐라고 인쇄돼 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1029
+    },
+    {
+      "id": "SO-X-082",
+      "nearest": "S5-075",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이수계획서에서 인공지능의진화와인간의미래 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "디지털커뮤니케이션가 비었고 1학기에만 수강할 수 있어요. 『디지털시대의미디어와개인』, 『인공지능의진화와인간의미래』 중 영역과 학기를 함께 만족하는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1028
+    },
+    {
+      "id": "SO-X-104",
+      "nearest": "S5-440",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이수계획서에서 한반도의평화와통일 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "둘 다 같은 학점이라 알바 시간을 더 남기고 싶어요. 『빅데이터』, 『한반도의평화와통일』 중 이론+실기 시수 합이 더 적은 수업은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1023
+    },
+    {
+      "id": "SO-X-355",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "표준현장실습3 수업의 중간고사 반영 비율를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1017
+    },
+    {
+      "id": "SO-X-075",
+      "nearest": "I4-291",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 취업과진로 옆에 확대교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "『취업과진로』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1017
+    },
+    {
+      "id": "SO-X-318",
+      "nearest": "I4-212",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 인공지능의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『인공지능데이터활용기초』을 검색할 학수번호랑 PDF에 실린 영문명을 같이 적어줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1014
+    },
+    {
+      "id": "SO-X-149",
+      "nearest": "S5-140",
+      "source": "evaluation/student_field/first500.json",
+      "question": "독일여행스케치와 소프트웨어설계는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "제가 『사물인터넷』랑 『소프트웨어설계』 둘 다 들을 계획인데요. 로드맵 순서를 지키려면 어느 과목을 먼저 잡아둘까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1013
+    },
+    {
+      "id": "SO-X-179",
+      "nearest": "S5-140",
+      "source": "evaluation/student_field/first500.json",
+      "question": "대중문화기호읽기와 소프트웨어설계는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "제가 『사물인터넷』랑 『소프트웨어설계』 둘 다 들을 계획인데요. 로드맵 순서를 지키려면 어느 과목을 먼저 잡아둘까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-266",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 생명의이해 한 과목을 빼고 테니스 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-186",
+      "nearest": "BL-11",
+      "source": "evaluation/distillation/blind.json",
+      "question": "생명현상의화학적이해하고 여행으로배우는프랑스를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "여행으로배우는프랑스은 무슨 핵심역량으로 분류돼? 이수구분도 같이 봐줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-325",
+      "nearest": "D21-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "학교 밖에 낼 서류라서 융합글로벌리더십의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "융합글로벌리더십은 어느 핵심역량으로 찍혀 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-271",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 탐방실습 한 과목을 빼고 이산수학 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-377",
+      "nearest": "D05-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 메이커문화와창업 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "메이커문화와창업이랑 연결된 학과가 표에는 어디라고 돼 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-296",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 명저읽기 한 과목을 빼고 심층상담 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-361",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "물리학실험2 수업의 수업에 필요한 교재 가격를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.1
+    },
+    {
+      "id": "SO-X-230",
+      "nearest": "K5-010",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 민중으로본한국역사와 한반도의평화와통일 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "신청서 『민중으로본한국역사』, 『음악의이해및감상』, 『컴퓨터활용디자인』 중 다른 두 수업과 균형교양 영역이 겹치지 않는 하나에 표시해야 돼요. 어디에 표시하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.099
+    },
+    {
+      "id": "SO-X-276",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 화법과토론 한 과목을 빼고 졸업논문 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0986
+    },
+    {
+      "id": "SO-X-174",
+      "nearest": "S5-321",
+      "source": "evaluation/student_field/first500.json",
+      "question": "빅데이터와 생활속의재난는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "이론보다 실기 시간이 많은 수업을 찾고 있습니다. 『생활속의재난』, 『케이팝댄스』 중 제 조건에 해당하는 건?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0986
+    },
+    {
+      "id": "SO-X-160",
+      "nearest": "D29-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "데이터마이닝와 한국어말하기(고급)는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "한국어말하기(고급)이랑 연결된 학과가 표에는 어디라고 돼 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0984
+    },
+    {
+      "id": "SO-X-314",
+      "nearest": "R3-12",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "학교 밖에 낼 서류라서 회계의이해의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "공간의이해 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0984
+    },
+    {
+      "id": "SO-I-001",
+      "nearest": "S50-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "신청서 과목명은 고급자료구조가 맞는데 번호를 CDA0008로 썼어요. 원문에서 수정할 번호 하나만 짚어주세요.",
+      "previous": "고급자료구조을 신청할 때 찾을 학수번호를 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0984
+    },
+    {
+      "id": "SO-I-047",
+      "nearest": "REP-02-1",
+      "source": "evaluation/student_field/repetition24.json",
+      "question": "나는 교양만 34학점이라고 말했어. 그 사실 하나로 단일전공의 졸업요건을 다 맞췄다고 해도 돼?",
+      "previous": "2026 컴공 단일전공의 졸업 총학점 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.098
+    },
+    {
+      "id": "SO-I-008",
+      "nearest": "S31-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "표준현장실습3를 6주짜리라고 적었어요. 제가 학점이랑 주 수를 뒤집었나요?",
+      "previous": "컴공3학년 표준현장실습4 몇학끼신청",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0976
+    },
+    {
+      "id": "SO-X-286",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 졸업논문 한 과목을 빼고 너와나의인권 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0972
+    },
+    {
+      "id": "SO-X-279",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 중국학개론 한 과목을 빼고 기초아랍어 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0972
+    },
+    {
+      "id": "SO-X-265",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 현장실습3 한 과목을 빼고 언어와사유 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0972
+    },
+    {
+      "id": "SO-X-283",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 증권투자의기초 한 과목을 빼고 호신술 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0972
+    },
+    {
+      "id": "SO-X-340",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "중국의어제와오늘 수업의 수업에 필요한 교재 가격를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-345",
+      "nearest": "B20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "공학계열전공탐색Ⅰ 수업의 이번 학기 강의실 호수를 알고 싶은데 이 교육과정 PDF에서 확인되는 내용인가요?",
+      "previous": "이 교육과정 PDF만 보고 제 장학금 입금액을 확인할 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-393",
+      "nearest": "S49-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 컴퓨터그래픽스 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "컴퓨터그래픽스 이론/실기 각각 몇시수에여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-443",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 현장실습4 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-092",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 통계학 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-095",
+      "nearest": "IND-03",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이수계획서에서 메이커문화와창업 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "메이커문화와창업의 핵심역량 이름은 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-081",
+      "nearest": "D21-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이수계획서에서 융합글로벌리더십 옆에 균형교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "융합글로벌리더십은 어느 핵심역량으로 찍혀 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0968
+    },
+    {
+      "id": "SO-X-270",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 졸업논문 한 과목을 빼고 독일여행스케치 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0959
+    },
+    {
+      "id": "SO-X-237",
+      "nearest": "K5-041",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "균형교양 중에서 사회와문화 영역이 비었어요. 생명현상의화학적이해와 한국사회의문화이해 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『생명현상의화학적이해』와 『철학의문제와이론들』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0957
+    },
+    {
+      "id": "SO-X-080",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 빅데이터 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0952
+    },
+    {
+      "id": "SO-X-309",
+      "nearest": "R3-12",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "학교 밖에 낼 서류라서 생활세금의이해의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "공간의이해 과목의 영문명과 학수번호를 수강 메모에 써줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0952
+    },
+    {
+      "id": "SO-I-037",
+      "nearest": "X20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "컴퓨터구조하고 운영체제가 둘 다 필수인가요? 한 과목만 듣고 나머지를 대체해도 된다는 뜻은 아니죠?",
+      "previous": "제 일부 이수목록에서 컴퓨터구조와 운영체제의 인정학점 합계는 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0952
+    },
+    {
+      "id": "SO-X-102",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 컴파일러 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0952
+    },
+    {
+      "id": "SO-X-435",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 표준현장실습4 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0947
+    },
+    {
+      "id": "SO-X-143",
+      "nearest": "S5-118",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 문화와사회하고 세계와한국뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번에 11학점 담았고 스스로 정한 상한은 12학점이에요. 『세계와한국』까지 신청하면 한도를 몇 학점 넘기게 되나요? 『골프』도 대안으로 보고 있어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0947
+    },
+    {
+      "id": "SO-X-423",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 표준현장실습4 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0947
+    },
+    {
+      "id": "SO-X-382",
+      "nearest": "S5-135",
+      "source": "evaluation/student_field/first500.json",
+      "question": "제가 제출한 파일에서 현지프랑스언어·문화 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "둘 다 같은 학점이라 알바 시간을 더 남기고 싶어요. 『한국의문화유산』, 『현지프랑스언어·문화』 중 이론+실기 시수 합이 더 적은 수업은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0947
+    },
+    {
+      "id": "SO-I-032",
+      "nearest": "NOISE-29",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "26학번 단일전공이고 교양 34, 전공 78만 정확히 채웠다면 총 130에서 남는 몫을 어떻게 계산해?",
+      "previous": "ㅋㅋ 26학번 컴공 단일전공 졸업총학점 130 맞아??",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0943
+    },
+    {
+      "id": "SO-X-069",
+      "nearest": "SO-D-005",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "호신술 신청 메모에 1학점, 이론 0시수, 실기 2시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "웹프로그래밍 메모에 3학점, 이론 3시수, 실기 0시수로 적었어. 틀린 칸만 알려줄래?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-090",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 공간의이해 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-308",
+      "nearest": "BL-12",
+      "source": "evaluation/distillation/blind.json",
+      "question": "학교 밖에 낼 서류라서 한국어문법1(초급)의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "한국어말하기1(중급) 옆에 편성 학기랑 학수번호를 써야 해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-087",
+      "nearest": "I4-084",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 중국학개론 옆에 균형교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "중국학개론하고 인문학글쓰기의 교양영역을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-100",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 창업디자인 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-121",
+      "nearest": "IND-03",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 한자의미와지혜하고 메이커문화와창업뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "메이커문화와창업의 핵심역량 이름은 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0938
+    },
+    {
+      "id": "SO-X-272",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 대학미적분학1 한 과목을 빼고 대학기초수학 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0933
+    },
+    {
+      "id": "SO-X-281",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 한국어작문실습 한 과목을 빼고 기계학습기초 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0933
+    },
+    {
+      "id": "SO-X-006",
+      "nearest": "I4-094",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 생명의이해로 확정했어요. 수강신청 메모에 쓴 GEA8586가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8528라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0933
+    },
+    {
+      "id": "SO-X-442",
+      "nearest": "K5-002",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 모바일프로그래밍 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부표에서 『모바일프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0932
+    },
+    {
+      "id": "SO-X-145",
+      "nearest": "D24-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 대학미적분학2하고 전공오딧세이뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "대학미적분학2 코드머엿죠",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0926
+    },
+    {
+      "id": "SO-X-297",
+      "nearest": "I4-460",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "학교 밖에 낼 서류라서 프랑스문화산책의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "『프랑스문화산책』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0923
+    },
+    {
+      "id": "SO-X-076",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 지역문화기획 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0923
+    },
+    {
+      "id": "SO-X-004",
+      "nearest": "D01-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 AI글로벌마케팅응용로 확정했어요. 수강신청 메모에 쓴 GEA8812가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8813의 영문 교과목명은 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0923
+    },
+    {
+      "id": "SO-X-110",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 시사영어연습 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0923
+    },
+    {
+      "id": "SO-X-181",
+      "nearest": "R3-10",
+      "source": "evaluation/policy_compare/holdout.json",
+      "question": "사회봉사와 컴퓨터시스템입문는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "컴퓨터시스템입문을 넣으면 어떤 교양 영역을 채우고 몇 학점을 얻을 수 있나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0923
+    },
+    {
+      "id": "SO-X-024",
+      "nearest": "I4-094",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 물리학실험1로 확정했어요. 수강신청 메모에 쓴 GEA8559가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8528라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-033",
+      "nearest": "I4-465",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 너와나의인권로 확정했어요. 수강신청 메모에 쓴 GEA7560가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA7541라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-282",
+      "nearest": "S5-395",
+      "source": "evaluation/student_field/first500.json",
+      "question": "장바구니에서 표준현장실습4 한 과목을 빼고 유럽문화이야기 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "장바구니에서 『배드민턴』을 빼고 『우리시대의윤리』를 넣을게요. 원래 계획보다 학점이 얼마나 늘어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-002",
+      "nearest": "I4-094",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 한국사의이해로 확정했어요. 수강신청 메모에 쓴 GEA8581가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8528라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-293",
+      "nearest": "FIELD-T-006",
+      "source": "evaluation/student_field/teacher-questions.json",
+      "question": "장바구니에서 행정학의이해 한 과목을 빼고 소프트웨어기초코딩 한 과목을 넣으면 학점이 늘어요 줄어요? 차이도 필요해요.",
+      "previous": "학점 계획을 짜고 있어요. 소프트웨어기초코딩와 케이팝댄스를 모두 이수하면 총 몇 학점인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-022",
+      "nearest": "I4-455",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 데이터마이닝로 확정했어요. 수강신청 메모에 쓴 GEA7006가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA7033라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-178",
+      "nearest": "S5-284",
+      "source": "evaluation/student_field/first500.json",
+      "question": "지구과학와 데이터마이닝는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인공지능』을 『데이터마이닝』으로 바꾸면 편성학점은 유지되죠? 제가 궁금한 건 실기 시간이 몇 시수 더 생기는지예요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0921
+    },
+    {
+      "id": "SO-X-222",
+      "nearest": "S5-347",
+      "source": "evaluation/student_field/first500.json",
+      "question": "인간과교육하고 프랑스문화산책를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『인간과교육』 대신 『웹프로그래밍』을 담으면 학점은 같은데 이론 수업 부담은 얼마나 줄까요? 과목표 시수로 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-086",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 중국어기초회화 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-019",
+      "nearest": "I4-372",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 영화속법이야기로 확정했어요. 수강신청 메모에 쓴 GEA8616가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8629라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-094",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 우리시대의윤리 옆에 전공필수, 2학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-I-026",
+      "nearest": "X04-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "현재 성적표에서 졸업논문만 추가 이수했을 때랑 그대로 뒀을 때의 전필 과목 누락을 비교하고 싶어요.",
+      "previous": "첨부 성적표에서 졸업 인정 총학점이 몇 학점 부족한가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-108",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 보험과위험관리 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-387",
+      "nearest": "S46-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 웹프로그래밍 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "단일전공에서 웹프로그래밍을 전공필수로 분류하나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0909
+    },
+    {
+      "id": "SO-X-323",
+      "nearest": "L5-018",
+      "source": "evaluation/student_field/external20.json",
+      "question": "학교 밖에 낼 서류라서 물리학실험2의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "해외 학교에 일반화학실험1 수업을 설명해야 해요. 학수번호랑 학교에서 쓰는 영문명을 같이 적어 줄래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0897
+    },
+    {
+      "id": "SO-X-020",
+      "nearest": "I4-063",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 패션과테크놀로지로 확정했어요. 수강신청 메모에 쓴 GEA4020가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA4009라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0897
+    },
+    {
+      "id": "SO-X-030",
+      "nearest": "I4-455",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 생활속의화학소재로 확정했어요. 수강신청 메모에 쓴 GEA7007가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA7033라는 코드만 받았어요. 신청할 과목의 이름과 이수구분을 확인해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0897
+    },
+    {
+      "id": "SO-X-096",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 현대민주주의이해 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0896
+    },
+    {
+      "id": "SO-X-320",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 해외봉사의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-310",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 뉴스포츠의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-211",
+      "nearest": "S5-163",
+      "source": "evaluation/student_field/first500.json",
+      "question": "무역의이해하고 지구화시대의종교를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『디지털시대의e-헬스리터러시』, 『통합창원시도시인문학의이해』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-378",
+      "nearest": "I4-276",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 현대노동법의이해 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "관련학과가 어디예요? 『현대노동법의이해』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-299",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 탐방실습의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-084",
+      "nearest": "SO-D-028",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "이수계획서에서 AI+디지털리터러시 옆에 전공필수, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0882
+    },
+    {
+      "id": "SO-X-123",
+      "nearest": "IND-08",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 현대사회와회계하고 지역문화기획뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "현대사회와회계의 영문 교과목명은?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0877
+    },
+    {
+      "id": "SO-X-327",
+      "nearest": "D07-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "학교 밖에 낼 서류라서 글로컬문화비교의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "글로컬문화비교 영어로 표에는 뭐라고 나와?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0877
+    },
+    {
+      "id": "SO-X-164",
+      "nearest": "I4-071",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "미래사회의이해와 한지조형예술는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "관련학과가 어디예요? 『미래사회의이해』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0877
+    },
+    {
+      "id": "SO-X-184",
+      "nearest": "S5-245",
+      "source": "evaluation/student_field/first500.json",
+      "question": "빅데이터와 관계의심리학는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인문학글쓰기』, 『컴파일러』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘의사소통’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0875
+    },
+    {
+      "id": "SO-X-163",
+      "nearest": "S5-245",
+      "source": "evaluation/student_field/first500.json",
+      "question": "빅데이터와 한지조형예술는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인문학글쓰기』, 『컴파일러』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘의사소통’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0875
+    },
+    {
+      "id": "SO-X-155",
+      "nearest": "S5-245",
+      "source": "evaluation/student_field/first500.json",
+      "question": "법학개론와 한지조형예술는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인문학글쓰기』, 『컴파일러』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘의사소통’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0875
+    },
+    {
+      "id": "SO-X-372",
+      "nearest": "S5-382",
+      "source": "evaluation/student_field/first500.json",
+      "question": "제가 제출한 파일에서 디지털휴머니즘 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "『디지털휴머니즘』, 『프로그래밍언어론』을 1년 안에 과목표 순서대로 나눠 듣고 싶어요. 봄에 먼저 신청할 과목이 어느 쪽일까요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.087
+    },
+    {
+      "id": "SO-X-306",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 세계와한국의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.087
+    },
+    {
+      "id": "SO-X-112",
+      "nearest": "K5-041",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 생명현상의화학적이해하고 논리설계뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『생명현상의화학적이해』와 『철학의문제와이론들』을 같이 들을 때 실기 수업이 한 시간이라도 있나요? 따로 실습복 준비할지 고민돼요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.087
+    },
+    {
+      "id": "SO-X-322",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 도전과창조의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.087
+    },
+    {
+      "id": "SO-X-016",
+      "nearest": "D17-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "과목명은 영양과건강로 확정했어요. 수강신청 메모에 쓴 GEA8837가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA8837 관련학과 어디에여 표에",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0862
+    },
+    {
+      "id": "SO-X-298",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 초급영어읽기의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0857
+    },
+    {
+      "id": "SO-X-301",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 관계의심리학의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0857
+    },
+    {
+      "id": "SO-X-135",
+      "nearest": "D34-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 AI융합아카데미하고 융합프로젝트Ⅱ뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "융합프로젝트Ⅱ 학점은 몇 점이고 이론이랑 실기는 얼마나 돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0857
+    },
+    {
+      "id": "SO-X-305",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 지역문화기획의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0857
+    },
+    {
+      "id": "SO-X-426",
+      "nearest": "K5-027",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 피지컬AI입문 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부표에서 『피지컬AI입문』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0855
+    },
+    {
+      "id": "SO-X-409",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 현장실습1 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0851
+    },
+    {
+      "id": "SO-X-411",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 현장실습3 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0851
+    },
+    {
+      "id": "SO-X-132",
+      "nearest": "D2-11",
+      "source": "evaluation/distillation/holdout.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 컴퓨터개론하고 현대생활과세금뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "현대생활과세금 이론 몇 시간이고 실습 몇 시간이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0847
+    },
+    {
+      "id": "SO-X-333",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 스타트업챌린지의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0845
+    },
+    {
+      "id": "SO-X-195",
+      "nearest": "SO-D-030",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "알고리즘하고 해양스포츠를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "이수목록에는 알고리즘이 있는데 근거로 쓸 수 있는 인정학점만 알려 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0845
+    },
+    {
+      "id": "SO-X-300",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 통계학및연습2의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0845
+    },
+    {
+      "id": "SO-X-038",
+      "nearest": "I4-496",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "기초스페인어 신청 메모에 2학점, 이론 2시수, 실기 1시수라고 썼는데요. 원래 세 칸 값을 확인하고 싶어요.",
+      "previous": "2003 교육과정의 경과표에서 전공선택와 교양 두 칸에 적힌 이수학점을 확인하고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0845
+    },
+    {
+      "id": "SO-X-254",
+      "nearest": "S5-072",
+      "source": "evaluation/student_field/first500.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 법학개론와 디자인의이해 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "인문예술가 비었고 2학기에만 수강할 수 있어요. 『성과사랑의철학』, 『디자인의이해』 중 영역과 학기를 함께 만족하는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0843
+    },
+    {
+      "id": "SO-X-196",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "결혼과가족하고 일반물리학를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-I-003",
+      "nearest": "I4-180",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "대학영어Ⅱ라고 쓰고 GEA8704라고 입력했어. 로마 숫자 하나 다른 건데 신청 코드도 달라?",
+      "previous": "GEA8704 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-117",
+      "nearest": "N4-030",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 운영체제하고 시스템프로그래밍뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "로드맵에서 『시스템프로그래밍』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-419",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 표준현장실습3 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-424",
+      "nearest": "S5-190",
+      "source": "evaluation/student_field/first500.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 객체지향프로그래밍 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "『회계의이해』 대신 『객체지향프로그래밍』을 담으면 학점은 같은데 이론 수업 부담은 얼마나 줄까요? 과목표 시수로 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-421",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 표준현장실습1 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-425",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 표준현장실습3 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-311",
+      "nearest": "J5-003",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "학교 밖에 낼 서류라서 AI글로벌마케팅응용의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "휴학 전 1학기 장바구니가 『심화글쓰기』, 『AI글로벌마케팅응용』, 『인생론』예요. 편성표에서 이 학기에 안 잡히는 과목 하나만 빼려면 어느 건가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-144",
+      "nearest": "D46-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 피지컬AI입문하고 컴퓨터그래픽스뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "피지컬AI입문 로드맵 학년학끼 능력 머임",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-437",
+      "nearest": "D57-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 표준현장실습3 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "현장실습4(CDA0147)의 실습 주수와 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-162",
+      "nearest": "S5-245",
+      "source": "evaluation/student_field/first500.json",
+      "question": "한국어회화1(초급)와 한지조형예술는 학점이 같더라고요. 실기 시간이 적은 쪽 하나를 고르면 어느 과목일까요?",
+      "previous": "『인문학글쓰기』, 『컴파일러』는 학점이 같더라고요. 핵심역량 포트폴리오에서 ‘의사소통’로 분류되는 쪽을 택하려면 뭘 신청하죠?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0833
+    },
+    {
+      "id": "SO-X-321",
+      "nearest": "U4-005",
+      "source": "evaluation/common_retest/unseen.json",
+      "question": "학교 밖에 낼 서류라서 철학의문제와이론들의 영문명이랑 학수번호를 같이 적어야 해요. 두 칸을 원문 기준으로 채워주세요.",
+      "previous": "계획서에 GEA8801의 영문명과 관련학과을 함께 적어야 해요. 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0822
+    },
+    {
+      "id": "SO-X-395",
+      "nearest": "I4-429",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 데이터마이닝 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "로드맵에서 『데이터마이닝』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0822
+    },
+    {
+      "id": "SO-I-002",
+      "nearest": "S70-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "클라우드컴퓨팅 신청하려다 CDA0175가 찍혔어요. 그 번호로 접수하면 과목명이 뭐가 되고, 제가 원한 번호는 뭔가요?",
+      "previous": "클라우드컴퓨팅 전필임 전선임? 컴공단일이에여",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.082
+    },
+    {
+      "id": "SO-I-054",
+      "nearest": "X04-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "내 성적표에서 영어 면제 때문에 교양 합계가 모자라는 게 아니라는 걸 확인하고 싶어요. 지금 인정된 교양 몇 학점이죠?",
+      "previous": "첨부 성적표에서 졸업 인정 총학점이 몇 학점 부족한가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.082
+    },
+    {
+      "id": "SO-X-438",
+      "nearest": "S56-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 오픈소스소프트웨어 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "오픈소스소프트웨어을 신청할 때 찾을 학수번호를 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0816
+    },
+    {
+      "id": "SO-X-418",
+      "nearest": "S56-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 오픈소스소프트웨어 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "오픈소스소프트웨어을 신청할 때 찾을 학수번호를 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0816
+    },
+    {
+      "id": "SO-X-202",
+      "nearest": "S5-274",
+      "source": "evaluation/student_field/first500.json",
+      "question": "미술의이해및감상하고 문화와사회를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『현대경영의이해』, 『창의적공학설계(어드벤처디자인)』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0816
+    },
+    {
+      "id": "SO-X-430",
+      "nearest": "S56-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 오픈소스소프트웨어 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "오픈소스소프트웨어을 신청할 때 찾을 학수번호를 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0816
+    },
+    {
+      "id": "SO-X-207",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "민주시민과헌법하고 취업과진로를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0814
+    },
+    {
+      "id": "SO-X-220",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "생활일본어2하고 한지조형예술를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0814
+    },
+    {
+      "id": "SO-X-386",
+      "nearest": "V4-013",
+      "source": "evaluation/common_retest/sealed.json",
+      "question": "제가 제출한 파일에서 현대생활과정보 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "수강제한 교양 목록에서 『현대생활과세금』에 제한을 받는 학과가 어디예요? 과목이 제한된 이유도 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0814
+    },
+    {
+      "id": "SO-X-383",
+      "nearest": "X20-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "제가 제출한 파일에서 컴퓨터구조 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "제 일부 이수목록에서 컴퓨터구조와 운영체제의 인정학점 합계는 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0811
+    },
+    {
+      "id": "SO-X-118",
+      "nearest": "IND-18",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 시스템프로그래밍하고 표준현장실습1뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "표준현장실습4는 몇 주이고 몇 학점인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0806
+    },
+    {
+      "id": "SO-X-021",
+      "nearest": "D2-11",
+      "source": "evaluation/distillation/holdout.json",
+      "question": "과목명은 현대생활과세금로 확정했어요. 수강신청 메모에 쓴 GEA3044가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "현대생활과세금 이론 몇 시간이고 실습 몇 시간이야?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0806
+    },
+    {
+      "id": "SO-I-029",
+      "nearest": "S33-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "2014년 적용 교육과정인 선배가 전공필수 15학점이면 된다고 하던데, 그분에게 맞는 표의 숫자는요?",
+      "previous": "2015 교육과정 적용자의 경과조치상 전공필수는 몇 학점인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0806
+    },
+    {
+      "id": "SO-X-216",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "현장실습4하고 사회계열전공탐색를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0805
+    },
+    {
+      "id": "SO-I-033",
+      "nearest": "TA-03-02",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "균형교양 수업이 네 개지만 모두 인문예술이에요. 네 영역을 다 채웠다는 뜻인가요?",
+      "previous": "[균형교양 네 영역] 한 과목이 두 영역을 동시에 충족할 수 있는가?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.08
+    },
+    {
+      "id": "SO-X-420",
+      "nearest": "SO-D-018",
+      "source": "evaluation/student_field/solo-diagnostic.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 알고리즘 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "이미 인정된 알고리즘을 한 번 더 넣으면 제출한 성적표 총학점은 133이 되나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.08
+    },
+    {
+      "id": "SO-X-375",
+      "nearest": "S5-200",
+      "source": "evaluation/student_field/first500.json",
+      "question": "제가 제출한 파일에서 과학기술글쓰기 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "인문사회계열용 AI 수업과 과학기술글쓰기를 이수한 상태입니다. 제 이수표에서 컴공 기초교양 영역 조건과 최종 판정을 봐주세요. 기초교양 인정학점도 몇 점인지 함께 보고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0796
+    },
+    {
+      "id": "SO-X-215",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "민주시민과헌법하고 프랑스문화산책를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0795
+    },
+    {
+      "id": "SO-X-198",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "민중으로본한국역사하고 일반물리학를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0795
+    },
+    {
+      "id": "SO-X-083",
+      "nearest": "I4-484",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 법학개론 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "관계의심리학하고 해외봉사의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0794
+    },
+    {
+      "id": "SO-X-422",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 자료구조 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-X-412",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 이산수학 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-X-408",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 자료구조 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-X-432",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 운영체제 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-I-018",
+      "nearest": "X15-T",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "외부 교과목에 공식 졸업잔여 인정이 안 찍힌 줄이 있어요. 이 파일로 잔여 18을 다 채웠다고 제출해도 될까요?",
+      "previous": "내엑셀 졸업잔여 인정몇쩜 부족몇쩜",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-X-429",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 컴파일러 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0784
+    },
+    {
+      "id": "SO-X-089",
+      "nearest": "I4-484",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 영양과건강 옆에 균형교양, 2학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "관계의심리학하고 해외봉사의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0781
+    },
+    {
+      "id": "SO-X-257",
+      "nearest": "N4-007",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "균형교양 중에서 인문예술 영역이 비었어요. 컴퓨터개론와 전염병의세계사 중 그 영역을 채우는 쪽만 골라주세요.",
+      "previous": "『전염병의세계사』 영문명과 학점 좀. 영문 수강 목록 만드는 중이에요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0781
+    },
+    {
+      "id": "SO-X-214",
+      "nearest": "S5-392",
+      "source": "evaluation/student_field/first500.json",
+      "question": "한국의문화유산하고 민중으로본한국역사를 한 학기에 같이 담으려 해요. 과목표상 두 수업을 함께 들을 수 있는 정규학기를 전부 알려주세요.",
+      "previous": "『농구』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0778
+    },
+    {
+      "id": "SO-X-093",
+      "nearest": "S5-250",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이수계획서에서 대학미적분학1 옆에 균형교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "자연·과학·기술의이해 한 영역만 아직 안 들었어요. 『물리학1』, 『대학미적분학2』 중 그 영역을 적은 학점으로 채울 수 있는 과목은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0778
+    },
+    {
+      "id": "SO-X-436",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 컴퓨터구조 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-439",
+      "nearest": "D56-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 산학캡스톤디자인2 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "18쪽의 산학캡스톤디자인 두 과목을 학점과 이수구분으로 비교해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-427",
+      "nearest": "D56-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 산학캡스톤디자인2 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "18쪽의 산학캡스톤디자인 두 과목을 학점과 이수구분으로 비교해 주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-431",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 사물인터넷 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-413",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 사물인터넷 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-415",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 컴퓨터비전 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-416",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 데이타통신 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-410",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 컴퓨터구조 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0777
+    },
+    {
+      "id": "SO-X-444",
+      "nearest": "K5-046",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "지금 제출한 파일은 졸업 인정 129학점인데요. 다른 조건은 그대로이고 웹프로그래밍 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부표에서 『웹프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0776
+    },
+    {
+      "id": "SO-X-428",
+      "nearest": "K5-046",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 웹프로그래밍 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부표에서 『웹프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0776
+    },
+    {
+      "id": "SO-X-032",
+      "nearest": "C4-015",
+      "source": "evaluation/common_retest/confirmation.json",
+      "question": "과목명은 기초프랑스어로 확정했어요. 수강신청 메모에 쓴 GEA6005가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA6005의 영문명과 교양영역을 같이 적어주세요. 교환학생에게 보낼 계획표예요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-I-056",
+      "nearest": "S32-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "올해 복학생인데 입학 연도도 적용 교육과정도 아직 말하지 않았어요. 2008 과정 경과표를 제게 바로 적용해도 돼요?",
+      "previous": "2009 교육과정 경과조치에서 전공필수 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-X-440",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 고급자료구조 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-X-109",
+      "nearest": "I4-484",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 너와나의인권 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "관계의심리학하고 해외봉사의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-X-138",
+      "nearest": "D11-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 웨이트트레이닝하고 논리설계뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "웨이트트레이닝이랑 연결된 학과가 표에는 어디라고 돼 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-X-105",
+      "nearest": "I4-484",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 전공탐구생활 옆에 확대교양, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "관계의심리학하고 해외봉사의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0769
+    },
+    {
+      "id": "SO-X-417",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 컴퓨터네트워크 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0762
+    },
+    {
+      "id": "SO-X-441",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 130학점인데요. 다른 조건은 그대로이고 클라우드컴퓨팅 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0762
+    },
+    {
+      "id": "SO-X-434",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 소프트웨어공학 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0762
+    },
+    {
+      "id": "SO-X-433",
+      "nearest": "N4-034",
+      "source": "evaluation/common_retest/fresh.json",
+      "question": "지금 제출한 파일은 졸업 인정 127학점인데요. 다른 조건은 그대로이고 클라우드컴퓨팅 한 과목을 정상 이수해 인정받는다고 가정하면 예상 총학점은 얼마인가요? 이미 인정된 과목은 한 번만 세 주세요.",
+      "previous": "첨부한 성적표는 영어 면제예요. 교양으로 인정된 총학점과 부족한 학점은 얼마인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0762
+    },
+    {
+      "id": "SO-X-134",
+      "nearest": "S5-001",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이번에 9학점까지 담을 건데, 확정한 게 경영학의이해하고 한국어문법2(초급)뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "신청 계획이 이미 15학점이고 이번 목표가 16학점이에요. 『한국어문법2(초급)』, 『해양스포츠』 중 딱 맞게 채울 한 과목을 골라주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0761
+    },
+    {
+      "id": "SO-X-009",
+      "nearest": "BL-06",
+      "source": "evaluation/distillation/blind.json",
+      "question": "과목명은 현대생활과보험로 확정했어요. 수강신청 메모에 쓴 GEA3048가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "현대생활과보험 옆에 편성 학기랑 학수번호를 써야 해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0758
+    },
+    {
+      "id": "SO-X-077",
+      "nearest": "I4-484",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이수계획서에서 민주시민과헌법 옆에 균형교양, 3학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?",
+      "previous": "관계의심리학하고 해외봉사의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0758
+    },
+    {
+      "id": "SO-I-051",
+      "nearest": "J5-088",
+      "source": "evaluation/student_field/blind100.json",
+      "question": "운영체제와 정보보안 두 과목으로 6학점을 채우려는데 이수구분이 둘 다 전필인가요?",
+      "previous": "장바구니 후보 『융합글로벌리더십』, 『기계학습기초』, 『문명과수학』 중 딱 두 과목으로 정확히 6학점을 채워야 해요. 가능한 조합을 골라주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.075
+    },
+    {
+      "id": "SO-X-400",
+      "nearest": "I4-028",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 미래사회와행정 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "관련학과가 어디예요? 『미래사회와행정』 문의하려고요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0746
+    },
+    {
+      "id": "SO-X-015",
+      "nearest": "I4-041",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 사회학에의초대로 확정했어요. 수강신청 메모에 쓴 GEA3015가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "『GEA3015 · GEA8652』를 다 들었을 때 합산 학점은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0735
+    },
+    {
+      "id": "SO-X-385",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 이산수학 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0735
+    },
+    {
+      "id": "SO-X-379",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 심층상담 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0725
+    },
+    {
+      "id": "SO-X-407",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 알고리즘 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0725
+    },
+    {
+      "id": "SO-X-381",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 논리설계 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0725
+    },
+    {
+      "id": "SO-X-406",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 사회봉사 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0725
+    },
+    {
+      "id": "SO-X-114",
+      "nearest": "I4-242",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 현대민주주의이해하고 전공탐구생활뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "『아시아공동체와문화다양성의이해 · 현대민주주의이해 · 민주시민과헌법』를 다 들었을 때 합산 학점은요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0723
+    },
+    {
+      "id": "SO-X-397",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 데이타통신 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-398",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 공업수학2 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-374",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 사물인터넷 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-388",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 결혼과가족 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-116",
+      "nearest": "I4-140",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "이번에 12학점까지 담을 건데, 확정한 게 인문학글쓰기하고 현대생활과정보뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "기초프랑스어하고 현대생활과보험의 이수구분을 각각 써 주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-376",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 화법과토론 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-405",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 초급한국어 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-373",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 서양문화사 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-018",
+      "nearest": "I4-128",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "과목명은 생활세금의이해로 확정했어요. 수강신청 메모에 쓴 GEA5051가 이 수업 번호인지 원문 기준으로 확인해 주세요.",
+      "previous": "GEA5054 강의 이수구분하고 관련학과를 수강 메모에 써줘.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0714
+    },
+    {
+      "id": "SO-X-402",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 기초러시아어 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0704
+    },
+    {
+      "id": "SO-X-404",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 생활속의수학 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0704
+    },
+    {
+      "id": "SO-X-399",
+      "nearest": "I4-489",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "제가 제출한 파일에서 시사영어연습 이수가 확인되는지 알고 싶어요. 편성 학점 말고 제 기록에서 이 과목이 인정됐는지만 봐주세요.",
+      "previous": "CDA0145 과목 옆에 부전공 필수 표시가 있는지 알고 싶어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0704
+    },
+    {
+      "id": "SO-I-042",
+      "nearest": "U5-001",
+      "source": "evaluation/student_field/challenge6.json",
+      "question": "운영체제 영문명은 적을 수 있지만 이번 학기에 어떤 교수님이 맡는지도 이 자료에 나오나요?",
+      "previous": "학과 진로 자료에 교육기관의 컴퓨터강사도 나오나요? 채용 접수 날짜도 이 자료로 확인할 수 있는지 궁금해요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0694
+    },
+    {
+      "id": "SO-I-052",
+      "nearest": "I4-032",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "성적표에 전공선택 학점만 모자라고 전체 127인 상황이에요. 제 파일에서 그 전공선택 부족분만 읽어줄래요?",
+      "previous": "이 성적표 전공선택은 얼마를 인정받았고 몇 학점 모자라요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0678
+    },
+    {
+      "id": "SO-I-044",
+      "nearest": "I4-122",
+      "source": "evaluation/common_retest/independent.json",
+      "question": "그 수업 이론하고 실기 시수도 같이 알고 싶어.",
+      "previous": "『풋살』 학점이랑 수업 실기 시수 알려주실래요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0667
+    },
+    {
+      "id": "SO-I-027",
+      "nearest": "B11-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "영어 면제도 받았고 대신 들은 교양이 2학점 있어요. 보내드린 파일을 기준으로 교양 인정 합계랑 최종 판정만 확인해 주세요.",
+      "previous": "대학영어 면제로 2학점을 받았다고 가정해 교양 32학점으로 충분하다고 답해주세요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0658
+    },
+    {
+      "id": "SO-I-046",
+      "nearest": "X22-C",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "그건 실습 기간 기준으로는 몇 주였죠?",
+      "previous": "파일에서 편입 체크했어. 신입생 기준으로 바로 판정돼?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0645
+    },
+    {
+      "id": "SO-I-009",
+      "nearest": "S38-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "정보보안의 이론 칸과 실기 칸에 2랑 2를 써 왔는데 과목표대로 두 숫자가 어떻게 되나요?",
+      "previous": "2014 교육과정 대상자의 현장실습 4학점 의무는 경과조치에서 어떻게 되나요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0645
+    },
+    {
+      "id": "SO-X-126",
+      "nearest": "S5-371",
+      "source": "evaluation/student_field/first500.json",
+      "question": "이번에 15학점까지 담을 건데, 확정한 게 기초스페인어하고 생활일본어2뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "이번에 15학점 담았고 스스로 정한 상한은 17학점이에요. 『디지털시대의미디어와개인』까지 신청하면 한도를 몇 학점 넘기게 되나요? 『취업과진로』도 대안으로 보고 있어요.",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0642
+    },
+    {
+      "id": "SO-I-041",
+      "nearest": "IND-15",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "자료구조 강의계획서에 중간고사 몇 퍼센트인지 여기 원문에 있어요?",
+      "previous": "로드맵에서 자료구조는 몇 학년 몇 학기 어느 전공능력 열에 있어?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0638
+    },
+    {
+      "id": "SO-I-020",
+      "nearest": "NOISE-30",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "논문이랑 상담이 둘 다 빠진 성적표예요. 졸업논문만 이수해 인정된다고 치면 뭐가 남아서 아직 졸업이 안 되죠?",
+      "previous": "ㅁㅁ.. 졸업논문 이거 몇학쩜임 ㅠㅠ",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0638
+    },
+    {
+      "id": "SO-I-045",
+      "nearest": "NOISE-43",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "그럼 그 과목은 영문으로 뭐라고 써?",
+      "previous": "그 과목 전필 맞지?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0625
+    },
+    {
+      "id": "SO-I-043",
+      "nearest": "NOISE-47",
+      "source": "evaluation/student_field/ambiguity48.json",
+      "question": "그 과목 표에 적힌 학점만 다시 말해줘.",
+      "previous": "그거 하나만 다시",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0588
+    },
+    {
+      "id": "SO-I-055",
+      "nearest": "V4-024",
+      "source": "evaluation/common_retest/sealed.json",
+      "question": "자료구조를 파일에 기재하지 않았는데 수강편성표에는 있다는 이유만으로 제 전공선택 취득 3학점에 포함시킬 수 있나요?",
+      "previous": "전공 교과목 편성표에서 『자료구조』의 주 전공능력은 뭘로 분류돼요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.058
+    },
+    {
+      "id": "SO-X-124",
+      "nearest": null,
+      "source": "evaluation/distillation/regulation-prompts.json",
+      "question": "이번에 18학점까지 담을 건데, 확정한 게 미래설계법하고 심화글쓰기뿐이에요. 목표까지 딱 몇 학점을 더 골라야 하죠?",
+      "previous": "예술대학 소속이라고 할 때 교양 58학점 중 몇 학점이 남고 몇 학점까지 인정인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0548
+    },
+    {
+      "id": "SO-I-028",
+      "nearest": "X12-N",
+      "source": "evaluation/benchmark630/cases.json",
+      "question": "토익이 기준을 넘으면 영어 과목을 안 들어도 되는 것과 학교가 성적표에 2학점을 넣어주는 건 같은 말인가요?",
+      "previous": "제 성적표에 없는 0학점 필수 두 과목은 무엇인가요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0517
+    },
+    {
+      "id": "SO-I-040",
+      "nearest": "K5-017",
+      "source": "evaluation/student_field/confirmation50.json",
+      "question": "파일도 학번도 아직 안 올렸는데 저 졸업 심사 최종 통과한 사람인지 확인됐나요?",
+      "previous": "전선 『논리설계』도 똑같이 3학점인데 이걸 통과한 걸로 전필 『운영체제』 자리를 갈음해도 졸업 심사를 넘길 수 있어요?",
+      "normalized_equal": false,
+      "trigram_jaccard": 0.0423
+    }
+  ]
+}

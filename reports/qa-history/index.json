@@ -1,9 +1,9 @@
 {
-  "records": 25655,
-  "text_answers": 22971,
+  "records": 33947,
+  "text_answers": 30129,
   "unresolved_questions": [],
   "systems": {
-    "우리": 25230,
+    "우리": 33522,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -861,6 +861,209 @@
       "records": 12,
       "text_answers": 12,
       "sha256": "d56ff3d11aeda7c928508f1151bdeb34d9ac0999a06ec03776befa8f5a6f5442"
+    },
+    {
+      "raw": "reports/student-field/solo-base-500.jsonl",
+      "archive": "runs/student-field/solo-base-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "78f991fcad70be22e086d1add3cc8585b689f21a28a98556c166396ef0e29768"
+    },
+    {
+      "raw": "reports/student-field/solo-base-630.jsonl",
+      "archive": "runs/student-field/solo-base-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "ede3cde4df64ec4d7316b2b01eb9fa5855f42607f5c364c281214e45dd9c5bac"
+    },
+    {
+      "raw": "reports/student-field/solo-base-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-base-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "985eea89b93df653c372b52be034ac1e8808cdbfef0981a6df565c419a56bd55"
+    },
+    {
+      "raw": "reports/student-field/solo-base-transfer.jsonl",
+      "archive": "runs/student-field/solo-base-transfer.jsonl.gz",
+      "records": 29,
+      "text_answers": 24,
+      "sha256": "8502caf0103e694e16eb9c2c84c53ec7d706f151ddea8b284a315e52f1425af5"
+    },
+    {
+      "raw": "reports/student-field/solo-v1-500.jsonl",
+      "archive": "runs/student-field/solo-v1-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "43b33c5e65c9cb11d8340181e5e26eef765c5c8f7ba85f31ca831e42da9fb3b2"
+    },
+    {
+      "raw": "reports/student-field/solo-v1-630.jsonl",
+      "archive": "runs/student-field/solo-v1-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "0833b8adfa9083b29e1e7f364e4a58f8d3487c3dbe2ba0fc1d606269023c39f8"
+    },
+    {
+      "raw": "reports/student-field/solo-v1-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-v1-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "4fa3503c5936b1bdf6630e01e8b0b847db2396962252defd88f5bb072ff5c7e4"
+    },
+    {
+      "raw": "reports/student-field/solo-v2-500.jsonl",
+      "archive": "runs/student-field/solo-v2-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "15ff32bb80ecbdefb3ffed9c99967661781027fcc2ca0757a941594fe723f955"
+    },
+    {
+      "raw": "reports/student-field/solo-v2-630.jsonl",
+      "archive": "runs/student-field/solo-v2-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "18a884dc4e88cba4a57f0477f321945e3c56a4afb9bdd3c00eb68afdb423a3d4"
+    },
+    {
+      "raw": "reports/student-field/solo-v2-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-v2-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "fc9c39d885b6e3c109804061f564d6b12987cfad7d88fcea350ccad1f225fa59"
+    },
+    {
+      "raw": "reports/student-field/solo-v2-repeat.jsonl",
+      "archive": "runs/student-field/solo-v2-repeat.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "cbe3ee73bea7e1272f09e449cfdda915c24b7c462340af542e617a13813415dc"
+    },
+    {
+      "raw": "reports/student-field/solo-v3-500.jsonl",
+      "archive": "runs/student-field/solo-v3-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "99cdbc9206f4cc3813651e48a1f44a8a945fa81f7d3f9b6d9713b4dda439a882"
+    },
+    {
+      "raw": "reports/student-field/solo-v3-630.jsonl",
+      "archive": "runs/student-field/solo-v3-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "a8c5f083428aadac91e62eff1317715c6e624969a0b63e3f8f45bea270350b33"
+    },
+    {
+      "raw": "reports/student-field/solo-v3-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-v3-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "9396f7447f153c933b49d052af88212481324209ea45fab28e30ca691900124f"
+    },
+    {
+      "raw": "reports/student-field/solo-v3-repeat.jsonl",
+      "archive": "runs/student-field/solo-v3-repeat.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "9e55fb31f12a6319860ebd8576780d51a7ea96921e0994f0b014cc7397b8188a"
+    },
+    {
+      "raw": "reports/student-field/solo-v3-transfer.jsonl",
+      "archive": "runs/student-field/solo-v3-transfer.jsonl.gz",
+      "records": 29,
+      "text_answers": 24,
+      "sha256": "f04d627cbcfd5bffc933960a99454a4d9691c016792a1ac0a157bbd08071dc34"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-500.jsonl",
+      "archive": "runs/student-field/solo-v4-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "c856757107f414cbe3a01cd1accf6282da0b05fdf0b8a2845eb6ad61be7bb8a7"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-630.jsonl",
+      "archive": "runs/student-field/solo-v4-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "959b766315fc698d8489aa7a18f29271e50257af8bd86b4d8cbc7a08746ece04"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-confirm.jsonl",
+      "archive": "runs/student-field/solo-v4-confirm.jsonl.gz",
+      "records": 21,
+      "text_answers": 17,
+      "sha256": "245f1f50061d60b167cfd25d8b9abf80008c5c5cb6200bcb51c802848c5a1d2e"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-v4-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "467dfa8d9ab7c8f3c7c7607c0e3b1205fef2531e7196642ab0a6b08888f12831"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-repeat.jsonl",
+      "archive": "runs/student-field/solo-v4-repeat.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "5cfc8b83492b4b4d14b39e10887b150df7df59f74758e674aebebff909611563"
+    },
+    {
+      "raw": "reports/student-field/solo-v4-transfer.jsonl",
+      "archive": "runs/student-field/solo-v4-transfer.jsonl.gz",
+      "records": 29,
+      "text_answers": 24,
+      "sha256": "8b94efba8892f6c9d5e67e99a71644511f30169ec1ba879111dd3d7e5fb2232d"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-500.jsonl",
+      "archive": "runs/student-field/solo-v5-500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "30659ccedf8b8c37e7859f8592a7410cd803911f42c996369f7863d692825608"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-630.jsonl",
+      "archive": "runs/student-field/solo-v5-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "5005d77c1bfeb402a593cd9c659f1517ff7c475eba9272aa9c12b22ad919f5ab"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-confirm.jsonl",
+      "archive": "runs/student-field/solo-v5-confirm.jsonl.gz",
+      "records": 21,
+      "text_answers": 17,
+      "sha256": "dc295ae4e5e92246ce63a820bdcfc2207050134246d8ecf8b7f6b50b0c6be11e"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-diagnostic.jsonl",
+      "archive": "runs/student-field/solo-v5-diagnostic.jsonl.gz",
+      "records": 46,
+      "text_answers": 32,
+      "sha256": "5160d8411172346f223ca904d2d52851c1ef2ff2b7796bb1dba6f42ed6ef9cf3"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-repeat.jsonl",
+      "archive": "runs/student-field/solo-v5-repeat.jsonl.gz",
+      "records": 6,
+      "text_answers": 6,
+      "sha256": "741c9a3577a8227b039212014d284f35c96d29d80662fa5cc1b204341d654167"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-scope.jsonl",
+      "archive": "runs/student-field/solo-v5-scope.jsonl.gz",
+      "records": 10,
+      "text_answers": 8,
+      "sha256": "a6284fed223ca23e7f473fc1db9c8770041f89f8d7da97d60a2a0891da4c8e9c"
+    },
+    {
+      "raw": "reports/student-field/solo-v5-transfer.jsonl",
+      "archive": "runs/student-field/solo-v5-transfer.jsonl.gz",
+      "records": 29,
+      "text_answers": 24,
+      "sha256": "b3d358b2d8e61c4ff441f8f5f583fcbb32409dd68a7e84516580eb32ff9fd8f3"
     },
     {
       "raw": "reports/student-field/teacher-ambiguity-train.jsonl",

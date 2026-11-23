@@ -1,0 +1,46 @@
+{
+  "tag": "solo-base-630",
+  "bank": "legacy630",
+  "n": 630,
+  "product": "4ef6719314a1256832bdaf96970dc8e49ea3dc8f",
+  "grades": {
+    "P": 628,
+    "S": 2
+  },
+  "latency": {
+    "observed": 630,
+    "first_median": 13.550000190734863,
+    "first_p95": 71.7999997138977,
+    "done_median": 17.850000143051147,
+    "done_p95": 73.40000009536743
+  },
+  "file_uploads": 75,
+  "file_engine_exact": 75,
+  "file_median_ms": 13.599999904632568,
+  "file_chat_exact": 75,
+  "slow_count": 33,
+  "group_scores": {
+    "교수": {
+      "P": 26
+    },
+    "조교": {
+      "P": 44
+    },
+    "독립": {
+      "P": 20
+    },
+    "학생": {
+      "P": 223,
+      "S": 2
+    },
+    "PDF": {
+      "P": 180
+    },
+    "보안·범위": {
+      "P": 60
+    },
+    "성적표": {
+      "P": 75
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "tag": "solo-v5-repeat",
+  "bank": "solo-repeat6",
+  "n": 6,
+  "product": "19514277c410580b1f1ebf83219577003648f77f",
+  "grades": {
+    "P": 6
+  },
+  "latency": {
+    "observed": 6,
+    "first_median": 6.699999809265137,
+    "first_p95": 13.599999904632568,
+    "done_median": 10.150000095367432,
+    "done_p95": 14.800000190734863
+  },
+  "file_uploads": 0,
+  "file_engine_exact": 0,
+  "file_median_ms": null,
+  "file_chat_exact": 0,
+  "slow_count": 1,
+  "group_scores": {
+    "반복 시 부족분 유지": {
+      "P": 6
+    }
+  }
+}

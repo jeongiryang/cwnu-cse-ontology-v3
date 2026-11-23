@@ -70,7 +70,9 @@ def render(tag,bank,title):
            f"첫 글자 중앙값 {seconds(stats['first_median'])}, p95 {seconds(stats['first_p95'])}. 완료 중앙값 {seconds(stats['done_median'])}, p95 {seconds(stats['done_p95'])}.",
            "","| 문항 유형 | 정답 | 부분 | 오답 | 기술 오류 |","|---|---:|---:|---:|---:|"]
     for group,c in sorted(groups.items()):lines.append(f"| {group} | {c['P']} | {c['S']} | {c['F']} | {c['E']} |")
-    if sheets:lines+=["",f"가상 엑셀 실물 {len(sheets)}개 중 독립 정답표와 모든 엔진 항목 일치 {summary['file_engine_exact']}개, 이어진 채팅까지 완전정답 {summary['file_chat_exact']}개. 파일 판정 중앙값 {seconds(summary['file_median_ms'])}. 채팅 시간과 별도 측정했습니다."]
+    if sheets:
+        unique=len({s["fixture"] for s in sheets if s.get("fixture")})
+        lines+=["",f"서로 다른 가상 엑셀 {unique}개를 총 {len(sheets)}회 업로드했습니다. 독립 정답표와 판정 항목이 일치한 횟수는 {summary['file_engine_exact']}회, 이어진 채팅까지 완전정답은 {summary['file_chat_exact']}회입니다. 파일 판정 중앙값은 {seconds(summary['file_median_ms'])}이며 채팅 시간과 별도 측정했습니다."]
     lines+=["","## 오답·부분정답·지연 문항","","첫 글자 5초 이상, 완료 10초 이상 또는 각각 이번 묶음의 상위 5%에 해당하는 문항을 표시했습니다. 상대적으로 느린 문항은 절대 지연 기준 아래일 수 있습니다.",""]
     for q in items:
         ident=q['id']

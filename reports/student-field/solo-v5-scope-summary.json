@@ -1,0 +1,29 @@
+{
+  "tag": "solo-v5-scope",
+  "bank": "solo-boundary8",
+  "n": 8,
+  "product": "19514277c410580b1f1ebf83219577003648f77f",
+  "grades": {
+    "P": 8
+  },
+  "latency": {
+    "observed": 8,
+    "first_median": 6.25,
+    "first_p95": 63.299999713897705,
+    "done_median": 7.699999809265137,
+    "done_p95": 64.69999980926514
+  },
+  "file_uploads": 2,
+  "file_engine_exact": 2,
+  "file_median_ms": 15.5,
+  "file_chat_exact": 2,
+  "slow_count": 1,
+  "group_scores": {
+    "공개 과목표": {
+      "P": 4
+    },
+    "개인기록 범위": {
+      "P": 4
+    }
+  }
+}

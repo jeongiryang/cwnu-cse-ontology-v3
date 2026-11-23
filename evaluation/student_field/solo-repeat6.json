@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SO-R-001",
+    "question": "일반 컴공 신입생이 교양 33학점을 취득하면 최소 기준까지 몇 학점 부족합니까?",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  },
+  {
+    "id": "SO-R-002",
+    "question": "컴공 신입 교양33이면 몇학점 모자라여",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  },
+  {
+    "id": "SO-R-003",
+    "question": "일반 컴공 신입생이 교양 33학점을 취득하면 최소 기준까지 몇 학점 부족합니까?",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  },
+  {
+    "id": "SO-R-004",
+    "question": "컴공 신입 교양33이면 몇학점 모자라여",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  },
+  {
+    "id": "SO-R-005",
+    "question": "일반 컴공 신입생이 교양 33학점을 취득하면 최소 기준까지 몇 학점 부족합니까?",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  },
+  {
+    "id": "SO-R-006",
+    "question": "컴공 신입 교양33이면 몇학점 모자라여",
+    "gold": "33학점에서 최소 34학점까지 1학점 부족하다.",
+    "group": "반복 시 부족분 유지",
+    "operation": "반복 시 부족분 유지",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "answer": {},
+    "source": "PDF 16쪽 이수학점구조표의 교양 합계"
+  }
+]

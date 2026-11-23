@@ -1,6 +1,6 @@
 # 테스트 질문·실제 답변 이력
 
-실행 기록 147묶음, 보관 행 25655개. 실제 답변 본문이 있는 행은 22971개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
+실행 기록 176묶음, 보관 행 33947개. 실제 답변 본문이 있는 행은 30129개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
 
 같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.
 
@@ -136,6 +136,35 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [student-field/release-noise.jsonl](../student-field/release-noise.jsonl) | 56 | 56 |
 | [student-field/release-repeat.jsonl](../student-field/release-repeat.jsonl) | 24 | 24 |
 | [student-field/release-terms.jsonl](../student-field/release-terms.jsonl) | 12 | 12 |
+| [student-field/solo-base-500.jsonl](../student-field/solo-base-500.jsonl) | 599 | 504 |
+| [student-field/solo-base-630.jsonl](../student-field/solo-base-630.jsonl) | 705 | 630 |
+| [student-field/solo-base-diagnostic.jsonl](../student-field/solo-base-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-base-transfer.jsonl](../student-field/solo-base-transfer.jsonl) | 29 | 24 |
+| [student-field/solo-v1-500.jsonl](../student-field/solo-v1-500.jsonl) | 599 | 504 |
+| [student-field/solo-v1-630.jsonl](../student-field/solo-v1-630.jsonl) | 705 | 630 |
+| [student-field/solo-v1-diagnostic.jsonl](../student-field/solo-v1-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-v2-500.jsonl](../student-field/solo-v2-500.jsonl) | 599 | 504 |
+| [student-field/solo-v2-630.jsonl](../student-field/solo-v2-630.jsonl) | 705 | 630 |
+| [student-field/solo-v2-diagnostic.jsonl](../student-field/solo-v2-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-v2-repeat.jsonl](../student-field/solo-v2-repeat.jsonl) | 6 | 6 |
+| [student-field/solo-v3-500.jsonl](../student-field/solo-v3-500.jsonl) | 599 | 504 |
+| [student-field/solo-v3-630.jsonl](../student-field/solo-v3-630.jsonl) | 705 | 630 |
+| [student-field/solo-v3-diagnostic.jsonl](../student-field/solo-v3-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-v3-repeat.jsonl](../student-field/solo-v3-repeat.jsonl) | 6 | 6 |
+| [student-field/solo-v3-transfer.jsonl](../student-field/solo-v3-transfer.jsonl) | 29 | 24 |
+| [student-field/solo-v4-500.jsonl](../student-field/solo-v4-500.jsonl) | 599 | 504 |
+| [student-field/solo-v4-630.jsonl](../student-field/solo-v4-630.jsonl) | 705 | 630 |
+| [student-field/solo-v4-confirm.jsonl](../student-field/solo-v4-confirm.jsonl) | 21 | 17 |
+| [student-field/solo-v4-diagnostic.jsonl](../student-field/solo-v4-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-v4-repeat.jsonl](../student-field/solo-v4-repeat.jsonl) | 6 | 6 |
+| [student-field/solo-v4-transfer.jsonl](../student-field/solo-v4-transfer.jsonl) | 29 | 24 |
+| [student-field/solo-v5-500.jsonl](../student-field/solo-v5-500.jsonl) | 599 | 504 |
+| [student-field/solo-v5-630.jsonl](../student-field/solo-v5-630.jsonl) | 705 | 630 |
+| [student-field/solo-v5-confirm.jsonl](../student-field/solo-v5-confirm.jsonl) | 21 | 17 |
+| [student-field/solo-v5-diagnostic.jsonl](../student-field/solo-v5-diagnostic.jsonl) | 46 | 32 |
+| [student-field/solo-v5-repeat.jsonl](../student-field/solo-v5-repeat.jsonl) | 6 | 6 |
+| [student-field/solo-v5-scope.jsonl](../student-field/solo-v5-scope.jsonl) | 10 | 8 |
+| [student-field/solo-v5-transfer.jsonl](../student-field/solo-v5-transfer.jsonl) | 29 | 24 |
 | [student-field/teacher-ambiguity-train.jsonl](../student-field/teacher-ambiguity-train.jsonl) | 12 | 12 |
 | [student-field/teacher-ambiguity48.jsonl](../student-field/teacher-ambiguity48.jsonl) | 56 | 56 |
 | [student-field/teacher-common36.jsonl](../student-field/teacher-common36.jsonl) | 36 | 36 |

@@ -1,0 +1,50 @@
+{
+  "tag": "solo-v3-diagnostic",
+  "bank": "solo-diagnostic",
+  "n": 32,
+  "product": "91056f445572f33372ea8dc8105ef5a618ada8aa",
+  "grades": {
+    "P": 32
+  },
+  "latency": {
+    "observed": 32,
+    "first_median": 6.549999952316284,
+    "first_p95": 4010.5,
+    "done_median": 8.200000286102295,
+    "done_p95": 6541.599999904633
+  },
+  "file_uploads": 14,
+  "file_engine_exact": 14,
+  "file_median_ms": 11.950000047683716,
+  "file_chat_exact": 14,
+  "slow_count": 2,
+  "group_scores": {
+    "코드 대조": {
+      "P": 4
+    },
+    "강의량 확인": {
+      "P": 3
+    },
+    "수강 메모": {
+      "P": 3
+    },
+    "업로드 과목": {
+      "P": 6
+    },
+    "예상 판정": {
+      "P": 6
+    },
+    "원문 조회": {
+      "P": 5
+    },
+    "범위 구분": {
+      "P": 2
+    },
+    "과목 구별": {
+      "P": 1
+    },
+    "현재와 가정": {
+      "P": 2
+    }
+  }
+}

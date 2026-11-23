@@ -1,0 +1,12 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "solo-diagnostic",
+  "checks": {
+    "course_code": 33,
+    "course_name": 33,
+    "credits": 33,
+    "page_reference": 5
+  },
+  "total": 104,
+  "differences": []
+}
