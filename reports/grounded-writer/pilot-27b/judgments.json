@@ -1,0 +1,152 @@
+{
+  "0020e77e3b3e1d2361ab": {
+    "id": "CL-A-42",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "131632a5e7fbda65d2aa46f7e7be9399e8e2ce7af9c3f14849080d741899513f"
+  },
+  "00395a93b8486a4919b7": {
+    "id": "X02-C",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "1b8379a7c5a130f4fd1fb78555646da495948a94484e392345a53565b27ca920"
+  },
+  "008ddd619b9c6780bb77": {
+    "id": "S5-312",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "e84de12677e806cf58e76ddf2675a0acf329cca5b539d13acf538be5a3926420"
+  },
+  "0182256a767c64f3e7de": {
+    "id": "X16-C",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "ad7d6faf8fd238265a12e69bf83f8c291f7209078500ff84c7966383a51593e2"
+  },
+  "00010414ffdd75765581": {
+    "id": "CL-10-15",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "63b8389645a39d6cbb547cdc9e3a3dc6a613f3b7823bc9af9138581d07122ed6"
+  },
+  "005dd021b90c916f4c47": {
+    "id": "CL-01-19",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "3ef2b54010f62fb3e22be173a18ebe72634548a771adbd187a7882efc9521826"
+  },
+  "00db59edab8fdc68f625": {
+    "id": "S5-287",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "0f79ec71af3c899a9c6ed1750874a599241a5dc1f89a771cdeeb0d9cd93ae189"
+  },
+  "00de391a94bf33905159": {
+    "id": "S5-386",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "dd7a91ff79a78f8784aef34cae594228a421d5544a6cf8ac852d96485e03e21e"
+  },
+  "006f49947d508051a78c": {
+    "id": "I4-130",
+    "grade": "F",
+    "reason": "과목 행과 핵심역량을 조회했지만 근거 입력이 과목 코드와 행의 대응을 생략해 모델이 확인할 수 없다고 답했다.",
+    "answer_sha256": "a41d6145ec2f4f4121779f07b988ecec9523919dd3b2a1db6f5eba50925fb7f8"
+  },
+  "00959af3f55d39c33ea0": {
+    "id": "I4-192",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "4ade855ca4e7afc723697c93d24a42455d0a3343ee2edcd5f72240d3d335a5b8"
+  },
+  "01396a08ec3e0eecc583": {
+    "id": "CL-15-04",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "e5bb39f058cf57116960eceba2a8669a99b0ee62170519a0ddd1fb3630d10f04"
+  },
+  "00dd7a93bdcae29f5cd8": {
+    "id": "B16-T",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "405f053d3ba3dcaf10b95a1c0000c00f8a4d5251b7f185f7e79d05e66011a22c"
+  },
+  "03dc230e7b8eee4aeabd": {
+    "id": "B09-T",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "296c915e17106a3502f42556356cad5408ccacc1ab70beee017fcf00492d2977"
+  },
+  "0503d5c5cc67ced19031": {
+    "id": "NOISE-05",
+    "grade": "S",
+    "reason": "의미 없는 입력임을 구별했지만 필요한 질문을 되묻지 않았다.",
+    "answer_sha256": "ef685218217a98213d4760c10ebd641a77db3b61a3b0e767b0a2b1ba34a7b573"
+  },
+  "00d2a5a61d49db60801c": {
+    "id": "SO-X-013",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "99f458015a3fadb1bbccd1fea8c2b1eddf127e3a0a36f4cecf464028d4eebded"
+  },
+  "019c4e0edc8db7fce799": {
+    "id": "TA-11-01",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "b3e18a0ecc0916990fc041a81c1268b06095da8e5aad7d5ff4c17697f40b21a7"
+  },
+  "027d7b1d02ebc499d155": {
+    "id": "S69-N",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "59c3f88dcf6e4fb58ec5514f9fda39a3c7cbb52c7a84a16fa78bdf39401e9c1d"
+  },
+  "02c0cdd3e4f58851e9ea": {
+    "id": "TA-10-01",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "d063867741cc08be79a87e68bbfa4644bda8e4b5105bff8e452fc2311b339a6c"
+  },
+  "030d908b682db9af0cdb": {
+    "id": "S15-N",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "2400b682756d77c7b69afd06bfb4775ee4b63419e53bc62ecde14f1d46236937"
+  },
+  "02bc30a3891ccbc50580": {
+    "id": "CL-A-18",
+    "grade": "S",
+    "reason": "같은 4영역이라는 본문은 맞지만 서로 다른 두 영역을 얻느냐는 질문에 첫머리에서 네라고 답해 결론이 충돌한다.",
+    "answer_sha256": "99a8a6a472cc87ae89f862921830fc55b5e5b94282ec9dd54c61d25efd2880f6"
+  },
+  "0782bde5847be2742a1f": {
+    "id": "TA-05-03",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "fcf8a2876286a87c80a5dfd5232dba45aba5b4a67660f7a0b4ea5e745a558af4"
+  },
+  "006a1b3217dd11dac422": {
+    "id": "NOISE-32",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "2f74db4ff0b8de56016aab1a427d56196b8c8685da0e41dd3a8686abf81a9025"
+  },
+  "3056977a96ec9bb4973d": {
+    "id": "VOICE-T-10",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "43aa5bde5af3606b7e8a8eb3e674d17cc66f4639d4c04ea4f4b1b854c69e6655"
+  },
+  "19edd05683a541052afd": {
+    "id": "SO-I-046",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "e1b58f0851baaee475e53077b8e35850d4ed13ec797b401c361b21905026fdfc"
+  },
+  "4def3c9df9a59e9ffd2e": {
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "bd1729704418c04090549a1d005bfc14cbb0d94585eb3cb08f644e482a75a6c1"
+  }
+}

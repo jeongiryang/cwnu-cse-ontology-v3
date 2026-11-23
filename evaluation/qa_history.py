@@ -112,6 +112,7 @@ def history_replay_evidence(file):
             turns.insert(0,(row["id"]+"/prior",row["primer"],row["prior"]))
         for ident,question,turn in turns:
             first=turn.get("first_s");end=turn.get("done_s");answer=turn["answer"]
+            if turn.get("writer"):common["writer"]=turn["writer"]
             yield line,dict(common,id=ident,attempt_key=row["key"],input=question,answer=answer,workbook=workbook,
                             previous_input=row["primer"] if turn is row else None,
                             raw_answer_sha256=digest(answer.encode()),pages=turn.get("source_pages"),
@@ -121,6 +122,10 @@ def history_replay_evidence(file):
 
 
 def evidence(file, byid, byhash):
+    if REPORTS / "grounded-writer" in file.parents:
+        if file.name in ("responses.jsonl","workbooks.jsonl"):
+            yield from history_replay_evidence(file)
+        return
     if REPORTS / "history-replay" in file.parents:
         yield from history_replay_evidence(file)
         return

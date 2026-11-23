@@ -1,0 +1,6 @@
+{
+  "purpose": "동일한 기존 25문항의 출력 모델 예비 비교",
+  "model": "Qwen/Qwen3.5-4B",
+  "build": "b421b4bc93a0f3dacdc7752e56661c81bba7d3a9",
+  "use_in_scores": true
+}

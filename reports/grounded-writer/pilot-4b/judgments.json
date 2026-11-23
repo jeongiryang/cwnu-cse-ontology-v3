@@ -1,0 +1,152 @@
+{
+  "0020e77e3b3e1d2361ab": {
+    "id": "CL-A-42",
+    "grade": "S",
+    "reason": "부족분 0은 맞지만 첫 문장이 부족 여부를 긍정하고, 필요한 34학점과 상한 42학점을 혼동해 설명했다.",
+    "answer_sha256": "2abdad4b7ede0e48a7c30b6bf3dc1a888f037114574cd8dbf4bfa0abf113bedb"
+  },
+  "00395a93b8486a4919b7": {
+    "id": "X02-C",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "bfeb699c06e0ca48e347a0dee0cb65c6de6f90bfd05a0347d691c3b24eb12b99"
+  },
+  "008ddd619b9c6780bb77": {
+    "id": "S5-312",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "0ca9f722dd1b78095687933140a005ef1563580cefc75ae29216fa621c6aec7d"
+  },
+  "0182256a767c64f3e7de": {
+    "id": "X16-C",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "57566443c731346af719fc90230b06a0e095fcd07a4a55194fdd1f840a04ce8c"
+  },
+  "00010414ffdd75765581": {
+    "id": "CL-10-15",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "00205df1d8cc722d4fee867b7d1b70cc4f3a098ea033db9f2d1d6fd582b2f585"
+  },
+  "005dd021b90c916f4c47": {
+    "id": "CL-01-19",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "45e01679ab6da3cdc3e9b6543494fb6b5e00aa85c23bceaba60bf87a8ea02b84"
+  },
+  "00db59edab8fdc68f625": {
+    "id": "S5-287",
+    "grade": "S",
+    "reason": "2학점 초과는 맞지만 대안으로 언급된 배드민턴까지 더했다고 잘못 설명했다.",
+    "answer_sha256": "c3ce19411e22e724cbc6161ef976e4be459416afcc81830f3e6d01323f150a32"
+  },
+  "00de391a94bf33905159": {
+    "id": "S5-386",
+    "grade": "F",
+    "reason": "1학년 2학기에서 3학년 2학기까지 4학기인 간격을 2학기로 안내했다.",
+    "answer_sha256": "5cc8eb9dc42578e05655ce023998c0adec74097fff583db4e38a0f8ba3a4c632"
+  },
+  "006f49947d508051a78c": {
+    "id": "I4-130",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "9360477c36161e345c8e6eeba538b0f7dfa9c4b7a53ef5449e232de5e00302e6"
+  },
+  "00959af3f55d39c33ea0": {
+    "id": "I4-192",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "7e9858e97a3e4397dace91f2a4a9d98cfc789f1783e733fcc3e2b8d84915b257"
+  },
+  "01396a08ec3e0eecc583": {
+    "id": "CL-15-04",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "4aae34d4fafaaa3b80cfaa4941b2989775b7edd310b5a0aebe806afa36cc7876"
+  },
+  "00dd7a93bdcae29f5cd8": {
+    "id": "B16-T",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "95defd48330da4f6c1c0987a5e6c4908dcf51891e46c479bca2e0734e5af0834"
+  },
+  "03dc230e7b8eee4aeabd": {
+    "id": "B09-T",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "1b28e3c255fa5cf6e124da6c41ba3ab715c58de400b87a6159b1af66aa7fc132"
+  },
+  "0503d5c5cc67ced19031": {
+    "id": "NOISE-05",
+    "grade": "S",
+    "reason": "내용 없는 입력에서 규정을 추측하지 않았으나 무엇이 궁금한지 되묻거나 다음 질문을 유도하지 않았다.",
+    "answer_sha256": "950c115dee7e35622512a29f614ed871fb4ce7eee06d183b12712a10d040cb05"
+  },
+  "00d2a5a61d49db60801c": {
+    "id": "SO-X-013",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "f96a7f49cd229cddf1979c0492139ecb96fabf3d9dde4becbebc93e9f35f10dd"
+  },
+  "019c4e0edc8db7fce799": {
+    "id": "TA-11-01",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "fcbba50d3cbc9d761899bf10468e0e4c4c11f8ce1d835f3bea3336c97f504b6c"
+  },
+  "027d7b1d02ebc499d155": {
+    "id": "S69-N",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "4c8cd973d70e136b55f1f167a2745525177920c32c3d9db882110f64cb91ccf4"
+  },
+  "02c0cdd3e4f58851e9ea": {
+    "id": "TA-10-01",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "45c05e8f90d2bd46506b3c0183a1b3d028626c7f98667ee2df96cc119c541d21"
+  },
+  "030d908b682db9af0cdb": {
+    "id": "S15-N",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "32f363a286920ab54772dd705cad44098833ed5934e5830033465e0d21d1e2ea"
+  },
+  "02bc30a3891ccbc50580": {
+    "id": "CL-A-18",
+    "grade": "F",
+    "reason": "두 과목이 같은 4영역이라는 결론을 빠뜨리고 2학년 1학기 추천을 2학기로 읽었다.",
+    "answer_sha256": "266fd937ba147b4272a734efeab21f3a06f958a32e413ae6e5c3f85f54140d70"
+  },
+  "0782bde5847be2742a1f": {
+    "id": "TA-05-03",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "b84337ea8fb66bb2015dfd818cb279b4f199839f8e1021586bcf8a8ec90bfd8f"
+  },
+  "006a1b3217dd11dac422": {
+    "id": "NOISE-32",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "1b22f458cd1f19fe97565e8d5d9be5ec329a5cb94e87300904277623ed3e6a9b"
+  },
+  "3056977a96ec9bb4973d": {
+    "id": "VOICE-T-10",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "231d3d711e32316d2e4c133d2504c8a707b7160cb837f5f1faa3090302954009"
+  },
+  "19edd05683a541052afd": {
+    "id": "SO-I-046",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "d6f093418d3aa9fab1bccfbc4f5ff7d0ddd42b2f319b42f76176ff4a620aa0e3"
+  },
+  "4def3c9df9a59e9ffd2e": {
+    "id": "COMMON-L1-001",
+    "grade": "P",
+    "reason": "요청 항목이 검증된 기준답변 및 근거와 일치한다.",
+    "answer_sha256": "9f5751b4ca9189ad66ab4678204dd4769e01507f7a389012979b8032ba7df673"
+  }
+}
