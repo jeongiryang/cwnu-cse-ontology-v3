@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from .review import digest, needs_second, read_jsonl, references
+from .review import digest, read_jsonl
 
 
 def by_key(path):
@@ -19,8 +19,7 @@ def grade_records(run, overrides=None, stages=None):
     answers = by_key(run / "responses.jsonl")
     primary = by_key(run / "reader4.jsonl")
     secondary = by_key(run / "reader27.jsonl")
-    ground = references()
-    if set(primary) != set(answers) or not set(secondary) <= set(answers):
+    if set(primary) != set(answers) or set(secondary) != set(answers):
         raise ValueError("Reader coverage differs from captured conditions")
     changes = json.loads(overrides.read_bytes()) if overrides else {}
     diagnoses = by_key(stages) if stages else {}
@@ -31,9 +30,6 @@ def grade_records(run, overrides=None, stages=None):
         one = primary[key]
         two = secondary.get(key)
         checksum = digest(row["answer"])
-        required = row.get("done") and needs_second(row, ground[key], one)
-        if required and not two:
-            raise ValueError(f"Missing second review for {row['id']}")
         for record in (one, two, changes.get(key)):
             if record is not None and record["answer_sha256"] != checksum:
                 raise ValueError(f"Judgment for another answer in {row['id']}")

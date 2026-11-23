@@ -47,6 +47,8 @@ def norm(s):
 def needs_second(row, ref, first):
     if first["grade"]!="P":return True
     if first["answer_sha256"]!=digest(row["answer"]):raise ValueError("Unmatched answer hash")
+    # Some original professor keys use named fields rather than free-text rubrics.
+    if any(not isinstance(x,str) for x in ref["references"]):return True
     rubric=" ".join(x for x in ref["references"] if len(x)<340)
     terms=quantities(norm(rubric))
     answer=norm(row["answer"]).upper()
