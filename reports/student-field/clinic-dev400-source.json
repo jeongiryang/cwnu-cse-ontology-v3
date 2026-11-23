@@ -1,0 +1,18 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "clinic-dev400",
+  "checks": {
+    "course_code": 759,
+    "course_name": 759,
+    "credits": 759,
+    "offering_terms": 126,
+    "page_reference": 105,
+    "area": 126,
+    "competency": 63,
+    "practical_hours": 189,
+    "theory_hours": 126,
+    "major_ability_main": 42
+  },
+  "total": 3054,
+  "differences": []
+}

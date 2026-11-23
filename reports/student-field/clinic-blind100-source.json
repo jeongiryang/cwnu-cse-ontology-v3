@@ -1,0 +1,18 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "clinic-blind100",
+  "checks": {
+    "page_reference": 39,
+    "area": 24,
+    "course_code": 151,
+    "course_name": 151,
+    "credits": 151,
+    "practical_hours": 36,
+    "theory_hours": 24,
+    "competency": 12,
+    "offering_terms": 24,
+    "major_ability_main": 8
+  },
+  "total": 620,
+  "differences": []
+}

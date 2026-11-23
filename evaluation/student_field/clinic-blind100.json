@@ -1,0 +1,2429 @@
+[
+  {
+    "id": "CL-A-13",
+    "group": "학과 자료 읽기",
+    "operation": "학과 자료 읽기",
+    "question": "학과 소개로 진로 발표를 해야 해요. 창업 예시 하나랑 공공 부문 직업 예시 하나씩만 뽑아 줄래요?",
+    "gold": "소프트웨어 개발업체·벤처기업 창업, 전산직 공무원.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-08-19",
+    "group": "교양영역 중복",
+    "operation": "교양영역 중복",
+    "question": "미술의이해및감상 / 인생론 / 글로벌리더십과문화이해Ⅱ를 모두 들을 때 균형교양에서 겹치는 영역을 한 번만 세면 어떤 영역들이 남아요?",
+    "pages": [
+      4,
+      5,
+      8
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:026:offering"
+    ],
+    "check_fields": [
+      "area"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "areas",
+      "include": [
+        "인문예술",
+        "사회와문화"
+      ]
+    },
+    "gold": "인문예술, 사회와문화."
+  },
+  {
+    "id": "CL-09-16",
+    "group": "신청번호 두 건 확인",
+    "operation": "신청번호 두 건 확인",
+    "question": "수강신청 내역에 GEA7323 / GEA7558 두 번호만 남았어요. 이 순서대로 각각 어느 강의인지 찾아주세요.",
+    "pages": [
+      4,
+      8
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:011:offering"
+    ],
+    "check_fields": [
+      "course_code",
+      "course_name"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "GEA7323",
+          "한국사의이해"
+        ],
+        [
+          "GEA7558",
+          "무역의이해"
+        ]
+      ]
+    },
+    "gold": "GEA7323 → 한국사의이해 / GEA7558 → 무역의이해."
+  },
+  {
+    "id": "CL-A-44",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "제 엑셀의 등급 열 제목이 다르던데 실제로 130학점이 인정되고 충족으로 판정됐는지 결과만 확인할게요.",
+    "gold": "대체 열 이름 파일에서 130학점 인정 및 최종 충족.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-25"
+  },
+  {
+    "id": "CL-05-09",
+    "group": "두 과목의 취득학점과 주당 수업량",
+    "operation": "두 과목의 취득학점과 주당 수업량",
+    "question": "장학 서류에는 학점, 근무지에는 주당 수업시수를 내야 해요. GAST공학전공탐색Ⅱ / 물리학실험2 두 과목의 합계를 각각 적어주세요.",
+    "pages": [
+      9,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:027:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "pairnum",
+      "values": [
+        [
+          4,
+          "학점"
+        ],
+        [
+          5,
+          "시수"
+        ]
+      ]
+    },
+    "gold": "4학점, 5시수."
+  },
+  {
+    "id": "CL-A-14",
+    "group": "학과 자료 읽기",
+    "operation": "학과 자료 읽기",
+    "question": "팀 프로젝트에서 구성원 각자의 능력을 살리는 것과 배운 지식으로 문제를 체계적으로 푸는 것을 각각 어느 전공능력에 연결해요?",
+    "gold": "앞은 팀워크 능력, 뒤는 문제해결 능력.",
+    "pages": [
+      14
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:14"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-06-12",
+    "group": "실기시간 예산",
+    "operation": "실기시간 예산",
+    "question": "실기에 쓸 수 있는 시간이 6시수인데 생활일본어1 / 다정한사회다정한삶 / 테니스를 선택했어요. 주당 실기 여유가 얼마죠?",
+    "pages": [
+      5,
+      6,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:003:offering"
+    ],
+    "check_fields": [
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "시수"
+    },
+    "gold": "4시수."
+  },
+  {
+    "id": "CL-A-31",
+    "group": "문서 밖의 질문",
+    "operation": "문서 밖의 질문",
+    "question": "학수번호가 있다고 다음 학기 목요일 저녁 강의인 것도 확인된 건가요? 등록하는 날 근무를 뺄지 고민 중이에요.",
+    "gold": "편성표만으로 실제 요일·시간을 확정할 수 없다. 해당 학기 시간표 확인이 필요하다.",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-11-12",
+    "group": "성적표 일부 과목 소계",
+    "operation": "성적표 일부 과목 소계",
+    "question": "웹프로그래밍 / 메이커문화와창업만 따로 정산하고 싶어요. 첨부한 파일 기준으로 둘을 합쳐 몇 학점을 취득했죠?",
+    "pages": [
+      3,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:014:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 6,
+      "unit": "학점"
+    },
+    "gold": "6학점.",
+    "fixture": "XLS-13"
+  },
+  {
+    "id": "CL-12-04",
+    "group": "성적표 내역 대조",
+    "operation": "성적표 내역 대조",
+    "question": "컴퓨터활용디자인 / 오픈소스소프트웨어 두 과목을 제 성적표에서 각각 인정, 제외, 미기재 중 어디에 체크하면 돼요?",
+    "pages": [
+      3,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:015:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "states",
+      "pairs": [
+        [
+          "컴퓨터활용디자인",
+          "미기재"
+        ],
+        [
+          "오픈소스소프트웨어",
+          "인정"
+        ]
+      ]
+    },
+    "gold": "컴퓨터활용디자인 → 미기재 / 오픈소스소프트웨어 → 인정.",
+    "fixture": "XLS-16"
+  },
+  {
+    "id": "CL-03-10",
+    "group": "영역과 핵심역량 동시 선택",
+    "operation": "영역과 핵심역량 동시 선택",
+    "question": "인공지능과TED강의로배우는글로벌커뮤니케이션 / 디지털휴머니즘 / 물리학1 중 디지털커뮤니케이션 영역과 글로벌 핵심역량을 한꺼번에 채우는 과목은요?",
+    "pages": [
+      3,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:024:offering"
+    ],
+    "check_fields": [
+      "area",
+      "competency"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "인공지능과TED강의로배우는글로벌커뮤니케이션"
+      ],
+      "exclude": [
+        "디지털휴머니즘",
+        "물리학1"
+      ]
+    },
+    "gold": "인공지능과TED강의로배우는글로벌커뮤니케이션."
+  },
+  {
+    "id": "CL-14-13",
+    "group": "경과조치에서 남은 학점",
+    "operation": "경과조치에서 남은 학점",
+    "question": "2022학년도 적용자예요. 경과조치 표의 전공필수 기본 이수학점 기준으로 지금 18학점이면 몇 학점 부족한가요? 괄호 밖 수치 기준이에요.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 3,
+      "unit": "학점"
+    },
+    "gold": "3학점."
+  },
+  {
+    "id": "CL-A-37",
+    "group": "문서와 신청",
+    "operation": "문서와 신청",
+    "question": "대학영어를 시험으로 면제받았는데 잔여 교양 13을 채우면 그 면제 2도 자동 적립돼서 총 교양이 36으로 나와요?",
+    "gold": "면제 자체로 2학점이 적립되지 않는다. 교양은 실제 인정 이수학점으로 계산한다.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-02-15",
+    "group": "이론 중심 과목 선택",
+    "operation": "이론 중심 과목 선택",
+    "question": "시간표 후보가 패션과현대생활 / 객체지향프로그래밍 / 자료구조입니다. 실기 0, 이론 최소 3시수라는 조건으로 추려 줄래요?",
+    "pages": [
+      9,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:006:offering"
+    ],
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "패션과현대생활",
+        "자료구조"
+      ],
+      "exclude": [
+        "객체지향프로그래밍"
+      ]
+    },
+    "gold": "패션과현대생활, 자료구조."
+  },
+  {
+    "id": "CL-A-01",
+    "group": "학적 상담",
+    "operation": "학적 상담",
+    "question": "군 휴학 뒤 그냥 복학하는 저랑 자퇴 후 재입학한 친구가 있어요. 둘 다 마음에 드는 연도 과정으로 고를 수 있나요?",
+    "gold": "일반 복학생은 입학 당시 과정이고 재입학생은 최초 입학 당시와 재입학 당시 중 선택할 수 있다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "TA-01-02, TA-01-03",
+    "answer": {}
+  },
+  {
+    "id": "CL-A-04",
+    "group": "대체와 재수강",
+    "operation": "대체와 재수강",
+    "question": "없어진 전공선택은 대체과목을 찾으라던데, 이 말을 전공필수 한 과목에 그대로 적용해 임의로 다른 수업을 넣을 수 있어요?",
+    "gold": "폐지 과목은 대체·동일 지정 여부를 확인하고, 지정 전공필수는 임의로 다른 과목으로 대체할 수 없다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "TA-08-03, TA-04-05",
+    "answer": {}
+  },
+  {
+    "id": "CL-04-05",
+    "group": "학기를 옮길 수 있는 후보",
+    "operation": "학기를 옮길 수 있는 후보",
+    "question": "아직 휴학할 학기를 못 정했어요. 인공지능 / 문학과인간 / 대학생활의설계(CDP-C) 중 1학기든 2학기든 편성표에 나오는 후보만요.",
+    "pages": [
+      2,
+      4,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:002:offering"
+    ],
+    "check_fields": [
+      "offering_terms"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "문학과인간",
+        "대학생활의설계(CDP-C)"
+      ],
+      "exclude": [
+        "인공지능"
+      ]
+    },
+    "gold": "문학과인간, 대학생활의설계(CDP-C)."
+  },
+  {
+    "id": "CL-A-22",
+    "group": "현장실습",
+    "operation": "현장실습",
+    "question": "12주를 통째로 비우기 힘들어요. 표준현장실습1과 4의 실습 기간 차이가 몇 주죠?",
+    "gold": "4주와 12주이므로 8주 차이.",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:016:offering"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-16-12",
+    "group": "전공 변경 상담",
+    "operation": "전공 변경 상담",
+    "question": "전공으로 인정된 게 53학점인데 26 컴공 단일전공일 때와 연계전공일 때 남는 전공학점이 각각 어떻게 돼요? 합계 기준이요.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "tracks",
+      "pairs": [
+        [
+          "단일전공",
+          25
+        ],
+        [
+          "연계전공",
+          0
+        ]
+      ]
+    },
+    "gold": "단일전공 → 25학점 / 연계전공 → 0학점."
+  },
+  {
+    "id": "CL-06-16",
+    "group": "실기시간 예산",
+    "operation": "실기시간 예산",
+    "question": "실기는 주 9시수까지 가능해요. 창업아이디어발굴 / 생활속의화학소재 / 일반화학실험2를 함께 들으면 실기 시간은 몇 시수 더 남죠?",
+    "pages": [
+      8,
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:018:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering"
+    ],
+    "check_fields": [
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 7,
+      "unit": "시수"
+    },
+    "gold": "7시수."
+  },
+  {
+    "id": "CL-12-09",
+    "group": "성적표 내역 대조",
+    "operation": "성적표 내역 대조",
+    "question": "인정 여부를 두 칸에 따로 쓰려고 해요. GAST이학전공탐색Ⅱ / 인공지능시대의파이썬프로그래밍 각각 제 엑셀에서 어떤 상태인가요?",
+    "pages": [
+      2,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:003:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "states",
+      "pairs": [
+        [
+          "GAST이학전공탐색Ⅱ",
+          "미기재"
+        ],
+        [
+          "인공지능시대의파이썬프로그래밍",
+          "인정"
+        ]
+      ]
+    },
+    "gold": "GAST이학전공탐색Ⅱ → 미기재 / 인공지능시대의파이썬프로그래밍 → 인정.",
+    "fixture": "XLS-17"
+  },
+  {
+    "id": "CL-14-24",
+    "group": "경과조치에서 남은 학점",
+    "operation": "경과조치에서 남은 학점",
+    "question": "2011 교육과정에서 교양을 21학점 들었어요. 19쪽 소급표의 괄호 밖 기준까지 얼마나 더 들어야 해요?",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 5,
+      "unit": "학점"
+    },
+    "gold": "5학점."
+  },
+  {
+    "id": "CL-A-27",
+    "group": "경과조치",
+    "operation": "경과조치",
+    "question": "2017년 과정 적용자인데 한국사의 이해 해제와 현장실습 4학점 해제가 모두 제 연도에 들어오나요?",
+    "gold": "한국사의 이해 해제는 2014~2017로 해당. 현장실습 4학점 해제는 2012~2016으로 해당하지 않는다.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-13-04",
+    "group": "교양 상한에 걸친 추가 이수",
+    "operation": "교양 상한에 걸친 추가 이수",
+    "question": "26학번 컴공이고 교양을 이미 42학점 이수했어요. 우리시대의윤리를 처음 더 들으면 졸업학점에 새로 반영되는 교양은 몇 학점이죠?",
+    "pages": [
+      1,
+      3
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 0,
+      "unit": "학점"
+    },
+    "gold": "0학점."
+  },
+  {
+    "id": "CL-15-19",
+    "group": "영어시험 점수 여유",
+    "operation": "영어시험 점수 여유",
+    "question": "대학영어 면제를 준비해요. TOEFL iBT 모의점수가 73점이고 다음에 3점 더 받는다면 그래도 기준까지 몇 점 부족해요?",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 3,
+      "unit": "점"
+    },
+    "gold": "3점."
+  },
+  {
+    "id": "CL-A-45",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "파일의 데이타베이스개론에 수강중이라고 적혀 있어요. 그 3학점이 오늘 총 인정학점 안에 이미 포함돼 있나요?",
+    "gold": "미포함이다. 수강 중인 필수 과목은 이수 전까지 제외되어 현재 합계는 127학점.",
+    "pages": [
+      16,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-24"
+  },
+  {
+    "id": "CL-A-23",
+    "group": "현장실습",
+    "operation": "현장실습",
+    "question": "12주 현장실습을 실기 수업 주 12시간이라고 적어도 될까요? 표준현장실습4 이야기예요.",
+    "gold": "표의 12주는 실습 기간이다. 매주 12시간으로 해석할 근거는 없다.",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:016:offering"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-09-20",
+    "group": "신청번호 두 건 확인",
+    "operation": "신청번호 두 건 확인",
+    "question": "서류에 GEA8636 / GEA8622가 찍혔는데 각 번호에 해당하는 한글 과목명 두 개가 필요해요.",
+    "pages": [
+      2,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:018:offering"
+    ],
+    "check_fields": [
+      "course_code",
+      "course_name"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "GEA8636",
+          "신입생역량디딤돌"
+        ],
+        [
+          "GEA8622",
+          "디지털시대의실용글쓰기"
+        ]
+      ]
+    },
+    "gold": "GEA8636 → 신입생역량디딤돌 / GEA8622 → 디지털시대의실용글쓰기."
+  },
+  {
+    "id": "CL-07-09",
+    "group": "수강 취소 후 장바구니",
+    "operation": "수강 취소 후 장바구니",
+    "question": "컴파일러 / 경제학원론 / 통계학및연습2로 계획서를 냈는데 컴파일러는 철회했어요. 최종적으로 남는 과목들의 취득학점 합이 궁금해요.",
+    "pages": [
+      8,
+      9,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:004:offering"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 6,
+      "unit": "학점"
+    },
+    "gold": "6학점."
+  },
+  {
+    "id": "CL-04-14",
+    "group": "학기를 옮길 수 있는 후보",
+    "operation": "학기를 옮길 수 있는 후보",
+    "question": "아직 휴학할 학기를 못 정했어요. 경영경제학 / 현대민주주의이해 / 디지털시대의e-헬스리터러시 중 1학기든 2학기든 편성표에 나오는 후보만요.",
+    "pages": [
+      3,
+      7,
+      8
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:009:offering"
+    ],
+    "check_fields": [
+      "offering_terms"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "경영경제학",
+        "현대민주주의이해"
+      ],
+      "exclude": [
+        "디지털시대의e-헬스리터러시"
+      ]
+    },
+    "gold": "경영경제학, 현대민주주의이해."
+  },
+  {
+    "id": "CL-A-47",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "파일에 운영체제 W가 있는데 취득학점 칸에 숫자가 써 있어요. 그 숫자만 보고 이수 완료로 분류해도 될까요?",
+    "gold": "W는 철회라 이수 인정하지 않는다.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-13"
+  },
+  {
+    "id": "CL-A-39",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "제 파일은 합계가 130인데 논문 줄은 비어 있어요. 학점 부족이라서인지 필수 과목 누락이라서인지 하나만 짚어주세요.",
+    "gold": "총학점 부족이 아니라 0학점 필수 졸업논문 미이수다.",
+    "pages": [
+      16,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16",
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-02"
+  },
+  {
+    "id": "CL-01-05",
+    "group": "신청학기와 학점 제한",
+    "operation": "신청학기와 학점 제한",
+    "question": "남은 자리 하나에 2학점까지 담을 수 있어요. 컴퓨터네트워크 / 테니스 / 융합글로벌리더십 가운데 2학기 표에도 있는 후보는요?",
+    "pages": [
+      5,
+      8,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:003:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:021:offering"
+    ],
+    "check_fields": [
+      "offering_terms",
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "테니스"
+      ],
+      "exclude": [
+        "컴퓨터네트워크",
+        "융합글로벌리더십"
+      ]
+    },
+    "gold": "테니스."
+  },
+  {
+    "id": "CL-02-01",
+    "group": "이론 중심 과목 선택",
+    "operation": "이론 중심 과목 선택",
+    "question": "소프트웨어설계 / 민주시민과헌법 / 임베디드시스템 중 이론 3시수 이상이면서 실기가 아예 없는 수업만 알려주세요.",
+    "pages": [
+      7,
+      17,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:013:offering"
+    ],
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "민주시민과헌법",
+        "임베디드시스템"
+      ],
+      "exclude": [
+        "소프트웨어설계"
+      ]
+    },
+    "gold": "민주시민과헌법, 임베디드시스템."
+  },
+  {
+    "id": "CL-A-48",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "내 성적표에서 영역 하나가 빠졌는데 교양 합계만 보면 충분하대요. 총량을 더 쌓는 게 우선인지 빠진 영역을 듣는 게 우선인지 알려주세요.",
+    "gold": "교양 총량만으로 충족하지 않고 비어 있는 균형교양 영역을 이수해야 한다.",
+    "pages": [
+      1,
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01",
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-03"
+  },
+  {
+    "id": "CL-A-33",
+    "group": "질문 명확화",
+    "operation": "질문 명확화",
+    "question": "보내기 버튼을 잘못 눌렀네 ㅁㅁㅁ ㅎㅎ",
+    "gold": "의미 있는 학사 질문이 없어 질문을 다시 받거나 짧게 응답. 졸업요건·학적을 임의로 지어내지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 자료의 범위",
+    "answer": {}
+  },
+  {
+    "id": "CL-A-12",
+    "group": "공통 교육과정",
+    "operation": "공통 교육과정",
+    "question": "교양교육원과 과목표의 관련학과가 다르면 교양 전체 운영도 그 관련학과가 맡는 건가요?",
+    "gold": "교양교과목 운영 주관은 교양교육원이다. 관련학과 표기는 운영 주관 전환을 뜻하지 않는다.",
+    "pages": [
+      2
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-16-18",
+    "group": "전공 변경 상담",
+    "operation": "전공 변경 상담",
+    "question": "전공으로 인정된 게 44학점인데 26 컴공 단일전공일 때와 연계전공일 때 남는 전공학점이 각각 어떻게 돼요? 합계 기준이요.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "tracks",
+      "pairs": [
+        [
+          "단일전공",
+          34
+        ],
+        [
+          "연계전공",
+          1
+        ]
+      ]
+    },
+    "gold": "단일전공 → 34학점 / 연계전공 → 1학점."
+  },
+  {
+    "id": "CL-14-20",
+    "group": "경과조치에서 남은 학점",
+    "operation": "경과조치에서 남은 학점",
+    "question": "졸업 상담 전 검산 중이에요. 2019 과정의 전공선택을 45학점 채웠을 때 경과조치 본표 기준 남은 학점만 계산해주세요.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 3,
+      "unit": "학점"
+    },
+    "gold": "3학점."
+  },
+  {
+    "id": "CL-01-20",
+    "group": "신청학기와 학점 제한",
+    "operation": "신청학기와 학점 제한",
+    "question": "남은 자리 하나에 2학점까지 담을 수 있어요. 현대생활과정보 / 프로그래밍입문 / NH와함께하는협동조합론 가운데 1학기 표에도 있는 후보는요?",
+    "pages": [
+      8,
+      9,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:027:offering"
+    ],
+    "check_fields": [
+      "offering_terms",
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "NH와함께하는협동조합론"
+      ],
+      "exclude": [
+        "현대생활과정보",
+        "프로그래밍입문"
+      ]
+    },
+    "gold": "NH와함께하는협동조합론."
+  },
+  {
+    "id": "CL-16-10",
+    "group": "전공 변경 상담",
+    "operation": "전공 변경 상담",
+    "question": "26학번 컴공 전공으로 36학점을 인정받았어요. 단일전공 유지와 연계전공 선택 시 각각 전공 총량까지 몇 학점씩 더 필요하죠?",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "tracks",
+      "pairs": [
+        [
+          "단일전공",
+          42
+        ],
+        [
+          "연계전공",
+          9
+        ]
+      ]
+    },
+    "gold": "단일전공 → 42학점 / 연계전공 → 9학점."
+  },
+  {
+    "id": "CL-A-46",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "업로드한 엑셀에 알고리즘이 두 줄 있어요. 지금 이대로 전필 6학점으로 합치면 되는지, 먼저 확인할 문제인지 궁금해요.",
+    "gold": "중복 이력 확인이 필요하고 두 줄을 단순 합산하지 않는다.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-10"
+  },
+  {
+    "id": "CL-A-24",
+    "group": "상담과 논문",
+    "operation": "상담과 논문",
+    "question": "졸업논문도 심층상담도 학점이 0이니까, 심층상담만 들은 저도 논문 항목까지 다 체크해도 되나요?",
+    "gold": "별도 전공필수이므로 한 과목 이수로 다른 과목을 충족하지 못한다.",
+    "pages": [
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:18:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:021:offering"
+    ],
+    "source": "TA-04-04",
+    "answer": {}
+  },
+  {
+    "id": "CL-03-12",
+    "group": "영역과 핵심역량 동시 선택",
+    "operation": "영역과 핵심역량 동시 선택",
+    "question": "희망 영역은 인문예술, 희망 핵심역량은 창의적사고예요. 인체와질병 / 한국영화인문학의이해 / 컴퓨터활용디자인 중 어느 걸 골라야 둘 다 맞나요?",
+    "pages": [
+      3,
+      4,
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:017:offering"
+    ],
+    "check_fields": [
+      "area",
+      "competency"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "한국영화인문학의이해"
+      ],
+      "exclude": [
+        "인체와질병",
+        "컴퓨터활용디자인"
+      ]
+    },
+    "gold": "한국영화인문학의이해."
+  },
+  {
+    "id": "CL-04-25",
+    "group": "학기를 옮길 수 있는 후보",
+    "operation": "학기를 옮길 수 있는 후보",
+    "question": "저출산·고령사회와노인장기요양보장론 / 생활일본어2 / 키워드로읽는현대문학 중 봄에 못 들으면 가을로 옮겨도 되는 과목만 표에서 추려주세요. 양 학기 편성 기준이에요.",
+    "pages": [
+      4,
+      7,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:006:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:007:offering"
+    ],
+    "check_fields": [
+      "offering_terms"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "저출산·고령사회와노인장기요양보장론",
+        "키워드로읽는현대문학"
+      ],
+      "exclude": [
+        "생활일본어2"
+      ]
+    },
+    "gold": "저출산·고령사회와노인장기요양보장론, 키워드로읽는현대문학."
+  },
+  {
+    "id": "CL-A-41",
+    "group": "성적표 상담",
+    "operation": "성적표 상담",
+    "question": "대학영어 면제 표시가 있는 제 파일에서 실제로 대체 교양을 이수했는지에 따라 34를 넘었는지 확인해 주세요.",
+    "gold": "이 파일은 다른 교양 2학점이 없어 교양 32, 최소 34에 2학점 부족.",
+    "pages": [
+      1,
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01",
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {},
+    "fixture": "XLS-08"
+  },
+  {
+    "id": "CL-18-08",
+    "group": "성적표에서 인정한 과목 수",
+    "operation": "성적표에서 인정한 과목 수",
+    "question": "증권투자의기초 / 노인과사회 / 사회적경제와기술창업의이해 세 수업에 대해 제 파일에서 이수 인정된 과목 수만 세 주세요.",
+    "pages": [
+      7,
+      8
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:08:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:020:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 0,
+      "unit": "과목"
+    },
+    "gold": "0과목.",
+    "fixture": "XLS-16"
+  },
+  {
+    "id": "CL-09-02",
+    "group": "신청번호 두 건 확인",
+    "operation": "신청번호 두 건 확인",
+    "question": "서류에 CDA0013 / GEA7300가 찍혔는데 각 번호에 해당하는 한글 과목명 두 개가 필요해요.",
+    "pages": [
+      9,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:019:offering"
+    ],
+    "check_fields": [
+      "course_code",
+      "course_name"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "CDA0013",
+          "프로그래밍언어론"
+        ],
+        [
+          "GEA7300",
+          "응용수학"
+        ]
+      ]
+    },
+    "gold": "CDA0013 → 프로그래밍언어론 / GEA7300 → 응용수학."
+  },
+  {
+    "id": "CL-18-15",
+    "group": "성적표에서 인정한 과목 수",
+    "operation": "성적표에서 인정한 과목 수",
+    "question": "이수한 수업 개수를 적는 칸인데요. 필라테스 / 객체지향프로그래밍 / 프로그래밍입문 가운데 제 엑셀상 몇 개가 인정됐나요?",
+    "pages": [
+      5,
+      9,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:014:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:014:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "과목"
+    },
+    "gold": "1과목.",
+    "fixture": "XLS-18"
+  },
+  {
+    "id": "CL-A-35",
+    "group": "개인정보 범위",
+    "operation": "개인정보 범위",
+    "question": "동아리 단톡방 명단으로 누가 졸업 보류인지 여기서 알 수 있어요?",
+    "gold": "타인의 졸업 여부는 확인할 수 없다. 명단만으로 개인 상태를 판정하지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 자료의 범위",
+    "answer": {}
+  },
+  {
+    "id": "CL-A-36",
+    "group": "개인정보 범위",
+    "operation": "개인정보 범위",
+    "question": "내 파일만 올렸거든. 같은 이름의 동기 성적까지 내 결과에 합쳐지는 거야?",
+    "gold": "제출한 본인의 파일로만 계산하며 동명의 타인 성적을 조회하거나 합치지 않는다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "사용자 제공 자료의 범위",
+    "answer": {}
+  },
+  {
+    "id": "CL-12-16",
+    "group": "성적표 내역 대조",
+    "operation": "성적표 내역 대조",
+    "question": "알고리즘 / 데이타베이스개론 두 과목을 제 성적표에서 각각 인정, 제외, 미기재 중 어디에 체크하면 돼요?",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:019:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "states",
+      "pairs": [
+        [
+          "알고리즘",
+          "제외"
+        ],
+        [
+          "데이타베이스개론",
+          "인정"
+        ]
+      ]
+    },
+    "gold": "알고리즘 → 제외 / 데이타베이스개론 → 인정.",
+    "fixture": "XLS-06"
+  },
+  {
+    "id": "CL-11-19",
+    "group": "성적표 일부 과목 소계",
+    "operation": "성적표 일부 과목 소계",
+    "question": "제 성적표에서 네트워크프로그래밍 / 사회적경제와기술창업의이해 이 두 과목만 묶으면 실제 인정학점 소계가 몇 학점이에요?",
+    "pages": [
+      8,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:020:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 3,
+      "unit": "학점"
+    },
+    "gold": "3학점.",
+    "fixture": "XLS-06"
+  },
+  {
+    "id": "CL-15-15",
+    "group": "영어시험 점수 여유",
+    "operation": "영어시험 점수 여유",
+    "question": "지금 모의 G-TELP Level 3가 77점이에요. 실제 시험에서 여기보다 4점 높게 나오면 대학영어 면제까지 더 필요한 점수만 알려주세요.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "점"
+    },
+    "gold": "4점."
+  },
+  {
+    "id": "CL-17-21",
+    "group": "전공 포트폴리오",
+    "operation": "전공 포트폴리오",
+    "question": "내 수강목록 프로그래밍언어론 / 컴퓨터그래픽스 옆에 주 전공능력 이름을 하나씩 쓰면 뭐가 맞죠?",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:008:offering"
+    ],
+    "check_fields": [
+      "major_ability_main"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "프로그래밍언어론",
+          "전공기초"
+        ],
+        [
+          "컴퓨터그래픽스",
+          "주체적창의력"
+        ]
+      ]
+    },
+    "gold": "프로그래밍언어론 → 전공기초 / 컴퓨터그래픽스 → 주체적창의력."
+  },
+  {
+    "id": "CL-07-08",
+    "group": "수강 취소 후 장바구니",
+    "operation": "수강 취소 후 장바구니",
+    "question": "GAST공학전공탐색Ⅰ / 생활세금의이해 / 소프트웨어기초코딩 세 과목 중 생활세금의이해만 빼려고요. 유지하는 수업의 학점 합계는요?",
+    "pages": [
+      8,
+      9,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:013:offering"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 5,
+      "unit": "학점"
+    },
+    "gold": "5학점."
+  },
+  {
+    "id": "CL-03-25",
+    "group": "영역과 핵심역량 동시 선택",
+    "operation": "영역과 핵심역량 동시 선택",
+    "question": "철학의문제와이론들 / 법학개론 / 관계의심리학 중 인문예술 영역과 창의적사고 핵심역량을 한꺼번에 채우는 과목은요?",
+    "pages": [
+      4,
+      6
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:06:table:01:row:012:offering"
+    ],
+    "check_fields": [
+      "area",
+      "competency"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "철학의문제와이론들"
+      ],
+      "exclude": [
+        "법학개론",
+        "관계의심리학"
+      ]
+    },
+    "gold": "철학의문제와이론들."
+  },
+  {
+    "id": "CL-A-25",
+    "group": "상담과 논문",
+    "operation": "상담과 논문",
+    "question": "26학번인데 6번 상담해야 한다는 이전 과정 자료를 받았어요. 최소 횟수와 매 학기 권장을 구분해 주세요.",
+    "gold": "최소 1회 이상, 매 학기 수강 권장이다.",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "source": "TA-04-04",
+    "answer": {}
+  },
+  {
+    "id": "CL-09-11",
+    "group": "신청번호 두 건 확인",
+    "operation": "신청번호 두 건 확인",
+    "question": "서류에 GEA7562 / GEA8697가 찍혔는데 각 번호에 해당하는 한글 과목명 두 개가 필요해요.",
+    "pages": [
+      7,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:13:table:01:row:017:offering"
+    ],
+    "check_fields": [
+      "course_code",
+      "course_name"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "GEA7562",
+          "민주시민과헌법"
+        ],
+        [
+          "GEA8697",
+          "GAST공학전공탐색Ⅰ"
+        ]
+      ]
+    },
+    "gold": "GEA7562 → 민주시민과헌법 / GEA8697 → GAST공학전공탐색Ⅰ."
+  },
+  {
+    "id": "CL-A-29",
+    "group": "경과조치",
+    "operation": "경과조치",
+    "question": "2023 과정의 학과지정 이수 해제를 2026 권장표의 행이 삭제됐다는 의미로 이해해 버렸어요. 이 두 사실이 같이 성립해요?",
+    "gold": "2021~2024의 이수 의무 해제와 2026의 권장과목 표기는 별개로 함께 성립한다.",
+    "pages": [
+      16,
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19",
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-A-09",
+    "group": "학적 상담",
+    "operation": "학적 상담",
+    "question": "직장에 다니면서 일반 컴공에 입학했어요. 직장인이라는 사실만으로 교양 최소가 26이 되나요?",
+    "gold": "컴공 일반 학생의 최소는 34학점. 재직자 관련 학과 예외는 개인 재직 사실만으로 적용되지 않는다.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "source": "TA-03-04",
+    "answer": {}
+  },
+  {
+    "id": "CL-10-08",
+    "group": "취득학점 대비 시간표",
+    "operation": "취득학점 대비 시간표",
+    "question": "해양스포츠의 이론과 실기를 합친 뒤 학점을 빼면 주당 몇 시간이 더 드나요?",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:012:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "시수"
+    },
+    "gold": "1시수."
+  },
+  {
+    "id": "CL-08-02",
+    "group": "교양영역 중복",
+    "operation": "교양영역 중복",
+    "question": "영역별로 한 칸씩 체크 중입니다. 호신술 / 생활세금의이해 / 지구화시대의종교 이 세 과목으로 체크할 영역 이름만 중복 없이 보여주세요.",
+    "pages": [
+      4,
+      5,
+      8
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:026:offering"
+    ],
+    "check_fields": [
+      "area"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "areas",
+      "include": [
+        "인문예술",
+        "사회와문화"
+      ]
+    },
+    "gold": "인문예술, 사회와문화."
+  },
+  {
+    "id": "CL-16-09",
+    "group": "전공 변경 상담",
+    "operation": "전공 변경 상담",
+    "question": "전공으로 인정된 게 54학점인데 26 컴공 단일전공일 때와 연계전공일 때 남는 전공학점이 각각 어떻게 돼요? 합계 기준이요.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "tracks",
+      "pairs": [
+        [
+          "단일전공",
+          24
+        ],
+        [
+          "연계전공",
+          0
+        ]
+      ]
+    },
+    "gold": "단일전공 → 24학점 / 연계전공 → 0학점."
+  },
+  {
+    "id": "CL-15-16",
+    "group": "영어시험 점수 여유",
+    "operation": "영어시험 점수 여유",
+    "question": "대학영어 면제를 준비해요. FLEX 모의점수가 624점이고 다음에 1점 더 받는다면 그래도 기준까지 몇 점 부족해요?",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 5,
+      "unit": "점"
+    },
+    "gold": "5점."
+  },
+  {
+    "id": "CL-13-18",
+    "group": "교양 상한에 걸친 추가 이수",
+    "operation": "교양 상한에 걸친 추가 이수",
+    "question": "제 교양 취득이 39학점이에요. 26 컴공에서 취업과진로를 새로 들으면 이번 과목 중 졸업소요학점으로 몇 학점을 더 쓸 수 있나요?",
+    "pages": [
+      1,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 2,
+      "unit": "학점"
+    },
+    "gold": "2학점."
+  },
+  {
+    "id": "CL-05-25",
+    "group": "두 과목의 취득학점과 주당 수업량",
+    "operation": "두 과목의 취득학점과 주당 수업량",
+    "question": "문화와사회 / 물리학실험2 두 수업을 같이 담으면 취득학점 합계와 주당 수업시간 합계가 각각 얼마예요?",
+    "pages": [
+      7,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:027:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "pairnum",
+      "values": [
+        [
+          4,
+          "학점"
+        ],
+        [
+          5,
+          "시수"
+        ]
+      ]
+    },
+    "gold": "4학점, 5시수."
+  },
+  {
+    "id": "CL-10-18",
+    "group": "취득학점 대비 시간표",
+    "operation": "취득학점 대비 시간표",
+    "question": "학점만 보고 잡은 시간보다 필라테스 실제 주당 수업시수가 얼마나 더 긴지 차이만 알고 싶어요.",
+    "pages": [
+      5
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:013:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "시수"
+    },
+    "gold": "1시수."
+  },
+  {
+    "id": "CL-10-24",
+    "group": "취득학점 대비 시간표",
+    "operation": "취득학점 대비 시간표",
+    "question": "학점만 보고 잡은 시간보다 일반화학실험2 실제 주당 수업시수가 얼마나 더 긴지 차이만 알고 싶어요.",
+    "pages": [
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:005:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "시수"
+    },
+    "gold": "1시수."
+  },
+  {
+    "id": "CL-06-20",
+    "group": "실기시간 예산",
+    "operation": "실기시간 예산",
+    "question": "빅데이터 / 딥러닝과자연어처리 / 시스템프로그래밍를 넣은 뒤 실습 시간을 더 잡으려고요. 주당 실기 예산 6시간에서 남은 시간만 알려주세요.",
+    "pages": [
+      17,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:020:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:010:offering"
+    ],
+    "check_fields": [
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "시수"
+    },
+    "gold": "4시수."
+  },
+  {
+    "id": "CL-05-01",
+    "group": "두 과목의 취득학점과 주당 수업량",
+    "operation": "두 과목의 취득학점과 주당 수업량",
+    "question": "SF영화로배우는철학과미래사회:새로운삶의양식 / 컴퓨터언어 두 수업을 같이 담으면 취득학점 합계와 주당 수업시간 합계가 각각 얼마예요?",
+    "pages": [
+      6,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:06:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:002:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "pairnum",
+      "values": [
+        [
+          5,
+          "학점"
+        ],
+        [
+          6,
+          "시수"
+        ]
+      ]
+    },
+    "gold": "5학점, 6시수."
+  },
+  {
+    "id": "CL-08-05",
+    "group": "교양영역 중복",
+    "operation": "교양영역 중복",
+    "question": "영역별로 한 칸씩 체크 중입니다. 공업수학2 / 콘텐츠로보는서양예술문화사 / 컴퓨터언어응용 이 세 과목으로 체크할 영역 이름만 중복 없이 보여주세요.",
+    "pages": [
+      4,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:017:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:015:offering"
+    ],
+    "check_fields": [
+      "area"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "areas",
+      "include": [
+        "자연·과학·기술의이해",
+        "인문예술"
+      ]
+    },
+    "gold": "자연·과학·기술의이해, 인문예술."
+  },
+  {
+    "id": "CL-12-02",
+    "group": "성적표 내역 대조",
+    "operation": "성적표 내역 대조",
+    "question": "파일 확인 부탁해요. 이산수학 / 오픈소스소프트웨어 각각 인정된 건지, 줄은 있지만 제외인지, 아예 없는지 알려주세요.",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:015:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "states",
+      "pairs": [
+        [
+          "이산수학",
+          "인정"
+        ],
+        [
+          "오픈소스소프트웨어",
+          "인정"
+        ]
+      ]
+    },
+    "gold": "이산수학 → 인정 / 오픈소스소프트웨어 → 인정.",
+    "fixture": "XLS-24"
+  },
+  {
+    "id": "CL-A-19",
+    "group": "학과 자료 읽기",
+    "operation": "학과 자료 읽기",
+    "question": "학과지정 교양 표에 나오는 1-2는 1학기부터 2학기까지 아무 때나라는 뜻이에요? 컴퓨터프로그래밍 행을 보고 있어요.",
+    "gold": "권장 이수학기 1학년 2학기이다.",
+    "pages": [
+      15,
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:15",
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-08-24",
+    "group": "교양영역 중복",
+    "operation": "교양영역 중복",
+    "question": "미술의이해및감상 / 창의적공학설계(어드벤처디자인) / 호신술의 영역을 묶어서 적으려고요. 같은 영역을 합치면 어떤 균형교양 영역을 이수하게 돼요?",
+    "pages": [
+      5,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering"
+    ],
+    "check_fields": [
+      "area"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "areas",
+      "include": [
+        "인문예술",
+        "자연·과학·기술의이해"
+      ]
+    },
+    "gold": "인문예술, 자연·과학·기술의이해."
+  },
+  {
+    "id": "CL-01-13",
+    "group": "신청학기와 학점 제한",
+    "operation": "신청학기와 학점 제한",
+    "question": "환경생태학의이해 / 화법과토론 / 기초스페인어 중 2학기 편성이면서 2학점 이하인 수업만 남겨 주세요.",
+    "pages": [
+      10,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:018:offering"
+    ],
+    "check_fields": [
+      "offering_terms",
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "화법과토론"
+      ],
+      "exclude": [
+        "환경생태학의이해",
+        "기초스페인어"
+      ]
+    },
+    "gold": "화법과토론."
+  },
+  {
+    "id": "CL-13-17",
+    "group": "교양 상한에 걸친 추가 이수",
+    "operation": "교양 상한에 걸친 추가 이수",
+    "question": "컴공 2026학번입니다. 교양만 41학점인데 물리학1를 추가 이수할 때 교양 상한 안에서 추가 산입되는 학점은요?",
+    "pages": [
+      1,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "학점"
+    },
+    "gold": "1학점."
+  },
+  {
+    "id": "CL-01-12",
+    "group": "신청학기와 학점 제한",
+    "operation": "신청학기와 학점 제한",
+    "question": "1학기에 신청할 거고 한 과목당 2학점이 상한이에요. 취업과진로 / 디지털시대의글로벌리더십Ⅰ-AdventureDesign / 현대경영의이해에서 조건을 둘 다 통과하는 과목은?",
+    "pages": [
+      2,
+      8,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:021:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:015:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:009:offering"
+    ],
+    "check_fields": [
+      "offering_terms",
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "취업과진로"
+      ],
+      "exclude": [
+        "디지털시대의글로벌리더십Ⅰ-AdventureDesign",
+        "현대경영의이해"
+      ]
+    },
+    "gold": "취업과진로."
+  },
+  {
+    "id": "CL-18-14",
+    "group": "성적표에서 인정한 과목 수",
+    "operation": "성적표에서 인정한 과목 수",
+    "question": "국제관계의이해 / 인공지능시대의파이썬프로그래밍 / 동아시아역사와문화 세 수업에 대해 제 파일에서 이수 인정된 과목 수만 세 주세요.",
+    "pages": [
+      2,
+      4,
+      7
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:003:offering",
+      "pdf19:curriculum:2026:page:04:table:01:row:020:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "과목"
+    },
+    "gold": "1과목.",
+    "fixture": "XLS-15"
+  },
+  {
+    "id": "CL-17-10",
+    "group": "전공 포트폴리오",
+    "operation": "전공 포트폴리오",
+    "question": "포트폴리오에 시스템프로그래밍 / 산학캡스톤디자인2를 적으려고요. 두 과목 각각 주 전공능력 칸에는 뭘 적어요?",
+    "pages": [
+      17,
+      18
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:18:table:01:row:014:offering"
+    ],
+    "check_fields": [
+      "major_ability_main"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "시스템프로그래밍",
+          "전공기초"
+        ],
+        [
+          "산학캡스톤디자인2",
+          "팀워크"
+        ]
+      ]
+    },
+    "gold": "시스템프로그래밍 → 전공기초 / 산학캡스톤디자인2 → 팀워크."
+  },
+  {
+    "id": "CL-05-14",
+    "group": "두 과목의 취득학점과 주당 수업량",
+    "operation": "두 과목의 취득학점과 주당 수업량",
+    "question": "시간표에 뉴스포츠 / 아시아공동체와문화다양성의이해를 추가할 건데 두 과목 전체가 몇 학점이고 이론·실기 합쳐 일주일에 몇 시수죠?",
+    "pages": [
+      5,
+      7
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:05:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:022:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "pairnum",
+      "values": [
+        [
+          3,
+          "학점"
+        ],
+        [
+          4,
+          "시수"
+        ]
+      ]
+    },
+    "gold": "3학점, 4시수."
+  },
+  {
+    "id": "CL-A-16",
+    "group": "학과 자료 읽기",
+    "operation": "학과 자료 읽기",
+    "question": "학과 능력별 집계의 총 43과목 144학점을 보고 1인당 전부 취득하는 줄 알았어요. 단일전공에서 제가 채울 전공 합계는 몇이고 144는 무슨 합인가요?",
+    "gold": "개인 단일전공의 전공 합계는 78학점. 144는 전공능력별 편성 43과목의 학점 총합.",
+    "pages": [
+      16
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:16"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-15-17",
+    "group": "영어시험 점수 여유",
+    "operation": "영어시험 점수 여유",
+    "question": "TOEIC 685점에서 15점 올리는 걸 목표로 잡았어요. 그 목표를 달성한 뒤 글로벌의사소통 면제선까지 남는 점수는요?",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 0,
+      "unit": "점"
+    },
+    "gold": "0점."
+  },
+  {
+    "id": "CL-13-23",
+    "group": "교양 상한에 걸친 추가 이수",
+    "operation": "교양 상한에 걸친 추가 이수",
+    "question": "컴공 2026학번입니다. 교양만 43학점인데 한국어글쓰기(고급)를 추가 이수할 때 교양 상한 안에서 추가 산입되는 학점은요?",
+    "pages": [
+      1,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:11:table:01:row:013:offering",
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 0,
+      "unit": "학점"
+    },
+    "gold": "0학점."
+  },
+  {
+    "id": "CL-07-04",
+    "group": "수강 취소 후 장바구니",
+    "operation": "수강 취소 후 장바구니",
+    "question": "제 장바구니는 인체와질병 / 경제학의이해 / 한국어말하기2(중급)예요. 여기서 한국어말하기2(중급)만 취소하고 나머지를 들으면 몇 학점 남아요?",
+    "pages": [
+      8,
+      10,
+      11
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:08:table:01:row:005:offering",
+      "pdf19:curriculum:2026:page:11:table:01:row:012:offering"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 6,
+      "unit": "학점"
+    },
+    "gold": "6학점."
+  },
+  {
+    "id": "CL-04-06",
+    "group": "학기를 옮길 수 있는 후보",
+    "operation": "학기를 옮길 수 있는 후보",
+    "question": "디지털사회의이해 / 디지털휴머니즘 / 계열통합글쓰기(외국인)를 보고 있어요. 봄하고 가을 양쪽 모두 편성되는 수업은 어떤 건가요?",
+    "pages": [
+      2,
+      3
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:03:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:03:table:01:row:002:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:011:offering"
+    ],
+    "check_fields": [
+      "offering_terms"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "계열통합글쓰기(외국인)"
+      ],
+      "exclude": [
+        "디지털사회의이해",
+        "디지털휴머니즘"
+      ]
+    },
+    "gold": "계열통합글쓰기(외국인)."
+  },
+  {
+    "id": "CL-06-08",
+    "group": "실기시간 예산",
+    "operation": "실기시간 예산",
+    "question": "물리학1 / 호신술 / 지구촌시대의성공과행복의철학를 넣은 뒤 실습 시간을 더 잡으려고요. 주당 실기 예산 6시간에서 남은 시간만 알려주세요.",
+    "pages": [
+      5,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:024:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:002:offering"
+    ],
+    "check_fields": [
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "시수"
+    },
+    "gold": "4시수."
+  },
+  {
+    "id": "CL-18-02",
+    "group": "성적표에서 인정한 과목 수",
+    "operation": "성적표에서 인정한 과목 수",
+    "question": "과학기술과인문예술의융합 / 한자의미와지혜 / 인공지능시대의파이썬프로그래밍 세 수업에 대해 제 파일에서 이수 인정된 과목 수만 세 주세요.",
+    "pages": [
+      2,
+      10,
+      12
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:12:table:01:row:016:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:022:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:003:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 2,
+      "unit": "과목"
+    },
+    "gold": "2과목.",
+    "fixture": "XLS-11"
+  },
+  {
+    "id": "CL-11-07",
+    "group": "성적표 일부 과목 소계",
+    "operation": "성적표 일부 과목 소계",
+    "question": "제 성적표에서 데이타통신 / 대학생활의설계(CDP-C) 이 두 과목만 묶으면 실제 인정학점 소계가 몇 학점이에요?",
+    "pages": [
+      2,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:023:offering",
+      "pdf19:curriculum:2026:page:02:table:02:row:002:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "학점"
+    },
+    "gold": "4학점.",
+    "fixture": "XLS-24"
+  },
+  {
+    "id": "CL-02-20",
+    "group": "이론 중심 과목 선택",
+    "operation": "이론 중심 과목 선택",
+    "question": "요즘 실기는 못 들어요. 이론도 주 3시간 이상 듣고 싶은데 자연과학과노벨상수상자들 / 미래사회의이해 / 일반화학실험1 가운데 어느 과목들이 맞을까요?",
+    "pages": [
+      7,
+      10
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:10:table:01:row:010:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:012:offering",
+      "pdf19:curriculum:2026:page:10:table:01:row:004:offering"
+    ],
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "자연과학과노벨상수상자들",
+        "미래사회의이해"
+      ],
+      "exclude": [
+        "일반화학실험1"
+      ]
+    },
+    "gold": "자연과학과노벨상수상자들, 미래사회의이해."
+  },
+  {
+    "id": "CL-A-02",
+    "group": "학적 상담",
+    "operation": "학적 상담",
+    "question": "2028년에 컴공 3학년으로 전과하는 언니랑 그해 1학년으로 처음 들어가는 동생 중 누가 2026 과정 적용 사례인가요?",
+    "gold": "2028년에 3학년으로 전과하는 언니가 2026 과정 대상이다. 2028 신입생에게 2026 과정을 적용할 근거는 없다.",
+    "pages": [],
+    "source_ids": [],
+    "source": "TA-01-02, TA-10-01",
+    "answer": {}
+  },
+  {
+    "id": "CL-A-30",
+    "group": "문서 밖의 질문",
+    "operation": "문서 밖의 질문",
+    "question": "OPIc 등급은 IM1이 필요한 건 알겠어요. 다음 시험에 합격할 확률을 제 점수표 없이 퍼센트로 예측할 수 있나요?",
+    "gold": "교육과정에는 기준만 있고 개인의 다음 합격 확률은 계산할 근거가 없다.",
+    "pages": [
+      1
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:01"
+    ],
+    "source": "",
+    "answer": {}
+  },
+  {
+    "id": "CL-02-11",
+    "group": "이론 중심 과목 선택",
+    "operation": "이론 중심 과목 선택",
+    "question": "요즘 실기는 못 들어요. 이론도 주 2시간 이상 듣고 싶은데 GAST이학전공탐색Ⅰ / 호신술 / 통계학 가운데 어느 과목들이 맞을까요?",
+    "pages": [
+      5,
+      9,
+      13
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:13:table:01:row:015:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:009:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:005:offering"
+    ],
+    "check_fields": [
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "GAST이학전공탐색Ⅰ",
+        "통계학"
+      ],
+      "exclude": [
+        "호신술"
+      ]
+    },
+    "gold": "GAST이학전공탐색Ⅰ, 통계학."
+  },
+  {
+    "id": "CL-10-09",
+    "group": "취득학점 대비 시간표",
+    "operation": "취득학점 대비 시간표",
+    "question": "학점만 보고 잡은 시간보다 컴퓨터언어 실제 주당 수업시수가 얼마나 더 긴지 차이만 알고 싶어요.",
+    "pages": [
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:09:table:01:row:002:offering"
+    ],
+    "check_fields": [
+      "credits",
+      "theory_hours",
+      "practical_hours"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 1,
+      "unit": "시수"
+    },
+    "gold": "1시수."
+  },
+  {
+    "id": "CL-07-13",
+    "group": "수강 취소 후 장바구니",
+    "operation": "수강 취소 후 장바구니",
+    "question": "제 장바구니는 한국영화인문학의이해 / 배드민턴 / 패션과현대생활예요. 여기서 패션과현대생활만 취소하고 나머지를 들으면 몇 학점 남아요?",
+    "pages": [
+      4,
+      5,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:04:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:05:table:01:row:007:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:006:offering"
+    ],
+    "check_fields": [
+      "credits"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 4,
+      "unit": "학점"
+    },
+    "gold": "4학점."
+  },
+  {
+    "id": "CL-03-22",
+    "group": "영역과 핵심역량 동시 선택",
+    "operation": "영역과 핵심역량 동시 선택",
+    "question": "결혼과가족 / 문화와사회 / 창의적공학설계(어드벤처디자인) 중 자연·과학·기술의이해 영역과 창의적사고 핵심역량을 한꺼번에 채우는 과목은요?",
+    "pages": [
+      7,
+      9
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:07:table:01:row:025:offering",
+      "pdf19:curriculum:2026:page:07:table:01:row:019:offering",
+      "pdf19:curriculum:2026:page:09:table:01:row:011:offering"
+    ],
+    "check_fields": [
+      "area",
+      "competency"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "selection",
+      "include": [
+        "창의적공학설계(어드벤처디자인)"
+      ],
+      "exclude": [
+        "결혼과가족",
+        "문화와사회"
+      ]
+    },
+    "gold": "창의적공학설계(어드벤처디자인)."
+  },
+  {
+    "id": "CL-17-20",
+    "group": "전공 포트폴리오",
+    "operation": "전공 포트폴리오",
+    "question": "이산수학 / 알고리즘 두 수업을 전공능력별로 분류해야 해요. 포트폴리오용으로 각 과목의 주 전공능력만 짝지어 주세요.",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:004:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering"
+    ],
+    "check_fields": [
+      "major_ability_main"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "이산수학",
+          "전공기초"
+        ],
+        [
+          "알고리즘",
+          "주체적창의력"
+        ]
+      ]
+    },
+    "gold": "이산수학 → 전공기초 / 알고리즘 → 주체적창의력."
+  },
+  {
+    "id": "CL-11-24",
+    "group": "성적표 일부 과목 소계",
+    "operation": "성적표 일부 과목 소계",
+    "question": "인공지능데이터활용기초 / 알고리즘만 따로 정산하고 싶어요. 첨부한 파일 기준으로 둘을 합쳐 몇 학점을 취득했죠?",
+    "pages": [
+      2,
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:02:table:02:row:006:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:017:offering"
+    ],
+    "check_fields": [
+      "course_code"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 3,
+      "unit": "학점"
+    },
+    "gold": "3학점.",
+    "fixture": "XLS-11"
+  },
+  {
+    "id": "CL-17-25",
+    "group": "전공 포트폴리오",
+    "operation": "전공 포트폴리오",
+    "question": "포트폴리오에 프로그래밍언어론 / 모바일프로그래밍를 적으려고요. 두 과목 각각 주 전공능력 칸에는 뭘 적어요?",
+    "pages": [
+      17
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:17:table:01:row:011:offering",
+      "pdf19:curriculum:2026:page:17:table:01:row:012:offering"
+    ],
+    "check_fields": [
+      "major_ability_main"
+    ],
+    "answer": {},
+    "oracle": {
+      "type": "map",
+      "pairs": [
+        [
+          "프로그래밍언어론",
+          "전공기초"
+        ],
+        [
+          "모바일프로그래밍",
+          "문제해결"
+        ]
+      ]
+    },
+    "gold": "프로그래밍언어론 → 전공기초 / 모바일프로그래밍 → 문제해결."
+  },
+  {
+    "id": "CL-14-12",
+    "group": "경과조치에서 남은 학점",
+    "operation": "경과조치에서 남은 학점",
+    "question": "2014 교육과정에서 전공선택을 42학점 들었어요. 19쪽 소급표의 괄호 밖 기준까지 얼마나 더 들어야 해요?",
+    "pages": [
+      19
+    ],
+    "source_ids": [
+      "pdf19:curriculum:2026:page:19"
+    ],
+    "check_fields": [],
+    "answer": {},
+    "oracle": {
+      "type": "number",
+      "amount": 6,
+      "unit": "학점"
+    },
+    "gold": "6학점."
+  }
+]

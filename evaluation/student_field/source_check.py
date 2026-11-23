@@ -33,9 +33,10 @@ def main(bank):
                         if major else {"course_code":2,"credits":5,"theory_hours":6,"practical_hours":7,"offering_terms":8,"category":0,"area":1,"competency":9,"related_department":10})
                 lookup['english_name']=5 if major else 4
                 lookup['course_name']=4 if major else 3
+                if major:lookup['major_ability_main']=10
                 t=tables[page][r["table_index"]-1];idx=r["table_row"]
                 defaults={"course_code"}
-                if bank.startswith("solo-"):
+                if bank.startswith(("solo-","clinic-")):
                     defaults.update(("course_name","credits"))
                 for key in sorted(defaults|set(q.get("check_fields",[]))):
                     if key not in lookup:continue
