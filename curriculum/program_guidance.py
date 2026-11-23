@@ -38,8 +38,15 @@ def guidance(knowledge, question, q):
         if found:
             return answer({},found,"course_name","restricted_department")
     if "균형교양" in q and re.search("네영역|4개영역|영역네개|영역4개",q) and re.search("이미.{0,6}채|이미.{0,6}충족",q) and re.search("이미들은영역|같은영역",q) and re.search("총량|총학점|부족",q):
-        track=next(r for r in rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공")
-        return answer({},[track],"balanced_credits")
+        group=next(r for r in rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[]))
+        short=re.search(r"(\d{1,2})학점(?:이)?(?:모자|부족)",q)
+        extra=re.search(r"(\d{1,2})학점짜리(?:의)?(?:다른|새로운|별도)",q)
+        facts={"필요영역수":len(group["areas"]),"균형교양필요학점":group["credits"]}
+        if short and extra and len(group["areas"])==4 and "재수강" not in q:
+            deficit=max(0,int(short[1])-int(extra[1]))
+            facts.update(서로다른과목=True,영역수충족=True,현재부족=int(short[1]),추가학점=int(extra[1]),
+                         추가이수후부족학점=deficit,총량충족=deficit==0)
+        return answer(facts,[group],"credits","areas","method")
     if re.search("주당|확률|시간표",q):return None
     if re.search("성적표에서도|성적표에서사라|성적과총|성적도받",q) and "초과" in q and "잔여" in q and not re.search("경과|소급|이전과정|예술대",q):
         cap=next((r for r in rules if r["kind"]=="CreditRecognitionCap"),None)

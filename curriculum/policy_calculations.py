@@ -185,18 +185,6 @@ def joined_policies(knowledge,question):
     exceptions=matches(knowledge.rules,"RequirementException")
     if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
         return cited(knowledge,["general_residual","graduation_residual"])
-    filled=re.search(r"(?:영역(?:네개|4개)|네영역|4개영역)(?:을|를|이|가)?(?:이미|모두|다)*채웠",q)
-    short=re.search(r"(\d{1,2})학점(?:이)?(?:모자|부족)",q)
-    extra=re.search(r"(\d{1,2})학점짜리(?:의)?(?:다른|새로운|별도)",q)
-    if filled and short and extra and "균형교양" in q and re.search("이미들은영역|같은영역",q) and "재수강" not in q:
-        group=next(r for r in matches(knowledge.rules,"RequirementCreditGroup")
-                   if r.get("credit_role")=="required" and "균형교양" in r.get("categories",[]))
-        if len(group["areas"])==4:
-            deficit=max(0,int(short[1])-int(extra[1]))
-            facts={"서로다른과목":True,"필요영역수":len(group["areas"]),"영역수충족":True,
-                   "균형교양필요학점":group["credits"],"현재부족":int(short[1]),"추가학점":int(extra[1]),
-                   "추가이수후부족학점":deficit,"총량충족":deficit==0}
-            return cited(knowledge,["balanced"],[group],facts)
     if "균형교양" in q and re.search("네영역|4개영역|4영역",q) and re.search("각각하나|한과목씩|각각한과목",q) and re.search("총|합계",q) and not re.search("편입|소급|예외",q):
         taken=re.search(r"(?:총|합계)(?:가|는)?(\d{1,2})학점",q)
         group=next((r for r in knowledge.rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[])),None)
