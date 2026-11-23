@@ -16,6 +16,7 @@ from .policy_calculations import joined_policies, policy_math
 from .conversation import alternate, interpret, unsupported_identity
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
+from .personal_courses import personal_course_answer
 from .teacher_evidence import supporting_example
 from .teacher_style import exact_example
 from .policies import applicability
@@ -53,10 +54,11 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         t=perf_counter()
         service,question=interpret(knowledge,question,previous_question,audit)
         if not service:
-            local=select_audit(question,audit) if audit else None
+            local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit else None
             if not local:
                 explicit_comparison=bool(re.search(r"(?:친구|동기).*?(?:차이|비교|왜.*다를)",question)) and not re.search(r"조회|열람|성적표를.*보여",question)
-                if not explicit_comparison:service=service_answer(question)
+                quoted_cap = re.search(r"예(?:술대|대).*(?:컴공|컴퓨터공학)|(?:컴공|컴퓨터공학).*예(?:술대|대)",question) and "교양" in question and not re.search("조회|열람|파일|성적표|신상",question)
+                if not (explicit_comparison or quoted_cap):service=service_answer(question)
         else:local=None
         plan={}
         typed=None

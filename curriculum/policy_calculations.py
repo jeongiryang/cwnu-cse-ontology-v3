@@ -66,10 +66,10 @@ def policy_math(knowledge, question):
         needs=[max(0,r['major_total_credits']-major) for r in selected]
         detail=", ".join(f"{r['degree_track']} {v}학점 부족" for r,v in zip(selected,needs))
         return planned(f"부족분 차이는 {abs(needs[0]-needs[1])}학점입니다. {detail}입니다.",selected,"major_total_credits")
-    if gen is not None and "예술대" in q and re.search("컴공|컴퓨터공학|일반대",q) and re.search("차이|비교|각각",q):
+    if gen is not None and re.search("예술대|예대",q) and re.search("컴공|컴퓨터공학|일반대",q) and re.search("차이|비교|각각|나도|컴공도",q):
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
         regular=min(gen,cap['credits']);arts=min(gen,cap['arts_credits'])
-        return planned(f"컴공은 {regular}학점, 예술대는 {arts}학점까지 인정되어 차이는 {abs(regular-arts)}학점입니다.",[cap],"credits","arts_credits")
+        return planned(f"교양 {gen}학점을 이수하면 컴공은 {regular}학점(상한 {cap['credits']}), 예술대는 {arts}학점(상한 {cap['arts_credits']}) 인정되어 차이는 {abs(regular-arts)}학점입니다. 컴공의 초과분 {gen-regular}학점은 졸업 잔여에 포함되지 않습니다.",[cap],"credits","arts_credits")
     current=not re.search(r"소급|경과|과거|편입|야간|사범|간호|재직|성인학습|계약학과|면제|20(?:0\d|1\d|2[0-5])|(?<!\d)(?:0\d|1\d|2[0-5])학번",q)
     if current and not one and "교양" in q:
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]

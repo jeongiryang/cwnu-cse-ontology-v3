@@ -39,6 +39,7 @@ def canonical(q):
     # Resolve separated list numbers before removing punctuation/whitespace.
     q=re.sub(r"(산학캡디|캡디|산학캡스톤디자인|표준현장실습|현장실습)\s*([1-4])[\s,/·]+([1-4])(?=\s|[과와의은는])",r"\1\2와\1\3",q)
     q=norm(q).replace("산학캡디","산학캡스톤디자인")
+    q=re.sub(r"(?<=지텔프)lvl(?=[23])|(?<=gtelp)lvl(?=[23])","레벨",q)
     q=re.sub(r"(?<!산학)캡스톤(?:디자인)?(?=[1-4])","산학캡스톤디자인",q)
     for short,full in ALIASES.items():q=q.replace(short,full)
     for typo,word in (("몇쥬","몇주"),("몇쩜","몇점"),("번허","번호"),("면재","면제"),("졸논","졸업논문")):
@@ -55,9 +56,10 @@ def course_rows(knowledge,question):
             if family:q+="및"+"및".join(family)
     codes=set(re.findall(r"(?:cda|gea)\d{4}",q))
     matches=[]
-    for row in knowledge.courses:
-        name=norm(row["course_name"])
-        if row["course_code"].lower() in codes:
+    index=getattr(knowledge,"course_index",None)
+    if index is None:index=((row,norm(row["course_name"]),row["course_code"].lower()) for row in knowledge.courses)
+    for row,name,code in index:
+        if code in codes:
             matches.append((row,None));continue
         start=q.find(name)
         if start<0 or len(name)<2:continue

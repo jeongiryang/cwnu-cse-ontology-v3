@@ -111,12 +111,35 @@ def track_answer(knowledge, q):
     return None
 
 
+IDENTIFIER=re.compile(r"(?<![A-Za-z0-9])(?:CDA|GEA)\s*[- ]?\s*\d{4}(?![A-Za-z0-9])",re.I)
+
+
+def check_identifier(knowledge, question, q):
+    codes={norm(value).upper() for value in IDENTIFIER.findall(question)}
+    if not codes or not re.search("번호|코드|짝|원문에어떤과목|구분돼|어느과목|맞는지|신청서|적었|찍혔|입력",q):
+        return None
+    if re.search("학점|시수|영문|선수|면제|권장|전공필수|이수구분|이수대상|학기|학년|영역",q):
+        return None
+    named=course_rows(knowledge,IDENTIFIER.sub(" ",question))
+    coded=[c for c in knowledge.courses if c["course_code"] in codes]
+    rows=list({r["id"]:r for r in [*named,*coded]}.values())
+    if not rows or len(rows)>6:return None
+    lines=[f"{row['course_name']}의 학수번호는 {row['course_code']}입니다." for row in rows]
+    unknown=codes-{c["course_code"] for c in coded}
+    if unknown:lines.append(", ".join(sorted(unknown))+"은 이 원문에서 확인되지 않습니다.")
+    if len({c["course_code"] for c in coded})<len(coded):
+        lines.append("같은 학수번호를 쓰는 행이 있어 과목명으로 구분해야 합니다.")
+    return table_answer(" ".join(lines),rows,["course_name","course_code"])
+
+
 def scoped_lookup(knowledge,question):
     q=canonical(question); rules=knowledge.rules
     if re.search("성적표|내파일|내엑셀|포털",q):return None
     historical=re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)\d\d(?:학번|교육과정)|경과조치|소급",q)
     if historical and not re.search("26학번|2026학번",q):
         return history_answer(knowledge,q,question)
+    identity=check_identifier(knowledge,question,q)
+    if identity:return identity
     courses=course_rows(knowledge,question)
     if courses and "부전공" in q and re.search("단일전공|주전공|본전공",q) and re.search("필수|의무|반드시",q) and not re.search("부전공능력|대체|학점합",q):
         fields=knowledge.query_topics.get("program-course-obligations",{}).get("edge_fields",{}).get("PROGRAM_COURSE_RULE",{})

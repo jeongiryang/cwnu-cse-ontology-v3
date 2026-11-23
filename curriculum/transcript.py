@@ -98,10 +98,11 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     pending=[];excluded=[];possible=defaultdict(list)
     for row in rows:
         rowref=row["row"];code=str(row.get("code") or "").strip().upper();name=str(row.get("name") or "").strip()
-        def issue(why):pending.append({"row":rowref,"course":name or code,"reason":why})
+        def issue(why):pending.append({"row":rowref,"code":code,"course":name or code,"reason":why})
         state=earned(row,mode)
         if state is False:
-            excluded.append({"row":rowref,"course":name or code,"reason":"미이수 또는 학점 인정 제외"});continue
+            recorded=next((str(row[k]).strip() for k in ("state","grade") if str(row.get(k) or "").strip().casefold() in DISCARDED),"")
+            excluded.append({"row":rowref,"code":code,"course":name or code,"outcome":recorded,"reason":"미이수 또는 학점 인정 제외"});continue
         if state is None:issue("이수·취득 확정 여부를 확인해 주세요.");continue
         matches=by_code.get(code,[]) if code else by_name.get(norm(name),[])
         if code and name:
@@ -133,9 +134,21 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     recognized=[]
     for alternatives in possible.values():
         if len(alternatives)>1:
-            pending.append({"row":", ".join(a["row"] for a in alternatives),"course":alternatives[0]["name"],
+            pending.append({"row":", ".join(a["row"] for a in alternatives),"code":alternatives[0]["code"],"course":alternatives[0]["name"],
                             "reason":"동일 과목의 복수 이수 기록에서 최종 인정 행을 확인해 주세요."})
         else:recognized.append(alternatives[0])
+    allocation=(mode=="transcript" and complete and not pending and
+                all(r["official_allocation"] for r in rows if earned(r,mode) is not False))
+    context=dict(year=year,track=track,admission=admission,mode=mode,complete=complete,
+                 english_exempt=english_exempt,international=international,complete_allocation=allocation)
+    return evaluate_ledger(knowledge,plan,recognized,pending,excluded,context)
+
+
+def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
+    """Apply the same source-backed rules to an observed or proposed set of accepted rows."""
+    year,track,admission=context["year"],context["track"],context["admission"]
+    mode,complete=context["mode"],context["complete"]
+    english_exempt,international=context["english_exempt"],context["international"]
     credits=Counter();area_counts=Counter()
     for entry in recognized:
         credits[entry["category"]]+=Decimal(str(entry["credits"]))
@@ -180,8 +193,7 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     remaining=credits["졸업잔여"]
     minimum("remaining","졸업 잔여학점",remaining,plan["graduation_remaining_credits"],[16],"성적표에서 졸업잔여로 인정된 학점")
     total=admitted+major+remaining
-    complete_allocation=(mode=="transcript" and complete and not pending and
-                         all(r["official_allocation"] for r in rows if earned(r,mode) is not False))
+    complete_allocation=context["complete_allocation"]
     if not complete_allocation and remaining<plan["graduation_remaining_credits"] and (mode=="list" or general>plan["general_total_credits"] or major>plan["major_total_credits"]):
         rules[-1]["status"]=REVIEW
         rules[-1]["details"]="졸업 잔여학점으로 배정되는 학점을 성적표에서 확인해야 합니다."
@@ -192,4 +204,5 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     overall=FAIL if FAIL in states else REVIEW if REVIEW in states or unresolved else PASS
     return {"status":overall,"profile":f"{year} · {track} · {admission}","rules":rules,"issues":pending,
             "recognized":recognized,"excluded":excluded,"pages":sorted({p for r in rules for p in r["pages"]}),
-            "record_complete":complete,"scope":"제공된 PDF의 이수요건","english_exemption":english_exempt}
+            "record_complete":complete,"scope":"제공된 PDF의 이수요건","english_exemption":english_exempt,
+            "_ledger_context":context}

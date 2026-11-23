@@ -86,6 +86,7 @@ async def transcript(workbook:UploadFile=File(...),year:int=Form(...),track:str=
     try:
         result=await asyncio.to_thread(audit,app.state.knowledge,raw,year=year,track=track,admission=admission,
                                        mode=mode,complete=complete,english_exempt=english_exempt,international=international)
-        return {**result,"audit_id":app.state.audits.put(result)}
+        ticket=app.state.audits.put(result)
+        return {**{k:v for k,v in result.items() if not k.startswith("_")},"audit_id":ticket}
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from exc
