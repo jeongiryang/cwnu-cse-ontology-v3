@@ -168,6 +168,12 @@ def scoped_lookup(knowledge,question):
             return table_answer(", ".join(codes)+" 코드는 이 PDF의 교과목 편성표에서 확인되지 않아 이수구분을 확정할 수 없습니다.",
                                 [{"id":ident} for ident in dict.fromkeys(c["id"].split(":table:")[0] for c in knowledge.courses)],
                                 ["checked_catalog_codes"])
+    if re.search("0학점|영학점|무학점", q) and re.search("따로|별도|반드시|이수.{0,4}기록|기록.{0,4}필요", q) and not re.search("부전공|복수전공|대체|시수", q):
+        zero = [r for r in knowledge.courses if r.get("credits") == 0 and r.get("category") == "전공필수"
+                and (r in courses or (r["course_name"] == "졸업논문" and "논문" in q))]
+        if zero:
+            subjects = ", ".join(r["course_name"] for r in zero)
+            return table_answer(f"{subjects}은 각각 0학점 전공필수 과목입니다. 단일전공에서는 학점을 더하지 않아도 각 과목의 이수 기록이 필요합니다.", zero, ["credits", "category"])
     if len(courses)==1 and "심층상담" in q and re.search("신청|수강가능",q):
         notes=[r for r in rules if r["kind"]=="OfferingPolicy" and "심층상담" in r["name"]]
         if notes:return table_answer("심층상담은 1학년을 포함한 전 학년이 1·2학기에 신청할 수 있습니다.",notes,["offering_policy"])
@@ -212,10 +218,13 @@ def scoped_lookup(knowledge,question):
             return table_answer(f"{names}은 로드맵의 비교과 프로그램입니다. 이 자료에는 접수 날짜나 신청 주소가 기재되어 있지 않습니다.", programs, ["name"])
     if re.search("진로|진출|취업|창업", q) and re.search("비율|퍼센트|실적|통계|몇명|취업률|창업률", q):
         rows = [r for r in rules if r["kind"] == "CareerField"]
-        if "창업" in q:
-            rows = [r for r in rows if "창업" in r["definition"]]
+        occupations = (("창업|벤처", "창업"), ("공공|공무원|공직|전산직", "공무원"), ("금융|은행", "금융기관"),
+                       ("강사|교육기관", "컴퓨터강사"), ("연구소", "연구소"))
+        requested = [label for pattern, label in occupations if re.search(pattern, q)]
+        matching = [r for r in rows if any(label in r["definition"] for label in requested)]
+        rows = matching or rows
         if rows:
-            sample = rows[0]["definition"].strip("- ")
+            sample = " / ".join(r["definition"].strip("- ") for r in rows)
             return table_answer(f"교육과정은 ‘{sample}’ 등을 진출분야로 제시합니다. 졸업생의 실제 인원이나 비율은 이 자료에서 확인할 수 없습니다.", rows, ["definition"])
     if re.search("진로|진출|졸업후.*일자리|학과안내.*창업",q) and not courses:
         rows=[r for r in rules if r["kind"]=="CareerField"]
@@ -231,11 +240,11 @@ def scoped_lookup(knowledge,question):
             if re.search("공채|채용|취업",q) and re.search("일정|접수일|날짜|기한",q):
                 body+=" 실제 접수일과 채용 일정은 해당 기관의 모집 공고를 확인해야 합니다."
             return table_answer(body,rows,["definition"])
-    if re.search("대학.*목표|인재상", q) and not re.search("관계강도|매트릭스|기호|높은연계", q):
+    university_goals = [r for r in rules if r["kind"] == "UniversityEducationalGoal"]
+    named_goal = any(norm(r["name"].partition("(")[0]) in q for r in university_goals)
+    if (named_goal or re.search("대학.*목표|인재상", q)) and not re.search("관계강도|매트릭스|기호|높은연계", q):
         matched = []
-        for row in rules:
-            if row["kind"] != "UniversityEducationalGoal":
-                continue
+        for row in university_goals:
             title, _, detail = row["name"].partition("(")
             for attribute in detail.rstrip(")").split(","):
                 parts = attribute.split()

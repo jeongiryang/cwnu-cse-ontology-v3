@@ -1,11 +1,11 @@
 """Local chat and transcript entry points."""
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 import asyncio
 import json
 import os
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -29,9 +29,18 @@ async def lifespan(app):
     app.state.knowledge=await asyncio.to_thread(Knowledge,driver,database)
     app.state.models=ModelSlots(Models(), RC12_TAG)
     app.state.build=os.environ.get("V3_BUILD_ID","")
-    app.state.audits=AuditResults()
+    app.state.audits=AuditResults(runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR"))
+    async def expire_audits():
+        while True:
+            await asyncio.sleep(60)
+            await asyncio.to_thread(app.state.audits.prune)
+    cleanup = asyncio.create_task(expire_audits())
     try: yield
     finally:
+        cleanup.cancel()
+        with suppress(asyncio.CancelledError):
+            await cleanup
+        app.state.audits.close()
         await app.state.models.close()
         driver.close()
 
@@ -75,12 +84,13 @@ async def chat(item:Question):
     async def events():
         async for event,payload in observed_answer(answer,app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question):
             yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
-    return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
+    return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-store, no-transform","X-Accel-Buffering":"no"})
 
 
 @app.post("/api/audit")
-async def transcript(workbook:UploadFile=File(...),year:int=Form(...),track:str=Form(...),admission:str=Form(...),
+async def transcript(response:Response,workbook:UploadFile=File(...),year:int=Form(...),track:str=Form(...),admission:str=Form(...),
                      mode:str=Form(...),complete:bool=Form(True),english_exempt:bool=Form(False),international:bool=Form(False)):
+    response.headers["Cache-Control"] = "no-store"
     raw=await workbook.read(12*1024**2+1)
     await workbook.close()
     try:

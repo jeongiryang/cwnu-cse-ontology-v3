@@ -1,5 +1,7 @@
 """Short-lived, browser-held capabilities for computed transcript results."""
-from collections import OrderedDict
+import json
+from pathlib import Path
+import sqlite3
 from secrets import token_urlsafe
 from threading import Lock
 from time import monotonic
@@ -9,27 +11,43 @@ from .retrieval import norm
 
 
 class AuditResults:
-    def __init__(self, lifetime=1800, capacity=128):
-        self.rows = OrderedDict()
+    def __init__(self, lifetime=1800, capacity=128, runtime_dir=None):
+        database = ":memory:"
+        if runtime_dir:
+            directory = Path(runtime_dir)
+            directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+            database = directory / "audit-v1.sqlite"
         self.lock = Lock()
         self.lifetime = lifetime
         self.capacity = capacity
+        self.db = sqlite3.connect(database, check_same_thread=False)
+        self.db.execute("PRAGMA secure_delete=ON")
+        self.db.execute("CREATE TABLE IF NOT EXISTS results (token TEXT UNIQUE, expires REAL, payload TEXT)")
 
     def put(self, result):
-        with self.lock:
-            now = monotonic()
-            while self.rows and (len(self.rows) >= self.capacity or next(iter(self.rows.values()))[0] <= now):
-                self.rows.popitem(last=False)
-            token = token_urlsafe(32)
-            self.rows[token] = (now + self.lifetime, result)
-            return token
+        token = token_urlsafe(32)
+        now = monotonic()
+        payload = json.dumps(result, ensure_ascii=False)
+        with self.lock, self.db:
+            self.db.execute("DELETE FROM results WHERE expires <= ?", (now,))
+            self.db.execute("INSERT INTO results VALUES (?, ?, ?)", (token, now + self.lifetime, payload))
+            self.db.execute("DELETE FROM results WHERE rowid IN "
+                            "(SELECT rowid FROM results ORDER BY rowid DESC LIMIT -1 OFFSET ?)", (self.capacity,))
+        return token
 
     def get(self, token):
         with self.lock:
-            row = self.rows.get(token)
-            if row and row[0] > monotonic():
-                return row[1]
-            self.rows.pop(token, None)
+            row = self.db.execute("SELECT payload FROM results WHERE token=? AND expires>?",
+                                  (token, monotonic())).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def prune(self):
+        with self.lock, self.db:
+            self.db.execute("DELETE FROM results WHERE expires <= ?", (monotonic(),))
+
+    def close(self):
+        with self.lock:
+            self.db.close()
 
 
 def render_rule(row):

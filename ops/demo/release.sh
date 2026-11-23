@@ -21,7 +21,9 @@ if [[ ! -f "$venv/.installed" ]]; then
 fi
 export V3_NEO4J_CONFIG="$base/private/neo4j.json"
 # The importer refuses foreign or mismatched snapshots before writing any records.
-"$venv/bin/python" -m curriculum load
+if ! "$venv/bin/python" -m curriculum verify; then
+    "$venv/bin/python" -m curriculum load
+fi
 # Never switch the live socket to a candidate that fails on real application requests.
 DEMO_RELEASE="$stage" bash ops/demo/serve.sh --host 127.0.0.1 --port 19842 9>&- &
 candidate=$!
@@ -40,4 +42,15 @@ if ! systemctl --user restart cwnu-demo-web.service || ! "$venv/bin/python" ops/
     exit 1
 fi
 bash ops/demo/install-units.sh
+if [[ -d "$old" && "$old" != "$base/current" ]]; then
+    ln -sfn "$old" "$base/previous"
+fi
+# Keep both live targets and four recent checkouts. Git refuses dirty worktrees.
+mapfile -t retired < <(find "$base/releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -nr | tail -n +5 | cut -d' ' -f2)
+for name in "${retired[@]}"; do
+    [[ "$name" =~ ^[0-9a-f]{40}$ ]] || continue
+    path="$base/releases/$name"
+    [[ "$path" != "$stage" && "$path" != "$old" ]] || continue
+    git -C "$repo" worktree remove "$path" || true
+done
 echo "Deployed $sha"
