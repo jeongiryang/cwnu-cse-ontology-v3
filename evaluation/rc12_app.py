@@ -13,6 +13,8 @@ class RC12Transport(Models):
         writer_url=os.environ.get("V3_RC12_4B_WRITER_URL")
         if writer_url:
             roles["answer"]=Endpoint(writer_url,"Qwen/Qwen3.5-4B","vllm",thinking_switch=True)
+        lookup_url=os.environ.get("V3_LOOKUP_WRITER_URL")
+        if lookup_url:roles["lookup_answer"]=Endpoint(lookup_url,"Qwen/Qwen3.5-4B","vllm",thinking_switch=True)
         super().__init__(roles)
 
     def payload(self,role,messages,budget,stream,schema):

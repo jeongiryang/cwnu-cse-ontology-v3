@@ -60,13 +60,13 @@ class Models:
         endpoint=self.roles[role]
         if endpoint.protocol=="ollama":
             body={"model":endpoint.model,"messages":messages,"stream":stream,"think":False,"keep_alive":-1,
-                  "options":{"num_ctx":65536,"num_predict":budget,"temperature":0.3 if role=="answer" else 0.0}}
+                  "options":{"num_ctx":65536,"num_predict":budget,"temperature":0.3 if role in ("answer","lookup_answer") else 0.0}}
             if schema: body["format"]=schema
             return endpoint.url.rstrip("/")+"/api/chat",body
         if endpoint.protocol!="vllm":
             raise ValueError("Unknown serving protocol")
         body={"model":endpoint.model,"messages":messages,"stream":stream,"max_tokens":budget,
-              "temperature":0.3 if role=="answer" else 0.0}
+              "temperature":0.3 if role in ("answer","lookup_answer") else 0.0}
         if schema: body["response_format"]={"type":"json_schema","json_schema":{"name":"intent","schema":schema}}
         if endpoint.thinking_switch: body["chat_template_kwargs"]={"enable_thinking":False}
         return endpoint.url.rstrip("/")+"/v1/chat/completions",body
@@ -79,9 +79,9 @@ class Models:
         if self.roles[role].protocol=="ollama": return data["message"]["content"]
         return data["choices"][0]["message"]["content"]
 
-    async def stream(self,messages,budget=520):
-        url,body=self.payload("answer",messages,budget,True,None)
-        ollama=self.roles["answer"].protocol=="ollama"
+    async def stream(self,messages,budget=520,role="answer"):
+        url,body=self.payload(role,messages,budget,True,None)
+        ollama=self.roles[role].protocol=="ollama"
         async with self.http.stream("POST",url,json=body) as reply:
             reply.raise_for_status()
             complete=False

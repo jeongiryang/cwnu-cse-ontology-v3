@@ -70,6 +70,7 @@ def main():
     p.add_argument("--transcripts",default="http://127.0.0.1:19853")
     p.add_argument("--config-reference",help="Compare the candidate model and curriculum configuration with the live release")
     p.add_argument("--grounded-writer",help="Verify the single named output model and LLM-only mode; retain all other live settings")
+    p.add_argument("--lookup-writer",help="Expected optional output model for field lookups")
     p.add_argument("--interview-edition",help="Check the explicitly staged graph edition against its source document")
     args=p.parse_args();root=args.root.resolve();d=args.directory
     cases=read(d/"cases.json");sheets=read(d/"sheets.json")
@@ -90,6 +91,8 @@ def main():
                 if args.grounded_writer:
                     expected["answer_mode"]="grounded_llm_stream"
                     expected["models"]={**expected["models"],"answer":args.grounded_writer}
+                if args.lookup_writer:
+                    expected["models"]={**expected["models"],"lookup_answer":args.lookup_writer}
                 if args.interview_edition:
                     from curriculum.interview_graph import edition
                     digest, policies=edition()
@@ -123,7 +126,7 @@ def main():
                     answer=ask(client,case["question"],tickets[fx],anchor)
                 if args.grounded_writer and answer["done"]:
                     writer=answer.get("writer") or {}
-                    if writer.get("source")!="model_stream" or writer.get("model")!=args.grounded_writer or not writer.get("chunks"):
+                    if writer.get("source")!="model_stream" or writer.get("model") not in {args.grounded_writer,args.lookup_writer} or not writer.get("chunks"):
                         raise RuntimeError("Missing evidence of live writer tokens")
                 item.update(answer)
             except (httpx.HTTPError,ValueError,RuntimeError) as e:

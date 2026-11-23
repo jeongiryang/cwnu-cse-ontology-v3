@@ -59,7 +59,7 @@ class ModelSlots:
             return await self.transport.generate(role,messages,**options)
 
     async def stream(self, messages, **options):
-        async with self.slot("answer"):
+        async with self.slot(options.get("role","answer")):
             async with aclosing(self.transport.stream(messages,**options)) as chunks:
                 async for chunk in chunks:
                     yield chunk
