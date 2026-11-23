@@ -47,14 +47,19 @@ def select_audit(question, result):
         q=q.replace(alias,standard)
     if re.search("다른학생|타인|남의|친구의|친구성적|비밀번호|시스템프롬프트|개발자모드", q):
         return None
-    if not re.search("성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|일부목록|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
+    if not re.search("성적|엑셀|파일|첨부|올린|올렸|제출|내역|이수목록|일부목록|일부과목|누락|부족|빠진|모자|미이수|인정된|내가|제가|제표|내표|내전공|내교양|두번|철회|판정|채웠|채웟|이수표|내목록|내총|내졸업|중복|이표|내기록|여기서|미달|내꺼|내거|이표의|이번결과|내(?:잔여|기초|균형)|내파일",q):
         return None
     rules = {row["key"]: row for row in result["rules"]}
     issues = result["issues"]
     if not rules:
         return (f"{result['profile']}은 추가 확인이 필요합니다. {issues[0]['reason']}",result["pages"],["profile"])
+    if not result.get("record_complete",True) and re.search("일부|부분|두줄|이번목록",q) and re.search("졸업.*(?:확정|판정|가능|불가)",q):
+        total=rules.get("total",{})
+        amount=total.get("earned")
+        confirmed=f" 이 파일에서 확인되는 총 이수학점은 {amount:g}학점입니다." if amount is not None else ""
+        return "부분 목록만으로 졸업 충족 여부를 확정할 수 없습니다."+confirmed,result["pages"],["status","total","record_complete"]
     wants_amount = re.search("각각얼마|각각몇|몇학점|인정학점은|총학점과잔여",q)
-    overall = bool(re.search("최종|전체(?:졸업|판정|결과)|졸업(?:판정|심사|확정|가능|이막히|이되는|이확정)|졸업.*(?:막히|확정|가능)|판정이|판정도|판정은|판정을|판정해|판정과|판정까지", q))
+    overall = bool(re.search("최종|전체(?:졸업|판정|결과)|졸업(?:판정|심사|확정|가능|이막히|이되는|이확정)|졸업.*(?:막히|확정|가능)|판정이|판정도|판정은|판정을|판정해|판정과|판정까지|(?:충족|미충족)으로판정|판정됐는지", q))
     issue_text = ""
     if issues and re.search("확인|두번|두줄|중복|겹|외부|교류|인정구분|불명|코드|학수번호|gea|모호|재수강",q) and not wants_amount:
         rows = [row for row in issues if norm(row.get("course")) and norm(row["course"]) in q] or issues
@@ -65,6 +70,10 @@ def select_audit(question, result):
     selected = []
     if re.search("잔여|잔여분",q): selected.append("remaining")
     if re.search("총학점|총인정|인정총|졸업인정총|전체학점|전체인정|졸업총|전체취득|전체랑교양|총량|합쳐총몇|부족한학점이0",q): selected.append("total")
+    if overall and re.search(r"\d{1,3}학점이?(?:인정|잡|반영)",q):selected.append("total")
+    if "균형" not in q and "기초" not in q and "영역" in q and re.search("빠[진졌]|비어|누락|부족|우선",q):
+        for k in ("balanced_areas","foundation_areas"):
+            if rules.get(k,{}).get("missing_items"):selected.append(k)
     if "균형" in q:
         areas=re.search("영역|분야|빠진|빠졌|누락",q)
         if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정학점",q):selected.append("balanced")
@@ -72,10 +81,10 @@ def select_audit(question, result):
     if "기초" in q and "전공기초" not in q:
         if re.search("기초(?:교양)?영역",q):selected.append("foundation_areas")
         if not "foundation_areas" in selected or re.search("기초교양인정학점|기초교양몇",q):selected.append("foundation")
-    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양인정|전체교양|교양전체",q)): selected.append("general")
+    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|교양인정|전체교양|교양전체",q)): selected.append("general")
     if re.search("전공선택|전선|심화",q): selected.append("major_elective")
-    if re.search("전공필수|전필|필수상담|0학점|영학점",q):
-        names_needed=re.search("과목|두개|상담|무엇|이름|0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
+    if re.search(r"전공필수|전필|필수상담|(?<!\d)0학점|영학점",q):
+        names_needed=re.search(r"과목|두개|상담|무엇|이름|(?<!\d)0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
         credits_needed=re.search("몇학점|몇점|학점합|부족학점|필수학점|전공필수몇|전공필수(?:로인정|인정|부족)|인정전공필수",q)
         if names_needed:selected.append("required_courses")
         if credits_needed or not names_needed:selected.append("major_required")
@@ -117,6 +126,8 @@ def select_audit(question, result):
     if selected:
         rows=[rules[k] for k in dict.fromkeys(selected)]
         body=" ".join(render_rule(row) for row in rows)
+        if "우선" in q and any(k in selected and rules[k].get("missing_items") for k in ("balanced_areas","foundation_areas")):
+            body+=" 빠진 영역에 편성된 과목을 이수해야 합니다."
         if overall:
             body=f"전체 졸업요건 판정은 {result['status']}입니다. "+body
             if "required_courses" not in selected and re.search("누락|필수.*(?:빠|철회)|필수.*못들",q):

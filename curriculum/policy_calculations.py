@@ -5,6 +5,7 @@ from .course_planning import planned
 from .distilled import canonical, course_rows
 from .distilled_rules import matches, score_answer, score_forecast
 from .policies import cited
+from .program_guidance import guidance
 from .vocabulary import linked_rules
 
 
@@ -136,7 +137,7 @@ def policy_math(knowledge, question):
             return planned(text,[track],"general_total_credits")
     english=bool("면제" in q and re.search("영어|토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q))
     exams=re.search("토익|토플|텝스|지텔프|toeic|toefl|teps|gtelp|opic|flex",q)
-    credited=re.search("학점(?:을|이)?(?:자동|넣|부여|인정)|학점.{0,12}자동(?:인정|부여|산입)|자동.{0,5}학점|학점을주는",q)
+    credited=re.search("학점(?:을|이)?(?:자동|넣|부여|인정)|학점.{0,12}자동(?:인정|부여|산입)|자동.{0,5}학점|자동적립|학점을주는",q)
     exempt=english or (exams and re.search("기준.{0,4}넘|안들어도|면제기준",q))
     current_scope=not re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)(?:0\d|1\d|2[0-5])학번|편입|소급|과거|경과|간호|사범|성인학습|재직자",q)
     if current_scope and exempt and credited and not re.search(r"\d+점|각각|부족분|몇점|신청방법|구비서류",q):
@@ -173,6 +174,8 @@ def policy_math(knowledge, question):
 
 def joined_policies(knowledge,question):
     q=canonical(question)
+    program=guidance(knowledge,question,q)
+    if program:return program
     exceptions=matches(knowledge.rules,"RequirementException")
     if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
         return cited(["general_residual","graduation_residual"])

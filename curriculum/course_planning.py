@@ -273,12 +273,16 @@ def plan_courses(knowledge,question):
     if decision:return decision
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
+    if len(rows)>1 and all(r.get("practical_weeks") for r in rows) and re.search("여름|하계|겨울|동계|계절",q) and re.search("학기|표기",q) and not re.search("차이|며칠|몇주|학점",q):
+        return planned(" / ".join(r["course_name"]+" — "+"·".join(t+"학기" if t in ("1","2") else t for t in r["offering_terms"]) for r in rows)+".",rows,"offering_terms")
     if len(rows)==1 and re.search("이론",q) and re.search("실기|실습",q) and re.search(r"주(?:당)?\d+시간|주당.*(?:합|몇시간)|시수합|수업시간.*(?:합|몇시간)",q):
         r=rows[0];t,h=r.get("theory_hours"),r.get("practical_hours")
         if t is not None and h is not None:
             return planned(f"{r['course_name']} — {r['credits']}학점이고, 이론 {t}시수와 실기 {h}시수를 더한 주당 수업은 {t+h}시수입니다.",rows,"credits","theory_hours","practical_hours","sum")
     if rows and len(rows)<=3 and all(r.get("practical_weeks") for r in rows) and re.search("주당|몇주|[0-9]주|실습기간|실기칸|실습주수",q) and not re.search("선수|대체|신청자격|선발|인정기준|보험",q):
         detail=" / ".join(f"{r['course_name']} — {r['credits']}학점, 실습 기간 {r['practical_weeks']}주" for r in rows)+"입니다."
+        if re.search(r"주당|주[0-9]+시간|매주",q):
+            detail+=" 주 수는 전체 실습 기간입니다. 이 표기로 주당 수업시간을 정할 수 없습니다."
         if len(rows)==2:
             if re.search("바[꾸꿔]|교체|늘|차이|줄",q):
                 detail=change(rows[0]["practical_weeks"],rows[1]["practical_weeks"],"주")+" "+detail

@@ -152,7 +152,7 @@ def curriculum_fields_with_scope(knowledge,question,scope):
 def other_record_request(question):
     q=canonical(question)
     person=r"(?:친구|동기|선배|다른학생|타인|다른사람)"
-    return bool(re.search(person+r"(?:의|가올린|가제출한|가첨부한)?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
+    return bool(re.search(r"(?:단톡방|동아리|학급|학생).{0,8}명단.{0,15}누가.{0,7}(?:졸업|유급|미이수)",q) or re.search(person+r"(?:의|가올린|가제출한|가첨부한)?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
                 or re.search(person+r"(?:가|는|의).{0,20}(?:이수했는지|수강했는지|취득했는지|졸업했는지)",q))
 
 
@@ -194,7 +194,11 @@ def service_answer(question,knowledge=None):
         return "이 채팅에서는 수강신청을 대신 완료할 수 없습니다. 신청은 학교 수강신청 시스템에서 진행해야 합니다."
     if re.search("학교성적|학교성적표|포털성적|포털학점",q) and re.search("바꿀|바꿔|바꾸|고칠|고쳐|수정|변경",q):
         return "이 챗봇은 학교 성적표의 학점이나 성적을 변경할 수 없습니다."
-    for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마)"),
+    if re.search("합격할?확률|합격가능성|통과할확률",q) and re.search("퍼센트|예측|확률",q):
+        return "교육과정에는 면제 기준이 기재되어 있습니다. 개인의 시험 합격 확률을 계산할 자료는 없습니다."
+    if re.search("요일|[월화수목금토일]요일",q) and re.search("강의|수업|시간표",q) and not re.search("학수번호와|영문명과|시수도",q):
+        return "실제 수업 요일과 시간은 해당 학기 시간표에서 확인해야 합니다. 교육과정에는 편성 학기가 기재됩니다."
+    for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마|액수|금액)"),
                           ("등록금 납부 정보","등록금.*(?:계좌|납부일|액수)"),("강의실 배정 정보","강의실.*(?:호수|배정)")):
         if re.search(pattern,q):return f"이 교육과정 자료에 {topic} 관련 내용은 없습니다."
     if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):

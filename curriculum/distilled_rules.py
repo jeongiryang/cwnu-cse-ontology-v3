@@ -84,7 +84,7 @@ def history_answer(knowledge,q,question=None):
     years=list(dict.fromkeys(y for y in years if 2002<=y<=2024))
     if not years:return None
     measures=[(t,k) for t,k in [("교양","교양"),("전필|전공필수","전공필수"),("전선|전공선택","전공선택")] if re.search(t,q)]
-    if measures and re.search("몇|학점|소급|비교|얼마|경과표",q) and not re.search("상한|초과|설계|영역|의무|면제|해제|중복|잔여|msc|전문교양",q):
+    if measures and re.search("몇|학점|소급|비교|얼마|경과표|괄호",q) and not re.search("상한|초과|설계|영역|의무|면제|해제|중복|잔여|msc|전문교양",q):
         vals=[];used=[];numeric=[]
         for y in years:
             relevant=[r for r in clauses if r["curriculum_year_from"]<=y<=r["curriculum_year_to"] and "교양 및 전공 이수 학점" in r["text"]]
@@ -94,6 +94,8 @@ def history_answer(knowledge,q,question=None):
             cell=next((v for v in candidates if int(v[0])<=y<=int(v[1])),None)
             if cell is None:return None
             cols={'교양':2,'전공필수':3,'전공선택':4}
+            if len(years)==1 and cell[5] and re.search("괄호",q) and re.search("더해|더해서|합산|더하",q):
+                return Answer(f"{y} 교육과정의 전공선택은 {cell[4]}학점입니다. 괄호의 {cell[5]}학점은 최소전공인정학점으로 두 값을 합산하지 않습니다.",[row],["text","minimum_recognition"],route="policy")
             numeric.append([int(cell[cols[key]]) for _,key in measures])
             held=re.findall(r"(?<!\d)(\d{1,3})\s*학점",question or "")
             if len(years)==1 and len(measures)==1 and len(held)==1 and re.search("부족|남은학점|얼마나더",q) and re.search("지금|채웠|들었|이수했|취득했",q):

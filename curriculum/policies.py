@@ -29,6 +29,20 @@ def applicability(knowledge, question):
     transitions = [r for r in rules if r["kind"] == "TransitionProvision"]
     exceptions = [r for r in rules if r["kind"] == "RequirementException" and "편입" in r["text"]]
     curriculum = bool(re.search("교육과정|학번|졸업요건|졸업기준|적용과정|커리큘럼", q))
+    if "복학" in q and "재입학" in q and re.search("과정|연도|학번",ask):
+        return cited(["returning","readmission"])
+    if re.search("전과|편입",q) and "3학년" in q and re.search("적용|누가|사례",q):
+        extra=interview_index()["cohort"]
+        referral=re.search(r"(20\d{2})년에\s*3학년",extra["text"])
+        if referral and referral[1] in q and re.search("신입|1학년|처음들어",q):
+            return cited(["cohort"],prefix="제시한 경우에는 3학년으로 전과·편입하는 학생이 해당합니다.")
+    if re.search("없어진|폐지|사라진",q) and "전공필수" in q and re.search("대체|다른수업|다른과목",q):
+        return cited(["replacements","required_substitution"])
+    if "상담" in q and re.search("횟수|몇번|매학기",q) and re.search(r"(?:2026|26학번)|현재",q) and not re.search(r"20(?:0\d|1\d|2[0-4])",q):
+        return cited(["counseling"])
+    if "직장" in q and re.search("일반컴공|컴공일반|일반컴퓨터공학",q) and "교양" in q and not re.search(r"20(?:0\d|1\d|2[0-5])",q):
+        track=next(r for r in rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공")
+        return cited(["exceptions"],[track],f"2026 과정 일반 컴퓨터공학과의 교양 최소는 {track['general_total_credits']}학점입니다.")
     # A student's graduation cohort and the term used to look up an offering are separate scopes.
     term_table = re.search("편성표|개설표|과목표|개설목록|수강목록", ask)
     attending = re.search("이수|수강|듣|들으|들을|수업|개설", ask)

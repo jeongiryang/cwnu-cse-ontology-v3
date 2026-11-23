@@ -22,6 +22,10 @@ def interpret(knowledge,question,previous="",audit=None):
     q=canonical(clean)
     if not q or re.fullmatch(r"(?:asdf|jkl|qwer|zxcv|qwerty|test)+",q):
         return ASK,clean
+    if re.search("잘못(?:눌렀|보냈)|실수로(?:보냈|눌렀)",q) and not re.search(ACADEMIC,q):
+        return "괜찮아요. 궁금한 과목이나 이수 조건을 입력해 주세요.",clean
+    if not audit and re.search("내개인졸업|내졸업여부|제졸업여부",q) and re.search("안했|모르|찍어|그냥예상",q):
+        return "개인 졸업 여부를 확인하려면 적용 교육과정·전공유형과 이수내역이 필요합니다.",clean
     if SOCIAL.fullmatch(q):return ("천만에요!" if re.search("감사|고마|고맙|땡큐|thank",q) else "네, 말씀해 주세요."),clean
     if re.search("생각이안|뭘물으려|뭐물으려|까먹|기억이안나는데잠깐",q) and not re.search(FIELD,q):
         return "생각나면 편하게 물어보세요.",clean
