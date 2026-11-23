@@ -32,5 +32,5 @@ class ProjectionTests(unittest.TestCase):
                               ("팀워크 능력을 자료에서 어떻게 풀어 설명했나요?","다양한 구성원의 능력")]:
             hit = scoped_lookup(self.graph,question)
             self.assertIsNotNone(hit)
-            self.assertIn(text,hit.body)
+            self.assertTrue(any(text in row["text"] for row in hit.rows))
             self.assertTrue(all(r["kind"]=="MajorAbilityDefinition" for r in hit.rows))
