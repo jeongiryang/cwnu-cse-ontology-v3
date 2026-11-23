@@ -56,10 +56,14 @@ def publish(args):
                      "baseline_first_s":r0["first_s"],"baseline_done_s":r0["done_s"],"first_s":r.get("first_s"),"done_s":r.get("done_s")})
         if g["grade"]!="P":
             evidence=", ".join([*(str(p)+"쪽" for p in r.get("source_pages",[])),*r.get("interview_refs",[])])
+            reference_sources=[str(p)+"쪽" for p in gold["after"].get("pages",[])]
+            if "[조교 인터뷰]" in gold["after"]["current"]:reference_sources.append("조교 인터뷰")
+            rubric=" / ".join(markdown_value(v) for v in gold["references"] if v)
             inputs=" / ".join(v for v in (r["fixture"],r["primer"]) if v)
             details.extend([f"## {r['id']} · {g['grade']}","",r["question"],"",f"- 실제 답변 · {markdown_value(r['answer']) or '응답 오류'}",
                  f"- 검증된 기준답변 · {markdown_value(gold['after']['current'])}",
-                 f"- 근거 · {evidence or '서비스·제출 자료'}"+(f" / 입력 조건 · {inputs}" if inputs else ""),
+                 f"- 기준 근거 · {', '.join(reference_sources) or '서비스·제출 자료'}"+(f" / 원래 채점 기준 · {rubric}" if rubric else ""),
+                 f"- 이번 답변에 표시된 근거 · {evidence or '서비스·제출 자료'}"+(f" / 입력 조건 · {inputs}" if inputs else ""),
                  f"- 판정 · {g['reason']}",f"- 첫 불일치 단계 · {g.get('stage','판단 보류')} / {g.get('cause',g['reason'])}",""])
             causes[g.get("stage","판단 보류")]+=1
     for r in sorted((r for r in rows if r.get("done") and r.get("done_s",0)>=metrics["candidate"]["done_s"]["p95"]),key=lambda x:-x["done_s"]):

@@ -45,13 +45,17 @@ try {
       }
       await page.locator('#q').fill(item.question);
       await page.evaluate(() => {
-        window.replayClock = { first: null, end:null };
+        window.replayClock = { first: null, end:null, changes:0, displayedLength:0 };
         document.querySelector('#chat').addEventListener('submit',() => {
           const clock = window.replayClock;
           const start = performance.now();
           const observer = new MutationObserver(() => {
             const text = document.querySelector('.turn .answer')?.textContent?.trim();
-            if (text && clock.first===null) clock.first=(performance.now()-start)/1000;
+            if (text && text.length!==clock.displayedLength) {
+              clock.displayedLength=text.length;
+              clock.changes+=1;
+              if (clock.first===null) clock.first=(performance.now()-start)/1000;
+            }
             if (text && !document.querySelector('#send').disabled) {
               clock.end=(performance.now()-start)/1000;observer.disconnect();
             }
@@ -75,10 +79,15 @@ try {
       const done=events.find(([type])=>type==='done')?.[1];
       if (!done || events.some(([type])=>type==='error') || rendered.trim()!==answer.trim()) throw Error('Public stream and displayed answer differ.');
       const trace=done.trace;
+      if (process.env.V3_VERIFY_BROWSER_WRITER) {
+        const pieces=events.filter(([type,val])=>type==='delta' && val.text).length;
+        if (trace.writer?.source!=='model_stream' || !pieces || trace.writer.chunks!==pieces) throw Error('Missing model stream provenance.');
+      }
       const record={key:item.key,id:item.id,question:item.question,fixture:item.fixture,primer:item.primer,build:revision,
         answer,done:true,error:null,source_pages:events.find(([type])=>type==='sources')?.[1].pages??[],fields:trace.fields??[],
         routes:trace.routes??[],evidence_ids:(trace.evidence??[]).map(row=>row.id),interview_refs:trace.interview_refs??[],
-        first_s:clock.first,done_s:clock.end,wire_matches_ui:true,timings:done.timings};
+        first_s:clock.first,done_s:clock.end,visible_changes:clock.changes,writer:trace.writer??null,
+        wire_matches_ui:true,timings:done.timings};
       await outputs.responses.write(JSON.stringify(record)+'\n');
     } finally {
       await session.close();
