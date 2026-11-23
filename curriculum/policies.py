@@ -27,8 +27,10 @@ def applicability(knowledge, question):
         referral=re.search(r"(20\d{2})년에\s*3학년",extra["text"])
         if referral and referral[1] in q and re.search("신입|1학년|처음들어",q):
             return cited(knowledge,["cohort"],facts=dict(적용학년=3,대상=['전과','편입']))
-    if re.search("없어진|폐지|사라진",q) and "전공필수" in q and re.search("대체|다른수업|다른과목",q):
-        return cited(knowledge,["replacements","required_substitution"])
+    if re.search("없어진|없어지|폐지|사라진|사라지",q) and re.search("대체|다른수업|다른과목",q):
+        if "전공필수" in q:return cited(knowledge,["replacements","required_substitution"])
+        if not course_rows(knowledge,explicit) and re.search("확인|조회|찾아|어떻게",ask):
+            return cited(knowledge,["replacements"])
     if "상담" in q and re.search("횟수|몇번|매학기",q) and re.search(r"(?:2026|26학번)|현재",q) and not re.search(r"20(?:0\d|1\d|2[0-4])",q):
         return cited(knowledge,["counseling"])
     if "직장" in q and re.search("일반컴공|컴공일반|일반컴퓨터공학",q) and "교양" in q and not re.search(r"20(?:0\d|1\d|2[0-5])",q):
@@ -91,10 +93,19 @@ def applicability(knowledge, question):
         return cited(knowledge,["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
     if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목|이미센.*동시|동시에잡",ask):
         return cited(knowledge,["graduation_residual"])
-    if "교양" in q and re.search("계약학과|야간학과|성인학습자관련학과|재직자관련학과",ask) and re.search("최소|면제|제외|의무|영역|상한",ask) and "상한" not in ask:
-        minimum = next(r for r in rules if r["kind"]=="RequirementException" and "26학점" in r["text"])
-
-        return Answer({},[minimum]+exceptions,["minimum","area_exception"],route="policy")
+    groups=[term for term,pattern in (("사범","사범계열|사범대학"),("간호","간호학과"),("야간","야간학과"),
+            ("성인학습자","성인학습자(?:관련)?학과"),("재직자","재직자(?:관련)?학과"),("계약학과","계약학과"))
+            if re.search(pattern,ask)]
+    if (groups and re.search("교양|영역.{0,3}최소",q) and re.search("최소|면제|제외|의무|영역",ask)
+            and not re.search("상한|20(?:0\\d|1\\d|2[0-5])|과거교육과정",ask)):
+        minimum=next(r for r in rules if r["kind"]=="RequirementException" and re.search(r"최소\s*\d+학점",r["text"]))
+        credits=int(re.search(r"최소\s*(\d+)학점",minimum["text"])[1])
+        scope={}
+        for group in groups:
+            if group not in minimum["text"]:continue
+            exempt=any(group in clause["text"].split("적용 제외")[0] for clause in exceptions)
+            scope[group]={"교양최소학점":credits,"영역별최소적용제외":exempt}
+        if scope:return Answer({"학과별적용":scope},[minimum]+exceptions,["minimum","area_exception"],route="policy")
     if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용|채워",ask):
         regular = re.search("일반(?:학생|신입생|입학생)|신입생|신입학|일반입학|정상입학", ask)
         if regular and "균형" in ask:

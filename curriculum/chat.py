@@ -106,7 +106,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
                 if not facts and not trace.get("interview_refs"):raise ValueError("원문 행을 조회할 수 없습니다.")
                 evidence=[{"id":f["id"],"page":f["page"]} for f in facts]
                 pages=sorted({f["page"] for f in facts})
-                packet=academic_payload(knowledge,rows,fields,facts,claims)
+                packet=academic_payload(knowledge,rows,fields,facts,claims,question)
             trace.update(routes=[route],evidence=evidence,fields=fields)
             timings.update(cypher_ms=0,db_ms=span(evidence_start))
             yield "sources",{"pages":pages,"interview_refs":trace.get("interview_refs",[])}

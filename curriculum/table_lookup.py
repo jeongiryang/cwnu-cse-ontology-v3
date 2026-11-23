@@ -23,17 +23,11 @@ def recommendation(knowledge, question, courses):
     if not obligation and "권장" not in q and not timing:
         return None
     fields=[]
-    for r in rows:
-        cols=[]
-        if re.search("학점|몇점",q):
-            cols.append(f"{r['credits']}학점");fields.append("credits")
-        if "시수" in q or "수업시간" in q:
-            hours=knowledge.recommendation_hours.get(r["id"])
-            if hours is None:return None
-            cols.append(f"{hours}시수");fields.append("hours")
-        if re.search("학년|학기|시기|언제|몇학끼",q):
-            year,term=r["suggested_year_term"].split("-")
-            cols.append(f"{year}학년 {term}학기 권장");fields.append("suggested_year_term")
+    if re.search("학점|몇점",q):fields.append("credits")
+    if "시수" in q or "수업시간" in q:
+        if any(r["id"] not in knowledge.recommendation_hours for r in rows):return None
+        fields.append("hours")
+    if re.search("학년|학기|시기|언제|몇학끼",q):fields.append("suggested_year_term")
 
     return table_answer({},rows,list(dict.fromkeys(fields+["area_literal","modality"])))
 
@@ -53,8 +47,8 @@ def obligation(knowledge, question, courses):
     # A section can list nine course codes even if only one is asked about.
     targets=course_rows(knowledge,ask) if " / " in question else courses
     if 1<=len(targets)<=3 and all(c["category"] in ("전공필수","전공선택") for c in targets):
-        return table_answer({},
-                           targets,["course_name","category","credits"])
+        required_status={c["course_name"]:c["category"]=="전공필수" for c in targets}
+        return table_answer({"개별전공필수여부":required_status},targets,["course_name","category","credits"])
     return None
 
 

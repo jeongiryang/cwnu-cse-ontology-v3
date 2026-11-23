@@ -121,7 +121,12 @@ def history_answer(knowledge,q,question=None):
             narrow=re.search(r"\((\d{4})~(\d{4})학년도\)",row["text"])
             if narrow and not int(narrow[1])<=years[0]<=int(narrow[2]):return None
             selected.append(row)
-        return Answer({},selected,targets)
+        scope={"질문적용학년도":years[0],"발견한적용조항":[{"주제":label,"적용시작":row["curriculum_year_from"],
+              "적용종료":row["curriculum_year_to"],"해당학년도적용":True} for label,row in zip(targets,selected)]}
+        cap=next((r for r in selected if "교양 최대 상한" in r["text"]),None)
+        if cap and "잔여학점으로 인정" in cap["text"]:
+            scope["해당교육과정의교양상한초과분잔여인정"]=True
+        return Answer(scope,selected,targets)
     return None
 
 def score_forecast(question):
@@ -221,7 +226,10 @@ def general_conditions(knowledge,q):
             limits={"일반":cap["credits"],"예술대학":cap["arts_credits"]}
             targets=list(limits) if compare else ["예술대학" if arts else "일반"]
             amounts_by_group={k:{"인정학점":min(value,limits[k]),"초과학점":max(0,value-limits[k])} for k in targets}
-            return Answer({"취득학점":value,"인정결과":amounts_by_group},[cap],["credits","arts_credits","excess"])
+            facts={"취득학점":value,"인정결과":amounts_by_group}
+            if "잔여" in q and cap.get("excess_graduation_recognition") is False:
+                facts["상한초과분중졸업잔여산입학점"]=0
+            return Answer(facts,[cap],["credits","arts_credits","excess"])
         if re.search("취득|표시|성적",q):
             return Answer({},[cap],["credits","arts_credits","transcript"])
     if re.search("면제|면재",q) and re.search("대학영어|토익|영어",q) and re.search("교양.*(?:학점|들|점)|학점.*줄",q) and not re.search("편입|야간",q):
@@ -292,7 +300,10 @@ def rules_answer(knowledge,question,plan):
             limit=cap["arts_credits"] if arts else cap["credits"]
             if len(nums)==1:
                 amount=nums[0];extra=max(0,amount-limit)
-                return Answer({"졸업교양인정학점":min(amount,limit),"상한초과학점":extra},[cap],["arts_credits" if arts else "credits","excess"])
+                facts={"졸업교양인정학점":min(amount,limit),"상한초과학점":extra}
+                if "잔여" in q and cap.get("excess_graduation_recognition") is False:
+                    facts["상한초과분중졸업잔여산입학점"]=0
+                return Answer(facts,[cap],["arts_credits" if arts else "credits","excess"])
     names=[r for r in matches(rules,"CurriculumTrack") if norm(r["degree_track"]) in q]
     shared=matches(rules,"CurriculumTrack")
     keys=track_fields(q)

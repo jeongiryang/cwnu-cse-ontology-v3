@@ -5,7 +5,7 @@ import json
 import re
 from time import perf_counter
 
-from .distilled import COLUMNS
+from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 
 
@@ -72,7 +72,10 @@ def graph_rows(knowledge, rows, fields, verified):
                 selected["권장시수"]=knowledge.recommendation_hours[key]
             elif name in row and name not in ("id","text","name"):
                 selected[KEYS.get(name,name)]=row[name]
-        if kind=="Alignment":selected.update(행=row.get("subject"),열=row.get("target"),표시=row.get("symbol"),연계강도=row.get("strength"))
+        if kind=="Alignment":
+            meaning=re.search(r"연계성\s*(높음|적음|없음)",source[key]["text"])
+            selected.update(행=row["subject"],열=row["target"],표시=row.get("symbol") or "공란",
+                            연계강도=meaning[1] if meaning else row.get("strength"))
         if kind=="Exemption":selected.update(시험=row.get("test"),면제선=row.get("score_literal"))
         if (kind in POLICY_KINDS or len(selected)==1 and kind not in ("TableAggregate","CourseOffering")
                 or "text" in fields or "definition" in fields):
@@ -99,9 +102,16 @@ def passage_packet(facts, document, writing_sources):
     return packet,facts[:len(passages)]
 
 
-def academic_payload(knowledge, rows, fields, verified, claims):
+def academic_payload(knowledge, rows, fields, verified, claims, question):
+    if fields==["checked_catalog_codes"] and claims.get("편성표에서미확인"):
+        return {"전체편성표코드조회":{"조회한코드":claims["편성표에서미확인"],"조회한과목행수":len(knowledge.courses),
+                               "일치한행수":0,"확인한쪽":sorted({r["page"] for r in verified})}}
     payload={"원문행":graph_rows(knowledge,rows,fields,verified)}
     if claims:payload["계산·조회결과"]=compact(claims)
+    if rows and all(r.get("kind")=="CourseOffering" for r in rows):
+        q=canonical(question)
+        requested=[COLUMNS[k][0] for k in fields if k in COLUMNS and re.search(COLUMNS[k][1],q)]
+        if len(requested)>1:payload["요청한응답항목"]=requested
     return payload
 
 
@@ -110,6 +120,11 @@ SYSTEM = """창원대 컴퓨터공학과 교육과정 조교로서 학생이 물
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    personal=evidence.get("제출한 파일의 판정")
+    if personal:
+        system="학생의 제출 파일을 설명하는 조교다. 질문한 항목과 개인 판정값을 간결한 한국어로 답한다. 학점은 학점 단위를 쓴다. 인정·제외·미확정·미기재를 구분한다. 근거 없는 가정을 보태지 않는다."
+        if "예상인정총학점" in personal:
+            system+=" 가정 전후 학점은 이미 계산됐다. 예상인정총학점과 과목별처리를 그대로 사용하고 기존에 인정된 과목은 한 번만 센다."
     service=payload.get("서비스 범위") or {}
     action=service.get("처리","")
     if action=="질문 주제 확인" or action=="지칭하는 과목 확인":
@@ -147,7 +162,50 @@ def lookup_value(evidence,trace):
     if key=="credits":literal=f"{value}학점"
     elif key=="practical_weeks":literal=f"{value}주"
     else:literal=str(value)
-    return label,literal
+    data={"과목":row["과목"],"학수번호":row["학수번호"],"요청열":label,"값":literal}
+    return LOOKUP_SYSTEM,literal,data,"과목표 단일 필드"
+
+
+def calculated_value(question,evidence,trace):
+    if trace.get("routes") not in (["student_planning"],["scoped_table"],["distilled"]):return None
+    facts=evidence.get("계산·조회결과") or {}
+    if not facts:return None
+    q=canonical(question)
+    if question.count("?")+question.count("？")>1 or re.search(
+            "이유|설명|계산식|산출식|근거|각각|그리고|함께|어떤과목|어느과목|한과목을|추천|대안|선택지|판정|성적표|예외|면제",q):
+        return None
+    if "부족학점" in facts and re.search("모자|부족|비나요|몇학점(?:을)?더|얼마나더|남은학점|몇학점(?:이)?남",q):
+        label="부족학점"
+    elif "초과학점" in facts and re.search("초과|몇학점(?:을)?넘",q):
+        label="초과학점"
+    elif set(facts)=={"합계학점"} and re.search("합계|합산|다더|모두|총몇|합[치쳐]",q):
+        label="합계학점"
+    else:return None
+    result=facts[label]
+    if not isinstance(result,(int,float)) or isinstance(result,bool):return None
+    literal=f"{result}학점"
+    system="교육과정 상담 조교다. 코드가 계산한 학생의 요청값과 그 의미만 한국어 한 문장으로 답한다. 단위를 보존한다."
+    return system,literal,{"요청한계산":label,"계산결과":literal},"계산한 단일 학점"
+
+
+def selected_value(question,evidence,trace):
+    facts=evidence.get("계산·조회결과") or {}
+    chosen=facts.get("선택과목")
+    if (trace.get("routes")!=["student_planning"] or not isinstance(chosen,list) or len(chosen)!=1
+            or set(facts)-{"선택과목","조건"}):return None
+    name=chosen[0]
+    matched=next((r for r in evidence.get("원문행",[]) if r.get("과목")==name),None)
+    if not matched:return None
+    q=canonical(question)
+    if (not re.search("골라|추려|어느과목|선택|해당.{0,4}과목|과목만|과목이름",q) or
+            re.search("이유|왜|설명|각각|함께|근거|학점도|시수도|코드도|번호도|이름과|계산식|차이|몇개",q) or
+            question.count("?")+question.count("？")>1):return None
+    values={KEYS[k]:matched[KEYS[k]] for k in trace.get("fields",[]) if k in COLUMNS and
+            k not in ("course_name","course_code") and KEYS[k] in matched}
+    data={"요청":"조건에 해당하는 과목명","선택결과":name,"선택한과목의표값":values}
+    if facts.get("조건"):data["조회조건"]=facts["조건"]
+    system="교육과정 상담 조교다. 조회 조건에 맞는 과목을 학생에게 짧은 한국어 한 문장으로 알려준다. 과목명 원문을 보존한다."
+    return system,name,data,"선택된 한 과목"
 
 
 def contains_lookup_value(literal,text,finished=False):
@@ -165,13 +223,15 @@ def contains_lookup_value(literal,text,finished=False):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
-    lookup=lookup_value(evidence,trace)
-    if lookup and "lookup_answer" in models.roles:
-        label,literal=lookup
-        row=evidence["원문행"][0]
-        data={"과목":row["과목"],"학수번호":row["학수번호"],"요청열":label,"값":literal}
-        messages=[{"role":"system","content":LOOKUP_SYSTEM},
-                  {"role":"user","content":question+"\n과목표 "+json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
+    lookup=None
+    if "lookup_answer" in models.roles:
+        lookup=lookup_value(evidence,trace) or calculated_value(question,evidence,trace) or selected_value(question,evidence,trace)
+    if lookup:
+        system,literal,data,mode=lookup
+        user_request="" if mode=="선택된 한 과목" else question+"\n"
+        messages=[{"role":"system","content":system},
+                  {"role":"user","content":user_request+"확인된 값 "+json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
+        info["lookup_kind"]=mode
         started=perf_counter();pending="";visible=False;reason="필드 누락"
         try:
             async with aclosing(models.stream(messages,budget=112,role="lookup_answer")) as stream:

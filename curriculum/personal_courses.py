@@ -29,13 +29,16 @@ def forecast(knowledge, courses, result, question):
         return dict(추가확인='복수 행에 해당하는 학수번호의 과목명'),result["pages"],["scenario_scope"]
     current=result["recognized"]
     rows=list(current)
+    additions=[]
     for course in courses:
         name, code=course["course_name"],course["course_code"]
         if course_entries(result["issues"],course,unresolved=True):
             return (dict(확인할과목=name,최종인정행확정전추가=False),
                     result["pages"],["issues","scenario_scope"])
-        if course_entries(current,course):
-            continue
+        already=bool(course_entries(current,course))
+        additions.append({"과목":name,"학수번호":code,"기존이수인정":already,
+                          "편성학점":course["credits"],"가정에서새로산입":not already})
+        if already:continue
         rows.append(dict(code=code,name=name,credits=course["credits"],category=course["category"],
                          area=course.get("area",""),page=course["excerpt_page"]))
     plan=next(r for r in knowledge.rules if r["kind"]=="CurriculumTrack" and r["degree_track"]==ctx["track"])
@@ -52,6 +55,9 @@ def forecast(knowledge, courses, result, question):
     keys = ["total", *requested, *changes]
     scenario = {"현재판정":result["status"], "가정후판정":projected["status"], "전체내역":ctx["complete"],
                 "기존인정중복산입":False, "가정과목":[c["course_name"] for c in courses],
+                "과목별처리":additions,"현재인정총학점":before["total"]["earned"],
+                "예상인정총학점":after["total"]["earned"],
+                "인정총학점변화":after["total"]["earned"]-before["total"]["earned"],
                 "현재":[rule_values(before[k],result) for k in keys],
                 "가정후":[rule_values(after[k],projected) for k in keys]}
     return (scenario,sorted(set(result["pages"])|{r["excerpt_page"] for r in courses}),

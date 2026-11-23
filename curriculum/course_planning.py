@@ -266,9 +266,17 @@ def plan_courses(knowledge,question):
     if grade and rows and all(r.get("practical_weeks") and r.get("offering_years") for r in rows) and re.search("방학|학기|하계|동계", q) and not re.search("몇주|학점|보험|선발|대체", q):
         year = int(grade[1])
 
-        eligible=[r["course_name"] for r in rows if year in r["offering_years"]]
-        facts={"현재학년":year,"대상과목":eligible}
-        if re.search("겨울|동계", q) and re.search(r"(?:다음|이듬해)(?:해|학년)?(?:봄|1학기)", q):
+        next_spring=bool(re.search("겨울|동계",q) and re.search(r"(?:다음|이듬해)(?:해|학년)?(?:봄|1학기)",q))
+        requested_terms=set()
+        if re.search("여름|하계",q):requested_terms.add("하계")
+        if re.search("겨울|동계",q):requested_terms.add("동계")
+        if not requested_terms and "계절" in q:requested_terms={"하계","동계"}
+        if not requested_terms and target_term(q):requested_terms={target_term(q)}
+        eligible={r["course_name"]:year in r["offering_years"] and
+                  (not requested_terms or bool(requested_terms.intersection(r["offering_terms"]))) for r in rows}
+        facts={"현재학년":year,"요청학기":sorted(requested_terms),"현재편성대상여부":eligible,
+               "대상과목":[name for name,available in eligible.items() if available]}
+        if next_spring:
             facts["다음봄학년"]=year+1
             facts["다음봄대상과목"]=[r["course_name"] for r in rows if year+1 in r["offering_years"] and "1" in r["offering_terms"]]
         return planned(facts, rows, "offering_years", "offering_terms")
