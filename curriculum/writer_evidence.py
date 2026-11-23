@@ -150,6 +150,20 @@ def lookup_value(evidence,trace):
     return label,literal
 
 
+def contains_lookup_value(literal,text,finished=False):
+    number=re.fullmatch(r"\d+(?:\.\d+)?(?:학점|주)",literal)
+    code=re.fullmatch(r"(?:CDA|GEA)\d{4}",literal,re.I)
+    if number or code:
+        clean=re.sub(r"\s+","",text).casefold()
+        if number:clean=re.sub(r"(?<=\d)\.0+(?=학점|주)", "", clean)
+        prefix=r"(?<![\d.,+−-])" if number else r"(?<![a-z0-9])"
+        suffix="" if number else r"(?![a-z0-9])"
+        hit=re.search(prefix+re.escape(literal.casefold())+suffix,clean)
+        # A chunk may end halfway through a longer course code.
+        return bool(hit and (not code or finished or hit.end()<len(clean)))
+    return SPACE.sub("",literal).casefold() in SPACE.sub("",text).casefold()
+
+
 async def writer_tokens(models, question, evidence, pages, trace, info):
     lookup=lookup_value(evidence,trace)
     if lookup and "lookup_answer" in models.roles:
@@ -158,10 +172,6 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         data={"과목":row["과목"],"학수번호":row["학수번호"],"요청열":label,"값":literal}
         messages=[{"role":"system","content":LOOKUP_SYSTEM},
                   {"role":"user","content":question+"\n과목표 "+json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
-        needle=SPACE.sub("",literal).casefold()
-        leading=r"(?<!\d)" if needle[:1].isdigit() else ""
-        trailing=r"(?!\d)" if needle[-1:].isdigit() else ""
-        expected=re.compile(leading+re.escape(needle)+trailing)
         started=perf_counter();pending="";visible=False;reason="필드 누락"
         try:
             async with aclosing(models.stream(messages,budget=112,role="lookup_answer")) as stream:
@@ -170,13 +180,17 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                         yield part
                         continue
                     pending+=part
-                    clean=SPACE.sub("",re.sub(r"(?<=\d)\.0(?=\D|$)","",pending)).casefold()
-                    if expected.search(clean):
+                    if contains_lookup_value(literal,pending):
                         visible=True
                         info.update(model=models.roles["lookup_answer"].model,guard="first_source_value")
                         yield pending
                     elif len(pending)>110 or re.search(r"[.?!]\s|\n",pending):
                         break
+                else:
+                    if not visible and contains_lookup_value(literal,pending,finished=True):
+                        visible=True
+                        info.update(model=models.roles["lookup_answer"].model,guard="first_source_value")
+                        yield pending
             if visible:return
         except Exception as exc:
             if visible:raise
