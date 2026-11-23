@@ -58,7 +58,7 @@ def compare(first, last, output):
         summary[name]=group
     output.mkdir(parents=True,exist_ok=True)
     result={"transitions":dict(counts),"groups":summary}
-    (output/"transitions.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    (output/"transitions.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     content=json.dumps(changes,ensure_ascii=False,separators=(",",":")).encode("utf8")
     (output/"changed-answers.json.gz").write_bytes(gzip.compress(content,mtime=0))
     print(dict(counts),summary["전체"])

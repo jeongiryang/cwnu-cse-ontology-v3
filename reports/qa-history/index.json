@@ -1,9 +1,9 @@
 {
-  "records": 58592,
-  "text_answers": 53214,
+  "records": 62175,
+  "text_answers": 56677,
   "unresolved_questions": [],
   "systems": {
-    "우리": 58167,
+    "우리": 61750,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -422,6 +422,20 @@
       "sha256": "493468a95b2bde38add6cba4433ee16c74e6bfda57ab0bcf0a9d9f8bc704c85e"
     },
     {
+      "raw": "reports/grounded-writer/browser/responses.jsonl",
+      "archive": "runs/grounded-writer/browser/responses.jsonl.gz",
+      "records": 5,
+      "text_answers": 5,
+      "sha256": "da72b5558a37bc41c854ab836ef77eb39c2a24e63c7e47613f93523823a425e5"
+    },
+    {
+      "raw": "reports/grounded-writer/browser/workbooks.jsonl",
+      "archive": "runs/grounded-writer/browser/workbooks.jsonl.gz",
+      "records": 2,
+      "text_answers": 0,
+      "sha256": "bbba9090ea7c4aadbf03f12cf23dc78d5fdc059e860a8b504de514c0c59e6969"
+    },
+    {
       "raw": "reports/grounded-writer/first/responses.jsonl",
       "archive": "runs/grounded-writer/first/responses.jsonl.gz",
       "records": 3458,
@@ -434,6 +448,20 @@
       "records": 118,
       "text_answers": 0,
       "sha256": "340f170f4771364696ad8be91a6fa560032122bae863b7a9a1febc782c17c8a8"
+    },
+    {
+      "raw": "reports/grounded-writer/optimized/responses.jsonl",
+      "archive": "runs/grounded-writer/optimized/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "d7d93074d8fc96041b2bf16c10cb0e8207c3a7622c52b137d8855a927b7e8cc0"
+    },
+    {
+      "raw": "reports/grounded-writer/optimized/workbooks.jsonl",
+      "archive": "runs/grounded-writer/optimized/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "9df5f412279ed5a982e6dc58811fd912d3a686db21d3e6b63063ca17dda642f6"
     },
     {
       "raw": "reports/grounded-writer/pilot-27b/responses.jsonl",

@@ -45,6 +45,16 @@ try {
       }
       await page.locator('#q').fill(item.question);
       await page.evaluate(() => {
+        // Chrome can evict a no-store SSE body from its network debugger. Observe the
+        // same response in the page while the application consumes its original stream.
+        const fetchFromPage = window.fetch.bind(window);
+        window.fetch = async (...args) => {
+          const response = await fetchFromPage(...args);
+          if (new URL(response.url, location.href).pathname === '/api/chat') {
+            window.replayWire = response.clone().text();
+          }
+          return response;
+        };
         window.replayClock = { first: null, end:null, changes:0, displayedLength:0 };
         document.querySelector('#chat').addEventListener('submit',() => {
           const clock = window.replayClock;
@@ -67,7 +77,8 @@ try {
       await page.locator('#send').click();
       const response=await pending;
       if (!response.ok()) throw Error('Public chat request failed.');
-      const wire=await response.text();
+      await page.waitForFunction(() => !!window.replayWire, null, {timeout:90000});
+      const wire=await page.evaluate(() => window.replayWire);
       await page.waitForFunction(() => window.replayClock.end!==null,null,{timeout:90000});
       const clock=await page.evaluate(() => window.replayClock);
       const events=wire.trim().split(/\r?\n\r?\n/).map(frame => {

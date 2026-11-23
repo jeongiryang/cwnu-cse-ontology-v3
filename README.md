@@ -4,6 +4,8 @@
 
 [공개 시연 챗봇](https://cwnu-cse-demo.vercel.app/)은 연구실 서버에서 상시 실행되며 검증을 통과한 `main` 변경을 같은 주소에 배포합니다. [공개 시연 검증 결과](reports/public-demo/README.md) · [운영 및 복구](ops/demo/README.md) · [로컬 비교용 고정본](http://127.0.0.1:19927/). 성적표 판정 뒤 같은 탭에서 인정학점·부족분·누락 과목을 물을 수 있습니다. 판정 참조는 30분 동안 유효합니다.
 
+이 브랜치의 후보는 지식그래프에서 조회한 요건과 성적표에서 계산한 인정학점을 바탕으로 LLM이 최종 한국어 답변을 생성해 스트리밍합니다. [기존 3,443가지 입력에서 공개판과 생성 후보를 비교한 결과](reports/grounded-writer/README.md)
+
 표에서 필요한 행·열·적용 연도를 찾은 뒤 요청한 비교·합산·부족분을 계산해 스트리밍합니다. 학과지정·학과권장 표현은 같은 권장 과목으로 연결되며 과거 경과조치는 적용 교육과정에 맞게 조회합니다. [추가 500문항·성적표·기존 1,130문항 평가](reports/clinic/README.md) · [직전 1인 사용자 500문항 평가](reports/solo/README.md) · [이전 동시접속 평가](reports/performance/README.md) · [학생 질문·엑셀·공통 질문 평가](reports/student-field/README.md) · [증류와 평가의 전체 질문·실제 답변](reports/qa-history/README.md)
 
 11월 시연 Qwen 27B가 복합 질문의 의도·Cypher·한국어 답변을 처리합니다. 검증한 팀원 문답으로 학습한 0.5B가 조회를 보조합니다. 두 모델의 추론은 연구실 RTX A6000 서버에서 실행합니다. 학점과 판정은 PDF 지식그래프·조교 규정·제출한 이수내역에서 확인합니다. [학습 구성](lab/distilled/README.md) · [팀원 문항별 채택 근거](reports/student-field/teacher-decisions.md)

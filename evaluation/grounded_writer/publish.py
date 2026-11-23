@@ -147,7 +147,7 @@ def publish(args):
         first_phase=max(before,key=before.get)
         final_phase=max(through,key=through.get)
         slow.append(f"| {r['id']} | {markdown_value(r['question'])} | {'·'.join(labels)} | {r['first_s']:.3f} | {r['done_s']:.3f} | {first_phase} ({before[first_phase]/1000:.3f}초) | {final_phase} ({through[final_phase]/1000:.3f}초) |")
-    (out/"differences.md").write_text("\n".join(details)+"\n",encoding="utf8",newline="\n")
+    (out/"differences.md").write_text("\n".join(details).rstrip("\n")+"\n",encoding="utf8",newline="\n")
     (out/"slow.md").write_text("\n".join(slow)+"\n",encoding="utf8",newline="\n")
     (out/"comparisons.json.gz").write_bytes(gzip.compress(encoded(pair),mtime=0))
     print(json.dumps(metrics,ensure_ascii=False),dict(causes))

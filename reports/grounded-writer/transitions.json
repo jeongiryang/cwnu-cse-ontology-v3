@@ -1,0 +1,806 @@
+{
+  "transitions": {
+    "P→P": 3280,
+    "S→P": 73,
+    "F→P": 35,
+    "P→F": 8,
+    "P→S": 33,
+    "S→S": 11,
+    "F→F": 1,
+    "F→S": 2
+  },
+  "groups": {
+    "전체": {
+      "n": 3443,
+      "first_full": 3321,
+      "optimized_full": 3388,
+      "new_full": 108,
+      "lost_full": 41,
+      "first_s": {
+        "first": {
+          "n": 3443,
+          "median": 0.457,
+          "p95": 1.0052
+        },
+        "optimized": {
+          "n": 3443,
+          "median": 0.5774,
+          "p95": 1.1266
+        },
+        "median_paired_delta_s": 0.0306
+      },
+      "done_s": {
+        "first": {
+          "n": 3443,
+          "median": 1.1912,
+          "p95": 3.3143
+        },
+        "optimized": {
+          "n": 3443,
+          "median": 1.2818,
+          "p95": 2.9093
+        },
+        "median_paired_delta_s": 0.0272
+      }
+    },
+    "우리 챗봇에 과거 완전정답 기록이 있음": {
+      "n": 3263,
+      "first_full": 3153,
+      "optimized_full": 3211,
+      "new_full": 96,
+      "lost_full": 38,
+      "first_s": {
+        "first": {
+          "n": 3263,
+          "median": 0.4576,
+          "p95": 1.0033
+        },
+        "optimized": {
+          "n": 3263,
+          "median": 0.5762,
+          "p95": 1.1209
+        },
+        "median_paired_delta_s": 0.0313
+      },
+      "done_s": {
+        "first": {
+          "n": 3263,
+          "median": 1.1946,
+          "p95": 3.2861
+        },
+        "optimized": {
+          "n": 3263,
+          "median": 1.2864,
+          "p95": 2.8942
+        },
+        "median_paired_delta_s": 0.0297
+      }
+    },
+    "기존 공개 경로 scoped_table": {
+      "n": 399,
+      "first_full": 387,
+      "optimized_full": 389,
+      "new_full": 9,
+      "lost_full": 7,
+      "first_s": {
+        "first": {
+          "n": 399,
+          "median": 0.4379,
+          "p95": 0.9566
+        },
+        "optimized": {
+          "n": 399,
+          "median": 0.4618,
+          "p95": 1.0419
+        },
+        "median_paired_delta_s": 0.013
+      },
+      "done_s": {
+        "first": {
+          "n": 399,
+          "median": 1.1595,
+          "p95": 3.6413
+        },
+        "optimized": {
+          "n": 399,
+          "median": 1.1874,
+          "p95": 2.5813
+        },
+        "median_paired_delta_s": 0.0172
+      }
+    },
+    "최종 작성 모델 qwen3.8:27b-q4_K_M": {
+      "n": 2969,
+      "first_full": 2858,
+      "optimized_full": 2924,
+      "new_full": 97,
+      "lost_full": 31,
+      "first_s": {
+        "first": {
+          "n": 2969,
+          "median": 0.4599,
+          "p95": 1.0113
+        },
+        "optimized": {
+          "n": 2969,
+          "median": 0.5547,
+          "p95": 1.0876
+        },
+        "median_paired_delta_s": 0.0257
+      },
+      "done_s": {
+        "first": {
+          "n": 2969,
+          "median": 1.2675,
+          "p95": 3.4399
+        },
+        "optimized": {
+          "n": 2969,
+          "median": 1.338,
+          "p95": 3.0783
+        },
+        "median_paired_delta_s": 0.024
+      }
+    },
+    "기존 공개 경로 policy": {
+      "n": 141,
+      "first_full": 130,
+      "optimized_full": 135,
+      "new_full": 8,
+      "lost_full": 3,
+      "first_s": {
+        "first": {
+          "n": 141,
+          "median": 0.5573,
+          "p95": 1.0998
+        },
+        "optimized": {
+          "n": 141,
+          "median": 0.7082,
+          "p95": 1.1618
+        },
+        "median_paired_delta_s": 0.0111
+      },
+      "done_s": {
+        "first": {
+          "n": 141,
+          "median": 1.5417,
+          "p95": 3.9327
+        },
+        "optimized": {
+          "n": 141,
+          "median": 1.4902,
+          "p95": 3.185
+        },
+        "median_paired_delta_s": -0.0566
+      }
+    },
+    "기존 공개 경로 distilled": {
+      "n": 1087,
+      "first_full": 1030,
+      "optimized_full": 1075,
+      "new_full": 55,
+      "lost_full": 10,
+      "first_s": {
+        "first": {
+          "n": 1087,
+          "median": 0.4596,
+          "p95": 0.9674
+        },
+        "optimized": {
+          "n": 1087,
+          "median": 0.516,
+          "p95": 1.253
+        },
+        "median_paired_delta_s": 0.0337
+      },
+      "done_s": {
+        "first": {
+          "n": 1087,
+          "median": 1.2076,
+          "p95": 2.7529
+        },
+        "optimized": {
+          "n": 1087,
+          "median": 1.2158,
+          "p95": 2.0048
+        },
+        "median_paired_delta_s": -0.0101
+      }
+    },
+    "기존 공개 경로 table": {
+      "n": 17,
+      "first_full": 17,
+      "optimized_full": 16,
+      "new_full": 0,
+      "lost_full": 1,
+      "first_s": {
+        "first": {
+          "n": 17,
+          "median": 0.5126,
+          "p95": 0.9389
+        },
+        "optimized": {
+          "n": 17,
+          "median": 0.5439,
+          "p95": 1.068
+        },
+        "median_paired_delta_s": 0.0447
+      },
+      "done_s": {
+        "first": {
+          "n": 17,
+          "median": 1.1179,
+          "p95": 3.4908
+        },
+        "optimized": {
+          "n": 17,
+          "median": 1.148,
+          "p95": 1.9008
+        },
+        "median_paired_delta_s": 0.0241
+      }
+    },
+    "기존 공개 경로 audit": {
+      "n": 432,
+      "first_full": 416,
+      "optimized_full": 421,
+      "new_full": 14,
+      "lost_full": 9,
+      "first_s": {
+        "first": {
+          "n": 432,
+          "median": 0.4641,
+          "p95": 1.0271
+        },
+        "optimized": {
+          "n": 432,
+          "median": 0.95725,
+          "p95": 1.1314
+        },
+        "median_paired_delta_s": 0.4792
+      },
+      "done_s": {
+        "first": {
+          "n": 432,
+          "median": 1.4217,
+          "p95": 4.1922
+        },
+        "optimized": {
+          "n": 432,
+          "median": 1.5398999999999998,
+          "p95": 4.2179
+        },
+        "median_paired_delta_s": 0.31595
+      }
+    },
+    "성적표 첨부": {
+      "n": 434,
+      "first_full": 418,
+      "optimized_full": 423,
+      "new_full": 14,
+      "lost_full": 9,
+      "first_s": {
+        "first": {
+          "n": 434,
+          "median": 0.4639,
+          "p95": 1.0271
+        },
+        "optimized": {
+          "n": 434,
+          "median": 0.95705,
+          "p95": 1.1314
+        },
+        "median_paired_delta_s": 0.4791
+      },
+      "done_s": {
+        "first": {
+          "n": 434,
+          "median": 1.415,
+          "p95": 4.1922
+        },
+        "optimized": {
+          "n": 434,
+          "median": 1.53725,
+          "p95": 4.2179
+        },
+        "median_paired_delta_s": 0.31275
+      }
+    },
+    "최종 작성 모델 Qwen/Qwen3.5-4B": {
+      "n": 474,
+      "first_full": 463,
+      "optimized_full": 464,
+      "new_full": 11,
+      "lost_full": 10,
+      "first_s": {
+        "first": {
+          "n": 474,
+          "median": 0.44805,
+          "p95": 0.9377
+        },
+        "optimized": {
+          "n": 474,
+          "median": 0.75925,
+          "p95": 1.4614
+        },
+        "median_paired_delta_s": 0.2675
+      },
+      "done_s": {
+        "first": {
+          "n": 474,
+          "median": 0.78375,
+          "p95": 2.3521
+        },
+        "optimized": {
+          "n": 474,
+          "median": 0.9231,
+          "p95": 1.6154
+        },
+        "median_paired_delta_s": 0.0566
+      }
+    },
+    "4B 검증 종류 과목표 단일 필드": {
+      "n": 201,
+      "first_full": 191,
+      "optimized_full": 199,
+      "new_full": 10,
+      "lost_full": 2,
+      "first_s": {
+        "first": {
+          "n": 201,
+          "median": 0.4462,
+          "p95": 0.8781
+        },
+        "optimized": {
+          "n": 201,
+          "median": 0.8282,
+          "p95": 1.4502
+        },
+        "median_paired_delta_s": 0.3644
+      },
+      "done_s": {
+        "first": {
+          "n": 201,
+          "median": 0.8728,
+          "p95": 1.6178
+        },
+        "optimized": {
+          "n": 201,
+          "median": 0.9846,
+          "p95": 1.6574
+        },
+        "median_paired_delta_s": 0.1606
+      }
+    },
+    "기존 공개 경로 service": {
+      "n": 201,
+      "first_full": 197,
+      "optimized_full": 199,
+      "new_full": 3,
+      "lost_full": 1,
+      "first_s": {
+        "first": {
+          "n": 201,
+          "median": 0.3947,
+          "p95": 0.8579
+        },
+        "optimized": {
+          "n": 201,
+          "median": 0.4281,
+          "p95": 0.9208
+        },
+        "median_paired_delta_s": 0.021
+      },
+      "done_s": {
+        "first": {
+          "n": 201,
+          "median": 1.4681,
+          "p95": 2.6741
+        },
+        "optimized": {
+          "n": 201,
+          "median": 1.1903,
+          "p95": 3.2081
+        },
+        "median_paired_delta_s": -0.1512
+      }
+    },
+    "기존 공개 경로 department_courses": {
+      "n": 30,
+      "first_full": 24,
+      "optimized_full": 28,
+      "new_full": 4,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 30,
+          "median": 0.5434,
+          "p95": 1.1172
+        },
+        "optimized": {
+          "n": 30,
+          "median": 0.69935,
+          "p95": 1.1241
+        },
+        "median_paired_delta_s": 0.01725
+      },
+      "done_s": {
+        "first": {
+          "n": 30,
+          "median": 2.30915,
+          "p95": 5.0423
+        },
+        "optimized": {
+          "n": 30,
+          "median": 1.58585,
+          "p95": 4.7665
+        },
+        "median_paired_delta_s": -0.0888
+      }
+    },
+    "기존 공개 경로 scoped_retrieval/parameterized": {
+      "n": 23,
+      "first_full": 23,
+      "optimized_full": 23,
+      "new_full": 0,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 23,
+          "median": 0.8804,
+          "p95": 1.2422
+        },
+        "optimized": {
+          "n": 23,
+          "median": 0.8859,
+          "p95": 1.3017
+        },
+        "median_paired_delta_s": 0.0126
+      },
+      "done_s": {
+        "first": {
+          "n": 23,
+          "median": 1.6427,
+          "p95": 3.6332
+        },
+        "optimized": {
+          "n": 23,
+          "median": 1.5551,
+          "p95": 3.5294
+        },
+        "median_paired_delta_s": -0.0337
+      }
+    },
+    "4B 검증 종류 계산한 단일 학점": {
+      "n": 149,
+      "first_full": 148,
+      "optimized_full": 141,
+      "new_full": 1,
+      "lost_full": 8,
+      "first_s": {
+        "first": {
+          "n": 149,
+          "median": 0.4654,
+          "p95": 1.0377
+        },
+        "optimized": {
+          "n": 149,
+          "median": 0.8953,
+          "p95": 1.5925
+        },
+        "median_paired_delta_s": 0.3106
+      },
+      "done_s": {
+        "first": {
+          "n": 149,
+          "median": 0.7793,
+          "p95": 1.3298
+        },
+        "optimized": {
+          "n": 149,
+          "median": 1.0183,
+          "p95": 1.7004
+        },
+        "median_paired_delta_s": 0.1257
+      }
+    },
+    "기존 공개 경로 student_planning": {
+      "n": 1097,
+      "first_full": 1084,
+      "optimized_full": 1087,
+      "new_full": 12,
+      "lost_full": 9,
+      "first_s": {
+        "first": {
+          "n": 1097,
+          "median": 0.4602,
+          "p95": 0.9954
+        },
+        "optimized": {
+          "n": 1097,
+          "median": 0.5502,
+          "p95": 1.0672
+        },
+        "median_paired_delta_s": 0.0205
+      },
+      "done_s": {
+        "first": {
+          "n": 1097,
+          "median": 1.0428,
+          "p95": 3.1524
+        },
+        "optimized": {
+          "n": 1097,
+          "median": 1.2263,
+          "p95": 2.8689
+        },
+        "median_paired_delta_s": 0.0821
+      }
+    },
+    "4B 확인 후 27B 전환": {
+      "n": 6,
+      "first_full": 6,
+      "optimized_full": 6,
+      "new_full": 0,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 6,
+          "median": 0.6924,
+          "p95": 0.9406
+        },
+        "optimized": {
+          "n": 6,
+          "median": 1.4762499999999998,
+          "p95": 2.209
+        },
+        "median_paired_delta_s": 0.703
+      },
+      "done_s": {
+        "first": {
+          "n": 6,
+          "median": 1.00285,
+          "p95": 1.459
+        },
+        "optimized": {
+          "n": 6,
+          "median": 2.12825,
+          "p95": 2.8086
+        },
+        "median_paired_delta_s": 1.1651
+      }
+    },
+    "기존 공개 경로 generated/parameterized": {
+      "n": 7,
+      "first_full": 5,
+      "optimized_full": 7,
+      "new_full": 2,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 7,
+          "median": 9.1624,
+          "p95": 10.288
+        },
+        "optimized": {
+          "n": 7,
+          "median": 8.3242,
+          "p95": 10.3561
+        },
+        "median_paired_delta_s": -0.0303
+      },
+      "done_s": {
+        "first": {
+          "n": 7,
+          "median": 11.3121,
+          "p95": 18.8789
+        },
+        "optimized": {
+          "n": 7,
+          "median": 8.9876,
+          "p95": 12.7023
+        },
+        "median_paired_delta_s": -1.3193
+      }
+    },
+    "기존 공개 경로 parameterized": {
+      "n": 9,
+      "first_full": 8,
+      "optimized_full": 8,
+      "new_full": 1,
+      "lost_full": 1,
+      "first_s": {
+        "first": {
+          "n": 9,
+          "median": 4.6173,
+          "p95": 5.2305
+        },
+        "optimized": {
+          "n": 9,
+          "median": 4.5108,
+          "p95": 5.2207
+        },
+        "median_paired_delta_s": -0.0098
+      },
+      "done_s": {
+        "first": {
+          "n": 9,
+          "median": 5.1527,
+          "p95": 8.9656
+        },
+        "optimized": {
+          "n": 9,
+          "median": 4.7662,
+          "p95": 8.1428
+        },
+        "median_paired_delta_s": -0.1138
+      }
+    },
+    "우리 챗봇에 과거 부분정답·오답·오류만 채점됨": {
+      "n": 11,
+      "first_full": 10,
+      "optimized_full": 11,
+      "new_full": 1,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 11,
+          "median": 0.5543,
+          "p95": 1.0151
+        },
+        "optimized": {
+          "n": 11,
+          "median": 0.6421,
+          "p95": 1.0455
+        },
+        "median_paired_delta_s": 0.0124
+      },
+      "done_s": {
+        "first": {
+          "n": 11,
+          "median": 1.541,
+          "p95": 3.7288
+        },
+        "optimized": {
+          "n": 11,
+          "median": 1.4525,
+          "p95": 1.8376
+        },
+        "median_paired_delta_s": -0.0054
+      }
+    },
+    "우리 챗봇 실행 기록은 있으나 이전 완전정답·오답 채점이 없음": {
+      "n": 16,
+      "first_full": 16,
+      "optimized_full": 15,
+      "new_full": 0,
+      "lost_full": 1,
+      "first_s": {
+        "first": {
+          "n": 16,
+          "median": 0.45389999999999997,
+          "p95": 4.8433
+        },
+        "optimized": {
+          "n": 16,
+          "median": 0.7150000000000001,
+          "p95": 4.8474
+        },
+        "median_paired_delta_s": 0.167
+      },
+      "done_s": {
+        "first": {
+          "n": 16,
+          "median": 0.8996999999999999,
+          "p95": 5.2547
+        },
+        "optimized": {
+          "n": 16,
+          "median": 0.929,
+          "p95": 5.2306
+        },
+        "median_paired_delta_s": -0.0012
+      }
+    },
+    "팀원 챗봇에만 과거 실행 기록이 있음": {
+      "n": 153,
+      "first_full": 142,
+      "optimized_full": 151,
+      "new_full": 11,
+      "lost_full": 2,
+      "first_s": {
+        "first": {
+          "n": 153,
+          "median": 0.4524,
+          "p95": 1.038
+        },
+        "optimized": {
+          "n": 153,
+          "median": 0.5684,
+          "p95": 1.4502
+        },
+        "median_paired_delta_s": 0.0235
+      },
+      "done_s": {
+        "first": {
+          "n": 153,
+          "median": 1.1798,
+          "p95": 3.9027
+        },
+        "optimized": {
+          "n": 153,
+          "median": 1.2097,
+          "p95": 3.9361
+        },
+        "median_paired_delta_s": -0.0099
+      }
+    },
+    "4B 검증 종류 선택된 한 과목": {
+      "n": 124,
+      "first_full": 124,
+      "optimized_full": 124,
+      "new_full": 0,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 124,
+          "median": 0.44494999999999996,
+          "p95": 0.9078
+        },
+        "optimized": {
+          "n": 124,
+          "median": 0.4286,
+          "p95": 0.9463
+        },
+        "median_paired_delta_s": -0.05085
+      },
+      "done_s": {
+        "first": {
+          "n": 124,
+          "median": 0.7687999999999999,
+          "p95": 3.1524
+        },
+        "optimized": {
+          "n": 124,
+          "median": 0.7413000000000001,
+          "p95": 1.0997
+        },
+        "median_paired_delta_s": -0.10195
+      }
+    },
+    "이전 발화 있음": {
+      "n": 15,
+      "first_full": 15,
+      "optimized_full": 15,
+      "new_full": 0,
+      "lost_full": 0,
+      "first_s": {
+        "first": {
+          "n": 15,
+          "median": 0.4319,
+          "p95": 0.7524
+        },
+        "optimized": {
+          "n": 15,
+          "median": 0.6686,
+          "p95": 0.9162
+        },
+        "median_paired_delta_s": 0.1993
+      },
+      "done_s": {
+        "first": {
+          "n": 15,
+          "median": 0.738,
+          "p95": 1.2334
+        },
+        "optimized": {
+          "n": 15,
+          "median": 0.9846,
+          "p95": 1.937
+        },
+        "median_paired_delta_s": 0.2017
+      }
+    }
+  }
+}
