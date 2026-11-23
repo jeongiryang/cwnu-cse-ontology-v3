@@ -72,6 +72,9 @@ def track_answer(knowledge, q):
     keys=track_fields(q)
     if len(selected)==1:
         track=selected[0]
+        if len(keys)>1 and re.search("두칸|표의칸|바로잡|잘못적|잘못옮|행의값",q) and not re.search("부족|더필요|초과|교체",q):
+            if all(isinstance(track.get(k),int) for k in keys):
+                return table_answer(track["degree_track"]+"은 "+", ".join(f"{LABEL[k]} {track[k]}학점" for k in keys)+"입니다.",selected,keys)
         if "전공선택" in q and re.search("실질|심화.*합|합.*심화|심화.*포함",q):
             base,advanced=track["major_elective_credits"],track.get("major_advanced_credits") or 0
             return table_answer(f"{track['degree_track']} 전공선택은 최소전공 {base}학점과 심화 {advanced}학점을 합해 {base+advanced}학점입니다.",selected,["major_elective_credits","major_advanced_credits","sum"])

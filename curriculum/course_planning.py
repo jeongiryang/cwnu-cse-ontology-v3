@@ -122,6 +122,12 @@ def timetable(rows,q):
     terms=[set(map(str,r.get('offering_terms',[]))) for r in rows]
     if any(not t for t in terms):return None
     desc=" / ".join(r['course_name']+' '+ '·'.join(x+'학기' if x in ('1','2') else x for x in sorted(t)) for r,t in zip(rows,terms))+"."
+    common=re.search("공통(?:으로)?(?:편성|학기)|겹치는학기|같은(?:정규)?학기|동시에|함께들을|같이(?:담|들을|들으|들어|마칠)|한학기(?:안)?에(?:같이|함께|모두|들을)",q)
+    if common and re.search("학기|편성",q) and not target_term(q):
+        both=set.intersection(*terms)
+        if "정규" in q:both &= {"1","2"}
+        msg="공통 편성은 "+", ".join(x+"학기" if x in ("1","2") else x for x in sorted(both))+"입니다." if both else "공통 편성 학기가 없습니다."
+        return planned(msg+" "+desc,rows,"offering_terms")
     if re.search("모두편성|학기모두|학기둘다|두학기모두|미룰수|선택지가넓",q):
         return selection(rows,[r for r,t in zip(rows,terms) if {'1','2'}<=t],desc,'offering_terms')
     if re.search("같은(?:정규)?학기|겹치는학기|공통학기",q) and re.search("몇학기|어느학기|언제|공통학기",q):
@@ -140,6 +146,10 @@ def area_plan(knowledge, rows, q):
     if not all(r.get('area') for r in rows):return None
     areas=[r['area'] for r in rows];unique=list(dict.fromkeys(areas))
     baseline=areas[0];same=repeated(baseline,rows[1:],'area')
+    target=[a for a in unique if norm(a) in q]
+    if len(target)==1 and re.search("비었|비어|빈영역|채우|채울",q) and re.search("골|고를|어느|어떤|넣|선택",q):
+        matches=[r for r in rows if r["area"]==target[0]]
+        return selection(rows,matches,f"원문에서 {target[0]} 영역으로 분류됩니다.","area")
     if re.search("영역(?:을)?잃|영역을새로|유지되|영역이바뀌",q) and len(rows)==2:
         return planned(f"{areas[0]} → {areas[1]}입니다. "+("같은 영역이 유지됩니다." if len(unique)==1 else f"교체하면 {areas[1]} 영역을 채웁니다."),rows,'area')
     if len(rows)>=3 and re.search("대신|교체|갈아|바꾸",q) and re.search("남는영역|한영역만",q):
@@ -177,6 +187,11 @@ def workload(rows,q):
         practical_first='이론보다실기' in q
         picks=[r for r,t,p in zip(rows,theoretical,practical) if (p>t if practical_first else t>p)]
         return selection(rows,picks,desc,*fields)
+    axis=re.search(r"(실기|실습|이론)(?:수업)?(?:시간|시수)?(?:이|가|은|는|이더|가더)?(적|짧|많|긴)",q)
+    if axis:
+        column="theory_hours" if axis[1]=="이론" else "practical_hours"
+        best=(min if axis[2] in ("적","짧") else max)(r[column] for r in rows)
+        return selection(rows,[r for r in rows if r[column]==best],desc,column)
     if re.search("시수.*적은|수업시간.*짧|시간.*적은",q):
         return selection(rows,[r for r,v in zip(rows,both) if v==min(both)],desc,*fields)
     if re.search("바[꾸꿀]|대신|교체|넣으면",q) and re.search("늘|줄|차이|더생기|감소|증가",q) and len(rows)==2:
@@ -237,7 +252,7 @@ def credit_plan(rows, question,q):
         return planned((f"가능한 조합은 {' / '.join(groups)}입니다." if groups else "이 후보에는 목표 학점에 맞는 조합이 없습니다.")+" "+desc,rows,'credits')
     if re.search("유일하게다른|혼자만다른",q):
         return selection(rows,[r for r in rows if val.count(r['credits'])==1],desc,'credits')
-    if re.search("빼고|취소|대신|바꾸|교체",q) and re.search("늘|줄|변동|차이|감소|증가",q) and len(rows)==2:
+    if re.search("빼고|취소|대신|바[꾸꿔꿀]|교체|지우고|갈아",q) and re.search("늘|줄|변동|차이|감소|증가",q) and len(rows)==2:
         if re.search("남길|남겨|유지할",q) and re.search("빼고|취소",q):
             return planned(f"{rows[0]['course_name']}을 빼면 {val[0]}학점 줄어듭니다. "+desc,rows,'credits')
         return planned(change(val[0],val[1],"학점")+" "+desc,rows,'credits')
@@ -250,10 +265,20 @@ def credit_plan(rows, question,q):
 
 def plan_courses(knowledge,question):
     q=canonical(question)
-    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성",q):return None
+    if not re.search("로드맵|포트폴리오|연계|연결|수업|이수|과목|학기|학점|시수|영역|관련학과|표에서|장바구니|복학|편성|실습|몇주|주수",q):return None
     axis=alignment(knowledge,q) or dates(knowledge,question,q)
     if axis:return axis
     rows=ordered(course_rows(knowledge,question),question)
+    if rows and len(rows)<=3 and all(r.get("practical_weeks") for r in rows) and re.search("주당|몇주|[0-9]주|실습기간|실기칸|실습주수",q) and not re.search("선수|대체|신청자격|선발|인정기준|보험",q):
+        detail=" / ".join(f"{r['course_name']} — {r['credits']}학점, 실습 기간 {r['practical_weeks']}주" for r in rows)+"입니다."
+        if len(rows)==2:
+            if re.search("바[꾸꿔]|교체|늘|차이|줄",q):
+                detail=change(rows[0]["practical_weeks"],rows[1]["practical_weeks"],"주")+" "+detail
+            elif re.search("오래|더긴|긴쪽|짧은",q):
+                key=min if "짧은" in q else max
+                n=key(r["practical_weeks"] for r in rows)
+                detail=names([r for r in rows if r["practical_weeks"]==n])+f"의 실습 기간이 {n}주입니다. "+detail
+        return planned(detail,rows,"practical_weeks","credits")
     if not 2<=len(rows)<=8 or len({r['course_code'] for r in rows})!=len(rows):return None
     # Remove literal titles before matching operations, preserving numbers in user-supplied limits.
     remaining=q

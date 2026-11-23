@@ -7,7 +7,7 @@ from .distilled import canonical,course_rows
 
 SCOPE="컴퓨터공학과 교육과정, 과목 정보와 성적표 졸업요건을 안내해요. 어떤 내용이 궁금하세요?"
 ASK="어떤 과목이나 졸업요건이 궁금하세요?"
-FIELD=r"학점|학수번호|과목코드|영문명|이수구분|전공필수|전공선택|실기|이론|학기|학년|영역"
+FIELD=r"학점|학수번호|과목코드|영문명|이수구분|전공필수|전공선택|실기|실습기간|몇주|영문|영어로|이론|학기|학년|영역"
 ACADEMIC=r"학점|성적|과목|교과|교양|전공|졸업|컴공|학번|학적|교육과정|이수|면제|수강|학과|전필|전선|학수번호|학점표|신청학기"
 GARBAGE=re.compile(r"[ㄱ-ㅎㅏ-ㅣ\u1100-\u11ff\u3164]+")
 SOCIAL=re.compile(r"(?:아|오|오오|네|예|넵|넹|응|감사|감사해요|감사합니다|감사해|고마워요?|고맙습니다|고맙다|안녕(?:하세요)?|땡큐|오키|오케이|알겠(?:다|어|어요|습니다)|그렇구나|대박|헐|저기요|수고|조교야|thanks|thankyou)+$")
@@ -51,7 +51,7 @@ def interpret(knowledge,question,previous="",audit=None):
         return "아직 학번이나 이수유형을 알려주시지 않았어요. 일반 교육과정은 그대로 문의하실 수 있어요.",clean
     if re.search("물어봐도|물어볼수|못물어|못물어보|확인해도돼|볼수있나요",q) and re.search("학번|부전공|단일전공|소속",q) and not re.search("몇|상한|학점은|학점이",q):
         return "네. 학번이나 이수유형을 밝히지 않아도 과목표와 일반 기준을 확인할 수 있어요. 개인 졸업 판정에는 적용 교육과정과 이수내역이 필요해요.",clean
-    refer=bool(re.search("그거|그과목|그수업|그럼|아까말한|그항목|이걸|그중|다시|학수번호도|학점은",q))
+    refer=bool(re.search("그거|그건|그과목|그수업|그럼|아까말한|그항목|이걸|그중|다시|학수번호도|학점은",q))
     if refer and previous and not re.search("별개|그거말고|그것말고",q):
         prior=course_rows(knowledge,previous)
         if prior and not course_rows(knowledge,clean):
@@ -82,7 +82,11 @@ def alternate(question,body,typed=None):
         _counter[key]=n+1
         if len(_counter)>1024:_counter.popitem(last=False)
     if not n%3:return body
-    if typed and len(typed.rows)==1 and not typed.interview_ids and len(typed.fields)==1:
+    # Substitute a scalar only when the original sentence itself is just a scalar.
+    # A single source column may also support an arithmetic or conditional conclusion.
+    simple=bool(re.fullmatch(r"[^.!?\n]{1,110}(?:입니다|이에요|예요)\.",body)) and not re.search(
+        r"부족|모자|남|필요|면제|대체|제외|합계|계산|차이|초과|이상|미만|중복|인정|때|경우|이라면|이면|따라|→|[+=]|(?:\d+\s*학점).*?(?:\d+\s*학점)",body)
+    if simple and typed and len(typed.rows)==1 and not typed.interview_ids and len(typed.fields)==1:
         row=typed.rows[0];key=typed.fields[0]
         if key in ('credits','course_code','english_name') and row.get('kind')=='CourseOffering':
             label={'credits':'학점','course_code':'학수번호','english_name':'영문명'}[key]

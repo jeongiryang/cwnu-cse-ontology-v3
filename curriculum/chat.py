@@ -9,7 +9,7 @@ from time import perf_counter
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .grounding import academic_focus, segment_end, validate_segment
-from .distilled import catalog_answer, course_rows, service_answer
+from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope
 from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
@@ -61,8 +61,9 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
                 if not (explicit_comparison or quoted_cap):service=service_answer(question)
         else:local=None
         plan={}
-        typed=None
-        if not (local or service):
+        typed=curriculum_fields_with_scope(knowledge,question,service) if service else None
+        if typed:service=None
+        if not (local or service or typed):
             typed=department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
             if not service and not typed:
                 typed=applicability(knowledge,question) or scoped_lookup(knowledge,question)

@@ -49,3 +49,29 @@ class ProjectionTests(unittest.TestCase):
         question="제 파일에서 빅데이터가 이수한 걸로 인정됐나요?"
         body=personal_course_answer(self.k,question,self.ledger("XLS-07"))[0]
         self.assertIn("일부 이수목록",body)
+
+    def test_repeated_shortfall_preserves_the_computed_answer(self):
+        from curriculum.distilled import Answer
+        from curriculum.conversation import alternate
+        track=next(r for r in self.k.rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공")
+        text="교양 33학점을 이수했으므로 최소 34학점까지 1학점 부족합니다."
+        result=Answer(text,[track],["general_total_credits"],route="student_planning")
+        for _ in range(5):
+            self.assertIn("1학점",alternate("교양 33학점일 때 부족한 학점을 알려줘",text,result))
+
+    def test_course_credit_sum_distinguishes_unresolved_rows(self):
+        actual=self.ledger("XLS-20")
+        answer=personal_course_answer(self.k,"엑셀에서 컴퓨터구조랑 운영체제가 각각 몇 학점 인정됐고 둘만 더하면 얼마야?",actual)
+        self.assertIn("6학점",answer[0])
+        self.assertEqual(2,answer[0].count("인정 3학점"))
+        ambiguous=self.ledger("XLS-10")
+        body=personal_course_answer(self.k,"제 파일에서 알고리즘과 운영체제가 각각 몇 학점 이수됐고 두 과목 합계는?",ambiguous)[0]
+        self.assertIn("확인",body)
+        self.assertNotIn("합계는",body)
+
+    def test_select_contact_hours_and_regular_term_intersection(self):
+        from curriculum.course_planning import workload,timetable
+        rows=[dict(course_name="첫 수업",theory_hours=3,practical_hours=1,offering_terms=["1","하계"]),
+              dict(course_name="둘째 수업",theory_hours=0,practical_hours=2,offering_terms=["2","하계"])]
+        self.assertTrue(workload(rows,"실기시간이적은쪽").body.startswith("첫 수업."))
+        self.assertIn("공통 편성 학기가 없습니다",timetable(rows,"같이들을수있는정규학기").body)

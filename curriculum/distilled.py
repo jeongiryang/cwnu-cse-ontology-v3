@@ -38,6 +38,7 @@ ALIASES={"컴구":"컴퓨터구조","운체":"운영체제","대영":"대학영�
 def canonical(q):
     # Resolve separated list numbers before removing punctuation/whitespace.
     q=re.sub(r"(산학캡디|캡디|산학캡스톤디자인|표준현장실습|현장실습)\s*([1-4])[\s,/·]+([1-4])(?=\s|[과와의은는])",r"\1\2와\1\3",q)
+    q=re.sub(r"(산학캡스톤디자인|산학캡디|캡디|표준현장실습|현장실습)([1-4])((?:을|를)[가-힣 ]{1,17}?)\b([1-4])(?=(?:으로|로)\s*바)",r"\1\2\3\1\4",q)
     q=norm(q).replace("산학캡디","산학캡스톤디자인")
     q=re.sub(r"(?<=지텔프)lvl(?=[23])|(?<=gtelp)lvl(?=[23])","레벨",q)
     q=re.sub(r"(?<!산학)캡스톤(?:디자인)?(?=[1-4])","산학캡스톤디자인",q)
@@ -134,6 +135,20 @@ def catalog_answer(knowledge,question,plan):
     if re.search("주.*부|부전공능력|부능력",q):return None
     return Answer(" ".join(result),rows,keys)
 
+def curriculum_fields_with_scope(knowledge,question,scope):
+    if not scope or not scope.startswith("이 교육과정 자료만으로는"):
+        return None
+    q=canonical(question)
+    keys=[key for key,pattern in (("english_name","영문명|영문과목명|영어이름"),("course_code","학수번호|학수코드|교과목코드")) if re.search(pattern,q)]
+    if not keys:return None
+    rows=course_rows(knowledge,question)
+    if not rows or len(rows)>3:return None
+    body=" ".join(r["course_name"]+" — "+", ".join(COLUMNS[k][0]+" "+str(r[k]) for k in keys)+"." for r in rows)
+    if "교수" in q:
+        scope="이번 학기 담당 교수는 교육과정 자료에 기재되지 않아 해당 학기 강의계획서에서 확인해야 합니다."
+    return Answer(body+" "+scope,rows,keys,route="scoped_table")
+
+
 def service_answer(question):
     q=canonical(question)
     grade=re.search(r"(?<![a-zA-Z0-9])([ABCD][+0-])",question,re.I)
@@ -147,8 +162,8 @@ def service_answer(question):
             return f"두 학점이 모두 새로 인정되면 {amounts[0]} + {amounts[1]} = {sum(map(int,amounts))}학점이 추가돼요."
     operational=[
         ("성적 정정 메뉴와 일정","정정기간|정정.*메뉴|점수.*이의"),
-        ("실제 수강 대기·분반 현황","수강.*대기번호|수강대기|분반.*합쳐|실제원격수업|비대면.*분반"),
-        ("해당 학기 강의계획서 또는 담당 부서 안내","공결.*서류|출석.*취업계|승강기|대여.*신청|노트북.*빌리|평가비율|지각.*결석|강의언어|영어로만강의"),
+        ("실제 수강 대기·분반 현황","수강.*대기번호|수강대기|대기순번|분반.*(?:합쳐|정원)|실시간.*(?:정원|잔여석)|실제원격수업|비대면.*분반"),
+        ("해당 학기 강의계획서 또는 담당 부서 안내","(?:담당|맡는|어떤)교수|교수님?.{0,7}맡|(?:중간|기말)(?:고사|시험).{0,12}(?:비율|퍼센트|반영|날짜|일정|대면|방식)|교재.{0,8}(?:가격|isbn|비용)|강의실.{0,8}(?:호수|번호|배정)|공결.*서류|출석.*취업계|승강기|대여.*신청|노트북.*빌리|평가비율|지각.*결석|강의언어|영어로만강의"),
         ("해당 학기의 행정·선발 공지","고지서|계좌|환불.*며칠|지급액|지원금액|재료비.*금액|선발.*몇석|선발인원|제출마감시간|언제.*성적.*반영|성적.*예정날짜"),
         ("개별 승인·증명 발급 일정","실제전산승인번호|실제첫발급날짜|증명서.*발급날짜"),
         ("해당 제도의 별도 규정","산재보험|기숙사.*성적기준|재수강.*최고등급|군복무.*접수처|교환학생.*어학성적심사")]
@@ -177,6 +192,10 @@ def service_answer(question):
         return "이 챗봇은 학교 포털의 성적이나 학점을 바꿀 수 없습니다."
     if re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q):
         return "업로드한 엑셀 파일은 메모리에서 처리합니다. 판정 결과는 후속 질문을 위해 최대 30분 동안 메모리에 보관합니다."
+    if re.search(r"교양만\d+학점|교양.{0,9}그사실하나",q) and re.search("졸업요건|졸업판정|졸업가능",q):
+        return "교양학점 하나로는 전체 졸업요건 충족을 확정할 수 없습니다. 본인의 전공·총학점과 필수 과목·영역 이수 여부도 확인해야 합니다."
+    if re.search("파일도학번도|성적표.*아직안(?:올|내)|이수내역.*안(?:올|내)",q) and re.search("졸업|통과",q):
+        return "개인의 적용 교육과정과 이수내역이 있어야 졸업요건 충족 여부를 판정할 수 있습니다."
     missing_record = re.search("(?:이수내역|내역|성적표|기록|이수목록).{0,5}없|성적안줄|성적표(?:를)?(?:제출|첨부|올리)하지않",q)
     if missing_record and re.search("졸업|통과",q):
         return "본인의 이수내역이 있어야 졸업요건 충족 여부를 판정할 수 있습니다."

@@ -57,7 +57,19 @@ def policy_math(knowledge, question):
     selected=[r for r in tracks if r['degree_track'] in q]
     track=selected[0] if len(selected)==1 else default
     general=track['general_total_credits']
+    if "균형교양" in q and re.search("모두|전부|한영역에만",q) and re.search("영역을다|네영역|4개영역|영역이충족",q):
+        groups=linked_rules(knowledge,"degree-credit-targets","BALANCED_THRESHOLD")
+        req=next((r for r in groups if r.get("areas")),None)
+        if req:
+            areas=req["areas"];held=[a for a in areas if canonical(a) in q]
+            if len(held)==1:
+                missing=[a for a in areas if a not in held]
+                return planned(f"말씀한 수업들은 {held[0]} 한 영역만 채웁니다. 남은 {len(missing)}개 영역({', '.join(missing)})에서 각각 한 과목 이상 이수해야 합니다.",[req],"areas")
     major=tagged_amount(q,"전공");gen=tagged_amount(q,"교양")
+    if major is not None and gen is not None and re.search("남는몫|남는학점|둘을빼|두기준을빼",q) and re.search("총|졸업",q):
+        limit=track["graduation_total_credits"]
+        gap=max(0,limit-gen-major)
+        return planned(f"{track['degree_track']} 졸업 총 {limit}학점에서 교양 {gen}학점과 전공 {major}학점을 빼면 {gap}학점 남습니다.",[track],"graduation_total_credits","general_total_credits","major_total_credits")
     if major is not None and gen is not None and re.search("부족분|모자|부족",q):
         g=max(0,general-gen);m=max(0,track['major_total_credits']-major)
         bigger="부족분이 같습니다." if g==m else f"{'전공' if m>g else '교양'}이 {max(m,g)}학점으로 더 부족합니다."

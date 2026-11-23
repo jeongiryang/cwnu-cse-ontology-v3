@@ -59,7 +59,7 @@ def select_audit(question, result):
     if issues and re.search("확인|두번|두줄|중복|겹|외부|교류|인정구분|불명|코드|학수번호|gea|모호|재수강",q) and not wants_amount:
         rows = [row for row in issues if norm(row.get("course")) and norm(row["course"]) in q] or issues
         text = " ".join(f"{row.get('course') or '미확인 행'} — {row['reason']}" for row in rows[:6])
-        if not overall:
+        if not overall and not re.search("잔여.*(?:다채|몇학점|얼마|인정된)|확인된.*잔여",q):
             return text,result["pages"],["issues"]
         issue_text=text
     selected = []
