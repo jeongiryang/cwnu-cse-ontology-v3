@@ -1,0 +1,48 @@
+"""Paired accuracy, wire latency and workbook integrity for the sealed historical replay."""
+from collections import Counter
+from math import ceil
+from statistics import median
+
+from evaluation.history_replay.replay import compare_sheet
+from evaluation.student_field.fixture_errata import apply as correct_sheet_key
+
+
+def distribution(rows, field):
+    values=sorted(r[field] for r in rows if r.get("done") and r.get(field) is not None)
+    if not values:return {"n":0,"median":None,"p95":None}
+    return {"n":len(values),"median":median(values),"p95":values[ceil(.95*len(values))-1]}
+
+
+def verify_inputs(base, candidate):
+    if len(base)!=len(candidate):raise ValueError("Different question counts")
+    for old,new in zip(base,candidate):
+        for key in ("key","id","question","primer","fixture"):
+            if old[key]!=new[key]:raise ValueError(f"Changed question or context: {old['id']} {key}")
+        if old["primer"] and not new.get("prior",{}).get("done"):raise ValueError(f"Missing initial question: {old['id']}")
+    if len({x["key"] for x in candidate})!=len(candidate):raise ValueError("Duplicate condition")
+
+
+def verify_sheets(source, baseline, books):
+    baseline={r["id"]:r for r in baseline};out={}
+    if set(source)!=set(baseline) or set(source)!={r["id"] for r in books}:raise ValueError("Workbook set changed")
+    for r in books:
+        key=r["id"];old=baseline[key]
+        if r["sha256"]!=old["sha256"] or r["form"]!=old["form"]:raise ValueError("Workbook input changed")
+        differences=compare_sheet(source[key],r["actual"])
+        checked=correct_sheet_key({"audit":{"fixture":key,"differences":differences}})["audit"]
+        out[key]={"status":r["actual"]["status"],"matches_full_baseline":r["actual"]==old["actual"],
+                  "key_differences":checked["differences"],"rules":len(r["actual"]["rules"])}
+    return out
+
+
+def summarize(base, candidate, judgments):
+    verify_inputs(base,candidate)
+    if set(judgments)!={x["key"] for x in candidate}:raise ValueError("Missing judgments")
+    for item in candidate:
+        if item.get("done") and not ((item.get("writer") or {}).get("source")=="model_stream" and item["writer"].get("chunks",0)>0):
+            raise ValueError(f"Unverified writer in {item['id']}")
+    return {"conditions":len(candidate),"complete":dict(Counter(judgments[r["key"]]["grade"] for r in candidate)),
+            "baseline":{f:distribution(base,f) for f in ("first_s","done_s")},
+            "candidate":{f:distribution(candidate,f) for f in ("first_s","done_s")},
+            "generated":sum(r.get("writer",{}).get("chunks",0)>0 for r in candidate if r.get("writer")),
+            "fixtures":sum(bool(r["fixture"]) for r in candidate),"primers":sum(bool(r["primer"]) for r in candidate)}
