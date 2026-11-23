@@ -8,7 +8,6 @@ from .retrieval import norm
 @dataclass
 class Focus:
     ids: list = field(default_factory=list)
-    body: str = ""
     cells: list = field(default_factory=list)
     writing_sources: bool = False
 
@@ -45,15 +44,12 @@ def academic_focus(knowledge, question):
         simple=not re.search(r"\d+학점|편입|최소|최저|비교|차이|각각|제외|말고|미술|음악",q)
         if simple:
             is_arts="예술대학" in q
-            result.body=f"{'예술대학은' if is_arts else '일반 기준은'} 교양을 최대 {cap['arts_credits'] if is_arts else cap['credits']}학점까지 인정합니다."
-            if "초과" in q or "잔여" in q:
-                result.body+=" 상한을 넘긴 교양학점은 졸업 잔여학점에 포함되지 않습니다."
             result.cells=[f"{cap['id']}#{'arts_credits' if is_arts else 'credits'}"]
     if not historical and "교양" in q and re.search("편입|간호|야간|계약|성인|재직|사범",q):
         for row in rules:
             if row["kind"]=="RequirementException":
                 result.add(row)
-        result.body=""
+        result.cells=[]
     exams=[r for r in rules if r["kind"]=="Exemption" and norm(r["test"]) in q]
     if "toeicspeaking" in q and not re.search("toeic(?:과|이랑|및|하고|점수)",q):
         exams=[r for r in exams if r["test"]!="TOEIC"]
@@ -62,7 +58,6 @@ def academic_focus(knowledge, question):
             result.add(row)
         result.add(next(r for r in rules if r["kind"]=="ExemptionCondition"))
         if exams and not historical and not re.search(r"\d|학점|비교|부족|못|모자|졸업|제외",q):
-            result.body=", ".join(f"{r['test']} 기준은 {r['score_literal']}" for r in exams)+"입니다."
             result.cells=[r["id"]+"#score_literal" for r in exams]
     for row in rules:
         if row["kind"]=="CurriculumTrack" and norm(row["degree_track"]) in q:
@@ -81,13 +76,12 @@ def academic_focus(knowledge, question):
                         m=re.fullmatch(r"(\d+)\s*\((\d+)\)",value)
                         if m: values.append(f"{label}은 {m[1]}과목, {m[2]}학점")
                     if values:
-                        result.body=", ".join(values)+"입니다."
                         result.cells=[f"{ident.split(':aggregate')[0]}:cell:{col:02}" for _,_,col in selected]
         elif norm(row["name"]) in q and len(norm(row["name"]))>=3:
             result.add(row)
     tracks=[r for r in rules if r["kind"]=="CurriculumTrack" and norm(r["degree_track"]) in q]
     simple=not historical and not re.search(r"면제|비교|차이|가능|대신|초과|부족|들었|남았|말고|빼|인정되|해도|\d+학점",q)
-    if tracks and simple and not result.body:
+    if tracks and simple and not result.cells:
         fields=[(pattern,key,label) for pattern,key,label in (
             ("졸업총|총졸업|졸업최소|졸업학점|총이수학점","graduation_total_credits","졸업 총학점"),
             ("졸업잔여","graduation_remaining_credits","졸업 잔여학점"),
@@ -98,7 +92,6 @@ def academic_focus(knowledge, question):
             ("기초교양","foundation_credits","기초교양"),("균형교양","balanced_credits","균형교양")
         ) if re.search(pattern,q)]
         if fields and not re.search("전공선택|심화|이유|과목|학기|영역|경우",q):
-            result.body=" ".join(r["degree_track"]+"은 "+", ".join(f"{label} {r[key]}학점" for _,key,label in fields)+"입니다." for r in tracks)
             result.cells=[f"{r['id']}#{key}" for r in tracks for _,key,_ in fields]
     course_ids=knowledge.course_ids(question,[])
     courses=[r for r in knowledge.courses if r["id"] in course_ids]
@@ -113,7 +106,6 @@ def academic_focus(knowledge, question):
         ) if re.search(pattern,q) and row.get(key) is not None]
         if cols and not re.search("학기|전공능력|부전공|선수|학년|주차|차이|또는|목록|종류",q):
             result.add(row)
-            result.body=row["course_name"]+"의 "+", ".join(f"{label} {row[key]}{unit}" for key,label,unit in cols)+"입니다."
             result.cells=[f"{row['id']}#{key}" for key,_,_ in cols]
     return result
 

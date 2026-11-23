@@ -62,7 +62,7 @@ def dated_clause(clauses, question, q):
             for year in dict.fromkeys(years):
                 membership="대상입니다" if lo<=year<=hi else "대상이 아닙니다"
                 parts.append(f"{year} 교육과정은 이 조항의 적용 {membership}.")
-    return Answer(" ".join(parts),[row for row,_,_ in limits],["effective_interval"])
+    return Answer({},[row for row,_,_ in limits],["effective_interval"])
 
 
 def history_answer(knowledge,q,question=None):
@@ -75,7 +75,7 @@ def history_answer(knowledge,q,question=None):
                 cut=re.search(r"(\d{4})년\s*(\d{1,2})월\s*이후\s*졸업대상자들은\s*(\d{4})학년도\s*교육과정\s*적용",row["text"])
                 if not cut or not any(row["curriculum_year_from"]<=y<=row["curriculum_year_to"] for y in cohorts):continue
                 if (int(date[1]),int(date[2]))>=(int(cut[1]),int(cut[2])):
-                    return Answer(f"{row['curriculum_year_from']}~{row['curriculum_year_to']}학년도 과정의 {cut[1]}년 {int(cut[2])}월 이후 졸업대상자는 {cut[3]}학년도 교육과정이 적용됩니다.",[row],["curriculum_year_from","curriculum_year_to","text"],route="policy")
+                    return Answer({},[row],["curriculum_year_from","curriculum_year_to","text"],route="policy")
     clauses=matches(knowledge.rules,"TransitionClause")
     dated=dated_clause(clauses, question or q, q)
     design_and_other=re.search("설계(?:학점|요건)|학점설계",q) and re.search("상담|현장실습|한국사",q)
@@ -96,20 +96,20 @@ def history_answer(knowledge,q,question=None):
             if cell is None:return None
             cols={'교양':2,'전공필수':3,'전공선택':4}
             if len(years)==1 and cell[5] and re.search("괄호",q) and re.search("더해|더해서|합산|더하",q):
-                return Answer(f"{y} 교육과정의 전공선택은 {cell[4]}학점입니다. 괄호의 {cell[5]}학점은 최소전공인정학점으로 두 값을 합산하지 않습니다.",[row],["text","minimum_recognition"],route="policy")
+                return Answer({},[row],["text","minimum_recognition"],route="policy")
             numeric.append([int(cell[cols[key]]) for _,key in measures])
             held=re.findall(r"(?<!\d)(\d{1,3})\s*학점",question or "")
             if len(years)==1 and len(measures)==1 and len(held)==1 and re.search("부족|남은학점|얼마나더",q) and re.search("지금|채웠|들었|이수했|취득했",q):
                 key=measures[0][1];limit=int(cell[cols[key]])
                 if key=="전공선택" and cell[5] and re.search("괄호속|괄호안|최소전공인정",q):limit=int(cell[5])
                 gap=max(0,limit-int(held[0]))
-                return Answer(f"{y} 과정의 {key} 기준은 {limit}학점입니다. {held[0]}학점을 인정받았다면 부족분은 {gap}학점입니다.",[row],["text","shortfall"],route="policy")
+                return Answer(dict(교육과정=y,항목=key,기준=limit,부족학점=gap),[row],["text","shortfall"],route="policy")
             parts=[f"{key} {cell[cols[key]]}학점" for _,key in measures]
             if cell[5] and re.search("최소|괄호",q):parts.append(f"최소전공인정학점 {cell[5]}학점")
             vals.append(f"{y} 교육과정은 "+", ".join(parts)+"입니다.");used.append(row)
         if len(years)==2 and re.search("차이|얼마나차|몇학점차",q):
             vals.append("두 연도의 차이는 "+", ".join(f"{key} {abs(a-b)}학점" for (_,key),a,b in zip(measures,*numeric))+"입니다.")
-        return Answer(" ".join(vals),used,[k for _,k in measures])
+        return Answer({},used,[k for _,k in measures])
     topics=[("상한|초과|넘친","교양 최대 상한"),("상담","심층상담 6회"),("설계(?:학점|요건)|학점설계","설계학점"),
             ("현장실습","현장실습 4"),("한국사","한국사의 이해"),("학과지정","학과지정 교과목"),
             ("msc|전문교양","기 이수한 전문교양" if re.search("어디|어느|인정",q) else "MSC(30학점)"),
@@ -123,7 +123,7 @@ def history_answer(knowledge,q,question=None):
             narrow=re.search(r"\((\d{4})~(\d{4})학년도\)",row["text"])
             if narrow and not int(narrow[1])<=years[0]<=int(narrow[2]):return None
             selected.append(row)
-        return Answer(f"{years[0]} 교육과정 — "+" / ".join(r["text"] for r in selected)+".",selected,targets)
+        return Answer({},selected,targets)
     return None
 
 def score_forecast(question):
@@ -166,13 +166,10 @@ def score_answer(knowledge,q,question=None):
     if candidates and num and which[0]!="OPIc":
         score=int(candidates[0]);threshold=int(num[0]);diff=threshold-score
         if future:
-            return Answer(f"{name} 예상 {score}점, 면제 기준 {threshold}점입니다. 추가로 필요한 점수는 {max(0,diff)}점입니다.",[r],["score_literal","projected_score"])
-        body=(f"{name} {score}점은 대학영어 면제 기준 {threshold}점을 충족합니다." if diff<=0 else
-              f"{name} {score}점은 기준 {threshold}점에 {diff}점 부족해 대학영어 면제 대상이 아닙니다.")
-    else:
-        if re.search("되나|충족|가능|넘었|되나요",q) and which[0]=="OPIc":return None
-        body=f"{name} 대학영어 면제 기준은 {literal}입니다."
-    return Answer(body,[r],["score_literal"])
+            return Answer(dict(예상점수=score,기준점수=threshold,부족점수=max(0,diff)),[r],["score_literal","projected_score"])
+        return Answer(dict(시험=name,성적=score,기준=threshold,충족=diff<=0,부족점수=max(0,diff)),[r],["score_literal"])
+    if re.search("되나|충족|가능|넘었|되나요",q) and which[0]=="OPIc":return None
+    return Answer(dict(시험=name,기준=literal),[r],["score_literal"])
 
 
 def general_conditions(knowledge,q):
@@ -197,36 +194,36 @@ def general_conditions(knowledge,q):
                 total = area_count * per_area * each
                 coverage = "영역별 과목 조건은 충족합니다." if area_count == len(rows) else f"영역 요건은 {len(rows)-area_count}개 영역이 남습니다."
                 gap = max(0, required-total)
-                return Answer(f"{area_count}개 영역 × {per_area}과목 × {each}학점 = {total}학점입니다. {coverage} 균형교양 {required}학점 기준으로 부족분은 {gap}학점입니다.",
+                return Answer(dict(영역수=area_count,영역당과목=per_area,과목당학점=each,총학점=total,미이수영역수=len(rows)-area_count,부족학점=gap),
                               rows+[track],["area","balanced_credits","shortfall"])
         mentioned=[r for r in rows if norm(r["area"]) in q]
         missing=[r["area"] for r in rows if r not in mentioned]
         if len(mentioned)>=2 and missing and re.search("충족|채웠|됐나|되나",q) and not re.search("없|안들|말고|제외",q):
-            return Answer("영역 요건은 아직 충족하지 못했습니다. "+", ".join(missing)+" 영역을 추가 이수해야 합니다. 어느 한 영역에서 여러 과목을 들어도 다른 영역을 대신하지 않습니다.",rows,["area","method"])
+            return Answer(dict(미이수영역=missing),rows,["area","method"])
         if re.search("자연",q) and re.search("없|안들|빠[졌진]",q) and re.search("12(?:학점|점)",q):
-            return Answer(f"균형교양 총 {required}학점 요건은 충족했습니다. 자연·과학·기술의이해 영역 과목을 추가로 이수해야 네 영역 조건도 충족합니다.",rows+[track],["area","balanced_credits"])
+            return Answer({},rows+[track],["area","balanced_credits"])
     if "대학영어" in q and re.search("택1|하나만|둘다|모두이수",q):
         row=next(r for r in rules if r["kind"]=="Requirement" and r.get("area")=="글로벌의사소통")
-        return Answer(f"대학영어Ⅰ·Ⅱ 중 하나를 선택해 {row['credits']}학점을 이수합니다.",[row],["method","credits"])
+        return Answer({},[row],["method","credits"])
     if re.search(r"대학영어면제(?:니까|라서)?(?:그냥)?\d{1,2}(?:면|만|이면)",q):
         value=int(re.search(r"면제(?:니까|라서)?(?:그냥)?(\d{1,2})",q)[1])
         minimum=track["general_total_credits"]
-        return Answer(f"영어 면제로 학점이 부여되지는 않습니다. 교양 {value}학점이면 최소 {minimum}학점까지 {max(0,minimum-value)}학점 더 이수해야 합니다.",matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
+        return Answer(dict(부족학점=max(0,minimum-value),교양최소=minimum),matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
     if "교양" not in q:return None
     cap=next(r for r in rules if r["kind"]=="CreditRecognitionCap")
     if re.search("상한|초과|넘긴|넘는|넘겼|넘치|잔여로",q) or (amounts and re.search("졸업.{0,9}인정|졸업학점.{0,12}인정",q) and not re.search("면제|편입|이전|과거|단일.*전공.*교양",q)):
         arts=re.search("예술대학|예대",q); compare=arts and re.search("일반|컴공|비교|차이",q)
         if re.search(r"\d+(?:학점|점)(?:을)?초과(?:한|하는|하면|했다면)",q) and re.search("표시|총취득|성적",q):
-            return Answer(f"상한 초과분도 총 취득학점과 성적에는 표시됩니다. 졸업 교양 인정은 일반 {cap['credits']}학점(예술대학 {cap['arts_credits']}학점)까지이며 초과분은 졸업 잔여에 포함되지 않습니다.",[cap],["credits","arts_credits","transcript"])
+            return Answer({},[cap],["credits","arts_credits","transcript"])
         if not amounts:
             nums=re.findall(r"(?<!\d)(\d{1,3})(?:학점|점)",q)
             if len(nums)==1:amounts=[int(nums[0])]
         if len(amounts)==1:
             value=amounts[0]; limits=[("예술대학",cap["arts_credits"]),("일반",cap["credits"])] if compare else [("예술대학" if arts else "일반",cap["arts_credits"] if arts else cap["credits"])]
             clauses=[f"{name} 기준으로 교양 {value}학점 중 졸업에 {min(value,limit)}학점 인정, 상한 {limit}학점 초과분 {max(0,value-limit)}학점" for name,limit in limits]
-            return Answer(" / ".join(clauses)+"입니다. 초과분도 총 취득학점·성적에는 표시되며 졸업 잔여학점에는 산입되지 않습니다.",[cap],["credits","arts_credits","excess"])
+            return Answer({},[cap],["credits","arts_credits","excess"])
         if re.search("취득|표시|성적",q):
-            return Answer(f"초과분도 총 취득학점과 성적에는 표시됩니다. 졸업 인정은 일반 {cap['credits']}학점(예술대학 {cap['arts_credits']}학점)까지이고 초과분은 졸업 잔여에 산입되지 않습니다.",[cap],["credits","arts_credits","transcript"])
+            return Answer({},[cap],["credits","arts_credits","transcript"])
     if re.search("면제|면재",q) and re.search("대학영어|토익|영어",q) and re.search("교양.*(?:학점|들|점)|학점.*줄",q) and not re.search("편입|야간",q):
         minimum=track["general_total_credits"]
         if not amounts:
@@ -238,7 +235,7 @@ def general_conditions(knowledge,q):
             if "graduation_total_credits" in track_fields(q):
                 extra+=f" 졸업 총학점 기준은 {track['graduation_total_credits']}학점입니다."
                 fields.append("graduation_total_credits")
-            return Answer(f"대학영어 이수 면제는 학점 인정이 아닙니다. 다른 교양과목으로 최소 {minimum}학점을 채워야 합니다."+extra,
+            return Answer({},
                           matches(rules,"ExemptionCondition")+[track],fields)
     return None
 
@@ -258,31 +255,31 @@ def rules_answer(knowledge,question,plan):
         numbers += [i for i,p in enumerate(("첫|첫째","둘째|두번","셋째|세번","넷째|네번"),1) if re.search(p,q)]
         if len(set(numbers))==1 and not re.search("연계|비교|표시|기호",q):
             row=next(x for x in matches(rules,"EducationalGoal") if x["name"].endswith(str(numbers[0])))
-            return Answer(row["text"],[row],["definition"])
+            return Answer({},[row],["definition"])
     if "로드맵" in q and not re.search("선수|의무|필수라는|관계|대체",q):
         courses=course_rows(knowledge,question)
         names={r["course_name"] for r in courses}
         placement=[r for r in matches(rules,"RoadmapPlacement") if r["course_name"] in names]
         if names and len(placement)==len(names) and re.search("학기|학년|능력|언제|어디|배치|열",q):
-            return Answer(" / ".join(f"{r['course_name']} — {r['year']}학년 {r['term']}, {r['major_ability']}" for r in placement)+".",placement,["year","term","major_ability"])
+            return Answer({},placement,["year","term","major_ability"])
     if re.search("정의|어떤능력|무슨뜻|무엇을뜻|어떤점이달라|구체적",q) and re.search("능력|팀워크|팀웍|주체적창의력",q):
         types=("전공기초","주체적창의력","팀워크","문제해결","연구능력")
         wanted=[t for t in types if t in q.replace("팀웍","팀워크")]
         selected=[r for r in matches(rules,"MajorAbilityDefinition") if any(t in norm(r["name"])[:15] for t in wanted)]
-        if selected:return Answer(" / ".join(r["text"] for r in selected),selected,["definition"])
+        if selected:return Answer({},selected,["definition"])
     if re.search("전공필수",q) and re.search("0학점|영학점|학점(?:이)?안붙|학점없는",q) and re.search("목록|이름|두개|두과목|뭐|무엇|어떤|과목명|머엿",q):
         zero=[r for r in knowledge.courses if r["category"]=="전공필수" and r["credits"]==0]
-        if zero:return Answer("0학점 전공필수는 "+", ".join(r["course_name"] for r in zero)+"입니다.",zero,["category","credits","course_name"])
+        if zero:return Answer({},zero,["category","credits","course_name"])
     named=course_rows(knowledge,question)
     if 1<=len(named)<=3 and re.search("필수|권장|반드시|꼭들어|안들|안들으|졸업불가",q) and not re.search("선수|대체|인정학점|경과|부전공|몇학기|학년|주전공",q):
         recs=[r for r in matches(rules,"Recommendation") if any(c["course_code"]==r["course_code"] for c in named)]
         if len(recs)==len(named):
-            return Answer(", ".join(r["course_name"] for r in named)+"은 학과 권장 교과목입니다. 졸업필수 지정 과목은 아닙니다.",recs+named,["recommendation","category"])
+            return Answer({},recs+named,["recommendation","category"])
         if len(named)==1 and named[0]["category"] in ("전공필수","전공선택") and not re.search("시수|영문|코드|학수번호|전공능력|핵심역량",q):
             row=named[0]
             body=f"{row['course_name']}은 {row['credits']}학점 {row['category']} 과목입니다."
             if row["category"]=="전공필수":body+=" 반드시 이수해야 합니다."
-            return Answer(body,named,["course_name","credits","category"])
+            return Answer({},named,["course_name","credits","category"])
     if len(named)==1 and re.search("현장실습|심층상담",q) and re.search("신청|수강가능|들을수|계절|정규|어느학기",q):
         course=named[0]["course_name"]
         policy=next((r for r in matches(rules,"OfferingPolicy") if ("상담" in course and "상담" in r["name"]) or
@@ -290,7 +287,7 @@ def rules_answer(knowledge,question,plan):
         if policy:
             body=policy["text"]+"."
             if "1학년" in q and "2,3,4" in policy["text"]:body="1학년은 신청할 수 없습니다. "+body
-            return Answer(body,[policy],["offering_policy"])
+            return Answer({},[policy],["offering_policy"])
     if re.search("교양",q) and not re.search("편입|야간|계약|사범|간호|재직",q):
         cap=matches(rules,"CreditRecognitionCap")[0]
         nums=[int(x) for x in re.findall(r"(?<!\d)(\d{1,3})(?:학점|점|을|을채|들었)",q)]
@@ -301,7 +298,7 @@ def rules_answer(knowledge,question,plan):
             if len(nums)==1:
                 amount=nums[0];extra=max(0,amount-limit)
                 body=f"교양 {amount}학점 중 {min(amount,limit)}학점이 인정되고, 상한 {limit}학점 초과분은 {extra}학점입니다. 초과분에서 졸업 잔여로 인정되는 학점은 0학점입니다."
-                return Answer(body,[cap],["arts_credits" if arts else "credits","excess"])
+                return Answer({},[cap],["arts_credits" if arts else "credits","excess"])
     names=[r for r in matches(rules,"CurriculumTrack") if norm(r["degree_track"]) in q]
     shared=matches(rules,"CurriculumTrack")
     keys=track_fields(q)
@@ -317,11 +314,11 @@ def rules_answer(knowledge,question,plan):
             count=int(explicit_amounts[0]);diff=max(0,required-count)
             prefix="대학영어 면제는 학점을 부여하지 않습니다. " if "면제" in q else ""
             rows=names+ (matches(rules,"ExemptionCondition") if prefix else [])
-            return Answer(f"{prefix}{LABEL[keys[0]]} {required}학점 기준으로 {count}학점을 취득하면 부족분은 {diff}학점입니다.",rows,keys+["shortfall"])
+            return Answer(dict(목표학점=required,취득학점=count,부족학점=diff),rows,keys+["shortfall"])
     if names and len(names)<=3 and keys and re.search("차이|비교|각각",q) and not explicit_amounts and not re.search("왜|다른기준|과목",q):
         values=[(r,k,r.get(k)) for r in names for k in keys]
         if all(isinstance(v,int) for _,_,v in values):
             body=", ".join(f"{r['degree_track']} {LABEL[k]} {v}학점" for r,k,v in values)
             if len(values)==2 and "차이" in q:body+=f", 차이는 {abs(values[0][2]-values[1][2])}학점"
-            return Answer(body+"입니다.",names,keys)
+            return Answer({},names,keys)
     return None

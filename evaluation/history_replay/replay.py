@@ -59,7 +59,7 @@ def ask(client,question,ticket=None,anchor=""):
                 error={k:item.get(k) for k in ("stage","type","detail")}
                 trace=item.get("trace",{});timings=item.get("timings",{})
     return {"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
-            "fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
+            "writer":trace.get("writer"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
             "evidence_ids":[v["id"] for v in trace.get("evidence",[]) if isinstance(v,dict) and "id" in v],
             "followup_anchor":trace.get("followup_anchor",""),"first_s":round(first,4) if first is not None else None,
             "done_s":round(perf_counter()-t,4),"timings":timings}
@@ -69,6 +69,7 @@ def main():
     p.add_argument("build");p.add_argument("--production",default="http://127.0.0.1:19929")
     p.add_argument("--transcripts",default="http://127.0.0.1:19853")
     p.add_argument("--config-reference",help="Compare the candidate model and curriculum configuration with the live release")
+    p.add_argument("--grounded-writer",help="Verify the single named output model and LLM-only mode; retain all other live settings")
     args=p.parse_args();root=args.root.resolve();d=args.directory
     cases=read(d/"cases.json");sheets=read(d/"sheets.json")
     log=d/"responses.jsonl";sheet_log=d/"workbooks.jsonl"
@@ -85,6 +86,9 @@ def main():
                 reference=prod.get(args.config_reference.rstrip("/")+"/api/health").raise_for_status().json()
                 expected={k:v for k,v in reference.items() if k!="build"}
                 actual={k:v for k,v in checks[0].items() if k!="build"}
+                if args.grounded_writer:
+                    expected["answer_mode"]="grounded_llm_stream"
+                    expected["models"]={**expected["models"],"answer":args.grounded_writer}
                 if actual!=expected:raise RuntimeError("Candidate configuration differs from the live release")
         verify_build()
         def ensure_upload(fx):
@@ -111,6 +115,10 @@ def main():
                     ensure_upload(fx)
                     item["refreshed_expired_file"]=True
                     answer=ask(client,case["question"],tickets[fx],anchor)
+                if args.grounded_writer and answer["done"]:
+                    writer=answer.get("writer") or {}
+                    if writer.get("source")!="model_stream" or writer.get("model")!=args.grounded_writer or not writer.get("chunks"):
+                        raise RuntimeError("Missing evidence of live writer tokens")
                 item.update(answer)
             except (httpx.HTTPError,ValueError,RuntimeError) as e:
                 item.update(answer="",done=False,error={"stage":"stream","type":type(e).__name__,"detail":str(e)[:200]})

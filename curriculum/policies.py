@@ -15,8 +15,7 @@ def interview_index():
 
 def cited(keys, rows=(), prefix="", fields=()):
     policies = [interview_index()[key] for key in keys]
-    body = " ".join(filter(None, [prefix, *(p["text"] for p in policies)]))
-    return Answer(body, list(rows), list(fields), route="policy",
+    return Answer({"조교 규정":[p["text"] for p in policies]}, list(rows), list(fields), route="policy",
                   interview_ids=tuple(dict.fromkeys(ref for p in policies for ref in p["references"])))
 
 
@@ -85,7 +84,7 @@ def applicability(knowledge, question):
         if re.search("단일전공|대체|의무|반드시|모두|전부|별도의미|꼭",ask) and not re.search("표시가있는지|표시여부",ask):
             return cited(["minor"], flagged)
         if re.search("목록|이름|코드|번호|세과목|3개|어떤과목|어느과목",ask) and not course_rows(knowledge,explicit.rsplit(" / ",1)[-1]):
-            return Answer(", ".join(f"{c['course_name']}({c['course_code']})" for c in flagged)+"에 부전공 필수 표시가 있습니다.",
+            return Answer({},
                           flagged, ["minor_required","course_name","course_code"],route="policy")
     if re.search("대체|대신|바꿔이수|바꾸어이수", ask) and ("전공필수" in q or "졸업논문" in q or ("필수" in ask and not re.search("부전공|교양|선수",ask))):
         required = [c for c in course_rows(knowledge,question) if c["category"]=="전공필수"]
@@ -106,13 +105,13 @@ def applicability(knowledge, question):
         minimum = next(r for r in rules if r["kind"]=="RequirementException" and "26학점" in r["text"])
         body = minimum["text"].strip("* ").removesuffix("이수")+"이수해야 합니다."
         body += " " + exceptions[0]["text"].strip("* ") + "."
-        return Answer(body,[minimum]+exceptions,["minimum","area_exception"],route="policy")
+        return Answer({},[minimum]+exceptions,["minimum","area_exception"],route="policy")
     if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용|채워",ask):
         regular = re.search("일반(?:학생|신입생|입학생)|신입생|신입학|일반입학|정상입학", ask)
         if regular and "균형" in ask:
             areas = [r for r in rules if r["kind"] == "Requirement" and r.get("category") == "균형교양"]
             names = ", ".join(r["area"] for r in areas)
-            return Answer(f"편입생은 교양 이수 의무가 없습니다. 일반 신입생은 균형교양 {len(areas)}개 영역({names})에서 각각 1과목 이상 이수해야 합니다.",
+            return Answer(dict(편입생교양의무=False,일반신입생필요영역수=len(areas)),
                           exceptions + areas, ["area", "method"], route="policy",
                           interview_ids=tuple(dict.fromkeys(interview_index()["exceptions"]["references"] + interview_index()["balanced"]["references"])))
         return cited(["exceptions"],exceptions)
@@ -126,7 +125,7 @@ def applicability(knowledge, question):
             body="한 과목은 편성된 한 영역에서만 인정됩니다. 두 영역을 채우려면 각 영역의 과목을 따로 이수해야 합니다."
             if re.search("몇영역|몇개영역|몇가지영역",ask):
                 body+=f" 균형교양은 {len(areas)}개 영역에서 각각 한 과목 이상 이수해야 합니다."
-            return Answer(" ".join(filter(None,(body,named))),areas+evidence,["area","method"],route="policy",
+            return Answer({'조교 규정':[interview_index()['balanced']['text']],'한과목인정영역수':1},areas+evidence,["area","method"],route="policy",
                           interview_ids=tuple(interview_index()["balanced"]["references"]))
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
         groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]

@@ -22,7 +22,7 @@ def department_courses(knowledge,question):
         limits=' / '.join(f"{r['curriculum_year_from']}~{r['curriculum_year_to']}학년도 적용 교육과정" for r in clauses)
         body=(f"{limits}에서는 학과지정 교과목의 이수 의무가 해제됐습니다." if matches else
               f"발췌본에서 이수 해제를 명시한 범위는 {limits}입니다. 질문한 학번의 적용 교육과정을 확인해야 합니다.")
-        if 2026 not in years:return Answer(body,matches or clauses,['curriculum_year_from','curriculum_year_to','text'],route='department_courses')
+        if 2026 not in years:return Answer(dict(조회학년도=years,지정의무해제해당=bool(matches)),matches or clauses,['curriculum_year_from','curriculum_year_to','text'],route='department_courses')
     else:body=""
     named=course_rows(knowledge,question)
     allowed={r['course_code'] for r in recs}
@@ -30,7 +30,7 @@ def department_courses(knowledge,question):
     missing=[r for r in named if r['course_code'] not in allowed]
     if missing:
         desc=" ".join(f"{r['course_name']}({r['course_code']})은 {r['credits']}학점 {r['category']}이며 학과 권장 목록에 없습니다." for r in missing)
-        if not included:return Answer(desc,missing+recs,['course_code','credits','category','modality'],route='department_courses')
+        if not included:return Answer(dict(권장목록미포함=[r['course_name'] for r in missing]),missing+recs,['course_code','credits','category','modality'],route='department_courses')
         body+=" "+desc
     rows=included or recs
     cols=['course_name','course_code','modality']
@@ -56,4 +56,4 @@ def department_courses(knowledge,question):
     body+=" 2026 학과 권장 교과목은 "+", ".join(details)+"입니다."
     if re.search("필수|의무|전부이수|졸업|반드시|꼭(?:들|이수)|이수해야",q):
         body+=(" 학과에서 권장하며 졸업을 위한 개별 필수 과목은 아닙니다." if len(rows)==1 else " 권장 사항이므로 세 과목을 모두 들어야 하는 개별 졸업 요건은 아닙니다.")
-    return Answer(body.strip(),rows+(clauses if asks_old else []),list(dict.fromkeys(cols)),route='department_courses')
+    return Answer(dict(권장과목수=len(rows),동일목록별칭=['학과지정교과목','학과권장교과목'],각권장과목이졸업필수=False),rows+(clauses if asks_old else []),list(dict.fromkeys(cols)),route='department_courses')
