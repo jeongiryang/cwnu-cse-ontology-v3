@@ -1,9 +1,9 @@
 {
-  "records": 33947,
-  "text_answers": 30129,
+  "records": 39635,
+  "text_answers": 35043,
   "unresolved_questions": [],
   "systems": {
-    "우리": 33522,
+    "우리": 39210,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -581,6 +581,97 @@
       "records": 5,
       "text_answers": 5,
       "sha256": "4c6d14cbc06e9e447cd1857d2ee0f191676b8cb234a87acc2cc5644f3aa60d0f"
+    },
+    {
+      "raw": "reports/student-field/clinic-base-630.jsonl",
+      "archive": "runs/student-field/clinic-base-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "bc802adff2ea04506076ba462db2e7a933017972ab12f1f0a65178219232045b"
+    },
+    {
+      "raw": "reports/student-field/clinic-base-blind.jsonl",
+      "archive": "runs/student-field/clinic-base-blind.jsonl.gz",
+      "records": 119,
+      "text_answers": 100,
+      "sha256": "4c9d4da914ac26402ff5a1b89231e1af30a4828cf89e28f5c336fe90521f6e96"
+    },
+    {
+      "raw": "reports/student-field/clinic-base-dev.jsonl",
+      "archive": "runs/student-field/clinic-base-dev.jsonl.gz",
+      "records": 468,
+      "text_answers": 400,
+      "sha256": "67b3f552d3a65547a80eee2d924e5f9abcecdeca51d36d9aa43769c97c80593a"
+    },
+    {
+      "raw": "reports/student-field/clinic-base-prior500.jsonl",
+      "archive": "runs/student-field/clinic-base-prior500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "6012bc8b2e8a41c4a3172e171430c26b93b930c41c7ff7a1f4ef0e1fa4645bc3"
+    },
+    {
+      "raw": "reports/student-field/clinic-v1-630.jsonl",
+      "archive": "runs/student-field/clinic-v1-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "352f02681dc05cd076e84e98b2c0988f15301fa0fe2b0edd3b8388051281107f"
+    },
+    {
+      "raw": "reports/student-field/clinic-v1-blind.jsonl",
+      "archive": "runs/student-field/clinic-v1-blind.jsonl.gz",
+      "records": 119,
+      "text_answers": 100,
+      "sha256": "1c9d0a6d93e989d8416335ac51041ec21c343393e731d33f38f71357024de3e7"
+    },
+    {
+      "raw": "reports/student-field/clinic-v1-dev.jsonl",
+      "archive": "runs/student-field/clinic-v1-dev.jsonl.gz",
+      "records": 468,
+      "text_answers": 400,
+      "sha256": "99746ad731d09e4653dbc4b6bf04c7c399328d27f9dcac377f699e8e289a4c2d"
+    },
+    {
+      "raw": "reports/student-field/clinic-v1-prior500.jsonl",
+      "archive": "runs/student-field/clinic-v1-prior500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "f153050b9919f9143c5b12d5908ec9ce5da1103a7e36a89f92d8fa9608652eab"
+    },
+    {
+      "raw": "reports/student-field/clinic-v2-630.jsonl",
+      "archive": "runs/student-field/clinic-v2-630.jsonl.gz",
+      "records": 705,
+      "text_answers": 630,
+      "sha256": "f730ff78052080aa11997807e6414bad1634b8784be84588b0f1e94c3f260216"
+    },
+    {
+      "raw": "reports/student-field/clinic-v2-blind.jsonl",
+      "archive": "runs/student-field/clinic-v2-blind.jsonl.gz",
+      "records": 119,
+      "text_answers": 100,
+      "sha256": "80812f4cb9d5e2f66291437c6060a844c21f71cb5cef2ce7fa7e2348286a1b06"
+    },
+    {
+      "raw": "reports/student-field/clinic-v2-confirm.jsonl",
+      "archive": "runs/student-field/clinic-v2-confirm.jsonl.gz",
+      "records": 15,
+      "text_answers": 12,
+      "sha256": "3802720cd412d782d41c100bb019691c567a50cbb4926e50d76019002fbd1638"
+    },
+    {
+      "raw": "reports/student-field/clinic-v2-dev.jsonl",
+      "archive": "runs/student-field/clinic-v2-dev.jsonl.gz",
+      "records": 468,
+      "text_answers": 400,
+      "sha256": "369df73c4947fd691b2ab2d1f6d1d7267d3ede316a0731bda808c3c0709e6880"
+    },
+    {
+      "raw": "reports/student-field/clinic-v2-prior500.jsonl",
+      "archive": "runs/student-field/clinic-v2-prior500.jsonl.gz",
+      "records": 599,
+      "text_answers": 504,
+      "sha256": "1956d0f802d6b7b556865597f44210e7b60f050d935876ae5beb26345c165cf2"
     },
     {
       "raw": "reports/student-field/deployment-smoke.jsonl",

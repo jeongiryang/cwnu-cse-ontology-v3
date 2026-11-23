@@ -1,14 +1,12 @@
 """Freeze independent student decisions with source operands and reproducible splits."""
-import argparse
-from collections import Counter, defaultdict
-import hashlib
+from collections import Counter
 import json
 from pathlib import Path
 import random
 from openpyxl import load_workbook
 
-from evaluation.solo.bank import ROOT, OUT, manual, source, write
-from evaluation.solo.overlap import grams, normalize
+from evaluation.solo.bank import ROOT, source
+from evaluation.solo.overlap import normalize
 
 HERE = Path(__file__).resolve().parent
 GROUPS = ("신청학기와 학점 제한", "이론 중심 과목 선택", "영역과 핵심역량 동시 선택", "학기를 옮길 수 있는 후보",

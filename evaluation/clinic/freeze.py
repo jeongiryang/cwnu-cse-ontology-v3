@@ -5,7 +5,8 @@ import hashlib
 import json
 import random
 
-from .bank import HERE, ROOT, OUT, generate, source, write
+from .bank import HERE, generate
+from evaluation.solo.bank import ROOT, OUT, source, write
 from evaluation.solo.overlap import grams, normalize
 
 
@@ -79,4 +80,16 @@ def main():
     (folder/"frozen.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     print(len(dev),len(blind),audit["earlier_distinct"],audit["nearest"][:3])
 
-if __name__=="__main__":main()
+def confirmation():
+    extra=advising("transfer.txt","CL-T")
+    current={normalize(q["question"]) for bank in ("clinic-dev400","clinic-blind100")
+             for q in json.loads((OUT/(bank+".json")).read_bytes())}
+    assert len(extra)==12 and len({normalize(q["question"]) for q in extra})==12
+    assert all(normalize(q["question"]) not in current for q in extra)
+    overlap(extra)
+    write("clinic-confirm12",extra)
+
+
+if __name__=="__main__":
+    main()
+    confirmation()

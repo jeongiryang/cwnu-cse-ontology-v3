@@ -2,12 +2,10 @@
 import argparse
 from collections import Counter
 import gzip
-import hashlib
 import json
-from statistics import median
 from evaluation.student_field.assess import loadrun
 from evaluation.student_field.report import latency, seconds, write_report
-from evaluation.student_field.teacher import HERE,OUT,ROOT,read,save
+from evaluation.student_field.teacher import OUT,ROOT,read,save
 
 BANKS=(("dev","clinic-dev400","개선용 400"),("blind","clinic-blind100","유보 100"),
        ("630","legacy630","기존 630"),("prior500","solo-independent500","직전 500"))
@@ -27,6 +25,7 @@ def collect(prefix,suffix,bank):
 
 def stats(data):
     return dict(n=len(data),grade=dict(Counter(g["grade"] for _,_,g in data)),latency=latency([r for _,r,_ in data]),
+                generated_fallback=sum("intent" in (r.get("terminal") or {}).get("trace",{}) for _,r,_ in data),
                 uploads=sum(bool(r.get("audit")) for _,r,_ in data),files=len({q['fixture'] for q,_,_ in data if q.get('fixture')}),
                 file_engine_exact=sum(not r['audit']['differences'] for _,r,_ in data if r.get('audit')),
                 file_chat_exact=sum(g['grade']=='P' for _,r,g in data if r.get('audit')),
@@ -65,6 +64,8 @@ def main(final):
     if confirmation.exists():
         conf=stats(collect(final,"confirm","clinic-confirm12"));summary[final]["confirm12"]=conf
         lines+=["",f"별도로 남겨 둔 12문항은 최종 제품 고정 후 첫 시도에서 {conf['grade'].get('P',0)}/12였다. [추가 독립 질문과 답변](../student-field/{tag}.jsonl) · [문항별 판정과 시간](../student-field/{tag}-items.md)."]
+    s=summary[final]["new500"]
+    lines+=["",f"최종 새 500문항에서 27B 의도·자유 생성 경로로 넘어간 응답은 {s['generated_fallback']}건이다. 표와 규정에서 직접 계산하거나 엑셀 판정 결과를 읽은 답변도 동일한 브라우저 스트리밍 경로로 측정했다. 이 시간은 로컬 UI 측정값이다."]
     lines+=["","파일·채팅 기록은 답변 원문과 보존본을 문항별로 대조했다. [전체 보존 기록](../qa-history/README.md)."]
     save(folder/"comparison.json",summary);write_report(folder/"README.md",lines)
     print(json.dumps({k:v["new500"] for k,v in summary.items()},ensure_ascii=False))

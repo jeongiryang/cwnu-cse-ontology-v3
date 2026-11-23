@@ -1,0 +1,56 @@
+{
+  "tag": "clinic-v2-confirm",
+  "bank": "clinic-confirm12",
+  "n": 12,
+  "product": "c7773ee65f5ee93c5bd0679b7197cfac3edfc96c",
+  "grades": {
+    "P": 12
+  },
+  "latency": {
+    "observed": 12,
+    "first_median": 5.799999952316284,
+    "first_p95": 6.900000095367432,
+    "done_median": 7.199999809265137,
+    "done_p95": 7.900000095367432
+  },
+  "file_uploads": 3,
+  "file_engine_exact": 3,
+  "file_median_ms": 11.900000095367432,
+  "file_chat_exact": 3,
+  "slow_count": 2,
+  "group_scores": {
+    "시간표 상담": {
+      "P": 2
+    },
+    "수강 변경": {
+      "P": 1
+    },
+    "서류 기재": {
+      "P": 1
+    },
+    "영어 성적": {
+      "P": 1
+    },
+    "학점 한도": {
+      "P": 1
+    },
+    "이전 과정": {
+      "P": 1
+    },
+    "전공 계획": {
+      "P": 1
+    },
+    "개인 과목 수": {
+      "P": 1
+    },
+    "개인 소계": {
+      "P": 1
+    },
+    "졸업 상담": {
+      "P": 1
+    },
+    "개인정보 범위": {
+      "P": 1
+    }
+  }
+}

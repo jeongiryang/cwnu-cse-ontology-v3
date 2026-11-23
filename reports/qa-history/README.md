@@ -1,6 +1,6 @@
 # 테스트 질문·실제 답변 이력
 
-실행 기록 176묶음, 보관 행 33947개. 실제 답변 본문이 있는 행은 30129개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
+실행 기록 189묶음, 보관 행 39635개. 실제 답변 본문이 있는 행은 35043개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
 
 같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.
 
@@ -96,6 +96,19 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [structured27/before-630.jsonl](../structured27/before-630.jsonl) | 705 | 625 |
 | [structured27/before-new.jsonl](../structured27/before-new.jsonl) | 44 | 36 |
 | [structured27/before-recovery.jsonl](../structured27/before-recovery.jsonl) | 5 | 5 |
+| [student-field/clinic-base-630.jsonl](../student-field/clinic-base-630.jsonl) | 705 | 630 |
+| [student-field/clinic-base-blind.jsonl](../student-field/clinic-base-blind.jsonl) | 119 | 100 |
+| [student-field/clinic-base-dev.jsonl](../student-field/clinic-base-dev.jsonl) | 468 | 400 |
+| [student-field/clinic-base-prior500.jsonl](../student-field/clinic-base-prior500.jsonl) | 599 | 504 |
+| [student-field/clinic-v1-630.jsonl](../student-field/clinic-v1-630.jsonl) | 705 | 630 |
+| [student-field/clinic-v1-blind.jsonl](../student-field/clinic-v1-blind.jsonl) | 119 | 100 |
+| [student-field/clinic-v1-dev.jsonl](../student-field/clinic-v1-dev.jsonl) | 468 | 400 |
+| [student-field/clinic-v1-prior500.jsonl](../student-field/clinic-v1-prior500.jsonl) | 599 | 504 |
+| [student-field/clinic-v2-630.jsonl](../student-field/clinic-v2-630.jsonl) | 705 | 630 |
+| [student-field/clinic-v2-blind.jsonl](../student-field/clinic-v2-blind.jsonl) | 119 | 100 |
+| [student-field/clinic-v2-confirm.jsonl](../student-field/clinic-v2-confirm.jsonl) | 15 | 12 |
+| [student-field/clinic-v2-dev.jsonl](../student-field/clinic-v2-dev.jsonl) | 468 | 400 |
+| [student-field/clinic-v2-prior500.jsonl](../student-field/clinic-v2-prior500.jsonl) | 599 | 504 |
 | [student-field/deployment-smoke.jsonl](../student-field/deployment-smoke.jsonl) | 3 | 2 |
 | [student-field/final-100.jsonl](../student-field/final-100.jsonl) | 120 | 100 |
 | [student-field/final-20.jsonl](../student-field/final-20.jsonl) | 24 | 20 |

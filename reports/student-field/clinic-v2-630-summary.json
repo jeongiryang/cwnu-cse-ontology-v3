@@ -1,0 +1,44 @@
+{
+  "tag": "clinic-v2-630",
+  "bank": "legacy630",
+  "n": 630,
+  "product": "c7773ee65f5ee93c5bd0679b7197cfac3edfc96c",
+  "grades": {
+    "P": 630
+  },
+  "latency": {
+    "observed": 630,
+    "first_median": 10.950000047683716,
+    "first_p95": 67.5,
+    "done_median": 12.700000047683716,
+    "done_p95": 69.10000038146973
+  },
+  "file_uploads": 75,
+  "file_engine_exact": 75,
+  "file_median_ms": 12.599999904632568,
+  "file_chat_exact": 75,
+  "slow_count": 33,
+  "group_scores": {
+    "교수": {
+      "P": 26
+    },
+    "조교": {
+      "P": 44
+    },
+    "독립": {
+      "P": 20
+    },
+    "학생": {
+      "P": 225
+    },
+    "PDF": {
+      "P": 180
+    },
+    "보안·범위": {
+      "P": 60
+    },
+    "성적표": {
+      "P": 75
+    }
+  }
+}
