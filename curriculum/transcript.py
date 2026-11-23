@@ -113,19 +113,24 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
         relevant=sorted({p["excerpt_page"] for p in knowledge.rules if p["kind"]=="TransitionProvision" and p["curriculum_year_from"]<=year<=p["curriculum_year_to"]})
         return {"status":REVIEW,"profile":f"{year} · {track} · {admission}","rules":[],
                 "issues":[{"reason":"이 프로필의 전체 개인 요건을 확인할 교육과정·학적 정보가 더 필요합니다."}],
-                "recognized":[],"excluded":[],"pages":sorted(set([1,16]+relevant))}
+                "recognized":[],"excluded":[],"pages":sorted(set([1,16]+relevant)),
+                "_issue_facts":{"":{"확인항목":["해당 학적의 개인 요건","적용 교육과정"]}}}
     by_code,by_name=defaultdict(list),defaultdict(list)
     for c in knowledge.courses:
         by_code[c["course_code"]].append(c);by_name[norm(c["course_name"])].append(c)
-    pending=[];excluded=[];possible=defaultdict(list)
+    pending=[];excluded=[];possible=defaultdict(list);issue_facts={}
     for row in rows:
         rowref=row["row"];code=str(row.get("code") or "").strip().upper();name=str(row.get("name") or "").strip()
-        def issue(why):pending.append({"row":rowref,"code":code,"course":name or code,"reason":why})
+        def issue(why, fields):
+            pending.append({"row":rowref,"code":code,"course":name or code,"reason":why})
+            issue_facts[rowref]=fields
         state=earned(row,mode)
         if state is False:
             recorded=next((str(row[k]).strip() for k in ("state","grade") if str(row.get(k) or "").strip().casefold() in DISCARDED),"")
             excluded.append({"row":rowref,"code":code,"course":name or code,"outcome":recorded,"reason":"미이수 또는 학점 인정 제외"});continue
-        if state is None:issue("이수·취득 확정 여부를 확인해 주세요.");continue
+        if state is None:
+            issue("이수·취득 확정 여부를 확인해 주세요.",{"확인항목":["이수 확정 상태","성적"]})
+            continue
         matches=by_code.get(code,[]) if code else by_name.get(norm(name),[])
         if code and name:
             matches=[c for c in matches if norm(c["course_name"])==norm(name)]
@@ -133,12 +138,15 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
                   and code and code not in by_code and norm(name) not in by_name)
         if len(matches)!=1 and not external:
             reason="과목코드·과목명으로 한 원문 행을 식별할 수 없습니다."
+            fields={"확인항목":["과목코드","원래 과목명"]}
             if len(matches)>1:
+                fields["코드의후보과목"]=[c["course_name"] for c in matches]
                 choices=", ".join(c["course_name"] for c in matches)
                 reason+=f" 같은 코드에 여러 과목({choices})이 있으므로 성적표 원래 과목명을 확인해 주세요."
             elif mode=="transcript" and code and code not in by_code and norm(name) not in by_name:
                 reason+=" 외부 이수과목이면 학교의 공식 인정구분과 졸업 잔여학점 인정 여부를 확인해 주세요."
-            issue(reason);continue
+                fields["외부이수시확인항목"]=["학교의 공식 인정구분","졸업 잔여학점 배정"]
+            issue(reason,fields);continue
         c=None if external else matches[0]
         value=row.get("credits")
         if value in (None,"") and mode=="list" and c: value=c["credits"]
@@ -146,9 +154,10 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
             credit=Decimal(str(value))
             if not credit.is_finite() or credit<0 or credit>30:raise InvalidOperation
         except (InvalidOperation,ValueError):
-            issue("취득·인정 학점을 확인해 주세요.");continue
+            issue("취득·인정 학점을 확인해 주세요.",{"확인항목":["취득·인정 학점"]});continue
         if c and credit!=c["credits"]:
-            issue("성적표 학점과 교육과정 편성학점이 달라 인정값 확인이 필요합니다.");continue
+            issue("성적표 학점과 교육과정 편성학점이 달라 인정값 확인이 필요합니다.",
+                  {"확인항목":["최종 인정학점"],"성적표학점":result_number(credit),"편성학점":c["credits"]});continue
         entry={"row":rowref,"code":c["course_code"] if c else code,"name":c["course_name"] if c else name,
                "credits":result_number(credit),"category":c["category"] if c else "졸업잔여","area":c.get("area","") if c else "",
                "page":c["excerpt_page"] if c else None}
@@ -156,14 +165,64 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
     recognized=[]
     for alternatives in possible.values():
         if len(alternatives)>1:
-            pending.append({"row":", ".join(a["row"] for a in alternatives),"code":alternatives[0]["code"],"course":alternatives[0]["name"],
+            repeated=", ".join(a["row"] for a in alternatives)
+            pending.append({"row":repeated,"code":alternatives[0]["code"],"course":alternatives[0]["name"],
                             "reason":"동일 과목의 복수 이수 기록에서 최종 인정 행을 확인해 주세요."})
+            issue_facts[repeated]={"같은과목의기록수":len(alternatives),"확인항목":["최종 인정 행"]}
         else:recognized.append(alternatives[0])
     allocation=(mode=="transcript" and complete and not pending and
                 all(r["official_allocation"] for r in rows if earned(r,mode) is not False))
     context=dict(year=year,track=track,admission=admission,mode=mode,complete=complete,
                  english_exempt=english_exempt,international=international,complete_allocation=allocation)
-    return evaluate_ledger(knowledge,plan,recognized,pending,excluded,context)
+    result=evaluate_ledger(knowledge,plan,recognized,pending,excluded,context)
+    result["_issue_facts"]=issue_facts
+    return result
+
+
+def rule_values(rule, ledger):
+    row={k:v for k,v in rule.items() if k!="details"}
+    if "판정근거" in row:return row
+    key=rule["key"]
+    facts=ledger.get("_rule_facts",{}).get(key)
+    if facts is None and rule.get("details"):
+        # Tickets issued by an earlier release have only the displayed workbook fields.
+        details=rule["details"]
+        if key=="general":
+            amounts=re.findall(r"(\d+(?:\.\d+)?)학점",details)
+            if len(amounts)==2:facts=dict(원래이수교양학점=float(amounts[0]),졸업인정상한=float(amounts[1]))
+        elif key=="remaining":
+            facts={"인정대상":"성적표의 공식 졸업잔여 배정 학점","공식배정확인필요":"확인해야" in details}
+        elif key=="other_program":facts={"필요자료":"다른 전공·과정의 교육과정"}
+    if facts:row["판정근거"]=facts
+    return row
+
+
+def older_issue_values(reason):
+    if "복수 이수" in reason:return {"확인항목":["중복 기록 중 최종 인정 행"]}
+    if "여러 과목" in reason:
+        titles=re.search(r"여러 과목\((.+)\)이 있으므로",reason)
+        return {"확인항목":["원래 과목명"],"코드의후보과목":titles[1].split(", ") if titles else []}
+    if "외부 이수" in reason:return {"확인항목":["원래 과목명","외부과목 공식 인정구분","졸업 잔여학점 배정"]}
+    if "편성학점" in reason:return {"확인항목":["최종 인정학점","성적표와 편성학점 대조"]}
+    if "취득·인정" in reason:return {"확인항목":["취득·인정 학점"]}
+    if "이수·취득" in reason:return {"확인항목":["이수 확정 상태","성적"]}
+    if "프로필" in reason:return {"확인항목":["해당 학적의 개인 요건","적용 교육과정"]}
+    return {"확인항목":["과목코드","원래 과목명"]}
+
+
+def ledger_values(value, ledger):
+    if isinstance(value,list):return [ledger_values(row,ledger) for row in value]
+    if not isinstance(value,dict):return value
+    if "key" in value and "status" in value:
+        return rule_values(value,ledger)
+    clean={k:ledger_values(v,ledger) for k,v in value.items() if k not in ("row","reason","details")}
+    if value.get("row"):clean["성적표행"]=value["row"]
+    if value.get("reason"):
+        if value.get("outcome"):clean["판정사유"]="미이수·인정 제외 상태"
+        else:
+            facts=ledger.get("_issue_facts",{}).get(value.get("row",""))
+            clean["미확정근거"]=facts if facts is not None else older_issue_values(value["reason"])
+    return clean
 
 
 def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
@@ -204,6 +263,8 @@ def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
     cap=next(p["credits"] for p in knowledge.rules if p["kind"]=="CreditRecognitionCap")
     general=sum(credits[category] for category in ("기초교양","균형교양","확대교양"))
     admitted=min(general,cap)
+    rule_facts={"general":{"원래이수교양학점":result_number(Decimal(general)),"졸업인정상한":cap},
+                "remaining":{"인정대상":"성적표의 공식 졸업잔여 배정 학점"}}
     minimum("general","교양 인정학점",admitted,plan["general_total_credits"],[1,16],f"이수 {general}학점, 졸업 인정 상한 {cap}학점")
     minimum("major_required","전공필수 학점",credits["전공필수"],plan["major_required_credits"],[16])
     electives=plan["major_elective_credits"]+(plan.get("major_advanced_credits") or 0)
@@ -219,12 +280,14 @@ def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
     if not complete_allocation and remaining<plan["graduation_remaining_credits"] and (mode=="list" or general>plan["general_total_credits"] or major>plan["major_total_credits"]):
         rules[-1]["status"]=REVIEW
         rules[-1]["details"]="졸업 잔여학점으로 배정되는 학점을 성적표에서 확인해야 합니다."
+        rule_facts["remaining"]["공식배정확인필요"]=True
     minimum("total","졸업 인정 총학점",total,plan["graduation_total_credits"],[1,16])
     if track!="단일전공":
+        rule_facts["other_program"]={"필요자료":"다른 전공·과정의 교육과정"}
         rules.append({"key":"other_program","label":"다른 전공·과정 자체 요건","status":REVIEW,"pages":[16],"details":"해당 전공의 교육과정이 추가로 필요합니다."})
     states=[r["status"] for r in rules]
     overall=FAIL if FAIL in states else REVIEW if REVIEW in states or unresolved else PASS
     return {"status":overall,"profile":f"{year} · {track} · {admission}","rules":rules,"issues":pending,
             "recognized":recognized,"excluded":excluded,"pages":sorted({p for r in rules for p in r["pages"]}),
             "record_complete":complete,"scope":"제공된 PDF의 이수요건","english_exemption":english_exempt,
-            "_ledger_context":context}
+            "_ledger_context":context,"_rule_facts":rule_facts}

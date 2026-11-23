@@ -3,7 +3,7 @@ import re
 
 from .distilled import canonical, course_rows
 from .retrieval import norm
-from .transcript import evaluate_ledger
+from .transcript import evaluate_ledger, rule_values
 
 
 def course_entries(records, course, *, unresolved=False):
@@ -52,7 +52,8 @@ def forecast(knowledge, courses, result, question):
     keys = ["total", *requested, *changes]
     scenario = {"현재판정":result["status"], "가정후판정":projected["status"], "전체내역":ctx["complete"],
                 "기존인정중복산입":False, "가정과목":[c["course_name"] for c in courses],
-                "현재":[before[k] for k in keys], "가정후":[after[k] for k in keys]}
+                "현재":[rule_values(before[k],result) for k in keys],
+                "가정후":[rule_values(after[k],projected) for k in keys]}
     return (scenario,sorted(set(result["pages"])|{r["excerpt_page"] for r in courses}),
             ["scenario","total",*requested])
 

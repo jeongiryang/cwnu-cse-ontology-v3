@@ -8,6 +8,7 @@ from time import perf_counter
 
 from .retrieval import SCHEMA
 from .audit_context import select_audit
+from .transcript import ledger_values
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -85,7 +86,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             if local:
                 claims,pages,fields=local
                 if not isinstance(claims,dict):raise TypeError("개인 판정값 형식 오류")
-                packet={"제출한 파일의 판정":compact(claims)}
+                packet={"제출한 파일의 판정":compact(ledger_values(claims,audit))}
                 route="audit"
             elif service:
                 packet={"서비스 범위":service}

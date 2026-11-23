@@ -41,7 +41,16 @@ def summarize(base, candidate, judgments):
     for item in candidate:
         if item.get("done") and not ((item.get("writer") or {}).get("source")=="model_stream" and item["writer"].get("chunks",0)>0):
             raise ValueError(f"Unverified writer in {item['id']}")
+    prior_composition={}
+    for label,already_generated in (("공개판 LLM 작성",True),("공개판 코드 작성",False)):
+        pairs=[(old,new) for old,new in zip(base,candidate) if ("parameterized" in old["routes"])==already_generated]
+        if not pairs:continue
+        before,after=zip(*pairs)
+        prior_composition[label]={"count":len(pairs),"candidate_full":sum(judgments[r["key"]]["grade"]=="P" for r in after),
+                                 "public":{f:distribution(before,f) for f in ("first_s","done_s")},
+                                 "candidate":{f:distribution(after,f) for f in ("first_s","done_s")}}
     return {"conditions":len(candidate),"complete":dict(Counter(judgments[r["key"]]["grade"] for r in candidate)),
+            "public_generation_path":prior_composition,
             "baseline":{f:distribution(base,f) for f in ("first_s","done_s")},
             "candidate":{f:distribution(candidate,f) for f in ("first_s","done_s")},
             "generated":sum(r.get("writer",{}).get("chunks",0)>0 for r in candidate if r.get("writer")),
