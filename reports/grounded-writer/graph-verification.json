@@ -1,0 +1,14 @@
+{
+  "pdf_sha256": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bundle_sha256": "9da3307a6e215156c02c2dfbfa6c55e86cf14a813c0d8e5473d2325d2697cb99",
+  "nodes_verified": 9352,
+  "relationships_verified": 18777,
+  "import_markers": 1,
+  "vocabulary_sha256": "f78fdcf2ba668c051a686f530d32ea309a14830f25c36c2477b7ce0de1912976",
+  "topics": 6,
+  "source_links": 102,
+  "aliases": 28,
+  "interview_edition": "69b0b116d128eb045368ab94a8ee36a3742f0dff545d696c9144eeaacc5ac4d3",
+  "interview_policies": 18,
+  "interview_references": 26
+}

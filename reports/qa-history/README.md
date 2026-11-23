@@ -1,6 +1,6 @@
 # 테스트 질문·실제 답변 이력
 
-실행 기록 214묶음, 보관 행 54956개. 실제 답변 본문이 있는 행은 49704개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
+실행 기록 220묶음, 보관 행 58592개. 실제 답변 본문이 있는 행은 53214개입니다. 엑셀 판정과 선행 대화는 각각 별도 행입니다.
 
 같은 질문을 다시 실행한 경우 버전·시각별로 보존합니다. 빈 답변과 전송 오류도 남깁니다. 원문, 근거, 파일 판정, 팀원 대기시간 및 알려진 모델 버전은 측정된 경우에만 기록합니다.
 
@@ -73,6 +73,12 @@ python -m evaluation.qa_history find 자료구조 --limit 5
 | [distillation/teacher-screen-preflight.jsonl](../distillation/teacher-screen-preflight.jsonl) | 1 | 0 |
 | [distillation/teacher.jsonl](../distillation/teacher.jsonl) | 106 | 106 |
 | [excel-first.jsonl](../excel-first.jsonl) | 10 | 0 |
+| [grounded-writer/first/responses.jsonl](../grounded-writer/first/responses.jsonl) | 3458 | 3458 |
+| [grounded-writer/first/workbooks.jsonl](../grounded-writer/first/workbooks.jsonl) | 118 | 0 |
+| [grounded-writer/pilot-27b/responses.jsonl](../grounded-writer/pilot-27b/responses.jsonl) | 26 | 26 |
+| [grounded-writer/pilot-27b/workbooks.jsonl](../grounded-writer/pilot-27b/workbooks.jsonl) | 4 | 0 |
+| [grounded-writer/pilot-4b/responses.jsonl](../grounded-writer/pilot-4b/responses.jsonl) | 26 | 26 |
+| [grounded-writer/pilot-4b/workbooks.jsonl](../grounded-writer/pilot-4b/workbooks.jsonl) | 4 | 0 |
 | [history-replay/after/responses.jsonl](../history-replay/after/responses.jsonl) | 3458 | 3458 |
 | [history-replay/after/workbooks.jsonl](../history-replay/after/workbooks.jsonl) | 118 | 0 |
 | [history-replay/before/responses.jsonl](../history-replay/before/responses.jsonl) | 3458 | 3458 |

@@ -1,9 +1,9 @@
 {
-  "records": 54956,
-  "text_answers": 49704,
+  "records": 58592,
+  "text_answers": 53214,
   "unresolved_questions": [],
   "systems": {
-    "우리": 54531,
+    "우리": 58167,
     "팀원": 373,
     "11월 시연": 52
   },
@@ -420,6 +420,48 @@
       "records": 10,
       "text_answers": 0,
       "sha256": "493468a95b2bde38add6cba4433ee16c74e6bfda57ab0bcf0a9d9f8bc704c85e"
+    },
+    {
+      "raw": "reports/grounded-writer/first/responses.jsonl",
+      "archive": "runs/grounded-writer/first/responses.jsonl.gz",
+      "records": 3458,
+      "text_answers": 3458,
+      "sha256": "011fa741b639c0d0f4b2f50c848379e2e58158bd14fcefcf704d7dbd548e3896"
+    },
+    {
+      "raw": "reports/grounded-writer/first/workbooks.jsonl",
+      "archive": "runs/grounded-writer/first/workbooks.jsonl.gz",
+      "records": 118,
+      "text_answers": 0,
+      "sha256": "340f170f4771364696ad8be91a6fa560032122bae863b7a9a1febc782c17c8a8"
+    },
+    {
+      "raw": "reports/grounded-writer/pilot-27b/responses.jsonl",
+      "archive": "runs/grounded-writer/pilot-27b/responses.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "8416c2d5bfc97383a6339db91660ed57dd09f81d17037a0864439e71fc377a86"
+    },
+    {
+      "raw": "reports/grounded-writer/pilot-27b/workbooks.jsonl",
+      "archive": "runs/grounded-writer/pilot-27b/workbooks.jsonl.gz",
+      "records": 4,
+      "text_answers": 0,
+      "sha256": "ef606d789e3319b32bff390930f10d18b945e45c3ed5562313ec8e920970c358"
+    },
+    {
+      "raw": "reports/grounded-writer/pilot-4b/responses.jsonl",
+      "archive": "runs/grounded-writer/pilot-4b/responses.jsonl.gz",
+      "records": 26,
+      "text_answers": 26,
+      "sha256": "34347538d4fca6737d4f6191e414624641609442057efe67a2af2fdfa1366cbb"
+    },
+    {
+      "raw": "reports/grounded-writer/pilot-4b/workbooks.jsonl",
+      "archive": "runs/grounded-writer/pilot-4b/workbooks.jsonl.gz",
+      "records": 4,
+      "text_answers": 0,
+      "sha256": "3128d4fd41ce03c89937619aa9f48061b4ae8774beb3f6588aec021ead7d9103"
     },
     {
       "raw": "reports/history-replay/after/responses.jsonl",

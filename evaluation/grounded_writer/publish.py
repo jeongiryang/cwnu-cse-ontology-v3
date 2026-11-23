@@ -42,11 +42,22 @@ def publish(args):
     copyfile(args.judgments,out/"judgments.json")
     (out/"metrics.json").write_bytes(encoded(metrics)+b"\n")
     (out/"workbook-judgments.json").write_bytes(encoded(checked)+b"\n")
+    decisions={}
+    for name in ("reader4.jsonl","reader27.jsonl","manual.json","explicit.json","diagnoses.jsonl"):
+        path=args.run/name
+        if path.is_file():
+            decisions[name]=read_jsonl(path) if path.suffix==".jsonl" else json.loads(path.read_bytes())
+    (out/"assessment.json.gz").write_bytes(gzip.compress(encoded(decisions),mtime=0))
+    all_ev=args.run/"all-evidence.jsonl"
+    evidence=all_ev if all_ev.is_file() else args.run/"evidence.jsonl"
+    if evidence.is_file():
+        misses=[e for e in read_jsonl(evidence) if marked[e["key"]]["grade"]!="P"]
+        (out/"failure-evidence.json.gz").write_bytes(gzip.compress(encoded(misses),mtime=0))
     (out/"run-info.json").write_bytes(encoded({"purpose":"동일 기존 질문·첨부·대화 조건에서 LLM 스트리밍 비교","build":rows[0]["build"],"use_in_scores":True})+b"\n")
     details=["# 문항별 불일치","","각 항목은 동일한 파일과 이전 발화로 얻은 첫 답변이다.",""]
-    slow=["# 완료 지연 상위 5%","","같은 질문과 파일을 제출한 단일 사용자의 HTTP 시간이다. 가장 긴 내부 단계는 서버가 기록한 의도·Cypher·DB·답변 시간으로 결정했다.","",
-          "| 문항 | 질문 | 첫 글자(초) | 완료(초) | 가장 긴 단계 | 그 단계(초) |",
-          "|---|---|---:|---:|---|---:|"]
+    slow=["# 첫 글자 또는 완료 시간이 95백분위 이상인 문항","","같은 질문과 파일을 제출한 단일 사용자의 HTTP 시간이다. 첫 글자까지의 단계와 답변 완료까지의 단계를 서버 계측값으로 비교했다.","",
+          "| 문항 | 질문 | 해당 지표 | 첫 글자(초) | 완료(초) | 첫 글자까지 가장 긴 단계 | 완료까지 가장 긴 단계 |",
+          "|---|---|---|---:|---:|---|---|"]
     pair=[]; causes=Counter()
     for r0,r in zip(base,rows):
         key=r["key"];g=marked[key];gold=ref[key]
@@ -66,10 +77,17 @@ def publish(args):
                  f"- 이번 답변에 표시된 근거 · {evidence or '서비스·제출 자료'}"+(f" / 입력 조건 · {inputs}" if inputs else ""),
                  f"- 판정 · {g['reason']}",f"- 첫 불일치 단계 · {g.get('stage','판단 보류')} / {g.get('cause',g['reason'])}",""])
             causes[g.get("stage","판단 보류")]+=1
-    for r in sorted((r for r in rows if r.get("done") and r.get("done_s",0)>=metrics["candidate"]["done_s"]["p95"]),key=lambda x:-x["done_s"]):
-        spans={name:r.get("timings",{}).get(k,0) for k,name in (("intent_ms","의도"),("cypher_ms","Cypher 생성"),("db_ms","근거 조회"),("answer_ms","한국어 생성"))}
-        top=max(spans,key=spans.get)
-        slow.append(f"| {r['id']} | {markdown_value(r['question'])} | {r['first_s']:.3f} | {r['done_s']:.3f} | {top} | {spans[top]/1000:.3f} |")
+    limits={k:metrics["candidate"][k]["p95"] for k in ("first_s","done_s")}
+    for r in sorted((r for r in rows if r.get("done")),key=lambda x:-x["done_s"]):
+        labels=[name for name,k in [("첫 글자","first_s"),("완료","done_s")] if r[k]>=limits[k]]
+        if not labels:continue
+        times=r.get("timings",{})
+        shared={label:times.get(k,0) for k,label in (("intent_ms","의도"),("cypher_ms","Cypher"),("db_ms","근거 조회"),("model_queue_ms","대기"))}
+        before={**shared,"한국어 첫 출력":times.get("answer_first_ms",0)}
+        through={**shared,"한국어 생성":times.get("answer_ms",0)}
+        first_phase=max(before,key=before.get)
+        final_phase=max(through,key=through.get)
+        slow.append(f"| {r['id']} | {markdown_value(r['question'])} | {'·'.join(labels)} | {r['first_s']:.3f} | {r['done_s']:.3f} | {first_phase} ({before[first_phase]/1000:.3f}초) | {final_phase} ({through[final_phase]/1000:.3f}초) |")
     (out/"differences.md").write_text("\n".join(details)+"\n",encoding="utf8",newline="\n")
     (out/"slow.md").write_text("\n".join(slow)+"\n",encoding="utf8",newline="\n")
     (out/"comparisons.json.gz").write_bytes(gzip.compress(encoded(pair),mtime=0))

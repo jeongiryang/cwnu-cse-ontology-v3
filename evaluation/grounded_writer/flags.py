@@ -27,7 +27,38 @@ def flags(row, reference):
         notes.append("긍정·부정 결론의 일관성 확인")
     if re.search(r"^(?:아니요|아닙니다)[,.，\s]",text) and re.search("가능합니다|해당합니다|허용됩니다",a):
         notes.append("부정·긍정 결론의 일관성 확인")
+    if re.search("복학|편성학기",q) and re.search("바꾸|교체",q) and re.search(r"^.{0,35}(?:맞지않|일치하지않)",a):
+        if re.search("수강.{0,3}(?:가능|할수)|편성학기와일치|조건.{0,3}충족|선택해야|변경하는것은적절",a):
+            notes.append("바꾼 과목의 학기와 첫 결론 확인")
+    if "면제선" in q and re.search("남|부족",q) and re.search("남는점수는없|추가점수가필요하지않",a):
+        if re.search(r"(?<!\d)[1-9]\d*점(?:이)?(?:부족|낮)",a):
+            notes.append("면제선까지 남은 점수의 상충 확인")
+    if re.search("의무|요건|규정",q) and re.search(r"^.{0,45}(?:남아있|모두유지|계속충족해야|졸업이막힙)",a):
+        if re.search("이수.{0,4}해제|의무.{0,4}해제",a):
+            notes.append("의무 유지와 해제 결론 확인")
     return notes
+
+
+def forecast_flags(row, recorded):
+    if not recorded.get("match"):
+        return []
+    data=(recorded.get("packet") or {}).get("제출한 파일의 판정",{})
+    q=re.sub(r"\s+","",row["question"])
+    if not data or not (re.search("가정|예상|다시이수|또들",q) and re.search("총학점|합계|총인정",q)):
+        return []
+    total=data.get("예상인정총학점")
+    if total is None:
+        total=next((r.get("인정학점") for r in data.get("가정후",[]) if r.get("요건")=="졸업 인정 총학점"),None)
+    if not isinstance(total,(int,float)):
+        return []
+    amount=str(int(total)) if float(total).is_integer() else str(total)
+    a=re.sub(r"[\s*]","",row["answer"])
+    if not re.search(r"(?<![\d.])"+re.escape(amount)+r"(?:\.0)?(?![\d.])",a):
+        return [f"코드가 계산한 가정 후 총학점 {amount}의 전달 여부 확인"]
+    opening=re.search(r"^(?:네|아니요)?[,，.]?(?:예상(?:총|인정총)학점(?:은|이)?)?(\d+)학점(?:입|이됩)",a)
+    if opening and float(opening[1])!=total:
+        return [f"첫 결론 {opening[1]}학점과 가정 후 총학점 {amount}의 일치 확인"]
+    return []
 
 
 if __name__=="__main__":

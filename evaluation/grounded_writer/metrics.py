@@ -49,7 +49,12 @@ def summarize(base, candidate, judgments):
         prior_composition[label]={"count":len(pairs),"candidate_full":sum(judgments[r["key"]]["grade"]=="P" for r in after),
                                  "public":{f:distribution(before,f) for f in ("first_s","done_s")},
                                  "candidate":{f:distribution(after,f) for f in ("first_s","done_s")}}
-    return {"conditions":len(candidate),"complete":dict(Counter(judgments[r["key"]]["grade"] for r in candidate)),
+    phases={}
+    for field in ("intent_ms","cypher_ms","db_ms","answer_first_ms","answer_ms","model_queue_ms"):
+        observed=[{field:r["timings"][field],"done":True} for r in candidate if r.get("done") and field in r.get("timings",{})]
+        phases[field]=distribution(observed,field)
+    writers=Counter((r.get("writer") or {}).get("model") for r in candidate if r.get("done"))
+    return {"server_stages_ms":phases,"writer_models":dict(writers),"conditions":len(candidate),"complete":dict(Counter(judgments[r["key"]]["grade"] for r in candidate)),
             "public_generation_path":prior_composition,
             "baseline":{f:distribution(base,f) for f in ("first_s","done_s")},
             "candidate":{f:distribution(candidate,f) for f in ("first_s","done_s")},
