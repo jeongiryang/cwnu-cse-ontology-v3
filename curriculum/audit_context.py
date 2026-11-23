@@ -157,6 +157,11 @@ def select_audit(question, result):
         rows=[rules[k] for k in selected]
         facts={"요건":rows, "전체판정":result["status"] if overall else None,
                "제외":excluded,"확인사항":selected_issues,"인정과목":credit_rows,"전체내역":result.get("record_complete",True)}
+        needs_earned=re.search("인정된게몇|인정학점|몇(?:학점|점)(?:이)?인정|얼마(?:나)?인정|몇(?:학점|점)(?:을)?채웠",q)
+        needs_missing=re.search("부족|몇(?:학점|점)(?:을)?더|얼마나더|모자",q)
+        if needs_earned and needs_missing:
+            facts["요청한인정학점과부족학점"]={r["label"]:{"인정학점":r["earned"],"부족학점":r["missing"]}
+                                               for r in rows if "earned" in r and "missing" in r}
         if len(credit_rows)>1 and re.search("합계|더하면|두과목의합",q):
             facts["인정학점합계"]=sum(x["credits"] for x in credit_rows)
         pages=sorted(course_pages | {p for row in rows for p in row["pages"]})

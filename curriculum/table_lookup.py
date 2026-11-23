@@ -48,7 +48,10 @@ def obligation(knowledge, question, courses):
     targets=course_rows(knowledge,ask) if " / " in question else courses
     if 1<=len(targets)<=3 and all(c["category"] in ("전공필수","전공선택") for c in targets):
         required_status={c["course_name"]:c["category"]=="전공필수" for c in targets}
-        return table_answer({"개별전공필수여부":required_status},targets,["course_name","category","credits"])
+        facts={"개별전공필수여부":required_status}
+        if re.search("이수하지않|안듣|안들|빠뜨려도|생략|건너뛰",ask):
+            facts["해당과목을미이수해도되는가"]={course:not required for course,required in required_status.items()}
+        return table_answer(facts,targets,["course_name","category","credits"])
     return None
 
 
@@ -99,8 +102,14 @@ def track_answer(knowledge, q):
         r=selected[0]; cap=next(x for x in knowledge.rules if x["kind"]=="CreditRecognitionCap")
         areas=[x for x in knowledge.rules if x["kind"]=="Requirement" and x.get("category")=="균형교양"]
 
-        return table_answer({},
-            selected+[cap]+areas,["degree_track","major_total_credits","general_total_credits","graduation_total_credits","graduation_remaining_credits","balanced_credits"])
+        figures={"졸업총학점":r["graduation_total_credits"],"교양최소":r["general_total_credits"],
+                 "교양인정상한":cap["credits"],"기초교양":r["foundation_credits"],"균형교양":r["balanced_credits"],
+                 "균형교양영역수":len({x["area"] for x in areas}),"전공합계":r["major_total_credits"],
+                 "전공필수":r["major_required_credits"],"전공선택·심화합계":r["major_elective_credits"]+(r.get("major_advanced_credits") or 0),
+                 "졸업잔여":r["graduation_remaining_credits"]}
+        return table_answer({"주요학점요건":figures},selected+[cap]+areas,
+            ["degree_track","major_total_credits","major_required_credits","major_elective_credits","major_advanced_credits",
+             "general_total_credits","graduation_total_credits","graduation_remaining_credits","balanced_credits","foundation_credits"])
     if re.search("단일인지|유형.*모르|유형.*몰라",q) and re.search("잔여|남은",q):
         return table_answer({},tracks,["graduation_remaining_credits"])
     if len(selected)==1 and keys and not re.search("과목명|편성표|과목수|상한|면제|예외|영역|소급|전공능력|학기|교양만|전공만",q):

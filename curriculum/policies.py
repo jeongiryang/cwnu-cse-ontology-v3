@@ -34,6 +34,8 @@ def applicability(knowledge, question):
                 if re.search("신입|1학년으로|처음들어",q):facts["전과편입연도의신입학도같은사례"]=transfer==fresh
                 return cited(knowledge,["cohort"],facts=facts)
     if re.search("없어진|없어지|폐지|사라진|사라지",q) and re.search("대체|다른수업|다른과목",q):
+        if re.search("별도.{0,5}문서|문서.{0,5}따로",ask):
+            return cited(knowledge,["replacements"],facts={"별도문서존재여부":"원자료에 명시 없음"})
         if "전공필수" in q:return cited(knowledge,["replacements","required_substitution"])
         if not course_rows(knowledge,explicit) and re.search("확인|조회|찾아|어떻게",ask):
             return cited(knowledge,["replacements"])
@@ -72,6 +74,11 @@ def applicability(knowledge, question):
     if re.search("폐지|폐강|없어진|사라진", q) and re.search("대체|동일교과", q):
         return cited(knowledge,["replacements"])
     if all(word in ask for word in ("대체","경과","예외")):
+        if re.search("규정이?있|규정.{0,4}존재",ask):
+            clause=next((r for r in rules if r["kind"]=="TransitionClause"),None)
+            rows=([clause] if clause else [])+exceptions[:1]
+            facts={"규정유무":True,"확인할적용조건":["교육과정 연도","조항별 적용 대상"]}
+            return cited(knowledge,["separate"],rows,facts)
         return cited(knowledge,["separate"], transitions)
     if "2026" in q and "경과조치" in ask and not re.search("과목|이전|기존|다른학번",ask):
         return cited(knowledge,["transitions"], transitions)
@@ -120,7 +127,12 @@ def applicability(knowledge, question):
             return Answer(dict(편입생교양의무=False,일반신입생필요영역수=len(areas)),
                           exceptions + areas, ["area", "method"], route="policy",
                           interview_ids=tuple(dict.fromkeys(knowledge.interview_policies["exceptions"]["references"] + knowledge.interview_policies["balanced"]["references"])))
-        return cited(knowledge,["exceptions"],exceptions)
+        facts={"편입생교양이수의무":False}
+        if re.search("재직자|성인학습자",ask):
+            policy=knowledge.interview_policies["exceptions"]["text"]
+            facts["예외대상범위"]="재직자·성인학습자 관련 학과"
+            if "컴퓨터공학과에는 해당하지 않습니다" in policy:facts["컴퓨터공학과의재직개인자동면제"]=False
+        return cited(knowledge,["exceptions"],exceptions,facts)
     if re.search("겹쳐|겹치|중복|동시|양쪽|둘다|두영역",ask):
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         mentioned=[r for r in areas if canonical(r["area"]) in ask]

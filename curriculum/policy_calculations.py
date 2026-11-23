@@ -194,7 +194,12 @@ def joined_policies(knowledge,question):
     if "편입" in q and re.search("전공필수.*면제|일반신입생.*영역|균형교양.*0과목",q):
         bal=next(r for r in knowledge.rules if r['kind']=='RequirementCreditGroup' and r.get('credit_role')=='required' and '균형교양' in r.get('categories',[]))
 
-        return cited(knowledge,["exceptions","returning"],exceptions+[bal],{})
+        facts={"편입생교양이수의무":False,"일반신입생필요영역수":len(bal["areas"]),
+               "일반신입생균형교양학점":bal["credits"]}
+        per_area=re.search(r"영역별\s*(?:각\s*)?(\d+)과목",bal.get("method",""))
+        if per_area:facts["일반신입생영역별최소과목수"]=int(per_area[1])
+        if "전공필수" in q:facts["교양면제로전공필수도면제"]=False
+        return cited(knowledge,["exceptions","balanced"],exceptions+[bal],facts)
     if "복학" in q and re.search("졸업|경과",q) and re.search("수강|과목을고|편성표",q):
         return cited(knowledge,["returning","enrollment"],facts={})
     if "재입학" in q and re.search("재수강|다시들|두배",q):return cited(knowledge,["retake","readmission"])

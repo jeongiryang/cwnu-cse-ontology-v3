@@ -53,13 +53,15 @@ def forecast(knowledge, courses, result, question):
     changes = [key for key in checklists if before[key]["missing_items"] != after[key]["missing_items"]
                or (key == "required_courses" and "누락" in q)]
     keys = ["total", *requested, *changes]
-    scenario = {"현재판정":result["status"], "가정후판정":projected["status"], "전체내역":ctx["complete"],
-                "기존인정중복산입":False, "가정과목":[c["course_name"] for c in courses],
-                "과목별처리":additions,"현재인정총학점":before["total"]["earned"],
-                "예상인정총학점":after["total"]["earned"],
-                "인정총학점변화":after["total"]["earned"]-before["total"]["earned"],
-                "현재":[rule_values(before[k],result) for k in keys],
-                "가정후":[rule_values(after[k],projected) for k in keys]}
+    scenario={"전체내역":ctx["complete"],"기존인정중복산입":False,"가정과목":[c["course_name"] for c in courses],
+              "과목별처리":additions,"현재인정총학점":before["total"]["earned"],
+              "예상인정총학점":after["total"]["earned"],"인정총학점변화":after["total"]["earned"]-before["total"]["earned"]}
+    only_total=re.search("예상총학점|총학점.{0,8}(?:얼마|몇)",q) and not re.search(
+            "판정|충족|부족|누락|졸업가능|학점차|영역|전필|전공필수|교양합계|졸업잔여",q)
+    if not only_total:
+        scenario.update(현재판정=result["status"],가정후판정=projected["status"],
+                        현재=[rule_values(before[k],result) for k in keys],
+                        가정후=[rule_values(after[k],projected) for k in keys])
     return (scenario,sorted(set(result["pages"])|{r["excerpt_page"] for r in courses}),
             ["scenario","total",*requested])
 
