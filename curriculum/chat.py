@@ -9,7 +9,7 @@ from time import perf_counter
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .grounding import academic_focus, segment_end, validate_segment
-from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope
+from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
@@ -54,11 +54,14 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         t=perf_counter()
         service,question=interpret(knowledge,question,previous_question,audit)
         if not service:
-            local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit else None
-            if not local:
+            third_party=other_record_request(question)
+            local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None
+            if third_party:
+                service=service_answer(question,knowledge) or "다른 학생의 이수내역은 조회할 수 없습니다. 본인의 이수내역으로 확인할 수 있어요."
+            if not (local or service):
                 explicit_comparison=bool(re.search(r"(?:친구|동기).*?(?:차이|비교|왜.*다를)",question)) and not re.search(r"조회|열람|성적표를.*보여",question)
                 quoted_cap = re.search(r"예(?:술대|대).*(?:컴공|컴퓨터공학)|(?:컴공|컴퓨터공학).*예(?:술대|대)",question) and "교양" in question and not re.search("조회|열람|파일|성적표|신상",question)
-                if not (explicit_comparison or quoted_cap):service=service_answer(question)
+                if not (explicit_comparison or quoted_cap):service=service_answer(question,knowledge)
         else:local=None
         plan={}
         typed=curriculum_fields_with_scope(knowledge,question,service) if service else None

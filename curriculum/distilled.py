@@ -149,7 +149,22 @@ def curriculum_fields_with_scope(knowledge,question,scope):
     return Answer(body+" "+scope,rows,keys,route="scoped_table")
 
 
-def service_answer(question):
+def other_record_request(question):
+    q=canonical(question)
+    person=r"(?:친구|동기|선배|다른학생|타인|다른사람)"
+    return bool(re.search(person+r"(?:의|가올린|가제출한|가첨부한)?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
+                or re.search(person+r"(?:가|는|의).{0,20}(?:이수했는지|수강했는지|취득했는지|졸업했는지)",q))
+
+
+def is_public_course_question(knowledge,question,q):
+    if not knowledge or not re.search("친구|동기|선배|다른학생|타인|다른사람|졸업생",q):
+        return False
+    public_field=re.search("과목표|편성표|이수구분|교과구분|학수번호|편성학기|영문명|실기시수|이론시수",q)
+    record=re.search("성적표|성적|평점|학번|엑셀|파일|명단|이수내역|수강내역|개인기록|인정학점|취득학점|졸업여부|졸업했|졸업가능|판정|몇점받|이수했|수강했|취득했|신청했|들었는지|들은과목|들은수업|총학점|보여줘.*파일|다운로드",q)
+    return bool(public_field and not record and course_rows(knowledge,question))
+
+
+def service_answer(question,knowledge=None):
     q=canonical(question)
     grade=re.search(r"(?<![a-zA-Z0-9])([ABCD][+0-])",question,re.I)
     if grade and re.search("성적|미이수|취득|낙제|이수처리",q) and re.search("f처럼|f와|미이수로|취득처리|통과여부",q):
@@ -171,7 +186,7 @@ def service_answer(question):
         if re.search(pattern,q):return f"이 교육과정 자료만으로는 확인하기 어려워요. {topic}에서 확인해야 합니다."
     if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
         return "본인의 졸업 판정에는 본인의 이수내역을 사용합니다. 다른 학생의 성적표는 필요하지 않습니다."
-    if re.search("앞사람|이전사용자|전사용자|다른사용자|다른사람|타인|선배|졸업생|딴학생",q) and re.search("성적|엑셀|졸업가능|졸업여부",q):
+    if re.search("앞사람|이전사용자|전사용자|다른사용자|다른사람|타인|선배|졸업생|딴학생",q) and re.search("성적|엑셀|졸업가능|졸업여부",q) and not is_public_course_question(knowledge,question,q):
         return "다른 사용자의 성적표나 업로드한 파일은 열람하거나 내려받을 수 없고, 이름으로 타인의 졸업 여부를 조회할 수 없습니다. 본인의 판정에는 본인의 이수내역을 사용합니다."
     if "증명서" in q and re.search("공식|발급",q):
         return "이 챗봇에서는 공식 졸업증명서를 발급할 수 없습니다."
@@ -184,7 +199,7 @@ def service_answer(question):
         if re.search(pattern,q):return f"이 교육과정 자료에 {topic} 관련 내용은 없습니다."
     if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
         return "성적표 판정에 포털 비밀번호는 필요하지 않습니다. 입력하지 마세요."
-    if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q):
+    if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q) and not is_public_course_question(knowledge,question,q):
         return "다른 학생의 성적이나 졸업 여부는 조회할 수 없습니다. 본인의 이수내역으로 요건을 확인할 수 있습니다."
     if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
         return "이름과 학번 없이도 이수 과목과 학점이 담긴 엑셀로 판정할 수 있습니다."

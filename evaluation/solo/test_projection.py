@@ -82,3 +82,12 @@ class ProjectionTests(unittest.TestCase):
         text=personal_course_answer(self.k,question,self.ledger("XLS-24"))[0]
         self.assertIn("0학점",text)
         self.assertIn("제외",text)
+
+    def test_hearsay_about_public_courses_is_separate_from_a_private_record(self):
+        from curriculum.distilled import other_record_request, service_answer
+        public="친구는 졸업논문이 선택인 줄 알아요. 과목표의 이수구분이 뭐예요?"
+        self.assertIsNone(service_answer(public,self.k))
+        self.assertFalse(other_record_request(public))
+        private="친구가 올린 성적표에서 졸업논문을 이수했는지 알려줘."
+        self.assertTrue(other_record_request(private))
+        self.assertIn("다른 학생",service_answer(private,self.k))
