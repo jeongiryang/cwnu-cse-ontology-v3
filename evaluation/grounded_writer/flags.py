@@ -35,7 +35,7 @@ def flags(row, reference):
             notes.append("개인 이수 여부와 편성표 분류 구별")
     if re.search("잔여학점|졸업잔여",a) and re.search("총(?:이수)?학점.{0,28}(?:뺀|빼면|차감)|총학점.{0,15}(?:차이|나머지).{0,13}(?:뜻|의미)|부족분을의미",a):
         notes.append("졸업 잔여 항목과 총학점 부족의 정의 확인")
-    if re.search(r"^(?:네|예)[,.，\s]",text) and re.search("신청(?:이)?불가|대상이아닙|포함되지않|해당하지않|대체할수없|이수할수없",a):
+    if re.search(r"^(?:네|예)[,.，\s]",text) and re.search("신청(?:이)?불가|대상이아닙|포함되지않|해당하지않|대체할수없|이수할수없|대체.{0,14}(?:사용할수없|불가)",a):
         notes.append("긍정·부정 결론의 일관성 확인")
     if re.search(r"^(?:아니요|아닙니다)[,.，\s]",text) and re.search("가능합니다|해당합니다|허용됩니다",a):
         notes.append("부정·긍정 결론의 일관성 확인")
@@ -48,6 +48,39 @@ def flags(row, reference):
     if re.search("의무|요건|규정",q) and re.search(r"^.{0,45}(?:남아있|모두유지|계속충족해야|졸업이막힙)",a):
         if re.search("이수.{0,4}해제|의무.{0,4}해제",a):
             notes.append("의무 유지와 해제 결론 확인")
+    if re.search("몇학끼|몇학기|편성학기",q) and "학년" in a and "학기" not in a:
+        notes.append("편성 학기 질문에 학년으로 답했는지 확인")
+    if "학년" not in q and re.search("같은정규학기|정규학기를전부|겹치는학기|공통편성",q) and re.search(r"\d학년",a):
+        notes.append("공통 편성학기에 근거 없는 수강 학년을 덧붙였는지 확인")
+    if re.search("과목|학기|학점",q) and re.search("권의책|권의교재",a):
+        notes.append("강의명과 책의 제목을 혼동했는지 확인")
+    if re.search("동일한목록|같은목록|동일한과목목록",a) and re.search("목록(?:이다르|이다릅|이다른|은다릅)",a):
+        notes.append("같은 목록과 다른 목록이라는 진술 확인")
+    return notes
+
+
+def ledger_flags(row, recorded):
+    if not row.get("fixture") or not recorded.get("match"):
+        return []
+    rules = (recorded.get("packet") or {}).get("제출한 파일의 판정", {}).get("요건", [])
+    question = re.sub(r"\s+", "", row["question"])
+    answer = row["answer"]
+    notes = []
+    if ("0학점" in question and re.search("빠진|미이수|보완할", question)
+            and re.search("없습니다|없으며", answer) and any(rule.get("미이수항목") for rule in rules)):
+        notes.append("0학점 미이수 과목이 없다는 답과 파일의 미이수 목록 대조")
+    if "인정총학점과" in question:
+        expected = {"교양 인정학점"} if "교양인정총학점과" in question else {"졸업 인정 총학점"}
+        if "공식졸업잔여" in question:
+            expected.add("졸업 잔여학점")
+        if "전공합계학점" in question:
+            expected.add("전공 합계")
+        for rule in rules:
+            value = rule.get("인정학점")
+            if rule.get("요건") in expected and isinstance(value, (int, float)):
+                pattern = r"(?<![\d.])" + re.escape(format(value, "g")) + r"(?:\.0)?(?![\d.])"
+                if not re.search(pattern, answer):
+                    notes.append(f"{rule['요건']}의 인정학점 {value}와 답변 대조")
     return notes
 
 

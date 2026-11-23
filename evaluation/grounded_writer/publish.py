@@ -9,7 +9,7 @@ from shutil import copyfile
 from curriculum.writer_evidence import calculated_value, contains_lookup_value, lookup_value, selected_value
 
 from evaluation.history_replay.inventory import signature
-from .metrics import summarize,verify_sheets
+from .metrics import distribution,summarize,verify_sheets
 from .review import ROOT,read_jsonl,references,digest
 
 
@@ -38,7 +38,11 @@ def publish(args):
     for title, group in [("630",benchmark),("교수·조교",[v for v in benchmark if v["group"] in ("교수","조교")])]:
         keys=[signature(v["question"],v.get("fixture"),"") for v in group]
         if not set(keys)<=set(marked):raise ValueError("Legacy benchmark mapping")
-        metrics[title]=dict(total=len(keys),full=sum(marked[k]["grade"]=="P" for k in keys))
+        distinct = set(keys)
+        subset = [r for r in rows if r["key"] in distinct]
+        metrics[title] = {"total": len(keys), "full": sum(marked[k]["grade"] == "P" for k in keys),
+                          "unique_conditions": len(distinct),
+                          "timing": {f: distribution(subset, f) for f in ("first_s","done_s")}}
     out=args.destination;out.mkdir(parents=True,exist_ok=True)
     for name in ("responses.jsonl","workbooks.jsonl"):copyfile(args.run/name,out/name)
     copyfile(args.judgments,out/"judgments.json")
@@ -52,9 +56,17 @@ def publish(args):
     all_ev=args.run/"all-evidence.jsonl"
     evidence=all_ev if all_ev.is_file() else args.run/"evidence.jsonl"
     if evidence.is_file():
-        source = {e["key"]: e for e in read_jsonl(evidence)}
+        traces = read_jsonl(evidence)
+        source = {e["key"]: e for e in traces}
+        if len(source) != len(traces) or (evidence == all_ev and set(source) != set(marked)):
+            raise ValueError("Reconstructed evidence covers different input conditions")
+        metrics["evidence_verification"] = {
+            "replayed": len(source), "matched": sum(bool(e.get("match")) for e in traces),
+            "methods": dict(Counter(e.get("verification", "unavailable") for e in traces)),
+        }
         misses = []
         guard_counts = Counter()
+        guard_prefix = {"10자 이하": [], "11~25자": [], "26자 이상": []}
         retry_reasons = Counter()
         for row in rows:
             key = row["key"]
@@ -78,16 +90,29 @@ def publish(args):
                 if mode != writer["lookup_kind"] or not contains_lookup_value(value, row["answer"], finished=True):
                     raise ValueError(f"Lookup writer and submitted value differ for {row['id']}")
                 guard_counts[mode] += 1
+                answer = row["answer"]
+                minimum = next(end for end in range(1, len(answer) + 1)
+                               if contains_lookup_value(value, answer[:end], finished=(end == len(answer))))
+                bucket = "10자 이하" if minimum <= 10 else "11~25자" if minimum <= 25 else "26자 이상"
+                guard_prefix[bucket].append(row)
                 recorded = {**recorded, "lookup_writer_data": data, "verified_lookup_value": value}
             if marked[key]["grade"] != "P":
                 if row.get("done") and recorded is None:
                     raise ValueError(f"Missing evidence for {row['id']}")
                 misses.append(recorded or {"key": key, "id": row["id"], "match": False, "error": row.get("error")})
         metrics["lookup_verification"] = {"checked": sum(guard_counts.values()), "kinds": dict(guard_counts),
-                                          "fallbacks": dict(retry_reasons)}
+                                          "fallbacks": dict(retry_reasons),
+                                          "wire_by_minimum_verifiable_prefix_chars": {
+                                              label: {f: distribution(items, f) for f in ("first_s", "done_s")}
+                                              for label, items in guard_prefix.items() if items}}
         (out/"failure-evidence.json.gz").write_bytes(gzip.compress(encoded(misses),mtime=0))
     (out/"metrics.json").write_bytes(encoded(metrics)+b"\n")
-    (out/"run-info.json").write_bytes(encoded({"purpose":"동일 기존 질문·첨부·대화 조건에서 LLM 스트리밍 비교","build":rows[0]["build"],"use_in_scores":True})+b"\n")
+    info = {"purpose": "동일 기존 질문·첨부·대화 조건에서 LLM 스트리밍 비교", "build": rows[0]["build"], "use_in_scores": True}
+    capture = args.run / "capture.json"
+    if capture.exists():
+        clock = json.loads(capture.read_bytes())
+        info.update(run_completed_utc=clock["run_completed_utc"], completion_source=clock["completion_source"])
+    (out/"run-info.json").write_bytes(encoded(info)+b"\n")
     details=["# 문항별 불일치","","각 항목은 동일한 파일과 이전 발화로 얻은 첫 답변이다. S는 부분정답, F는 오답, E는 응답 오류다.",""]
     slow=["# 첫 글자 또는 완료 시간이 95백분위 이상인 문항","","같은 질문과 파일을 제출한 단일 사용자의 HTTP 시간이다. 첫 글자까지의 단계와 답변 완료까지의 단계를 서버 계측값으로 비교했다.","",
           "| 문항 | 질문 | 해당 지표 | 첫 글자(초) | 완료(초) | 첫 글자까지 가장 긴 단계 | 완료까지 가장 긴 단계 |",

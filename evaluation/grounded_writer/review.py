@@ -69,16 +69,32 @@ async def classify(http, row, ref, args):
               "response_format":{"type":"json_schema","json_schema":{"name":"score","schema":SCHEMA}},
               "chat_template_kwargs":{"enable_thinking":False}}
     last=None
+    budget = 160
     for attempt in range(3):
+        length_limited = False
         try:
             rsp=await http.post(path,json=body);rsp.raise_for_status();d=rsp.json()
-            answer=d["message"]["content"] if args.protocol=="ollama" else d["choices"][0]["message"]["content"]
+            if args.protocol == "ollama":
+                answer = d["message"]["content"]
+                length_limited = d.get("done_reason") == "length"
+            else:
+                choice = d["choices"][0]
+                answer = choice["message"]["content"]
+                length_limited = choice.get("finish_reason") == "length"
             value=json.loads(answer)
             if value.get("grade") not in ("P","S","F") or not isinstance(value.get("reason"),str):raise ValueError("invalid judgment")
             if value["grade"]!="P" and not value["reason"].strip():raise ValueError("missing basis for downgrade")
+            if budget != 160:
+                value["completion_budget_after_truncation"] = budget
             return value
         except (httpx.HTTPError,ValueError,KeyError,IndexError) as exc:
             last=exc
+            if length_limited and isinstance(exc, json.JSONDecodeError):
+                budget *= 2
+                if args.protocol == "ollama":
+                    body["options"]["num_predict"] = budget
+                else:
+                    body["max_tokens"] = budget
             await asyncio.sleep(1+attempt)
     raise RuntimeError(f"judging failed for {row['id']}: {last}")
 

@@ -31,6 +31,11 @@ def compare(first, last, output):
         for bucket in ("전체", ref[k]["previous_group"], "기존 공개 경로 " + "/".join(ref[k]["after"]["routes"]),
                        "최종 작성 모델 " + ((later.get("writer") or {}).get("model") or "전송 실패")):
             buckets[bucket].append((earlier,later,hit,end))
+        writer = later.get("writer") or {}
+        if writer.get("guard"):
+            buckets["4B 검증 종류 " + writer["lookup_kind"]].append((earlier,later,hit,end))
+        if writer.get("lookup_retry"):
+            buckets["4B 확인 후 27B 전환"].append((earlier,later,hit,end))
         if later["fixture"]:
             buckets["성적표 첨부"].append((earlier,later,hit,end))
         if later["primer"]:

@@ -15,12 +15,31 @@ def check(row, ref, books):
     question=row["question"]
     statement=re.sub(r"\s+|\*\*|(?<!\d)[.!]|[.!](?!\d)","",row["answer"])
     hours=re.fullmatch(r"(\d+)시수[.]?",rubric)
-    numeric=re.fullmatch(r"(\d+)(?:시간|시수)?(?:입니다|이에요)?",statement)
-    if hours and numeric and re.search("시간|시수",question) and re.search("차이|더 (?:긴|드|걸)",question):
+    numeric=re.fullmatch(r"(?:주당|남은(?:실기|이론|수업)?(?:시간|시수)(?:은|는)?)?(\d+)(?:시간|시수)?(?:입니다|이에요|(?:이)?더(?:깁니다|듭니다|걸립니다))?",statement)
+    if hours and numeric and re.search("시간|시수",question) and re.search("차이|더 (?:긴|드|걸)|남은 시간",question):
         expected,actual=int(hours[1]),int(numeric[1])
         grade="P" if expected==actual else "F"
         reason=f"차이만 묻는 질문의 기준은 {expected}시수이고 실제 답은 {actual}이다."
         return grade,reason
+    label = r"(단일전공|부전공|복수전공|연계전공|융합전공)"
+    limits = re.fullmatch(label + r"\s*→\s*(\d+)학점\s*/\s*" + label + r"\s*→\s*(\d+)학점[.]?", rubric)
+    if limits and all(name in question for name in (limits[1], limits[3])):
+        suffix = r"(?:이|이더|더|이추가로|추가로)?(?:부족|필요)?(?:합니다|입니다)?"
+        item = label + r"(?:기준(?:남는전공학점)?|은|는)?(?:은|는)?(\d+)학점" + suffix
+        pair = re.fullmatch(item + r",?" + item, statement)
+        if pair and pair.groups() == limits.groups():
+            return "P", f"학생이 비교한 두 전공유형과 각각의 부족분이 원래 기준인 {rubric}와 일치한다."
+        both = re.fullmatch(label + r"(?:과|와)" + label + r"모두(?:전공총량까지)?(?:추가이수할학점이)?(\d+)학점(?:입니다|이더필요합니다)?", statement)
+        if (both and limits[2] == limits[4] == both[3]
+                and {limits[1], limits[3]} == {both[1], both[2]}):
+            return "P", f"두 이수유형을 모두 명시했고 각 부족분은 원자료의 {both[3]}학점이다."
+    common = re.fullmatch(r"공통 편성 (1학기|2학기|1학기, 2학기)[.]?", rubric)
+    if common and "함께 들을 수 있는 정규학기" in question:
+        offered = re.fullmatch(r"(?:(?:두과목|두수업)을함께들을수있는정규학기는)?(1,2|1·2|1학기,2|1|2)학기(?:입니다|에함께수강할수있습니다)", statement)
+        if offered:
+            observed = re.findall(r"[12]", offered[1])
+            if observed == re.findall(r"[12]", common[1]):
+                return "P", f"두 과목의 공통 편성학기로 답한 학기 목록이 원자료의 {common[1]}와 일치한다."
     change=re.fullmatch(r"(\d+)에서\s*(\d+)학점[.]\s*(\d+)학점\s*(증가|감소)[.]?",rubric)
     stated=re.fullmatch(r"(?:(?:네|아니요),?)?(?:학점이)?(늘어납니다|늘어요|증가합니다|줄어듭니다|줄어요|감소합니다)(?:차이는)?([-−+]?\d+)학점(?:입니다|이에요)?",statement)
     if change and stated and "늘어요 줄어요" in question and "차이" in question:

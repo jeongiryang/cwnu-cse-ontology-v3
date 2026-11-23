@@ -66,4 +66,9 @@ def summarize(base, candidate, judgments):
             "baseline":{f:distribution(base,f) for f in ("first_s","done_s")},
             "candidate":{f:distribution(candidate,f) for f in ("first_s","done_s")},
             "generated":sum(r.get("writer",{}).get("chunks",0)>0 for r in candidate if r.get("writer")),
-            "fixtures":sum(bool(r["fixture"]) for r in candidate),"primers":sum(bool(r["primer"]) for r in candidate)}
+            "fixtures":sum(bool(r["fixture"]) for r in candidate),"primers":sum(bool(r["primer"]) for r in candidate),
+            "expired_fixture_refreshes":sum(bool(r.get("refreshed_expired_file")) for r in candidate),
+            "primer_anchor_matches_baseline":sum(
+                old["prior"].get("followup_anchor") == r["prior"].get("followup_anchor")
+                for old, r in zip(base, candidate) if r["primer"]),
+            }

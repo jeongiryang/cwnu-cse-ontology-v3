@@ -259,7 +259,7 @@ def _build():
 
 
 def find(query,limit,model=None):
-    from .qa_reviews import decision
+    from .qa_reviews import decision, document
     def matching():
         for f in (HISTORY/'runs').rglob('*.jsonl.gz'):
             for r in archived(f):
@@ -267,7 +267,10 @@ def find(query,limit,model=None):
                     yield r
     def chronology(r):
         try:
-            t=datetime.fromisoformat(str(r['utc']).replace('Z','+00:00'))
+            stamp = r.get("utc")
+            if not stamp:
+                stamp = document((ROOT / r["source"]).with_name("run-info.json")).get("run_completed_utc")
+            t=datetime.fromisoformat(str(stamp).replace('Z','+00:00'))
             return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp(),r['line']
         except (KeyError,ValueError):
             return -1,r['line']

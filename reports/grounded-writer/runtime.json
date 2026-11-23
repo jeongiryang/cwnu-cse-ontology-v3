@@ -1,0 +1,85 @@
+{
+  "public": {
+    "build": "f59edeaae3efee0d73df6e534d7b1731275fb512",
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M"
+    },
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    },
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "interview_graph": null
+  },
+  "first": {
+    "build": "46e96ae0bd8cb64e2054172761aff5e79f42e33b",
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M"
+    },
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    },
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "interview_graph": null
+  },
+  "optimized": {
+    "build": "e40d3adf2edf927c0366cd1ffe7c15d4f518a920",
+    "source_pages": 19,
+    "courses": 325,
+    "models": {
+      "intent": "qwen3.8:27b-q4_K_M",
+      "cypher": "qwen3.8:27b-q4_K_M",
+      "answer": "qwen3.8:27b-q4_K_M",
+      "lookup_answer": "Qwen/Qwen3.5-4B"
+    },
+    "distilled_planner": {
+      "configured": true,
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter": "3cc2b9f480bec7a5924c9be01d352d411e8716b616f14d39cd87e8e4b359ddb2"
+    },
+    "query_topics": [
+      "degree-credit-targets",
+      "department-courses",
+      "english-exemption-scales",
+      "program-course-obligations",
+      "restricted-enrollment",
+      "roadmap-calendar"
+    ],
+    "interview_graph": {
+      "edition": "69b0b116d128eb045368ab94a8ee36a3742f0dff545d696c9144eeaacc5ac4d3",
+      "policies": 18
+    }
+  },
+  "gpu_inventory": [
+    "0, NVIDIA RTX A6000, 49140 MiB",
+    "1, NVIDIA RTX A6000, 49140 MiB",
+    "2, NVIDIA RTX A6000, 49140 MiB",
+    "3, NVIDIA RTX A6000, 49140 MiB"
+  ],
+  "observed_utc": "2026-11-23T09:53:05.809585+00:00"
+}
