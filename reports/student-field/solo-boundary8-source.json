@@ -1,0 +1,11 @@
+{
+  "pdf": "8ee5ee9d45fde0b00f8c42dc5aa513a46ec6a28bed4db50af25a049ae2dac004",
+  "bank": "solo-boundary8",
+  "checks": {
+    "course_code": 4,
+    "course_name": 4,
+    "credits": 4
+  },
+  "total": 12,
+  "differences": []
+}

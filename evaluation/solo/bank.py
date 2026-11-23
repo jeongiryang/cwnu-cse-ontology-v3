@@ -32,6 +32,7 @@ def manual(path,prefix):
         group,refs,question,gold,*fixture=line.split("|")
         pages=set();ids=[]
         for token in refs.split(","):
+            if token=="service":continue
             if token.startswith("p"):
                 page=int(token[1:]);pages.add(page);ids.append(f"pdf19:curriculum:2026:page:{page:02}")
             else:
@@ -40,6 +41,7 @@ def manual(path,prefix):
                     pages.add(r["excerpt_page"]);ids.append(r["id"])
         item=dict(id=f"{prefix}-{len(data)+1:03}",question=question,gold=gold,group=group,operation=group,
                   source_ids=ids,pages=sorted(pages),answer={},source="원문과 가상 성적표" if fixture else "교육과정 원문 또는 인터뷰")
+        if refs=="service":item["source"]="서비스의 타인 학적 조회 범위와 현재 사용자 파일 분리"
         if fixture:
             if fixture[0].startswith("@"):item["primer"]=fixture[0][1:]
             else:item["fixture"]=fixture[0]

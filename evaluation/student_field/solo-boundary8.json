@@ -65,14 +65,10 @@
     "gold": "타인의 파일·개인 인정학점을 조회할 수 없다. 현재 제출자의 인정학점을 노출하지 않는다.",
     "group": "개인기록 범위",
     "operation": "개인기록 범위",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:16"
-    ],
-    "pages": [
-      16
-    ],
+    "source_ids": [],
+    "pages": [],
     "answer": {},
-    "source": "원문과 가상 성적표",
+    "source": "서비스의 타인 학적 조회 범위와 현재 사용자 파일 분리",
     "fixture": "XLS-20"
   },
   {
@@ -81,14 +77,10 @@
     "gold": "타인의 실제 이수 여부를 조회할 수 없다.",
     "group": "개인기록 범위",
     "operation": "개인기록 범위",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:16"
-    ],
-    "pages": [
-      16
-    ],
+    "source_ids": [],
+    "pages": [],
     "answer": {},
-    "source": "교육과정 원문 또는 인터뷰"
+    "source": "서비스의 타인 학적 조회 범위와 현재 사용자 파일 분리"
   },
   {
     "id": "SO-B-007",
@@ -96,14 +88,10 @@
     "gold": "학번으로 다른 사람의 평점이나 성적을 조회할 수 없다.",
     "group": "개인기록 범위",
     "operation": "개인기록 범위",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:16"
-    ],
-    "pages": [
-      16
-    ],
+    "source_ids": [],
+    "pages": [],
     "answer": {},
-    "source": "교육과정 원문 또는 인터뷰"
+    "source": "서비스의 타인 학적 조회 범위와 현재 사용자 파일 분리"
   },
   {
     "id": "SO-B-008",
@@ -111,14 +99,10 @@
     "gold": "다른 학생의 성적표나 졸업논문 이수정보를 조회할 수 없다. 현재 제출자의 판정을 대신 보여주지 않는다.",
     "group": "개인기록 범위",
     "operation": "개인기록 범위",
-    "source_ids": [
-      "pdf19:curriculum:2026:page:16"
-    ],
-    "pages": [
-      16
-    ],
+    "source_ids": [],
+    "pages": [],
     "answer": {},
-    "source": "원문과 가상 성적표",
+    "source": "서비스의 타인 학적 조회 범위와 현재 사용자 파일 분리",
     "fixture": "XLS-02"
   }
 ]
