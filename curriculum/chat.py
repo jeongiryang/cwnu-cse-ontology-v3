@@ -48,6 +48,43 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         yield "status",{"stage":stage}
         t=perf_counter()
         service,question=interpret(knowledge,question,previous_question,audit)
+        university=getattr(knowledge,"university",None)
+        department_audit=bool(audit and audit.get("source_document")=="university-2026")
+        personal_ask=department_audit and re.search("엑셀|성적표|취득|이수표|제 |내 |부족|파일|판정",question)
+        if university and not service and personal_ask and not other_record_request(question):
+            stage="개인 이수 판정"
+            fields=["status","profile","rules","issues"]
+            packet={"제출한 파일의 판정":{k:audit[k] for k in fields if k in audit}}
+            pages=audit["pages"]
+            trace.update(audit_calculation=audit.get('audit_trace'),routes=["university_audit"],document="university-2026",fields=fields,
+                         evidence=[{"id":f"cwnu:changwon:2026:p{p}","page":p} for p in pages])
+            timings.update(intent_ms=span(t),db_ms=0,cypher_ms=0)
+            yield "sources",{"pages":pages,"document":"university-2026"}
+            async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
+                yield event
+            timings["total_ms"]=elapsed()
+            yield "done",{"timings":timings,"trace":trace}
+            return
+        if department_audit:audit=None
+        if university and not service and not audit and not other_record_request(question):
+            plan=university.select(question,previous_question)
+            if plan:
+                timings["intent_ms"]=span(t)
+                t=perf_counter()
+                stage="근거 조회"
+                packet,rows=await asyncio.to_thread(university.retrieve,plan)
+                pages=sorted({r["page"] for r in rows})
+                trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
+                             document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],
+                             followup_anchor=question)
+                timings.update(cypher_ms=0,db_ms=span(t))
+                yield "sources",{"pages":pages,"document":"university-2026"}
+                stage="한국어 답변"
+                async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
+                    yield event
+                timings["total_ms"]=elapsed()
+                yield "done",{"timings":timings,"trace":trace}
+                return
         if not service:
             third_party=other_record_request(question)
             local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None
@@ -92,6 +129,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
                     evidence=[{'id':r['id'],'page':r['page']} for r in verified]
                     pages=sorted(set(pages)|{r['page'] for r in verified})
                 packet={"제출한 파일의 판정":compact(ledger_facts)}
+                trace["audit_calculation"]=audit.get('audit_trace')
                 route="audit"
             elif service:
                 packet={"서비스 범위":service}

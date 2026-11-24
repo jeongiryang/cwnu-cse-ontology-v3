@@ -15,7 +15,7 @@ with httpx.Client(base_url=base, timeout=25, trust_env=False,
             health = client.get("/api/health")
             health.raise_for_status()
             info = health.json()
-            if (info["build"] == revision and info["source_pages"] == 19 and info["courses"] > 300
+            if (info["build"] == revision and info["source_pages"] == 615 and info.get('excerpt_pages') == 19 and info["courses"] > 300
                 and set(info["models"].values()) == {"qwen3.8:27b-q4_K_M"}):
                 break
         except (httpx.HTTPError, ValueError):

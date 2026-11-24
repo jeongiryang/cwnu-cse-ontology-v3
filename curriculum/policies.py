@@ -14,6 +14,10 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
+    if re.search("균형교양|균교",q) and "자유선택" in q and "영역" in q:
+        areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
+        return cited(knowledge,["balanced","graduation_residual"],areas,{"자유선택학점으로미이수영역대체가능":False,
+                     "영역충족조건":"해당 영역에 편성된 과목 이수"},["area","method"])
     if re.search("균형교양|균교",q) and re.search('각각|각영역|영역마다|영역별|네영역|4개영역',q):
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         if areas:

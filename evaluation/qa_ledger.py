@@ -1,0 +1,121 @@
+"""Rebuild or append the privately held evaluation ledger from immutable captured runs."""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+
+ROOT=Path(__file__).resolve().parents[1]
+ARCHIVE=ROOT/"reports"/"qa-history"
+
+
+def packed(value):
+    return json.dumps(value,ensure_ascii=False,separators=(",",":")) if value is not None else None
+
+
+def rows(path):
+    with (gzip.open(path,"rt",encoding="utf8") if path.suffix==".gz" else path.open(encoding="utf8")) as f:
+        for line in f:
+            if line.strip():yield json.loads(line)
+
+
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS attempts(
+    run TEXT NOT NULL, position INTEGER NOT NULL, case_id TEXT, condition_key TEXT,
+    system TEXT, build TEXT, utc TEXT, question TEXT NOT NULL, answer TEXT, answer_sha256 TEXT,
+    reference TEXT, outcome TEXT, first_ms REAL, complete_ms REAL, fixture TEXT, primer TEXT,
+    stages_json TEXT, trace_json TEXT, trace_status TEXT NOT NULL, pages_json TEXT, model_json TEXT,
+    original_json TEXT NOT NULL, PRIMARY KEY(run,position));
+CREATE INDEX IF NOT EXISTS condition_lookup ON attempts(condition_key,case_id);
+CREATE INDEX IF NOT EXISTS question_lookup ON attempts(question);
+CREATE TABLE IF NOT EXISTS queries(run TEXT, position INTEGER, ordinal INTEGER, cypher TEXT NOT NULL,
+    parameters_json TEXT, status TEXT, PRIMARY KEY(run,position,ordinal),
+    FOREIGN KEY(run,position) REFERENCES attempts(run,position));
+CREATE TABLE IF NOT EXISTS reviews(run TEXT,position INTEGER,reader TEXT,grade TEXT,reason TEXT,
+    answer_sha256 TEXT NOT NULL,PRIMARY KEY(run,position,reader),
+    FOREIGN KEY(run,position) REFERENCES attempts(run,position));
+CREATE TABLE IF NOT EXISTS workbooks(run TEXT,id TEXT,digest TEXT,form_json TEXT,expected TEXT,actual_json TEXT,differences_json TEXT,
+    PRIMARY KEY(run,id));
+"""
+
+
+def save(db,run,pos,item,legacy=False,raw=None):
+    raw=raw or {}
+    if legacy:
+        ans=item.get("answer");q=item.get("input","");key=item.get("attempt_key")
+        trace=raw.get("trace") if isinstance(raw,dict) else None
+        time=item.get("first_ms"),item.get("complete_ms")
+        args=(item.get("system"),item.get("product"),item.get("utc"),item.get("expected"),item.get("outcome"))
+    else:
+        ans=item.get("answer");q=item["question"];key=item["key"];trace=item.get("trace")
+        time=tuple(None if item.get(k) is None else round(item[k]*1000,3) for k in ("first_s","done_s"))
+        args=("우리",item.get("build"),item.get("recorded_utc"),item.get("expected"),"done" if item.get("done") else "error")
+    sys,build,utc,ref,outcome=args
+    digest=hashlib.sha256(ans.encode()).hexdigest() if isinstance(ans,str) and ans else None
+    executed=trace.get("executed_cypher") if isinstance(trace,dict) else None
+    status=("실행 조회 기록" if executed else "요청 중 DB 조회 없음") if executed is not None else "과거 실행 조회 미기록"
+    values=(run,pos,item.get("id"),key,sys,build,utc,q,ans,digest,ref,outcome,*time,item.get("fixture"),item.get("primer"),
+            packed(item.get("timings") or raw.get("timings")),packed(trace),status,packed(item.get("source_pages",item.get("pages"))),
+            packed(item.get("models") or item.get("writer")),packed(item))
+    values=tuple(packed(v) if isinstance(v,(dict,list)) else v for v in values)
+    old=db.execute("SELECT original_json FROM attempts WHERE run=? AND position=?",(run,pos)).fetchone()
+    if old:
+        if old[0]!=values[-1]:raise ValueError(f"Immutable run changed at {run} row {pos}")
+        return
+    db.execute("INSERT INTO attempts VALUES("+",".join("?" for _ in values)+")",values)
+    for i,query in enumerate(executed or []):
+        db.execute("INSERT INTO queries VALUES(?,?,?,?,?,?)",(run,pos,i,query["cypher"],packed(query.get("parameters")),query.get("error_type","executed")))
+
+
+def history(db):
+    for f in json.loads((ARCHIVE/"index.json").read_bytes())["runs"]:
+        archive=ARCHIVE/f["archive"]
+        original=ROOT/f["raw"];raw={}
+        if original.suffix==".jsonl" and original.is_file():
+            for i,v in enumerate(rows(original),1):raw[i]=v
+        for pos,item in enumerate(rows(archive),1):
+            v=raw.get(item.get("line"),{})
+            # Nested runs can share a physical line. Join traces only when the actual answer agrees.
+            if not isinstance(v,dict) or not isinstance(item.get("answer"),str) or v.get("answer")!=item["answer"]:v={}
+            save(db,f["raw"],pos,item,True,v)
+
+
+def current(db,path,run):
+    source=next((p for p in (path/"responses.jsonl",path/"responses.jsonl.gz") if p.exists()),None)
+    if not source:raise FileNotFoundError(path)
+    for pos,item in enumerate(rows(source),1):
+        save(db,run,pos,item)
+        if item.get("prior"):
+            prior={**item["prior"],"id":item["id"],"key":item["key"],"question":item["primer"],"fixture":item["fixture"],"build":item["build"]}
+            save(db,run+"/primer",pos,prior)
+    for candidate in (path/"workbooks.jsonl",path/"workbooks.jsonl.gz"):
+        if candidate.exists():
+            for item in rows(candidate):
+                recorded=(run,item["id"],item["sha256"],packed(item["form"]),item["expected"],packed(item["actual"]),packed(item["differences"]))
+                db.execute("INSERT OR IGNORE INTO workbooks VALUES(?,?,?,?,?,?,?)",recorded)
+            break
+    judgments=path/"judgments.json"
+    if judgments.is_file():
+        for key,grade in json.loads(judgments.read_bytes()).items():
+            match=db.execute("SELECT position,answer_sha256 FROM attempts WHERE run=? AND condition_key=?",(run,key)).fetchone()
+            if not match or match[1]!=grade["answer_sha256"]:raise ValueError("Judgment / answer hash mismatch")
+            db.execute("INSERT OR REPLACE INTO reviews VALUES(?,?,?,?,?,?)",(run,match[0],"final",grade["grade"],grade.get("reason",""),grade["answer_sha256"]))
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("database",type=Path);p.add_argument("--history",action="store_true")
+    p.add_argument("--run",nargs=2,action="append",metavar=("NAME","PATH"))
+    args=p.parse_args();args.database.parent.mkdir(parents=True,exist_ok=True)
+    with sqlite3.connect(args.database) as db:
+        db.execute("PRAGMA foreign_keys=ON");db.executescript(SCHEMA)
+        if args.history:history(db)
+        for name,path in args.run or []:current(db,Path(path),name)
+        print(dict(zip(("attempts","answers","queries","reviews","workbooks"),[db.execute(q).fetchone()[0] for q in (
+            "SELECT count(*) FROM attempts","SELECT count(*) FROM attempts WHERE answer_sha256 IS NOT NULL","SELECT count(*) FROM queries",
+            "SELECT count(*) FROM reviews","SELECT count(*) FROM workbooks")])))
+        if db.execute("PRAGMA quick_check").fetchone()[0]!="ok":raise RuntimeError("Evaluation ledger integrity check failed")
+
+
+if __name__=="__main__":main()

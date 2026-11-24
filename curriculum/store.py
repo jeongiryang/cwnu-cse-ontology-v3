@@ -10,7 +10,7 @@ import re
 
 from neo4j import GraphDatabase
 
-from .extract import PDF_SHA256, validate_literal_bundle
+from .extract import ORIGINAL_SHA256, PDF_SHA256, validate_literal_bundle
 
 IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,8 +108,8 @@ def _import(tx, bundle):
 def load_graph(session, bundle):
     validate_literal_bundle(bundle)
     # Refuse unrelated databases before making any schema changes.
-    foreign = session.run("""MATCH (n) WHERE NOT n:CurriculumImport AND NOT n:CurriculumLiteral
-        AND NOT ((n:CurriculumQueryTerm OR n:CurriculumInterviewPolicy OR n:CurriculumInterviewReference) AND n.project=$p) RETURN 1 LIMIT 1""",p=MARKER).peek()
+    foreign = session.run("""MATCH (n) WHERE NOT n:CurriculumImport AND NOT n:CurriculumLiteral AND NOT (n:University2026 AND n.edition=$u)
+        AND NOT ((n:CurriculumQueryTerm OR n:CurriculumInterviewPolicy OR n:CurriculumInterviewReference) AND n.project=$p) RETURN 1 LIMIT 1""",p=MARKER,u=ORIGINAL_SHA256).peek()
     has_data = session.run("MATCH (n) RETURN n LIMIT 1").peek()
     matching = session.run("MATCH (s:CurriculumImport {project:$p,digest:$d}) RETURN s LIMIT 1",
                            p=MARKER, d=bundle["manifest"]["bundle_sha256"]).peek()
@@ -129,14 +129,16 @@ def verify_graph(session, bundle):
         marker = tx.run("MATCH (s:CurriculumImport) RETURN s.project AS project,s.pdf AS pdf,s.digest AS digest").single(strict=True)
         if (marker["project"], marker["pdf"], marker["digest"]) != (MARKER, PDF_SHA256, bundle["manifest"]["bundle_sha256"]):
             raise ValueError("Loaded snapshot identity mismatch")
-        for row in tx.run("""MATCH (n) WHERE NOT n:CurriculumImport AND NOT ((n:CurriculumQueryTerm OR n:CurriculumInterviewPolicy OR n:CurriculumInterviewReference) AND n.project=$p)
-                           RETURN n.id AS id, labels(n) AS labels, properties(n) AS props""",p=MARKER):
+        for row in tx.run("""MATCH (n) WHERE NOT n:CurriculumImport AND NOT (n:University2026 AND n.edition=$u) AND NOT ((n:CurriculumQueryTerm OR n:CurriculumInterviewPolicy OR n:CurriculumInterviewReference) AND n.project=$p)
+                           RETURN n.id AS id, labels(n) AS labels, properties(n) AS props""",p=MARKER,u=ORIGINAL_SHA256):
             if expected_nodes.pop(row["id"], None) != (set(row["labels"]), row["props"]):
                 raise ValueError(f"Node mismatch {row['id']}")
-        for row in tx.run("""MATCH (a)-[r]->(b) WHERE NOT (a:CurriculumQueryTerm AND a.project=$p AND b:CurriculumLiteral)
+        for row in tx.run("""MATCH (a)-[r]->(b) WHERE NOT (a:University2026 AND a.edition=$u AND b:University2026 AND b.edition=$u)
+                          AND NOT (a:SourcePage AND type(r)='EXCERPT_OF' AND b:UniversityPage AND b.edition=$u)
+                          AND NOT (a:CurriculumQueryTerm AND a.project=$p AND b:CurriculumLiteral)
                           AND NOT (a:CurriculumInterviewPolicy AND a.project=$p AND b:CurriculumInterviewReference
                                    AND b.project=$p AND type(r)='SUPPORTED_BY_INTERVIEW')
-                          RETURN r.id AS id, a.id AS a, type(r) AS t,b.id AS b, properties(r) AS props""",p=MARKER):
+                          RETURN r.id AS id, a.id AS a, type(r) AS t,b.id AS b, properties(r) AS props""",p=MARKER,u=ORIGINAL_SHA256):
             if expected_edges.pop(row["id"], None) != (row["a"], row["t"], row["b"], row["props"]):
                 raise ValueError(f"Relationship mismatch {row['id']}")
     if expected_nodes or expected_edges:

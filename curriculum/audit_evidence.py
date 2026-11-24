@@ -12,6 +12,10 @@ def audit_packet(knowledge, claims, ledger, question):
     if rows:
         facts["미이수필수과목상세"]=[{"과목":r["course_name"],"학수번호":r["course_code"],
                                    "편성학점":r["credits"],"이수구분":r["category"]} for r in rows]
+        zero=[r["course_name"] for r in rows if r.get("credits")==0]
+        if zero and re.search("0학점|영학점|상담",question):
+            facts["미이수영학점과목명"]=zero
+            facts["미이수영학점과목수"]=len(zero)
         failures=[e for e in ledger.get("excluded",[]) if norm(e.get("course","")) in missing]
         if failures:
             facts["해당과목의제외행"]=ledger_values(failures,ledger)

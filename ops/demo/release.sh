@@ -24,6 +24,10 @@ export V3_NEO4J_CONFIG="$base/private/neo4j.json"
 if ! "$venv/bin/python" -m curriculum verify; then
     "$venv/bin/python" -m curriculum load
 fi
+if ! "$venv/bin/python" -m curriculum.university_verify; then
+    "$venv/bin/python" -m curriculum.university_graph
+    "$venv/bin/python" -m curriculum.university_verify
+fi
 # Never switch the live socket to a candidate that fails on real application requests.
 DEMO_RELEASE="$stage" bash ops/demo/serve.sh --host 127.0.0.1 --port 19842 9>&- &
 candidate=$!

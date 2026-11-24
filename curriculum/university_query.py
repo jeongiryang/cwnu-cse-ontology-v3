@@ -1,0 +1,179 @@
+"""Resolve a student's department, course and rule against the published handbook graph."""
+from collections import Counter, defaultdict
+from math import log
+import re
+
+from .query_trace import run
+from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, norm
+
+COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
+               "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
+TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
+              "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
+              "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
+EXPLICIT_FIELDS={"code":r"학수번호|코드|과목번호","name":r"과목명|무슨과목|어떤과목|과목이름",
+                 "category":r"이수구분|전필|전선|필수인지|선택인지|필수야|필수과목",
+                 "english":r"영문|영어이름|영어명","credits":r"학점|몇점","year":r"학년",
+                 "term":r"학기|언제개설","area":r"영역"}
+TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
+        "다전공 및 모듈형 교육과정":r"모듈형|소단위전공|마이크로디그리|usg|복수전공신청|융합부전공",
+        "선택 이수 과정":r"평생교육사|사회복지사|문화예술교육사|군사학|국제처교과|취업전략센터|drive부트",
+        "졸업":r"졸업인증제|졸업자격인증|산학협력인증|외국어인증|졸업논문유형",
+        "교육과정 개요":r"대학인재상|학수번호부여|교육과정편성절차|개정계획|교과목구분코드",
+        "자율전공학부":r"자율전공학부|사림아너스|학부대학"}
+CODE_FIND=re.compile(r"(?<![a-z0-9])([a-z]{2,6})\s*[- ]?\s*(\d{3,5})(?![a-z0-9])",re.I)
+PAGE=re.compile(r"(?<!\d)(\d{1,3})\s*(?:쪽|페이지|p(?:age)?\b)",re.I)
+FETCH="""UNWIND $ids AS id MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {id:id})
+RETURN properties(u) AS r,p.physical AS page,p.printed AS printed"""
+PAGE_FETCH="""MATCH (d:UniversityDoc {id:$doc})-[:HAS_CHAPTER]->(:UniversityChapter)-[:HAS_PAGE]->(p:UniversityPage {physical:$page})
+RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image_text AS image_text"""
+LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
+RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
+u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text"""
+
+
+def grams(text):
+    words=re.findall(r"[가-힣]{2,}|[a-zA-Z]{2,}|\d+",text.lower())
+    return {g for w in words for g in ([w]+[w[i:i+2] for i in range(len(w)-1)])}
+
+
+class UniversityKnowledge:
+    def __init__(self,knowledge):
+        self.knowledge=knowledge
+        self.edition=ORIGINAL_SHA256
+        with knowledge.session() as session:
+            ready=session.run("MATCH (d:UniversityDoc {id:$id,sha256:$sha,ready:true}) RETURN d.id",id=DOC,sha=ORIGINAL_SHA256).peek()
+            if not ready:raise ValueError("Verified full curriculum graph required")
+            self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
+            self.units={r["id"]:r.data() for r in session.run(LOAD)}
+        self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
+        self.postings=defaultdict(list);self.scope_alias=[]
+        for s in self.scopes:
+            if s["kind"] in DEPARTMENTS or s["kind"]=="단과대학":
+                variants={s["title"],re.sub(r"\([^()]*\)","",s["title"]).strip()}
+                if " " in s["title"]:variants.add(s["title"].split()[-1].split("(")[0])
+                for v in variants:
+                    if len(norm(v))>=3:self.scope_alias.append((norm(v),s))
+        self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
+        self.name_start=defaultdict(list)
+        for k,r in self.units.items():
+            if r["kind"]=="교과목":
+                self.by_code[r["code"]].append(k);self.by_name[norm(r["name"])].append(k)
+            if r["department"]:self.by_dept[r["department"]].append(k)
+            if r["kind"]!="표머리":
+                for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
+        for name in self.by_name:
+            if len(name)>=3:self.name_start[name[:2]].append(name)
+        self.old_codes={c["course_code"] for c in knowledge.courses}
+        self.old_names={norm(c["course_name"]) for c in knowledge.courses}
+
+    def scopes_in(self,q):
+        matches=[];spans=[]
+        for v,s in self.scope_alias:
+            start=q.find(v)
+            if start<0 or any(a<=start and start+len(v)<=b for a,b in spans):continue
+            matches.append(s);spans.append((start,start+len(v)))
+        return matches
+
+    def select(self,question,previous=""):
+        q=norm(question)
+        page=PAGE.search(question)
+        if page and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
+            if "발췌" not in q:
+                page_no=int(page[1])+(8 if re.search("인쇄|책자",q) else 0)
+                return {"op":"page","page":page_no}
+        if page and int(page[1])<=19 and not re.search("전체편람|원본pdf|전체pdf|인쇄|책자",q):return None
+        codes=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(question)))
+        matches=set()
+        for i in range(len(q)-1):
+            for name in self.name_start.get(q[i:i+2],()):
+                if q.startswith(name,i):matches.add(name)
+        names=sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
+        scopes=[s for s in self.scopes_in(q) if not any(norm(s["title"]) in n and n!=norm(s["title"]) for n in names)]
+        if not scopes and previous and re.search(r"그학과|그전공|그과목|그럼|거기|그수업",q):
+            scopes=self.scopes_in(norm(previous))
+            if not names and not codes:
+                codes=[a.upper()+b for a,b in CODE_FIND.findall(previous)]
+        topics=[chapter for chapter,pat in TOPICS.items() if re.search(pat,q)]
+        if names and all(n in self.old_names for n in names) and (not scopes or re.search("관련학과|개설학과|교양교육원",q)):
+            if not any(c not in self.old_codes for c in codes):return None
+        if "교양" in q and re.search("상한|초과|최소|최저",q) and re.search("예술대|간호학과|야간학과",q) and not re.search("이수유형|전공필수|전공선택",q):
+            if not [s for s in scopes if s["title"] not in ("간호학과","예술대학","컴퓨터공학과")]:return None
+        if re.search("재수강|중복.{0,4}인정|두번",q) and not scopes and not codes:return None
+        if not scopes and not codes and not topics and not re.search("학수번호|코드|몇학점|영문|이수구분|개설|편성학기|과목명|과목이름",q):return None
+        if not scopes and not codes and set(names)<=set(("현장실습","캡스톤디자인")) and not topics:return None
+        new_dept=[s for s in scopes if s["title"]!="컴퓨터공학과"]
+        explicit=bool(re.search(r"전체편람|전체pdf|창원캠퍼스|대학전체|전체교육과정",q))
+        if not (new_dept or topics or explicit or any(c in self.by_code and c not in self.old_codes for c in codes)
+                or any(n not in self.old_names for n in names)):return None
+        # A comparison of caps in the existing common passage is already grounded in its own table.
+        if not topics and not explicit and not codes and not names and re.search("예술대|예대",q) and re.search("컴공|컴퓨터공학",q) and "교양" in q:return None
+        depts=[s["title"] for s in scopes if s["kind"] in DEPARTMENTS]
+        colleges=[s["title"] for s in scopes if s["kind"]=="단과대학"]
+        result={"op":"search","subjects":depts,"colleges":colleges,"chapters":topics}
+        candidates=[]
+        for c in codes:candidates.extend(self.by_code.get(c,[]))
+        for name in names:candidates.extend(self.by_name[name])
+        if candidates:
+            local=[k for k in dict.fromkeys(candidates) if not depts or self.units[k]["department"] in depts]
+            if depts and not local and any(c in self.by_code for c in codes):
+                return dict(result,op="unmatched_course",ids=list(dict.fromkeys(candidates))[:6])
+            if local:
+                canonical_rows=[k for k in local if self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")]
+                rows=canonical_rows or local
+                fields=[k for k,p in EXPLICIT_FIELDS.items() if re.search(p,q)]
+                if codes and "name" not in fields:fields.insert(0,"name")
+                return dict(result,op="courses",ids=rows[:48],fields=fields,credit_sum=bool(re.search('합계|합하면|합쳐|함께.{0,12}몇학점|모두.{0,8}몇학점',q)))
+        if depts and re.search("학점|졸업요건|전공요건|이수요건",q) and not re.search("과목수|편성표|교직|이수과목|인증|논문|선수",q):
+            tracks=[s for s in ("단일전공","부전공","복수전공","연계전공","융합전공") if s in q]
+            rows=[k for dep in depts for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조" and
+                  (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
+            if rows:return dict(result,op="tracks",ids=rows)
+        if not codes and depts and re.search("전공필수|전필",q) and re.search("목록|과목명|무슨과목|어떤|몇과목|몇개",q):
+            return dict(result,op="required")
+        score=Counter()
+        for token in grams(question):
+            pool=self.postings.get(token,())
+            weight=log(1+len(self.units)/(len(pool) or 1))
+            for k in pool:
+                r=self.units[k]
+                if depts and r["department"] not in depts and not (topics and r["chapter"] in topics):continue
+                if colleges and r["college"] not in colleges:continue
+                if topics and r["chapter"] not in topics:continue
+                score[k]+=weight
+        return dict(result,ids=[k for k,_ in score.most_common(9)])
+
+    def retrieve(self,plan):
+        op=plan["op"]
+        with self.knowledge.session() as s:
+            if op=="page":
+                p=run(s,PAGE_FETCH,doc=DOC,page=plan["page"]).single()
+                data=[{"id":p["id"],"page":p["page"],"본문":'\n'.join(filter(None,(p['text'],p['image_text']))),"인쇄쪽":p["printed"]}] if p else []
+                return {"편람원문":data,"요청PDF면":plan["page"]},data
+            if op=="required":
+                rows=[r["id"] for r in run(s,"""MATCH (s:UniversityScope)-[:COVERS]->(:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'교과목'})
+                    WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=plan["subjects"])]
+            else:rows=plan.get("ids",[])
+            result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
+        actual=[result[k] for k in rows if k in result]
+        fields=plan.get("fields") or list(COURSE_FIELDS.values())
+        selected=[]
+        for r in actual:
+            base={"학과":r["department"],"PDF면":r["page"]}
+            if op in ("courses","required","unmatched_course"):
+                base.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in {"name","code",*fields} and r.get(key) not in (None,"")})
+            elif op=="tracks":
+                base.update({"이수유형":r["track"],**{label:r[key] for label,key in TRACK_FIELDS.items() if key in r}})
+            else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
+            if base not in selected:selected.append(base)
+        packet={"2026창원캠퍼스편람":selected}
+        if op=="courses" and plan.get("credit_sum"):
+            course_values={}
+            for r in actual:
+                if r.get("credits") is not None:course_values.setdefault((r["code"],r["name"]),set()).add(r["credits"])
+            if len(course_values)>1 and all(len(v)==1 for v in course_values.values()):
+                packet["서로다른과목의학점합계"]=sum(next(iter(v)) for v in course_values.values())
+        if op=="required":packet["서로다른필수과목수"]=len({(r["code"],r["name"]) for r in actual})
+        if op=="unmatched_course":packet["신청학과에서일치한편성행수"]=0
+        if not selected:packet["관련원문조회결과"]="일치하는 근거 미확인"
+        return packet,actual

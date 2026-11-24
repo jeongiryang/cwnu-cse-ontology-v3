@@ -27,6 +27,9 @@ class Question(BaseModel):
 async def lifespan(app):
     driver,database=connection()
     app.state.knowledge=await asyncio.to_thread(Knowledge,driver,database)
+    if os.environ.get("V3_UNIVERSITY_GRAPH")=="1":
+        from .university_query import UniversityKnowledge
+        app.state.knowledge.university=await asyncio.to_thread(UniversityKnowledge,app.state.knowledge)
     app.state.models=ModelSlots(Models(), RC12_TAG)
     app.state.build=os.environ.get("V3_BUILD_ID","")
     app.state.audits=AuditResults(runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR"))
@@ -45,7 +48,7 @@ async def lifespan(app):
         driver.close()
 
 
-app=FastAPI(title="컴퓨터공학과 교육과정",lifespan=lifespan)
+app=FastAPI(title="국립창원대학교 교육과정",lifespan=lifespan)
 
 
 @app.get("/")
@@ -58,10 +61,23 @@ def source_file():
     return FileResponse(SOURCE,media_type="application/pdf")
 
 
+@app.get("/university-source.pdf")
+def university_source():
+    return FileResponse(ROOT/"sources"/"curriculum-2026-full.pdf",media_type="application/pdf")
+
+
+@app.get("/api/departments")
+def departments():
+    university=getattr(app.state.knowledge,"university",None)
+    if not university:return ["컴퓨터공학과"]
+    from .university_graph import DEPARTMENTS
+    return [s["title"] for s in university.scopes if s["kind"] in DEPARTMENTS]
+
+
 @app.get("/api/health")
 def health():
     models=app.state.models
-    return {"source_pages":19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
+    return {**({"university_pages":615,"excerpt_pages":19,"university_offering_rows":sum(len(v) for v in app.state.knowledge.university.by_code.values()),"university_edition":app.state.knowledge.university.edition} if hasattr(app.state.knowledge,'university') else {}),"source_pages":615 if hasattr(app.state.knowledge,'university') else 19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
             "build":app.state.build,"answer_mode":"grounded_llm_stream",
             "interview_graph":{"edition":app.state.knowledge.interview_edition,
                                "policies":len(app.state.knowledge.interview_policies)},"query_topics":sorted(app.state.knowledge.query_topics),
@@ -91,14 +107,26 @@ async def chat(item:Question):
 
 @app.post("/api/audit")
 async def transcript(response:Response,workbook:UploadFile=File(...),year:int=Form(...),track:str=Form(...),admission:str=Form(...),
-                     mode:str=Form(...),complete:bool=Form(True),english_exempt:bool=Form(False),international:bool=Form(False)):
+                     mode:str=Form(...),complete:bool=Form(True),english_exempt:bool=Form(False),international:bool=Form(False),department:str=Form('컴퓨터공학과')):
+    from .query_trace import queries
     response.headers["Cache-Control"] = "no-store"
     raw=await workbook.read(12*1024**2+1)
     await workbook.close()
+    audit_queries=[]
+    trace_token=queries.set(audit_queries)
     try:
-        result=await asyncio.to_thread(audit,app.state.knowledge,raw,year=year,track=track,admission=admission,
-                                       mode=mode,complete=complete,english_exempt=english_exempt,international=international)
+        args=dict(year=year,track=track,admission=admission,mode=mode,complete=complete,english_exempt=english_exempt,international=international)
+        if department=="컴퓨터공학과":
+            result=await asyncio.to_thread(audit,app.state.knowledge,raw,**args)
+        else:
+            if not hasattr(app.state.knowledge,"university"):raise ValueError("전체 편람 그래프가 필요합니다.")
+            from .university_audit import audit as audit_department
+            result=await asyncio.to_thread(audit_department,app.state.knowledge,raw,department,**args)
+        result['audit_trace']={'operation':'졸업요건 계산','department':department,'executed_cypher':audit_queries,
+                               'rules':[r['key'] for r in result.get('rules',[])],'source_pages':result.get('pages',[])}
         ticket=app.state.audits.put(result)
         return {**{k:v for k,v in result.items() if not k.startswith("_")},"audit_id":ticket}
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from exc
+    finally:
+        queries.reset(trace_token)
