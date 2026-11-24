@@ -18,7 +18,7 @@ def compare(assets,left,right):
     base=assets/"runs"
     for build in names:
         if not (base/build/"complete").exists():raise ValueError("Supplementary checks are still open")
-    for suite in ("breadth","primers","breadth-primers","scope"):
+    for suite in ("breadth","primers","breadth-primers","scope","room-limit"):
         dirs=[base/build/suite for build in names]
         rows=[records(p/"responses.jsonl") for p in dirs]
         specs=[read(p/"cases.json") for p in dirs]
@@ -38,7 +38,8 @@ def compare(assets,left,right):
                           "grades":counters,"completed_streams":sum(bool(r["done"]) for r in arm),**clocks}
             for case,a,b in zip(specs[j],rows[0],rows[1],strict=True):
                 r=(a,b)[j]
-                if any(a[field]!=b[field] or a[field]!=case[field] for field in ("key","id","question","primer","fixture")):
+                if (any(a[field]!=b[field] or a[field]!=case[field] for field in ("key","id","question","primer","fixture"))
+                        or a.get("prior_keys",[])!=b.get("prior_keys",[]) or a.get("prior_keys",[])!=case.get("prior_keys",[])):
                     raise ValueError("Different channel inputs")
                 m=grades[r["key"]]
                 if m["answer_sha256"]!=sha256((r.get("answer") or "").encode()).hexdigest():raise ValueError("Answer changed")
@@ -56,6 +57,7 @@ def compare(assets,left,right):
                     "근거 ID":r.get("evidence_ids",[])})
         info[suite]=group
     info["matched_6207"]={b:read(base/b/"scope-comparison.json") for b in names}
+    info["room_limit_protocol"]={b:read(base/b/"room-limit/protocol.json") for b in names}
     changes=[]
     for b in names:
         for r in records(base/b/"breadth/workbooks.jsonl"):

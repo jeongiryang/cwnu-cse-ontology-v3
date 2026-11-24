@@ -124,6 +124,46 @@ def first_turns(directory,output):
     immutable(output/"capture-seal.json",{"rows":len(samples),"sha256":sha256(data).hexdigest()})
 
 
+def limit_content(root,release,output,build,arm):
+    """Score the actual replies from the archived 12-turn room and its first reply after reset."""
+    original=release/"reports/university-2026/context/boundary"
+    reference=records(original/"responses.jsonl")
+    bank={c["id"]:c for c in read(release/"evaluation/university/cases.json")}
+    folder="retest-historic" if arm=="retest" else "historic"
+    observed=root/(folder+"-boundary-"+build)
+    protocol=read(observed/"result.json")
+    log=observed/"responses.jsonl"
+    captured=records(log) if log.exists() else []
+    if len(captured)>len(reference) or [r["key"] for r in captured]!=[r["key"] for r in reference[:len(captured)]]:
+        raise ValueError("Different room-limit inputs")
+    specs=[];samples=[];history=[]
+    for i,prior in enumerate(reference):
+        c=bank[prior["id"]]
+        if c["question"]!=prior["question"] or c["expected"]!=prior["expected"] or c["pages"]!=prior["pages"]:
+            raise ValueError("Original question or handbook reference changed")
+        if prior["room_state"]["turns"]==1:history=[]
+        fields=dict(key=prior["key"],id=c["id"],question=c["question"],fixture=None,primer=history[-1]["question"] if history else "",
+                    prior_keys=[r["key"] for r in history])
+        specs.append({**c,**fields})
+        actual=captured[i] if i<len(captured) else {"done":False,"answer":"","error":{"stage":"대화 수집","detail":protocol.get("reason")},
+                                                    "first_s":None,"done_s":None,"build":build}
+        if actual["build"]!=build or ("question" in actual and actual["question"]!=c["question"]):
+            raise ValueError("Wrong room reply")
+        trace=actual.get("trace") or {}
+        samples.append({**actual,**fields,"evidence_ids":[r["id"] for r in trace.get("evidence",[])],
+                        "fields":trace.get("fields",[]),"previous_observed_turns":list(history)})
+        history.append({k:samples[-1].get(k) for k in ("key","question","answer")})
+    output.mkdir(parents=True,exist_ok=True)
+    immutable(output/"cases.json",specs);immutable(output/"sheets.json",{})
+    immutable(output/"protocol.json",{"result":protocol,"rejections":records(observed/"rejections.jsonl")
+                                      if (observed/"rejections.jsonl").exists() else []})
+    data="".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in samples).encode()
+    file=output/"responses.jsonl"
+    if file.exists() and file.read_bytes()!=data:raise ValueError("Room answers changed")
+    file.write_bytes(data)
+    immutable(output/"capture-seal.json",{"rows":len(samples),"sha256":sha256(data).hexdigest()})
+
+
 def summary(root, delivery, build, arm):
     prefixes={"previous":["rooms-legacy","rooms-independent","audit-fresh","audit-extra","internal","historic-rooms"],
               "frozen":["audit-legacy","audit-prepared","audit-fresh","audit-extra","internal","historic-rooms"],
@@ -156,9 +196,12 @@ if __name__=="__main__":
     for name in ("directory","assets","release"):sub.add_argument(name,type=Path)
     sub.add_argument("build");sub.add_argument("url")
     sub=cmd.add_parser("first_turns");sub.add_argument("directory",type=Path);sub.add_argument("output",type=Path)
+    sub=cmd.add_parser("limit_content")
+    for n in ("root","release","output"):sub.add_argument(n,type=Path)
+    sub.add_argument("build");sub.add_argument("arm",choices=("previous","frozen","retest"))
     for task,params in (("policy_inputs",("root","output")),("summary",("root","delivery"))):
         sub=cmd.add_parser(task)
         for n in params:sub.add_argument(n,type=Path)
         sub.add_argument("build");sub.add_argument("arm",choices=("previous","frozen","retest"))
     opts=vars(parser.parse_args());job=opts.pop("task")
-    {"capture":capture,"policy_inputs":policy_inputs,"summary":summary,"first_turns":first_turns}[job](**opts)
+    {"capture":capture,"policy_inputs":policy_inputs,"summary":summary,"first_turns":first_turns,"limit_content":limit_content}[job](**opts)

@@ -25,9 +25,10 @@ def pack(assets,left,right):
     for build in (left,right):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
-        for name in ("breadth","primers","breadth-primers","scope"):
+        for name in ("breadth","primers","breadth-primers","scope","room-limit"):
             for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):
                 files[f"{build}/{name}/{filename}"]=base/name/filename
+        files[f"{build}/room-limit/protocol.json"]=base/"room-limit/protocol.json"
         for filename in ("workbooks.jsonl","issued.jsonl","intervals.json","shift-주간.json","shift-야간.json"):
             files[f"{build}/breadth/{filename}"]=base/"breadth"/filename
     study=assets.parent
