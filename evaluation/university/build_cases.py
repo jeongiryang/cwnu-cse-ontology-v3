@@ -122,8 +122,8 @@ def build():
             if len(output)==500:break
             if j<len(queue[dep]):add(*queue[dep][j])
     assert len(output)==500 and len({r["key"] for r in output})==500
-    (DIR/"cases.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
-    (DIR/"sheet-specs.json").write_text(json.dumps(specs,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    (DIR/"cases.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
+    (DIR/"sheet-specs.json").write_text(json.dumps(specs,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     print(len(output),len(departments),len(specs))
 
 
