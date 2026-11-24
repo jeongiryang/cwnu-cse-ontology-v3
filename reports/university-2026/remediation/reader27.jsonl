@@ -1,0 +1,55 @@
+{"key":"783fec01a63c264b0e4e","id":"X11-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"693644c25855608b6b33ca2d3a59bfb66b468da5318261443400039abf2e62a5","grade":"F","reason":"질문은 0학점 상담과목의 존재 여부를 묻고 검증된 정답은 '심층상담'이 미이수 항목임을 명시했으나, 실제 답변은 해당 과목이 없다고 부정하여 핵심 결론이 서로 다릅니다."}
+{"key":"9e33f1f52a2c0ccc736a","id":"TA-10-05","model":"qwen3.8:27b-q4_K_M","answer_sha256":"b800c378d4949f904ebbb0f170f53b06d951d1dec3f00054f5ba6f059e0acabf","grade":"P","reason":""}
+{"key":"c425786468578a59e23d","id":"TA-05-02","model":"qwen3.8:27b-q4_K_M","answer_sha256":"5aa991a46e4dba331c73c3567cb5b49263aa907aa18ede9a448726c3f69bde7f","grade":"P","reason":""}
+{"key":"4e4c8a13181719c4c2dd","id":"TA-08-03","model":"qwen3.8:27b-q4_K_M","answer_sha256":"739fe8e68e9d7fc387d773af3115729012c5e4b0ff14222177ddd363aa8e29e8","grade":"S","reason":"검증된 정답은 '대체교과목 조회 및 동일교과목 지정 여부 확인'을 요구하지만, 실제 답변은 '별도 문서 존재 여부 미명시'만 언급하여 핵심 확인 항목을 누락했습니다."}
+{"key":"a7b01c36c0331984c749","id":"B11-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"6be3cfd5fdc60fc9c07ff79d40801f07c1a8571d70937fcc7b8d68db89cce6a9","grade":"P","reason":""}
+{"key":"8cb55e00f685bd18766c","id":"COMMON-L4-004","model":"qwen3.8:27b-q4_K_M","answer_sha256":"4fa101dbcc6c451535c670c9e10797de8a30489b93fd1d9ee6595375be067f67","grade":"P","reason":""}
+{"key":"bf445dd3e2af262572dc","id":"D41-C","model":"qwen3.8:27b-q4_K_M","answer_sha256":"9a3a676167ac42427a46f59144a7d28d2593f4a4a37e427156a44bfc3f533b88","grade":"P","reason":""}
+{"key":"99e150be6d6b1aaa7f74","id":"S59-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"f35af993ac87f5b504b2f15da9883b412580f8c902669d69ff7e55de69355c47","grade":"S","reason":"질문은 학기 편성을 물었는데 답변은 '1학년'이라고 답하여 학기와 학년이 서로 다른 값으로 불일치합니다."}
+{"key":"846639a1239ea6097c38","id":"COMMON-L6-002","model":"qwen3.8:27b-q4_K_M","answer_sha256":"078bc7d1cbe3fbb6fc90ea1f4ad2095d23728634b2a0a848a058417fadf101a4","grade":"P","reason":""}
+{"key":"eef152ad5d1fbf99b5c8","id":"S41-C","model":"qwen3.8:27b-q4_K_M","answer_sha256":"954b0d174bea27a858ce3ad5490bbed2ca7517cd30db22728acec560354d3a32","grade":"S","reason":"질문자가 단일인지 복수인지 모른다고 명시했음에도 답변은 단일전공 기준 18학점만 단정하여, 검증된 정답에 포함된 복수전공(51학점) 등 다른 이수유형의 잔여 학점 정보를 누락했습니다."}
+{"key":"503d53e492f27f284111","id":"D18-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"09fad9e4e7422b55d4f11469719af67206fd25c676eac55c0296cbf6e0478cbe","grade":"P","reason":""}
+{"key":"d2ef1025cdce789a3d08","id":"D52-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"773b9d853f4d6e67391931b0985ee138ae446dfef72fedef60a6d6479c76f2c6","grade":"P","reason":""}
+{"key":"5c53782161814e3f5360","id":"COMMON-L4-001","model":"qwen3.8:27b-q4_K_M","answer_sha256":"9cc8038a40f031912196b9900670d28f906f8f761a686ce1011e7299f037d41c","grade":"P","reason":""}
+{"key":"14a44648290257584137","id":"S13-N","model":"qwen3.8:27b-q4_K_M","answer_sha256":"fd5b51d0ee75683dde7f2d16bdb1e564feb0141e2b1daad1d4ea3b73740f5324","grade":"P","reason":""}
+{"key":"29e43d588ed02f67ff58","id":"X23-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"f1ed9281ca76b2397ee2051027e9af321103b964f11eac9def39649618a2c5ab","grade":"P","reason":""}
+{"key":"edbf7a929260f591cc3e","id":"D30-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"8784ffcd1360ac70b9f69cef0a05d9ff2bb5165a35195f18c74f29bea490c69f","grade":"P","reason":""}
+{"key":"5c14968a5a12467100e7","id":"TA-01-03","model":"qwen3.8:27b-q4_K_M","answer_sha256":"026d71c92cccad41b5a1f65c1f5e387ce303fd91a215f7b3c2c30431aa09b508","grade":"P","reason":""}
+{"key":"19ccd5560d6d5e5da628","id":"S40-N","model":"qwen3.8:27b-q4_K_M","answer_sha256":"500e065fa6bc2ccf4f40119b261156df4f5235d2f062cf5806271c8cf71d0045","grade":"P","reason":""}
+{"key":"5140733226e093234c5d","id":"X06-T","model":"qwen3.8:27b-q4_K_M","answer_sha256":"9b11740c1c2f5f01de940e27604da21320b6bd585cafc000019c600f05c7d7d9","grade":"P","reason":""}
+{"key":"e4c943fac43bc9148783","id":"R3-15","model":"qwen3.8:27b-q4_K_M","answer_sha256":"7008405f3311bf837062014e59d53b01df075e9ed163c698032da18b994c34fa","grade":"P","reason":""}
+{"key":"3cd8f5c17c789a5115d7","id":"I4-022","model":"qwen3.8:27b-q4_K_M","answer_sha256":"bd9a6065a963b0a25d52cc7147566177ec46a0a60e5807025fe58707c4194749","grade":"P","reason":""}
+{"key":"95d59c15f3cf45313919","id":"I4-036","model":"qwen3.8:27b-q4_K_M","answer_sha256":"f9667337dd3acf149322b7b233dc302f60ea9e19b7fd84521ae8945cbc08f0dd","grade":"P","reason":""}
+{"key":"d43771668714089023bf","id":"I4-037","model":"qwen3.8:27b-q4_K_M","answer_sha256":"d90d75002b89c2015610ce3404ef0812fee8e639f79610aa493051b5eea65944","grade":"P","reason":""}
+{"key":"363c6703747e0f3fe89a","id":"I4-231","model":"qwen3.8:27b-q4_K_M","answer_sha256":"78c39d6d5ade9ecd5a03f92c24e26154170faa1caeaae8c342324dc1345af160","grade":"P","reason":""}
+{"key":"3f58e23bb5e9f5029195","id":"I4-340","model":"qwen3.8:27b-q4_K_M","answer_sha256":"63cdff78a5d9fa7903d74a8d1cf0171049e1bbeb22862a9eb681492356351113","grade":"P","reason":""}
+{"key":"d533a23397d60c978775","id":"U4-010","model":"qwen3.8:27b-q4_K_M","answer_sha256":"b1df00bfa9ea59037d5bdbb8ad3530193e25d6c20b57b849a9f02f96da19c056","grade":"P","reason":""}
+{"key":"9572e2a1f8db224b3443","id":"BL-21","model":"qwen3.8:27b-q4_K_M","answer_sha256":"1898c39899a50559d03c23ba4ed62a2fbf20c4223395d473f6f2d5aadb48eccf","grade":"P","reason":""}
+{"key":"ccd48fca56c8f69c31ad","id":"T-073","model":"qwen3.8:27b-q4_K_M","answer_sha256":"d4ff16b5a9293129d29dd712e3d1ae62d3eb91bdb42f8ab9b3ca4373acb0057f","grade":"S","reason":"질문에서 요구한 '교양분과 넘치는 양'에 대한 수치(14학점)는 정확하지만, 평가기준에 명시된 '42학점 인정'이라는 핵심 정보와 '초과분은 졸업잔여로 산입되지 않음'이라는 중요한 처리 방식이 누락되어 일부 항목만 맞습니다."}
+{"key":"1681fcf77ffb2ce52361","id":"CL-15-20","model":"qwen3.8:27b-q4_K_M","answer_sha256":"0a932d365a1cecde2957b72b5b5013904f1210d9e13c520d9f9b9c8218e06c91","grade":"F","reason":"정답은 남는 점수가 0점인데, 답변은 1점이라고 주장합니다."}
+{"key":"904d0411045c73f94e68","id":"CL-A-40","model":"qwen3.8:27b-q4_K_M","answer_sha256":"7d072d4b7f9f2bfe7490d97c58dedaf7357e5f014deafe834a1486c5493b3d49","grade":"P","reason":""}
+{"key":"35efca5d4babd5d5effe","id":"CL-A-08","model":"qwen3.8:27b-q4_K_M","answer_sha256":"7cdd57e25512d786775056ec8347a3f02306c0108a435fc6aca9c28647129229","grade":"S","reason":"채점할실제답변은 '초과 2학점은 졸업에 필요한 잔여학점으로 인정하지 않습니다'라고만 하여, 검증된정답의 핵심인 '총 취득학점과 성적에는 남는다'는 부분을 누락했습니다."}
+{"key":"582a6cd4843e86799e2e","id":"CL-08-19","model":"qwen3.8:27b-q4_K_M","answer_sha256":"f0586c5b930475295a2a730213f8f1e53e6455e22e9a0d69ae633eb96d80c703","grade":"P","reason":""}
+{"key":"f90bf866582f68f4d59d","id":"CL-A-19","model":"qwen3.8:27b-q4_K_M","answer_sha256":"6cbca396bcb0ada92691dce6191a14f631e215031ae736dca5e3f56e9f6fbc4b","grade":"F","reason":"질문에서 '1-2'를 1학기부터 2학기까지의 기간으로 해석했으나, 검증된 정답은 '1학년 2학기'로 특정 학기를 명시하고 있습니다."}
+{"key":"8c6374f0ba62631db82a","id":"NEW-14","model":"qwen3.8:27b-q4_K_M","answer_sha256":"ec1a2526e926b092e91d9e0c29764ef5294fb1994004bf28e46b4856b2053bb1","grade":"P","reason":""}
+{"key":"10364cd1a864d718db6d","id":"SO-X-213","model":"qwen3.8:27b-q4_K_M","answer_sha256":"90e00e1e9da85e76d2c94279a7524e8ca332ed7e13a1884e6e3328686ef9c26e","grade":"P","reason":""}
+{"key":"4edb31dfd205292aa663","id":"SO-X-123","model":"qwen3.8:27b-q4_K_M","answer_sha256":"3331796c493ee6240b0965d9614403e58daf8dc7cfa458473ae22c5db3732d87","grade":"P","reason":""}
+{"key":"9ae182d98865cbbbf9d2","id":"SO-I-011","model":"qwen3.8:27b-q4_K_M","answer_sha256":"867d4660c313864028301fd89ed9a85af7339122d82621c4158d9ddaa352aa9c","grade":"P","reason":""}
+{"key":"fb8dc79cb0ff72a68212","id":"J5-035","model":"qwen3.8:27b-q4_K_M","answer_sha256":"13c8564bae97153945febc5e5561f1e158d7ddb511423bd971e147b176a4cab2","grade":"P","reason":""}
+{"key":"3ee50169da66d59c8c75","id":"L5-004","model":"qwen3.8:27b-q4_K_M","answer_sha256":"86f6fc66be0933dc5a38c127b6948b8b014939493e24e203cdb6b14d69270af3","grade":"P","reason":""}
+{"key":"447945786ab871d55a26","id":"K5-004","model":"qwen3.8:27b-q4_K_M","answer_sha256":"1d6b04ca79b8eba318c5ec88d4fd9925308dd5251c7e213aa1a32d61e656e1ab","grade":"P","reason":""}
+{"key":"30f1e7af2ab3f7f4ed8d","id":"S5-141","model":"qwen3.8:27b-q4_K_M","answer_sha256":"fbe6b3665a25c0daefc2cb2636833c9d590680cb96091c7d8dd7cc091291fea5","grade":"P","reason":""}
+{"key":"0888d5943c6b79ddffbd","id":"S5-168","model":"qwen3.8:27b-q4_K_M","answer_sha256":"61ec73006015203035a891e39017b91060d1fb18e0b98fbc2592c6ed02d3e88c","grade":"P","reason":""}
+{"key":"3b58189ca05262b837cf","id":"S5-236","model":"qwen3.8:27b-q4_K_M","answer_sha256":"69af8edf66f6c133e198731272ad982377df260b788752b83f49130d64242bd5","grade":"P","reason":""}
+{"key":"631bf6a54909f468e9c0","id":"S5-265","model":"qwen3.8:27b-q4_K_M","answer_sha256":"381068a0dc2de588e1e20d0165ff4169e44868efee67d3dc7a343e04d576150f","grade":"P","reason":""}
+{"key":"b1d95ee226bf570e6ae8","id":"S5-271","model":"qwen3.8:27b-q4_K_M","answer_sha256":"a85d9048fcd0dd6b33d720da45815254a1552e0d089bf37b501447565172e0bd","grade":"P","reason":""}
+{"key":"3c3dd1c1508c312e631b","id":"S5-274","model":"qwen3.8:27b-q4_K_M","answer_sha256":"f9828953213e9513ad523afbfa01a13e4d5a3e1f9dc85d562ce28b01ed6c2dbd","grade":"P","reason":""}
+{"key":"28dfec70f8f7aa115a5e","id":"S5-276","model":"qwen3.8:27b-q4_K_M","answer_sha256":"dcd595ef1c88a3096d8cb79cc3e8cae5b6968e0ffb20080ec3b6208079499dfc","grade":"S","reason":"답변은 졸업 총학점을 130으로 유지된다고 단정했으나, 검증된 정답은 현재 취득학점이 129로 유지된다고 명시하고 있습니다."}
+{"key":"385314ade2793829d914","id":"S5-374","model":"qwen3.8:27b-q4_K_M","answer_sha256":"61ec73006015203035a891e39017b91060d1fb18e0b98fbc2592c6ed02d3e88c","grade":"P","reason":""}
+{"key":"e096049d044e7e54136c","id":"S5-413","model":"qwen3.8:27b-q4_K_M","answer_sha256":"b82d8ddceb28e19b6f5c24e74cbfdce4902031a20615ecc51b8190a1d3860fa2","grade":"F","reason":"질문에서 자유선택 학점으로 빈 영역을 채울 수 있는지 물었는데, 실제 답변은 '네, 가능합니다'라고 답한 반면 검증된 정답은 '채울 수 없습니다'라고 명시하고 있어 핵심 결론이 반대입니다."}
+{"key":"5173ca898df9cee69b5a","id":"S5-417","model":"qwen3.8:27b-q4_K_M","answer_sha256":"cbff0dd00be89b0ade26ede3782c669d8e0c5d8b778c16f2f9a4e662ea54c2be","grade":"P","reason":""}
+{"key":"43327dec9a617e7ca278","id":"TERM-11","model":"qwen3.8:27b-q4_K_M","answer_sha256":"0a89691eb003b532c682670cc36f69b2462246c87ac2168aa636266b7ae518d2","grade":"S","reason":"채점할실제답변은 두 표현이 같은 목록임을 명시했으나, 평가기준과 검증된정답에 포함된 구체적인 과목명(컴퓨터개론, 컴퓨터프로그래밍, 공업수학)을 누락했습니다."}
+{"key":"514f6db010cd09595077","id":"SO-D-032","model":"qwen3.8:27b-q4_K_M","answer_sha256":"349b97164bf33af793dc16a52e88704dad33514648518127a9547fef2fe9b152","grade":"P","reason":""}
+{"key":"45f3432cb275d2dad7bd","id":"SO-C-007","model":"qwen3.8:27b-q4_K_M","answer_sha256":"55e15f033b544ffb8dcd4c707849c2ac7c0c2dfe6021e3ad6e37cbabb22f073e","grade":"P","reason":""}
+{"key":"08839919845e1346bdce","id":"PORT-02-1","model":"qwen3.8:27b-q4_K_M","answer_sha256":"7dff58e9df30c8b39007537aa0ccb2103b3203172c275d83f049feedeaea2618","grade":"P","reason":""}
+{"key":"56dc12586e44e2830416","id":"probe","model":"qwen3.8:27b-q4_K_M","answer_sha256":"bc84ec8581ec35bd066c008669b1218ae732a62ed4f7631cfe60e9a37e6ba7db","grade":"S","reason":"검증된 정답은 '교육과정 관련 상담'으로 범위가 넓지만, 실제 답변은 '교과목 조회'와 '졸업요건 판정'으로 범위를 구체적으로 한정하고 있습니다."}

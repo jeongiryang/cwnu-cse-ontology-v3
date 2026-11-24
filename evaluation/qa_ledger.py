@@ -21,6 +21,7 @@ def rows(path):
 
 
 SCHEMA="""
+CREATE TABLE IF NOT EXISTS runs(name TEXT PRIMARY KEY,metadata_json TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS attempts(
     run TEXT NOT NULL, position INTEGER NOT NULL, case_id TEXT, condition_key TEXT,
     system TEXT, build TEXT, utc TEXT, question TEXT NOT NULL, answer TEXT, answer_sha256 TEXT,
@@ -40,28 +41,39 @@ CREATE TABLE IF NOT EXISTS workbooks(run TEXT,id TEXT,digest TEXT,form_json TEXT
 """
 
 
+def historical_trace(item,raw):
+    if isinstance(item.get("trace"),dict):return item["trace"]
+    if isinstance(raw.get("trace"),dict):return raw["trace"]
+    fields=("routes","intent_route","fields","source_ids","evidence_ids","interview_refs",
+            "validation","planner","writer","query","query_error","followup_anchor")
+    observed={k:source[k] for source in (raw,item) for k in fields if k in source and source[k] is not None}
+    return observed or None
+
+
 def save(db,run,pos,item,legacy=False,raw=None):
     raw=raw or {}
     if legacy:
         ans=item.get("answer");q=item.get("input","");key=item.get("attempt_key")
-        trace=raw.get("trace") if isinstance(raw,dict) else None
+        trace=historical_trace(item,raw)
         time=item.get("first_ms"),item.get("complete_ms")
         args=(item.get("system"),item.get("product"),item.get("utc"),item.get("expected"),item.get("outcome"))
     else:
-        ans=item.get("answer");q=item["question"];key=item["key"];trace=item.get("trace")
+        ans=item.get("answer");q=item["question"];key=item["key"];trace=historical_trace(item,raw)
         time=tuple(None if item.get(k) is None else round(item[k]*1000,3) for k in ("first_s","done_s"))
         args=("우리",item.get("build"),item.get("recorded_utc"),item.get("expected"),"done" if item.get("done") else "error")
     sys,build,utc,ref,outcome=args
     digest=hashlib.sha256(ans.encode()).hexdigest() if isinstance(ans,str) and ans else None
     executed=trace.get("executed_cypher") if isinstance(trace,dict) else None
     status=("실행 조회 기록" if executed else "요청 중 DB 조회 없음") if executed is not None else "과거 실행 조회 미기록"
-    values=(run,pos,item.get("id"),key,sys,build,utc,q,ans,digest,ref,outcome,*time,item.get("fixture"),item.get("primer"),
+    values=(run,pos,item.get("id"),key,sys,build,utc,q,ans,digest,ref,outcome,*time,item.get("fixture") or item.get('workbook'),item.get("primer") or item.get('previous_input'),
             packed(item.get("timings") or raw.get("timings")),packed(trace),status,packed(item.get("source_pages",item.get("pages"))),
             packed(item.get("models") or item.get("writer")),packed(item))
     values=tuple(packed(v) if isinstance(v,(dict,list)) else v for v in values)
     old=db.execute("SELECT original_json FROM attempts WHERE run=? AND position=?",(run,pos)).fetchone()
     if old:
         if old[0]!=values[-1]:raise ValueError(f"Immutable run changed at {run} row {pos}")
+        db.execute("UPDATE attempts SET trace_json=?, fixture=?, primer=? WHERE run=? AND position=? AND trace_json IS NULL",
+                   (packed(trace),values[14],values[15],run,pos))
         return
     db.execute("INSERT INTO attempts VALUES("+",".join("?" for _ in values)+")",values)
     for i,query in enumerate(executed or []):
@@ -70,6 +82,7 @@ def save(db,run,pos,item,legacy=False,raw=None):
 
 def history(db):
     for f in json.loads((ARCHIVE/"index.json").read_bytes())["runs"]:
+        db.execute("INSERT OR IGNORE INTO runs VALUES(?,?)",(f["raw"],packed(f)))
         archive=ARCHIVE/f["archive"]
         original=ROOT/f["raw"];raw={}
         if original.suffix==".jsonl" and original.is_file():
@@ -84,6 +97,8 @@ def history(db):
 def current(db,path,run):
     source=next((p for p in (path/"responses.jsonl",path/"responses.jsonl.gz") if p.exists()),None)
     if not source:raise FileNotFoundError(path)
+    metadata={f.stem:json.loads(f.read_bytes()) for f in (path/"health.json",path/"manifest.json",path/"run-info.json") if f.is_file()}
+    db.execute("INSERT OR REPLACE INTO runs VALUES(?,?)",(run,packed(metadata)))
     for pos,item in enumerate(rows(source),1):
         save(db,run,pos,item)
         if item.get("prior"):

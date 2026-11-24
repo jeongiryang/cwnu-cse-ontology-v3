@@ -3,6 +3,7 @@ import argparse
 import asyncio
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from unittest.mock import patch
 
@@ -31,13 +32,20 @@ def unpack_sheet(root, directory, metadata, knowledge):
     if sha256(raw).hexdigest()!=metadata["sha256"]:raise ValueError("Workbook changed")
     form=dict(metadata["form"])
     form["year"]=int(form["year"])
-    for field in ("complete","english_exempt","international"):form[field]=form[field]=="true"
+    for field in ("complete","english_exempt","international"):form[field]=str(form.get(field,field=="complete")).lower()=="true"
+    department=form.pop("department","컴퓨터공학과")
+    if department!="컴퓨터공학과":
+        from curriculum.university_audit import audit as audit_department
+        return audit_department(knowledge,raw,department,**form)
     return audit(knowledge,raw,**form)
 
 
 async def run(args):
     driver,db=connection()
     knowledge=Knowledge(driver,db)
+    if os.environ.get("V3_UNIVERSITY_GRAPH")=="1":
+        from curriculum.university_query import UniversityKnowledge
+        knowledge.university=UniversityKnowledge(knowledge)
     models=LookupOnly()
     directory=args.run
     sheets=json.loads((directory/"sheets.json").read_bytes())

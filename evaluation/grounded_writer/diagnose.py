@@ -14,7 +14,9 @@ SCHEMA={"type":"object","properties":{"stage":{"type":"string","enum":STAGES},"w
 
 
 async def run(a):
-    refs=references();rows={r["key"]:r for r in read_jsonl(a.responses)}
+    refs=({c["key"]:{"references":[c["expected"]],"after":{"current":c["expected"]}}
+           for c in json.loads(a.cases.read_bytes())} if getattr(a,"cases",None) else references())
+    rows={r["key"]:r for r in read_jsonl(a.responses)}
     evidence={r["key"]:r for r in read_jsonl(a.evidence)};judgments=json.loads(a.judgments.read_bytes())
     existing={r["key"] for r in read_jsonl(a.output)} if a.output.exists() else set()
     todo=asyncio.Queue()
@@ -58,4 +60,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("responses","judgments","evidence","output"):p.add_argument(k,type=Path)
     p.add_argument("--url",default="http://127.0.0.1:19631");p.add_argument("--model",default="Qwen/Qwen3.5-4B");p.add_argument("--workers",type=int,default=12)
+    p.add_argument('--cases',type=Path,help='Frozen independent references')
     asyncio.run(run(p.parse_args()))

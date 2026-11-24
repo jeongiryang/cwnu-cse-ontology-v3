@@ -73,6 +73,7 @@ def main():
     p.add_argument("--grounded-writer",help="Verify the single named output model and LLM-only mode; retain all other live settings")
     p.add_argument("--lookup-writer",help="Expected optional output model for field lookups")
     p.add_argument("--interview-edition",help="Check the explicitly staged graph edition against its source document")
+    p.add_argument('--ledger',type=Path,help='Append this run to a shared private SQLite evaluation ledger')
     args=p.parse_args();root=args.root.resolve();d=args.directory
     cases=read(d/"cases.json");sheets=read(d/"sheets.json")
     log=d/"responses.jsonl";sheet_log=d/"workbooks.jsonl"
@@ -134,5 +135,13 @@ def main():
                 item.update(answer="",done=False,error={"stage":"stream","type":type(e).__name__,"detail":str(e)[:200]})
             append(log,item)
         verify_build()
+        from evaluation.qa_ledger import SCHEMA,current
+        import sqlite3
+        ledger=args.ledger or d/"evaluation.sqlite3"
+        ledger.parent.mkdir(parents=True,exist_ok=True)
+        with sqlite3.connect(ledger) as db:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.executescript(SCHEMA)
+            current(db,d,args.build+"/"+d.name)
         print("Completed",len(cases),"recorded input scenarios and",len(stamped),"workbook forms",flush=True)
 if __name__=="__main__":main()
