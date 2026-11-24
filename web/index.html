@@ -79,7 +79,11 @@ el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;co
 if(roomId||roomClosed)nextRoom();
 auditId=null;const version=++auditVersion;el('newRoom').disabled=true;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
 try{const r=await fetch('/api/audit',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'입력을 확인해 주세요.');
-if(version!==auditVersion)return;auditId=data.audit_id;add(box,'h3',data.scope?data.scope+' · '+data.status:data.status,data.status==='충족'?'ok':data.status==='미충족'?'fail':'review');add(box,'p',data.profile);
+if(version!==auditVersion)return;auditId=data.audit_id;
+const coursework=data.coursework_status,cert=data.graduation_certification;
+add(box,'h3','학점·과목 이수요건 · '+coursework,coursework==='충족'?'ok':coursework==='미충족'?'fail':'review');
+add(box,'p',data.profile);add(box,'h3','졸업인증 · '+cert.status,'review');add(box,'p',cert.evidence);
+if(cert.pages.length)refs(box,cert.pages,[],cert.document);
 if(data.rules.length)table(box,['요건','판정','인정 / 필요','부족·확인 항목','원문'],data.rules.map(x=>[x.label,x.status,x.earned!=null?x.earned+' / '+x.required:'',x.missing_items?.join(', ')||[x.missing?x.missing+'학점':'',x.details].filter(Boolean).join(' · '),x.pages.join(', ')+'쪽']));
 if(data.issues.length){const d=add(box,'details');d.open=true;add(d,'summary','확인할 이수내역');table(d,['위치','과목','사유'],data.issues.map(x=>[x.row,x.course,x.reason]))}
 if(data.recognized.length){const d=add(box,'details');add(d,'summary','인정 과목 ('+data.recognized.length+')');table(d,['학수번호','과목','학점','구분'],data.recognized.map(x=>[x.code,x.name,x.credits,x.category]))}

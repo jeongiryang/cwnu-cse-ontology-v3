@@ -86,6 +86,8 @@ def contextual_packet(knowledge,question,history,audit):
     policy_ids=policy["ids"] if policy else []
     if policy_ids:track_ids=[]
     wanted=list(dict.fromkeys([*policy_ids,*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
+    if audit and re.search("졸업(?:자격)?인증|최종졸업|졸업.{0,4}확정",norm(question)):
+        wanted.extend(f"{DOC}:p{page}" for page in audit.get("graduation_certification",{}).get("pages",[]))
     if audit and course_ids and not track_ids and not policy_ids:
         # Aggregate audit rules cite many pages. A course lookup should cite the offering itself.
         wanted=[k for k in wanted if not re.fullmatch(r"cwnu:changwon:2026:p\d+",k)]
@@ -165,6 +167,7 @@ def contextual_packet(knowledge,question,history,audit):
             previous_pages=[p+(32 if p<=13 else 245) for p in previous_pages if 1<=p<=19]
         packet["직전답변의원본PDF면"]=previous_pages
     if audit:
-        packet["현재제출파일"]={"프로필":audit.get("profile"),"전체판정":audit.get("status"),
+        from .transcript import decision_facts
+        packet["현재제출파일"]={"프로필":audit.get("profile"),**decision_facts(audit),
                             "요건":audit.get("rules",[])[:16],**file_rows}
     return packet,sorted(pages),sources

@@ -174,6 +174,9 @@ def writer_input(question, payload, pages, interview=False):
             system+=" 미이수 목록은 학생이 아직 이수하지 않은 과목이다. 편성학점이 0인 항목의 과목명을 직접 답한다."
         if "예상인정총학점" in personal:
             system+=" 가정 전후 학점은 이미 계산됐다. 예상인정총학점과 과목별처리를 그대로 사용하고 기존에 인정된 과목은 한 번만 센다."
+    decision = personal or evidence.get("현재제출파일") or {}
+    if "졸업인증" in decision:
+        system+=" 개인의 전체 졸업 또는 인증을 물으면 학점·과목 이수요건 결과와 졸업인증 확인 상태를 각각 밝혀라. 과목 이수나 0학점 졸업논문 성적만으로 졸업인증 통과를 단정할 수 없다. 개별 과목이나 학점만 물으면 그 항목에 답한다."
     service=payload.get("서비스 범위") or {}
     action=service.get("처리","")
     if action=="질문 주제 확인" or action=="지칭하는 과목 확인":

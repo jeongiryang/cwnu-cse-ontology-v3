@@ -12,6 +12,39 @@ from openpyxl import load_workbook
 from .retrieval import norm
 
 PASS, FAIL, REVIEW = "충족", "미충족", "확인 필요"
+
+
+def audit_decisions(result, year, coursework_status):
+    """Course records establish earned credits and subjects. Certification has its own evidence."""
+    result["coursework_status"] = coursework_status
+    result["graduation_certification"] = {
+        "status": REVIEW,
+        "evidence": "제출한 이수내역에는 졸업인증의 공식 처리 결과가 없습니다.",
+        "document": "university-2026",
+        "pages": [565, 569] if year == 2026 else [],
+    }
+    return result
+
+
+def decision_facts(result):
+    # Tickets from the preceding release can live until their ordinary expiry.
+    status = result.get("coursework_status")
+    if status is None and result.get("source_document") == "university-2026":
+        rules = [r for r in result["rules"] if r["key"] != "graduation_certification"]
+        status = coursework_verdict(rules, result)
+    certification = result.get("graduation_certification") or {"status": REVIEW}
+    return {"학점·과목 이수요건": status or result["status"], "졸업인증": certification["status"],
+            "인증자료": "과목의 성적·이수내역만 제출됨"}
+
+
+def coursework_verdict(rules, result):
+    if any(r["status"] == FAIL for r in rules):
+        return FAIL
+    if not rules or result["issues"] or not result.get("record_complete", True):
+        return REVIEW
+    return PASS if all(r["status"] == PASS for r in rules) else REVIEW
+
+
 ALIASES = {
     "code": ["학수번호","학수코드","과목코드","교과목코드","교과목번호","과목번호"],
     "name": ["교과목명","과목명","이수과목","교과목","이수과목명"],
@@ -111,10 +144,10 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
                r["degree_track"]==track and r["source_document_id"] in editions),None)
     if plan is None or admission!="일반":
         relevant=sorted({p["excerpt_page"] for p in knowledge.rules if p["kind"]=="TransitionProvision" and p["curriculum_year_from"]<=year<=p["curriculum_year_to"]})
-        return {"status":REVIEW,"profile":f"{year} · {track} · {admission}","rules":[],
+        return audit_decisions({"status":REVIEW,"profile":f"{year} · {track} · {admission}","rules":[],
                 "issues":[{"reason":"이 프로필의 전체 개인 요건을 확인할 교육과정·학적 정보가 더 필요합니다."}],
                 "recognized":[],"excluded":[],"pages":sorted(set([1,16]+relevant)),
-                "_issue_facts":{"":{"확인항목":["해당 학적의 개인 요건","적용 교육과정"]}}}
+                "_issue_facts":{"":{"확인항목":["해당 학적의 개인 요건","적용 교육과정"]}}}, year, REVIEW)
     by_code,by_name=defaultdict(list),defaultdict(list)
     for c in knowledge.courses:
         by_code[c["course_code"]].append(c);by_name[norm(c["course_name"])].append(c)
@@ -287,7 +320,7 @@ def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
         rules.append({"key":"other_program","label":"다른 전공·과정 자체 요건","status":REVIEW,"pages":[16],"details":"해당 전공의 교육과정이 추가로 필요합니다."})
     states=[r["status"] for r in rules]
     overall=FAIL if FAIL in states else REVIEW if REVIEW in states or unresolved else PASS
-    return {"status":overall,"profile":f"{year} · {track} · {admission}","rules":rules,"issues":pending,
+    return audit_decisions({"status":overall,"profile":f"{year} · {track} · {admission}","rules":rules,"issues":pending,
             "recognized":recognized,"excluded":excluded,"pages":sorted({p for r in rules for p in r["pages"]}),
             "record_complete":complete,"scope":"제공된 PDF의 이수요건","english_exemption":english_exempt,
-            "_ledger_context":context,"_rule_facts":rule_facts}
+            "_ledger_context":context,"_rule_facts":rule_facts}, year, overall)

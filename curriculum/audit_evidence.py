@@ -1,11 +1,31 @@
 """Match ledger outcomes to the actual course offering before explaining a missing subject."""
 import re
 from .retrieval import norm
-from .transcript import ledger_values
+from .transcript import decision_facts, ledger_values
+from .query_trace import run
+from .university_graph import DOC
+
+
+def certification_sources(knowledge, excerpt, original):
+    """Cite the graduation policy and the matching physical pages for the CSE calculation."""
+    with knowledge.session() as session:
+        rows = run(session, """
+            MATCH (s:SourcePage)-[:EXCERPT_OF]->(p:UniversityPage)
+            WHERE s.excerpt_page IN $excerpt
+            RETURN p.id AS id, p.physical AS page
+            UNION
+            MATCH (:UniversityDoc {id:$doc})-[:HAS_CHAPTER]->(:UniversityChapter)-[:HAS_PAGE]->(p:UniversityPage)
+            WHERE p.physical IN $original
+            RETURN p.id AS id, p.physical AS page
+        """, excerpt=excerpt, original=original, doc=DOC)
+        return [dict(row) for row in rows]
 
 
 def audit_packet(knowledge, claims, ledger, question):
     facts=ledger_values(claims,ledger)
+    if facts.get("전체판정") or "판정" in facts or re.search("최종|졸업(?:자격)?인증|졸업.{0,5}(?:가능|확정|판정|할 수)",question):
+        facts.update(decision_facts(ledger))
+        facts.pop("전체판정", None)
     rules=facts.get("요건",[])
     missing={norm(name) for r in rules for name in r.get("missing_items",[])}
     rows=[r for r in knowledge.courses if norm(r["course_name"]) in missing and r.get("category")=="전공필수"]

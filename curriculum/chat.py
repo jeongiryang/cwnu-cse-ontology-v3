@@ -10,7 +10,7 @@ from .deadlines import INTENT_SECONDS, CYPHER_SECONDS
 from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
-from .audit_evidence import audit_packet
+from .audit_evidence import audit_packet, certification_sources
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -95,9 +95,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         personal_ask=department_audit and re.search("엑셀|성적표|취득|이수표|제 |내 |부족|파일|판정",question)
         if university and not service and personal_ask and not other_record_request(question):
             stage="개인 이수 판정"
-            fields=["status","profile","rules","issues"]
-            packet={"제출한 파일의 판정":{**{k:audit[k] for k in fields if k in audit},**file_observations(audit,question)}}
-            pages=audit["pages"]
+            from .transcript import decision_facts
+            fields=["coursework_status","graduation_certification","profile","rules","issues"]
+            packet={"제출한 파일의 판정":{**decision_facts(audit),**{k:audit[k] for k in ("profile","rules","issues")},**file_observations(audit,question)}}
+            pages=sorted(set(audit["pages"]) | set(audit.get("graduation_certification",{}).get("pages",[])))
             trace.update(audit_calculation=audit.get('audit_trace'),routes=["university_audit"],document="university-2026",fields=fields,
                          evidence=[{"id":f"cwnu:changwon:2026:p{p}","page":p} for p in pages])
             timings.update(intent_ms=span(t),db_ms=0,cypher_ms=0)
@@ -170,6 +171,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     verified=await asyncio.to_thread(knowledge.fetch,[r['id'] for r in offerings])
                     evidence=[{'id':r['id'],'page':r['page']} for r in verified]
                     pages=sorted(set(pages)|{r['page'] for r in verified})
+                if university and "졸업인증" in ledger_facts and audit.get("graduation_certification",{}).get("pages"):
+                    evidence=await asyncio.to_thread(certification_sources,knowledge,pages,audit["graduation_certification"]["pages"])
+                    pages=sorted({r["page"] for r in evidence})
+                    trace["document"]="university-2026"
                 packet={"제출한 파일의 판정":compact(ledger_facts)}
                 trace["audit_calculation"]=audit.get('audit_trace')
                 route="audit"
@@ -206,7 +211,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 packet=academic_payload(knowledge,rows,fields,facts,claims,question)
             trace.update(routes=[route],evidence=evidence,fields=fields)
             timings.update(cypher_ms=0,db_ms=span(evidence_start))
-            yield "sources",{"pages":pages,"interview_refs":trace.get("interview_refs",[])}
+            yield "sources",{"pages":pages,"document":trace.get("document","excerpt"),"interview_refs":trace.get("interview_refs",[])}
             stage="한국어 답변"
             async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
                 yield event

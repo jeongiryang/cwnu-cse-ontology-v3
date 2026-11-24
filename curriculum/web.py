@@ -162,7 +162,8 @@ async def transcript(response:Response,workbook:UploadFile=File(...),year:int=Fo
             from .university_audit import audit as audit_department
             result=await asyncio.to_thread(audit_department,app.state.knowledge,raw,department,**args)
         result['audit_trace']={'operation':'졸업요건 계산','department':department,'executed_cypher':audit_queries,
-                               'rules':[r['key'] for r in result.get('rules',[])],'source_pages':result.get('pages',[])}
+                               'rules':[r['key'] for r in result.get('rules',[])],'source_pages':result.get('pages',[]),
+                               'coursework_status':result['coursework_status'],'graduation_certification':result['graduation_certification']}
         ticket=app.state.audits.put(result)
         return {**{k:v for k,v in result.items() if not k.startswith("_")},"audit_id":ticket}
     except ValueError as exc:
