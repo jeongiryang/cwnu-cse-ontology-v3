@@ -13,8 +13,8 @@ from tempfile import TemporaryDirectory
 PREVIOUS="7a07f95aba2c9fdf89a41816cced4a3e41231825"
 CANDIDATE="a38889cbee4aa19a17962972451c120c8fde25df"
 RUNS=[f"{lane}-{build}" for build,lanes in (
-    (PREVIOUS,("rooms-legacy","rooms-independent","audit-fresh","audit-extra")),
-    (CANDIDATE,("audit-legacy","audit-prepared","audit-fresh","audit-extra"))) for lane in lanes]
+    (PREVIOUS,("rooms-legacy","rooms-independent","audit-fresh","audit-extra","internal")),
+    (CANDIDATE,("audit-legacy","audit-prepared","audit-fresh","audit-extra","internal"))) for lane in lanes]
 NAMES=("cases.json","sheets.json","health.json","manifest.json","issued.jsonl","responses.jsonl","workbooks.jsonl","capture-seal.json")
 
 

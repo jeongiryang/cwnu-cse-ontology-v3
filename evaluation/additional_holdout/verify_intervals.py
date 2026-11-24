@@ -11,8 +11,10 @@ def verify(root, fixed=None):
     for arm,build,lanes in (("prior",previous,("rooms-legacy","rooms-independent","audit-fresh","audit-extra")),
                             ("candidate",candidate,("audit-legacy","audit-prepared","audit-fresh","audit-extra"))):
         files.extend((arm,root/f"{name}-{build}"/"responses.jsonl") for name in lanes)
+        files.append((arm+"-internal",root/f"internal-{build}"/"responses.jsonl"))
     if fixed:
         files.extend(("retest",root/f"retest-{lane}-{fixed}"/"responses.jsonl") for lane in ("legacy","prepared","fresh","extra"))
+        files.append(("retest-internal",root/f"retest-internal-{fixed}"/"responses.jsonl"))
     intervals=[];counts={};missing=[];no_body=[]
     for arm,file in files:
         if not file.is_file():continue
