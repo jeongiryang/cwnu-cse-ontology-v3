@@ -1,0 +1,120 @@
+import hashlib
+from contextlib import closing
+from io import BytesIO
+import json
+from pathlib import Path
+import sqlite3
+import tarfile
+from tempfile import TemporaryDirectory
+import unittest
+
+from evaluation.campus_breadth.history_status import close
+from evaluation.campus_breadth.public_receipt import store
+from evaluation.campus_breadth.publication import qualified, speed_findings
+from evaluation.qa_ledger import SCHEMA, save as save_attempt
+
+
+BASE, BUILD = "a" * 40, "b" * 40
+
+
+def save(path, value):
+    path.write_text(json.dumps(value), encoding="utf8")
+
+
+def closed_study(root, *, timings_missing=False):
+    (root / "reviewed-candidate").write_text(BUILD)
+    for suite, prefix, n in (("historical", "history-comparison-", 6207), ("independent", "comparison-", 400)):
+        folder = root / (prefix + BUILD)
+        folder.mkdir()
+        save(folder / (suite + "-review.json"), {"build": BUILD, "items": [], "functional": []})
+        arms = {b: {"n": n, "full": n, "first_s": {"median": .6, "p95": 1.1, "n": n},
+                    "done_s": {"median": 1.3, "p95": 2.8, "n": n}} for b in (BASE, BUILD)}
+        if timings_missing:
+            arms[BUILD]["first_s"]["n"] -= 1
+        metrics = json.dumps({"paired_latency": {"arms": arms}}).encode()
+        index = {"builds": [BASE, BUILD], "members": {"metrics.json": {"sha256": hashlib.sha256(metrics).hexdigest()}}}
+        path = folder / "delivery.tgz"
+        with tarfile.open(path, "w:gz") as archive:
+            for name, data in (("index.json", json.dumps(index).encode()), ("metrics.json", metrics)):
+                member = tarfile.TarInfo(name)
+                member.size = len(data)
+                archive.addfile(member, BytesIO(data))
+        save(folder / "delivery.json", {"candidate": BUILD, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                        "size": path.stat().st_size})
+    close(root, BUILD)
+
+
+class QualifiedPublication(unittest.TestCase):
+    def test_consumes_closed_historical_and_independent_receipts(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            closed_study(root)
+            report = qualified(root)
+            self.assertEqual(report["build"], BUILD)
+            self.assertEqual(report["first_attempts"]["historical"][BUILD]["n"], 6207)
+            self.assertEqual(report["first_attempts"]["independent"][BUILD]["n"], 400)
+            (root / "reviewed-candidate").write_text(BASE)
+            with self.assertRaises(ValueError):
+                qualified(root)
+
+    def test_missing_or_changed_evidence_cannot_select_a_release(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            with self.assertRaises(FileNotFoundError):
+                qualified(root)
+            closed_study(root)
+            path = root / ("comparison-" + BUILD) / "delivery.tgz"
+            path.write_bytes(bytes(path.stat().st_size))
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                qualified(root)
+
+    def test_incomplete_single_user_timings(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            closed_study(root, timings_missing=True)
+            with self.assertRaisesRegex(ValueError, "streaming times"):
+                qualified(root)
+
+    def test_published_receipt_matches_both_actual_streams(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            run = root / "attempt"
+            run.mkdir()
+            save(root / "qualified.json", {"build": BUILD, "evidence_sha256": "proof"})
+            checks = [{"id": str(i), "question": f"q{i}", "answer": f"a{i}",
+                       "coursework_status": status, "certification": "확인 필요"}
+                      for i, status in enumerate(("충족", "미충족"))]
+            result = {"url": "https://example.invalid", "build": BASE, "checks": checks}
+            save(run / "public-check.json", result)
+            with self.assertRaisesRegex(ValueError, "build"):
+                store(root, run)
+            result["build"] = BUILD
+            save(run / "public-check.json", result)
+            with closing(sqlite3.connect(root / "public-evaluation.sqlite3")) as db, db:
+                db.executescript(SCHEMA)
+                for position, row in enumerate(checks, 1):
+                    save_attempt(db, "demo-attempt-public", position, {**row, "key": row["id"], "done": True, "build": BUILD})
+            checks[0]["answer"] = "changed"
+            save(run / "public-check.json", result)
+            with self.assertRaisesRegex(ValueError, "archived streams"):
+                store(root, run)
+            marker = root / "published/delivery.json"
+            self.assertFalse(marker.exists())
+            checks[0]["answer"] = "a0"
+            save(run / "public-check.json", result)
+            store(root, run)
+            proof = json.loads(marker.read_bytes())
+            for name, sha in proof["members"].items():
+                self.assertEqual(hashlib.sha256((marker.parent / BUILD / name).read_bytes()).hexdigest(), sha)
+
+    def test_latency_comparison_uses_relative_and_absolute_change(self):
+        arms = {b: {"first_s": {"median": .5, "p95": 1}, "done_s": {"median": 2, "p95": 5}} for b in (BASE, BUILD)}
+        arms[BUILD]["first_s"]["median"] = .6
+        arms[BUILD]["done_s"]["p95"] = 5.6
+        self.assertEqual(speed_findings(arms, BASE, BUILD), [])
+        arms[BUILD]["first_s"]["p95"] = 1.4
+        self.assertEqual(len(speed_findings(arms, BASE, BUILD)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

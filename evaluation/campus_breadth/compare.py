@@ -11,6 +11,7 @@ from evaluation.additional_holdout.report import spreadsheet_value
 from evaluation.audit_split.capture import records
 from evaluation.campus_breadth.campaign import immutable, matched_prefixes
 from evaluation.campus_breadth import paired_latency
+from evaluation.campus_breadth.publication import speed_findings
 from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read
 from evaluation.history_replay.verify_uploads import assess
@@ -111,6 +112,7 @@ def compare(assets,left,right,history_only=False):
     else:
         closed=[paired_latency.collect([base/b/"breadth",base/b/"replacements"],b,None) for b in names]
     info["paired_latency"]=paired_latency.compare(*closed,left,right,out/"paired-latency.jsonl.gz")
+    slower=["latency/"+v for v in speed_findings(info["paired_latency"]["arms"],left,right)]
     if history_only:
         pending=list(read(base/right/"historical-matched-items.json"))
         for suite in ("primers","room-limit"):
@@ -119,12 +121,12 @@ def compare(assets,left,right,history_only=False):
             for row in records(folder/"responses.jsonl"):
                 item=finding(suite,row,grades[row["key"]])
                 if item:pending.append(item)
-        functional=[]
+        functional=list(slower)
         if not info["room_limit_protocol"][right]["result"]["passed"]:functional.append("room-limit")
         functional.extend("workbook/"+key for key in info["historical_workbooks"][right]["failures"])
         immutable(out/"historical-review.json",{"build":right,"items":pending,"functional":functional})
     else:
-        immutable(out/"independent-review.json",{"build":right,"items":independent_findings,"functional":workbook_issues})
+        immutable(out/"independent-review.json",{"build":right,"items":independent_findings,"functional":[*workbook_issues,*slower]})
     (out/"metrics.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     with gzip.open(out/"item-evidence.jsonl.gz","wt",encoding="utf8") as fd:
         for row in anomalies:fd.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")

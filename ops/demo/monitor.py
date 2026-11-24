@@ -1,6 +1,7 @@
 """Check from inside the lab and through the public edge. Retry repeated outages."""
 import json
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -11,20 +12,51 @@ state = json.loads(state_file.read_text()) if state_file.exists() else {}
 config = dict(line.split("=", 1) for line in (base / "private/ingress.env").read_text().splitlines() if "=" in line)
 site = config.get("DEMO_SITE_URL", "https://cwnu-cse-demo.vercel.app")
 expected = (base / "current").resolve().name
+def get_json(url):
+    request=urllib.request.Request(url,headers={"ngrok-skip-browser-warning":"health"})
+    with urllib.request.urlopen(request,timeout=8) as response:
+        return json.load(response)
+
 def reachable(origin):
     try:
-        request = urllib.request.Request(origin + "/api/health", headers={"ngrok-skip-browser-warning":"health"})
-        with urllib.request.urlopen(request, timeout=8) as response:
-            data = json.load(response)
+        data = get_json(origin + "/api/health")
         return (data["build"] == expected and data["source_pages"] == 615
                 and data.get("excerpt_pages") == 19 and data.get("university_offering_rows",0) > 4000)
     except (OSError, ValueError, KeyError):
         return False
 
+def model_available(role):
+    try:
+        if role=="writer":
+            return any(m["name"]=="qwen3.8:27b-q4_K_M" for m in get_json("http://127.0.0.1:18986/api/tags")["models"])
+        spec=json.loads((base/"current/lab/distilled/artifact/training.json").read_bytes())
+        return get_json("http://127.0.0.1:19804/health")["adapter"]==spec["adapter_sha256"]
+    except (OSError,ValueError,KeyError):
+        return False
+
+def graph_available():
+    from neo4j import GraphDatabase
+    from neo4j.exceptions import DriverError, Neo4jError
+    try:
+        config=json.loads((base/"private/handbook-neo4j.json").read_bytes())
+        with GraphDatabase.driver(config["uri"],auth=(config["username"],config["password"]),connection_timeout=4,
+                                  connection_acquisition_timeout=6,max_transaction_retry_time=0) as driver:
+            with driver.session(database=config["database"]) as session:
+                return bool(session.run("MATCH (d:UniversityDoc {ready:true}) RETURN d.id LIMIT 1").single())
+    except (OSError,ValueError,KeyError,DriverError,Neo4jError):
+        return False
+
 local = reachable("http://127.0.0.1:19929")
 public = reachable(site) if local else None
 origin = (True if public else reachable(config["DEMO_PUBLIC_URL"])) if local else None
-for unit, ok in (("web", local), ("ingress", origin), ("gateway", public if origin else None)):
+checks=[("web",local),("ingress",origin),("gateway",public if origin else None)]
+if "--dependencies" in sys.argv:
+    checks.extend([("handbook-graph",graph_available()),("model@writer",model_available("writer")),
+                   ("model@planner",model_available("planner"))])
+if "--check-only" in sys.argv:
+    print(json.dumps(dict(checks)))
+    raise SystemExit(0 if all(ok for _,ok in checks) else 1)
+for unit, ok in checks:
     if ok is None:
         continue
     prev = state.get(unit, {})

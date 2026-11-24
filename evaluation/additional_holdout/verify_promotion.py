@@ -1,26 +1,36 @@
 """Verify the qualified build through the public URL with two original student conditions."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
 import re
 
 import httpx
-from evaluation.history_replay.replay import ask
+from evaluation.history_replay.replay import append, ask
 
 
-def verify(url, expected_build, exam, output):
+def verify(url, expected_build, exam, output, browser=False, archive=None):
     cases=json.loads((exam/"cases.json").read_bytes())
     files=json.loads((exam/"sheets.json").read_bytes())
     selected=[next(c for c in cases if c["fixture"]==fx) for fx in ("CSE-J001","CSE-J002")]
     records=[]
+    if archive:
+        archive.mkdir(parents=True,exist_ok=True)
+        (archive/"cases.json").write_text(json.dumps(selected,ensure_ascii=False),encoding="utf8")
+    headers={"User-Agent":"Mozilla/5.0 (compatible; CWNU public demo check)"} if browser else {"ngrok-skip-browser-warning":"demo-check"}
     with httpx.Client(base_url=url,timeout=55,follow_redirects=True,trust_env=False,
-                      headers={"ngrok-skip-browser-warning":"demo-check"}) as client:
+                      headers=headers) as client:
+        if browser:
+            home=client.get("/").raise_for_status()
+            if "text/html" not in home.headers.get("content-type","") or not re.search(r'''id=["']q["']''',home.text):
+                raise ValueError("Public URL did not return the student chat page")
         health=client.get("/api/health").raise_for_status().json()
         if health["build"]!=expected_build or health["source_pages"]!=615 or health["answer_mode"]!="grounded_llm_stream":
             raise ValueError("Public URL does not serve the qualified build")
         writer=health["models"]["answer"]
         if writer!="qwen3.8:27b-q4_K_M":raise ValueError("Different answer model on the public URL")
+        if archive:(archive/"health.json").write_text(json.dumps(health,ensure_ascii=False),encoding="utf8")
         for case in selected:
             spec=files[case["fixture"]];file=exam/spec["file"]
             if hashlib.sha256(file.read_bytes()).hexdigest()!=spec["sha256"]:
@@ -28,11 +38,24 @@ def verify(url, expected_build, exam, output):
             with file.open("rb") as stream:
                 result=client.post("/api/audit",data=spec["form"],files={"workbook":(file.name,stream)})
             data=result.raise_for_status().json()
+            if archive:
+                append(archive/"workbooks.jsonl",{"id":case["fixture"],"build":expected_build,"sha256":spec["sha256"],
+                       "form":spec["form"],"expected":spec["expected"],"actual":{k:v for k,v in data.items() if k!="audit_id"},
+                       "differences":[] if data.get("coursework_status")==spec["coursework_status"] and
+                       (data.get("graduation_certification") or {}).get("status")==spec["certification_status"] else ["decision"]})
             course=data.get("coursework_status")
             certification=(data.get("graduation_certification") or {}).get("status")
             if (course,certification)!=(spec["coursework_status"],spec["certification_status"]):
                 raise ValueError(f"Public transcript decisions differ for {case['id']}")
-            response=ask(client,case["question"],data["audit_id"],room_mode=True)
+            entry={k:case[k] for k in ("id","key","question","primer","fixture","expected")}
+            entry.update(build=expected_build,recorded_utc=datetime.now(timezone.utc).isoformat())
+            if archive:append(archive/"issued.jsonl",entry)
+            try:
+                response=ask(client,case["question"],data["audit_id"],room_mode=True)
+            except Exception as exc:
+                if archive:append(archive/"responses.jsonl",{**entry,"done":False,"error":type(exc).__name__})
+                raise
+            if archive:append(archive/"responses.jsonl",{**entry,**{k:v for k,v in response.items() if k!="_room"}})
             generation=response.get("writer") or {}
             if not (response["done"] and response["first_s"] is not None and
                     generation.get("source")=="model_stream" and generation.get("model")==writer and
@@ -51,4 +74,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("url");parser.add_argument("expected_build")
     parser.add_argument("exam",type=Path);parser.add_argument("output",type=Path)
+    parser.add_argument("--browser",action="store_true")
+    parser.add_argument("--archive",type=Path)
     verify(**vars(parser.parse_args()))

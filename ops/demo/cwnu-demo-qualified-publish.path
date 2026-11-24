@@ -1,0 +1,9 @@
+[Unit]
+Description=Open the verified CWNU demo after the private comparison is complete
+
+[Path]
+PathExists=%h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/audit-split-paired/campus-breadth/finished/delivery.json
+Unit=cwnu-demo-qualified-publish.service
+
+[Install]
+WantedBy=default.target
