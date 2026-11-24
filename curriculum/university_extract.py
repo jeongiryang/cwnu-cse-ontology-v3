@@ -26,24 +26,25 @@ IMAGE_TEXT = {
 }
 
 
+def physical_table(table):
+    rows = table.extract(x_tolerance=2, y_tolerance=3)
+    xs = sorted({c[0] for c in table.cells} | {c[2] for c in table.cells})
+    ys = sorted({c[1] for c in table.cells} | {c[3] for c in table.cells})
+    cells = []
+    for row, values in zip(table.rows, rows, strict=True):
+        for box, value in zip(row.cells, values, strict=True):
+            if box:
+                left, top, right, bottom = box
+                cells.append([ys.index(top), xs.index(left), ys.index(bottom), xs.index(right), value or ""])
+    return {"x": [round(x, 2) for x in xs], "y": [round(y, 2) for y in ys], "cells": cells}
+
+
 def page_data(page):
     number = page.page_number
     text = page.extract_text(x_tolerance=2, y_tolerance=3) or ""
     lines = [[round(l["top"],1), round(l["bottom"],1), l["text"]]
              for l in page.extract_text_lines(return_chars=False)]
-    tables = []
-    for table in page.find_tables():
-        rows = table.extract(x_tolerance=2, y_tolerance=3)
-        xs = sorted({c[0] for c in table.cells} | {c[2] for c in table.cells})
-        ys = sorted({c[1] for c in table.cells} | {c[3] for c in table.cells})
-        # Store every physical cell once and its exclusive span in the row/column grid.
-        cells = []
-        for row, values in zip(table.rows, rows, strict=True):
-            for box, value in zip(row.cells, values, strict=True):
-                if box:
-                    left,top,right,bottom = box
-                    cells.append([ys.index(top),xs.index(left),ys.index(bottom),xs.index(right),value or ""])
-        tables.append({"x":[round(x,2) for x in xs],"y":[round(y,2) for y in ys],"cells":cells})
+    tables = [physical_table(table) for table in page.find_tables()]
     images = [[round(im[k],1) for k in ("x0","top","x1","bottom")] for im in page.images]
     return {"page":number,"size":[float(page.width),float(page.height)],"text":text,
             "image_text":IMAGE_TEXT.get(number,""),"images":images,"lines":lines,"tables":tables}

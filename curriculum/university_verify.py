@@ -4,7 +4,7 @@ import json
 
 from .store import connection
 from .university_extract import SOURCE
-from .university_graph import DEPARTMENTS,DOC,ORIGINAL_SHA256,contents,norm
+from .university_graph import DEPARTMENTS,DOC,LAYOUT_VERSION,ORIGINAL_SHA256,contents,norm
 
 
 def verify():
@@ -36,7 +36,8 @@ def verify():
         if key not in expected or expected.pop(key)!=value:raise ValueError(f"Source graph differs at {key}")
     with driver,driver.session(database=db) as session:
         with session.begin_transaction() as tx:
-            document=tx.run("MATCH (d:UniversityDoc {id:$id,ready:true}) RETURN d.sha256",id=DOC).single(strict=True)
+            document=tx.run("MATCH (d:UniversityDoc {id:$id,version:$version,ready:true}) RETURN d.sha256",
+                            id=DOC,version=LAYOUT_VERSION).single(strict=True)
             if document[0]!=ORIGINAL_SHA256:raise ValueError("Handbook document identity mismatch")
             for record in tx.run("MATCH (s:UniversityScope) RETURN properties(s)"):
                 scope=record[0].copy();scope.pop("edition",None);scope.pop("cid",None)

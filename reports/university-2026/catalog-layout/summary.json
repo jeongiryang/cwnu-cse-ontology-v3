@@ -1,0 +1,28 @@
+{
+  "source_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+  "pdf_pages": 615,
+  "coverage": "원본 7쪽에서 복원한 학과 정규 편성표. 학과, 학수번호, 과목명, 영문명, 학점 및 PDF면이 모두 일치해야 통과. 모델 응답 생성 전 실제 Neo4j 조회 단계만 측정.",
+  "departments": {
+    "지능로봇융합공학과": 44,
+    "전자공학과": 45,
+    "불어불문학과": 35
+  },
+  "independent_physical_cells": 1649,
+  "catalog_lookup": {
+    "baseline": {
+      "exact": 0,
+      "n": 124,
+      "sha256": "b936f849cfd1b2b437598e9afd7c5ad640fe18e8a2eb74ffcec62e39c26ca982"
+    },
+    "candidate": {
+      "exact": 124,
+      "n": 124,
+      "sha256": "bbd12663165bc2bc81a161446df9b436552c014d5215e0e8cd1d5edb9a1953c3"
+    }
+  },
+  "previous_valid_rows_identical": 4234,
+  "superseded_fragment_rows": 70,
+  "baseline_offering_rows": 4304,
+  "candidate_offering_rows": 4358,
+  "idempotent_graph_reload": true
+}

@@ -7,12 +7,14 @@ import json
 import re
 
 from .extract import ORIGINAL_SHA256
-from .university_extract import CHAPTERS, read_pages
-from .store import connection
+from .university_extract import CHAPTERS, RAW, read_pages
+from .store import ROOT, connection, read_bundle
 
 DOC = "cwnu:changwon:2026"
 CODE = re.compile(r"[A-Z]{2,6}[0-9]{3,5}")
-LAYOUT_VERSION = "2026-11-24-1"
+LAYOUT_VERSION = "2026-11-24-2"
+COURSE_LAYOUTS = ROOT / "data" / "university-course-layouts.json.gz"
+COURSE_FIELDS = ("code", "name", "english", "category", "area", "credits", "year", "term")
 DEPARTMENTS = {"학과","존속학과","자율전공학부"}
 
 
@@ -123,8 +125,33 @@ def table_units(page,ti,table):
                    values=json.dumps(pairs,ensure_ascii=False,separators=(",",":")),**fields)
 
 
-def contents():
+def restore_catalog_tables(page, corrections):
+    """Keep the original rows addressable and index courses from the verified printed grid."""
+    previous = {row["id"]: row for row in page["units"] if row["kind"] == "교과목"}
+    retired = []
+    for correction in corrections:
+        for row_id in correction["retired_rows"]:
+            row = previous.pop(row_id)
+            retired.append(row_id)
+            for field in COURSE_FIELDS:
+                row.pop(field, None)
+            row["kind"] = "표행"
+        table = correction["grid"]
+        page["tables"].append(table)
+        page["units"].extend(table_units(page, len(page["tables"]), table))
+    page["retired_course_rows"] = retired
+
+
+def contents(*, use_catalog_layouts=True):
     pages=list(read_pages());scopes=toc(pages)
+    corrections = {}
+    if use_catalog_layouts:
+        recovered = read_bundle(COURSE_LAYOUTS)
+        with RAW.open("rb") as source:
+            if (recovered["pdf_sha256"] != ORIGINAL_SHA256
+                    or recovered["tables_sha256"] != hashlib.file_digest(source, "sha256").hexdigest()):
+                raise ValueError("Recovered course layouts belong to a different handbook export")
+        corrections = recovered["pages"]
     chapter_ids={name:f"{DOC}:ch{i:02}" for i,name in enumerate(CHAPTERS.values(),1)}
     chapter_ids["표지 및 목차"]=f"{DOC}:ch00"
     for p in pages:
@@ -147,6 +174,8 @@ def contents():
         for i,text in enumerate(paragraphs):
             if text:p["units"].append(dict(id=f"{DOC}:p{number}:b{i}",kind="본문",text=text,caption=""))
         for ti,t in enumerate(p["tables"],1):p["units"].extend(table_units(p,ti,t))
+        if str(number) in corrections:
+            restore_catalog_tables(p, corrections[str(number)])
     return pages,scopes,chapter_ids
 
 
@@ -162,7 +191,8 @@ def install():
             for label in ["UniversityDoc","UniversityChapter","UniversityScope","UniversityPage","UniversityTable","UniversityEvidence","UniversityCell","UniversityCourse"]:
                 session.run(f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:{label}) REQUIRE n.id IS UNIQUE").consume()
             # A single transaction per page makes retries harmless. Readers use only the verified edition.
-            session.run("MERGE (d:UniversityDoc {id:$id}) ON CREATE SET d.sha256=$sha,d.ready=false RETURN d.sha256 AS sha",
+            session.run("MERGE (d:UniversityDoc {id:$id}) ON CREATE SET d.sha256=$sha "
+                        "WITH d WHERE d.sha256=$sha SET d.ready=false RETURN d.sha256 AS sha",
                         id=DOC,sha=ORIGINAL_SHA256).single(strict=True)
             session.run("MATCH (d:UniversityDoc {id:$id}) UNWIND $rows AS r MERGE (c:UniversityChapter {id:r.id}) SET c.title=r.title MERGE (d)-[:HAS_CHAPTER]->(c)",
                         id=DOC,rows=[{"id":v,"title":k} for k,v in chapters.items()]).consume()
@@ -172,6 +202,14 @@ def install():
             for p in pages:
                 n=p["page"];pid=f"{DOC}:p{n}"
                 def write(tx):
+                    retired = p.get("retired_course_rows", [])
+                    if retired:
+                        tx.run("""MATCH (u:UniversityEvidence) WHERE u.id IN $ids
+                            REMOVE u.code,u.name,u.english,u.category,u.area,u.credits,u.year,u.term""",
+                               ids=retired).consume()
+                        tx.run("""MATCH (c:UniversityCourse)-[link:OFFERED_AS]->(u:UniversityEvidence)
+                            WHERE u.id IN $ids DELETE link WITH DISTINCT c
+                            WHERE NOT EXISTS { MATCH (c)--() } DELETE c""", ids=retired).consume()
                     tx.run("""MATCH (c:UniversityChapter {id:$chapter}) MERGE (p:UniversityPage {id:$id})
                         SET p+=$props MERGE (c)-[:HAS_PAGE]->(p) WITH p UNWIND $scopes AS sid
                         MATCH (s:UniversityScope {id:sid}) MERGE (s)-[:COVERS]->(p)""",id=pid,chapter=chapters[p["chapter"]],scopes=p["scopes"],

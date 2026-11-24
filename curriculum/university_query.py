@@ -8,7 +8,7 @@ from .context_resolution import credit_field, departments
 
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
-from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, course_title, norm
+from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
                "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
@@ -63,7 +63,8 @@ class UniversityKnowledge:
         self.knowledge=knowledge
         self.edition=ORIGINAL_SHA256
         with knowledge.session() as session:
-            ready=session.run("MATCH (d:UniversityDoc {id:$id,sha256:$sha,ready:true}) RETURN d.id",id=DOC,sha=ORIGINAL_SHA256).peek()
+            ready=session.run("MATCH (d:UniversityDoc {id:$id,sha256:$sha,version:$version,ready:true}) RETURN d.id",
+                              id=DOC,sha=ORIGINAL_SHA256,version=LAYOUT_VERSION).peek()
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
