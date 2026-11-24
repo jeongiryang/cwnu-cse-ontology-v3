@@ -166,6 +166,12 @@ class PersonalScope(unittest.TestCase):
         self.assertEqual(result["취득성적"],"C+")
         self.assertEqual(result["미취득성적"],"F")
 
+    def test_foundation_subtotal_uses_its_own_requirement(self):
+        trace,text,_=self.ask("단일전공의 기초교양을 현재 4학점 이수했다면 기초교양 총량에서 모자란 학점은?")
+        packet=json.loads(text.split("\n근거·계산값\n")[1])
+        self.assertEqual(packet["계산·조회결과"],{"기준":9,"취득":4,"부족학점":5})
+        self.assertTrue(trace["executed_cypher"])
+
     def test_published_area_requirement_and_total_are_distinct(self):
         tr,text,_=self.ask("균형교양 12학점을 채웠지만 자연·과학·기술의 이해 과목이 없습니다. 영역 조건을 충족했나요?")
         evidence=json.loads(text.split("\n근거·계산값\n")[1])

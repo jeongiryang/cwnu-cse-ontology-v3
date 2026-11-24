@@ -21,8 +21,12 @@ def track_fields(q):
         ("major_advanced_credits","심화전공"),
         ("major_total_credits","전공총|전공합|전체전공|전공을|최소전공요구|전공최소|전공몇")
     ]
+    # A subtotal such as '기초교양 총량' is one metric. A separately
+    # mentioned graduation total or general-education total still matches.
+    overall=re.sub(r"(?:기초교양|균형교양)(?:영역)?(?:의)?(?:총이수학점|총학점|총량|학점합계|합계)?"," ",q)
     for k,exp in patterns:
-        if re.search(exp,q):fields.append(k)
+        subject=overall if k in ("graduation_total_credits","general_total_credits") else q
+        if re.search(exp,subject):fields.append(k)
     if "교양잔여" in q and "졸업잔여" not in q and "graduation_remaining_credits" in fields:fields.remove("graduation_remaining_credits")
     if re.search("심화(?:제외|전공을제외|빼|전공빼)",q) and "major_advanced_credits" in fields:fields.remove("major_advanced_credits")
     return fields

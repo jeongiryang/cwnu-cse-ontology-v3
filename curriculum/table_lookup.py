@@ -55,7 +55,7 @@ def obligation(knowledge, question, courses):
     return None
 
 
-def track_answer(knowledge, q):
+def track_answer(knowledge, q, question=None):
     tracks=[r for r in knowledge.rules if r["kind"]=="CurriculumTrack"]
     selected=[r for r in tracks if r["degree_track"] in q or (r["degree_track"]=="단일전공" and re.search("컴공단일|단일컴공|단일인데",q))]
     unknown = re.search("모르|모름|몰라|모릅|안말|안적|말씀드리지|알려주지|말하지않",q)
@@ -93,10 +93,10 @@ def track_answer(knowledge, q):
             return table_answer(dict(전공선택합계=base+advanced),selected,["major_elective_credits","major_advanced_credits","sum"])
         if re.search("부족|모자|더필요|더채|더들|통과|충족이라고",q) and not re.search("면제|영역|어떤과목|무슨과목|목록",q):
             if not keys and re.search(r"전공(?:만|\d)",q):keys=["major_total_credits"]
-            earned=re.findall(r"(?<!\d)(\d{1,3})(?:학점|점|들었|부족|인데|취득|이수)",q)
+            numeric_text=re.sub(r"\s+","",question or q).replace("학쩜","학점")
+            earned=re.findall(r"(?<![\d.])(\d{1,3}(?:\.\d+)?)(?:학점|점|들었|부족|인데|취득|이수)",numeric_text)
             if len(set(earned))==1 and len(keys)==1 and isinstance(track.get(keys[0]),int):
-                field=keys[0];value=int(earned[0]);limit=track[field];missing=max(0,limit-value)
-
+                field=keys[0];value=float(earned[0]);limit=track[field]
                 return table_answer(dict(기준=limit,취득=value,부족학점=max(0,limit-value)),selected,[field,"shortfall"])
     if re.search("졸업요건|주요학점|전체요건|졸업기준.*한번에",q) and len(selected)==1:
         r=selected[0]; cap=next(x for x in knowledge.rules if x["kind"]=="CreditRecognitionCap")
@@ -273,4 +273,4 @@ def scoped_lookup(knowledge,question):
         if len(rows)==1:
             r=rows[0]
             return table_answer({},rows,["method","credits"])
-    return track_answer(knowledge,q)
+    return track_answer(knowledge,q,question)
