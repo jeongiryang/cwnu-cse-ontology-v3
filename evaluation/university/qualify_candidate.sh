@@ -24,6 +24,7 @@ for lane in legacy independent;do
     "$python" -u -m evaluation.history_replay.replay "$dest" "$runner" "$candidate" --rooms \
         --production "$endpoint" --transcripts "$endpoint" --grounded-writer qwen3.8:27b-q4_K_M
 done
+export PRIOR_LEGACY="$old" PRIOR_INDEPENDENT="$new"
 bash "$runner/evaluation/university/qualify_results.sh" "$orig_candidate" "$new_candidate" "$runner"
 "$python" -m evaluation.university.compare_releases "$old" "$orig_candidate" "$orig_candidate/report/release-comparison.json"
 "$python" -m evaluation.university.compare_releases "$new" "$new_candidate" "$new_candidate/report/release-comparison.json"

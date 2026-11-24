@@ -21,15 +21,25 @@ def workbooks(d):
     return result
 
 
-def reuse(run, archives):
-    refs=references();source=read_jsonl(run/"responses.jsonl");books=workbooks(run)
+def independent_references(path):
+    return {r["key"]:{"references":[r["expected"]],"after":{"current":r["expected"]}} for r in json.loads(path.read_bytes())}
+
+
+def reuse(run, archives, cases=None):
+    refs=independent_references(cases) if cases else references();source=read_jsonl(run/"responses.jsonl");books=workbooks(run)
     filled={reader:{r["key"] for r in read_jsonl(run/f"{reader}.jsonl")} if (run/f"{reader}.jsonl").exists() else set()
             for reader in ("reader4","reader27")}
     audit=[]
     for archive in archives:
         previous={r["key"]:r for r in read_jsonl(archive/"responses.jsonl")}
         old_books=workbooks(archive)
-        records=json.loads(gzip.decompress((archive/"assessment.json.gz").read_bytes()))
+        if cases:
+            previous_refs=independent_references(archive/"grading-cases.json")
+        else:previous_refs=refs
+        if (archive/"assessment.json.gz").is_file():
+            records=json.loads(gzip.decompress((archive/"assessment.json.gz").read_bytes()))
+        else:
+            records={f"{reader}.jsonl":read_jsonl(archive/f"{reader}.jsonl") for reader in filled}
         votes={reader:{r["key"]:r for r in records[f"{reader}.jsonl"]} for reader in filled}
         for row in source:
             key=row["key"];old=previous.get(key)
@@ -39,7 +49,7 @@ def reuse(run, archives):
             if row["primer"] and (row.get("prior") or {}).get("answer")!=(old.get("prior") or {}).get("answer"):continue
             if (row.get("trace") or {}).get("document","excerpt")!=(old.get("trace") or {}).get("document","excerpt"):continue
             packet=grade_input(row,refs[key])
-            if packet!=grade_input(old,refs[key]):continue
+            if key not in previous_refs or packet!=grade_input(old,previous_refs[key]):continue
             answer_sha=sha256(row["answer"].encode()).hexdigest()
             for reader,done in filled.items():
                 v=votes[reader].get(key)
@@ -52,4 +62,5 @@ def reuse(run, archives):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("run",type=Path)
-    parser.add_argument("archives",type=Path,nargs="+");a=parser.parse_args();reuse(a.run,a.archives)
+    parser.add_argument("archives",type=Path,nargs="+");parser.add_argument("--cases",type=Path)
+    a=parser.parse_args();reuse(a.run,a.archives,a.cases)

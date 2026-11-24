@@ -18,12 +18,15 @@ for directory in map(Path,sys.argv[1:]):
     if [s["key"] for s in samples]!=[c["key"] for c in cases]:
         raise ValueError(f"Unsealed capture at {directory}")
 PY
-"$python" -m evaluation.grounded_writer.reuse "$old" reports/grounded-writer/optimized reports/grounded-writer/first
+archives=(reports/grounded-writer/optimized reports/grounded-writer/first)
+if [[ -n "${PRIOR_LEGACY:-}" ]];then archives+=("$PRIOR_LEGACY");fi
+"$python" -m evaluation.grounded_writer.reuse "$old" "${archives[@]}"
 for run in "$old" "$new";do
     extra=();explicit=();mode=()
     if [[ "$run" == "$new" ]];then
         "$python" -m evaluation.university.reference_errata "$run"
         extra=(--cases "$run/grading-cases.json")
+        if [[ -n "${PRIOR_INDEPENDENT:-}" ]];then "$python" -m evaluation.grounded_writer.reuse "$run" "$PRIOR_INDEPENDENT" "${extra[@]}";fi
     else explicit=(--explicit "$run/explicit.json");mode=(--legacy);fi
     "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader4.jsonl" \
         --protocol vllm --url "${REVIEW4_URL:-http://127.0.0.1:19631}" --model Qwen/Qwen3.5-4B --workers 12 "${extra[@]}" &
