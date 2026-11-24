@@ -1,0 +1,128 @@
+{
+  "df6f79a852398de32a05": {
+    "id": "HCTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "edff5d6f30d040200f230b0914a23a67d60a6a0cf0e8e49510611131e04e3d7e"
+  },
+  "ce95cc651a07b25bcc35": {
+    "id": "HCTX01-2",
+    "grade": "F",
+    "reason": "직전 답변에서 먼저 적은 논리설계를 고르지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "af6cdc4ff66a081a5a5b950b6d78bf63d49c27e44d8a053385ecaa4afc4b05dd"
+  },
+  "d3742699806677d6e451": {
+    "id": "HCTX01-3",
+    "grade": "F",
+    "reason": "정정된 후자 컴퓨터그래픽스를 연결하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "51926202b8755c8e13dff0b584494379d3c03167c92382278db085e42e0c1d38"
+  },
+  "342f46b0b7f9cd5d3769": {
+    "id": "HCTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "474fa7e84db8009879dab5b147c1229dcf09499cbc268c66c17bb34155e08a3e"
+  },
+  "dca8db85a94608196f60": {
+    "id": "HCTX02-2",
+    "grade": "F",
+    "reason": "졸업총학점 대신 전공 78학점을 꺼내고 법학과 비교 행을 잃었다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "5fdc8abe63acfd74c8b99e12a3da30dd960af6661e0a79357fc09a83c98fd27b"
+  },
+  "bb30de223a3913bb8482": {
+    "id": "HCTX02-3",
+    "grade": "S",
+    "reason": "원본 124면을 포함했지만 학과 전체의 3면을 제시했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "7c1b5c8636d272ddde62061699030c8076bd567230dc80bd68dea412e2f80243"
+  },
+  "0f6813e3666895f91a96": {
+    "id": "HCTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "71172b44ba336626b305e83aa38541a06d87293b07fe2519fb7f9e78864c6153"
+  },
+  "156f4d189dc9004a52fb": {
+    "id": "HCTX03-2",
+    "grade": "F",
+    "reason": "앞선 학년·학기 요청을 잃어 다른 항목을 확인하라고 했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c9c68e628acbafdcc54c3ce98c9c51350149dcfeb5a69172f421c358c22c0d6e"
+  },
+  "caadd3ea451ca67eaa5e": {
+    "id": "HCTX03-3",
+    "grade": "F",
+    "reason": "교체한 강좌 대신 과거 교양 규정으로 연결했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d429ffeaae4326571563542752a57b29ba71a199692c35adb40ed5468c6c09f1"
+  },
+  "81b4986a4a47d5e2706b": {
+    "id": "HCTX04-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "cc731a1df4c3ab0fdaf48ffc10548d56539d155deddf46e552da12f0263bb8d0"
+  },
+  "84cf9718ccc73d5f7a0b": {
+    "id": "HCTX04-2",
+    "grade": "F",
+    "reason": "바로 앞 구급법의 이수구분을 다시 묻도록 했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "ce93f9b3f9ba8a45164dba9b89547c78d7e53e53c9479e0a55da9cabec3b4d4e"
+  },
+  "b516e22d15f76fbc3f11": {
+    "id": "HCTX04-3",
+    "grade": "F",
+    "reason": "구급법 행이 빠져 합계가 없다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0f1c206996bf83268cb060791565189788bfe9510f5e2a39fbae1a67228ddf8c"
+  },
+  "360762fff5dca58b5f91": {
+    "id": "HCTX05-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "1a9f7c638aa877b03c043454ab48b4e4686ebaba52cf88cc9e53adcfe0ee97eb"
+  },
+  "dcd23ec2e878adf57be0": {
+    "id": "HCTX05-2",
+    "grade": "S",
+    "reason": "새 과목명만 제시해 두 과목을 함께 요청한 조건을 빠뜨렸다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "cea1fe021ae00eed556eef1737e682d676d3ca7fd54eda67f88569413cfcda7e"
+  },
+  "e2507e074a495e108a67": {
+    "id": "HCTX05-3",
+    "grade": "F",
+    "reason": "두 강좌의 편성학기를 조회하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "25af1961fdbebcf52b09fa13b925584e23154c669c0562bd67a355f30c251f8a"
+  },
+  "81ab59a0da4f21e6bea2": {
+    "id": "HCTX06-1",
+    "grade": "S",
+    "reason": "대상을 알 수 없다고 답했지만 비교할 과목을 묻지 않았다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "9590e55d0ea86bd9a6e08fcb9010cd26626bc9a2c3afd91eaf810a439bf12fcf"
+  },
+  "0aca4caa1199ed395d2a": {
+    "id": "HCTX06-2",
+    "grade": "S",
+    "reason": "법제사 3학점만 가져와 동점이라는 결론을 놓쳤다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "3620625abb227456d19e2635018fd8292e525a216a8dac469f85a19f7b36e8a0"
+  },
+  "bee6b413b19ac9a0456a": {
+    "id": "HCTX06-3",
+    "grade": "F",
+    "reason": "두 과목의 합산 요청을 연결하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "40ce302e29cd920a72adde02b8a8aa8d311297f129883009a016a0de130fc083"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "unit": "cwnu-2026-full-legacy-qualification.service",
+  "procedure": "Pause only the evaluator at its append-open boundary after the timed HTTP response. Keep graph, model and student API running.",
+  "start": "2026-11-24T09:13:31.971974+00:00",
+  "archived_before": 1022,
+  "pilot_complete": true,
+  "resumed_at": "2026-11-24T09:17:07.445970+00:00"
+}

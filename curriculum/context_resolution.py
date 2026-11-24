@@ -28,7 +28,7 @@ def departments(knowledge,text):
     if not university:return []
     q=norm(text)
     result=[s["title"] for s in university.scopes_in(q) if s["kind"] in DEPARTMENTS]
-    if re.search("컴공(?:과|전공|학생|단일|복수|인데|에서|의|이|과목|$)",q) and "컴퓨터공학과" not in result:
+    if "컴공" in q and "컴퓨터공학과" not in result:
         result.append("컴퓨터공학과")
     if "건축학부" in q and not any("건축학부" in d for d in result):
         result.extend(s["title"] for s in university.scopes if s["title"].startswith("건축학부 ") and s["kind"] in DEPARTMENTS)
@@ -40,7 +40,7 @@ def credit_field(question):
     if identifiers(question) or re.search("면제|대체|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정된",q):return None
     if re.search("잔여학점|졸업잔여",q):return "remaining"
     if re.search("전공필수.{0,12}학점|전필.{0,8}학점",q):return "major_required"
-    if re.search("전공.{0,12}(합계|몇학점|이수학점|최소학점)",q) and "졸업총" not in q:return "major"
+    if re.search("전공.{0,12}(합계|몇학점|이수학점|최소학점)",re.sub("|".join(TRACKS),"",q)) and "졸업총" not in q:return "major"
     if re.search("교양.{0,10}(합계|몇학점|이수학점|최소학점)",q):return "general"
     if re.search("졸업.{0,20}(?:총|최소|몇|필요|채워|학점)|(?:몇|총)학점.{0,12}졸업",q):return "total"
     return None
@@ -81,17 +81,19 @@ def identifiers(text):
 def requested_subject(knowledge,question):
     # A student's own department can differ from the handbook table they ask about.
     if re.search("비교|각각|둘다|두학과|차이",norm(question)):return question
-    clause=re.split(r"(?:학생인데|소속인데|인데|소속이지만|학생이지만)[, ]*",question,maxsplit=1)
-    if len(clause)==2 and departments(knowledge,clause[0]) and len(departments(knowledge,clause[1]))==1:
-        return clause[1]
+    parts=re.split(r"(?:학생인데|소속인데|인데|소속이지만|학생이지만|이고[, ]+|[.!?。][ \t]*)",question)
+    for i in range(len(parts)-1,0,-1):
+        target=parts[i].strip()
+        if target and departments(knowledge," ".join(parts[:i])) and len(departments(knowledge,target))==1:
+            return target
     return question
 
 
 def direct_followup(knowledge,question,last):
     q=norm(question)
-    if RESTYLE.search(q) and not re.search("처음|두번째|둘|두개|두가지|각각|예외|말고",q):
+    if RESTYLE.search(q) and not re.search("처음|두번째|둘|두개|두가지|각각|예외|말고|같이|까지|추가|붙여|넣어|포함|더해서|도함께",q):
         return {"action":"restate","lookup":last["resolved"],"turns":[last["n"]]}
-    if re.search("바꿔|정정|각각|두번째|둘|처음|비교|아니|말고",q) or departments(knowledge,question) or identifiers(question):
+    if re.search("바꿔|바로잡|정정|잘못|각각|번째|뒤쪽|앞쪽|둘|두개|두가지|두과목|합쳐|합하면|같이|까지|추가|처음|비교|아니|말고",q) or departments(knowledge,question) or identifiers(question):
         return None
     subjects=departments(knowledge,last["resolved"])
     if len(subjects)>1:return None
@@ -115,6 +117,8 @@ async def resolve(knowledge,models,question,prior,audit=None):
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
     if not prior:
+        if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
+            return clarify(question,"비교 대상")
         if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and re.search("두번째|첫번째|그거|그과목|그수치|아까|앞에서|방금",q):
             return clarify(question,"앞에서 언급한 대상")
         return check_scope(knowledge,dict(fresh,reset=reset),audit)
@@ -124,7 +128,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
     if pending=="학과·전공" and "건축" in last["resolved"] and re.fullmatch(r"[45]년제(?:요|입니다|예요|에요)?[.!?]?",q):
         duration=q[:3]
         named=[s["title"] for s in knowledge.university.scopes if s["title"].startswith("건축학부 ") and duration in s["title"]]
-    if len(named)==1 and credit_field(question) and not re.search("같은|방금|아까|차이|그중|단일이라고",q):
+    if len(named)==1 and credit_field(question) and not re.search("같은|방금|아까|차이|비교|그중|단일이라고|어느쪽",q):
         return check_scope(knowledge,fresh,audit)
     short=len(q)<37 and not re.search(r"근데|새로|다른질문|졸업.{0,12}몇|대신질문",q)
     if pending and short and (pending=="학과·전공" and len(named)==1 or pending=="이수유형" and any(t in q for t in TRACKS)):
@@ -134,7 +138,12 @@ async def resolve(knowledge,models,question,prior,audit=None):
     elliptical=(len(q)<55 and not named and not identifiers(question)
                 and re.search("영문명|학수번호|편성학기|몇학점|학점만|합계도|같이|근거|성적표없이|요건만|왜|예외|예시|어떻게|도알려|수치는|그게|만약",q))
     requires=bool(DEPENDENT.search(q) or pending and short or elliptical or re.fullmatch(r"(왜요|왜죠|예를들면|다음은|예외는|그리고|근거는)[.?!？]*",q))
-    if not requires:return check_scope(knowledge,fresh,audit)
+    # Short follow-ups often have no explicit Korean reference marker. Resolve them
+    # against verified conversation evidence unless the new topic is self-contained.
+    linked=any(t.get("evidence") or t.get("subjects") or t.get("pages") for t in prior)
+    relational=bool(re.search("비교|각각|어느쪽|앞쪽|뒤쪽|이게|이수업|이과목|저둘|두개|같이|합쳐|합하면|다시",q))
+    if not requires and not relational and (not linked or named or identifiers(question)):
+        return check_scope(knowledge,fresh,audit)
     quick=direct_followup(knowledge,question,last) if not pending else None
     if quick:return check_scope(knowledge,quick,audit)
     if (any(t.get("evidence") or t.get("subjects") or t.get("pages") for t in prior)

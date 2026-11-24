@@ -17,7 +17,7 @@ from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
-from .context_resolution import departments as conversation_departments, resolve as resolve_context
+from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
@@ -88,6 +88,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         elif service or other_record_request(question):
             trace["conversation"]={"action":"new","remember":False}
         if not service:service,question=interpret(knowledge,question,previous_question,audit)
+        if university and not audit and not service and re.search("성적표|이수내역|엑셀|파일",question):
+            record=service_answer(question,knowledge)
+            if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
         department_audit=bool(audit and audit.get("source_document")=="university-2026")
         personal_ask=department_audit and re.search("엑셀|성적표|취득|이수표|제 |내 |부족|파일|판정",question)
         if university and not service and personal_ask and not other_record_request(question):
@@ -171,6 +174,18 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 trace["audit_calculation"]=audit.get('audit_trace')
                 route="audit"
             elif service:
+                if university and service.get("처리")=="개인 졸업판정 입력 부족":
+                    year=re.search(r"(?<!\d)(20\d\d|\d\d)\s*학번",question)
+                    depts=conversation_departments(knowledge,question)
+                    tracks=[name for name in TRACKS if name in question.replace(" ","")]
+                    known={}
+                    if year:known["입학년도"]=int(year[1]) if len(year[1])==4 else 2000+int(year[1])
+                    if len(depts)==1:known["학과"]=depts[0]
+                    if len(tracks)==1:known["이수유형"]=tracks[0]
+                    missing=[label for label in ("입학년도","학과","이수유형","본인 이수내역") if label not in known]
+                    service={"처리":service["처리"],"학생이 제공한 정보":known,"추가로 필요한 정보":missing}
+                if university and service.get("처리")=="교육과정 범위 안내" and "지원" in service:
+                    service={**service,"지원":["2026학년도 창원캠퍼스 교육과정","본인 이수내역의 졸업요건 판정"]}
                 packet={"서비스 범위":service}
                 pages,fields,route=[],["app_features"],"service"
             else:

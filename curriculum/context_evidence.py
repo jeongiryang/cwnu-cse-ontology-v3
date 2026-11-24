@@ -21,6 +21,8 @@ def find_scopes(knowledge,question,history):
     if duration and any("건축학부" in x for x in [*scopes,*earlier]):
         scopes=[s["title"] for s in knowledge.university.scopes
                 if s["title"].startswith("건축학부 ") and duration[1]+"년제" in s["title"]]
+    if scopes and re.search("비교|어느 쪽|어느쪽|차이|각각",question):
+        scopes=list(dict.fromkeys([*scopes,*earlier]))
     return (scopes or earlier)[:3]
 
 
@@ -30,11 +32,16 @@ def contextual_packet(knowledge,question,history,audit):
     scopes=find_scopes(knowledge,question,history)
     source_ids=list(dict.fromkeys(turn["evidence"][i] for i in range(12) for turn in reversed(history)
                                  if i<len(turn.get("evidence",[]))))
-    current_course_ids=knowledge.course_ids(question,[])
-    plan=uni.select(question) or {}
-    if plan.get("op")=="courses":
-        current_course_ids=[*plan.get("ids",[]),*current_course_ids]
-    source_ids=list(dict.fromkeys([*current_course_ids,*source_ids]))[:24]
+    # Match the full, current edition even if the previous answer used an excerpt row.
+    current_course_ids=uni.course_evidence(question,scopes)
+    earlier_courses=[]
+    for turn in reversed(history):
+        prior_scopes=turn.get("subjects") or scopes
+        mentioned=uni.course_evidence(turn["resolved"],prior_scopes)
+        verified=[k for k in turn.get("evidence",()) if k in uni.units and uni.units[k]["kind"]=="교과목"]
+        earlier_courses.extend([*mentioned,*verified])
+    course_ids=list(dict.fromkeys([*current_course_ids,*earlier_courses]))
+    source_ids=list(dict.fromkeys([*course_ids,*source_ids]))[:24]
     current_tracks=[name for name in TRACKS if name in norm(question)]
     previous_tracks=next(([name for name in TRACKS if name in norm(t["resolved"])] for t in reversed(history)
                           if any(name in norm(t["resolved"]) for name in TRACKS)),[])
@@ -42,11 +49,11 @@ def contextual_packet(knowledge,question,history,audit):
     if current_tracks and re.search("비교|바뀌|차이|달라|달라지",question):tracks=[*current_tracks,*previous_tracks]
     track_ids=[key for dep in scopes for key in uni.by_dept[dep] if uni.units[key]["kind"]=="학점구조"
                and (not tracks or norm(uni.units[key]["track"]) in tracks)]
-    if current_course_ids and not re.search("졸업|요건|기준",question):track_ids=[]
+    if course_ids and not re.search("졸업|요건|기준|단일전공|복수전공|교양합계",norm(question)):track_ids=[]
     wanted=list(dict.fromkeys([*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
     literal_ids=[k for k in source_ids if k.startswith("pdf19:")]
     page_ids=[int(m[1]) for k in wanted if (m:=re.fullmatch(r"cwnu:changwon:2026:p(\d+)",k))]
-    pages=set();sources=[];records=[];size=0
+    pages=set();sources=[];records=[];schedule={};size=0
     def include(key,page,row):
         nonlocal size
         row["원본PDF면"]=page
@@ -71,6 +78,8 @@ def contextual_packet(knowledge,question,history,audit):
         if r["kind"]=="학점구조":
             row={"학과":r["department"] or r.get("name",""),"이수유형":r["track"],**track_values(r)}
         elif r["kind"]=="교과목":
+            if key in course_ids and r.get("credits") is not None:
+                schedule.setdefault((r["code"],r["name"]),set()).add((r["credits"],r.get("year"),r.get("term")))
             row={k:r.get(v) for k,v in {"학과":"department","과목":"name","학수번호":"code","영문명":"english",
                                          "이수구분":"category","학점":"credits","학년":"year","학기":"term"}.items()}
         else:row={"학과":r["department"],"항목":r.get("caption",""),"근거":r["text"][:460]}
@@ -84,6 +93,14 @@ def contextual_packet(knowledge,question,history,audit):
         row.update(근거=r.get("text","")[:430])
         include(key,page,row)
     packet={"최근문답":model_history(history),"대화에 연결한 근거":records,"현재 조회 학과":scopes}
+    # Offer arithmetic only for a determinate pair. The writer handles references and wording.
+    if len(schedule)==2 and all(len(vals)==1 for vals in schedule.values()):
+        pair=[(name,*next(iter(vals))) for (_,name),vals in schedule.items()]
+        (a,x,year_a,term_a),(b,y,year_b,term_b)=pair
+        packet["두 과목의 비교"]={"비교과목":[a,b],"취득시학점합계":x+y,"학점차이":abs(x-y),
+                              "학점이같음":x==y}
+        if all(v not in ("",None) for v in (year_a,term_a,year_b,term_b)):
+            packet["두 과목의 비교"]["편성학년학기가같음"]=(year_a,term_a)==(year_b,term_b)
     # Keeping the originally displayed location separate prevents an expanded search from shifting a citation.
     if history and history[-1].get("pages"):
         h=history[-1]

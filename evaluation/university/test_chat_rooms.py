@@ -104,6 +104,24 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(plan["action"],"grounded")
         self.model.generate.assert_not_awaited()
 
+    async def test_course_reference_does_not_need_an_explicit_keyword(self):
+        turns=[{"n":1,"q":"이 수업의 영문명","resolved":"간호학과 NSA0072 영문명",
+                "a":"편람 표기를 안내했습니다.","evidence":["row"],"subjects":["간호학과"]}]
+        for q in ("이게 전필이에요, 전선이에요?","뒤쪽 거였어요. 이번엔 코드만 부탁해요.",
+                  "그 두 개는 같은 학기에 같이 편성돼 있어요?","학점까지 붙여서 한 줄로 적어주세요."):
+            with self.subTest(q=q):
+                plan=await resolve(self.knowledge,self.model,q,turns)
+                self.assertEqual(plan["action"],"grounded")
+        self.model.generate.assert_not_awaited()
+
+    async def test_target_clause_and_new_room_missing_comparison(self):
+        q="저는 컴공이고 다른 학과를 조사 중이에요. 26학번 간호학과 단일전공의 졸업 총학점은요?"
+        p=await resolve(self.knowledge,self.model,q,[])
+        self.assertEqual(p["action"],"new");self.assertNotIn("컴공",p["lookup"])
+        p=await resolve(self.knowledge,self.model,"가장 적었던 과목 이름만 다시요.",[])
+        self.assertEqual((p["action"],p["missing"]),("clarify","비교 대상"))
+        self.model.generate.assert_not_awaited()
+
     def test_nested_headers_preserve_underlying_scope(self):
         from curriculum.university_query import track_values
         row={"values":json.dumps([["전공 / 심화전공 / 계","114"],["졸업 학점","140 140"]])}

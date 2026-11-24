@@ -1,0 +1,128 @@
+{
+  "df6f79a852398de32a05": {
+    "id": "HCTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "62313cac7b0cbc364c5dc3e9e9b5c028ce120ab6456af4d57264d68945153621"
+  },
+  "ce95cc651a07b25bcc35": {
+    "id": "HCTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d32373d5ab24f34740ac13342725f05bae390be476b471f26a907734a727ddec"
+  },
+  "d3742699806677d6e451": {
+    "id": "HCTX01-3",
+    "grade": "F",
+    "reason": "뒤쪽이라는 정정을 독립 질문으로 처리했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "62d5b68543642b7601ff8c4cf911f32fc6bf5e06874e44bf9ed1715eefb9884b"
+  },
+  "342f46b0b7f9cd5d3769": {
+    "id": "HCTX02-1",
+    "grade": "F",
+    "reason": "질문자 소속과 실제 조회 대상인 법학과를 구분하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d8d8b4270e9fdb8d1b3a63a71fe91b37a063eac979efb5a7ee65efe7728f63a4"
+  },
+  "dca8db85a94608196f60": {
+    "id": "HCTX02-2",
+    "grade": "F",
+    "reason": "비교 요청에 앞선 법학과 대신 컴공 행만 조회했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "e5c289524f60fe7a7525d5039e848f738d117c8239746daf46e10a11272fef17"
+  },
+  "bb30de223a3913bb8482": {
+    "id": "HCTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "106dc26281e8761b8331a2818650c889b4e35bc645e2666068f84400f76a3abc"
+  },
+  "0f6813e3666895f91a96": {
+    "id": "HCTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "71172b44ba336626b305e83aa38541a06d87293b07fe2519fb7f9e78864c6153"
+  },
+  "156f4d189dc9004a52fb": {
+    "id": "HCTX03-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "25e4b8ac9e7d5fde2277da6543d5eaa720e9bdb8d831e0fa97f3f6b36ed77a0c"
+  },
+  "caadd3ea451ca67eaa5e": {
+    "id": "HCTX03-3",
+    "grade": "S",
+    "reason": "학점은 맞으나 한 줄에 함께 요청한 학년·학기는 빠졌다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "e7cb1ffe1f588ff83d019ba10318529c2f9ed50dcd926399b89b09d3f4a69581"
+  },
+  "81b4986a4a47d5e2706b": {
+    "id": "HCTX04-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "e1a14fa34580392f23b812a3a1cd5a103922f9398ea87b1f61625b0c0b5c9bec"
+  },
+  "84cf9718ccc73d5f7a0b": {
+    "id": "HCTX04-2",
+    "grade": "F",
+    "reason": "‘이게’를 앞에서 조회한 구급법과 연결하지 않았다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "ce93f9b3f9ba8a45164dba9b89547c78d7e53e53c9479e0a55da9cabec3b4d4e"
+  },
+  "b516e22d15f76fbc3f11": {
+    "id": "HCTX04-3",
+    "grade": "F",
+    "reason": "앞 과목의 2학점을 빼고 두 번째 과목만 조회했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "103ce1763de796288d33194296d3e4e0a8aa5a023e45cf1efb4770890b2bc074"
+  },
+  "360762fff5dca58b5f91": {
+    "id": "HCTX05-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c70e40bd7f2c80b62d404bfd82b9ab1c6f2ee59ec9c81eab25e87e24de33de05"
+  },
+  "dcd23ec2e878adf57be0": {
+    "id": "HCTX05-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "02c5570d53f4af1d35f5c6f13442b4b202d2bfdc78575fa9e06d3ce908aeb7f4"
+  },
+  "e2507e074a495e108a67": {
+    "id": "HCTX05-3",
+    "grade": "S",
+    "reason": "두 개라는 지시를 단일 학수번호에 묶어 앞 과목만 제시했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "420c4fa0b63dcae0cb0a285ff58f9bef77b5fc724cf57666a98126a93dca689b"
+  },
+  "81ab59a0da4f21e6bea2": {
+    "id": "HCTX06-1",
+    "grade": "S",
+    "reason": "대상을 모른다고 답했지만 비교할 과목을 묻지 않았다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "9590e55d0ea86bd9a6e08fcb9010cd26626bc9a2c3afd91eaf810a439bf12fcf"
+  },
+  "0aca4caa1199ed395d2a": {
+    "id": "HCTX06-2",
+    "grade": "S",
+    "reason": "법제사 3학점만 가져와 동점이라는 결론을 놓쳤다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "7897edbd0e431dc3046e91c53740f8277d74b1f0abf3b4ae791973f480ca2ec5"
+  },
+  "bee6b413b19ac9a0456a": {
+    "id": "HCTX06-3",
+    "grade": "F",
+    "reason": "앞 답변의 조회 누락을 이어받아 학점 합계를 안내하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "5d7988eab58d0ee6b625e6f2a9cc6e6444b7a5d9a72ce43be5ee43e789172ac8"
+  }
+}

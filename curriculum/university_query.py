@@ -32,7 +32,8 @@ PAGE_FETCH="""MATCH (d:UniversityDoc {id:$doc})-[:HAS_CHAPTER]->(:UniversityChap
 RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image_text AS image_text"""
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
-u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text"""
+u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
+u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required"""
 
 
 def track_values(row):
@@ -70,6 +71,7 @@ class UniversityKnowledge:
         for s in self.scopes:
             if s["kind"] in DEPARTMENTS or s["kind"]=="단과대학":
                 variants={s["title"],re.sub(r"\([^()]*\)","",s["title"]).strip()}
+                if s["title"]=="컴퓨터공학과":self.scope_alias.append(("컴공",s))
                 if " " in s["title"]:variants.add(s["title"].split()[-1].split("(")[0])
                 for v in variants:
                     if len(norm(v))>=3:self.scope_alias.append((norm(v),s))
@@ -94,6 +96,20 @@ class UniversityKnowledge:
             matches.append(s);spans.append((start,start+len(v)))
         return matches
 
+    def named_courses(self,text):
+        q=norm(text);matches=set()
+        for i in range(len(q)-1):
+            for name in self.name_start.get(q[i:i+2],()):
+                if q.startswith(name,i):matches.add(name)
+        return sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
+
+    def course_evidence(self,text,departments):
+        codes=[a.upper()+b for a,b in CODE_FIND.findall(text)]
+        keys=[k for c in codes for k in self.by_code.get(c,())]
+        keys.extend(k for name in self.named_courses(text) for k in self.by_name[name])
+        return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments)
+                    and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
+
     def select(self,question,previous=""):
         q=norm(question)
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
@@ -112,11 +128,7 @@ class UniversityKnowledge:
                 return {"op":"page","page":page_no}
         if page and int(page[1])<=19 and not re.search("전체편람|원본pdf|전체pdf|인쇄|책자",q):return None
         codes=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(question)))
-        matches=set()
-        for i in range(len(q)-1):
-            for name in self.name_start.get(q[i:i+2],()):
-                if q.startswith(name,i):matches.add(name)
-        names=sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
+        names=self.named_courses(question)
         scopes=[s for s in self.scopes_in(q) if not any(norm(s["title"]) in n and n!=norm(s["title"]) for n in names)]
         if not scopes and previous and re.search(r"그학과|그전공|그과목|그럼|거기|그수업",q):
             scopes=self.scopes_in(norm(previous))

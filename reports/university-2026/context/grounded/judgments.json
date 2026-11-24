@@ -1,0 +1,244 @@
+{
+  "ccdd5827891dd2cbe582": {
+    "id": "CTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "f63e67094f4e09d6e69dc2dd2063868518d0cd4e09a264116ba325328443415e"
+  },
+  "0fdc5026df260c2920b3": {
+    "id": "CTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "f91bf49c1c11eeb1cf45e93319b0bff45725aa76e2e524356e29f9899b2decb1"
+  },
+  "479b14df25e06d933e1c": {
+    "id": "CTX01-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "186092d6201bbb834178a21c2a92ebb11917330660bc865f49636e8439b02f79"
+  },
+  "913b6965ed6e4b323a66": {
+    "id": "CTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "3aafaaa8c50a7ea33fa3e08ddf78ca10989838b5bc561081efb29d582c17044f"
+  },
+  "737094673480c9012820": {
+    "id": "CTX02-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "bca54226f18c6a85ca52bea62012828c415a54b58081b75fa3ba8f07fba3da3e"
+  },
+  "645f3e7766c03845ec11": {
+    "id": "CTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "232ed4ea1ee520b2bb83dc2e224a0bb3fb8462febb74d7b0523c1c616df2af6e"
+  },
+  "33945e54f1044d52cd74": {
+    "id": "CTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "244bbff773e4f2db9e1b42c36cec747b235a152c11a546fb39bb4b482c63164c"
+  },
+  "9c9eb18d4b1ad8afe3be": {
+    "id": "CTX03-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "e60e77a888dab423c6f2b7c9e2a931c5c929adbd0b0929ed748528ca00f4733a"
+  },
+  "21c63668904f0934366c": {
+    "id": "CTX03-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "475c5fc30a58da3c3fa146f53362c0082c51a9dba1778b48494b07b6ebf0229d"
+  },
+  "784a072a0d1c2b5a75ed": {
+    "id": "CTX04-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "83d9d4557cac8d78ae2ffdd2fbd3b613311413843a3a29812a5821f388b8ff14"
+  },
+  "7752a1a6381107cdef3b": {
+    "id": "CTX04-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "d37082acac09e6f9e563a2a84fd68db7b292d8c807f5d8f45864be1a002e8a59"
+  },
+  "ba940c860c098778ef55": {
+    "id": "CTX04-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "a1f1ebbac2ca28740e4333b3ed96300fac794d4208f31bb8fba612b7fbafb3a5"
+  },
+  "ce2e6ff2858162dde37e": {
+    "id": "CTX05-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "ffa8bea72d23bddfa207dc84fc23b15df2209b30853978b5e8f719bce58f04bd"
+  },
+  "8daa13b8d12ab6127802": {
+    "id": "CTX05-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "53af806c80aa8364bbeb21e429ebf3adf5e1bbac82f1edf311d2244ec4cf3af4"
+  },
+  "46702edecdf81ca9260f": {
+    "id": "CTX05-3",
+    "grade": "S",
+    "reason": "간호학과 전공 114학점은 맞지만 함께 적어 달라고 한 직전 교양 26학점을 빠뜨렸다.",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "d6e6df0b962d947ffcb04efe50998e333ee0e9b332cffcda85c80bc05df48e79",
+    "stage": "답변 생성",
+    "cause": "간호학과 전공 114학점은 맞지만 함께 적어 달라고 한 직전 교양 26학점을 빠뜨렸다."
+  },
+  "85ccf9bf789c97e60a4f": {
+    "id": "CTX06-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "48eae83e33f50db9fa2dffd9d85d4dde788fa68f33b3a2f4efb2bc20669ce473"
+  },
+  "260b414bb560ad3ba836": {
+    "id": "CTX06-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "4d5c6257e3c7b0dadf06bdbf96ddc2e8fe24489a37709a593f40b715fa9264f6"
+  },
+  "faf20577973c3e202d06": {
+    "id": "CTX06-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "272a7209742ad25ad94a49d96228df2b5958691d9a51506024eaea0e641283fc"
+  },
+  "61f1fb9d72e2a9f0b8a9": {
+    "id": "CTX07-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "1c7eee5cf57a3e0d7743c56310020febbf09c76534b7ff654513ac0dfab6a632"
+  },
+  "d956ec070a77b9822ebd": {
+    "id": "CTX07-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "76b299acc3a5ade4d229f7c12d46c0da8dbe76133b5d856112e65925616e5f56"
+  },
+  "570ce150df049953b4d0": {
+    "id": "CTX07-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "d891e59457ace32687971e76ce742db16025834b5641e0c1ec1193aaf15f30f3"
+  },
+  "235438f9b966e51a8641": {
+    "id": "CTX08-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "25bfde8defea5688c8529be2ebca7fc91de2e70ec2016afc6a0a7b91680a7b33"
+  },
+  "dba6a2b286388c784b25": {
+    "id": "CTX08-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "9e8e6541c290af7b590fd84f6468703d1fe2ebca62e7e101ebcaea6deaf1de64"
+  },
+  "89ee7a0d5ea5941cc1a5": {
+    "id": "CTX08-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "d84bdb34d4eeef4034d77e5403f850e35bc4a51b1143e3a83510e1aaad839748"
+  },
+  "ec3ba48da9a8500dae49": {
+    "id": "CTX09-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "c2a124067736316d2ec51580ffa29beb080b23329ed7c0d671c90930a863c877"
+  },
+  "6ee3da24988f896667c6": {
+    "id": "CTX09-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "de2c497f7b0dc0a24f7c91f0fa4626f15a3dec9152a5205a78e18d40db5fca0f"
+  },
+  "6f9bde03ffb28544749b": {
+    "id": "CTX09-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "c0b6fdd1db2bd2ccb541f18b126081751c78ec30e8d57c8ade1744ea120e5a2d"
+  },
+  "ea11b2574386785abf4c": {
+    "id": "CTX10-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "d15d5dba505481ebf9604544485e4b4cf4787384a15ee099367c1f1b13e430d7"
+  },
+  "362f77d6c4f0c5291e7f": {
+    "id": "CTX10-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "77c8ae1a7d91a8b4105a7e608eaed8794b7f3a92ce977f2edea9a3492d1564ac"
+  },
+  "0e94ce75f0c9e20ff140": {
+    "id": "CTX10-3",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "295e63efd5cc104b3b0faf7be37fa0fec27e688e1b8a628c6a23c509bd1954af"
+  },
+  "24bb810a0815c69961ab": {
+    "id": "CTX11-1",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "87dd8b2037d1ddca14240eaa97933f0c997b89a00c60d5776defee70d63260f8"
+  },
+  "b508d7f92043eb02750a": {
+    "id": "CTX11-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "26c88cf11a185bb89960374976cd1f05c46f572ba288dbd4d11490209b6e5f39"
+  },
+  "5d1f39a101fd873a0b3e": {
+    "id": "CTX12-1",
+    "grade": "S",
+    "reason": "성적표가 필요하다는 결론은 맞지만 이미 밝힌 이수유형을 다시 요구하면서 필수·권장·선택을 이수유형의 예로 제시했다.",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "417f35a8b234e9aa8082365a883ac38ae2fe928fb4425370ebb6cd5d5168082f",
+    "stage": "개인 판정 안내",
+    "cause": "성적표가 필요하다는 결론은 맞지만 이미 밝힌 이수유형을 다시 요구하면서 필수·권장·선택을 이수유형의 예로 제시했다."
+  },
+  "0bfd8719d123831d0b02": {
+    "id": "CTX12-2",
+    "grade": "P",
+    "reason": "",
+    "method": "실제 답변과 원본 편람·선행 문답 직접 대조",
+    "answer_sha256": "35c8dfa0dbf094a1c36286171eb795ee567eaffc0b74d12fe7c05ec68c85586e"
+  }
+}

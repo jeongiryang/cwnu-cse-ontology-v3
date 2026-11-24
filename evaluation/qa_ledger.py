@@ -132,6 +132,17 @@ def current(db,path,run):
                     db.execute("INSERT OR IGNORE INTO workbook_queries VALUES(?,?,?,?,?,?)",
                                (run,item["id"],ordinal,query["cypher"],packed(query.get("parameters")),query.get("error_type","executed")))
             break
+    rejections=path/"rejections.jsonl"
+    if rejections.is_file():
+        denied_run=run+"/http"
+        db.execute("INSERT OR IGNORE INTO runs VALUES(?,?)",(denied_run,packed({"kind":"recorded_http_decisions","source":run})))
+        for pos,item in enumerate(rows(rejections),1):
+            detail=item["response"]["detail"]
+            record={**item,"key":hashlib.sha256((item["id"]+detail["code"]).encode()).hexdigest()[:20],
+                    "answer":detail["message"],"done":False,"done_s":item["elapsed_s"],"fixture":None,"primer":"",
+                    "trace":{"http_status":item["status"],"server_code":detail["code"]}}
+            save(db,denied_run,pos,record)
+            db.execute("UPDATE attempts SET outcome=? WHERE run=? AND position=?",(detail["code"],denied_run,pos))
     for reader,filename in (("reader4","reader4.jsonl"),("reader27","reader27.jsonl"),("final","judgments.json")):
         document=path/filename
         if not document.is_file():

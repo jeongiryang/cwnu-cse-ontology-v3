@@ -6,6 +6,7 @@ import re
 from .query_trace import run
 from .transcript import PASS,FAIL,REVIEW,read_rows,earned
 from .university_graph import DEPARTMENTS,norm
+from .university_query import track_values, TRACK_FIELDS
 
 
 def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_exempt=False,international=False):
@@ -76,9 +77,10 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
             "major_required":sums["전공필수"],"foundation":sums["기초교양"],"balanced":sums["균형교양"]}
     labels={"total":"졸업 인정 총학점","general":"교양 합계","major":"전공 합계","remaining":"졸업 잔여학점",
             "major_required":"전공필수 학점","foundation":"기초교양","balanced":"균형교양"}
+    minima={TRACK_FIELDS[label]:v for label,v in track_values(structure).items() if label in TRACK_FIELDS}
     for key,value in values.items():
-        if key not in structure:continue
-        required=structure[key];gap=max(required-value,0)
+        if key not in minima:continue
+        required=minima[key];gap=max(required-value,0)
         confirmed=complete and not issues and (key!="remaining" or mode=="transcript" and all(r["official_allocation"] for r in recognized))
         status=PASS if value>=required else FAIL if confirmed else REVIEW
         rules.append({"key":key,"label":labels[key],"earned":value,"required":required,"missing":gap,"status":status,"pages":[structure["page"]]})
