@@ -91,4 +91,5 @@ for lane in legacy prepared fresh;do
     "$PYTHON" -m evaluation.university.compare_releases "$old" "$new" "$new/report/paired-comparison.json"
 done
 "$PYTHON" -m evaluation.audit_split.summarize "$root" "$previous" "$candidate" "$state/report"
+"$PYTHON" -m evaluation.audit_split.workbook_report "$root" "$previous" "$candidate" "$state/report"
 phase paired-report-ready
