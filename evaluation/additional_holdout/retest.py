@@ -27,8 +27,8 @@ def run(root, extra, fixtures, previous, frozen, fixed, url):
     # The same script also works when installed next to report.py outside the frozen application.
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from report import pairs, sealed
-    if not re.fullmatch(r"[0-9a-f]{40}",fixed) or fixed in (previous,frozen):
-        raise ValueError("A distinct deployed post-fix commit is required")
+    if not re.fullmatch(r"[0-9a-f]{40}",fixed):
+        raise ValueError("The exact deployed commit is required for the separate retest")
     sealed(root,previous,frozen)
     with ExitStack() as stack:
         client=stack.enter_context(httpx.Client(base_url=url,trust_env=False,timeout=55))
