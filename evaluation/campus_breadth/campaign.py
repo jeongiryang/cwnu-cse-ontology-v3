@@ -9,7 +9,9 @@ import httpx
 
 from evaluation.audit_split.capture import Arm, records
 from evaluation.campus_breadth.history_status import finding
+from evaluation.history_replay.reconcile import form_key, inventory
 from evaluation.history_replay.replay import read, upload
+from evaluation.history_replay.verify_uploads import assess
 from evaluation.university.report import distribution
 
 
@@ -54,15 +56,57 @@ def capture(directory, assets, release, build, url):
 
 def past_uploads(directory,assets,release,build,url):
     directory.mkdir(parents=True,exist_ok=True)
+    captured=[]
     with httpx.Client(base_url=url,timeout=60,trust_env=False) as client:
         if client.get("/api/health").raise_for_status().json()["build"]!=build:raise ValueError("Wrong upload endpoint")
         for name,spec in read(assets/"extra-upload-checks.json").items():
             out=directory/(name+".json")
-            if out.exists():continue
-            _,result,elapsed=upload(client,release,spec,directory)
-            immutable(out,{"id":name,"sha256":spec["sha256"],"form":spec["form"],"actual":result,"elapsed_s":elapsed,
-                           "scope_correct":result.get("supported") is False and result.get("code")=="audit_department_scope"
-                           and not result.get("rules") and "coursework_status" not in result and "recognized" not in result})
+            if not out.exists():
+                _,result,elapsed=upload(client,release,spec,directory)
+                differences=assess(spec,result)["differences"]
+                immutable(out,{"id":name,"build":build,"sha256":spec["sha256"],"form":spec["form"],
+                               "actual":result,"elapsed_s":elapsed,"scope_correct":not differences})
+            row=read(out)
+            if (row["id"]!=name or row.get("build",build)!=build or row["sha256"]!=spec["sha256"]
+                    or form_key(row["form"])!=form_key(spec["form"])):
+                raise ValueError("Different historical upload "+name)
+            captured.append({**row,"build":build,"expected":spec["expected"],**assess(spec,row["actual"])})
+    data="".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in captured).encode()
+    path=directory/"workbooks.jsonl"
+    if path.exists() and path.read_bytes()!=data:raise ValueError("Historical upload responses changed")
+    pending=path.with_suffix(".pending")
+    pending.write_bytes(data)
+    pending.replace(path)
+
+
+def workbook_review(root, folders, output, build):
+    """Review every recorded occurrence, including repeated use of a file in a different cohort."""
+    _,references=inventory()
+    seen=set()
+    checked=[]
+    sources=[(name,root/(name+"-"+build)) for name in folders]
+    sources.append(("history-uploads",output/"history-uploads"))
+    for name,directory in sources:
+        expected=(read(directory/"sheets.json") if name!="history-uploads"
+                  else read(Path(__file__).with_name("extra-upload-checks.json")))
+        rows=records(directory/"workbooks.jsonl")
+        if len(rows)!=len(expected) or {row["id"] for row in rows}!=expected.keys():
+            raise ValueError("Incomplete recorded uploads in "+name)
+        for row in rows:
+            ident=row["id"]
+            spec=references[ident]
+            if (row["build"]!=build or row["sha256"]!=spec["sha256"]
+                    or form_key(row["form"])!=form_key(spec["form"])):
+                raise ValueError("Wrong historical workbook, form or build at "+name+"/"+ident)
+            raw=json.dumps(row["actual"],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+            checked.append({"group":name,"id":ident,"file_sha256":row["sha256"],
+                            "form":row["form"],"result_sha256":sha256(raw).hexdigest(),
+                            **assess(spec,row["actual"])})
+            seen.add(ident)
+    if seen!=references.keys():raise ValueError("Missing historical workbook conditions")
+    misses=[row["group"]+"/"+row["id"] for row in checked if row["differences"]]
+    result={"build":build,"workbooks":len(seen),"observations":len(checked),"failures":misses,"rows":checked}
+    immutable(output/"workbook-review.json",result)
 
 
 def policy_inputs(root, output, build, arm):
@@ -200,6 +244,7 @@ def summary(root, delivery, build, arm):
         item=finding("matched",values[key],mark)
         if item:open_items.append(item)
     immutable(delivery/"historical-matched-items.json",open_items)
+    workbook_review(root,prefixes,delivery,build)
 
 
 if __name__=="__main__":

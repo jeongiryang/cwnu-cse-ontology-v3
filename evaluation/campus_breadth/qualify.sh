@@ -39,5 +39,6 @@ reader_pid=$!
 wait "$reader_pid"
 "$PYTHON" -m evaluation.grounded_writer.adjudicate "$dir" "$dir/judgments.json"
 "$PYTHON" -m evaluation.campus_breadth.campaign summary "$root" "$out" "$build" "$arm"
-"$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "first-turns-$build" "$out/primers" --run "room-limit-$build" "$out/room-limit"
+"$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "first-turns-$build" "$out/primers" \
+    --run "room-limit-$build" "$out/room-limit" --run "history-uploads-$build" "$out/history-uploads"
 touch "$out/history-complete"

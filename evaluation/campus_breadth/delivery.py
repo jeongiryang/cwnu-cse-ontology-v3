@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
+from time import sleep
 
 from evaluation.internal_followup.receive import REMOTE, WATCH, WSL
 
@@ -30,6 +31,7 @@ def pack(assets,left,right,history_only=False):
     for build in (left,right):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
+        files[build+"/workbook-review.json"]=base/"workbook-review.json"
         suites=("primers","scope","room-limit") if history_only else ("breadth","primers","breadth-primers","scope","room-limit")
         for name in suites:
             for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):
@@ -86,17 +88,14 @@ def merge(source, target):
         if db.execute("PRAGMA quick_check").fetchone()[0]!="ok":raise ValueError("Invalid destination ledger")
 
 
-def receive(destination, ledger,history_only=False):
+def unpack_receipt(destination, ledger, proof, history_only=False):
     relative=REMOTE+"campus-breadth/"
-    flag="historical-finished" if history_only else "finished"
-    watch=subprocess.run([*WSL,"ssh","-o","BatchMode=yes","-o","ServerAliveInterval=30","DSW","python3","-",relative+flag],
-                         input=WATCH.encode(),stdout=subprocess.PIPE,check=True)
-    proof=json.loads(watch.stdout);fixed=proof["candidate"]
+    fixed=proof["candidate"]
     if not re.fullmatch("[0-9a-f]{40}",fixed):raise ValueError("Unexpected candidate identifier")
     destination.mkdir(parents=True,exist_ok=True);final=destination/(("completed-history-" if history_only else "completed-campus-")+fixed[:8])
     if final.is_dir():
         if json.loads((final/"delivery.json").read_bytes())!=proof:raise ValueError("Archived delivery changed")
-        return
+        return final
     with TemporaryDirectory(dir=destination,prefix="campus-receive-") as td:
         temp=Path(td);package=temp/"delivery.tgz";stage=temp/"unpacked";stage.mkdir()
         wsl="/mnt/"+package.drive[0].lower()+package.as_posix()[2:]
@@ -105,6 +104,10 @@ def receive(destination, ledger,history_only=False):
         if package.stat().st_size!=proof["size"] or digest(package)!=proof["sha256"]:raise ValueError("Incomplete transfer")
         with tarfile.open(package,"r:gz") as tar:
             index=json.load(tar.extractfile("index.json"));members=tar.getmembers()
+            builds=index["builds"]
+            if (len(builds)!=2 or len(set(builds))!=2 or builds[-1]!=fixed
+                    or not all(re.fullmatch("[0-9a-f]{40}",b) for b in builds)):
+                raise ValueError("Delivery contains different product builds")
             if (len(members)!=len(index["members"])+1 or {m.name for m in members}!=set(index["members"])|{"index.json"}
                     or any(not m.isfile() for m in members)):raise ValueError("Unexpected delivery members")
             for m in members:
@@ -119,6 +122,80 @@ def receive(destination, ledger,history_only=False):
         (stage/"delivery.json").write_text(json.dumps(proof),encoding="utf8")
         stage.rename(final)
     print("Archived private result",final,flush=True)
+    return final
+
+
+def notice(script, *args):
+    result=subprocess.run([*WSL,"ssh","-o","BatchMode=yes","-o","ServerAliveInterval=30","DSW","python3","-",*args],
+                          input=script.encode(),stdout=subprocess.PIPE,check=True)
+    return json.loads(result.stdout)
+
+
+def receive(destination, ledger,history_only=False):
+    flag="historical-finished" if history_only else "finished"
+    proof=notice(WATCH,REMOTE+"campus-breadth/"+flag)
+    return unpack_receipt(destination,ledger,proof,history_only)
+
+
+NEXT_HISTORY = """from pathlib import Path
+import ctypes, json, os, sys
+base=Path.home()/sys.argv[1]
+received=set(sys.argv[2:])
+lib=ctypes.CDLL(None,use_errno=True)
+fd=lib.inotify_init1(os.O_CLOEXEC)
+if fd<0:raise OSError(ctypes.get_errno(),"inotify_init1")
+def watch(path):
+    if lib.inotify_add_watch(fd,os.fsencode(path),0x80|0x100)<0:
+        raise OSError(ctypes.get_errno(),str(path))
+watch(base)
+try:
+    while True:
+        finished=base/'finished'
+        if finished.is_dir():watch(finished)
+        for directory in sorted(base.glob('history-comparison-*')):
+            build=directory.name[len('history-comparison-'):]
+            if build in received:continue
+            watch(directory)
+            flag=directory/'delivery.json'
+            if flag.is_file():
+                proof=json.loads(flag.read_bytes())
+                if proof['candidate']!=build:raise ValueError('Different completed historical build')
+                print(json.dumps(proof),flush=True);sys.exit(0)
+        if (finished/'delivery.json').is_file():
+            # The final build also has an earlier historical receipt.
+            final_build=json.loads((finished/'delivery.json').read_bytes())['candidate']
+            if final_build not in received and (base/('history-comparison-'+final_build)/'delivery.json').is_file():
+                continue
+            if final_build not in received:raise ValueError('Missing historical receipt for final build')
+            print('null',flush=True);break
+        os.read(fd,16384)
+finally:
+    os.close(fd)
+"""
+
+
+def receive_histories(destination,ledger):
+    from evaluation.history_replay.graded_history import delivered
+    from evaluation.internal_followup.receive import receive as matched
+
+    seen=set()
+    while True:
+        try:
+            proof=notice(NEXT_HISTORY,REMOTE+"campus-breadth",*sorted(seen))
+            if proof is None:return
+            bundle=unpack_receipt(destination,ledger,proof,history_only=True)
+            build=proof["candidate"]
+            matched(destination,ledger,variant=build)
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode!=255:raise
+            print("Reconnecting to the private report archive.",flush=True)
+            sleep(30)
+            continue
+        matched_dir=destination/("retest-internal-report-"+build)
+        for index,arm in enumerate(json.loads((matched_dir/"contents.json").read_bytes())["builds"]):
+            result=delivered(destination,matched_dir,index,bundle/"historical-transitions"/arm,bundle/arm/"scope")
+            print("Compared archived grades",arm[:8],result["compared"],flush=True)
+        seen.add(build)
 
 
 if __name__=="__main__":
@@ -127,4 +204,6 @@ if __name__=="__main__":
     s.add_argument("--history-only",action="store_true")
     s=cmd.add_parser("receive");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
     s.add_argument("--history-only",action="store_true")
-    a=vars(p.parse_args());action=a.pop("action");(pack if action=="pack" else receive)(**a)
+    s=cmd.add_parser("receive-histories");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
+    a=vars(p.parse_args());action=a.pop("action")
+    {"pack":pack,"receive":receive,"receive-histories":receive_histories}[action](**a)

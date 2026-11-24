@@ -60,6 +60,8 @@ def compare(assets,left,right,history_only=False):
                     "근거 ID":r.get("evidence_ids",[])})
         info[suite]=group
     info["matched_6207"]={b:read(base/b/"scope-comparison.json") for b in names}
+    info["historical_workbooks"]={b:{k:v for k,v in read(base/b/"workbook-review.json").items() if k!="rows"}
+                                  for b in names}
     info["room_limit_protocol"]={b:read(base/b/"room-limit/protocol.json") for b in names}
     changes=[]
     for b in names:
@@ -82,7 +84,7 @@ def compare(assets,left,right,history_only=False):
                 if item:pending.append(item)
         functional=[]
         if not info["room_limit_protocol"][right]["result"]["passed"]:functional.append("room-limit")
-        functional.extend(r["id"] for r in changes if r["build"]==right and not r["correct"])
+        functional.extend("workbook/"+key for key in info["historical_workbooks"][right]["failures"])
         immutable(out/"historical-review.json",{"build":right,"items":pending,"functional":functional})
     (out/"metrics.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     with gzip.open(out/"item-evidence.jsonl.gz","wt",encoding="utf8") as fd:
