@@ -1,0 +1,8 @@
+{
+  "locked_model_build": "28c6badb377d52724f14dc89af8d761e8b831784",
+  "turns": 18,
+  "conversations": 6,
+  "question_overlap": 0,
+  "sha256": "c2f6be713523e50790400beba053e4b0ca7fe8bc10cf4255e5041d964c42d9bb",
+  "gold_source": "PDFium physical pages 84,124,125,158,159,210,261,262. Sealed before the first model request on these inputs."
+}

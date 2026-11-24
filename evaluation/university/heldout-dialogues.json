@@ -1,0 +1,189 @@
+[
+  {
+    "id": "HCTX01",
+    "perspective": "컴공",
+    "topic": "앞과 뒤를 가리키는 정정",
+    "turns": [
+      {
+        "question": "컴공 발표 자료에 논리설계랑 컴퓨터그래픽스를 영어로 적고 싶어요. 두 과목의 편람 영문명이 뭔가요?",
+        "expected": "논리설계 Digital Design, 컴퓨터그래픽스 Computer Graphics.",
+        "pages": [
+          262
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그중 먼저 적은 수업의 신청 코드는요?",
+        "expected": "앞에 적은 논리설계의 학수번호는 CDA0010.",
+        "pages": [
+          262
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "아, 뒤쪽 거였어요. 이번엔 코드만 부탁해요.",
+        "expected": "컴퓨터그래픽스 CDA0014.",
+        "pages": [
+          262
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "HCTX02",
+    "perspective": "컴공",
+    "topic": "본인과 다른 전공의 동일 지표",
+    "turns": [
+      {
+        "question": "저는 컴공이고 과제 때문에 다른 학과를 조사 중이에요. 26학번 법학과 단일전공 학생은 졸업 때 총 몇 학점이 필요한가요?",
+        "expected": "법학과 단일전공 135학점.",
+        "pages": [
+          124
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "우리 컴공 단일전공과 비교하면 어느 쪽이 몇 학점 더 많아요?",
+        "expected": "법학과 135, 컴공 130으로 법학과가 5학점 더 많다.",
+        "pages": [
+          124,
+          261
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "아까 법학과 숫자 확인할 수 있는 원본 PDF 면만 알려주세요.",
+        "expected": "법학과 기본이수 학점구조는 원본 124면.",
+        "pages": [
+          124
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "HCTX03",
+    "perspective": "타 학과",
+    "topic": "과목번호 정정 후 조건 유지",
+    "turns": [
+      {
+        "question": "사회복지학과 CFA0136을 넣을까 하는데 몇 학년 몇 학기에 배치된 수업이죠?",
+        "expected": "1학년 2학기.",
+        "pages": [
+          158
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "방금 과목번호를 잘못 썼어요. CFA0028로 바꾸면 아까 물은 두 값이 어떻게 되죠?",
+        "expected": "교체한 과목은 2학년 1학기.",
+        "pages": [
+          159
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "바로잡은 쪽의 학점까지 붙여서 한 줄로 적어주세요.",
+        "expected": "인간행동과사회환경은 2학년 1학기, 3학점.",
+        "pages": [
+          159
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "HCTX04",
+    "perspective": "타 학과",
+    "topic": "같은 수업을 가리키는 지시어와 합산",
+    "turns": [
+      {
+        "question": "체육학과 구급법 과목을 영문 이수계획서에 쓰려고 해요. 과목표의 영문 표기는요?",
+        "expected": "First aid treatment.",
+        "pages": [
+          210
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그런데 이게 전필이에요, 전선이에요?",
+        "expected": "구급법은 전공선택.",
+        "pages": [
+          210
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "이 수업이랑 체육학과 스포츠교육론을 같이 이수하면 두 과목을 합쳐 몇 학점이에요?",
+        "expected": "구급법 2학점과 스포츠교육론 2학점의 합계 4학점.",
+        "pages": [
+          210
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "HCTX05",
+    "perspective": "타 학과",
+    "topic": "이전 목록과 공통 편성 학기",
+    "turns": [
+      {
+        "question": "영어영문학과 ENA0110을 영문으로 쓰면 어떻게 되나요?",
+        "expected": "Introduction to American Studies.",
+        "pages": [
+          84
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "같은 학과의 영시의이해 영문명도 추가해서 두 개를 다시 적어줄래요?",
+        "expected": "미국학개론 Introduction to American Studies, 영시의이해 Understanding English Poetry.",
+        "pages": [
+          84
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그 두 개는 같은 학년 같은 학기에 같이 편성돼 있어요?",
+        "expected": "둘 다 2학년 1학기에 편성돼 있다.",
+        "pages": [
+          84
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "HCTX06",
+    "perspective": "학과 미지정",
+    "topic": "모호한 요청 보완 및 동률 처리",
+    "turns": [
+      {
+        "question": "제일 적은 학점이었던 과목 이름만 다시 적어줄래요?",
+        "expected": "새 대화에서 비교할 과목이나 이수 목록을 묻는다.",
+        "pages": [],
+        "goal": "clarify"
+      },
+      {
+        "question": "컴공의 논리설계랑 법학과의 법제사를 말한 거예요. 둘 중 어느 게 더 적죠?",
+        "expected": "둘 다 3학점으로 같다.",
+        "pages": [
+          125,
+          262
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "아하, 그럼 저 둘을 합하면요?",
+        "expected": "두 과목의 학점 합계는 6학점.",
+        "pages": [
+          125,
+          262
+        ],
+        "goal": "answer"
+      }
+    ]
+  }
+]
