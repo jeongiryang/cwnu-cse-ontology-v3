@@ -11,6 +11,21 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
     return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs)
 
 
+def specific_policy(knowledge,question):
+    q=canonical(question)
+    rules=knowledge.rules
+    if re.search("균형교양|균교",q) and re.search('각각|각영역|영역마다|영역별|네영역|4개영역',q):
+        areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
+        if areas:
+            return cited(knowledge,["balanced"],areas,{"영역별이수방법":{r["area"]:r["text"] for r in areas}},["area","method"])
+    if "교양" in q and re.search("초과|상한",q) and re.search("총취득|성적에|총학점에|기록|표시",q):
+        cap=[r for r in rules if r["kind"]=="CreditRecognitionCap"]
+        return cited(knowledge,["general_cap_record"],cap,fields=["credits","arts_credits"])
+    if re.search("편입|다른대학|타대학",q) and re.search("같은과목|같은이름|이름이같|이름만|과목명일치",q) and re.search("인정|대체",q):
+        return cited(knowledge,["required_substitution"],facts={"공식개별인정자료제출":False,"과목명만으로인정확정가능":False,"확인사항":["대학의 공식 인정과목","인정 이수구분"]})
+    return None
+
+
 def applicability(knowledge, question):
     # Interview headings can supply the subject without being the operation the student asks for.
     q = canonical(question)

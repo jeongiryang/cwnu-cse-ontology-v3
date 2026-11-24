@@ -148,6 +148,18 @@ def writer_input(question, payload, pages, interview=False):
         system+=" 서비스 이용 문의는 가능한지 직접 말하고 필요한 절차만 덧붙인다."
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
+    results=evidence.get("계산·조회결과") or {}
+    rows=evidence.get("원문행") or []
+    if "공통학기" in results or rows and any("편성학기" in r for r in rows) and not any("학년" in r for r in rows):
+        system+=" 학기는 학기 단위로만 서술한다. 학년은 주어지지 않았다."
+    if "동일목록별칭" in results:
+        system+=" 별칭들의 목록 동일 여부를 일관되게 서술한다."
+    if "주요학점요건" in results or "조교 규정" in results:
+        system+=" 질문에 해당하는 각 수치와 조건, 적용 대상별 예외까지 빠짐없이 전달한다."
+    if personal:
+        system+=" 현재 인정, 졸업 기준, 부족 학점을 이름표에 맞춰 구분한다. 미이수필수과목상세, 제외학점 및 확인할항목이 질문 대상이면 그 항목 모두를 밝힌다."
+    if service:
+        system+=" 필요한 입력 항목을 모두 쓰고 자료에 없는 예시는 생략한다."
     if interview:evidence["조교인터뷰근거"]=True
     if pages and any(s in question for s in ("쪽","출처","페이지")):evidence["출처쪽"]=pages
     text=json.dumps(evidence,ensure_ascii=False,separators=(",",":"))
@@ -172,6 +184,7 @@ def lookup_value(evidence,trace):
     key=fields[0];row=rows[0]
     label=KEYS[key];value=row.get(label)
     if value is None or value=="":return None
+    if key=="course_code":return None
     if key=="credits":literal=f"{value}학점"
     elif key=="practical_weeks":literal=f"{value}주"
     else:literal=str(value)
@@ -198,7 +211,7 @@ def calculated_value(question,evidence,trace):
     if not isinstance(result,(int,float)) or isinstance(result,bool):return None
     literal=f"{result}학점"
     system="교육과정 상담 조교다. 코드가 계산한 학생의 요청값과 그 의미만 한국어 한 문장으로 답한다. 단위를 보존한다."
-    return system,literal,{"요청한계산":label,"계산결과":literal},"계산한 단일 학점"
+    return system,literal,{"요청한계산":label,"계산결과":literal,"계산내역":facts,"조회행":evidence.get('원문행',[])},"계산한 단일 학점"
 
 
 def selected_value(question,evidence,trace):

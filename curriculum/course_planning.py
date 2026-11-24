@@ -256,7 +256,10 @@ def credit_plan(rows, question,q):
             return planned(dict(취소과목=rows[0]['course_name'],변화학점=-val[0]),rows,'credits')
         return planned(dict(기존학점=val[0],교체후학점=val[1],변화학점=val[1]-val[0]),rows,'credits')
     if re.search("적은학점|더적은학점|학점이(?:가장|더)적|최저학점",q):
-        return selection(rows,[r for r in rows if r['credits']==min(val)],'credits')
+        matches=[r for r in rows if r['credits']==min(val)]
+        if len(rows)==2 and re.search('차이|절약|얼마|몇학점|얼만큼|아낄|줄',q):
+            return planned(dict(선택과목=names(matches),학점차이=max(val)-min(val)),rows,'credits')
+        return selection(rows,matches,'credits')
     if amounts and re.search("목표.*몇학점.*(?:더|비나|남|모자|부족)|다른과목으로몇학점",q):
         return planned(dict(합계학점=sum(val),목표학점=amounts[0],부족학점=max(0,amounts[0]-sum(val))),rows,'credits')
     return None
@@ -278,7 +281,7 @@ def plan_courses(knowledge,question):
         requested_terms=set()
         if re.search("여름|하계",q):requested_terms.add("하계")
         if re.search("겨울|동계",q):requested_terms.add("동계")
-        if not requested_terms and "계절" in q:requested_terms={"하계","동계"}
+        if not requested_terms and '계절' in q and '정규' not in q:requested_terms={'하계','동계'}
         if not requested_terms and target_term(q):requested_terms={target_term(q)}
         if len(rows)==2 and re.search("이어서|이어가|다음(?:해|봄|가을|학기)|이듬해",q):
             term_names={"봄":"1","가을":"2","1학기":"1","2학기":"2","여름":"하계","하계":"하계","겨울":"동계","동계":"동계"}

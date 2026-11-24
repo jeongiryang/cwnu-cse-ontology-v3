@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import aclosing, asynccontextmanager
 from contextvars import ContextVar
+from .query_trace import queries
 import os
 from time import perf_counter_ns
 
@@ -10,18 +11,22 @@ _current_waits = ContextVar("model_slot_waits", default=None)
 
 async def observed_answer(answer, *args):
     waits = []
+    executed = []
     async with aclosing(answer(*args)) as events:
         while True:
             token = _current_waits.set(waits)
+            query_token = queries.set(executed)
             try:
                 event, payload = await anext(events)
             except StopAsyncIteration:
                 break
             finally:
                 _current_waits.reset(token)
+                queries.reset(query_token)
             if event in ("done", "error"):
                 payload["timings"]["model_queue_ms"] = round(sum(row["wait_ms"] for row in waits), 3)
                 payload["trace"]["model_slots"] = waits
+                payload["trace"]["executed_cypher"] = executed
             yield event, payload
 
 

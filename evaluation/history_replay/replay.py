@@ -1,5 +1,6 @@
 """Replay archived input only, one request at a time, against the pinned production release."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -58,7 +59,7 @@ def ask(client,question,ticket=None,anchor=""):
             elif event=="error":
                 error={k:item.get(k) for k in ("stage","type","detail")}
                 trace=item.get("trace",{});timings=item.get("timings",{})
-    return {"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
+    return {"trace":trace,"recorded_utc":datetime.now(timezone.utc).isoformat(),"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
             "writer":trace.get("writer"),"intent_route":(trace.get("intent") or {}).get("route"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
             "evidence_ids":[v["id"] for v in trace.get("evidence",[]) if isinstance(v,dict) and "id" in v],
             "followup_anchor":trace.get("followup_anchor",""),"first_s":round(first,4) if first is not None else None,

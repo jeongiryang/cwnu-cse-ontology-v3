@@ -8,7 +8,7 @@ from time import perf_counter
 
 from .retrieval import SCHEMA
 from .audit_context import select_audit
-from .transcript import ledger_values
+from .audit_evidence import audit_packet
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -19,7 +19,7 @@ from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
-from .policies import applicability
+from .policies import applicability, specific_policy
 from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
@@ -62,7 +62,7 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
         typed=curriculum_fields_with_scope(knowledge,question,service) if service else None
         if typed:service=None
         if not (local or service or typed):
-            typed=department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
+            typed=specific_policy(knowledge,question) or department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
             if not service and not typed:
                 typed=applicability(knowledge,question) or scoped_lookup(knowledge,question)
             if not service and not typed:
@@ -86,7 +86,12 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             if local:
                 claims,pages,fields=local
                 if not isinstance(claims,dict):raise TypeError("개인 판정값 형식 오류")
-                packet={"제출한 파일의 판정":compact(ledger_values(claims,audit))}
+                ledger_facts,offerings=audit_packet(knowledge,claims,audit,question)
+                if offerings:
+                    verified=await asyncio.to_thread(knowledge.fetch,[r['id'] for r in offerings])
+                    evidence=[{'id':r['id'],'page':r['page']} for r in verified]
+                    pages=sorted(set(pages)|{r['page'] for r in verified})
+                packet={"제출한 파일의 판정":compact(ledger_facts)}
                 route="audit"
             elif service:
                 packet={"서비스 범위":service}

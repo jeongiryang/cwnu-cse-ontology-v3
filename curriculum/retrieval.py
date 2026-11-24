@@ -48,6 +48,9 @@ def public_fact(row):
     return {"id": row["id"], "kind": row["kind"], "page": row["page"], "text": row["text"]}
 
 
+from .query_trace import run as traced_run
+
+
 class Knowledge:
     def __init__(self, driver, database):
         self.driver, self.database = driver, database
@@ -147,7 +150,7 @@ class Knowledge:
 
     def fetch(self, ids):
         with self.session() as session:
-            records = session.run("""UNWIND $ids AS key MATCH (n:CurriculumLiteral {id:key})
+            records = traced_run(session,"""UNWIND $ids AS key MATCH (n:CurriculumLiteral {id:key})
                 WHERE n.answer_eligible OR n:SourcePage RETURN n.id AS id,coalesce(n.kind,'원문') AS kind,
                 n.excerpt_page AS page,n.text AS text""", ids=list(dict.fromkeys(ids)))
             data = {r["id"]:r.data() for r in records}
@@ -166,10 +169,10 @@ class Knowledge:
         if re.search(r"(?i)\b(?:call|load|foreach|create|merge|delete|detach|set|remove|drop|alter|grant|deny|use|show|terminate|profile|explain)\b|;|//|/\*|\$|\x60",query):
             raise ValueError("허용된 읽기 조회 범위를 벗어났습니다.")
         with self.session() as session, session.begin_transaction(timeout=4) as tx:
-            plan = tx.run("EXPLAIN "+query)
+            plan = traced_run(tx,"EXPLAIN "+query)
             if plan.keys()!=["id"] or plan.consume().query_type != "r":
                 raise ValueError("읽기 전용 단일 id 반환이 필요합니다.")
-            cursor = tx.run(query)
+            cursor = traced_run(tx,query)
             ids = []
             for row in cursor:
                 if not isinstance(row["id"],str) or row["id"] not in self.by_id:
