@@ -12,10 +12,14 @@ def verify(root, fixed=None):
                             ("candidate",candidate,("audit-legacy","audit-prepared","audit-fresh","audit-extra"))):
         files.extend((arm,root/f"{name}-{build}"/"responses.jsonl") for name in lanes)
         files.append((arm+"-internal",root/f"internal-{build}"/"responses.jsonl"))
+        for name in ("historic-rooms","historic-boundary"):
+            files.append((arm+"-"+name,root/f"{name}-{build}"/"responses.jsonl"))
     if fixed:
         files.extend(("retest",root/f"retest-{lane}-{fixed}"/"responses.jsonl") for lane in ("legacy","prepared","fresh","extra"))
         files.append(("retest-internal",root/f"retest-internal-{fixed}"/"responses.jsonl"))
-    intervals=[];counts={};missing=[];no_body=[]
+        for name in ("historic-rooms","historic-boundary"):
+            files.append(("retest-"+name,root/f"retest-{name}-{fixed}"/"responses.jsonl"))
+    intervals=[];counts={};missing=[];no_body=[];unmeasured=[]
     for arm,file in files:
         if not file.is_file():continue
         data=file.read_bytes();prefix=data[:data.rfind(b"\n")+1]
@@ -24,6 +28,9 @@ def verify(root, fixed=None):
             row=json.loads(line)
             for kind,turn in (("main",row),("primer",row.get("prior"))):
                 if not turn:continue
+                if turn.get("unmeasured_reason") and not turn.get("done") and turn.get("done_s") is None:
+                    unmeasured.append([arm,row["id"],kind,turn["unmeasured_reason"]])
+                    continue
                 if turn.get("first_s") is None:
                     if (turn.get("answer") or "").strip():
                         missing.append([arm,row["id"],kind,"first_s"])
@@ -40,7 +47,7 @@ def verify(root, fixed=None):
             overlap.append({"left":v[2:],"right":obs[2:],"seconds":round(min(v[1],obs[1])-obs[0],4)})
         active.append(obs)
     result={"counts":counts,"timed_intervals_including_primers":len(intervals),"missing_timing":missing,
-            "no_first_body":no_body,"overlapping_requests":overlap,"tolerance_ms":10}
+            "no_first_body":no_body,"unmeasured_failures":unmeasured,"overlapping_requests":overlap,"tolerance_ms":10}
     target=root/"audit-split-paired"/(f"single-user-retest-{fixed}.json" if fixed else "single-user-readback.json")
     temporary=target.with_suffix(".pending");temporary.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8");temporary.replace(target)
     print("student conditions",counts,"overlapping intervals",len(overlap),"missing timing",len(missing))

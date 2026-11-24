@@ -21,3 +21,7 @@ for build in "$previous" "$candidate";do
 done
 "$PYTHON" -m evaluation.university.compare_releases "$before" "$after" "$after/report/paired-comparison.json"
 "$PYTHON" "$extra/report.py" publish "$root" "$previous" "$candidate"
+followup="$root/audit-split-paired/internal-200"
+if [[ -s "$followup/READY" ]]; then
+    bash "$followup/grade.sh" "$demo" "$original_driver" "$extra" "$previous" "$candidate" first
+fi

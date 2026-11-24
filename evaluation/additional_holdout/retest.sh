@@ -22,6 +22,11 @@ for unit in "${other_jobs[@]}"; do
     fi
 done
 "$PYTHON" "$extra/retest.py" "$root" "$extra" "$driver" "$previous" "$frozen" "$fixed" "$url"
+followup="$root/audit-split-paired/internal-200"
+if [[ -s "$followup/READY" ]]; then
+    "$PYTHON" "$followup/capture.py" capture "$root" "$followup" "$extra" --fixed "$fixed" --url "$url"
+    "$PYTHON" "$followup/history.py" "$root" "$followup" "$driver" --fixed "$fixed" --url "$url"
+fi
 "$PYTHON" "$extra/report.py" verify "$root" "$frozen" "$fixed" --retest
 "$PYTHON" "$extra/verify_intervals.py" "$root" "$fixed" --require-serial
 legacy=$root/retest-legacy-$fixed; prepared=$root/retest-prepared-$fixed
@@ -38,3 +43,6 @@ for lane in fresh extra;do
     bash evaluation/university/qualify_results.sh --independent "$run" "$root/releases/$fixed"
 done
 "$PYTHON" "$extra/report.py" publish "$root" "$frozen" "$fixed" --retest
+if [[ -s "$followup/READY" ]]; then
+    bash "$followup/grade.sh" "$demo" "$driver" "$extra" "$frozen" "$fixed" retest
+fi

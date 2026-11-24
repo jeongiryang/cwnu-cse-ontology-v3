@@ -1,4 +1,4 @@
-"""Bind the four cohorts to original student submissions for both accuracy and timing."""
+"""Bind evaluation cohorts to original student submissions for both accuracy and timing."""
 import argparse
 from collections import Counter
 from contextlib import closing
@@ -16,18 +16,22 @@ from evaluation.university.report import distribution, primary_stage, read, read
 CLOCKS = ("first_s", "done_s")
 
 
-def pairs(root,a,b,retest=False):
-    for label,one,two,fixed,n in (("기존 3,443","rooms-legacy","audit-legacy","retest-legacy",3443),
-                                  ("준비 500","rooms-independent","audit-prepared","retest-prepared",500),
-                                  ("첫 독립 1,000","audit-fresh","audit-fresh","retest-fresh",1000),
-                                  ("추가 독립 1,000","audit-extra","audit-extra","retest-extra",1000)):
+def pairs(root,a,b,retest=False,include_internal=False):
+    cohorts=[("기존 3,443","rooms-legacy","audit-legacy","retest-legacy",3443),
+             ("준비 500","rooms-independent","audit-prepared","retest-prepared",500),
+             ("첫 독립 1,000","audit-fresh","audit-fresh","retest-fresh",1000),
+             ("추가 독립 1,000","audit-extra","audit-extra","retest-extra",1000)]
+    if include_internal:
+        cohorts.append(("내부 신규 200","internal","internal","retest-internal",200))
+        cohorts.append(("기존 대화 64","historic-rooms","historic-rooms","retest-historic-rooms",64))
+    for label,one,two,fixed,n in cohorts:
         if retest:one,two=two,fixed
         yield label,(root/f"{one}-{a}",root/f"{two}-{b}"),n
 
 
-def sealed(root,a,b,retest=False):
+def sealed(root,a,b,retest=False,include_internal=False):
     all_times = [{field: [] for field in CLOCKS} for _ in range(2)]
-    for label,(one,two),n in pairs(root,a,b,retest):
+    for label,(one,two),n in pairs(root,a,b,retest,include_internal):
         for f in ("cases.json","sheets.json"):
             if (one/f).read_bytes()!=(two/f).read_bytes():raise ValueError("Unmatched inputs "+label)
         cases=read(one/"cases.json")
@@ -84,9 +88,13 @@ def csv_file(path,rows,headers):
         for row in rows:writer.writerow({k:spreadsheet_value(row.get(k)) for k in headers})
 
 
-def publish(root,a,b,retest=False):
-    overall_p95 = sealed(root,a,b,retest)
-    dest=root/"audit-split-paired"/(f"retest-report-{b}" if retest else "extended-report")
+def publish(root,a,b,retest=False,include_internal=False):
+    overall_p95 = sealed(root,a,b,retest,include_internal)
+    if include_internal:
+        folder = f"retest-internal-report-{b}" if retest else "internal-report"
+    else:
+        folder = f"retest-report-{b}" if retest else "extended-report"
+    dest=root/"audit-split-paired"/folder
     labels=("고정판 첫 시도","수정판 재시험") if retest else ("직전판","고정판")
     dest.mkdir(parents=True,exist_ok=True)
     aggregate=[([],[]),([],[])];result={};audit=[];details=[];books=[];conflicts=[]
@@ -94,7 +102,7 @@ def publish(root,a,b,retest=False):
     regressions = []
     with closing(sqlite3.connect(dest/"evaluation.sqlite3")) as db, db:
         db.execute("PRAGMA foreign_keys=ON");db.executescript(SCHEMA)
-        for label,dirs,_ in pairs(root,a,b,retest):
+        for label,dirs,_ in pairs(root,a,b,retest,include_internal):
             inputs=read(dirs[0]/"cases.json");by_arm=[]
             result[label]={}
             transitions[label] = Counter()
@@ -155,7 +163,8 @@ def publish(root,a,b,retest=False):
                 if is_anomaly:details.append(entry)
         assert db.execute("PRAGMA quick_check").fetchone()[0]=="ok"
     result["전체"]={arm:counts(raw,marks) for arm,(raw,marks) in zip(labels,aggregate)}
-    assert all(t["n"]==5943 for t in result["전체"].values())
+    expected=sum(n for _,_,n in pairs(root,a,b,retest,include_internal))
+    assert all(t["n"]==expected for t in result["전체"].values())
     (dest/"comparison.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     (dest/"per-item.jsonl.gz").write_bytes(gzip.compress("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in details).encode(),mtime=0))
     cols=["문항군","문항","버전","학생 질문","선행 질문","첨부","기준 답변","실제 답변","판정","기준 PDF 면","채점 사유","진단 단계",
@@ -167,9 +176,9 @@ def publish(root,a,b,retest=False):
     transitions["전체"] = sum(transitions.values(), Counter())
     (dest/"판정변화.json").write_text(json.dumps(transitions, ensure_ascii=False, indent=2)+"\n",encoding="utf8")
     csv_file(dest/"컴공-이수와-인증.csv",books,["문항군","버전","첨부","기존 통합란","이수 기준","이수 표시","인증 기준","인증 표시"])
-    lines=["# 고정판과 수정판 재시험 비교" if retest else "# 네 문항군 첫 시도 비교","","연구실 서버에서 학생 한 명의 요청을 순서대로 보냈다. 첫 글자는 공백을 제외한 첫 답변 본문이다. 첨부 업로드와 선행 발화 시간은 따로 기록했다.","",
+    lines=["# 고정판과 수정판 재시험 비교" if retest else "# 첫 시도 비교","","연구실 서버에서 학생 한 명의 요청을 순서대로 보냈다. 첫 글자는 공백을 제외한 첫 답변 본문이다. 첨부 업로드와 선행 발화 시간은 따로 기록했다.","",
            "| 문항군 | 버전 | 완전정답 | 완전정답률 | 첫 글자 중앙값 / P95 (초) | 완료 중앙값 / P95 (초) |","|---|---|---:|---:|---:|---:|"]
-    for label in ("전체",*(c for c,_,_ in pairs(root,a,b,retest))):
+    for label in ("전체",*(c for c,_,_ in pairs(root,a,b,retest,include_internal))):
         for arm,s in result[label].items():
             def clocks(k):return " / ".join("미기록" if s[k][p] is None else f"{s[k][p]:.2f}" for p in ("median","p95"))
             lines.append(f"| {label} | {arm} | {s['complete']:,}/{s['n']:,} | {s['accuracy_pct']:.2f}% | {clocks('first_s')} | {clocks('done_s')} |")
@@ -182,4 +191,5 @@ def publish(root,a,b,retest=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("action",choices=("verify","publish"));p.add_argument("root",type=Path);p.add_argument("previous");p.add_argument("candidate")
     p.add_argument("--retest",action="store_true")
-    args=p.parse_args();(sealed if args.action=="verify" else publish)(args.root,args.previous,args.candidate,args.retest)
+    p.add_argument("--internal",action="store_true",help="Include the separate 200-question internal follow-up")
+    args=p.parse_args();(sealed if args.action=="verify" else publish)(args.root,args.previous,args.candidate,args.retest,args.internal)
