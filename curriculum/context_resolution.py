@@ -56,6 +56,7 @@ def credit_field(question,knowledge=None):
         for name in named_courses(question):
             q=q.replace(name," ")
     if re.search("잔여학점|졸업잔여",q):return "remaining"
+    if re.search("균형교양|균교",q) and re.search("최소|이수량|몇학점|학점기준",q):return "balanced"
     if re.search("전공필수.{0,12}학점|전필.{0,8}학점",q):return "major_required"
     if re.search("전공.{0,12}(합계|몇학점|이수학점|최소학점)",re.sub("|".join(TRACKS),"",q)) and "졸업총" not in q:return "major"
     if re.search("교양.{0,10}(합계|몇학점|이수학점|최소학점)",q):return "general"
@@ -70,6 +71,7 @@ def missing_scope(knowledge,question,audit):
     if not field:return "",[]
     scope=departments(knowledge,question)
     q=norm(question)
+    if field=="balanced" and not scope:return "",[]
     if len(scope)>1 and ("비교" in q or "각각" in q or "차이" in q):return "",[]
     if len(scope)!=1:
         return "학과·전공",scope[:5]
@@ -143,8 +145,12 @@ def unbound_reference(knowledge,question,audit):
         q=re.sub(r"(?:방금|아까)(?=(?:올[린려렸]|첨부|제출|업로드))","",q)
     mention=re.search("그(?:과목|수업)",q)
     lookup=getattr(getattr(knowledge,"university",None),"named_courses",None)
-    if mention and lookup and len(lookup(q[:mention.start()]))==1:
-        q=re.sub("그(?:과목|수업)","",q)
+    if mention:
+        before=q[:mention.start()]
+        if (lookup and len(lookup(before))==1
+                or re.search(r"(?:교과|과목|수업)(?:를|을|가|이).{0,22}(?:면|는데)",before)
+                or "※" in question and "표" in before and "표시" in q):
+            q=re.sub("그(?:과목|수업)","",q)
     return re.search("두번째|첫번째|그거|그과목|그수업|그수치|아까|앞에서|방금",q)
 
 

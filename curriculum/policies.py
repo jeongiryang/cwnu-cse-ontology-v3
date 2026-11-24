@@ -8,7 +8,7 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
     selected=[knowledge.interview_policies[key] for key in keys]
     evidence={"조교 규정":[r["text"] for r in selected], **(facts or {})}
     refs=tuple(dict.fromkeys(ref for row in selected for ref in row["references"]))
-    return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs)
+    return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs, policy_keys=tuple(keys))
 
 
 def with_record_policy(knowledge,question,result):
@@ -24,12 +24,20 @@ def with_record_policy(knowledge,question,result):
     facts={**result.facts,"조교 규정":list(dict.fromkeys([*result.facts.get("조교 규정",[]),*policy.facts["조교 규정"]]))}
     rows={r["id"]:r for r in [*result.rows,*cap]}
     return Answer(facts,list(rows.values()),list(dict.fromkeys([*result.fields,*policy.fields])),
-                  route=result.route,interview_ids=tuple(dict.fromkeys([*result.interview_ids,*policy.interview_ids])))
+                  route=result.route,interview_ids=tuple(dict.fromkeys([*result.interview_ids,*policy.interview_ids])),
+                  policy_keys=tuple(dict.fromkeys([*result.policy_keys,*policy.policy_keys])))
 
 
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
+    if (re.search("균형교양|균교",q) and re.search("최소|이수량|몇학점|학점기준",q)
+            and not re.search(r"경과|편입|야간|재직|면제|들었|이수했|부족|남았|과목|각각|영역|대체|기초교양|확대교양|교양합계|상한|인정|졸업|전공|학기|잔여|\d+(?:학점|점)",q)):
+        group=next((r for r in rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required"
+                    and r.get("categories")==["균형교양"]),None)
+        if group:
+            exceptions=[r for r in rules if r["kind"]=="RequirementException" and "영역별" in r["text"]]
+            return cited(knowledge,["balanced"],[group,*exceptions],{"일반 균형교양 최소학점":group["credits"]},["areas","credits"])
     if re.search("균형교양|균교",q) and "영역" in q:
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         absent=[]
@@ -175,7 +183,8 @@ def applicability(knowledge, question):
 
             return Answer(dict(편입생교양의무=False,일반신입생필요영역수=len(areas)),
                           exceptions + areas, ["area", "method"], route="policy",
-                          interview_ids=tuple(dict.fromkeys(knowledge.interview_policies["exceptions"]["references"] + knowledge.interview_policies["balanced"]["references"])))
+                          interview_ids=tuple(dict.fromkeys(knowledge.interview_policies["exceptions"]["references"] + knowledge.interview_policies["balanced"]["references"])),
+                          policy_keys=("exceptions","balanced"))
         facts={"편입생교양이수의무":False}
         if re.search("재직자|성인학습자",ask):
             policy=knowledge.interview_policies["exceptions"]["text"]
@@ -191,7 +200,7 @@ def applicability(knowledge, question):
             facts={'조교 규정':[knowledge.interview_policies['balanced']['text']],'한과목인정영역수':1}
             if evidence:facts["지목한과목의영역"]=[{"학수번호":r["course_code"],"과목":r["course_name"],"영역":r["area"]} for r in evidence]
             return Answer(facts,areas+evidence,["area","method"],route="policy",
-                          interview_ids=tuple(knowledge.interview_policies["balanced"]["references"]))
+                          interview_ids=tuple(knowledge.interview_policies["balanced"]["references"]),policy_keys=("balanced",))
     if re.search("균형교양|균형.*영역|균형을네영역",q) and re.search("두영역|동시|한과목이|3학점이아니|1학점|2학점짜리",ask) and not re.search("씩|부족|합계",ask):
         groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and r["name"].startswith("균형교양")]
         return cited(knowledge,["balanced"],groups,dict(균형교양학점=groups[0]['credits']) if groups else {})

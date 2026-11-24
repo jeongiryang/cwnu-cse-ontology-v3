@@ -5,6 +5,7 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
+from .policy_calculations import general_credit_amount
 
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
@@ -36,7 +37,7 @@ RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
-u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.credits AS credits"""
+u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits"""
 
 
 def track_values(row):
@@ -149,6 +150,7 @@ class UniversityKnowledge:
             return {"op":"page","page":1}
         section=self.policy_section(question)
         if section:return section
+        if general_credit_amount(question) is not None and not self.named_courses(question):return None
         if repeated_credit_change(question):
             targets=departments(self.knowledge,question)
             ids=self.course_evidence(question,targets)

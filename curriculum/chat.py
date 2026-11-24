@@ -211,7 +211,12 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if typed:
                     rows,fields,route=typed.rows,typed.fields,typed.route
                     claims=typed.facts
-                    if typed.interview_ids:trace["interview_refs"]=list(typed.interview_ids)
+                    if typed.interview_ids:
+                        policies=await asyncio.to_thread(knowledge.fetch_interviews,typed.policy_keys)
+                        refs=list(dict.fromkeys(ref for policy in policies for ref in policy["references"]))
+                        if set(refs)!=set(typed.interview_ids):raise ValueError("조교 인터뷰 출처가 일치하지 않습니다.")
+                        trace.update(interview_refs=refs,interview_policy_ids=[p["id"] for p in policies])
+                        if "조교 규정" in claims:claims={**claims,"조교 규정":[p["text"] for p in policies]}
                 else:
                     fields,route,claims=focus.cells,"table",{}
                     chosen=[key for key in focus.ids if any(field.startswith(key.split(":aggregate")[0]) for field in fields)]

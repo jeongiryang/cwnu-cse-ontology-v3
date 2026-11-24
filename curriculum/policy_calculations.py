@@ -14,6 +14,18 @@ def tagged_amount(q,label):
     return int(m[1]) if m else None
 
 
+def general_credit_amount(question):
+    """An earned amount submitted for comparison with the published general-education cap."""
+    q=canonical(question)
+    if ("교양" not in q or "인정" not in q or re.search("성적표|총취득|잔여|면제|경과|소급|전공과|전공필수|전공선택|전공합계|졸업총|학기|과목|신청|학점차이|비교|대체|기초교양|균형교양|편입|야간|재직|계약학과",q)
+            or re.search(r"(?<!\d)(?:20(?:0\d|1\d|2[0-5])|(?:0\d|1\d|2[0-5])\s*학번)",question)):
+        return None
+    amounts=re.findall(r"(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*학점",question)
+    if len(amounts)!=1:return None
+    earned=re.search(r"교양\s*(?:학점)?\s*(?:이|을|은|에서|으로)?\s*(?:정확히|딱)?\s*"+re.escape(amounts[0])+r"\s*학점",question)
+    return float(amounts[0]) if earned else None
+
+
 def score_and_restriction(knowledge,q):
     if re.search("수강제한|제한대상|제한학과",q) and re.search("정원|자리|잔여석|학점시수|몇명",q):
         topic="restricted-enrollment";rel="RESTRICTED_OFFERING"
@@ -98,6 +110,17 @@ def policy_math(knowledge, question):
     if current and not one and "교양" in q:
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
         arts="예술대" in q;limit=cap["arts_credits"] if arts else cap["credits"]
+        earned=general_credit_amount(question)
+        if earned is not None:
+            uni=getattr(knowledge,"university",None)
+            colleges={s["college"] for s in uni.scopes_in(q) if s.get("college")} if uni else set()
+            if arts:colleges.add("예술대학")
+            if "일반" in q:colleges.add("일반")
+            limits={"일반":cap["credits"],"예술대학":cap["arts_credits"]}
+            groups={"예술대학" if c=="예술대학" else "일반" for c in colleges} or set(limits)
+            results={group:{"상한":value,"인정학점":min(earned,value),"초과학점":max(0,earned-value)}
+                     for group,value in limits.items() if group in groups}
+            return planned({"취득학점":earned,"인정결과":results},[cap],"credits","arts_credits")
         if re.search("상한|한도",q) and not re.search("추가|새로|잔여|기초|균형|최소|최저",q):
             if gen is not None and re.search("초과|넘은|넘친",q) and not re.search("컴공.{0,8}예술대|예술대.{0,8}컴공",q):
                 return planned(dict(제시한교양학점=gen,적용한상한=limit,초과학점=max(0,gen-limit)),[cap],"credits","arts_credits")

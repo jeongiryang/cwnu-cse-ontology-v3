@@ -78,6 +78,7 @@ class PersonalScope(unittest.TestCase):
         self.assertIn("TA-05-02",r["interview_refs"])
         self.assertIn("총 취득학점",text)
         self.assertIn("잔여학점",text)
+        self.assertTrue(any("CurriculumInterviewPolicy" in row["cypher"] for row in r["executed_cypher"]))
 
     def test_hours_and_weeks_are_addressable_from_a_department_course(self):
         _,text,_=self.ask("재료금속공학과 PMA0001의 학점, 이론시수와 실기시수는?")
@@ -138,6 +139,23 @@ class PersonalScope(unittest.TestCase):
         self.assertTrue(unbound_reference(knowledge,"아까 말한 수업은요?",None))
         self.assertFalse(unbound_reference(knowledge,
             "첨부표에서 『모바일프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",{"supported":True}))
+
+    def test_college_limit_uses_the_common_rule_and_its_applicable_column(self):
+        trace,text,_=self.ask("예술대학 소속이라고 할 때 교양 58학점 중 몇 학점이 남고 몇 학점까지 인정인가요?")
+        packet=json.loads(text.split("\n근거·계산값\n")[1])
+        self.assertEqual(packet["계산·조회결과"]["인정결과"],{"예술대학":{"상한":50,"인정학점":50,"초과학점":8}})
+        self.assertTrue(trace["executed_cypher"])
+
+    def test_minimum_and_historical_release_keep_the_applied_scope(self):
+        _,text,_=self.ask("균형교양 최소 이수량은 몇 학점이에요?")
+        packet=json.loads(text.split("\n근거·계산값\n")[1])
+        self.assertEqual(packet["계산·조회결과"]["일반 균형교양 최소학점"],12)
+        _,text,_=self.ask("경과표 MSC랑 전문교양 각각 몇 학점 규정 풀린 거야?")
+        packet=json.loads(text.split("\n근거·계산값\n")[1])
+        self.assertEqual(packet["조회한 전공 경과규정의 학과"],"컴퓨터공학과")
+        row=packet["원문행"][0]
+        self.assertEqual((row["교육과정시작연도"],row["교육과정종료연도"]),(2002,2020))
+        self.assertIn("MSC(30학점), 전문교양(20학점)",row["원문"])
 
     def test_missing_record_keeps_applicant_inputs_in_the_same_room(self):
         _,text,room=self.ask("26학번인 건 확실하지만 아직 성적표를 안 냈어요. 이번 학기에 바로 졸업 가능한지 알 수 있을까요?")

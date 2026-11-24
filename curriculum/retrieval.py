@@ -162,6 +162,19 @@ class Knowledge:
                 fact["text"]=f"적용 교육과정 {rule['curriculum_year_from']}~{rule['curriculum_year_to']}학년도: "+fact["text"]
         return [data[i] for i in dict.fromkeys(ids) if i in data]
 
+    def fetch_interviews(self,keys):
+        source_keys=[self.interview_edition+":"+k for k in keys]
+        with self.session() as session:
+            rows=traced_run(session,"""UNWIND $source_keys AS source_key
+                MATCH (p:CurriculumInterviewPolicy {source_key:source_key})-[:SUPPORTED_BY_INTERVIEW]->(r:CurriculumInterviewReference)
+                WITH p,r ORDER BY r.reference_id
+                RETURN p.policy_id AS id,p.subject AS subject,p.text AS text,collect(r.reference_id) AS references""",
+                source_keys=source_keys)
+            verified={r["id"]:r.data() for r in rows}
+        if any(verified.get(k)!=self.interview_policies[k] for k in keys):
+            raise ValueError("질문에 적용할 조교 인터뷰 근거가 등록 판본과 다릅니다.")
+        return [verified[k] for k in keys]
+
     def generated_ids(self, query):
         query = query.strip().removesuffix(";").strip()
         if not re.match(r"(?i)^(?:OPTIONAL\s+)?MATCH\s*\(",query) or len(query)>4200:

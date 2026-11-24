@@ -83,8 +83,16 @@ def history_answer(knowledge,q,question=None):
     if dated and not design_and_other:return dated
     years=[int(v) for v in re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)",q)]
     years += [2000+int(v) for v in re.findall(r"(?<!\d)(\d{2})(?:학번|학년도교육과정|교육과정|년도과정|과정)",q)]
-    years=list(dict.fromkeys(y for y in years if 2002<=y<=2024))
-    if not years:return None
+    asked_years=years
+    years=list(dict.fromkeys(y for y in asked_years if 2002<=y<=2024))
+    if not years:
+        # A named historic exemption can be read together with its effective interval.
+        # Without a cohort, report the clause itself; never assert it applies to the student.
+        if not asked_years and re.search("msc|전문교양",q) and re.search("경과|구교육과정",q) and re.search("해제|면제|풀린|풀렸|폐지",q):
+            terms=[t for t in ("msc","전문교양") if t in q]
+            options=[r for r in clauses if "이수 해제" in r["text"] and all(t in canonical(r["text"]) for t in terms)]
+            if options:return Answer({},options,["curriculum_year_from","curriculum_year_to","text"],route="policy")
+        return None
     measures=[(t,k) for t,k in [("교양","교양"),("전필|전공필수","전공필수"),("전선|전공선택","전공선택")] if re.search(t,q)]
     if measures and re.search("몇|학점|소급|비교|얼마|경과표|괄호",q) and not re.search("상한|초과|설계|영역|의무|면제|해제|중복|잔여|msc|전문교양",q):
         values_by_year={};used=[];numeric=[]

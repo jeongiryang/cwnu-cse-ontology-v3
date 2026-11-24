@@ -11,6 +11,7 @@ class Answer:
     fields: list
     route: str = "distilled"
     interview_ids: tuple[str, ...] = ()
+    policy_keys: tuple[str, ...] = ()
 
 # Explicit wording disambiguates closely related PDF columns. Novel phrasing
 # can select fields through the trained student's multi-label head.
