@@ -49,6 +49,12 @@ mapfile -t matched < <("$PYTHON" -m evaluation.campus_breadth.campaign directori
 [[ ${#matched[@]} -eq 6 ]]
 "$PYTHON" evaluation/campus_breadth/room_evidence.py --release "$release" --fixtures "$tools" \
     --build "$build" --output "$out/historical-room-evidence.jsonl.gz" "${matched[@]}"
+room_review=$out/historical-room-review
+"$PYTHON" -m evaluation.campus_breadth.room_findings "$out/historical-room-evidence.jsonl.gz" "$room_review" \
+    --scope "$out/scope" "${matched[@]}"
+"$PYTHON" -m evaluation.grounded_writer.diagnose "$room_review/responses.jsonl" "$room_review/judgments.json" \
+    "$room_review/evidence.jsonl" "$room_review/diagnoses.jsonl" --cases "$room_review/cases.json" \
+    --url "${REVIEW4_URL:-http://127.0.0.1:19631}"
 "$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "first-turns-$build" "$out/primers" \
     --run "room-limit-$build" "$out/room-limit" --run "history-uploads-$build" "$out/history-uploads"
 touch "$out/history-complete"

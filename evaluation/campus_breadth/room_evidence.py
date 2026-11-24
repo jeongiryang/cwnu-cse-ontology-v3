@@ -156,6 +156,7 @@ async def observe(row, history, audit, knowledge):
 
 
 async def verify_directory(directory, build, fixtures, knowledge, include_keys=None):
+    from curriculum.chat_rooms import RoomProblem
     from evaluation.grounded_writer.evidence import unpack_sheet
     cases = read(directory / "cases.json")
     path = directory / "responses.jsonl"
@@ -201,16 +202,19 @@ async def verify_directory(directory, build, fixtures, knowledge, include_keys=N
             try:
                 turns = conversation(row, previous)
                 record["prior_messages"] = [{"key": p.get("key"), "question": p["question"], "answer_sha256": answer_hash(p)} for p in turns]
-                history = room_history(row, turns) if row.get("room_state") is not None or row.get("prior_keys") else None
-                fixture = row.get("fixture")
-                if fixture and fixture not in ledgers:
-                    sheet = sheets[fixture]
-                    base = fixtures
-                    if not (base / sheet["file"]).is_file() and (base / "evaluation/additional_holdout" / sheet["file"]).is_file():
-                        base = base / "evaluation/additional_holdout"
-                    ledgers[fixture] = unpack_sheet(base, directory, sheet, knowledge)
-                record.update(await observe(row, history, ledgers.get(fixture), knowledge))
-            except (ValueError, KeyError, FileNotFoundError) as exc:
+                if row.get("done"):
+                    history = room_history(row, turns) if row.get("room_state") is not None or row.get("prior_keys") else None
+                    fixture = row.get("fixture")
+                    if fixture and fixture not in ledgers:
+                        sheet = sheets[fixture]
+                        base = fixtures
+                        if not (base / sheet["file"]).is_file() and (base / "evaluation/additional_holdout" / sheet["file"]).is_file():
+                            base = base / "evaluation/additional_holdout"
+                        ledgers[fixture] = unpack_sheet(base, directory, sheet, knowledge)
+                    record.update(await observe(row, history, ledgers.get(fixture), knowledge))
+                else:
+                    record.update(match=False, reason="Student stream did not finish", original_error=row.get("error"))
+            except (ValueError, KeyError, FileNotFoundError, RoomProblem) as exc:
                 record.update(match=False, reason=str(exc))
             yield record
         if key in later:

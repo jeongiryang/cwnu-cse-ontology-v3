@@ -14,7 +14,7 @@ SCHEMA={"type":"object","properties":{"stage":{"type":"string","enum":STAGES},"w
 
 
 async def run(a):
-    refs=({c["key"]:{"references":[c["expected"]],"after":{"current":c["expected"]}}
+    refs=({c["key"]:{"references":c.get("references",[c["expected"]]),"after":{"current":c["expected"]}}
            for c in json.loads(a.cases.read_bytes())} if getattr(a,"cases",None) else references())
     rows={r["key"]:r for r in read_jsonl(a.responses)}
     evidence={r["key"]:r for r in read_jsonl(a.evidence)};judgments=json.loads(a.judgments.read_bytes())

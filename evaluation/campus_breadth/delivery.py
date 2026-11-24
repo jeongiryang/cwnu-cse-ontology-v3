@@ -33,6 +33,8 @@ def pack(assets,left,right,history_only=False):
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
         files[build+"/workbook-review.json"]=base/"workbook-review.json"
         files[build+"/historical-room-evidence.jsonl.gz"]=base/"historical-room-evidence.jsonl.gz"
+        for name in ("responses.jsonl","cases.json","judgments.json","diagnoses.jsonl"):
+            files[f"{build}/historical-room-review/{name}"]=base/"historical-room-review"/name
         for suite in (("room-limit",) if history_only else ("room-limit","breadth")):
             for name in ("context-reader-inputs.jsonl","room-evidence.jsonl.gz"):
                 files[f"{build}/{suite}/{name}"]=base/suite/name

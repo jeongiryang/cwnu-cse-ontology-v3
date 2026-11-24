@@ -50,12 +50,16 @@ def collect(directories, build, scope_grades):
                 fixture = row.get("fixture")
                 if fixture and fixture not in sheets:
                     raise ValueError("Unverified paired workbook " + fixture)
+                trace = row.get("trace") or {}
                 entries[key] = {"id": row["id"], "question": row["question"], "primer": row.get("primer"),
                                 "prior_keys": row.get("prior_keys", []), "fixture": fixture,
                                 "workbook": sheets.get(fixture), "grade": mark["grade"],
                                 "answer_sha256": digest, "answer": row.get("answer"), "done": row.get("done"),
                                 "timings": row.get("timings") or {}, "writer": (row.get("writer") or {}).get("model"),
-                                "routes": row.get("routes") or (row.get("trace") or {}).get("routes", []), **when}
+                                "routes": row.get("routes") or trace.get("routes", []),
+                                "grade_evidence": {k: mark[k] for k in ("reason", "stage", "cause", "stage_method") if mark.get(k)},
+                                "source_pages": row.get("source_pages"), "interview_refs": row.get("interview_refs"),
+                                "executed_cypher": trace.get("executed_cypher"), **when}
                 seen.add(key)
         if seen != set(marks):
             raise ValueError("Not all captured answers have grades")
@@ -120,7 +124,8 @@ def compare(before, after, left, right, out):
             for label, original in (("before", a), ("after", b)):
                 row[label] = {k: original[k] for k in ("grade", "answer_sha256", "writer", "routes", "timings")}
                 if b["grade"] != "P" or not b["done"] or any(row[f]["in_after_p95_tail"] for f in tail_increases):
-                    row[label]["answer"] = original["answer"]
+                    row[label].update({k: original[k] for k in ("answer", "grade_evidence", "source_pages",
+                                                               "interview_refs", "executed_cypher")})
             target.write((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
     if out.exists() and out.read_bytes() != pending.read_bytes():
         raise ValueError("Paired evidence differs from previous report")
