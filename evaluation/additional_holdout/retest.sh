@@ -13,9 +13,17 @@ cd "$driver"
 test -s "$root/audit-split-paired/extended-report/comparison.json"
 exec 8>"$root/audit-split-paired/retest-$fixed.lock"
 flock -n 8
+# These earlier project jobs share the same answer model and may resume after the paired review.
+other_jobs=(cwnu-2026-independent-verified-report cwnu-2026-bounded-full-qualification cwnu-2026-unseen-qualification)
+for unit in "${other_jobs[@]}"; do
+    if systemctl --user is-active --quiet "$unit"; then
+        printf 'Waiting for the shared model: %s\n' "$unit"
+        while systemctl --user is-active --quiet "$unit"; do sleep 20; done
+    fi
+done
 "$PYTHON" "$extra/retest.py" "$root" "$extra" "$driver" "$previous" "$frozen" "$fixed" "$url"
 "$PYTHON" "$extra/report.py" verify "$root" "$frozen" "$fixed" --retest
-"$PYTHON" "$extra/verify_intervals.py" "$root" "$fixed"
+"$PYTHON" "$extra/verify_intervals.py" "$root" "$fixed" --require-serial
 legacy=$root/retest-legacy-$fixed; prepared=$root/retest-prepared-$fixed
 if [[ ! -s "$prepared/report/summary.json" ]];then
     PRIOR_LEGACY="$root/audit-legacy-$frozen" PRIOR_INDEPENDENT="$root/audit-prepared-$frozen" \

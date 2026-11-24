@@ -1,8 +1,8 @@
 """Check archived first-response windows, including preceding turns, without inspecting answers."""
+import argparse
 from datetime import datetime
 import json
 from pathlib import Path
-import sys
 
 
 def verify(root, fixed=None):
@@ -42,6 +42,15 @@ def verify(root, fixed=None):
     target=root/"audit-split-paired"/(f"single-user-retest-{fixed}.json" if fixed else "single-user-readback.json")
     temporary=target.with_suffix(".pending");temporary.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8");temporary.replace(target)
     print("student conditions",counts,"overlapping intervals",len(overlap),"missing timing",len(missing))
+    return result
 
 
-if __name__=="__main__":verify(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else None)
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("fixed", nargs="?")
+    parser.add_argument("--require-serial", action="store_true")
+    args = parser.parse_args()
+    result = verify(args.root, args.fixed)
+    if args.require_serial and (result["overlapping_requests"] or result["missing_timing"]):
+        parser.exit(1, "The single-student timing comparison needs review. See the interval report.\n")

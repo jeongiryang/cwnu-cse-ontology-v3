@@ -9,7 +9,7 @@ after=$root/audit-extra-$candidate
 cd "$original_driver"
 export EVALUATION_FIXTURE_ROOT="$extra" PYTHONPATH="$original_driver"
 "$PYTHON" "$extra/report.py" verify "$root" "$previous" "$candidate"
-"$PYTHON" "$extra/verify_intervals.py" "$root"
+"$PYTHON" "$extra/verify_intervals.py" "$root" --require-serial
 for build in "$previous" "$candidate";do
     run=$root/audit-extra-$build
     if [[ -s "$run/report/summary.json" ]];then continue;fi
