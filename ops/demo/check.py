@@ -30,8 +30,13 @@ with httpx.Client(base_url=base, timeout=25, trust_env=False,
             raise RuntimeError("November demo model is unavailable")
         if adapter["adapter"] != info["distilled_planner"]["adapter"]:
             raise RuntimeError("Unexpected distilled model revision")
-    if client.get("/source.pdf", headers={"Range": "bytes=0-4"}).content[:5] != b"%PDF-":
-        raise RuntimeError("PDF unavailable")
+    for source in ("/source.pdf","/university-source.pdf"):
+        response=client.get(source,headers={"Range":"bytes=0-4"})
+        response.raise_for_status()
+        if response.content[:5]!=b"%PDF-":raise RuntimeError(f"PDF unavailable: {source}")
+    departments=client.get("/api/departments").raise_for_status().json()
+    if not {"컴퓨터공학과","간호학과"}.issubset(departments):
+        raise RuntimeError("Department selection unavailable")
     case = json.loads((root / "evaluation/transcripts/cases.json").read_text())[0]
     with (root / "evaluation/transcripts" / case["file"]).open("rb") as book:
         response = client.post("/api/audit", data=case["form"],

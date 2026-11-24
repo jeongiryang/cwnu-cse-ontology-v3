@@ -319,6 +319,8 @@ def evidence_signature(question, evidence, pages, interview):
 
 
 async def generate_body(models, question, evidence, pages, trace, timings, elapsed):
+    presentation=(trace.get("conversation") or {}).get("presentation_request")
+    if presentation:question+="\n현재 요청한 설명 방식: "+presentation
     start=perf_counter()
     info=trace["writer"]={"model":models.roles["answer"].model,"source":"model_stream","chunks":0,
                           "evidence_sha256":evidence_signature(question,evidence,pages,trace.get("interview_refs"))}

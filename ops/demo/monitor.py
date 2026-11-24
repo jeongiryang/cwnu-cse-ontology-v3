@@ -16,7 +16,8 @@ def reachable(origin):
         request = urllib.request.Request(origin + "/api/health", headers={"ngrok-skip-browser-warning":"health"})
         with urllib.request.urlopen(request, timeout=8) as response:
             data = json.load(response)
-        return data["build"] == expected and data["source_pages"] == 19 and data["courses"] > 300
+        return (data["build"] == expected and data["source_pages"] == 615
+                and data.get("excerpt_pages") == 19 and data.get("university_offering_rows",0) > 4000)
     except (OSError, ValueError, KeyError):
         return False
 

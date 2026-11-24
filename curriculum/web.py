@@ -1,5 +1,5 @@
 """Local chat and transcript entry points."""
-from contextlib import asynccontextmanager, suppress
+from contextlib import aclosing, asynccontextmanager, suppress
 from pathlib import Path
 import asyncio
 import json
@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .chat import answer
+from .chat_rooms import ChatRooms, RoomProblem
 from .audit_context import AuditResults
 from .models import Models, RC12_TAG
 from .model_queue import ModelSlots, observed_answer
@@ -22,6 +23,7 @@ class Question(BaseModel):
     question: str = Field(min_length=1,max_length=3000)
     audit_id: str | None = Field(default=None,max_length=80)
     previous_question: str = Field(default="",max_length=3000)
+    conversation_id: str | None = Field(default=None,min_length=20,max_length=80)
 
 
 @asynccontextmanager
@@ -33,17 +35,21 @@ async def lifespan(app):
         app.state.knowledge.university=await asyncio.to_thread(UniversityKnowledge,app.state.knowledge)
     app.state.models=ModelSlots(Models(), RC12_TAG)
     app.state.build=os.environ.get("V3_BUILD_ID","")
-    app.state.audits=AuditResults(runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR"))
+    runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR")
+    app.state.audits=AuditResults(runtime_dir=runtime_dir)
+    app.state.rooms=ChatRooms(runtime_dir=runtime_dir)
     async def expire_audits():
         while True:
             await asyncio.sleep(60)
             await asyncio.to_thread(app.state.audits.prune)
+            await asyncio.to_thread(app.state.rooms.prune)
     cleanup = asyncio.create_task(expire_audits())
     try: yield
     finally:
         cleanup.cancel()
         with suppress(asyncio.CancelledError):
             await cleanup
+        app.state.rooms.close()
         app.state.audits.close()
         await app.state.models.close()
         driver.close()
@@ -106,11 +112,30 @@ async def chat(item:Question):
     result=app.state.audits.get(item.audit_id) if item.audit_id else None
     if item.audit_id and result is None:
         raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
+    question=item.question.strip()
+    ticket=None
+    if "conversation_id" in item.model_fields_set:
+        try:ticket=app.state.rooms.begin(item.conversation_id,question,item.audit_id)
+        except RoomProblem as exc:raise HTTPException(exc.status,detail=exc.detail) from exc
+    def frame(event,data):
+        return f"event: {event}\ndata: {json.dumps(data,ensure_ascii=False)}\n\n"
     async def events():
-        async for event,payload in observed_answer(answer,app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question,stream_start=started):
-            if event in ('done','error') and (event=='error' or payload['timings'].get('total_ms',0)>=8000):
-                logging.getLogger('uvicorn.error').info('chat_latency %s',json.dumps({'build':app.state.build,'event':event,'stage':payload.get('stage'),'code':payload.get('code'),'routes':payload['trace'].get('routes',[]),'timings':payload['timings']},ensure_ascii=False))
-            yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
+        parts=[]
+        previous="" if ticket else item.previous_question
+        stream=observed_answer(answer,app.state.knowledge,app.state.models,question,result,previous,
+                               stream_start=started,room_history=ticket.turns if ticket else None)
+        try:
+            if ticket:yield frame("conversation",{"id":ticket.room})
+            async with aclosing(stream) as source:
+                async for event,payload in source:
+                    if ticket and event=="delta":parts.append(payload["text"])
+                    if ticket and event=="done":
+                        payload["conversation"]=app.state.rooms.finish(ticket,question,"".join(parts),payload["trace"])
+                    if event in ("done","error") and (event=="error" or payload["timings"].get("total_ms",0)>=8000):
+                        logging.getLogger("uvicorn.error").info("chat_latency %s",json.dumps({"build":app.state.build,"event":event,"stage":payload.get("stage"),"code":payload.get("code"),"routes":payload["trace"].get("routes",[]),"timings":payload["timings"]},ensure_ascii=False))
+                    yield frame(event,payload)
+        finally:
+            if ticket:app.state.rooms.release(ticket)
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-store, no-transform","X-Accel-Buffering":"no"})
 
 

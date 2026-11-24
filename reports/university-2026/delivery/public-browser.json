@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-24T08:31:13.117Z",
+  "host": "https://cwnu-cse-demo.vercel.app/",
+  "build": "9e9f272571ada199f2eb8b885fca4731f31e59f4",
+  "question": "로드맵에서 자료구조는 몇 학년 몇 학기 어느 전공능력 열에 있어?",
+  "answer": "자료구조 — 2학년 1학기, 전공기초능력 열입니다. [발췌 15쪽]",
+  "contentType": "text/event-stream; charset=utf-8",
+  "status": "답변 완료",
+  "paragraphs": 1
+}

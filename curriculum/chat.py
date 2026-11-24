@@ -17,6 +17,7 @@ from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
+from .context_resolution import resolve as resolve_context
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
@@ -39,7 +40,7 @@ def msg(system,user):
     return [{"role":"system","content":system},{"role":"user","content":user}]
 
 
-async def answer(knowledge,models,question,audit=None,previous_question="",request_trace=None):
+async def answer(knowledge,models,question,audit=None,previous_question="",request_trace=None,*,room_history=None):
     start=perf_counter()
     timings={}
     trace={} if request_trace is None else request_trace
@@ -51,8 +52,26 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         yield "status",{"stage":stage}
         t=perf_counter()
         service,question=pasted_request(question)
-        if not service:service,question=interpret(knowledge,question,previous_question,audit)
         university=getattr(knowledge,"university",None)
+        clarification=False
+        if university and not service and not other_record_request(question):
+            context_start=perf_counter()
+            # Older API clients can still supply a single course anchor.
+            history=room_history if room_history is not None else []
+            if room_history is None and previous_question:
+                history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
+            context=await resolve_context(knowledge,models,question,history,audit)
+            if context["action"]=="restate":context["presentation_request"]=question
+            trace["conversation"]=context
+            timings["context_ms"]=span(context_start)
+            question=context["lookup"]
+            if context["action"]=="clarify":
+                service={"처리":"질문 주제 확인","확인할 항목":context["missing"],"후보":context["candidates"]}
+                clarification=True
+            if history:previous_question=""
+        elif service or other_record_request(question):
+            trace["conversation"]={"action":"new","remember":False}
+        if not service:service,question=interpret(knowledge,question,previous_question,audit)
         department_audit=bool(audit and audit.get("source_document")=="university-2026")
         personal_ask=department_audit and re.search("엑셀|성적표|취득|이수표|제 |내 |부족|파일|판정",question)
         if university and not service and personal_ask and not other_record_request(question):
@@ -100,7 +119,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if not (explicit_comparison or quoted_cap):service=service_answer(question,knowledge)
         else:local=None
         plan={}
-        typed=curriculum_fields_with_scope(knowledge,question,service) if service else None
+        typed=curriculum_fields_with_scope(knowledge,question,service) if service and not clarification else None
         if typed:service=None
         if not (local or service or typed):
             typed=specific_policy(knowledge,question) or department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)

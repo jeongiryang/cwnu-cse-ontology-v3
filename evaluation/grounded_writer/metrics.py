@@ -37,7 +37,10 @@ def verify_sheets(source, baseline, books):
                 raise ValueError(f"Workbook input changed in {key}: {field}")
         differences=compare_sheet(source[key],r["actual"])
         checked=correct_sheet_key({"audit":{"fixture":key,"differences":differences}})["audit"]
-        out[key]={"status":r["actual"]["status"],"matches_full_baseline":r["actual"]==old["actual"],
+        # The public audit result now includes query provenance alongside its academic decision.
+        old_decision={k:v for k,v in old["actual"].items() if k!="audit_trace"}
+        decision={k:v for k,v in r["actual"].items() if k!="audit_trace"}
+        out[key]={"status":r["actual"]["status"],"matches_full_baseline":decision==old_decision,
                   "key_differences":checked["differences"],"rules":len(r["actual"]["rules"])}
     return out
 

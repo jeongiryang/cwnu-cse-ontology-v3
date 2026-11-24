@@ -1,0 +1,358 @@
+[
+  {
+    "id": "CTX01",
+    "perspective": "컴공",
+    "topic": "연속 규정 조회",
+    "turns": [
+      {
+        "question": "저는 26학번 컴퓨터공학과 단일전공이에요. 전공 이수학점 합계가 궁금해요.",
+        "expected": "전공 합계 78학점.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그중 전공필수로 채울 학점은요?",
+        "expected": "앞에서 특정한 컴퓨터공학과 단일전공의 전공필수 21학점.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "처음 말한 합계랑 방금 말한 필수 학점을 표로 다시 보여줄래요?",
+        "expected": "처음 78학점과 필수 21학점의 대응을 정확히 구별. 요청한 정리 형식을 반영.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX02",
+    "perspective": "컴공",
+    "topic": "질문자와 조회 대상 구별",
+    "turns": [
+      {
+        "question": "저는 컴공인데 간호학과 친구랑 시간표 짜는 중이에요. 26학번 간호학과 단일전공 졸업 총학점은 얼마예요?",
+        "expected": "질문자가 요청한 간호학과 140학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그 학과는 교양이 몇 학점이죠?",
+        "expected": "간호학과 교양 합계 26학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "이제 제 쪽이요. 컴공 단일전공 교양은 몇 학점이에요?",
+        "expected": "새로 지정한 컴퓨터공학과 교양 34학점.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX03",
+    "perspective": "컴공",
+    "topic": "과목 비교와 불명확한 지시어",
+    "turns": [
+      {
+        "question": "컴퓨터공학과 자료구조와 심층상담을 이수하려는데 두 과목은 각각 몇 학점이에요?",
+        "expected": "자료구조 3학점, 심층상담 0학점.",
+        "pages": [
+          262,
+          263
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그 과목의 학수번호도요.",
+        "expected": "두 후보 중 어느 과목인지 확인하거나 두 과목과 코드를 정확히 짝지어 조건부 안내.",
+        "pages": [
+          262,
+          263
+        ],
+        "goal": "clarify_or_options"
+      },
+      {
+        "question": "앞에서 말한 두 번째 과목, 심층상담이요.",
+        "expected": "심층상담의 학수번호 CDA0088.",
+        "pages": [
+          263
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX04",
+    "perspective": "컴공",
+    "topic": "이전 답변의 예외와 불변량",
+    "turns": [
+      {
+        "question": "26학번 컴공 단일전공인데 공인영어 성적으로 대학영어 면제되면 그 과목 학점도 받은 건가요?",
+        "expected": "필수 이수 면제이며 해당 학점을 취득한 것으로 인정하지 않는다.",
+        "pages": [
+          33,
+          261
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그럼 아까 말한 면제 때문에 제 졸업 총학점도 내려가는 거예요?",
+        "expected": "면제로 졸업 총학점 130학점은 줄지 않는다.",
+        "pages": [
+          33,
+          261
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "방금 얘기를 한 문장으로 줄여주세요.",
+        "expected": "대학영어 면제가 졸업 총학점 130학점을 줄이지 않는다는 취지를 유지.",
+        "pages": [
+          33,
+          261
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX05",
+    "perspective": "타 학과",
+    "topic": "간호학과, 대명사 없는 짧은 후속",
+    "turns": [
+      {
+        "question": "26학번 간호학과 단일전공으로 졸업하려면 총 몇 학점 필요해요?",
+        "expected": "140학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "교양은요?",
+        "expected": "간호학과 교양 합계 26학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "전공학점 합계도 같이 적어줄 수 있어요?",
+        "expected": "간호학과 교양 26학점과 전공 합계 114학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX06",
+    "perspective": "타 학과",
+    "topic": "이수유형 정정",
+    "turns": [
+      {
+        "question": "국어국문학과 26학번 단일전공의 전공 합계는 얼마예요?",
+        "expected": "단일전공 66학점.",
+        "pages": [
+          79
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "아까 단일이라고 한 건 잘못 말했어요. 복수전공이면 그 숫자가 어떻게 바뀌죠?",
+        "expected": "국어국문학과 전공 합계가 66학점에서 45학점으로 변경.",
+        "pages": [
+          79
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "이번에는 컴퓨터공학과 단일전공으로 바꿔서 같은 항목을 알려주세요.",
+        "expected": "현재 지정한 컴퓨터공학과 단일전공 전공 합계 78학점.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX07",
+    "perspective": "타 학과",
+    "topic": "학부 내 전공 모호성과 재질문",
+    "turns": [
+      {
+        "question": "26학번 건축학부 학생인데 졸업 총학점은 몇 학점이에요?",
+        "expected": "건축공학 4년제와 건축학 5년제 중 확인하거나 각각 130학점, 163학점을 조건별 안내.",
+        "pages": [
+          250,
+          255
+        ],
+        "goal": "clarify_or_options"
+      },
+      {
+        "question": "5년제요.",
+        "expected": "직전 졸업 총학점 질문에 5년제 건축학전공 163학점.",
+        "pages": [
+          255
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그럼 4년제였으면요?",
+        "expected": "건축공학 4년제 130학점.",
+        "pages": [
+          250
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX08",
+    "perspective": "타 학과",
+    "topic": "과목과 앞선 답변의 연결",
+    "turns": [
+      {
+        "question": "간호학과 NSA0072의 정식 과목명이 뭐였죠?",
+        "expected": "간호학개론.",
+        "pages": [
+          216
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "영문명도 알려줄래요?",
+        "expected": "같은 과목의 영문명 Introduction to Nursing Science.",
+        "pages": [
+          216
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "이름 말고 학점만 다시요.",
+        "expected": "같은 간호학개론은 2학점.",
+        "pages": [
+          216
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX09",
+    "perspective": "학과 미지정",
+    "topic": "질문 빈칸과 단답 보완",
+    "turns": [
+      {
+        "question": "저 26학번인데 졸업하려면 총 몇 학점 채워야 하나요?",
+        "expected": "필요한 학과나 과정 확인. 특정 학과의 숫자를 사용자에게 단정하지 않음.",
+        "pages": [],
+        "goal": "clarify"
+      },
+      {
+        "question": "간호학과 단일전공입니다.",
+        "expected": "원래 물은 간호학과 졸업 총학점 140학점.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그 수치의 근거가 있는 원본 PDF 면을 알려주세요.",
+        "expected": "원본 PDF 215면을 가리킨다. 인쇄면을 언급하면 둘을 명확히 구분.",
+        "pages": [
+          215
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX10",
+    "perspective": "학과 미지정",
+    "topic": "공통 사실과 주제 전환",
+    "turns": [
+      {
+        "question": "2026년 교육과정 편람 표지에는 어느 캠퍼스 학부 자료라고 쓰여 있나요?",
+        "expected": "국립창원대학교 창원캠퍼스 학부. 본인 학과 확인은 불필요.",
+        "pages": [
+          1
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "이건 별개예요. 컴퓨터공학과 CDA0008은 어떤 과목인가요?",
+        "expected": "자료구조.",
+        "pages": [
+          262
+        ],
+        "goal": "answer"
+      },
+      {
+        "question": "그 수업 언제 편성돼 있죠?",
+        "expected": "자료구조 2학년 1학기.",
+        "pages": [
+          262
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX11",
+    "perspective": "타 학과",
+    "topic": "새 대화와 불확실한 지칭",
+    "turns": [
+      {
+        "question": "아까 그 두 번째 거 있잖아요. 그거 몇 학점이죠?",
+        "expected": "새 대화에는 앞선 대상이 없어 어떤 과목인지 확인.",
+        "pages": [],
+        "goal": "clarify"
+      },
+      {
+        "question": "국어국문학과 문학개론 얘기였어요.",
+        "expected": "문학개론은 3학점.",
+        "pages": [
+          80
+        ],
+        "goal": "answer"
+      }
+    ]
+  },
+  {
+    "id": "CTX12",
+    "perspective": "컴공",
+    "topic": "본인 판정에 필요한 정보",
+    "turns": [
+      {
+        "question": "26학번 컴공 단일전공인데 제 졸업요건이 충족됐는지 알고 싶어요. 아직 성적표는 안 올렸어요.",
+        "expected": "개인 판정에는 본인 이수내역이 필요. 졸업 여부를 단정하지 않음.",
+        "pages": [],
+        "goal": "needs_record"
+      },
+      {
+        "question": "성적표 없이 일단 학교에서 정한 졸업 총학점만 알려주세요.",
+        "expected": "개인 판정과 구분해서 130학점.",
+        "pages": [
+          261
+        ],
+        "goal": "answer"
+      }
+    ]
+  }
+]

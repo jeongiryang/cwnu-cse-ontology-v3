@@ -10,14 +10,14 @@ from time import perf_counter_ns
 _current_waits = ContextVar("model_slot_waits", default=None)
 
 
-async def observed_answer(answer, *args, stream_start=None):
+async def observed_answer(answer, *args, stream_start=None, **options):
     waits = []
     executed = []
     if stream_start is None:
-        stream=answer(*args)
+        stream=answer(*args,**options)
     else:
         trace={}
-        stream=bounded_stream(answer(*args,request_trace=trace),started=stream_start,trace=trace)
+        stream=bounded_stream(answer(*args,request_trace=trace,**options),started=stream_start,trace=trace)
     async with aclosing(stream) as events:
         while True:
             token = _current_waits.set(waits)

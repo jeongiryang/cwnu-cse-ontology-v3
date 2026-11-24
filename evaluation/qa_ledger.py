@@ -38,6 +38,10 @@ CREATE TABLE IF NOT EXISTS reviews(run TEXT,position INTEGER,reader TEXT,grade T
     FOREIGN KEY(run,position) REFERENCES attempts(run,position));
 CREATE TABLE IF NOT EXISTS workbooks(run TEXT,id TEXT,digest TEXT,form_json TEXT,expected TEXT,actual_json TEXT,differences_json TEXT,
     PRIMARY KEY(run,id));
+CREATE TABLE IF NOT EXISTS workbook_queries(
+    run TEXT NOT NULL, workbook TEXT NOT NULL, ordinal INTEGER NOT NULL, cypher TEXT NOT NULL,
+    parameters_json TEXT, status TEXT, PRIMARY KEY(run,workbook,ordinal),
+    FOREIGN KEY(run,workbook) REFERENCES workbooks(run,id));
 """
 
 
@@ -99,8 +103,19 @@ def current(db,path,run):
     if not source:raise FileNotFoundError(path)
     metadata={f.stem:json.loads(f.read_bytes()) for f in (path/"health.json",path/"manifest.json",path/"run-info.json") if f.is_file()}
     db.execute("INSERT OR REPLACE INTO runs VALUES(?,?)",(run,packed(metadata)))
+    cases_path=path/"cases.json"
+    cases={case["key"]:case for case in json.loads(cases_path.read_bytes())} if cases_path.is_file() else {}
     for pos,item in enumerate(rows(source),1):
         save(db,run,pos,item)
+        case=cases.get(item["key"])
+        if case:
+            if any(item[field]!=case[field] for field in ("question","fixture","primer")):
+                raise ValueError(f"Reference belongs to different conditions in {item['id']}")
+            expected=case.get("expected") or case.get("rubrics")
+            if expected:
+                reference=expected if isinstance(expected,str) else packed(expected)
+                db.execute("UPDATE attempts SET reference=COALESCE(reference,?) WHERE run=? AND position=?",
+                           (reference,run,pos))
         if item.get("prior"):
             prior={**item["prior"],"id":item["id"],"key":item["key"],"question":item["primer"],"fixture":item["fixture"],"build":item["build"]}
             save(db,run+"/primer",pos,prior)
@@ -108,14 +123,26 @@ def current(db,path,run):
         if candidate.exists():
             for item in rows(candidate):
                 recorded=(run,item["id"],item["sha256"],packed(item["form"]),item["expected"],packed(item["actual"]),packed(item["differences"]))
+                previous=db.execute("SELECT digest,form_json,expected,actual_json,differences_json FROM workbooks WHERE run=? AND id=?",recorded[:2]).fetchone()
+                if previous is not None and previous!=recorded[2:]:
+                    raise ValueError(f"Captured workbook changed in {run}/{item['id']}")
                 db.execute("INSERT OR IGNORE INTO workbooks VALUES(?,?,?,?,?,?,?)",recorded)
+                audit_trace=item["actual"].get("audit_trace") or {}
+                for ordinal,query in enumerate(audit_trace.get("executed_cypher",[])):
+                    db.execute("INSERT OR IGNORE INTO workbook_queries VALUES(?,?,?,?,?,?)",
+                               (run,item["id"],ordinal,query["cypher"],packed(query.get("parameters")),query.get("error_type","executed")))
             break
-    judgments=path/"judgments.json"
-    if judgments.is_file():
-        for key,grade in json.loads(judgments.read_bytes()).items():
-            match=db.execute("SELECT position,answer_sha256 FROM attempts WHERE run=? AND condition_key=?",(run,key)).fetchone()
-            if not match or match[1]!=grade["answer_sha256"]:raise ValueError("Judgment / answer hash mismatch")
-            db.execute("INSERT OR REPLACE INTO reviews VALUES(?,?,?,?,?,?)",(run,match[0],"final",grade["grade"],grade.get("reason",""),grade["answer_sha256"]))
+    for reader,filename in (("reader4","reader4.jsonl"),("reader27","reader27.jsonl"),("final","judgments.json")):
+        document=path/filename
+        if not document.is_file():
+            continue
+        grades=(json.loads(document.read_bytes()).items() if reader=="final" else
+                ((row["key"],row) for row in rows(document)))
+        for key,grade in grades:
+            match=db.execute("SELECT position,answer FROM attempts WHERE run=? AND condition_key=?",(run,key)).fetchone()
+            if not match or hashlib.sha256((match[1] or "").encode()).hexdigest()!=grade["answer_sha256"]:
+                raise ValueError(f"{reader} judgment / answer hash mismatch in {key}")
+            db.execute("INSERT OR REPLACE INTO reviews VALUES(?,?,?,?,?,?)",(run,match[0],reader,grade["grade"],grade.get("reason",""),grade["answer_sha256"]))
 
 
 def main():
