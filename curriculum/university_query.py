@@ -159,7 +159,7 @@ class UniversityKnowledge:
                                   r"(\d{1,3}(?:\.\d+)?)(?=학점|이고|인데|입니다|이에요|예요|[,!?。]|$)",re.sub(r"\s+","",question))
                 return {"op":"zero_credit_repeat","subjects":targets,"ids":ids,"fields":["credits"],
                         "stated_credits":float(student[1]) if student else None}
-        field=credit_field(question)
+        field=credit_field(question,self.knowledge)
         requested=departments(self.knowledge,question) if field else []
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
             tracks=[x for x in ("단일전공","부전공","복수전공","연계전공","융합전공") if x in q]
@@ -211,7 +211,7 @@ class UniversityKnowledge:
                     fields.extend(k for k in HOUR_FIELDS.values() if k not in fields)
                 if codes and "name" not in fields:fields.insert(0,"name")
                 return dict(result,op="courses",ids=rows[:48],fields=fields,credit_sum=bool(re.search('합계|합하면|합쳐|함께.{0,12}몇학점|모두.{0,8}몇학점',q)))
-        if depts and re.search("학점|졸업요건|전공요건|이수요건",q) and not re.search("과목수|편성표|교직|이수과목|인증|논문|선수|경과조치|경과규정|소급|갈음",q):
+        if depts and re.search("학점|졸업요건|전공요건|이수요건",q) and not re.search("과목수|편성표|교직|이수과목|인증|논문|선수|경과(?:표|조치|규정)|소급|갈음",q):
             tracks=[s for s in ("단일전공","부전공","복수전공","연계전공","융합전공") if s in q]
             rows=[k for dep in depts for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조" and
                   (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]

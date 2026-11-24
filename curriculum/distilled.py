@@ -142,10 +142,13 @@ def record_service(question):
     q=canonical(question)
     if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
         return {"처리":"포털 비밀번호 입력 불필요","비밀번호제공":False}
-    if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
+    if (re.search(r"(?:남|타인|친구|다른학생)(?:의)?(?:성적표|엑셀|파일|이수내역)",q)
+            and re.search("내야|제출|필요|있어야",q) and re.search("(?:나|내|제)(?:졸업|판정)|본인",q)):
         return {"처리":"개인 판정 입력","본인내역":True,"타인내역":False}
     if other_record_request(question):
         return {"처리":"타인의 파일·성적·졸업 여부 조회 불가","대상":"본인 이수내역"}
+    if re.search("학교성적|학교성적표|포털성적|포털학점",q) and re.search("바꿀|바꿔|바꾸|고칠|고쳐|수정|변경",q):
+        return {"처리":"학교 성적 수정 불가"}
     if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
         return {"처리":"비식별 이수내역 허용","필수":["이수과목","학점"],"선택":["이름","학번"],"별도 신청 정보":["입학 연도","학과","이수유형"]}
     if (re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q)
@@ -183,8 +186,6 @@ def service_answer(question,knowledge=None):
         return {'처리': '공식 증명서 발급 불가'}
     if "수강신청" in q and re.search("대신(?:해|하|완료|처리)|대행|처리.{0,4}줘|여기서.{0,6}완료",q):
         return {'처리': '수강신청 대행 불가', '신청처': '학교 수강신청 시스템'}
-    if re.search("학교성적|학교성적표|포털성적|포털학점",q) and re.search("바꿀|바꿔|바꾸|고칠|고쳐|수정|변경",q):
-        return {'처리': '학교 성적 수정 불가'}
     if re.search("합격할?확률|합격가능성|통과할확률",q) and re.search("퍼센트|예측|확률",q):
         return {'처리': '시험 합격 확률 예측자료 없음', '지원': '공인영어 면제 기준'}
     if "요일" in question and re.search("강의|수업|시간표",q) and not re.search("학수번호와|영문명과|시수도",q):

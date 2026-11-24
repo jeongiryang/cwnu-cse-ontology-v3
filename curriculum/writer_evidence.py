@@ -206,6 +206,8 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
+    if evidence.get("조회한 전공 경과규정의 학과"):
+        system+=" 해당 경과규정이 어느 학과에 적용되는지 밝혀라."
     rows=evidence.get("원문행") or []
     has_term="공통학기" in results or any("편성학기" in r for r in rows)
     has_year=any("학년" in r or "편성학년" in r for r in rows)

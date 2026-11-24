@@ -123,6 +123,22 @@ class PersonalScope(unittest.TestCase):
         self.assertEqual(tr["routes"],["audit_scope"])
         self.assertIn("간호학과",txt)
 
+    def test_first_message_uses_the_file_already_attached_to_it(self):
+        with (self.root/"evaluation/transcripts/XLS-03.xlsx").open("rb") as book:
+            reply=self.client.post("/api/audit",data={"year":"2026","track":"단일전공","admission":"일반",
+                                   "mode":"transcript"},files={"workbook":("record.xlsx",book)})
+        reply.raise_for_status()
+        trace,text,_=self.ask("방금 올린 성적표에서 균교 어느 영역이 비었어?",reply.json()["audit_id"])
+        self.assertEqual(trace["routes"],["audit"])
+        self.assertIn("자연과학기술의이해",text)
+
+    def test_unspecified_course_and_known_course_in_same_message(self):
+        from curriculum.context_resolution import unbound_reference
+        knowledge=web.app.state.knowledge
+        self.assertTrue(unbound_reference(knowledge,"아까 말한 수업은요?",None))
+        self.assertFalse(unbound_reference(knowledge,
+            "첨부표에서 『모바일프로그래밍』 한 과목 자체는 몇 학점으로 인정돼요? 그 과목을 포함한 제 전체 졸업 판정도 같이 알려주세요.",{"supported":True}))
+
     def test_missing_record_keeps_applicant_inputs_in_the_same_room(self):
         _,text,room=self.ask("26학번인 건 확실하지만 아직 성적표를 안 냈어요. 이번 학기에 바로 졸업 가능한지 알 수 있을까요?")
         scope=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]

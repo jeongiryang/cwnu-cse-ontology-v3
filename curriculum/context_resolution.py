@@ -41,22 +41,32 @@ def repeated_credit_change(question):
             and re.search(r"늘|증가|추가|더해|쌓|올라|달라|그대로",q))
 
 
-def credit_field(question):
+def credit_field(question,knowledge=None):
     q=norm(question)
     if repeated_credit_change(question):return None
-    if identifiers(question) or re.search("면제|대체|갈음|경과조치|경과규정|소급|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정된",q):return None
+    if identifiers(question) or re.search("면제|대체|갈음|경과(?:표|조치|규정)|소급|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정[된되받]|졸업대상자?|중복|산입",q):return None
+    if "교양" in q and re.search("영역|최대|한도|인정|계약학과|야간학과|예술대학|예대",q):return None
+    if re.search("과목(?:수|몇개)|개설과목|전공능력|시수|수업시간|잔여.{0,8}돌려",q):return None
+    if not re.search("잔여|전공|전필|교양|졸업",q):return None
+    # A course title may itself contain '전공' or '교양'. Only the words
+    # outside a bound course name can designate a degree-requirement field.
+    university=getattr(knowledge,"university",None)
+    named_courses=getattr(university,"named_courses",None)
+    if named_courses:
+        for name in named_courses(question):
+            q=q.replace(name," ")
     if re.search("잔여학점|졸업잔여",q):return "remaining"
     if re.search("전공필수.{0,12}학점|전필.{0,8}학점",q):return "major_required"
     if re.search("전공.{0,12}(합계|몇학점|이수학점|최소학점)",re.sub("|".join(TRACKS),"",q)) and "졸업총" not in q:return "major"
     if re.search("교양.{0,10}(합계|몇학점|이수학점|최소학점)",q):return "general"
-    if re.search("졸업.{0,20}(?:총|최소|몇|필요|채워|학점)|(?:몇|총)학점.{0,12}졸업",q):return "total"
+    if re.search("졸업.{0,20}(?:총량|이수량|학[점쩜]|몇점)|(?:몇|총)학점.{0,12}졸업",q):return "total"
     return None
 
 
 def missing_scope(knowledge,question,audit):
     uni=getattr(knowledge,"university",None)
     if not uni or audit:return "",[]
-    field=credit_field(question)
+    field=credit_field(question,knowledge)
     if not field:return "",[]
     scope=departments(knowledge,question)
     q=norm(question)
@@ -126,6 +136,18 @@ def direct_followup(knowledge,question,last):
     return None
 
 
+def unbound_reference(knowledge,question,audit):
+    q=norm(question)
+    if audit:
+        # '방금 올린' describes the attached file, even on the first chat turn.
+        q=re.sub(r"(?:방금|아까)(?=(?:올[린려렸]|첨부|제출|업로드))","",q)
+    mention=re.search("그(?:과목|수업)",q)
+    lookup=getattr(getattr(knowledge,"university",None),"named_courses",None)
+    if mention and lookup and len(lookup(q[:mention.start()]))==1:
+        q=re.sub("그(?:과목|수업)","",q)
+    return re.search("두번째|첫번째|그거|그과목|그수업|그수치|아까|앞에서|방금",q)
+
+
 async def resolve(knowledge,models,question,prior,audit=None):
     q=norm(question)
     fresh={"action":"new","lookup":requested_subject(knowledge,question),"turns":[]}
@@ -136,7 +158,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
     if not prior:
         if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
             return clarify(question,"비교 대상")
-        if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and re.search("두번째|첫번째|그거|그과목|그수치|아까|앞에서|방금",q):
+        if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and unbound_reference(knowledge,question,audit):
             return clarify(question,"앞에서 언급한 대상")
         return check_scope(knowledge,dict(fresh,reset=reset),audit)
     # Earlier exchanges may have aged out of the bounded window. Avoid guessing their contents.
@@ -152,7 +174,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
     if pending=="학과·전공" and "건축" in last["resolved"] and re.fullmatch(r"[45]년제(?:요|입니다|예요|에요)?[.!?]?",q):
         duration=q[:3]
         named=[s["title"] for s in knowledge.university.scopes if s["title"].startswith("건축학부 ") and duration in s["title"]]
-    if len(named)==1 and credit_field(question) and not re.search("같은|방금|아까|차이|비교|그중|단일이라고|어느쪽",q):
+    if len(named)==1 and credit_field(question,knowledge) and not re.search("같은|방금|아까|차이|비교|그중|단일이라고|어느쪽",q):
         return check_scope(knowledge,fresh,audit)
     short=len(q)<37 and not re.search(r"근데|새로|다른질문|졸업.{0,12}몇|대신질문",q)
     if pending and short and (pending=="학과·전공" and len(named)==1 or pending=="이수유형" and any(t in q for t in TRACKS)):

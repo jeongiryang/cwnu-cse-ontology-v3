@@ -134,9 +134,9 @@ def contextual_packet(knowledge,question,history,audit):
         include(key,page,row)
     packet={"최근문답":model_history(history),"대화에 연결한 근거":records,"현재 조회 학과":scopes}
     if re.search("같이|함께|까지|추가|붙여|두숫자|두항목",norm(question)):
-        fields=[credit_field(question)]
+        fields=[credit_field(question,knowledge)]
         for turn in reversed(history):
-            previous=credit_field(turn["resolved"]) or credit_field(turn["q"])
+            previous=credit_field(turn["resolved"],knowledge) or credit_field(turn["q"],knowledge)
             if previous and previous not in fields:
                 fields.append(previous);break
         requested=[name for name,field in TRACK_FIELDS.items() if field in fields]
