@@ -120,11 +120,15 @@ def publish(root,a,b,retest=False,include_internal=False):
                 spec=read(path/"sheets.json")
                 for row in read_jsonl(path/"workbooks.jsonl"):
                     expected=spec[row["id"]]
-                    if "coursework_status" not in expected:continue
+                    if expected["form"].get("department","컴퓨터공학과")!="컴퓨터공학과":continue
+                    # The original CSE worksheet rubric assessed coursework only.
+                    # These attachments contain course records and no certification decision.
+                    coursework=expected.get("coursework_status",expected["expected"])
+                    certification=expected.get("certification_status","확인 필요")
                     actual=row["actual"]
                     books.append({"문항군":label,"버전":arm,"첨부":row["id"],"기존 통합란":actual.get("status"),
-                                  "이수 기준":expected["coursework_status"],"이수 표시":actual.get("coursework_status") or "미표시",
-                                  "인증 기준":expected["certification_status"],"인증 표시":(actual.get("graduation_certification") or {}).get("status") or "미표시"})
+                                  "이수 기준":coursework,"이수 표시":actual.get("coursework_status") or "미표시",
+                                  "인증 기준":certification,"인증 표시":(actual.get("graduation_certification") or {}).get("status") or "미표시"})
             for pos,case in enumerate(inputs):
                 key=case["key"];entry={"문항군":label,"문항":case["id"],"학생 질문":case["question"],"선행 질문":case["primer"],"첨부":case["fixture"]}
                 is_anomaly=False
