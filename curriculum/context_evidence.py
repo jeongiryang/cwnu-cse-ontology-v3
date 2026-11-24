@@ -5,6 +5,7 @@ import re
 from .chat_rooms import model_history
 from .context_resolution import TRACKS, credit_field, departments
 from .query_trace import run
+from .study_sessions import study_session
 from .university_graph import DOC, course_title, norm
 from .university_query import FETCH, PAGE_FETCH, TRACK_FIELDS, track_values
 
@@ -23,7 +24,13 @@ def find_scopes(knowledge,question,history):
                 if s["title"].startswith("건축학부 ") and duration[1]+"년제" in s["title"]]
     if scopes and re.search("비교|어느 쪽|어느쪽|차이|각각",question):
         scopes=list(dict.fromkeys([*scopes,*earlier]))
-    return (scopes or earlier)[:3]
+    resolved=(scopes or earlier)[:3]
+    shift=study_session(question)
+    if shift:
+        profiles=knowledge.university.session_profiles
+        mapping={dep:name for name,(dep,kind) in profiles.items() if kind==shift}
+        resolved=[mapping.get(profiles.get(s,(s,None))[0],s) for s in resolved]
+    return resolved
 
 
 def file_observations(audit,text):
@@ -107,7 +114,7 @@ def contextual_packet(knowledge,question,history,audit):
         if not r:continue
         page=r["page"]
         if r["kind"]=="학점구조":
-            row={"학과":r["department"] or r.get("name",""),"이수유형":r["track"],**track_values(r)}
+            row={"학과":uni.session_labels.get(key,r["department"] or r.get("name","")),"이수유형":r["track"],**track_values(r)}
         elif r["kind"]=="교과목":
             if key in course_ids and r.get("credits") is not None:
                 schedule.setdefault((r["code"],r["name"]),set()).add((r["credits"],r.get("year"),r.get("term")))
@@ -143,6 +150,13 @@ def contextual_packet(knowledge,question,history,audit):
                               "학점이같음":x==y}
         if all(v not in ("",None) for v in (year_a,term_a,year_b,term_b)):
             packet["두 과목의 비교"]["편성학년학기가같음"]=(year_a,term_a)==(year_b,term_b)
+    if "면제" in question and "전공" in question and re.search("숫자|몇번째|몇번",norm(question)):
+        ordinal=[]
+        for row in records:
+            for hit in re.finditer(r"제\s*(\d+)\s*전공(?:은|는)\s+([^()\n]{1,24}?)\s*면제",row.get("근거","")):
+                value={"전공번호":int(hit[1]),"면제항목":hit[2].strip(),"근거원문":hit[0],"원본PDF면":row["원본PDF면"]}
+                if value not in ordinal:ordinal.append(value)
+        if len(ordinal)==1:packet["질문한 전공 번호"]=ordinal[0]
     # Keeping the originally displayed location separate prevents an expanded search from shifting a citation.
     if history and history[-1].get("pages"):
         h=history[-1]

@@ -48,7 +48,7 @@ def scalar_credit(value):
 
 
 def scan():
-    catalog=defaultdict(list);tracks={};deps=[]
+    catalog=defaultdict(list);tracks={};ambiguous=set();deps=[]
     with pdfplumber.open(SOURCE) as doc:
         for raw in (p.extract_text() for p in doc.pages[3:6]):
             for line in raw.splitlines():
@@ -82,9 +82,11 @@ def scan():
                         for a in t[1:]:
                             if CLEAN(a[h.index("이수유형")])!="단일전공":continue
                             total=scalar_credit(a[h.index("졸업학점")]);gap=scalar_credit(a[h.index("졸업잔여학점")]) if "졸업잔여학점" in h else None
-                            if total is not None and gap is not None:tracks[dep]=(total,gap,n)
+                            if total is not None and gap is not None:
+                                if dep in tracks and tracks[dep][:2]!=(total,gap):ambiguous.add(dep)
+                                else:tracks[dep]=(total,gap,n)
                 p.close()
-    return catalog,tracks
+    return catalog,{k:v for k,v in tracks.items() if k not in ambiguous}
 
 
 def build():

@@ -1,0 +1,17 @@
+{
+  "XLS-02": {
+    "status": "미충족",
+    "key_differences": [],
+    "rules": 11
+  },
+  "UNI-X03": {
+    "status": "미충족",
+    "key_differences": [],
+    "rules": 9
+  },
+  "UNI-X12": {
+    "status": "미충족",
+    "key_differences": [],
+    "rules": 9
+  }
+}

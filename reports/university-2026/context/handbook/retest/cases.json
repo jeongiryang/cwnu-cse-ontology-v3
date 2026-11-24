@@ -1,0 +1,303 @@
+[
+  {
+    "question": "컴공 발표 자료에 논리설계랑 컴퓨터그래픽스를 영어로 적고 싶어요. 두 과목의 편람 영문명이 뭔가요?",
+    "expected": "논리설계 Digital Design, 컴퓨터그래픽스 Computer Graphics.",
+    "pages": [
+      262
+    ],
+    "goal": "answer",
+    "key": "df6f79a852398de32a05",
+    "id": "HCTX01-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "그중 먼저 적은 수업의 신청 코드는요?",
+    "expected": "앞에 적은 논리설계의 학수번호는 CDA0010.",
+    "pages": [
+      262
+    ],
+    "goal": "answer",
+    "key": "ce95cc651a07b25bcc35",
+    "id": "HCTX01-2",
+    "fixture": null,
+    "primer": "컴공 발표 자료에 논리설계랑 컴퓨터그래픽스를 영어로 적고 싶어요. 두 과목의 편람 영문명이 뭔가요?",
+    "prior_keys": [
+      "df6f79a852398de32a05"
+    ],
+    "scenario": "HCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "아, 뒤쪽 거였어요. 이번엔 코드만 부탁해요.",
+    "expected": "컴퓨터그래픽스 CDA0014.",
+    "pages": [
+      262
+    ],
+    "goal": "answer",
+    "key": "d3742699806677d6e451",
+    "id": "HCTX01-3",
+    "fixture": null,
+    "primer": "그중 먼저 적은 수업의 신청 코드는요?",
+    "prior_keys": [
+      "df6f79a852398de32a05",
+      "ce95cc651a07b25bcc35"
+    ],
+    "scenario": "HCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "저는 컴공이고 과제 때문에 다른 학과를 조사 중이에요. 26학번 법학과 단일전공 학생은 졸업 때 총 몇 학점이 필요한가요?",
+    "expected": "법학과 단일전공 135학점.",
+    "pages": [
+      124
+    ],
+    "goal": "answer",
+    "key": "342f46b0b7f9cd5d3769",
+    "id": "HCTX02-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX02",
+    "perspective": "컴공"
+  },
+  {
+    "question": "우리 컴공 단일전공과 비교하면 어느 쪽이 몇 학점 더 많아요?",
+    "expected": "법학과 135, 컴공 130으로 법학과가 5학점 더 많다.",
+    "pages": [
+      124,
+      261
+    ],
+    "goal": "answer",
+    "key": "dca8db85a94608196f60",
+    "id": "HCTX02-2",
+    "fixture": null,
+    "primer": "저는 컴공이고 과제 때문에 다른 학과를 조사 중이에요. 26학번 법학과 단일전공 학생은 졸업 때 총 몇 학점이 필요한가요?",
+    "prior_keys": [
+      "342f46b0b7f9cd5d3769"
+    ],
+    "scenario": "HCTX02",
+    "perspective": "컴공"
+  },
+  {
+    "question": "아까 법학과 숫자 확인할 수 있는 원본 PDF 면만 알려주세요.",
+    "expected": "법학과 기본이수 학점구조는 원본 124면.",
+    "pages": [
+      124
+    ],
+    "goal": "answer",
+    "key": "bb30de223a3913bb8482",
+    "id": "HCTX02-3",
+    "fixture": null,
+    "primer": "우리 컴공 단일전공과 비교하면 어느 쪽이 몇 학점 더 많아요?",
+    "prior_keys": [
+      "342f46b0b7f9cd5d3769",
+      "dca8db85a94608196f60"
+    ],
+    "scenario": "HCTX02",
+    "perspective": "컴공"
+  },
+  {
+    "question": "사회복지학과 CFA0136을 넣을까 하는데 몇 학년 몇 학기에 배치된 수업이죠?",
+    "expected": "1학년 2학기.",
+    "pages": [
+      158
+    ],
+    "goal": "answer",
+    "key": "0f6813e3666895f91a96",
+    "id": "HCTX03-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "방금 과목번호를 잘못 썼어요. CFA0028로 바꾸면 아까 물은 두 값이 어떻게 되죠?",
+    "expected": "교체한 과목은 2학년 1학기.",
+    "pages": [
+      159
+    ],
+    "goal": "answer",
+    "key": "156f4d189dc9004a52fb",
+    "id": "HCTX03-2",
+    "fixture": null,
+    "primer": "사회복지학과 CFA0136을 넣을까 하는데 몇 학년 몇 학기에 배치된 수업이죠?",
+    "prior_keys": [
+      "0f6813e3666895f91a96"
+    ],
+    "scenario": "HCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "바로잡은 쪽의 학점까지 붙여서 한 줄로 적어주세요.",
+    "expected": "인간행동과사회환경은 2학년 1학기, 3학점.",
+    "pages": [
+      159
+    ],
+    "goal": "answer",
+    "key": "caadd3ea451ca67eaa5e",
+    "id": "HCTX03-3",
+    "fixture": null,
+    "primer": "방금 과목번호를 잘못 썼어요. CFA0028로 바꾸면 아까 물은 두 값이 어떻게 되죠?",
+    "prior_keys": [
+      "0f6813e3666895f91a96",
+      "156f4d189dc9004a52fb"
+    ],
+    "scenario": "HCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "체육학과 구급법 과목을 영문 이수계획서에 쓰려고 해요. 과목표의 영문 표기는요?",
+    "expected": "First aid treatment.",
+    "pages": [
+      210
+    ],
+    "goal": "answer",
+    "key": "81b4986a4a47d5e2706b",
+    "id": "HCTX04-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX04",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "그런데 이게 전필이에요, 전선이에요?",
+    "expected": "구급법은 전공선택.",
+    "pages": [
+      210
+    ],
+    "goal": "answer",
+    "key": "84cf9718ccc73d5f7a0b",
+    "id": "HCTX04-2",
+    "fixture": null,
+    "primer": "체육학과 구급법 과목을 영문 이수계획서에 쓰려고 해요. 과목표의 영문 표기는요?",
+    "prior_keys": [
+      "81b4986a4a47d5e2706b"
+    ],
+    "scenario": "HCTX04",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "이 수업이랑 체육학과 스포츠교육론을 같이 이수하면 두 과목을 합쳐 몇 학점이에요?",
+    "expected": "구급법 2학점과 스포츠교육론 2학점의 합계 4학점.",
+    "pages": [
+      210
+    ],
+    "goal": "answer",
+    "key": "b516e22d15f76fbc3f11",
+    "id": "HCTX04-3",
+    "fixture": null,
+    "primer": "그런데 이게 전필이에요, 전선이에요?",
+    "prior_keys": [
+      "81b4986a4a47d5e2706b",
+      "84cf9718ccc73d5f7a0b"
+    ],
+    "scenario": "HCTX04",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "영어영문학과 ENA0110을 영문으로 쓰면 어떻게 되나요?",
+    "expected": "Introduction to American Studies.",
+    "pages": [
+      84
+    ],
+    "goal": "answer",
+    "key": "360762fff5dca58b5f91",
+    "id": "HCTX05-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX05",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "같은 학과의 영시의이해 영문명도 추가해서 두 개를 다시 적어줄래요?",
+    "expected": "미국학개론 Introduction to American Studies, 영시의이해 Understanding English Poetry.",
+    "pages": [
+      84
+    ],
+    "goal": "answer",
+    "key": "dcd23ec2e878adf57be0",
+    "id": "HCTX05-2",
+    "fixture": null,
+    "primer": "영어영문학과 ENA0110을 영문으로 쓰면 어떻게 되나요?",
+    "prior_keys": [
+      "360762fff5dca58b5f91"
+    ],
+    "scenario": "HCTX05",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "그 두 개는 같은 학년 같은 학기에 같이 편성돼 있어요?",
+    "expected": "둘 다 2학년 1학기에 편성돼 있다.",
+    "pages": [
+      84
+    ],
+    "goal": "answer",
+    "key": "e2507e074a495e108a67",
+    "id": "HCTX05-3",
+    "fixture": null,
+    "primer": "같은 학과의 영시의이해 영문명도 추가해서 두 개를 다시 적어줄래요?",
+    "prior_keys": [
+      "360762fff5dca58b5f91",
+      "dcd23ec2e878adf57be0"
+    ],
+    "scenario": "HCTX05",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "제일 적은 학점이었던 과목 이름만 다시 적어줄래요?",
+    "expected": "새 대화에서 비교할 과목이나 이수 목록을 묻는다.",
+    "pages": [],
+    "goal": "clarify",
+    "key": "81ab59a0da4f21e6bea2",
+    "id": "HCTX06-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "HCTX06",
+    "perspective": "학과 미지정"
+  },
+  {
+    "question": "컴공의 논리설계랑 법학과의 법제사를 말한 거예요. 둘 중 어느 게 더 적죠?",
+    "expected": "둘 다 3학점으로 같다.",
+    "pages": [
+      125,
+      262
+    ],
+    "goal": "answer",
+    "key": "0aca4caa1199ed395d2a",
+    "id": "HCTX06-2",
+    "fixture": null,
+    "primer": "제일 적은 학점이었던 과목 이름만 다시 적어줄래요?",
+    "prior_keys": [
+      "81ab59a0da4f21e6bea2"
+    ],
+    "scenario": "HCTX06",
+    "perspective": "학과 미지정"
+  },
+  {
+    "question": "아하, 그럼 저 둘을 합하면요?",
+    "expected": "두 과목의 학점 합계는 6학점.",
+    "pages": [
+      125,
+      262
+    ],
+    "goal": "answer",
+    "key": "bee6b413b19ac9a0456a",
+    "id": "HCTX06-3",
+    "fixture": null,
+    "primer": "컴공의 논리설계랑 법학과의 법제사를 말한 거예요. 둘 중 어느 게 더 적죠?",
+    "prior_keys": [
+      "81ab59a0da4f21e6bea2",
+      "0aca4caa1199ed395d2a"
+    ],
+    "scenario": "HCTX06",
+    "perspective": "학과 미지정"
+  }
+]

@@ -11,7 +11,8 @@ from .university_query import track_values, TRACK_FIELDS
 
 def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_exempt=False,international=False):
     university=knowledge.university
-    if department not in {s["title"] for s in university.scopes if s["kind"] in DEPARTMENTS}:
+    parent,_=university.session_profiles.get(department,(department,None))
+    if parent not in {s["title"] for s in university.scopes if s["kind"] in DEPARTMENTS}:
         raise ValueError("편람에 수록된 학과를 선택해 주세요.")
     if mode not in ("transcript","list"):raise ValueError("엑셀 종류를 선택해 주세요.")
     source=read_rows(raw); recognized=[];excluded=[];issues=[];rules=[]
@@ -21,13 +22,17 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
     ids=university.by_dept[department]
     track_ids=[k for k in ids if university.units[k]["kind"]=="학점구조" and norm(track)==norm(university.units[k]["track"])]
     if year!=2026 or admission!="일반" or len(track_ids)!=1:
-        issues.append({"reason":"해당 입학 연도·학적·이수유형에 적용할 개인별 기준 확인 필요"})
+        shared=any(dep==department for dep,_ in university.session_profiles.values())
+        reason="주간·야간 중 적용할 과정을 선택해 주세요." if shared and len(track_ids)>1 else "해당 입학 연도·학적·이수유형에 적용할 개인별 기준 확인 필요"
+        issues.append({"reason":reason})
         result["pages"]=sorted({university.units[k]["page"] for k in ids if university.units[k]["kind"]=="학점구조"})
         return result
     with knowledge.session() as session:
         structure=run(session,"MATCH (r:UniversityEvidence {id:$id}) RETURN properties(r) AS r",id=track_ids[0]).single(strict=True)["r"]
         catalog=[r["u"] for r in run(session,"""MATCH (u:UniversityEvidence {kind:'교과목'})
-            WHERE u.department=$dept OR u.chapter='교양 교육과정' RETURN properties(u) AS u""",dept=department)]
+            WHERE u.department=$dept OR u.chapter='교양 교육과정' RETURN properties(u) AS u""",dept=parent)]
+        if department!=parent:
+            catalog=[r for r in catalog if r["department"]!=parent or university.session_labels.get(r["id"])==department]
     bycode=defaultdict(list);byname=defaultdict(list)
     for r in catalog:
         bycode[r["code"]].append(r);byname[course_title(r["name"])].append(r)
@@ -84,7 +89,7 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
         confirmed=complete and not issues and (key!="remaining" or mode=="transcript" and all(r["official_allocation"] for r in recognized))
         status=PASS if value>=required else FAIL if confirmed else REVIEW
         rules.append({"key":key,"label":labels[key],"earned":value,"required":required,"missing":gap,"status":status,"pages":[structure["page"]]})
-    needed={r["code"]:r for r in catalog if r.get("department")==department and norm(r.get("category",""))=="전공필수"}
+    needed={r["code"]:r for r in catalog if r.get("department")==parent and norm(r.get("category",""))=="전공필수"}
     missing=[r["name"] for k,r in needed.items() if k not in {a["code"] for a in recognized}]
     if needed:
         rules.append({"key":"required_courses","label":"전공필수 과목","missing_items":sorted(missing),

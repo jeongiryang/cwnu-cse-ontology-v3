@@ -1,0 +1,240 @@
+{
+  "ccdd5827891dd2cbe582": {
+    "id": "CTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "a94e201b44878b41f8af4bb240f603e74b741a26db6cf01e4e5345174512b96e"
+  },
+  "0fdc5026df260c2920b3": {
+    "id": "CTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c772abc3548a3b06a31416e5690d008c52f5b2e12dc769fafd1518a6be1c416b"
+  },
+  "479b14df25e06d933e1c": {
+    "id": "CTX01-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0ef1d0f91754414e6cb2657c1048e6b77b2076155b796563364b41eb9764d615"
+  },
+  "913b6965ed6e4b323a66": {
+    "id": "CTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "3aafaaa8c50a7ea33fa3e08ddf78ca10989838b5bc561081efb29d582c17044f"
+  },
+  "737094673480c9012820": {
+    "id": "CTX02-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "bca54226f18c6a85ca52bea62012828c415a54b58081b75fa3ba8f07fba3da3e"
+  },
+  "645f3e7766c03845ec11": {
+    "id": "CTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "16093960b3539c9a4724b945d8c997d13840ce23c3826ed3e6c33e23b0275555"
+  },
+  "33945e54f1044d52cd74": {
+    "id": "CTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "244bbff773e4f2db9e1b42c36cec747b235a152c11a546fb39bb4b482c63164c"
+  },
+  "9c9eb18d4b1ad8afe3be": {
+    "id": "CTX03-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "60b9c2a7490d2cc5d2071f427d80bc98ab498edfc07253c1a4e867eff2571bff"
+  },
+  "21c63668904f0934366c": {
+    "id": "CTX03-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "475c5fc30a58da3c3fa146f53362c0082c51a9dba1778b48494b07b6ebf0229d"
+  },
+  "784a072a0d1c2b5a75ed": {
+    "id": "CTX04-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "aa27dc0795af03dd5d6165880a399b075a192185424afe94c47241c59e0d3604"
+  },
+  "7752a1a6381107cdef3b": {
+    "id": "CTX04-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "9bf0f1403da22e04ca8138f7acffd62001bc219055a51b520a6aa5e065a37b49"
+  },
+  "ba940c860c098778ef55": {
+    "id": "CTX04-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "8f08608bb93ef30ec32dddd2fc07182ad4f8d993e9e73ae93cda48313c91f70c"
+  },
+  "ce2e6ff2858162dde37e": {
+    "id": "CTX05-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "ffa8bea72d23bddfa207dc84fc23b15df2209b30853978b5e8f719bce58f04bd"
+  },
+  "8daa13b8d12ab6127802": {
+    "id": "CTX05-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "339db19864093ba7c06c8346206c3a3ac58fdac26eb2c515a9db9d116b6fa1e0"
+  },
+  "46702edecdf81ca9260f": {
+    "id": "CTX05-3",
+    "grade": "S",
+    "reason": "교양 26과 전공 114를 함께 요구했으나 114만 출력했다. 두 학점구조 열은 원본 215면에 있다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d6e6df0b962d947ffcb04efe50998e333ee0e9b332cffcda85c80bc05df48e79"
+  },
+  "85ccf9bf789c97e60a4f": {
+    "id": "CTX06-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "48eae83e33f50db9fa2dffd9d85d4dde788fa68f33b3a2f4efb2bc20669ce473"
+  },
+  "260b414bb560ad3ba836": {
+    "id": "CTX06-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "4d5c6257e3c7b0dadf06bdbf96ddc2e8fe24489a37709a593f40b715fa9264f6"
+  },
+  "faf20577973c3e202d06": {
+    "id": "CTX06-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "272a7209742ad25ad94a49d96228df2b5958691d9a51506024eaea0e641283fc"
+  },
+  "61f1fb9d72e2a9f0b8a9": {
+    "id": "CTX07-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "1a99f5ee0dd6cc3b64992a33329ad3bbd831c184704cf6352c1a0de60a0c309f"
+  },
+  "d956ec070a77b9822ebd": {
+    "id": "CTX07-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "74faca9791147ce1a652400da248fbd2cb5ebf49763e568f33bc43e412972379"
+  },
+  "570ce150df049953b4d0": {
+    "id": "CTX07-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "ba49f4eb28c397f1ba2ccee75242e3dc3e9c014bb3241b7822e6baa592f8e247"
+  },
+  "235438f9b966e51a8641": {
+    "id": "CTX08-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "25bfde8defea5688c8529be2ebca7fc91de2e70ec2016afc6a0a7b91680a7b33"
+  },
+  "dba6a2b286388c784b25": {
+    "id": "CTX08-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "37d93f875cbdb4d0d8e400a36ddd003d084266e24ae69280b838bd66bad869aa"
+  },
+  "89ee7a0d5ea5941cc1a5": {
+    "id": "CTX08-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d84bdb34d4eeef4034d77e5403f850e35bc4a51b1143e3a83510e1aaad839748"
+  },
+  "ec3ba48da9a8500dae49": {
+    "id": "CTX09-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0b9f19c7690e37f0cb97d990be114b07f0057135d04acf53bb3042168c22697b"
+  },
+  "6ee3da24988f896667c6": {
+    "id": "CTX09-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "de2c497f7b0dc0a24f7c91f0fa4626f15a3dec9152a5205a78e18d40db5fca0f"
+  },
+  "6f9bde03ffb28544749b": {
+    "id": "CTX09-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c0b6fdd1db2bd2ccb541f18b126081751c78ec30e8d57c8ade1744ea120e5a2d"
+  },
+  "ea11b2574386785abf4c": {
+    "id": "CTX10-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d15d5dba505481ebf9604544485e4b4cf4787384a15ee099367c1f1b13e430d7"
+  },
+  "362f77d6c4f0c5291e7f": {
+    "id": "CTX10-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "963140243711932dd688b3740c268711a01c435e874061acd48809222b0d90b2"
+  },
+  "0e94ce75f0c9e20ff140": {
+    "id": "CTX10-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "5e696e88fe13323b649055a8c63513c5d5cfeeed82cd941718193b37aca9f576"
+  },
+  "24bb810a0815c69961ab": {
+    "id": "CTX11-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "4e5e62db0d93242f449ee19337c24803ba27f7aa1e37c378c64b50971598810f"
+  },
+  "b508d7f92043eb02750a": {
+    "id": "CTX11-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "26c88cf11a185bb89960374976cd1f05c46f572ba288dbd4d11490209b6e5f39"
+  },
+  "5d1f39a101fd873a0b3e": {
+    "id": "CTX12-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0729594e3a6ab30ccdaafa2320a790e17e7c33856b52bfbddfa254b6e883e3c9"
+  },
+  "0bfd8719d123831d0b02": {
+    "id": "CTX12-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "35c8dfa0dbf094a1c36286171eb795ee567eaffc0b74d12fe7c05ec68c85586e"
+  }
+}

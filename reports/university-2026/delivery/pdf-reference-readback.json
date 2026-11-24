@@ -1,0 +1,4801 @@
+[
+  {
+    "id": "UNI26-025",
+    "pages": [
+      250,
+      251
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-026",
+    "pages": [
+      255,
+      256
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 163학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 163학점."
+  },
+  {
+    "id": "UNI26-027",
+    "pages": [
+      178,
+      179
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-028",
+    "pages": [
+      79,
+      80
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-029",
+    "pages": [
+      136
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-030",
+    "pages": [
+      173,
+      174
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-031",
+    "pages": [
+      352,
+      353
+    ],
+    "category": "성적표",
+    "status": "difference",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 140140학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 140학점."
+  },
+  {
+    "id": "UNI26-032",
+    "pages": [
+      87,
+      88
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-033",
+    "pages": [
+      288,
+      289
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-034",
+    "pages": [
+      315
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-035",
+    "pages": [
+      150,
+      153
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "readback": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점."
+  },
+  {
+    "id": "UNI26-036",
+    "pages": [
+      124
+    ],
+    "category": "성적표",
+    "status": "match",
+    "reference": "현재 인정 총학점 0학점, 졸업 총학점 기준 135학점.",
+    "readback": "현재 인정 총학점 0학점, 졸업 총학점 기준 135학점."
+  },
+  {
+    "id": "UNI26-037",
+    "pages": [
+      81
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "한국현대시읽기",
+    "readback": "한국현대시읽기"
+  },
+  {
+    "id": "UNI26-038",
+    "pages": [
+      404
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "스마트계측공학 (캡스톤디자인)",
+    "readback": "스마트계측공학\n(캡스톤디자인)"
+  },
+  {
+    "id": "UNI26-039",
+    "pages": [
+      324
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "복소수함수론2",
+    "readback": "복소수함수론2"
+  },
+  {
+    "id": "UNI26-040",
+    "pages": [
+      328
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "현대물리학1",
+    "readback": "현대물리학1"
+  },
+  {
+    "id": "UNI26-041",
+    "pages": [
+      137
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "국제관계고전리딩",
+    "readback": "국제관계고전리딩"
+  },
+  {
+    "id": "UNI26-042",
+    "pages": [
+      115
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "기본교육과정국어",
+    "readback": "기본교육과정국어"
+  },
+  {
+    "id": "UNI26-043",
+    "pages": [
+      238
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "심층상담",
+    "readback": "심층상담"
+  },
+  {
+    "id": "UNI26-044",
+    "pages": [
+      461
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "유체역학1",
+    "readback": "유체역학1"
+  },
+  {
+    "id": "UNI26-045",
+    "pages": [
+      245
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "토질구조물설계",
+    "readback": "토질구조물설계"
+  },
+  {
+    "id": "UNI26-046",
+    "pages": [
+      447
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "광학",
+    "readback": "광학"
+  },
+  {
+    "id": "UNI26-047",
+    "pages": [
+      133
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "시민사회와NGO",
+    "readback": "시민사회와NGO"
+  },
+  {
+    "id": "UNI26-048",
+    "pages": [
+      84
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "영시의이해",
+    "readback": "영시의이해"
+  },
+  {
+    "id": "UNI26-049",
+    "pages": [
+      224
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "공정제어기초",
+    "readback": "공정제어기초"
+  },
+  {
+    "id": "UNI26-050",
+    "pages": [
+      232
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "오션모빌리티생산(캡스 톤디자인)",
+    "readback": "오션모빌리티생산(캡스\n톤디자인)"
+  },
+  {
+    "id": "UNI26-051",
+    "pages": [
+      438
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "에너지재료",
+    "readback": "에너지재료"
+  },
+  {
+    "id": "UNI26-052",
+    "pages": [
+      104
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "경남지역의역사와문화",
+    "readback": "경남지역의역사와문화"
+  },
+  {
+    "id": "UNI26-053",
+    "pages": [
+      427
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "현장역량강화학습6",
+    "readback": "현장역량강화학습6"
+  },
+  {
+    "id": "UNI26-054",
+    "pages": [
+      385
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "멀티모달을위한미생물 학및인공지능분석",
+    "readback": "멀티모달을위한미생물\n학및인공지능분석"
+  },
+  {
+    "id": "UNI26-055",
+    "pages": [
+      152
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "미디어산업의이해",
+    "readback": "미디어산업의이해"
+  },
+  {
+    "id": "UNI26-056",
+    "pages": [
+      353
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "생산및품질관리",
+    "readback": "생산및품질관리"
+  },
+  {
+    "id": "UNI26-057",
+    "pages": [
+      342
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "독성학",
+    "readback": "독성학"
+  },
+  {
+    "id": "UNI26-058",
+    "pages": [
+      89
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "(지역학특강)유럽기업의문화",
+    "readback": "(지역학특강)유럽기업의문화"
+  },
+  {
+    "id": "UNI26-059",
+    "pages": [
+      169
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "거시경제학 ※",
+    "readback": "거시경제학※"
+  },
+  {
+    "id": "UNI26-060",
+    "pages": [
+      372
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "머신러닝이해",
+    "readback": "머신러닝이해"
+  },
+  {
+    "id": "UNI26-061",
+    "pages": [
+      142
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "중국어프로젝트 (어드벤처디자인)",
+    "readback": "중국어프로젝트\n(어드벤처디자인)"
+  },
+  {
+    "id": "UNI26-062",
+    "pages": [
+      185
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "중급재무회계3",
+    "readback": "중급재무회계3"
+  },
+  {
+    "id": "UNI26-063",
+    "pages": [
+      147
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "캡스톤디자인",
+    "readback": "캡스톤디자인"
+  },
+  {
+    "id": "UNI26-064",
+    "pages": [
+      180
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "소비자행동론",
+    "readback": "소비자행동론"
+  },
+  {
+    "id": "UNI26-065",
+    "pages": [
+      349
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "현장실습1",
+    "readback": "현장실습1"
+  },
+  {
+    "id": "UNI26-066",
+    "pages": [
+      217
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "여성건강간호학실습 (캡스톤디자인)",
+    "readback": "여성건강간호학실습\n(캡스톤디자인)"
+  },
+  {
+    "id": "UNI26-067",
+    "pages": [
+      289
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "정역학",
+    "readback": "정역학"
+  },
+  {
+    "id": "UNI26-068",
+    "pages": [
+      433
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "스포츠손상과테이핑",
+    "readback": "스포츠손상과테이핑"
+  },
+  {
+    "id": "UNI26-069",
+    "pages": [
+      423
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "실버건강지도사창업실무",
+    "readback": "실버건강지도사창업실무"
+  },
+  {
+    "id": "UNI26-070",
+    "pages": [
+      317
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "문화예술창업과운영 (캡스톤디자인)",
+    "readback": "문화예술창업과운영\n(캡스톤디자인)"
+  },
+  {
+    "id": "UNI26-071",
+    "pages": [
+      471
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "서비스경영론",
+    "readback": "서비스경영론"
+  },
+  {
+    "id": "UNI26-072",
+    "pages": [
+      120
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "영유아발달",
+    "readback": "영유아발달"
+  },
+  {
+    "id": "UNI26-073",
+    "pages": [
+      295
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "전공실기4(성악)",
+    "readback": "전공실기4(성악)"
+  },
+  {
+    "id": "UNI26-074",
+    "pages": [
+      410
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "유체역학2",
+    "readback": "유체역학2"
+  },
+  {
+    "id": "UNI26-075",
+    "pages": [
+      456
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "졸업논문",
+    "readback": "졸업논문"
+  },
+  {
+    "id": "UNI26-076",
+    "pages": [
+      189
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "세법과기본법률체계",
+    "readback": "세법과기본법률체계"
+  },
+  {
+    "id": "UNI26-077",
+    "pages": [
+      333
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "유기/무기실험",
+    "readback": "유기/무기실험"
+  },
+  {
+    "id": "UNI26-078",
+    "pages": [
+      176
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "현장실습1",
+    "readback": "현장실습1"
+  },
+  {
+    "id": "UNI26-079",
+    "pages": [
+      367
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "풍력발전공학",
+    "readback": "풍력발전공학"
+  },
+  {
+    "id": "UNI26-080",
+    "pages": [
+      201
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "표준현장실습3",
+    "readback": "표준현장실습3"
+  },
+  {
+    "id": "UNI26-081",
+    "pages": [
+      443
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "빅데이터해석론",
+    "readback": "빅데이터해석론"
+  },
+  {
+    "id": "UNI26-082",
+    "pages": [
+      212
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "운동과대체요법",
+    "readback": "운동과대체요법"
+  },
+  {
+    "id": "UNI26-083",
+    "pages": [
+      207
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "캡스톤디자인Ⅱ",
+    "readback": "캡스톤디자인Ⅱ"
+  },
+  {
+    "id": "UNI26-084",
+    "pages": [
+      268
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "정보통신공학개론",
+    "readback": "정보통신공학개론"
+  },
+  {
+    "id": "UNI26-085",
+    "pages": [
+      338
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "캡스톤디자인Ⅱ",
+    "readback": "캡스톤디자인Ⅱ"
+  },
+  {
+    "id": "UNI26-086",
+    "pages": [
+      108
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "논리학",
+    "readback": "논리학"
+  },
+  {
+    "id": "UNI26-087",
+    "pages": [
+      252
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "건축공학응용설계",
+    "readback": "건축공학응용설계"
+  },
+  {
+    "id": "UNI26-088",
+    "pages": [
+      195
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "통계조사방법론",
+    "readback": "통계조사방법론"
+  },
+  {
+    "id": "UNI26-089",
+    "pages": [
+      416
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "생애주기설계",
+    "readback": "생애주기설계"
+  },
+  {
+    "id": "UNI26-090",
+    "pages": [
+      159
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "가족상담및가족치료",
+    "readback": "가족상담및가족치료"
+  },
+  {
+    "id": "UNI26-091",
+    "pages": [
+      312
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "패키지디자인1",
+    "readback": "패키지디자인1"
+  },
+  {
+    "id": "UNI26-092",
+    "pages": [
+      99
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "일문학연구2",
+    "readback": "일문학연구2"
+  },
+  {
+    "id": "UNI26-093",
+    "pages": [
+      398
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "압축성유체역학",
+    "readback": "압축성유체역학"
+  },
+  {
+    "id": "UNI26-094",
+    "pages": [
+      257
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "근현대건축",
+    "readback": "근현대건축"
+  },
+  {
+    "id": "UNI26-095",
+    "pages": [
+      125
+    ],
+    "category": "과목명",
+    "status": "match",
+    "reference": "형사정책(캡스톤디자인)",
+    "readback": "형사정책(캡스톤디자인)"
+  },
+  {
+    "id": "UNI26-096",
+    "pages": [
+      80
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "KLA0002",
+    "readback": "KLA0002"
+  },
+  {
+    "id": "UNI26-097",
+    "pages": [
+      405
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "EHA0041",
+    "readback": "EHA0041"
+  },
+  {
+    "id": "UNI26-098",
+    "pages": [
+      324
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MAA2030",
+    "readback": "MAA2030"
+  },
+  {
+    "id": "UNI26-099",
+    "pages": [
+      328
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "SPA3008",
+    "readback": "SPA3008"
+  },
+  {
+    "id": "UNI26-100",
+    "pages": [
+      137
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "IRA0110",
+    "readback": "IRA0110"
+  },
+  {
+    "id": "UNI26-101",
+    "pages": [
+      114
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "SEA0261",
+    "readback": "SEA0261"
+  },
+  {
+    "id": "UNI26-102",
+    "pages": [
+      237
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "EEA0169",
+    "readback": "EEA0169"
+  },
+  {
+    "id": "UNI26-103",
+    "pages": [
+      463
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MNA0070",
+    "readback": "MNA0070"
+  },
+  {
+    "id": "UNI26-104",
+    "pages": [
+      243
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "CEA0171",
+    "readback": "CEA0171"
+  },
+  {
+    "id": "UNI26-105",
+    "pages": [
+      445
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "PSA0063",
+    "readback": "PSA0063"
+  },
+  {
+    "id": "UNI26-106",
+    "pages": [
+      133
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "PAA0123",
+    "readback": "PAA0123"
+  },
+  {
+    "id": "UNI26-107",
+    "pages": [
+      85
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ENA0105",
+    "readback": "ENA0105"
+  },
+  {
+    "id": "UNI26-108",
+    "pages": [
+      224
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "IEA0180",
+    "readback": "IEA0180"
+  },
+  {
+    "id": "UNI26-109",
+    "pages": [
+      231
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "SBA0081",
+    "readback": "SBA0081"
+  },
+  {
+    "id": "UNI26-110",
+    "pages": [
+      437
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MSA0016",
+    "readback": "MSA0016"
+  },
+  {
+    "id": "UNI26-111",
+    "pages": [
+      103
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MHA0010",
+    "readback": "MHA0010"
+  },
+  {
+    "id": "UNI26-112",
+    "pages": [
+      426
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "DHA0056",
+    "readback": "DHA0056"
+  },
+  {
+    "id": "UNI26-113",
+    "pages": [
+      386
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "BOA2047",
+    "readback": "BOA2047"
+  },
+  {
+    "id": "UNI26-114",
+    "pages": [
+      152
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MCA0135",
+    "readback": "MCA0135"
+  },
+  {
+    "id": "UNI26-115",
+    "pages": [
+      353
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "IMA0018",
+    "readback": "IMA0018"
+  },
+  {
+    "id": "UNI26-116",
+    "pages": [
+      342
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ABA1004",
+    "readback": "ABA1004"
+  },
+  {
+    "id": "UNI26-117",
+    "pages": [
+      89
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "GMA0107",
+    "readback": "GMA0107"
+  },
+  {
+    "id": "UNI26-118",
+    "pages": [
+      169
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "GBA1012",
+    "readback": "GBA1012"
+  },
+  {
+    "id": "UNI26-119",
+    "pages": [
+      372
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "AIA1006",
+    "readback": "AIA1006"
+  },
+  {
+    "id": "UNI26-120",
+    "pages": [
+      142
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "CNA0149",
+    "readback": "CNA0149"
+  },
+  {
+    "id": "UNI26-121",
+    "pages": [
+      186
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ACA0106",
+    "readback": "ACA0106"
+  },
+  {
+    "id": "UNI26-122",
+    "pages": [
+      148
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "SOA0098",
+    "readback": "SOA0098"
+  },
+  {
+    "id": "UNI26-123",
+    "pages": [
+      180
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "BAA0006",
+    "readback": "BAA0006"
+  },
+  {
+    "id": "UNI26-124",
+    "pages": [
+      348
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "NCA2009",
+    "readback": "NCA2009"
+  },
+  {
+    "id": "UNI26-125",
+    "pages": [
+      217
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "NSA0015",
+    "readback": "NSA0015"
+  },
+  {
+    "id": "UNI26-126",
+    "pages": [
+      289
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MVA0083",
+    "readback": "MVA0083"
+  },
+  {
+    "id": "UNI26-127",
+    "pages": [
+      433
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "AHA0122",
+    "readback": "AHA0122"
+  },
+  {
+    "id": "UNI26-128",
+    "pages": [
+      423
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "BSA3021",
+    "readback": "BSA3021"
+  },
+  {
+    "id": "UNI26-129",
+    "pages": [
+      316
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "DAA0011",
+    "readback": "DAA0011"
+  },
+  {
+    "id": "UNI26-130",
+    "pages": [
+      471
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "NBA0028",
+    "readback": "NBA0028"
+  },
+  {
+    "id": "UNI26-131",
+    "pages": [
+      119
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "EDA0023",
+    "readback": "EDA0023"
+  },
+  {
+    "id": "UNI26-132",
+    "pages": [
+      297
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MUA0603",
+    "readback": "MUA0603"
+  },
+  {
+    "id": "UNI26-133",
+    "pages": [
+      411
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "EOA0036",
+    "readback": "EOA0036"
+  },
+  {
+    "id": "UNI26-134",
+    "pages": [
+      455
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "BHA7004",
+    "readback": "BHA7004"
+  },
+  {
+    "id": "UNI26-135",
+    "pages": [
+      189
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "TXA0067",
+    "readback": "TXA0067"
+  },
+  {
+    "id": "UNI26-136",
+    "pages": [
+      333
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "CMA4020",
+    "readback": "CMA4020"
+  },
+  {
+    "id": "UNI26-137",
+    "pages": [
+      174
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ITA0183",
+    "readback": "ITA0183"
+  },
+  {
+    "id": "UNI26-138",
+    "pages": [
+      365
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ESA1150",
+    "readback": "ESA1150"
+  },
+  {
+    "id": "UNI26-139",
+    "pages": [
+      200
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "CTA0150",
+    "readback": "CTA0150"
+  },
+  {
+    "id": "UNI26-140",
+    "pages": [
+      442
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "AMA0007",
+    "readback": "AMA0007"
+  },
+  {
+    "id": "UNI26-141",
+    "pages": [
+      212
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "PEA0213",
+    "readback": "PEA0213"
+  },
+  {
+    "id": "UNI26-142",
+    "pages": [
+      207
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "FNA0085",
+    "readback": "FNA0085"
+  },
+  {
+    "id": "UNI26-143",
+    "pages": [
+      268
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ICA0167",
+    "readback": "ICA0167"
+  },
+  {
+    "id": "UNI26-144",
+    "pages": [
+      337
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "MRA3001",
+    "readback": "MRA3001"
+  },
+  {
+    "id": "UNI26-145",
+    "pages": [
+      109
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "PHA0014",
+    "readback": "PHA0014"
+  },
+  {
+    "id": "UNI26-146",
+    "pages": [
+      252
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "AEA0176",
+    "readback": "AEA0176"
+  },
+  {
+    "id": "UNI26-147",
+    "pages": [
+      196
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "STA0075",
+    "readback": "STA0075"
+  },
+  {
+    "id": "UNI26-148",
+    "pages": [
+      417
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "BMA3023",
+    "readback": "BMA3023"
+  },
+  {
+    "id": "UNI26-149",
+    "pages": [
+      158
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "CFA0130",
+    "readback": "CFA0130"
+  },
+  {
+    "id": "UNI26-150",
+    "pages": [
+      309
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "DEA0210",
+    "readback": "DEA0210"
+  },
+  {
+    "id": "UNI26-151",
+    "pages": [
+      99
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "JPA0066",
+    "readback": "JPA0066"
+  },
+  {
+    "id": "UNI26-152",
+    "pages": [
+      399
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "APA1010",
+    "readback": "APA1010"
+  },
+  {
+    "id": "UNI26-153",
+    "pages": [
+      256
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "ARA0136",
+    "readback": "ARA0136"
+  },
+  {
+    "id": "UNI26-154",
+    "pages": [
+      125
+    ],
+    "category": "코드",
+    "status": "match",
+    "reference": "LAA0008",
+    "readback": "LAA0008"
+  },
+  {
+    "id": "UNI26-155",
+    "pages": [
+      81
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Theory of Korean Drama",
+    "readback": "TheoryofKoreanDrama"
+  },
+  {
+    "id": "UNI26-156",
+    "pages": [
+      404
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Mechanical Elements Design1",
+    "readback": "MechanicalElements\nDesign1"
+  },
+  {
+    "id": "UNI26-157",
+    "pages": [
+      324
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Topics in Applied Mathematics",
+    "readback": "TopicsinApplied\nMathematics"
+  },
+  {
+    "id": "UNI26-158",
+    "pages": [
+      328
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Quantum Mechanics 2",
+    "readback": "QuantumMechanics2"
+  },
+  {
+    "id": "UNI26-159",
+    "pages": [
+      138
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Capston Design",
+    "readback": "CapstonDesign"
+  },
+  {
+    "id": "UNI26-160",
+    "pages": [
+      115
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Teaching mathematics in elementary education",
+    "readback": "Teachingmathematicsin\nelementaryeducation"
+  },
+  {
+    "id": "UNI26-161",
+    "pages": [
+      237
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "ESG and Environmental Engineering",
+    "readback": "ESGandEnvironmental\nEngineering"
+  },
+  {
+    "id": "UNI26-162",
+    "pages": [
+      462
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Industrial Internship 3",
+    "readback": "IndustrialInternship3"
+  },
+  {
+    "id": "UNI26-163",
+    "pages": [
+      245
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Earthquake Engineering",
+    "readback": "EarthquakeEngineering"
+  },
+  {
+    "id": "UNI26-164",
+    "pages": [
+      446
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Mathematical Physics2",
+    "readback": "MathematicalPhysics2"
+  },
+  {
+    "id": "UNI26-165",
+    "pages": [
+      131
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Practice in Public Administration 2",
+    "readback": "PracticeinPublic\nAdministration2"
+  },
+  {
+    "id": "UNI26-166",
+    "pages": [
+      85
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "English Language Practice",
+    "readback": "EnglishLanguagePractice"
+  },
+  {
+    "id": "UNI26-167",
+    "pages": [
+      225
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Thesis",
+    "readback": "Thesis"
+  },
+  {
+    "id": "UNI26-168",
+    "pages": [
+      230
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Understanding Force and Motion",
+    "readback": "UnderstandingForceand\nMotion"
+  },
+  {
+    "id": "UNI26-169",
+    "pages": [
+      437
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Semiconductor Materials",
+    "readback": "SemiconductorMaterials"
+  },
+  {
+    "id": "UNI26-170",
+    "pages": [
+      104
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Archeology",
+    "readback": "Archeology"
+  },
+  {
+    "id": "UNI26-171",
+    "pages": [
+      426
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "On-The-Job Training 3",
+    "readback": "On-The-JobTraining3"
+  },
+  {
+    "id": "UNI26-172",
+    "pages": [
+      385
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Systems Cell Biology and AI",
+    "readback": "SystemsCellBiologyandAI"
+  },
+  {
+    "id": "UNI26-173",
+    "pages": [
+      152
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Digital Video On-Demand Service & Global Society",
+    "readback": "DigitalVideoOn-Demand\nService&GlobalSociety"
+  },
+  {
+    "id": "UNI26-174",
+    "pages": [
+      353
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Undergraduate Research Participation II",
+    "readback": "UndergraduateResearch\nParticipationII"
+  },
+  {
+    "id": "UNI26-175",
+    "pages": [
+      343
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Bio Informatics",
+    "readback": "BioInformatics"
+  },
+  {
+    "id": "UNI26-176",
+    "pages": [
+      90
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Greek Mythology and the Foundations of European Thought",
+    "readback": "GreekMythologyandthe\nFoundationsofEuropeanThought"
+  },
+  {
+    "id": "UNI26-177",
+    "pages": [
+      171
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Financial Institutions Management",
+    "readback": "FinancialInstitutions\nManagement"
+  },
+  {
+    "id": "UNI26-178",
+    "pages": [
+      374
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Industrial Internship 1",
+    "readback": "IndustrialInternship1"
+  },
+  {
+    "id": "UNI26-179",
+    "pages": [
+      142
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Chiese1(Adventure Design)",
+    "readback": "Chiese1(AdventureDesign)"
+  },
+  {
+    "id": "UNI26-180",
+    "pages": [
+      184
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Intermediate Financial Accounting1",
+    "readback": "IntermediateFinancial\nAccounting1"
+  },
+  {
+    "id": "UNI26-181",
+    "pages": [
+      147
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Practice of Big Data Analysis",
+    "readback": "PracticeofBigData\nAnalysis"
+  },
+  {
+    "id": "UNI26-182",
+    "pages": [
+      180
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Marketing Strategy",
+    "readback": "MarketingStrategy"
+  },
+  {
+    "id": "UNI26-183",
+    "pages": [
+      348
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Introduction to Meta Convergence Contents",
+    "readback": "IntroductiontoMeta\nConvergenceContents"
+  },
+  {
+    "id": "UNI26-184",
+    "pages": [
+      216
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Clinical Pharmacology",
+    "readback": "ClinicalPharmacology"
+  },
+  {
+    "id": "UNI26-185",
+    "pages": [
+      289
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Engineering English",
+    "readback": "EngineeringEnglish"
+  },
+  {
+    "id": "UNI26-186",
+    "pages": [
+      433
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Anatomical Kinesiology",
+    "readback": "AnatomicalKinesiology"
+  },
+  {
+    "id": "UNI26-187",
+    "pages": [
+      423
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Maket Area Ananlysis & Real Estate Investment Technique",
+    "readback": "MaketAreaAnanlysis&Real\nEstateInvestmentTechnique"
+  },
+  {
+    "id": "UNI26-188",
+    "pages": [
+      318
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Development of Dance Classes",
+    "readback": "DevelopmentofDance\nClasses"
+  },
+  {
+    "id": "UNI26-189",
+    "pages": [
+      470
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Management and Decision Making",
+    "readback": "ManagementandDecision\nMaking"
+  },
+  {
+    "id": "UNI26-190",
+    "pages": [
+      120
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Development and assessment of Infant and Early Childhood Education Program(Capstone design)",
+    "readback": "Developmentandassessmentof\nInfantandEarlyChildhoodEducation\nProgram(Capstonedesign)"
+  },
+  {
+    "id": "UNI26-191",
+    "pages": [
+      297
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Conducting2",
+    "readback": "Conducting2"
+  },
+  {
+    "id": "UNI26-192",
+    "pages": [
+      410
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Numerical Analysis",
+    "readback": "NumericalAnalysis"
+  },
+  {
+    "id": "UNI26-193",
+    "pages": [
+      456
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Capstone Design",
+    "readback": "CapstoneDesign"
+  },
+  {
+    "id": "UNI26-194",
+    "pages": [
+      189
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Principles of Economics",
+    "readback": "PrinciplesofEconomics"
+  },
+  {
+    "id": "UNI26-195",
+    "pages": [
+      333
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Bioanalytical Instrumentation",
+    "readback": "Bioanalytical\nInstrumentation"
+  },
+  {
+    "id": "UNI26-196",
+    "pages": [
+      175
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Marine Cargo Insurance",
+    "readback": "MarineCargoInsurance"
+  },
+  {
+    "id": "UNI26-197",
+    "pages": [
+      367
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Field Practice 3",
+    "readback": "FieldPractice3"
+  },
+  {
+    "id": "UNI26-198",
+    "pages": [
+      201
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Thesis",
+    "readback": "Thesis"
+  },
+  {
+    "id": "UNI26-199",
+    "pages": [
+      442
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Analysis1",
+    "readback": "Analysis1"
+  },
+  {
+    "id": "UNI26-200",
+    "pages": [
+      212
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Sports Biomechanics",
+    "readback": "SportsBiomechanics"
+  },
+  {
+    "id": "UNI26-201",
+    "pages": [
+      206
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Food Microbiology (Adventure Design)",
+    "readback": "FoodMicrobiology\n(AdventureDesign)"
+  },
+  {
+    "id": "UNI26-202",
+    "pages": [
+      268
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "JAVA Programming",
+    "readback": "JAVAProgramming"
+  },
+  {
+    "id": "UNI26-203",
+    "pages": [
+      337
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Microbial Genetics",
+    "readback": "MicrobialGenetics"
+  },
+  {
+    "id": "UNI26-204",
+    "pages": [
+      109
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Reasonable Problem Solution and Logic",
+    "readback": "ReasonableProblem\nSolutionandLogic"
+  },
+  {
+    "id": "UNI26-205",
+    "pages": [
+      252
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Structural Analysis",
+    "readback": "StructuralAnalysis"
+  },
+  {
+    "id": "UNI26-206",
+    "pages": [
+      195
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Regression Analysis 1",
+    "readback": "RegressionAnalysis1"
+  },
+  {
+    "id": "UNI26-207",
+    "pages": [
+      418
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Retired Asset Design",
+    "readback": "RetiredAssetDesign"
+  },
+  {
+    "id": "UNI26-208",
+    "pages": [
+      159
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Social Work in Mental Health",
+    "readback": "SocialWorkinMental\nHealth"
+  },
+  {
+    "id": "UNI26-209",
+    "pages": [
+      311
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Metalsmithing 2",
+    "readback": "Metalsmithing2"
+  },
+  {
+    "id": "UNI26-210",
+    "pages": [
+      98
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Japanese Reading and Composition 1",
+    "readback": "JapaneseReadingand\nComposition1"
+  },
+  {
+    "id": "UNI26-211",
+    "pages": [
+      398
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Undergraduate Research ProjectⅡ",
+    "readback": "UndergraduateResearch\nProjectⅡ"
+  },
+  {
+    "id": "UNI26-212",
+    "pages": [
+      258
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Architectural Practice Management",
+    "readback": "ArchitecturalPractice\nManagement"
+  },
+  {
+    "id": "UNI26-213",
+    "pages": [
+      125
+    ],
+    "category": "영문명",
+    "status": "match",
+    "reference": "Environmental Law",
+    "readback": "EnvironmentalLaw"
+  },
+  {
+    "id": "UNI26-214",
+    "pages": [
+      80
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-215",
+    "pages": [
+      404
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-216",
+    "pages": [
+      323
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-217",
+    "pages": [
+      329
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-218",
+    "pages": [
+      138
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "6학점, 전공선택",
+    "readback": "6학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-219",
+    "pages": [
+      114
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공필수",
+    "readback": "2학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-220",
+    "pages": [
+      237
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-221",
+    "pages": [
+      463
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공선택",
+    "readback": "2학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-222",
+    "pages": [
+      245
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-223",
+    "pages": [
+      446
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "0학점, 전공선택",
+    "readback": "0학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-224",
+    "pages": [
+      133
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-225",
+    "pages": [
+      84
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-226",
+    "pages": [
+      224
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-227",
+    "pages": [
+      232
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-228",
+    "pages": [
+      437
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-229",
+    "pages": [
+      103
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-230",
+    "pages": [
+      427
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-231",
+    "pages": [
+      386
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-232",
+    "pages": [
+      151
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-233",
+    "pages": [
+      353
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-234",
+    "pages": [
+      342
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-235",
+    "pages": [
+      88
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-236",
+    "pages": [
+      170
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-237",
+    "pages": [
+      374
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "0학점, 전공필수",
+    "readback": "0학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-238",
+    "pages": [
+      142
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-239",
+    "pages": [
+      185
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-240",
+    "pages": [
+      146
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-241",
+    "pages": [
+      180
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-242",
+    "pages": [
+      348
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공선택",
+    "readback": "2학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-243",
+    "pages": [
+      217
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공선택",
+    "readback": "2학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-244",
+    "pages": [
+      290
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-245",
+    "pages": [
+      433
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-246",
+    "pages": [
+      423
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-247",
+    "pages": [
+      316
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공필수",
+    "readback": "2학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-248",
+    "pages": [
+      471
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-249",
+    "pages": [
+      119
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-250",
+    "pages": [
+      296
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공필수",
+    "readback": "2학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-251",
+    "pages": [
+      410
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-252",
+    "pages": [
+      456
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-253",
+    "pages": [
+      189
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-254",
+    "pages": [
+      332
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-255",
+    "pages": [
+      174
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-256",
+    "pages": [
+      367
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "1학점, 전공선택",
+    "readback": "1학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-257",
+    "pages": [
+      201
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "0학점, 전공선택",
+    "readback": "0학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-258",
+    "pages": [
+      443
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-259",
+    "pages": [
+      211
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "2학점, 전공선택",
+    "readback": "2학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-260",
+    "pages": [
+      206
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-261",
+    "pages": [
+      269
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-262",
+    "pages": [
+      337
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-263",
+    "pages": [
+      108
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-264",
+    "pages": [
+      251
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-265",
+    "pages": [
+      195
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-266",
+    "pages": [
+      417
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-267",
+    "pages": [
+      159
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-268",
+    "pages": [
+      311
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-269",
+    "pages": [
+      98
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-270",
+    "pages": [
+      399
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-271",
+    "pages": [
+      257
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공필수",
+    "readback": "3학점, 전공\n필수"
+  },
+  {
+    "id": "UNI26-272",
+    "pages": [
+      126
+    ],
+    "category": "학점과구분",
+    "status": "match",
+    "reference": "3학점, 전공선택",
+    "readback": "3학점, 전공\n선택"
+  },
+  {
+    "id": "UNI26-273",
+    "pages": [
+      79
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-274",
+    "pages": [
+      404
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-275",
+    "pages": [
+      323
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-276",
+    "pages": [
+      328,
+      329
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-277",
+    "pages": [
+      136
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-278",
+    "pages": [
+      114,
+      115
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-279",
+    "pages": [
+      236
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 11학점.",
+    "readback": "총 130학점, 졸업 잔여 11학점."
+  },
+  {
+    "id": "UNI26-280",
+    "pages": [
+      462
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-281",
+    "pages": [
+      242
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 11학점.",
+    "readback": "총 130학점, 졸업 잔여 11학점."
+  },
+  {
+    "id": "UNI26-282",
+    "pages": [
+      446
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-283",
+    "pages": [
+      129
+    ],
+    "category": "요건",
+    "status": "difference",
+    "reference": "총 130학점, 졸업 잔여 38학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-284",
+    "pages": [
+      83
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-285",
+    "pages": [
+      223
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 11학점.",
+    "readback": "총 130학점, 졸업 잔여 11학점."
+  },
+  {
+    "id": "UNI26-286",
+    "pages": [
+      229
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 21학점.",
+    "readback": "총 130학점, 졸업 잔여 21학점."
+  },
+  {
+    "id": "UNI26-287",
+    "pages": [
+      438,
+      439
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 13학점.",
+    "readback": "두 과목의 합계 13학점."
+  },
+  {
+    "id": "UNI26-288",
+    "pages": [
+      102
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-289",
+    "pages": [
+      425
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 120학점, 졸업 잔여 15학점.",
+    "readback": "총 120학점, 졸업 잔여 15학점."
+  },
+  {
+    "id": "UNI26-290",
+    "pages": [
+      385,
+      386
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-291",
+    "pages": [
+      150
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 24학점.",
+    "readback": "총 130학점, 졸업 잔여 24학점."
+  },
+  {
+    "id": "UNI26-292",
+    "pages": [
+      352
+    ],
+    "category": "요건",
+    "status": "difference",
+    "reference": "총 140140학점, 졸업 잔여 21학점.",
+    "readback": "총 140학점, 졸업 잔여 21학점."
+  },
+  {
+    "id": "UNI26-293",
+    "pages": [
+      341,
+      342
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-294",
+    "pages": [
+      87
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-295",
+    "pages": [
+      170
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-296",
+    "pages": [
+      372
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-297",
+    "pages": [
+      141
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 24학점.",
+    "readback": "총 130학점, 졸업 잔여 24학점."
+  },
+  {
+    "id": "UNI26-298",
+    "pages": [
+      183
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-299",
+    "pages": [
+      145
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-300",
+    "pages": [
+      178
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 21학점.",
+    "readback": "총 130학점, 졸업 잔여 21학점."
+  },
+  {
+    "id": "UNI26-301",
+    "pages": [
+      349
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-302",
+    "pages": [
+      216,
+      218
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 2학점.",
+    "readback": "두 과목의 합계 2학점."
+  },
+  {
+    "id": "UNI26-303",
+    "pages": [
+      288
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 18학점.",
+    "readback": "총 130학점, 졸업 잔여 18학점."
+  },
+  {
+    "id": "UNI26-304",
+    "pages": [
+      434
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-305",
+    "pages": [
+      421
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 120학점, 졸업 잔여 28학점.",
+    "readback": "총 120학점, 졸업 잔여 28학점."
+  },
+  {
+    "id": "UNI26-306",
+    "pages": [
+      315
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 16학점.",
+    "readback": "총 130학점, 졸업 잔여 16학점."
+  },
+  {
+    "id": "UNI26-307",
+    "pages": [
+      471
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-308",
+    "pages": [
+      119
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-309",
+    "pages": [
+      293
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 36학점.",
+    "readback": "총 130학점, 졸업 잔여 36학점."
+  },
+  {
+    "id": "UNI26-310",
+    "pages": [
+      410
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-311",
+    "pages": [
+      455,
+      456
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-312",
+    "pages": [
+      188
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-313",
+    "pages": [
+      332,
+      333
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 5학점.",
+    "readback": "두 과목의 합계 5학점."
+  },
+  {
+    "id": "UNI26-314",
+    "pages": [
+      173
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-315",
+    "pages": [
+      365,
+      367
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 5학점.",
+    "readback": "두 과목의 합계 5학점."
+  },
+  {
+    "id": "UNI26-316",
+    "pages": [
+      199
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-317",
+    "pages": [
+      442,
+      443
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-318",
+    "pages": [
+      209
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 21학점.",
+    "readback": "총 130학점, 졸업 잔여 21학점."
+  },
+  {
+    "id": "UNI26-319",
+    "pages": [
+      204
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-320",
+    "pages": [
+      267
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 15학점.",
+    "readback": "총 130학점, 졸업 잔여 15학점."
+  },
+  {
+    "id": "UNI26-321",
+    "pages": [
+      337,
+      338
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-322",
+    "pages": [
+      107
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-323",
+    "pages": [
+      250
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 6학점.",
+    "readback": "총 130학점, 졸업 잔여 6학점."
+  },
+  {
+    "id": "UNI26-324",
+    "pages": [
+      194
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 30학점.",
+    "readback": "총 130학점, 졸업 잔여 30학점."
+  },
+  {
+    "id": "UNI26-325",
+    "pages": [
+      416
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 120학점, 졸업 잔여 22학점.",
+    "readback": "총 120학점, 졸업 잔여 22학점."
+  },
+  {
+    "id": "UNI26-326",
+    "pages": [
+      157
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-327",
+    "pages": [
+      308
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 34학점.",
+    "readback": "총 130학점, 졸업 잔여 34학점."
+  },
+  {
+    "id": "UNI26-328",
+    "pages": [
+      97
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 130학점, 졸업 잔여 33학점.",
+    "readback": "총 130학점, 졸업 잔여 33학점."
+  },
+  {
+    "id": "UNI26-329",
+    "pages": [
+      397
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 140학점, 졸업 잔여 6학점.",
+    "readback": "총 140학점, 졸업 잔여 6학점."
+  },
+  {
+    "id": "UNI26-330",
+    "pages": [
+      255
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 163학점, 졸업 잔여 0학점.",
+    "readback": "총 163학점, 졸업 잔여 0학점."
+  },
+  {
+    "id": "UNI26-331",
+    "pages": [
+      124
+    ],
+    "category": "요건",
+    "status": "match",
+    "reference": "총 135학점, 졸업 잔여 5학점.",
+    "readback": "총 135학점, 졸업 잔여 5학점."
+  },
+  {
+    "id": "UNI26-332",
+    "pages": [
+      80,
+      81
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-333",
+    "pages": [
+      404
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-334",
+    "pages": [
+      323
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 수리과학, 학기 2.",
+    "readback": "표의 학년 수리\n과학, 학기 2."
+  },
+  {
+    "id": "UNI26-335",
+    "pages": [
+      329
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 반도체물리학, 학기 4.",
+    "readback": "표의 학년 반도체\n물리학, 학기 4."
+  },
+  {
+    "id": "UNI26-336",
+    "pages": [
+      137,
+      138
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-337",
+    "pages": [
+      115
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 1.",
+    "readback": "표의 학년 4, 학기 1."
+  },
+  {
+    "id": "UNI26-338",
+    "pages": [
+      237,
+      238
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-339",
+    "pages": [
+      462
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-340",
+    "pages": [
+      243,
+      244
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-341",
+    "pages": [
+      446
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-342",
+    "pages": [
+      132
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-343",
+    "pages": [
+      85
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-344",
+    "pages": [
+      225
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 9학점.",
+    "readback": "두 과목의 합계 9학점."
+  },
+  {
+    "id": "UNI26-345",
+    "pages": [
+      232,
+      233
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 9학점.",
+    "readback": "두 과목의 합계 9학점."
+  },
+  {
+    "id": "UNI26-346",
+    "pages": [
+      439
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2.3.4, 학기 계절.",
+    "readback": "표의 학년 2.3.4, 학기 계절."
+  },
+  {
+    "id": "UNI26-347",
+    "pages": [
+      103
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-348",
+    "pages": [
+      427
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-349",
+    "pages": [
+      385
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-350",
+    "pages": [
+      152
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-351",
+    "pages": [
+      352,
+      353
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-352",
+    "pages": [
+      343
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 생명보건학, 학기 4.",
+    "readback": "표의 학년 생명\n보건학, 학기 4."
+  },
+  {
+    "id": "UNI26-353",
+    "pages": [
+      88,
+      89
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-354",
+    "pages": [
+      170
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 2.",
+    "readback": "표의 학년 1, 학기 2."
+  },
+  {
+    "id": "UNI26-355",
+    "pages": [
+      374
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3.4, 학기 1,2.",
+    "readback": "표의 학년 3.4, 학기 1,2."
+  },
+  {
+    "id": "UNI26-356",
+    "pages": [
+      141,
+      143
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-357",
+    "pages": [
+      185
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-358",
+    "pages": [
+      147,
+      148
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-359",
+    "pages": [
+      180
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-360",
+    "pages": [
+      348
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 2.",
+    "readback": "표의 학년 2, 학기 2."
+  },
+  {
+    "id": "UNI26-361",
+    "pages": [
+      218
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 2.",
+    "readback": "표의 학년 4, 학기 2."
+  },
+  {
+    "id": "UNI26-362",
+    "pages": [
+      289,
+      290
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-363",
+    "pages": [
+      434
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-364",
+    "pages": [
+      422
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-365",
+    "pages": [
+      317
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 4학점.",
+    "readback": "두 과목의 합계 4학점."
+  },
+  {
+    "id": "UNI26-366",
+    "pages": [
+      470
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 2.",
+    "readback": "표의 학년 1, 학기 2."
+  },
+  {
+    "id": "UNI26-367",
+    "pages": [
+      120
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 1.",
+    "readback": "표의 학년 4, 학기 1."
+  },
+  {
+    "id": "UNI26-368",
+    "pages": [
+      296
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 3학점.",
+    "readback": "두 과목의 합계 3학점."
+  },
+  {
+    "id": "UNI26-369",
+    "pages": [
+      409
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-370",
+    "pages": [
+      455
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 2.",
+    "readback": "표의 학년 1, 학기 2."
+  },
+  {
+    "id": "UNI26-371",
+    "pages": [
+      190
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-372",
+    "pages": [
+      333
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 에너지화학, 학기 4.",
+    "readback": "표의 학년 에너지\n화학, 학기 4."
+  },
+  {
+    "id": "UNI26-373",
+    "pages": [
+      175
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-374",
+    "pages": [
+      367
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 2.",
+    "readback": "표의 학년 4, 학기 2."
+  },
+  {
+    "id": "UNI26-375",
+    "pages": [
+      200
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-376",
+    "pages": [
+      442
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-377",
+    "pages": [
+      212
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 2학점.",
+    "readback": "두 과목의 합계 2학점."
+  },
+  {
+    "id": "UNI26-378",
+    "pages": [
+      205,
+      206
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-379",
+    "pages": [
+      269
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 15학점.",
+    "readback": "두 과목의 합계 15학점."
+  },
+  {
+    "id": "UNI26-380",
+    "pages": [
+      337
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 첨단바이오공통, 학기 3.4.",
+    "readback": "표의 학년 첨단\n바이오\n공통, 학기 3.4."
+  },
+  {
+    "id": "UNI26-381",
+    "pages": [
+      108,
+      109
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-382",
+    "pages": [
+      251,
+      252
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-383",
+    "pages": [
+      195
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-384",
+    "pages": [
+      417,
+      418
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-385",
+    "pages": [
+      159
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-386",
+    "pages": [
+      309,
+      312
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 5학점.",
+    "readback": "두 과목의 합계 5학점."
+  },
+  {
+    "id": "UNI26-387",
+    "pages": [
+      98,
+      99
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-388",
+    "pages": [
+      398,
+      399
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-389",
+    "pages": [
+      256,
+      257
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-390",
+    "pages": [
+      125,
+      126
+    ],
+    "category": "합산",
+    "status": "match",
+    "reference": "두 과목의 합계 6학점.",
+    "readback": "두 과목의 합계 6학점."
+  },
+  {
+    "id": "UNI26-391",
+    "pages": [
+      81
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-392",
+    "pages": [
+      403
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-393",
+    "pages": [
+      323
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-394",
+    "pages": [
+      328
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-395",
+    "pages": [
+      138
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3.4, 학기 계절.",
+    "readback": "표의 학년 3.4, 학기 계절."
+  },
+  {
+    "id": "UNI26-396",
+    "pages": [
+      114
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-397",
+    "pages": [
+      238
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2.3.4, 학기 1,2.",
+    "readback": "표의 학년 2.3.\n4, 학기 1,2."
+  },
+  {
+    "id": "UNI26-398",
+    "pages": [
+      462
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-399",
+    "pages": [
+      243
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-400",
+    "pages": [
+      446
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-401",
+    "pages": [
+      133
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-402",
+    "pages": [
+      85
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 2.",
+    "readback": "표의 학년 2, 학기 2."
+  },
+  {
+    "id": "UNI26-403",
+    "pages": [
+      223
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 1.",
+    "readback": "표의 학년 1, 학기 1."
+  },
+  {
+    "id": "UNI26-404",
+    "pages": [
+      231
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-405",
+    "pages": [
+      438
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-406",
+    "pages": [
+      104
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-407",
+    "pages": [
+      426
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 2.",
+    "readback": "표의 학년 1, 학기 2."
+  },
+  {
+    "id": "UNI26-408",
+    "pages": [
+      385
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-409",
+    "pages": [
+      152
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-410",
+    "pages": [
+      353
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-411",
+    "pages": [
+      342
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-412",
+    "pages": [
+      89
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-413",
+    "pages": [
+      171
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-414",
+    "pages": [
+      372
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-415",
+    "pages": [
+      142
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-416",
+    "pages": [
+      184
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-417",
+    "pages": [
+      148
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 1,2.",
+    "readback": "표의 학년 4, 학기 1,2."
+  },
+  {
+    "id": "UNI26-418",
+    "pages": [
+      180
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-419",
+    "pages": [
+      349
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-420",
+    "pages": [
+      218
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-421",
+    "pages": [
+      290
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 1,2.",
+    "readback": "표의 학년 4, 학기 1,2."
+  },
+  {
+    "id": "UNI26-422",
+    "pages": [
+      433
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-423",
+    "pages": [
+      422
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-424",
+    "pages": [
+      316
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-425",
+    "pages": [
+      471
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-426",
+    "pages": [
+      120
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-427",
+    "pages": [
+      294
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 1.",
+    "readback": "표의 학년 1, 학기 1."
+  },
+  {
+    "id": "UNI26-428",
+    "pages": [
+      411
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-429",
+    "pages": [
+      455
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-430",
+    "pages": [
+      189
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 2.",
+    "readback": "표의 학년 2, 학기 2."
+  },
+  {
+    "id": "UNI26-431",
+    "pages": [
+      332
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-432",
+    "pages": [
+      174
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 1, 학기 2.",
+    "readback": "표의 학년 1, 학기 2."
+  },
+  {
+    "id": "UNI26-433",
+    "pages": [
+      366
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-434",
+    "pages": [
+      201
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 2.",
+    "readback": "표의 학년 4, 학기 2."
+  },
+  {
+    "id": "UNI26-435",
+    "pages": [
+      442
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-436",
+    "pages": [
+      212
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-437",
+    "pages": [
+      206
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-438",
+    "pages": [
+      269
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-439",
+    "pages": [
+      338
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-440",
+    "pages": [
+      109
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 2.",
+    "readback": "표의 학년 4, 학기 2."
+  },
+  {
+    "id": "UNI26-441",
+    "pages": [
+      252
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 2.",
+    "readback": "표의 학년 4, 학기 2."
+  },
+  {
+    "id": "UNI26-442",
+    "pages": [
+      195
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 2.",
+    "readback": "표의 학년 2, 학기 2."
+  },
+  {
+    "id": "UNI26-443",
+    "pages": [
+      417
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 2.",
+    "readback": "표의 학년 3, 학기 2."
+  },
+  {
+    "id": "UNI26-444",
+    "pages": [
+      160
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 4, 학기 1.",
+    "readback": "표의 학년 4, 학기 1."
+  },
+  {
+    "id": "UNI26-445",
+    "pages": [
+      310
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 2.",
+    "readback": "표의 학년 2, 학기 2."
+  },
+  {
+    "id": "UNI26-446",
+    "pages": [
+      98
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 2, 학기 1.",
+    "readback": "표의 학년 2, 학기 1."
+  },
+  {
+    "id": "UNI26-447",
+    "pages": [
+      398
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-448",
+    "pages": [
+      257
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-449",
+    "pages": [
+      125
+    ],
+    "category": "편성",
+    "status": "match",
+    "reference": "표의 학년 3, 학기 1.",
+    "readback": "표의 학년 3, 학기 1."
+  },
+  {
+    "id": "UNI26-450",
+    "pages": [
+      80
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-451",
+    "pages": [
+      404
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-452",
+    "pages": [
+      324
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-453",
+    "pages": [
+      327
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-454",
+    "pages": [
+      137
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-455",
+    "pages": [
+      114
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-456",
+    "pages": [
+      237
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-457",
+    "pages": [
+      462
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-458",
+    "pages": [
+      245
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-459",
+    "pages": [
+      446
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-460",
+    "pages": [
+      132
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-461",
+    "pages": [
+      85
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-462",
+    "pages": [
+      225
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-463",
+    "pages": [
+      232
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-464",
+    "pages": [
+      439
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "12학점",
+    "readback": "12학점"
+  },
+  {
+    "id": "UNI26-465",
+    "pages": [
+      103
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-466",
+    "pages": [
+      427
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-467",
+    "pages": [
+      385
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-468",
+    "pages": [
+      151
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-469",
+    "pages": [
+      353
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-470",
+    "pages": [
+      342
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-471",
+    "pages": [
+      88
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-472",
+    "pages": [
+      171
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-473",
+    "pages": [
+      372
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-474",
+    "pages": [
+      143
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-475",
+    "pages": [
+      185
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-476",
+    "pages": [
+      148
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-477",
+    "pages": [
+      180
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-478",
+    "pages": [
+      349
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-479",
+    "pages": [
+      216
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-480",
+    "pages": [
+      290
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-481",
+    "pages": [
+      433
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-482",
+    "pages": [
+      423
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-483",
+    "pages": [
+      316
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-484",
+    "pages": [
+      471
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-485",
+    "pages": [
+      119
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-486",
+    "pages": [
+      297
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-487",
+    "pages": [
+      410
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-488",
+    "pages": [
+      455
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-489",
+    "pages": [
+      190
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-490",
+    "pages": [
+      332
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-491",
+    "pages": [
+      175
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-492",
+    "pages": [
+      367
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-493",
+    "pages": [
+      201
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-494",
+    "pages": [
+      442
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "3학점",
+    "readback": "3학점"
+  },
+  {
+    "id": "UNI26-495",
+    "pages": [
+      212
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-496",
+    "pages": [
+      206
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  },
+  {
+    "id": "UNI26-497",
+    "pages": [
+      268
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-498",
+    "pages": [
+      337
+    ],
+    "category": "학점",
+    "status": "match",
+    "reference": "2학점",
+    "readback": "2학점"
+  },
+  {
+    "id": "UNI26-499",
+    "pages": [
+      109
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공선택",
+    "readback": "전공\n선택"
+  },
+  {
+    "id": "UNI26-500",
+    "pages": [
+      251
+    ],
+    "category": "이수구분",
+    "status": "match",
+    "reference": "전공필수",
+    "readback": "전공\n필수"
+  }
+]

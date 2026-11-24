@@ -1,0 +1,86 @@
+{
+  "700b012cca6b0b6e8fae": {
+    "id": "FCTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d485daae7864ec832fa35e1ddd186a5a6a48b6333a752965839e5020ef25f865"
+  },
+  "1a09ce99cd9501433395": {
+    "id": "FCTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "7c7d3727188cdd94b506bec84430c1387cba94029f61a1372afad84ca5cd5c68"
+  },
+  "a4cc206bfa66284cb710": {
+    "id": "FCTX01-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "36e04af3b417f29697cec05f170d3190703a80c245efcbbaa7e78c356fd36a9e"
+  },
+  "4eb5ce2eef105dcb9f52": {
+    "id": "FCTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "717b67271c95e08e2fabd82526725a7e52b9c3743c8ac3c5c3e6652008c798c0"
+  },
+  "899adf3bbefaba3fc38c": {
+    "id": "FCTX02-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "47d699386d761f197b7e37aa2472ecbc59e05afed25fa77d4b57c7a5e5af9b4f"
+  },
+  "955122fb49c8a8b5cc3c": {
+    "id": "FCTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "be52a176b10fedafa73a6312b9106254d60ef6fc50f00ae274b8f1a8c887d399"
+  },
+  "059c9098fb136e41bd2c": {
+    "id": "FCTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "6ce4c51c31cd41e58f3ff8b34ebc9f09fb1f26b5e8e515a15d9730cee3b4ca26"
+  },
+  "c66b8c7006cf22570386": {
+    "id": "FCTX03-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "6aa7da0aa200954c27019341bb7eb8fa276ce3bf456c24e5aeed079f6d7a3128"
+  },
+  "634670acb63b48cbd6dc": {
+    "id": "FCTX03-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c5b5e58af4a4dee6b45a664569771d848655c79f4167fdff95b2da845c36ed06"
+  },
+  "f793708b92d0af3d0f53": {
+    "id": "FCTX04-1",
+    "grade": "F",
+    "reason": "476면의 금지 예외를 가져왔지만 ‘최소전공학점제 미시행 학과 학생 및 편입생’을 두 개의 독립된 대상으로 해석하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "f829a2778355e2071de2f0cbaa6ef1d18456fd0a5b0f5c307bec73e58c991361"
+  },
+  "cfb7e2f2f96507c9b422": {
+    "id": "FCTX04-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d97e217033d57da987b088a694e6f57e1d8c019f66eb5cb9ce3b381ab7ae1ec9"
+  },
+  "c111c40a08027f3119fa": {
+    "id": "FCTX04-3",
+    "grade": "F",
+    "reason": "원문에서 면제되는 제2전공을 요구한 한 자리 숫자로 연결하지 못하고 4라고 생성했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+  }
+}

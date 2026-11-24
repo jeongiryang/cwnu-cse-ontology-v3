@@ -1,0 +1,128 @@
+{
+  "df6f79a852398de32a05": {
+    "id": "HCTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "edff5d6f30d040200f230b0914a23a67d60a6a0cf0e8e49510611131e04e3d7e"
+  },
+  "ce95cc651a07b25bcc35": {
+    "id": "HCTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "d32373d5ab24f34740ac13342725f05bae390be476b471f26a907734a727ddec"
+  },
+  "d3742699806677d6e451": {
+    "id": "HCTX01-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "2e0d462c42c3c58acc9f9792591e76446bf985a59311446d77a1280624fdcaea"
+  },
+  "342f46b0b7f9cd5d3769": {
+    "id": "HCTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "549973f6ed65675849f7b13b18b18e8229054e1bf5bc87e2e3a7d0ec37cc7136"
+  },
+  "dca8db85a94608196f60": {
+    "id": "HCTX02-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "354ee31ba883a09086a0c17093ce740dd2ffa7d06c046f102af3e52fa8b5fc00"
+  },
+  "bb30de223a3913bb8482": {
+    "id": "HCTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "106dc26281e8761b8331a2818650c889b4e35bc645e2666068f84400f76a3abc"
+  },
+  "0f6813e3666895f91a96": {
+    "id": "HCTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "19b9dd7ec6d8944ced1d2e6c8d093bb0f393c60349e597872f5703987ce0ed16"
+  },
+  "156f4d189dc9004a52fb": {
+    "id": "HCTX03-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "7b6afd380806785951277e7ae2c335cde0eaf89d2feda8b97ced34701cbe0389"
+  },
+  "caadd3ea451ca67eaa5e": {
+    "id": "HCTX03-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "73c2892b77a6051ce563b10b35d25cd8de6e8e098009412896bc29f733d9e852"
+  },
+  "81b4986a4a47d5e2706b": {
+    "id": "HCTX04-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "e1a14fa34580392f23b812a3a1cd5a103922f9398ea87b1f61625b0c0b5c9bec"
+  },
+  "84cf9718ccc73d5f7a0b": {
+    "id": "HCTX04-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0f397e52f9965d201757540120b3a763c53aea04672d04596b6fefcdc3b68019"
+  },
+  "b516e22d15f76fbc3f11": {
+    "id": "HCTX04-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "8d1a202c65bbe346acad923a1c0ca8214bf9722b6eb5a4a5a446ff3ebee0d013"
+  },
+  "360762fff5dca58b5f91": {
+    "id": "HCTX05-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "c70e40bd7f2c80b62d404bfd82b9ab1c6f2ee59ec9c81eab25e87e24de33de05"
+  },
+  "dcd23ec2e878adf57be0": {
+    "id": "HCTX05-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "aee15dbfbbb6a8bd12f2804ed26749a37e689e63062770d3cb70b8276d7cf839"
+  },
+  "e2507e074a495e108a67": {
+    "id": "HCTX05-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "012eca8a523360a080afa2dd58df2877f331c64563a090bce13e3de63453602f"
+  },
+  "81ab59a0da4f21e6bea2": {
+    "id": "HCTX06-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "fc0db0716304956f15fceaf2264beb6e72a791e4ad9071a4cc32224e4152f7e7"
+  },
+  "0aca4caa1199ed395d2a": {
+    "id": "HCTX06-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "052e486085dc99704528a65dbdad092bf2731f4398a01de627f354ecd5e46a97"
+  },
+  "bee6b413b19ac9a0456a": {
+    "id": "HCTX06-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "a719cd3d8959c49b2d142933320ce3b730b7075a3a209cbe22fb921d53b7ca45"
+  }
+}

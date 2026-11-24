@@ -83,7 +83,12 @@ def departments():
     university=getattr(app.state.knowledge,"university",None)
     if not university:return ["컴퓨터공학과"]
     from .university_graph import DEPARTMENTS
-    return [s["title"] for s in university.scopes if s["kind"] in DEPARTMENTS]
+    titles=[]
+    for s in university.scopes:
+        if s["kind"] in DEPARTMENTS:
+            options=[name for name,(parent,_) in university.session_profiles.items() if parent==s["title"]]
+            titles.extend(options or [s["title"]])
+    return titles
 
 
 @app.get("/api/health")

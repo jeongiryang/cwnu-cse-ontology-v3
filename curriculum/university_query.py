@@ -7,6 +7,7 @@ import re
 from .context_resolution import credit_field, departments
 
 from .query_trace import run
+from .study_sessions import index_sessions, study_session
 from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, course_title, norm
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
@@ -86,6 +87,7 @@ class UniversityKnowledge:
             if r["department"]:self.by_dept[r["department"]].append(k)
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
+        self.session_profiles,self.session_labels=index_sessions(self.units,self.by_dept)
         for name in self.by_name:
             if len(name)>=3:self.name_start[name[:2]].append(name)
         self.old_codes={c["course_code"] for c in knowledge.courses}
@@ -97,6 +99,10 @@ class UniversityKnowledge:
             start=q.find(v)
             if start<0 or any(a<=start and start+len(v)<=b for a,b in spans):continue
             matches.append(s);spans.append((start,start+len(v)))
+        shift=study_session(q)
+        if shift:
+            profiles={dep:name for name,(dep,kind) in self.session_profiles.items() if kind==shift}
+            matches=[{**s,"title":profiles[s["title"]]} if s["title"] in profiles else s for s in matches]
         return matches
 
     def named_courses(self,text):
@@ -110,7 +116,7 @@ class UniversityKnowledge:
         codes=[a.upper()+b for a,b in CODE_FIND.findall(text)]
         keys=[k for c in codes for k in self.by_code.get(c,())]
         keys.extend(k for name in self.named_courses(text) for k in self.by_name[name])
-        return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments)
+        return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments or self.session_labels.get(k) in departments)
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
 
     def policy_section(self,question):
@@ -131,7 +137,8 @@ class UniversityKnowledge:
             if hits:ranked.append((hits,key))
         if not ranked:return None
         ranked.sort(key=lambda pair:(-pair[0],pair[1]))
-        return {"op":"policy","section":scope["title"],"subjects":[],"ids":[k for _,k in ranked[:4]]}
+        role=[name for word,name in (("편입","편입생"),("유학생","유학생"),("외국인","외국인"),("신입생","신입생")) if word in q]
+        return {"op":"policy","section":scope["title"],"subjects":[],"applicants":role,"ids":[k for _,k in ranked[:4]]}
 
     def select(self,question,previous=""):
         q=norm(question)
@@ -180,7 +187,7 @@ class UniversityKnowledge:
         for c in codes:candidates.extend(self.by_code.get(c,[]))
         for name in names:candidates.extend(self.by_name[name])
         if candidates:
-            local=[k for k in dict.fromkeys(candidates) if not depts or self.units[k]["department"] in depts]
+            local=[k for k in dict.fromkeys(candidates) if not depts or self.units[k]["department"] in depts or self.session_labels.get(k) in depts]
             if depts and not local and any(c in self.by_code for c in codes):
                 return dict(result,op="unmatched_course",ids=list(dict.fromkeys(candidates))[:6])
             if local:
@@ -202,7 +209,7 @@ class UniversityKnowledge:
             weight=log(1+len(self.units)/(len(pool) or 1))
             for k in pool:
                 r=self.units[k]
-                if depts and r["department"] not in depts and not (topics and r["chapter"] in topics):continue
+                if depts and r["department"] not in depts and self.session_labels.get(k) not in depts and not (topics and r["chapter"] in topics):continue
                 if colleges and r["college"] not in colleges:continue
                 if topics and r["chapter"] not in topics:continue
                 score[k]+=weight
@@ -217,14 +224,16 @@ class UniversityKnowledge:
                 return {"편람원문":data,"요청PDF면":plan["page"]},data
             if op=="required":
                 rows=[r["id"] for r in run(s,"""MATCH (s:UniversityScope)-[:COVERS]->(:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'교과목'})
-                    WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=plan["subjects"])]
+                    WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=[self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]])]
+                if shifts:=set(plan["subjects"]) & self.session_profiles.keys():
+                    rows=[k for k in rows if self.session_labels.get(k) in shifts or self.units[k]["department"] in plan["subjects"]]
             else:rows=plan.get("ids",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
         actual=[result[k] for k in rows if k in result]
         fields=plan.get("fields") or list(COURSE_FIELDS.values())
         selected=[]
         for r in actual:
-            base={"학과":r["department"],"PDF면":r["page"]}
+            base={"학과":self.session_labels.get(r["id"],r["department"]),"PDF면":r["page"]}
             if op in ("courses","required","unmatched_course"):
                 base.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in {"name","code",*fields} and r.get(key) not in (None,"")})
             elif op=="tracks":
@@ -232,7 +241,17 @@ class UniversityKnowledge:
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}
-        if op=="policy":packet["조회규정"]=plan["section"]
+        if op=="policy":
+            packet["조회규정"]=plan["section"]
+            conditions=[]
+            for r in actual:
+                for line in r["text"].splitlines():
+                    for person in plan.get("applicants",()):
+                        match=re.search(re.escape(person)+r"(?:은|는)\s+([^.,()\n]{1,30}?)\s+(불가|금지|면제)(?:[.\s]|$)",line)
+                        if match:
+                            conditions.append({"적용대상":person,"행위":match[1].strip(),"규정결과":match[2],
+                                               "근거원문":line.strip(),"원본PDF면":r["page"]})
+            if conditions:packet["신분별 직접 적용 조항"]=conditions
         if op=="courses" and plan.get("credit_sum"):
             course_values={}
             for r in actual:
