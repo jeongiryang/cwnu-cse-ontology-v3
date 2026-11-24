@@ -18,19 +18,23 @@ def digest(path):
     with path.open("rb") as f:return file_digest(f,"sha256").hexdigest()
 
 
-def pack(assets,left,right):
-    out=assets/("comparison-"+right)
+def pack(assets,left,right,history_only=False):
+    out=assets/(("history-comparison-" if history_only else "comparison-")+right)
     files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz")}
     if not {"metrics.json","item-evidence.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
     for build in (left,right):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
-        for name in ("breadth","primers","breadth-primers","scope","room-limit"):
+        suites=("primers","scope","room-limit") if history_only else ("breadth","primers","breadth-primers","scope","room-limit")
+        for name in suites:
             for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):
                 files[f"{build}/{name}/{filename}"]=base/name/filename
         files[f"{build}/room-limit/protocol.json"]=base/"room-limit/protocol.json"
-        for filename in ("workbooks.jsonl","issued.jsonl","intervals.json","shift-주간.json","shift-야간.json"):
-            files[f"{build}/breadth/{filename}"]=base/"breadth"/filename
+        if not history_only:
+            for filename in ("workbooks.jsonl","issued.jsonl","intervals.json"):
+                files[f"{build}/breadth/{filename}"]=base/"breadth"/filename
+        for filename in ("shift-주간.json","shift-야간.json"):
+            files[f"{build}/history-uploads/{filename}"]=base/"history-uploads"/filename
     study=assets.parent
     files["matched-retest.sqlite3"]=study/("retest-internal-report-"+right)/"evaluation.sqlite3"
     listing={k:{"sha256":digest(v),"size":v.stat().st_size} for k,v in files.items()}
@@ -42,7 +46,7 @@ def pack(assets,left,right):
         tar.add(index,"index.json",recursive=False)
     recent.replace(package)
     # One event after all referenced files have been closed.
-    flag=assets/"finished";flag.mkdir(exist_ok=True)
+    flag=assets/("historical-finished" if history_only else "finished");flag.mkdir(exist_ok=True)
     pending=flag/"delivery.pending"
     pending.write_text(json.dumps({"candidate":right,"sha256":digest(package),"size":package.stat().st_size}),encoding="ascii")
     pending.replace(flag/"delivery.json")
@@ -72,20 +76,22 @@ def merge(source, target):
         if db.execute("PRAGMA quick_check").fetchone()[0]!="ok":raise ValueError("Invalid destination ledger")
 
 
-def receive(destination, ledger):
+def receive(destination, ledger,history_only=False):
     relative=REMOTE+"campus-breadth/"
-    watch=subprocess.run([*WSL,"ssh","-o","BatchMode=yes","-o","ServerAliveInterval=30","DSW","python3","-",relative+"finished"],
+    flag="historical-finished" if history_only else "finished"
+    watch=subprocess.run([*WSL,"ssh","-o","BatchMode=yes","-o","ServerAliveInterval=30","DSW","python3","-",relative+flag],
                          input=WATCH.encode(),stdout=subprocess.PIPE,check=True)
     proof=json.loads(watch.stdout);fixed=proof["candidate"]
     if not re.fullmatch("[0-9a-f]{40}",fixed):raise ValueError("Unexpected candidate identifier")
-    destination.mkdir(parents=True,exist_ok=True);final=destination/("completed-campus-"+fixed[:8])
+    destination.mkdir(parents=True,exist_ok=True);final=destination/(("completed-history-" if history_only else "completed-campus-")+fixed[:8])
     if final.is_dir():
         if json.loads((final/"delivery.json").read_bytes())!=proof:raise ValueError("Archived delivery changed")
         return
     with TemporaryDirectory(dir=destination,prefix="campus-receive-") as td:
         temp=Path(td);package=temp/"delivery.tgz";stage=temp/"unpacked";stage.mkdir()
         wsl="/mnt/"+package.drive[0].lower()+package.as_posix()[2:]
-        subprocess.run([*WSL,"scp","-q","DSW:"+relative+"comparison-"+fixed+"/delivery.tgz",wsl],check=True)
+        directory=("history-comparison-" if history_only else "comparison-")+fixed
+        subprocess.run([*WSL,"scp","-q","DSW:"+relative+directory+"/delivery.tgz",wsl],check=True)
         if package.stat().st_size!=proof["size"] or digest(package)!=proof["sha256"]:raise ValueError("Incomplete transfer")
         with tarfile.open(package,"r:gz") as tar:
             index=json.load(tar.extractfile("index.json"));members=tar.getmembers()
@@ -108,5 +114,7 @@ def receive(destination, ledger):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);cmd=p.add_subparsers(dest="action",required=True)
     s=cmd.add_parser("pack");s.add_argument("assets",type=Path);s.add_argument("left");s.add_argument("right")
+    s.add_argument("--history-only",action="store_true")
     s=cmd.add_parser("receive");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
+    s.add_argument("--history-only",action="store_true")
     a=vars(p.parse_args());action=a.pop("action");(pack if action=="pack" else receive)(**a)

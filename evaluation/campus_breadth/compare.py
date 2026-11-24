@@ -13,12 +13,13 @@ from evaluation.history_replay.replay import read
 from evaluation.university.report import distribution, primary_stage
 
 
-def compare(assets,left,right):
+def compare(assets,left,right,history_only=False):
     names=(left,right);info={};anomalies=[]
     base=assets/"runs"
     for build in names:
-        if not (base/build/"complete").exists():raise ValueError("Supplementary checks are still open")
-    for suite in ("breadth","primers","breadth-primers","scope","room-limit"):
+        if not (base/build/("history-complete" if history_only else "complete")).exists():raise ValueError("Supplementary checks are still open")
+    collections=("primers","scope","room-limit") if history_only else ("breadth","primers","breadth-primers","scope","room-limit")
+    for suite in collections:
         dirs=[base/build/suite for build in names]
         rows=[records(p/"responses.jsonl") for p in dirs]
         specs=[read(p/"cases.json") for p in dirs]
@@ -60,15 +61,15 @@ def compare(assets,left,right):
     info["room_limit_protocol"]={b:read(base/b/"room-limit/protocol.json") for b in names}
     changes=[]
     for b in names:
-        for r in records(base/b/"breadth/workbooks.jsonl"):
+        for r in ([] if history_only else records(base/b/"breadth/workbooks.jsonl")):
             if r["form"].get("department","컴퓨터공학과")!="컴퓨터공학과":
                 a=r["actual"];changes.append({"build":b,"id":r["id"],"supported":a.get("supported"),
                     "correct":a.get("code")=="audit_department_scope" and a.get("supported") is False and not a.get("rules"),
                     "department":r["form"]["department"]})
-        for file in (base/b/"breadth").glob("shift-*.json"):
+        for file in (base/b/"history-uploads").glob("shift-*.json"):
             r=read(file);changes.append({"build":b,"id":r["id"],"correct":r["scope_correct"],"department":r["form"]["department"]})
     info["non_cse_upload_checks"]=changes
-    out=assets/("comparison-"+right);out.mkdir(exist_ok=True)
+    out=assets/(("history-comparison-" if history_only else "comparison-")+right);out.mkdir(exist_ok=True)
     (out/"metrics.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     with gzip.open(out/"item-evidence.jsonl.gz","wt",encoding="utf8") as fd:
         for row in anomalies:fd.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")
@@ -82,4 +83,5 @@ def compare(assets,left,right):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("assets",type=Path);ap.add_argument("left");ap.add_argument("right")
+    ap.add_argument("--history-only",action="store_true")
     print(compare(**vars(ap.parse_args())))

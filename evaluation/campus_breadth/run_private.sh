@@ -13,8 +13,8 @@ exec 8>"$assets/campaign.lock"; flock -n 8
 phase() { echo "$1" > "$assets/phase.pending"; mv "$assets/phase.pending" "$assets/phase"; }
 phase waiting-for-original-first-attempt-report
 while [[ ! -s "$study/internal-report/delivery.json" ]]; do sleep 30; done
-phase qualifying-original-schoolwide-and-primer-answers
-bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$frozen" breadth "$tools"
+phase verifying-original-historical-answers
+bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$frozen" history "$tools"
 if [[ -f "$assets/started-candidate" ]]; then
     fixed=$(cat "$assets/started-candidate")
 else
@@ -23,8 +23,17 @@ else
     [[ "$fixed" =~ ^[0-9a-f]{40}$ && -f "$root/releases/$fixed/curriculum/audit_scope.py" ]]
     printf '%s\n' "$fixed" > "$assets/started.pending"; mv "$assets/started.pending" "$assets/started-candidate"
 fi
-phase qualifying-private-candidate
+phase retesting-all-historical-questions-first
 bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$fixed" matched "$tools"
+cd "$tools"
+phase reporting-historical-results
+"$python" -m evaluation.campus_breadth.compare "$assets" "$frozen" "$fixed" --history-only
+"$python" -m evaluation.campus_breadth.delivery pack "$assets" "$frozen" "$fixed" --history-only
+test -s "$assets/historical-finished/delivery.json"
+phase running-separate-unseen-questions
+for build in "$frozen" "$fixed"; do
+    bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$build" breadth "$tools"
+done
 phase comparing-same-student-conditions
 cd "$tools"
 "$python" -m evaluation.campus_breadth.compare "$assets" "$frozen" "$fixed"

@@ -49,6 +49,12 @@ def capture(directory, assets, release, build, url):
         immutable(directory/"intervals.json",{"requests":len(windows),"unmeasured":unmeasured,"overlaps":overlaps})
         if overlaps:raise ValueError("Supplementary student requests overlapped")
         immutable(directory/"capture-seal.json",{"rows":len(cases),"sha256":sha256(arm.log.read_bytes()).hexdigest()})
+
+
+def past_uploads(directory,assets,release,build,url):
+    directory.mkdir(parents=True,exist_ok=True)
+    with httpx.Client(base_url=url,timeout=60,trust_env=False) as client:
+        if client.get("/api/health").raise_for_status().json()["build"]!=build:raise ValueError("Wrong upload endpoint")
         for name,spec in read(assets/"extra-upload-checks.json").items():
             out=directory/(name+".json")
             if out.exists():continue
@@ -192,9 +198,10 @@ def summary(root, delivery, build, arm):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__);cmd=parser.add_subparsers(dest="task",required=True)
-    sub=cmd.add_parser("capture")
-    for name in ("directory","assets","release"):sub.add_argument(name,type=Path)
-    sub.add_argument("build");sub.add_argument("url")
+    for task in ("capture","past_uploads"):
+        sub=cmd.add_parser(task)
+        for name in ("directory","assets","release"):sub.add_argument(name,type=Path)
+        sub.add_argument("build");sub.add_argument("url")
     sub=cmd.add_parser("first_turns");sub.add_argument("directory",type=Path);sub.add_argument("output",type=Path)
     sub=cmd.add_parser("limit_content")
     for n in ("root","release","output"):sub.add_argument(n,type=Path)
@@ -204,4 +211,5 @@ if __name__=="__main__":
         for n in params:sub.add_argument(n,type=Path)
         sub.add_argument("build");sub.add_argument("arm",choices=("previous","frozen","retest"))
     opts=vars(parser.parse_args());job=opts.pop("task")
-    {"capture":capture,"policy_inputs":policy_inputs,"summary":summary,"first_turns":first_turns,"limit_content":limit_content}[job](**opts)
+    {"capture":capture,"past_uploads":past_uploads,"policy_inputs":policy_inputs,"summary":summary,
+     "first_turns":first_turns,"limit_content":limit_content}[job](**opts)

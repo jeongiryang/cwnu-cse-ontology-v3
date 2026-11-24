@@ -7,20 +7,24 @@ driver=$2
 build=$3
 mode=${4:-matched}
 tools_release=${5:-}
-[[ "$mode" == matched || "$mode" == breadth ]]
+[[ "$mode" == matched || "$mode" == history || "$mode" == breadth ]]
 [[ "$build" =~ ^[0-9a-f]{40}$ ]]
 root=$demo/private/university-2026
 study=$root/audit-split-paired
 release=$root/releases/$build
 state=$root/internal-candidates/$build/qualification
 results=$study/retest-internal-report-$build
-if [[ "$mode" == breadth ]]; then state=$root/internal-candidates/$build/qualification-breadth; fi
+if [[ "$mode" == history || "$mode" == breadth ]]; then state=$root/internal-candidates/$build/qualification-supplement; fi
 python=$demo/runtime/web-venv/bin/python
 mkdir -p "$state"
 exec 9>"$state/run.lock"
 flock -n 9
 if [[ "$mode" == matched && -s "$results/delivery.json" && -z "$tools_release" ]]; then exit 0; fi
-if [[ -n "$tools_release" && -e "$study/campus-breadth/runs/$build/complete" ]]; then exit 0; fi
+if [[ -n "$tools_release" ]]; then
+    marker=history-complete
+    if [[ $mode == breadth ]]; then marker=complete; fi
+    if [[ -f "$study/campus-breadth/runs/$build/$marker" ]]; then exit 0; fi
+fi
 phase() { echo "$1" > "$state/phase.next"; mv "$state/phase.next" "$state/phase"; }
 phase waiting-for-first-report
 while [[ ! -s "$study/internal-report/delivery.json" ]]; do sleep 30; done
@@ -112,9 +116,11 @@ if [[ "$mode" == matched ]]; then
     test -s "$results/delivery.json"
 fi
 if [[ -n "$tools_release" ]]; then
-    phase verifying-student-history-and-schoolwide-questions
+    stage=history
+    if [[ $mode == breadth ]]; then stage=breadth; fi
+    phase "verifying-$stage"
     arm=retest
-    if [[ "$mode" == breadth ]]; then arm=frozen; fi
-    PYTHON="$python" bash "$tools_release/evaluation/campus_breadth/qualify.sh" "$root" "$tools_release" "$study/campus-breadth" "$build" "$arm" "$url"
+    if [[ "$build" == a38889cbee4aa19a17962972451c120c8fde25df ]]; then arm=frozen; fi
+    PYTHON="$python" bash "$tools_release/evaluation/campus_breadth/qualify.sh" "$root" "$tools_release" "$study/campus-breadth" "$build" "$arm" "$url" "$stage"
 fi
 phase complete
