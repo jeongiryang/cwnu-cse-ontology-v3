@@ -100,7 +100,9 @@ async def classify(http, row, ref, args):
 
 
 async def main(args):
-    rows=read_jsonl(args.responses); refs=references()
+    rows=read_jsonl(args.responses)
+    refs=({c["key"]:{"references":[c["expected"]],"after":{"current":c["expected"]}}
+           for c in json.loads(args.cases.read_bytes())} if getattr(args,"cases",None) else references())
     previous={r["key"]:r for r in read_jsonl(args.first_reader)} if args.first_reader else {}
     done={r["key"]:r for r in read_jsonl(args.output)} if args.output.exists() else {}
     if len(rows)!=len({r["key"] for r in rows}):raise ValueError("Repeated input condition")
@@ -132,5 +134,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("responses",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--protocol",choices=["vllm","ollama"],required=True);p.add_argument("--url",required=True);p.add_argument("--model",required=True)
+    p.add_argument("--cases",type=Path,help="Frozen independent cases with separately sourced expected answers")
     p.add_argument("--workers",type=int,default=1);p.add_argument("--first-reader",type=Path)
     asyncio.run(main(p.parse_args()))

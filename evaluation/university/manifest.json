@@ -1,0 +1,29 @@
+{
+  "candidate": "017b7150a81be33ef4c15399e4f704816651de4b",
+  "pdf_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+  "cases_sha256": "383e93be0475a891406ade562c30cf78c229854a3855fcb34d44d251b28699d8",
+  "workbooks_manifest_sha256": "f8c52ab4e39a8b42a4fd06890706ce07adc6678cc9fefccf0f4f0182104b19ee",
+  "conditions": 500,
+  "workbooks": 12,
+  "normalized_overlap_with_archived_inputs": 0,
+  "categories": {
+    "교육과정 개요": 4,
+    "교양 교육과정": 1,
+    "자율전공학부": 3,
+    "다전공": 6,
+    "선택 이수 과정": 5,
+    "교직 과정": 1,
+    "졸업": 4,
+    "성적표": 12,
+    "과목명": 59,
+    "코드": 59,
+    "영문명": 59,
+    "학점과구분": 59,
+    "요건": 37,
+    "합산": 59,
+    "편성": 59,
+    "이수구분": 51,
+    "학점": 22
+  },
+  "selection": "24 manually sourced cases across the handbook, 12 synthetic transcript conditions, 464 department-scoped course/credit questions from original PDF tables; 59 departments supplied course scenarios. Expected answers were frozen before model inference."
+}

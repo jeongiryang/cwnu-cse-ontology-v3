@@ -1,0 +1,6041 @@
+[
+  {
+    "key": "1243317ede9972b051dc",
+    "id": "UNI26-001",
+    "question": "편람 표지에서 말하는 2026 교육과정의 대상 캠퍼스는 어디예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "교육과정 개요",
+    "expected": "국립창원대학교 창원캠퍼스 학부 교육과정이다.",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "key": "543bf8926cac0e83d42d",
+    "id": "UNI26-002",
+    "question": "전체 PDF 2쪽의 수정 이력에서 어느 트랙의 어떤 전공필수 숫자를 삭제했죠?",
+    "fixture": null,
+    "primer": "",
+    "category": "교육과정 개요",
+    "expected": "토목환경화공융합공학부 토목공학트랙, 2015~2019 전공필수 45를 삭제했다.",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "key": "721b14cd5e5ae775d45a",
+    "id": "UNI26-003",
+    "question": "대학 인재상 세 가지를 장학금 지원서에 쓰고 싶은데 편람 표현이 어떻게 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "교육과정 개요",
+    "expected": "주체적 창조인, 실용적 전문인, 소통적 감성인.",
+    "pages": [
+      11
+    ]
+  },
+  {
+    "key": "099e28567ca2b7b6bd84",
+    "id": "UNI26-004",
+    "question": "교육과정 편성 절차 그림에서 전공 개편안을 내는 곳과 심의하는 위원회는 각각 어디인가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "교육과정 개요",
+    "expected": "전공 개편안은 학과(전공)가 제출하고 전공교육위원회가 심의한다.",
+    "pages": [
+      14
+    ]
+  },
+  {
+    "key": "4e28dbd84fae0e489d19",
+    "id": "UNI26-005",
+    "question": "전체 편람의 교양 교육목적에서 어떤 인재를 양성한다고 적었나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "교양 교육과정",
+    "expected": "인간과 세계에 대한 보편적 지식과 창의적 사고로 다양화하는 시대에 능동적으로 대처하고 공동체 삶에 기여하는 미래지향적 인재.",
+    "pages": [
+      31
+    ]
+  },
+  {
+    "key": "631b8c52bab71aec9f07",
+    "id": "UNI26-006",
+    "question": "사림아너스학부에 들어가서 2학년 때 컴퓨터공학과로 배정받을 수 있는지 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "자율전공학부",
+    "expected": "컴퓨터공학과는 사림아너스학부 선택 불가 학과에 들어간다.",
+    "pages": [
+      50
+    ]
+  },
+  {
+    "key": "e6ed364d0833cdfd1e04",
+    "id": "UNI26-007",
+    "question": "사림아너스학부에서 특수교육과나 유아교육과 중 하나를 고를 수 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "자율전공학부",
+    "expected": "두 학과 모두 선택 불가이다.",
+    "pages": [
+      50
+    ]
+  },
+  {
+    "key": "6b6adf13af92bcaef01f",
+    "id": "UNI26-008",
+    "question": "사림아너스학부의 예술대학 선택 제한에 적힌 네 학과가 어디예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "자율전공학부",
+    "expected": "음악과, 미술학과, 산업디자인학과, 무용학과.",
+    "pages": [
+      50
+    ]
+  },
+  {
+    "key": "34c34b16ba64eeb9a0f9",
+    "id": "UNI26-009",
+    "question": "복수전공 신청 전에 학기 수만 채우면 되나요? 학점과 추천도 있어야 하는지요.",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "2개 학기 이상 이수하고 1학년 수료학점 이상 취득하며 소속 학과(부)장 추천이 필요하다.",
+    "pages": [
+      476
+    ]
+  },
+  {
+    "key": "f625c40e24d7eb39ef86",
+    "id": "UNI26-010",
+    "question": "편입한 뒤 복수전공 신청하려는데 편람상 가능한가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "편입생은 복수전공 불가.",
+    "pages": [
+      476
+    ]
+  },
+  {
+    "key": "1736773c1ab5f6c70e88",
+    "id": "UNI26-011",
+    "question": "제2전공에서도 졸업논문을 써야 해요? 복수전공 신청을 고민 중입니다.",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "제1전공 졸업논문 평가 합격이 필요하고 제2전공 졸업논문은 면제.",
+    "pages": [
+      476
+    ]
+  },
+  {
+    "key": "7305f7d453ffb2fc8aab",
+    "id": "UNI26-012",
+    "question": "복수전공 신청을 2026년에 했다면 중복 인정된 9학점을 졸업 총학점에도 두 번 넣을 수 있어요?",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "전공 학점 각각 9학점까지 중복 인정할 수 있지만 졸업학점에는 이중 산입하지 않는다.",
+    "pages": [
+      476
+    ]
+  },
+  {
+    "key": "80f300d669ab8440d93c",
+    "id": "UNI26-013",
+    "question": "전체 편람에서 부전공 신청 자격으로 몇 학기 이수를 요구하나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "1학년 과정 2개 학기 이수.",
+    "pages": [
+      477
+    ]
+  },
+  {
+    "key": "de5011de52715908065a",
+    "id": "UNI26-014",
+    "question": "전체 편람의 부전공학과 필수과목 지정 한도와 부전공 이수학점 최소값을 함께 알려줘요.",
+    "fixture": null,
+    "primer": "",
+    "category": "다전공",
+    "expected": "학과별 필수 지정은 9학점 이내, 부전공 전공과목은 21학점 이상.",
+    "pages": [
+      477
+    ]
+  },
+  {
+    "key": "25dbeec620040e898814",
+    "id": "UNI26-015",
+    "question": "평생교육사 2급은 전공이 달라도 학부 재학생이면 들을 수 있나요? 평균 점수 조건도 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "선택 이수 과정",
+    "expected": "전 학과 재학생이 대상이고 평생교육 관련 과목 평균 80점 이상.",
+    "pages": [
+      541
+    ]
+  },
+  {
+    "key": "b633198d4d413876985c",
+    "id": "UNI26-016",
+    "question": "평생교육사 2급에 필요한 필수·선택 과목 수와 총 이수학점은 각각 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "선택 이수 과정",
+    "expected": "필수 5과목, 선택 5과목 이상, 총 30학점 이상.",
+    "pages": [
+      541
+    ]
+  },
+  {
+    "key": "2a8089593e369cbae262",
+    "id": "UNI26-017",
+    "question": "평생교육사 실습 일정을 세우려는데 몇 주에 몇 학점이고 언제 하나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "선택 이수 과정",
+    "expected": "4주, 3학점이며 동·하계방학에 실시한다.",
+    "pages": [
+      541
+    ]
+  },
+  {
+    "key": "916c29ffddb6048d0554",
+    "id": "UNI26-018",
+    "question": "평생교육사 실습기관은 제가 마음대로 고르나요? 편람에 담당 부서가 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "선택 이수 과정",
+    "expected": "학사지원과에서 실습기관을 지정한다.",
+    "pages": [
+      541
+    ]
+  },
+  {
+    "key": "006c4668ab09a95a1b30",
+    "id": "UNI26-019",
+    "question": "사회복지사 2급 과정에서 필수로 분류된 과목은 몇 개인가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "선택 이수 과정",
+    "expected": "필수 10과목.",
+    "pages": [
+      542
+    ]
+  },
+  {
+    "key": "17503a026b76e067e78d",
+    "id": "UNI26-020",
+    "question": "교직 과목을 수강하기만 하면 교직이수예정자가 되는 건가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "교직 과정",
+    "expected": "교직과정 이수신청 후 교직과정 이수예정자로 선발되어야 한다.",
+    "pages": [
+      547
+    ]
+  },
+  {
+    "key": "e62e1afda6d89ced86b4",
+    "id": "UNI26-021",
+    "question": "전체 편람의 졸업 요건에서 학점 외에 통과해야 하는 두 가지가 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "졸업",
+    "expected": "졸업논문과 졸업인증제.",
+    "pages": [
+      565
+    ]
+  },
+  {
+    "key": "7d480f17a1f5420bfe7a",
+    "id": "UNI26-022",
+    "question": "창원캠퍼스 졸업인증제에서 외국인 유학생도 선택인증 두 분야를 채워야 합니까?",
+    "fixture": null,
+    "primer": "",
+    "category": "졸업",
+    "expected": "외국인 유학생은 필수인증인 글로벌의사소통인증만 적용.",
+    "pages": [
+      570
+    ]
+  },
+  {
+    "key": "dd1c59c18eaa43ae8d99",
+    "id": "UNI26-023",
+    "question": "산학협력인증에 현장실습을 쓸 때 2022학년도부터 어떤 실습이어야 하나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "졸업",
+    "expected": "2022학년도부터 표준현장실습 이수에 한해 인정한다.",
+    "pages": [
+      575
+    ]
+  },
+  {
+    "key": "8a1e16b0a875be20def4",
+    "id": "UNI26-024",
+    "question": "학점을 모두 이수한 상태인데 수업연한을 넘겨 졸업논문을 신청하면 최소 몇 학점을 신청해야 하나요? 원본 PDF 565쪽 기준이요.",
+    "fixture": null,
+    "primer": "",
+    "category": "졸업",
+    "expected": "졸업 최종학기 졸업논문을 신청하고 수업연한 초과자는 1학점 이상 수강 신청해야 한다.",
+    "pages": [
+      565
+    ]
+  },
+  {
+    "key": "75fdef8253ecf82c53ab",
+    "id": "UNI26-025",
+    "question": "건축학부 건축공학전공(4년제)로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X01",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      250,
+      251
+    ]
+  },
+  {
+    "key": "a9306bfdcd78b40ef0f5",
+    "id": "UNI26-026",
+    "question": "건축학부 건축학전공(5년제)로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X02",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 163학점.",
+    "pages": [
+      255,
+      256
+    ]
+  },
+  {
+    "key": "76f504d030361f3a7dda",
+    "id": "UNI26-027",
+    "question": "경영학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X03",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      178,
+      179
+    ]
+  },
+  {
+    "key": "d3c31820514333dd84d0",
+    "id": "UNI26-028",
+    "question": "국어국문학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X04",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      79,
+      80
+    ]
+  },
+  {
+    "key": "efeb825724a595b1decf",
+    "id": "UNI26-029",
+    "question": "국제관계학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X05",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      136
+    ]
+  },
+  {
+    "key": "8171083ea6635b661071",
+    "id": "UNI26-030",
+    "question": "국제무역학과(주간)로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X06",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      173,
+      174
+    ]
+  },
+  {
+    "key": "e3ea38f29bb4ac715d07",
+    "id": "UNI26-031",
+    "question": "기술경영공학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X07",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 140140학점.",
+    "pages": [
+      352,
+      353
+    ]
+  },
+  {
+    "key": "c5372b50b77f27d6e7fe",
+    "id": "UNI26-032",
+    "question": "독어독문학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X08",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      87,
+      88
+    ]
+  },
+  {
+    "key": "b50b8668ded6adc95af3",
+    "id": "UNI26-033",
+    "question": "메카융합공학과(야)로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X09",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      288,
+      289
+    ]
+  },
+  {
+    "key": "6eca1621b4764219ebfa",
+    "id": "UNI26-034",
+    "question": "무용학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X10",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      315
+    ]
+  },
+  {
+    "key": "7791eb2ece8be8c94f7a",
+    "id": "UNI26-035",
+    "question": "미디어커뮤니케이션학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X11",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 3학점, 졸업 총학점 기준 130학점.",
+    "pages": [
+      150,
+      153
+    ]
+  },
+  {
+    "key": "0774b1eab92fc54fab89",
+    "id": "UNI26-036",
+    "question": "법학과로 첨부한 제 성적표에서 이번 과목을 반영한 졸업 인정 총학점은 몇 학점이고, 학과의 졸업 기준은 몇 학점인가요?",
+    "fixture": "UNI-X12",
+    "primer": "",
+    "category": "성적표",
+    "expected": "현재 인정 총학점 0학점, 졸업 총학점 기준 135학점.",
+    "pages": [
+      124
+    ]
+  },
+  {
+    "key": "438d3892def1b5d3bb78",
+    "id": "UNI26-037",
+    "question": "국어국문학과 수강계획표에 KLA0048이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "한국현대시읽기",
+    "pages": [
+      81
+    ]
+  },
+  {
+    "key": "0ec28f647dae56d65517",
+    "id": "UNI26-038",
+    "question": "에너지기계공학과 수강계획표에 EHA0020이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "스마트계측공학 (캡스톤디자인)",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "d5b156a6560f0438d740",
+    "id": "UNI26-039",
+    "question": "기초과학부 수리과학전공 수강계획표에 MAA2020이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "복소수함수론2",
+    "pages": [
+      324
+    ]
+  },
+  {
+    "key": "7c4c7083b9f8cc014fe1",
+    "id": "UNI26-040",
+    "question": "기초과학부 반도체물리학전공 수강계획표에 SPA3005이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "현대물리학1",
+    "pages": [
+      328
+    ]
+  },
+  {
+    "key": "4f241600bd7fbd35f004",
+    "id": "UNI26-041",
+    "question": "국제관계학과 수강계획표에 IRA0109이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "국제관계고전리딩",
+    "pages": [
+      137
+    ]
+  },
+  {
+    "key": "c373b3e81e6a2888f70f",
+    "id": "UNI26-042",
+    "question": "특수교육과 수강계획표에 SEA0270이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "기본교육과정국어",
+    "pages": [
+      115
+    ]
+  },
+  {
+    "key": "d8831a2c2848deb34ef7",
+    "id": "UNI26-043",
+    "question": "스마트그린공학부 환경에너지공학전공 수강계획표에 EEA0146이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "심층상담",
+    "pages": [
+      238
+    ]
+  },
+  {
+    "key": "5727329a3a543005f849",
+    "id": "UNI26-044",
+    "question": "기계공학부 기계공학전공 수강계획표에 MNA0008이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "유체역학1",
+    "pages": [
+      461
+    ]
+  },
+  {
+    "key": "14a981266b09f4933064",
+    "id": "UNI26-045",
+    "question": "스마트그린공학부 건설시스템공학전공 수강계획표에 CEA0141이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "토질구조물설계",
+    "pages": [
+      245
+    ]
+  },
+  {
+    "key": "55119c88f1647d9a965c",
+    "id": "UNI26-046",
+    "question": "반도체물리학과 수강계획표에 PSA0091이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "광학",
+    "pages": [
+      447
+    ]
+  },
+  {
+    "key": "97925afb5e0bd65196e7",
+    "id": "UNI26-047",
+    "question": "행정학과(주/야) 수강계획표에 PAA0147이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "시민사회와NGO",
+    "pages": [
+      133
+    ]
+  },
+  {
+    "key": "609a3ee91b2622671c43",
+    "id": "UNI26-048",
+    "question": "영어영문학과 수강계획표에 ENA0008이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "영시의이해",
+    "pages": [
+      84
+    ]
+  },
+  {
+    "key": "ed1f764e85ed5e214c6b",
+    "id": "UNI26-049",
+    "question": "산업시스템공학과 수강계획표에 IEA0154이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "공정제어기초",
+    "pages": [
+      224
+    ]
+  },
+  {
+    "key": "80d63a2de645267c11c2",
+    "id": "UNI26-050",
+    "question": "스마트오션모빌리티공학과 수강계획표에 SBA0154이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "오션모빌리티생산(캡스 톤디자인)",
+    "pages": [
+      232
+    ]
+  },
+  {
+    "key": "0a7c7281bcfbed6c861b",
+    "id": "UNI26-051",
+    "question": "신소재공학부 수강계획표에 MSA0024이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "에너지재료",
+    "pages": [
+      438
+    ]
+  },
+  {
+    "key": "1a9303101ce28dfec330",
+    "id": "UNI26-052",
+    "question": "사학과 수강계획표에 MHA0056이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "경남지역의역사와문화",
+    "pages": [
+      104
+    ]
+  },
+  {
+    "key": "fe3137fed943aeaa6cec",
+    "id": "UNI26-053",
+    "question": "에너지융합공학과(계약학과) 수강계획표에 DHA0073이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "현장역량강화학습6",
+    "pages": [
+      427
+    ]
+  },
+  {
+    "key": "36c6056159735cc6f5c6",
+    "id": "UNI26-054",
+    "question": "AI생명과학과 수강계획표에 BOA2058이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "멀티모달을위한미생물 학및인공지능분석",
+    "pages": [
+      385
+    ]
+  },
+  {
+    "key": "1edbd4c71b60af72978e",
+    "id": "UNI26-055",
+    "question": "미디어커뮤니케이션학과 수강계획표에 MCA0133이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "미디어산업의이해",
+    "pages": [
+      152
+    ]
+  },
+  {
+    "key": "cab285ddbdf11db73253",
+    "id": "UNI26-056",
+    "question": "기술경영공학과 수강계획표에 IMA0019이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "생산및품질관리",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "79a76475bbd37c464377",
+    "id": "UNI26-057",
+    "question": "첨단바이오학부 생명보건학전공 수강계획표에 LHA4018이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "독성학",
+    "pages": [
+      342
+    ]
+  },
+  {
+    "key": "795f0558a675822b9a96",
+    "id": "UNI26-058",
+    "question": "독어독문학과 수강계획표에 GMA0102이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "(지역학특강)유럽기업의문화",
+    "pages": [
+      89
+    ]
+  },
+  {
+    "key": "b1f6679592cf99e77cdd",
+    "id": "UNI26-059",
+    "question": "글로벌비즈니스학부 수강계획표에 GBA1006이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "거시경제학 ※",
+    "pages": [
+      169
+    ]
+  },
+  {
+    "key": "ecdedc720a0c7ffeb2cf",
+    "id": "UNI26-060",
+    "question": "인공지능공학과 수강계획표에 AIA1004이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "머신러닝이해",
+    "pages": [
+      372
+    ]
+  },
+  {
+    "key": "3c977f81ba7aad4fcbf7",
+    "id": "UNI26-061",
+    "question": "중국학과 수강계획표에 CNA0147이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "중국어프로젝트 (어드벤처디자인)",
+    "pages": [
+      142
+    ]
+  },
+  {
+    "key": "3fd26c74aef9205a3618",
+    "id": "UNI26-062",
+    "question": "회계학과 수강계획표에 ACA0108이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "중급재무회계3",
+    "pages": [
+      185
+    ]
+  },
+  {
+    "key": "9fb9fa94aec26c251f11",
+    "id": "UNI26-063",
+    "question": "사회학과 수강계획표에 SOA0058이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "캡스톤디자인",
+    "pages": [
+      147
+    ]
+  },
+  {
+    "key": "c558ff680b17363e4aa0",
+    "id": "UNI26-064",
+    "question": "경영학과 수강계획표에 BAA0062이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "소비자행동론",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "775fb80fe5f745dd2596",
+    "id": "UNI26-065",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 수강계획표에 NCA1008이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "현장실습1",
+    "pages": [
+      349
+    ]
+  },
+  {
+    "key": "f5573f039426de224fd7",
+    "id": "UNI26-066",
+    "question": "간호학과 수강계획표에 NSA0127이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "여성건강간호학실습 (캡스톤디자인)",
+    "pages": [
+      217
+    ]
+  },
+  {
+    "key": "9532587a7aef06aac252",
+    "id": "UNI26-067",
+    "question": "메카융합공학과(야) 수강계획표에 MVA0058이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "정역학",
+    "pages": [
+      289
+    ]
+  },
+  {
+    "key": "2e271bd65601507cd8ad",
+    "id": "UNI26-068",
+    "question": "스마트헬스케어학과 수강계획표에 AHA0133이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "스포츠손상과테이핑",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "9517e0f364c3f296505b",
+    "id": "UNI26-069",
+    "question": "빅데이터창업비즈니스학과 수강계획표에 BSA3028이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "실버건강지도사창업실무",
+    "pages": [
+      423
+    ]
+  },
+  {
+    "key": "17c4bba4bd9c8cc2ad6e",
+    "id": "UNI26-070",
+    "question": "무용학과 수강계획표에 DAA0092이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "문화예술창업과운영 (캡스톤디자인)",
+    "pages": [
+      317
+    ]
+  },
+  {
+    "key": "8e2547539bc85851e46a",
+    "id": "UNI26-071",
+    "question": "신산업융합경영학과(야) 수강계획표에 NBA0013이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "서비스경영론",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "1e10ddc2943d0dcb16a7",
+    "id": "UNI26-072",
+    "question": "유아교육과 수강계획표에 EDA0080이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "영유아발달",
+    "pages": [
+      120
+    ]
+  },
+  {
+    "key": "c2e02e2a0025ec3f531e",
+    "id": "UNI26-073",
+    "question": "음악과 수강계획표에 MUA0556이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "전공실기4(성악)",
+    "pages": [
+      295
+    ]
+  },
+  {
+    "key": "29a418322616c94f3fcd",
+    "id": "UNI26-074",
+    "question": "모빌리티기계공학과 수강계획표에 EOA0020이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "유체역학2",
+    "pages": [
+      410
+    ]
+  },
+  {
+    "key": "cf1d686d8582e08e64d1",
+    "id": "UNI26-075",
+    "question": "생명보건학부 수강계획표에 BHA0510이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "졸업논문",
+    "pages": [
+      456
+    ]
+  },
+  {
+    "key": "661b3d9e4cb0723d9435",
+    "id": "UNI26-076",
+    "question": "세무학과 수강계획표에 TXA0066이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "세법과기본법률체계",
+    "pages": [
+      189
+    ]
+  },
+  {
+    "key": "780384caa5aed149ff95",
+    "id": "UNI26-077",
+    "question": "기초과학부 에너지화학전공 수강계획표에 CMA4010이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "유기/무기실험",
+    "pages": [
+      333
+    ]
+  },
+  {
+    "key": "136da823e89d3ba1148e",
+    "id": "UNI26-078",
+    "question": "국제무역학과(주간) 수강계획표에 ITA0177이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "현장실습1",
+    "pages": [
+      176
+    ]
+  },
+  {
+    "key": "d154c17fc240a23da310",
+    "id": "UNI26-079",
+    "question": "AI전기공학과 수강계획표에 ESA1132이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "풍력발전공학",
+    "pages": [
+      367
+    ]
+  },
+  {
+    "key": "1306c5ecb466d236e993",
+    "id": "UNI26-080",
+    "question": "의류학과 수강계획표에 CTA0210이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "표준현장실습3",
+    "pages": [
+      201
+    ]
+  },
+  {
+    "key": "2b74042d224dce2938d8",
+    "id": "UNI26-081",
+    "question": "수학과 수강계획표에 AMA0074이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "빅데이터해석론",
+    "pages": [
+      443
+    ]
+  },
+  {
+    "key": "36862338e9313b982610",
+    "id": "UNI26-082",
+    "question": "체육학과 수강계획표에 PEA0219이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "운동과대체요법",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "382cddcef347e3c9b8c4",
+    "id": "UNI26-083",
+    "question": "식품영양학과 수강계획표에 FNA0097이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "캡스톤디자인Ⅱ",
+    "pages": [
+      207
+    ]
+  },
+  {
+    "key": "3f59d042495a8705006a",
+    "id": "UNI26-084",
+    "question": "정보통신공학과 수강계획표에 ICA0092이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "정보통신공학개론",
+    "pages": [
+      268
+    ]
+  },
+  {
+    "key": "66ff400ac21a63f6f883",
+    "id": "UNI26-085",
+    "question": "첨단바이오학부 미생물생명공학전공 수강계획표에 MRA3022이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "캡스톤디자인Ⅱ",
+    "pages": [
+      338
+    ]
+  },
+  {
+    "key": "e2954f78aea7037ed7d2",
+    "id": "UNI26-086",
+    "question": "철학과 수강계획표에 PHA0003이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "논리학",
+    "pages": [
+      108
+    ]
+  },
+  {
+    "key": "babba0dc7066f99835da",
+    "id": "UNI26-087",
+    "question": "건축학부 건축공학전공(4년제) 수강계획표에 AEA0187이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "건축공학응용설계",
+    "pages": [
+      252
+    ]
+  },
+  {
+    "key": "d9c3fc70dd747cbe6e5c",
+    "id": "UNI26-088",
+    "question": "통계학과 수강계획표에 STA0013이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "통계조사방법론",
+    "pages": [
+      195
+    ]
+  },
+  {
+    "key": "7c75326d30293aea6c65",
+    "id": "UNI26-089",
+    "question": "자산경영빅데이터학과 수강계획표에 BMA1032이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "생애주기설계",
+    "pages": [
+      416
+    ]
+  },
+  {
+    "key": "2f4de3801c97362f9927",
+    "id": "UNI26-090",
+    "question": "사회복지학과 수강계획표에 CFA0132이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "가족상담및가족치료",
+    "pages": [
+      159
+    ]
+  },
+  {
+    "key": "49bf9535a95d16be010e",
+    "id": "UNI26-091",
+    "question": "산업디자인학과 수강계획표에 DEA0282이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "패키지디자인1",
+    "pages": [
+      312
+    ]
+  },
+  {
+    "key": "4c8b032e7de016b8309c",
+    "id": "UNI26-092",
+    "question": "일어일문학과 수강계획표에 JPA0068이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "일문학연구2",
+    "pages": [
+      99
+    ]
+  },
+  {
+    "key": "74dbf0d689023e181e1e",
+    "id": "UNI26-093",
+    "question": "우주항공공학부 수강계획표에 APA1019이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "압축성유체역학",
+    "pages": [
+      398
+    ]
+  },
+  {
+    "key": "4e33ecc060070d374498",
+    "id": "UNI26-094",
+    "question": "건축학부 건축학전공(5년제) 수강계획표에 ARA0138이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "근현대건축",
+    "pages": [
+      257
+    ]
+  },
+  {
+    "key": "ef144e5c971a310789a3",
+    "id": "UNI26-095",
+    "question": "법학과 수강계획표에 LAA0027이라고만 적혀 있어요. 정식 과목명이 뭐예요?",
+    "fixture": null,
+    "primer": "",
+    "category": "과목명",
+    "expected": "형사정책(캡스톤디자인)",
+    "pages": [
+      125
+    ]
+  },
+  {
+    "key": "cc3c4aabe075734532ca",
+    "id": "UNI26-096",
+    "question": "국어국문학과의 『국문학개론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "KLA0002",
+    "pages": [
+      80
+    ]
+  },
+  {
+    "key": "9041ab04018df02f5aa1",
+    "id": "UNI26-097",
+    "question": "에너지기계공학과의 『HVAC공학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "EHA0041",
+    "pages": [
+      405
+    ]
+  },
+  {
+    "key": "b52df1996a36811b84e4",
+    "id": "UNI26-098",
+    "question": "기초과학부 수리과학전공의 『금융보험수학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MAA2030",
+    "pages": [
+      324
+    ]
+  },
+  {
+    "key": "5ed4e03c9a1c62b689c9",
+    "id": "UNI26-099",
+    "question": "기초과학부 반도체물리학전공의 『반도체물리학개론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "SPA3008",
+    "pages": [
+      328
+    ]
+  },
+  {
+    "key": "bc00c6191a4590c672ec",
+    "id": "UNI26-100",
+    "question": "국제관계학과의 『정보통신과사이버안보』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "IRA0110",
+    "pages": [
+      137
+    ]
+  },
+  {
+    "key": "52447e566a010fdcb17d",
+    "id": "UNI26-101",
+    "question": "특수교육과의 『초등미술교육』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "SEA0261",
+    "pages": [
+      114
+    ]
+  },
+  {
+    "key": "435c89581ecf57a58b84",
+    "id": "UNI26-102",
+    "question": "스마트그린공학부 환경에너지공학전공의 『환경오염분석실험 (캡스톤디자인)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "EEA0169",
+    "pages": [
+      237
+    ]
+  },
+  {
+    "key": "c453170d0c485020aa8b",
+    "id": "UNI26-103",
+    "question": "기계공학부 기계공학전공의 『현장실습4』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MNA0070",
+    "pages": [
+      463
+    ]
+  },
+  {
+    "key": "cbb24408c448a1adcf4b",
+    "id": "UNI26-104",
+    "question": "스마트그린공학부 건설시스템공학전공의 『정역학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "CEA0171",
+    "pages": [
+      243
+    ]
+  },
+  {
+    "key": "62656bcc66111a93f8ad",
+    "id": "UNI26-105",
+    "question": "반도체물리학과의 『일반물리2』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "PSA0063",
+    "pages": [
+      445
+    ]
+  },
+  {
+    "key": "07197b2aa6e41985bfd6",
+    "id": "UNI26-106",
+    "question": "행정학과(주/야)의 『행정개혁론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "PAA0123",
+    "pages": [
+      133
+    ]
+  },
+  {
+    "key": "4758716cb96509ca5da3",
+    "id": "UNI26-107",
+    "question": "영어영문학과의 『고급영어회화』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ENA0105",
+    "pages": [
+      85
+    ]
+  },
+  {
+    "key": "3000d717d50dbfa68bfd",
+    "id": "UNI26-108",
+    "question": "산업시스템공학과의 『머신러닝 (캡스톤디자인)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "IEA0180",
+    "pages": [
+      224
+    ]
+  },
+  {
+    "key": "48b9fbf19a0a990ba662",
+    "id": "UNI26-109",
+    "question": "스마트오션모빌리티공학과의 『열역학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "SBA0081",
+    "pages": [
+      231
+    ]
+  },
+  {
+    "key": "ff740fececbd7eacc235",
+    "id": "UNI26-110",
+    "question": "신소재공학부의 『반도체공정』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MSA0016",
+    "pages": [
+      437
+    ]
+  },
+  {
+    "key": "dfe30a90d8d8fdd870c0",
+    "id": "UNI26-111",
+    "question": "사학과의 『한국중세사』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MHA0010",
+    "pages": [
+      103
+    ]
+  },
+  {
+    "key": "22e805427a68b8e21ac8",
+    "id": "UNI26-112",
+    "question": "에너지융합공학과(계약학과)의 『현대사회와회계』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "DHA0056",
+    "pages": [
+      426
+    ]
+  },
+  {
+    "key": "c1108af3a1cc5a039ee5",
+    "id": "UNI26-113",
+    "question": "AI생명과학과의 『인공지능의약생명과학 및실험』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "BOA2047",
+    "pages": [
+      386
+    ]
+  },
+  {
+    "key": "6f952af44bd91549dc5d",
+    "id": "UNI26-114",
+    "question": "미디어커뮤니케이션학과의 『디지털콘텐츠제작3』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MCA0135",
+    "pages": [
+      152
+    ]
+  },
+  {
+    "key": "34cffd2c5ea33e13e6cb",
+    "id": "UNI26-115",
+    "question": "기술경영공학과의 『기술진화와경제』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "IMA0018",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "2dd218e8b95851d42d5c",
+    "id": "UNI26-116",
+    "question": "첨단바이오학부 생명보건학전공의 『학생연구프로젝트2 (URP2)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ABA1004",
+    "pages": [
+      342
+    ]
+  },
+  {
+    "key": "36b3477daa51e34e8503",
+    "id": "UNI26-117",
+    "question": "독어독문학과의 『(지역학특강) 독일과유럽의도시와생활』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "GMA0107",
+    "pages": [
+      89
+    ]
+  },
+  {
+    "key": "6058447c652194949a31",
+    "id": "UNI26-118",
+    "question": "글로벌비즈니스학부의 『국제경제학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "GBA1012",
+    "pages": [
+      169
+    ]
+  },
+  {
+    "key": "8706b12a92ebb14c668e",
+    "id": "UNI26-119",
+    "question": "인공지능공학과의 『컴퓨터개론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "AIA1006",
+    "pages": [
+      372
+    ]
+  },
+  {
+    "key": "b299436c60de49664aed",
+    "id": "UNI26-120",
+    "question": "중국학과의 『중국역사기행』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "CNA0149",
+    "pages": [
+      142
+    ]
+  },
+  {
+    "key": "941fdc7c3c2769b8a5f9",
+    "id": "UNI26-121",
+    "question": "회계학과의 『표준현장실습3』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ACA0106",
+    "pages": [
+      186
+    ]
+  },
+  {
+    "key": "5fb816f61d3e6f61126e",
+    "id": "UNI26-122",
+    "question": "사회학과의 『사회학실무실습 (캡스톤디자인)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "SOA0098",
+    "pages": [
+      148
+    ]
+  },
+  {
+    "key": "b9343f21ca30a0db321a",
+    "id": "UNI26-123",
+    "question": "경영학과의 『조직행동론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "BAA0006",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "7d10369a3181db9a2cdb",
+    "id": "UNI26-124",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공의 『공간환경디자인』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "NCA2009",
+    "pages": [
+      348
+    ]
+  },
+  {
+    "key": "2d8d467abbff9a749e74",
+    "id": "UNI26-125",
+    "question": "간호학과의 『기본간호학실습2』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "NSA0015",
+    "pages": [
+      217
+    ]
+  },
+  {
+    "key": "b66e34114cfb5704d4a3",
+    "id": "UNI26-126",
+    "question": "메카융합공학과(야)의 『공학미적분학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MVA0083",
+    "pages": [
+      289
+    ]
+  },
+  {
+    "key": "f22639e7ca6b33d1e067",
+    "id": "UNI26-127",
+    "question": "스마트헬스케어학과의 『체력측정평가』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "AHA0122",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "9f0c6d1c5a4850945d7d",
+    "id": "UNI26-128",
+    "question": "빅데이터창업비즈니스학과의 『로컬산업과6차산업창업』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "BSA3021",
+    "pages": [
+      423
+    ]
+  },
+  {
+    "key": "596dfcdd95ff73f5bc34",
+    "id": "UNI26-129",
+    "question": "무용학과의 『발레4』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "DAA0011",
+    "pages": [
+      316
+    ]
+  },
+  {
+    "key": "adcf2bc31bacfb3874a4",
+    "id": "UNI26-130",
+    "question": "신산업융합경영학과(야)의 『사회적기업경영론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "NBA0028",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "bcec78aba563c6eafd08",
+    "id": "UNI26-131",
+    "question": "유아교육과의 『유아교육기관운영관리』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "EDA0023",
+    "pages": [
+      119
+    ]
+  },
+  {
+    "key": "320ef78772f557cb105e",
+    "id": "UNI26-132",
+    "question": "음악과의 『전공실기7(피아노)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MUA0603",
+    "pages": [
+      297
+    ]
+  },
+  {
+    "key": "48fa2d86e9a086572ef6",
+    "id": "UNI26-133",
+    "question": "모빌리티기계공학과의 『표준현장실습3』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "EOA0036",
+    "pages": [
+      411
+    ]
+  },
+  {
+    "key": "14a27e9fad42a1e9c1d7",
+    "id": "UNI26-134",
+    "question": "생명보건학부의 『생화학2』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "BHA7004",
+    "pages": [
+      455
+    ]
+  },
+  {
+    "key": "205229e1ae59b4e72cbb",
+    "id": "UNI26-135",
+    "question": "세무학과의 『조세법총론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "TXA0067",
+    "pages": [
+      189
+    ]
+  },
+  {
+    "key": "f0ddeb4cebc2201df8e6",
+    "id": "UNI26-136",
+    "question": "기초과학부 에너지화학전공의 『생유기화학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "CMA4020",
+    "pages": [
+      333
+    ]
+  },
+  {
+    "key": "389ff7e6bdaab9a50fe3",
+    "id": "UNI26-137",
+    "question": "국제무역학과(주간)의 『무역학원론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ITA0183",
+    "pages": [
+      174
+    ]
+  },
+  {
+    "key": "6e9a09436c67404ab7d8",
+    "id": "UNI26-138",
+    "question": "AI전기공학과의 『전산응용기계제도』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ESA1150",
+    "pages": [
+      365
+    ]
+  },
+  {
+    "key": "9ea2f3b766041b13ac4b",
+    "id": "UNI26-139",
+    "question": "의류학과의 『비주얼머천다이징 (어드벤처디자인)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "CTA0150",
+    "pages": [
+      200
+    ]
+  },
+  {
+    "key": "54e121ae1233ce1b210d",
+    "id": "UNI26-140",
+    "question": "수학과의 『미분방정식1』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "AMA0007",
+    "pages": [
+      442
+    ]
+  },
+  {
+    "key": "a31515250d9fb772e814",
+    "id": "UNI26-141",
+    "question": "체육학과의 『등산』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "PEA0213",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "28db85a2344200452ca4",
+    "id": "UNI26-142",
+    "question": "식품영양학과의 『영양사현장실습』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "FNA0085",
+    "pages": [
+      207
+    ]
+  },
+  {
+    "key": "510b13fbd8d2a4a705ef",
+    "id": "UNI26-143",
+    "question": "정보통신공학과의 『딥러닝(캡스톤디자인)』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ICA0167",
+    "pages": [
+      268
+    ]
+  },
+  {
+    "key": "d25538bcc29e4ac54c83",
+    "id": "UNI26-144",
+    "question": "첨단바이오학부 미생물생명공학전공의 『의생명공학』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "MRA3001",
+    "pages": [
+      337
+    ]
+  },
+  {
+    "key": "78ce8bedcbe3d06588d1",
+    "id": "UNI26-145",
+    "question": "철학과의 『동양고전과의대화』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "PHA0014",
+    "pages": [
+      109
+    ]
+  },
+  {
+    "key": "ff27776dd752f222bcd1",
+    "id": "UNI26-146",
+    "question": "건축학부 건축공학전공(4년제)의 『건설사업관리1』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "AEA0176",
+    "pages": [
+      252
+    ]
+  },
+  {
+    "key": "ea948008154d85d25a63",
+    "id": "UNI26-147",
+    "question": "통계학과의 『통계사례연구』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "STA0075",
+    "pages": [
+      196
+    ]
+  },
+  {
+    "key": "dc2c75c9bdace3701a73",
+    "id": "UNI26-148",
+    "question": "자산경영빅데이터학과의 『자산경영insight세미나』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "BMA3023",
+    "pages": [
+      417
+    ]
+  },
+  {
+    "key": "e704c58138fecf709a7d",
+    "id": "UNI26-149",
+    "question": "사회복지학과의 『인간발달』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "CFA0130",
+    "pages": [
+      158
+    ]
+  },
+  {
+    "key": "627f6f561ea0a67dd62a",
+    "id": "UNI26-150",
+    "question": "산업디자인학과의 『디지털일러스트레이션』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "DEA0210",
+    "pages": [
+      309
+    ]
+  },
+  {
+    "key": "b8a800fe43adefca7a14",
+    "id": "UNI26-151",
+    "question": "일어일문학과의 『일문법연구1』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "JPA0066",
+    "pages": [
+      99
+    ]
+  },
+  {
+    "key": "eeb502aa48afc646d66a",
+    "id": "UNI26-152",
+    "question": "우주항공공학부의 『졸업논문』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "APA1010",
+    "pages": [
+      399
+    ]
+  },
+  {
+    "key": "ae0d4828b967654499d4",
+    "id": "UNI26-153",
+    "question": "건축학부 건축학전공(5년제)의 『건축디지털표현1』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "ARA0136",
+    "pages": [
+      256
+    ]
+  },
+  {
+    "key": "8e5a7cec3659d64b34c9",
+    "id": "UNI26-154",
+    "question": "법학과의 『채권법총론』 신청하려고 합니다. 학수번호를 찾아주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "코드",
+    "expected": "LAA0008",
+    "pages": [
+      125
+    ]
+  },
+  {
+    "key": "8eebafeeab5ee29797e2",
+    "id": "UNI26-155",
+    "question": "교환학생 서류에 국어국문학과 KLA0039을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Theory of Korean Drama",
+    "pages": [
+      81
+    ]
+  },
+  {
+    "key": "ce3857e71b9aa70ddfcd",
+    "id": "UNI26-156",
+    "question": "교환학생 서류에 에너지기계공학과 EHA0016을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Mechanical Elements Design1",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "52f18377cc6de572d875",
+    "id": "UNI26-157",
+    "question": "교환학생 서류에 기초과학부 수리과학전공 MAA2024을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Topics in Applied Mathematics",
+    "pages": [
+      324
+    ]
+  },
+  {
+    "key": "42377162d95ecac39dc5",
+    "id": "UNI26-158",
+    "question": "교환학생 서류에 기초과학부 반도체물리학전공 SPA3023을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Quantum Mechanics 2",
+    "pages": [
+      328
+    ]
+  },
+  {
+    "key": "a2023f263b3aa79fe328",
+    "id": "UNI26-159",
+    "question": "교환학생 서류에 국제관계학과 IRA0085을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Capston Design",
+    "pages": [
+      138
+    ]
+  },
+  {
+    "key": "7e8127cc1924301d8b7b",
+    "id": "UNI26-160",
+    "question": "교환학생 서류에 특수교육과 SEA0265을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Teaching mathematics in elementary education",
+    "pages": [
+      115
+    ]
+  },
+  {
+    "key": "5192b3265c9ae1842d3c",
+    "id": "UNI26-161",
+    "question": "교환학생 서류에 스마트그린공학부 환경에너지공학전공 EEA0175을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "ESG and Environmental Engineering",
+    "pages": [
+      237
+    ]
+  },
+  {
+    "key": "d7cdbf4d58c4e4ac1396",
+    "id": "UNI26-162",
+    "question": "교환학생 서류에 기계공학부 기계공학전공 MNA0067을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Industrial Internship 3",
+    "pages": [
+      462
+    ]
+  },
+  {
+    "key": "a646c7d8fd896d029d92",
+    "id": "UNI26-163",
+    "question": "교환학생 서류에 스마트그린공학부 건설시스템공학전공 CEA0153을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Earthquake Engineering",
+    "pages": [
+      245
+    ]
+  },
+  {
+    "key": "71f8a9c9f90841c73cdd",
+    "id": "UNI26-164",
+    "question": "교환학생 서류에 반도체물리학과 PSA0011을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Mathematical Physics2",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "c2b820e2ad55563454a5",
+    "id": "UNI26-165",
+    "question": "교환학생 서류에 행정학과(주/야) PAA0115을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Practice in Public Administration 2",
+    "pages": [
+      131
+    ]
+  },
+  {
+    "key": "e296670dc78b23be1161",
+    "id": "UNI26-166",
+    "question": "교환학생 서류에 영어영문학과 ENA0143을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "English Language Practice",
+    "pages": [
+      85
+    ]
+  },
+  {
+    "key": "5ee3cfdfa3a8690e2bf2",
+    "id": "UNI26-167",
+    "question": "교환학생 서류에 산업시스템공학과 IEA0136을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Thesis",
+    "pages": [
+      225
+    ]
+  },
+  {
+    "key": "994123979f7501a7ed7c",
+    "id": "UNI26-168",
+    "question": "교환학생 서류에 스마트오션모빌리티공학과 SBA0084을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Understanding Force and Motion",
+    "pages": [
+      230
+    ]
+  },
+  {
+    "key": "abcb04f46afbf7e44e88",
+    "id": "UNI26-169",
+    "question": "교환학생 서류에 신소재공학부 MSA0023을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Semiconductor Materials",
+    "pages": [
+      437
+    ]
+  },
+  {
+    "key": "d9644eea494f080db9e8",
+    "id": "UNI26-170",
+    "question": "교환학생 서류에 사학과 MHA0072을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Archeology",
+    "pages": [
+      104
+    ]
+  },
+  {
+    "key": "345da764d6d7b5da1ddd",
+    "id": "UNI26-171",
+    "question": "교환학생 서류에 에너지융합공학과(계약학과) DHA0065을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "On-The-Job Training 3",
+    "pages": [
+      426
+    ]
+  },
+  {
+    "key": "29ce4e93880c29dae645",
+    "id": "UNI26-172",
+    "question": "교환학생 서류에 AI생명과학과 BOA2030을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Systems Cell Biology and AI",
+    "pages": [
+      385
+    ]
+  },
+  {
+    "key": "02f53171e3dffb48a0fb",
+    "id": "UNI26-173",
+    "question": "교환학생 서류에 미디어커뮤니케이션학과 MCA0122을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Digital Video On-Demand Service & Global Society",
+    "pages": [
+      152
+    ]
+  },
+  {
+    "key": "223150b8c3b1274f9712",
+    "id": "UNI26-174",
+    "question": "교환학생 서류에 기술경영공학과 IMA0030을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Undergraduate Research Participation II",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "162633287377070c35ca",
+    "id": "UNI26-175",
+    "question": "교환학생 서류에 첨단바이오학부 생명보건학전공 LHA4029을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Bio Informatics",
+    "pages": [
+      343
+    ]
+  },
+  {
+    "key": "c7adc44bd5b874760110",
+    "id": "UNI26-176",
+    "question": "교환학생 서류에 독어독문학과 GMA0129을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Greek Mythology and the Foundations of European Thought",
+    "pages": [
+      90
+    ]
+  },
+  {
+    "key": "f6c82fce5becaca893a4",
+    "id": "UNI26-177",
+    "question": "교환학생 서류에 글로벌비즈니스학부 GBA2005을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Financial Institutions Management",
+    "pages": [
+      171
+    ]
+  },
+  {
+    "key": "eb34b17a615f0ff2fe57",
+    "id": "UNI26-178",
+    "question": "교환학생 서류에 인공지능공학과 AIA1030을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Industrial Internship 1",
+    "pages": [
+      374
+    ]
+  },
+  {
+    "key": "81c983f8d0c36c47cb43",
+    "id": "UNI26-179",
+    "question": "교환학생 서류에 중국학과 CNA0145을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Chiese1(Adventure Design)",
+    "pages": [
+      142
+    ]
+  },
+  {
+    "key": "8e3baa256451795659be",
+    "id": "UNI26-180",
+    "question": "교환학생 서류에 회계학과 ACA0004을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Intermediate Financial Accounting1",
+    "pages": [
+      184
+    ]
+  },
+  {
+    "key": "5c0b6d9d1071fbff90d0",
+    "id": "UNI26-181",
+    "question": "교환학생 서류에 사회학과 SOA0077을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Practice of Big Data Analysis",
+    "pages": [
+      147
+    ]
+  },
+  {
+    "key": "4f4b516692f7f5abf3a5",
+    "id": "UNI26-182",
+    "question": "교환학생 서류에 경영학과 BAA0063을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Marketing Strategy",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "ae2b36d333df1600d1a0",
+    "id": "UNI26-183",
+    "question": "교환학생 서류에 메타융합콘텐츠학부 메타융합콘텐츠전공 NCA1002을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Introduction to Meta Convergence Contents",
+    "pages": [
+      348
+    ]
+  },
+  {
+    "key": "c018e00fb37eec1ab606",
+    "id": "UNI26-184",
+    "question": "교환학생 서류에 간호학과 NSA0008을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Clinical Pharmacology",
+    "pages": [
+      216
+    ]
+  },
+  {
+    "key": "a78cc18d11d491cc9648",
+    "id": "UNI26-185",
+    "question": "교환학생 서류에 메카융합공학과(야) MVA0085을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Engineering English",
+    "pages": [
+      289
+    ]
+  },
+  {
+    "key": "e411ec99c49d53990df4",
+    "id": "UNI26-186",
+    "question": "교환학생 서류에 스마트헬스케어학과 AHA0134을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Anatomical Kinesiology",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "40d41353a267f64b7382",
+    "id": "UNI26-187",
+    "question": "교환학생 서류에 빅데이터창업비즈니스학과 BSA3020을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Maket Area Ananlysis & Real Estate Investment Technique",
+    "pages": [
+      423
+    ]
+  },
+  {
+    "key": "96b4139b35ab1aec41fb",
+    "id": "UNI26-188",
+    "question": "교환학생 서류에 무용학과 DAA0076을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Development of Dance Classes",
+    "pages": [
+      318
+    ]
+  },
+  {
+    "key": "b84ba2d20869904902bc",
+    "id": "UNI26-189",
+    "question": "교환학생 서류에 신산업융합경영학과(야) NBA0085을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Management and Decision Making",
+    "pages": [
+      470
+    ]
+  },
+  {
+    "key": "9051544405c57109a53c",
+    "id": "UNI26-190",
+    "question": "교환학생 서류에 유아교육과 EDA0114을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Development and assessment of Infant and Early Childhood Education Program(Capstone design)",
+    "pages": [
+      120
+    ]
+  },
+  {
+    "key": "557094a74af3d87f27bb",
+    "id": "UNI26-191",
+    "question": "교환학생 서류에 음악과 MUA0217을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Conducting2",
+    "pages": [
+      297
+    ]
+  },
+  {
+    "key": "f50a89e2dc89eaa9a194",
+    "id": "UNI26-192",
+    "question": "교환학생 서류에 모빌리티기계공학과 EOA0014을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Numerical Analysis",
+    "pages": [
+      410
+    ]
+  },
+  {
+    "key": "86fe02631160ac2a6df2",
+    "id": "UNI26-193",
+    "question": "교환학생 서류에 생명보건학부 BHA0511을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Capstone Design",
+    "pages": [
+      456
+    ]
+  },
+  {
+    "key": "f2a462b8a8e84942886e",
+    "id": "UNI26-194",
+    "question": "교환학생 서류에 세무학과 TXA0003을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Principles of Economics",
+    "pages": [
+      189
+    ]
+  },
+  {
+    "key": "502e8bb449d2a7f32dfc",
+    "id": "UNI26-195",
+    "question": "교환학생 서류에 기초과학부 에너지화학전공 CMA4022을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Bioanalytical Instrumentation",
+    "pages": [
+      333
+    ]
+  },
+  {
+    "key": "7ddab6d5424302cdf37f",
+    "id": "UNI26-196",
+    "question": "교환학생 서류에 국제무역학과(주간) ITA0165을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Marine Cargo Insurance",
+    "pages": [
+      175
+    ]
+  },
+  {
+    "key": "20b5291108163f1c716f",
+    "id": "UNI26-197",
+    "question": "교환학생 서류에 AI전기공학과 ESA1140을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Field Practice 3",
+    "pages": [
+      367
+    ]
+  },
+  {
+    "key": "7133cc91d13eb14c7bd0",
+    "id": "UNI26-198",
+    "question": "교환학생 서류에 의류학과 CTA0005을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Thesis",
+    "pages": [
+      201
+    ]
+  },
+  {
+    "key": "0de54fb4467f0977f883",
+    "id": "UNI26-199",
+    "question": "교환학생 서류에 수학과 AMA0002을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Analysis1",
+    "pages": [
+      442
+    ]
+  },
+  {
+    "key": "23385840265e9a1f3517",
+    "id": "UNI26-200",
+    "question": "교환학생 서류에 체육학과 PEA0210을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Sports Biomechanics",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "ae250f2c8dfdf0a5bc5a",
+    "id": "UNI26-201",
+    "question": "교환학생 서류에 식품영양학과 FNA0107을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Food Microbiology (Adventure Design)",
+    "pages": [
+      206
+    ]
+  },
+  {
+    "key": "a3a7c386ee70900a4ca1",
+    "id": "UNI26-202",
+    "question": "교환학생 서류에 정보통신공학과 ICA0175을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "JAVA Programming",
+    "pages": [
+      268
+    ]
+  },
+  {
+    "key": "3a65839b5d1de1ab6d07",
+    "id": "UNI26-203",
+    "question": "교환학생 서류에 첨단바이오학부 미생물생명공학전공 MRA3012을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Microbial Genetics",
+    "pages": [
+      337
+    ]
+  },
+  {
+    "key": "1905cdbe1471eafee8ca",
+    "id": "UNI26-204",
+    "question": "교환학생 서류에 철학과 PHA0077을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Reasonable Problem Solution and Logic",
+    "pages": [
+      109
+    ]
+  },
+  {
+    "key": "b36215ea96ab70ddb875",
+    "id": "UNI26-205",
+    "question": "교환학생 서류에 건축학부 건축공학전공(4년제) AEA0160을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Structural Analysis",
+    "pages": [
+      252
+    ]
+  },
+  {
+    "key": "6e5e9cdfb31d7fbcb247",
+    "id": "UNI26-206",
+    "question": "교환학생 서류에 통계학과 STA0063을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Regression Analysis 1",
+    "pages": [
+      195
+    ]
+  },
+  {
+    "key": "6ef0d9759e1b6edd73ac",
+    "id": "UNI26-207",
+    "question": "교환학생 서류에 자산경영빅데이터학과 BMA2038을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Retired Asset Design",
+    "pages": [
+      418
+    ]
+  },
+  {
+    "key": "a40bcf68c82c448db7c6",
+    "id": "UNI26-208",
+    "question": "교환학생 서류에 사회복지학과 CFA0120을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Social Work in Mental Health",
+    "pages": [
+      159
+    ]
+  },
+  {
+    "key": "a42ebc27367fd226b718",
+    "id": "UNI26-209",
+    "question": "교환학생 서류에 산업디자인학과 DEA0265을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Metalsmithing 2",
+    "pages": [
+      311
+    ]
+  },
+  {
+    "key": "58814ef21c17c1de532f",
+    "id": "UNI26-210",
+    "question": "교환학생 서류에 일어일문학과 JPA0096을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Japanese Reading and Composition 1",
+    "pages": [
+      98
+    ]
+  },
+  {
+    "key": "2a3ca1e41743bdf649be",
+    "id": "UNI26-211",
+    "question": "교환학생 서류에 우주항공공학부 APA1009을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Undergraduate Research ProjectⅡ",
+    "pages": [
+      398
+    ]
+  },
+  {
+    "key": "bd23e0ca886edb300518",
+    "id": "UNI26-212",
+    "question": "교환학생 서류에 건축학부 건축학전공(5년제) ARA0120을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Architectural Practice Management",
+    "pages": [
+      258
+    ]
+  },
+  {
+    "key": "b3e4307fb8be892403ee",
+    "id": "UNI26-213",
+    "question": "교환학생 서류에 법학과 LAA0029을 써야 해요. 편람에 실린 영문명 그대로 알려줄래요?",
+    "fixture": null,
+    "primer": "",
+    "category": "영문명",
+    "expected": "Environmental Law",
+    "pages": [
+      125
+    ]
+  },
+  {
+    "key": "ba34fe14c7aaa8215548",
+    "id": "UNI26-214",
+    "question": "국어국문학과 학생인데 KLA0035이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      80
+    ]
+  },
+  {
+    "key": "a7f662c643ae720a4487",
+    "id": "UNI26-215",
+    "question": "에너지기계공학과 학생인데 EHA0012이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "565c497e1359e8eb92ea",
+    "id": "UNI26-216",
+    "question": "기초과학부 수리과학전공 학생인데 MAA2001이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      323
+    ]
+  },
+  {
+    "key": "48ed19f36de70e976cf2",
+    "id": "UNI26-217",
+    "question": "기초과학부 반도체물리학전공 학생인데 SPA3026이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      329
+    ]
+  },
+  {
+    "key": "1df1b8b2aa9509a965d4",
+    "id": "UNI26-218",
+    "question": "국제관계학과 학생인데 IRA0095이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "6학점, 전공선택",
+    "pages": [
+      138
+    ]
+  },
+  {
+    "key": "31f04957d9fdeec0c401",
+    "id": "UNI26-219",
+    "question": "특수교육과 학생인데 SEA0225이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공필수",
+    "pages": [
+      114
+    ]
+  },
+  {
+    "key": "4916d4965ce52cca6202",
+    "id": "UNI26-220",
+    "question": "스마트그린공학부 환경에너지공학전공 학생인데 EEA0134이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      237
+    ]
+  },
+  {
+    "key": "4887fc77bb562364e0f5",
+    "id": "UNI26-221",
+    "question": "기계공학부 기계공학전공 학생인데 MNA0094이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공선택",
+    "pages": [
+      463
+    ]
+  },
+  {
+    "key": "a3612f786eb794cb997b",
+    "id": "UNI26-222",
+    "question": "스마트그린공학부 건설시스템공학전공 학생인데 CEA0160이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      245
+    ]
+  },
+  {
+    "key": "8f5f02302d5c6de55fb4",
+    "id": "UNI26-223",
+    "question": "반도체물리학과 학생인데 PSA0079이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "0학점, 전공선택",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "befdc69215487755e590",
+    "id": "UNI26-224",
+    "question": "행정학과(주/야) 학생인데 PAA0014이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      133
+    ]
+  },
+  {
+    "key": "e683937c417cedb1e4d7",
+    "id": "UNI26-225",
+    "question": "영어영문학과 학생인데 ENA0131이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      84
+    ]
+  },
+  {
+    "key": "fa25dcbed3d4795ee36d",
+    "id": "UNI26-226",
+    "question": "산업시스템공학과 학생인데 IEA0166이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      224
+    ]
+  },
+  {
+    "key": "4f24af43080741a4b911",
+    "id": "UNI26-227",
+    "question": "스마트오션모빌리티공학과 학생인데 SBA0157이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      232
+    ]
+  },
+  {
+    "key": "c18ea760fc6edb2b7d5a",
+    "id": "UNI26-228",
+    "question": "신소재공학부 학생인데 MSA0008이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      437
+    ]
+  },
+  {
+    "key": "569f6f3e4846813419d9",
+    "id": "UNI26-229",
+    "question": "사학과 학생인데 MHA0085이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      103
+    ]
+  },
+  {
+    "key": "318862c35c0ee52c9b00",
+    "id": "UNI26-230",
+    "question": "에너지융합공학과(계약학과) 학생인데 DHA0021이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      427
+    ]
+  },
+  {
+    "key": "e6dc7e02151979493680",
+    "id": "UNI26-231",
+    "question": "AI생명과학과 학생인데 BOA2049이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      386
+    ]
+  },
+  {
+    "key": "1e7065f931027829b23f",
+    "id": "UNI26-232",
+    "question": "미디어커뮤니케이션학과 학생인데 MCA0078이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      151
+    ]
+  },
+  {
+    "key": "625d130d8c82309a7d18",
+    "id": "UNI26-233",
+    "question": "기술경영공학과 학생인데 IMA0016이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "e400377647396a53395d",
+    "id": "UNI26-234",
+    "question": "첨단바이오학부 생명보건학전공 학생인데 LHA4012이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      342
+    ]
+  },
+  {
+    "key": "899280375a200ac6e997",
+    "id": "UNI26-235",
+    "question": "독어독문학과 학생인데 GMA0011이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      88
+    ]
+  },
+  {
+    "key": "461965a374df493bb798",
+    "id": "UNI26-236",
+    "question": "글로벌비즈니스학부 학생인데 GBA2011이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      170
+    ]
+  },
+  {
+    "key": "98f4f1478c0e0a453f4f",
+    "id": "UNI26-237",
+    "question": "인공지능공학과 학생인데 AIA1003이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "0학점, 전공필수",
+    "pages": [
+      374
+    ]
+  },
+  {
+    "key": "eff9b42b7c99d55787c6",
+    "id": "UNI26-238",
+    "question": "중국학과 학생인데 CNA0139이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      142
+    ]
+  },
+  {
+    "key": "80ec0a0786079f8dc23f",
+    "id": "UNI26-239",
+    "question": "회계학과 학생인데 ACA0062이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      185
+    ]
+  },
+  {
+    "key": "c37cb3b303deb109617c",
+    "id": "UNI26-240",
+    "question": "사회학과 학생인데 SOA0047이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      146
+    ]
+  },
+  {
+    "key": "a3eb9fc4fae45c86dc03",
+    "id": "UNI26-241",
+    "question": "경영학과 학생인데 BAA0081이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "94443c081da3b028a346",
+    "id": "UNI26-242",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 학생인데 NCA2020이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공선택",
+    "pages": [
+      348
+    ]
+  },
+  {
+    "key": "997e6f21725100f59942",
+    "id": "UNI26-243",
+    "question": "간호학과 학생인데 NSA0031이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공선택",
+    "pages": [
+      217
+    ]
+  },
+  {
+    "key": "0b0e7c0e0c258b4e0a3b",
+    "id": "UNI26-244",
+    "question": "메카융합공학과(야) 학생인데 MVA0093이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      290
+    ]
+  },
+  {
+    "key": "33ff8b0cdba787ab24fa",
+    "id": "UNI26-245",
+    "question": "스마트헬스케어학과 학생인데 AHA0119이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "bf2962e4c52afb9cda0d",
+    "id": "UNI26-246",
+    "question": "빅데이터창업비즈니스학과 학생인데 BSA3029이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      423
+    ]
+  },
+  {
+    "key": "3b7e86b4f7cc8fc22123",
+    "id": "UNI26-247",
+    "question": "무용학과 학생인데 DAA0009이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공필수",
+    "pages": [
+      316
+    ]
+  },
+  {
+    "key": "6f34ef4fee3de7fb2423",
+    "id": "UNI26-248",
+    "question": "신산업융합경영학과(야) 학생인데 NBA0093이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "c6b3b886e1c31a777dc1",
+    "id": "UNI26-249",
+    "question": "유아교육과 학생인데 EDA0093이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      119
+    ]
+  },
+  {
+    "key": "1fd9a4916b9ccfdda11c",
+    "id": "UNI26-250",
+    "question": "음악과 학생인데 MUA0640이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공필수",
+    "pages": [
+      296
+    ]
+  },
+  {
+    "key": "8c315d757a2010c5d5bb",
+    "id": "UNI26-251",
+    "question": "모빌리티기계공학과 학생인데 EOA0013이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      410
+    ]
+  },
+  {
+    "key": "a44d042290c2a6f0f9a1",
+    "id": "UNI26-252",
+    "question": "생명보건학부 학생인데 BHA2010이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      456
+    ]
+  },
+  {
+    "key": "c021a56665c0788ebf85",
+    "id": "UNI26-253",
+    "question": "세무학과 학생인데 TXA0004이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      189
+    ]
+  },
+  {
+    "key": "4794550604b7730a6fc9",
+    "id": "UNI26-254",
+    "question": "기초과학부 에너지화학전공 학생인데 CMA4005이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      332
+    ]
+  },
+  {
+    "key": "84d0a20b0b72775e9a71",
+    "id": "UNI26-255",
+    "question": "국제무역학과(주간) 학생인데 ITA0157이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      174
+    ]
+  },
+  {
+    "key": "344d5d8832db25a16c1b",
+    "id": "UNI26-256",
+    "question": "AI전기공학과 학생인데 ESA1118이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "1학점, 전공선택",
+    "pages": [
+      367
+    ]
+  },
+  {
+    "key": "bd6a97934ae86b60a237",
+    "id": "UNI26-257",
+    "question": "의류학과 학생인데 CTA0159이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "0학점, 전공선택",
+    "pages": [
+      201
+    ]
+  },
+  {
+    "key": "d5ea079824ada1aa939f",
+    "id": "UNI26-258",
+    "question": "수학과 학생인데 AMA0062이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      443
+    ]
+  },
+  {
+    "key": "bcd8f81727b59bf4276b",
+    "id": "UNI26-259",
+    "question": "체육학과 학생인데 PEA0218이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "2학점, 전공선택",
+    "pages": [
+      211
+    ]
+  },
+  {
+    "key": "eb9c32ed4dc6b446fa5a",
+    "id": "UNI26-260",
+    "question": "식품영양학과 학생인데 FNA0105이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      206
+    ]
+  },
+  {
+    "key": "141b7ee7a743614771c2",
+    "id": "UNI26-261",
+    "question": "정보통신공학과 학생인데 ICA0143이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      269
+    ]
+  },
+  {
+    "key": "c707ab41aa070319d58b",
+    "id": "UNI26-262",
+    "question": "첨단바이오학부 미생물생명공학전공 학생인데 MRA3006이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      337
+    ]
+  },
+  {
+    "key": "00efefc208aa3007363d",
+    "id": "UNI26-263",
+    "question": "철학과 학생인데 PHA0024이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      108
+    ]
+  },
+  {
+    "key": "9895cf37205f6149c80e",
+    "id": "UNI26-264",
+    "question": "건축학부 건축공학전공(4년제) 학생인데 AEA0165이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      251
+    ]
+  },
+  {
+    "key": "b4cc7eb213717ffa49ba",
+    "id": "UNI26-265",
+    "question": "통계학과 학생인데 STA0061이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      195
+    ]
+  },
+  {
+    "key": "6ee17b63ca79d23d73ce",
+    "id": "UNI26-266",
+    "question": "자산경영빅데이터학과 학생인데 BMA1027이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      417
+    ]
+  },
+  {
+    "key": "f560a817f0d62cae55ec",
+    "id": "UNI26-267",
+    "question": "사회복지학과 학생인데 CFA0128이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      159
+    ]
+  },
+  {
+    "key": "af35ce3f13fca0e791cd",
+    "id": "UNI26-268",
+    "question": "산업디자인학과 학생인데 DEA0333이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      311
+    ]
+  },
+  {
+    "key": "180a3d9e109b98c7ad24",
+    "id": "UNI26-269",
+    "question": "일어일문학과 학생인데 JPA0090이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      98
+    ]
+  },
+  {
+    "key": "dbf55cd7333a528d494b",
+    "id": "UNI26-270",
+    "question": "우주항공공학부 학생인데 APA1030이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      399
+    ]
+  },
+  {
+    "key": "82c74e4d78cb41d1e66c",
+    "id": "UNI26-271",
+    "question": "건축학부 건축학전공(5년제) 학생인데 ARA0105이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공필수",
+    "pages": [
+      257
+    ]
+  },
+  {
+    "key": "8db845614b375f91897a",
+    "id": "UNI26-272",
+    "question": "법학과 학생인데 LAA0083이 몇 학점이고 이수구분이 뭔가요?",
+    "fixture": null,
+    "primer": "",
+    "category": "학점과구분",
+    "expected": "3학점, 전공선택",
+    "pages": [
+      126
+    ]
+  },
+  {
+    "key": "8bccfe8b89f6d22b58f3",
+    "id": "UNI26-273",
+    "question": "26학번 국어국문학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      79
+    ]
+  },
+  {
+    "key": "516001d49274a8de6c03",
+    "id": "UNI26-274",
+    "question": "에너지기계공학과에서 EHA0009와 EHA0014을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "9ef4cfd4a599e0d90b72",
+    "id": "UNI26-275",
+    "question": "기초과학부 수리과학전공에서 MAA2015와 MAA2016을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      323
+    ]
+  },
+  {
+    "key": "2e6d70015e16b15fab68",
+    "id": "UNI26-276",
+    "question": "기초과학부 반도체물리학전공에서 SPA3024와 SPA3032을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      328,
+      329
+    ]
+  },
+  {
+    "key": "4df59ec2692e0fa67f4c",
+    "id": "UNI26-277",
+    "question": "26학번 국제관계학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      136
+    ]
+  },
+  {
+    "key": "24708cf9ac19e9199eab",
+    "id": "UNI26-278",
+    "question": "특수교육과에서 SEA0267와 SEA0263을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      114,
+      115
+    ]
+  },
+  {
+    "key": "d5b5742b500abf4a888f",
+    "id": "UNI26-279",
+    "question": "26학번 스마트그린공학부 환경에너지공학전공 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 11학점.",
+    "pages": [
+      236
+    ]
+  },
+  {
+    "key": "d927f236596cc838485f",
+    "id": "UNI26-280",
+    "question": "기계공학부 기계공학전공에서 MNA0065와 MNA0084을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      462
+    ]
+  },
+  {
+    "key": "af4e58321cd32491f4cb",
+    "id": "UNI26-281",
+    "question": "26학번 스마트그린공학부 건설시스템공학전공 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 11학점.",
+    "pages": [
+      242
+    ]
+  },
+  {
+    "key": "af180eea555d4add55e2",
+    "id": "UNI26-282",
+    "question": "반도체물리학과에서 PSA0074와 PSA0012을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "793bdfcd0b7818e74430",
+    "id": "UNI26-283",
+    "question": "26학번 행정학과(주/야) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 38학점.",
+    "pages": [
+      129
+    ]
+  },
+  {
+    "key": "d68128fc51d73aa2cdd9",
+    "id": "UNI26-284",
+    "question": "26학번 영어영문학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      83
+    ]
+  },
+  {
+    "key": "4295e79167d20d4b7ed9",
+    "id": "UNI26-285",
+    "question": "26학번 산업시스템공학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 11학점.",
+    "pages": [
+      223
+    ]
+  },
+  {
+    "key": "bb2abd0ca167cdfab90a",
+    "id": "UNI26-286",
+    "question": "26학번 스마트오션모빌리티공학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 21학점.",
+    "pages": [
+      229
+    ]
+  },
+  {
+    "key": "330c96966d11f57809b2",
+    "id": "UNI26-287",
+    "question": "신소재공학부에서 MSA0046와 MSA0065을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 13학점.",
+    "pages": [
+      438,
+      439
+    ]
+  },
+  {
+    "key": "fd4b9b8608d1ab34d795",
+    "id": "UNI26-288",
+    "question": "26학번 사학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      102
+    ]
+  },
+  {
+    "key": "a4d42db7ee25bccc749c",
+    "id": "UNI26-289",
+    "question": "26학번 에너지융합공학과(계약학과) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 120학점, 졸업 잔여 15학점.",
+    "pages": [
+      425
+    ]
+  },
+  {
+    "key": "1dab62030d0bb5cf0ad4",
+    "id": "UNI26-290",
+    "question": "AI생명과학과에서 BOA2041와 BOA2059을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      385,
+      386
+    ]
+  },
+  {
+    "key": "85644f0ceb52440651d5",
+    "id": "UNI26-291",
+    "question": "26학번 미디어커뮤니케이션학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 24학점.",
+    "pages": [
+      150
+    ]
+  },
+  {
+    "key": "b196420967d7da147d04",
+    "id": "UNI26-292",
+    "question": "26학번 기술경영공학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 140140학점, 졸업 잔여 21학점.",
+    "pages": [
+      352
+    ]
+  },
+  {
+    "key": "7407659937327a8154aa",
+    "id": "UNI26-293",
+    "question": "첨단바이오학부 생명보건학전공에서 ABA1001와 LHA4017을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      341,
+      342
+    ]
+  },
+  {
+    "key": "775bbef39e7b29c53c04",
+    "id": "UNI26-294",
+    "question": "26학번 독어독문학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      87
+    ]
+  },
+  {
+    "key": "801d5fd6bd7316de3124",
+    "id": "UNI26-295",
+    "question": "글로벌비즈니스학부에서 GBA1031와 GBA1024을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      170
+    ]
+  },
+  {
+    "key": "93c9c4d0ca449b1bdba1",
+    "id": "UNI26-296",
+    "question": "인공지능공학과에서 AIA1005와 AIA1037을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      372
+    ]
+  },
+  {
+    "key": "64e7c39c700d44978ae6",
+    "id": "UNI26-297",
+    "question": "26학번 중국학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 24학점.",
+    "pages": [
+      141
+    ]
+  },
+  {
+    "key": "d1c5f54f24cb1701e385",
+    "id": "UNI26-298",
+    "question": "26학번 회계학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      183
+    ]
+  },
+  {
+    "key": "28ade2636b4ca8f4b598",
+    "id": "UNI26-299",
+    "question": "26학번 사회학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      145
+    ]
+  },
+  {
+    "key": "fa58954778ec670bfcfa",
+    "id": "UNI26-300",
+    "question": "26학번 경영학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 21학점.",
+    "pages": [
+      178
+    ]
+  },
+  {
+    "key": "ff12a47252bbef02be84",
+    "id": "UNI26-301",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공에서 NCA1012와 NCA2011을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      349
+    ]
+  },
+  {
+    "key": "68c98caf093d582d5b5a",
+    "id": "UNI26-302",
+    "question": "간호학과에서 NSA0122와 NSA0128을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 2학점.",
+    "pages": [
+      216,
+      218
+    ]
+  },
+  {
+    "key": "dcaca0496068d3360ee8",
+    "id": "UNI26-303",
+    "question": "26학번 메카융합공학과(야) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 18학점.",
+    "pages": [
+      288
+    ]
+  },
+  {
+    "key": "12a9c0a5817e566d1d1d",
+    "id": "UNI26-304",
+    "question": "스마트헬스케어학과에서 AHA0129와 AHA0128을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      434
+    ]
+  },
+  {
+    "key": "5222912686f43ce2bd7f",
+    "id": "UNI26-305",
+    "question": "26학번 빅데이터창업비즈니스학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 120학점, 졸업 잔여 28학점.",
+    "pages": [
+      421
+    ]
+  },
+  {
+    "key": "453c21f8e4164fb0e57c",
+    "id": "UNI26-306",
+    "question": "26학번 무용학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 16학점.",
+    "pages": [
+      315
+    ]
+  },
+  {
+    "key": "4db676143fc2eb4f4228",
+    "id": "UNI26-307",
+    "question": "신산업융합경영학과(야)에서 NBA0067와 NBA0092을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "5c60792e865698c663e1",
+    "id": "UNI26-308",
+    "question": "유아교육과에서 EDA0029와 EDA0077을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      119
+    ]
+  },
+  {
+    "key": "8bd09cfb334de5550714",
+    "id": "UNI26-309",
+    "question": "26학번 음악과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 36학점.",
+    "pages": [
+      293
+    ]
+  },
+  {
+    "key": "0add3d93c07264c7a5f7",
+    "id": "UNI26-310",
+    "question": "모빌리티기계공학과에서 EOA0019와 EOA0022을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      410
+    ]
+  },
+  {
+    "key": "4c30a8c3095959d58c0a",
+    "id": "UNI26-311",
+    "question": "생명보건학부에서 BHA0002와 BHA0504을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      455,
+      456
+    ]
+  },
+  {
+    "key": "d5ccd0d5351e844ea942",
+    "id": "UNI26-312",
+    "question": "26학번 세무학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      188
+    ]
+  },
+  {
+    "key": "e954afe68054c197f4fe",
+    "id": "UNI26-313",
+    "question": "기초과학부 에너지화학전공에서 CMA4007와 SNA1004을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 5학점.",
+    "pages": [
+      332,
+      333
+    ]
+  },
+  {
+    "key": "fcd4c9de7a2e4ebe88a4",
+    "id": "UNI26-314",
+    "question": "26학번 국제무역학과(주간) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      173
+    ]
+  },
+  {
+    "key": "22f0f82a06d0e8c31b56",
+    "id": "UNI26-315",
+    "question": "AI전기공학과에서 ESA1152와 ESA1103을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 5학점.",
+    "pages": [
+      365,
+      367
+    ]
+  },
+  {
+    "key": "00c6d9395d8b2acd930c",
+    "id": "UNI26-316",
+    "question": "26학번 의류학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      199
+    ]
+  },
+  {
+    "key": "b4385a558f4e8d3525f3",
+    "id": "UNI26-317",
+    "question": "수학과에서 AMA0012와 AMA0070을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      442,
+      443
+    ]
+  },
+  {
+    "key": "a98936cc9a4e5e675a77",
+    "id": "UNI26-318",
+    "question": "26학번 체육학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 21학점.",
+    "pages": [
+      209
+    ]
+  },
+  {
+    "key": "009269a395dd1afe4bad",
+    "id": "UNI26-319",
+    "question": "26학번 식품영양학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      204
+    ]
+  },
+  {
+    "key": "9f4a366361670262a65b",
+    "id": "UNI26-320",
+    "question": "26학번 정보통신공학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 15학점.",
+    "pages": [
+      267
+    ]
+  },
+  {
+    "key": "4c64e7ac35feaf5d8d03",
+    "id": "UNI26-321",
+    "question": "첨단바이오학부 미생물생명공학전공에서 MRA3030와 ABA1001을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      337,
+      338
+    ]
+  },
+  {
+    "key": "9f7a3ab75d644e175d81",
+    "id": "UNI26-322",
+    "question": "26학번 철학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      107
+    ]
+  },
+  {
+    "key": "e20c42a51f8362456c7e",
+    "id": "UNI26-323",
+    "question": "26학번 건축학부 건축공학전공(4년제) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 6학점.",
+    "pages": [
+      250
+    ]
+  },
+  {
+    "key": "7fa61af2ec70c49996c6",
+    "id": "UNI26-324",
+    "question": "26학번 통계학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 30학점.",
+    "pages": [
+      194
+    ]
+  },
+  {
+    "key": "24745124bf22519eafca",
+    "id": "UNI26-325",
+    "question": "26학번 자산경영빅데이터학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 120학점, 졸업 잔여 22학점.",
+    "pages": [
+      416
+    ]
+  },
+  {
+    "key": "26c6068975385aed0152",
+    "id": "UNI26-326",
+    "question": "26학번 사회복지학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      157
+    ]
+  },
+  {
+    "key": "8bafb7b09ed681d79de2",
+    "id": "UNI26-327",
+    "question": "26학번 산업디자인학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 34학점.",
+    "pages": [
+      308
+    ]
+  },
+  {
+    "key": "6ffe44774bdd68be3386",
+    "id": "UNI26-328",
+    "question": "26학번 일어일문학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 130학점, 졸업 잔여 33학점.",
+    "pages": [
+      97
+    ]
+  },
+  {
+    "key": "a6f72357820e93d31534",
+    "id": "UNI26-329",
+    "question": "26학번 우주항공공학부 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 140학점, 졸업 잔여 6학점.",
+    "pages": [
+      397
+    ]
+  },
+  {
+    "key": "0e324243f86ecb0b29e8",
+    "id": "UNI26-330",
+    "question": "26학번 건축학부 건축학전공(5년제) 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 163학점, 졸업 잔여 0학점.",
+    "pages": [
+      255
+    ]
+  },
+  {
+    "key": "2ccce16b3f09f1054633",
+    "id": "UNI26-331",
+    "question": "26학번 법학과 단일전공이에요. 졸업 총학점과 그중 졸업 잔여학점이 각각 몇인지 확인해 주세요.",
+    "fixture": null,
+    "primer": "",
+    "category": "요건",
+    "expected": "총 135학점, 졸업 잔여 5학점.",
+    "pages": [
+      124
+    ]
+  },
+  {
+    "key": "9531171d8bc5b2c116a9",
+    "id": "UNI26-332",
+    "question": "국어국문학과에서 KLA0004와 KLA0034을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      80,
+      81
+    ]
+  },
+  {
+    "key": "6bb7200d2849895f00d7",
+    "id": "UNI26-333",
+    "question": "에너지기계공학과 수강 로드맵에 EHA0021을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "fc9c3f5f772cf834b7dc",
+    "id": "UNI26-334",
+    "question": "기초과학부 수리과학전공 수강 로드맵에 MAA2006을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 수리과학, 학기 2.",
+    "pages": [
+      323
+    ]
+  },
+  {
+    "key": "ffe702589edefa1ccf1f",
+    "id": "UNI26-335",
+    "question": "기초과학부 반도체물리학전공 수강 로드맵에 SPA3033을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 반도체물리학, 학기 4.",
+    "pages": [
+      329
+    ]
+  },
+  {
+    "key": "0c6a1effbd73a3983c86",
+    "id": "UNI26-336",
+    "question": "국제관계학과에서 IRA0068와 IRA0022을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      137,
+      138
+    ]
+  },
+  {
+    "key": "97df45db70620bf5e51e",
+    "id": "UNI26-337",
+    "question": "특수교육과 수강 로드맵에 SEA0273을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 1.",
+    "pages": [
+      115
+    ]
+  },
+  {
+    "key": "b28c864f1892adeffa25",
+    "id": "UNI26-338",
+    "question": "스마트그린공학부 환경에너지공학전공에서 EEA0150와 EEA0178을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      237,
+      238
+    ]
+  },
+  {
+    "key": "a154b7a3f9ba1a3537c0",
+    "id": "UNI26-339",
+    "question": "기계공학부 기계공학전공 수강 로드맵에 MNA0089을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      462
+    ]
+  },
+  {
+    "key": "d12760e1ccdcb4da0fa3",
+    "id": "UNI26-340",
+    "question": "스마트그린공학부 건설시스템공학전공에서 CEA0139와 CEA0167을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      243,
+      244
+    ]
+  },
+  {
+    "key": "c7f6b570b96c573a7de3",
+    "id": "UNI26-341",
+    "question": "반도체물리학과 수강 로드맵에 PSA0007을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "f6da0015376cdccfe7db",
+    "id": "UNI26-342",
+    "question": "행정학과(주/야)에서 PAA0140와 PAA0139을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      132
+    ]
+  },
+  {
+    "key": "6f0a9d3b164c7b3c96ce",
+    "id": "UNI26-343",
+    "question": "영어영문학과에서 ENA0037와 ENA0109을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      85
+    ]
+  },
+  {
+    "key": "4f5c4fa9e4f0f2c74b74",
+    "id": "UNI26-344",
+    "question": "산업시스템공학과에서 IEA0175와 IEA0169을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 9학점.",
+    "pages": [
+      225
+    ]
+  },
+  {
+    "key": "7c7d947604e3d58238e8",
+    "id": "UNI26-345",
+    "question": "스마트오션모빌리티공학과에서 SBA0127와 SBA0138을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 9학점.",
+    "pages": [
+      232,
+      233
+    ]
+  },
+  {
+    "key": "248a9029adf7e92e14df",
+    "id": "UNI26-346",
+    "question": "신소재공학부 수강 로드맵에 MSA0069을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2.3.4, 학기 계절.",
+    "pages": [
+      439
+    ]
+  },
+  {
+    "key": "6f48f00f8a077c542839",
+    "id": "UNI26-347",
+    "question": "사학과에서 MHA0011와 MHA0074을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      103
+    ]
+  },
+  {
+    "key": "c0530fc3980809a86a58",
+    "id": "UNI26-348",
+    "question": "에너지융합공학과(계약학과)에서 DHA0041와 DHA0071을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      427
+    ]
+  },
+  {
+    "key": "04cacd6b569c17c1f49a",
+    "id": "UNI26-349",
+    "question": "AI생명과학과 수강 로드맵에 BOA2038을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      385
+    ]
+  },
+  {
+    "key": "964c71c97e9214aa7a80",
+    "id": "UNI26-350",
+    "question": "미디어커뮤니케이션학과에서 MCA0109와 MCA0116을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      152
+    ]
+  },
+  {
+    "key": "8d1e8d66996c1a00c976",
+    "id": "UNI26-351",
+    "question": "기술경영공학과에서 IMA0001와 IMA0013을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      352,
+      353
+    ]
+  },
+  {
+    "key": "2a8257f3fb281f261cf1",
+    "id": "UNI26-352",
+    "question": "첨단바이오학부 생명보건학전공 수강 로드맵에 LHA4031을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 생명보건학, 학기 4.",
+    "pages": [
+      343
+    ]
+  },
+  {
+    "key": "758a8734bfc92ebcdd74",
+    "id": "UNI26-353",
+    "question": "독어독문학과에서 GMA0108와 GMA0105을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      88,
+      89
+    ]
+  },
+  {
+    "key": "28818c4a474ed0a6e8f2",
+    "id": "UNI26-354",
+    "question": "글로벌비즈니스학부 수강 로드맵에 GBA2007을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 2.",
+    "pages": [
+      170
+    ]
+  },
+  {
+    "key": "722a698df11697b2937a",
+    "id": "UNI26-355",
+    "question": "인공지능공학과 수강 로드맵에 AIA1035을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3.4, 학기 1,2.",
+    "pages": [
+      374
+    ]
+  },
+  {
+    "key": "2a9a928c3a94d7dd742b",
+    "id": "UNI26-356",
+    "question": "중국학과에서 CNA0110와 CNA0074을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      141,
+      143
+    ]
+  },
+  {
+    "key": "45756cb44dca79667ac2",
+    "id": "UNI26-357",
+    "question": "회계학과에서 ACA0109와 ACA0069을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      185
+    ]
+  },
+  {
+    "key": "61c0ed2263235ced22a6",
+    "id": "UNI26-358",
+    "question": "사회학과에서 SOA0064와 SOA0070을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      147,
+      148
+    ]
+  },
+  {
+    "key": "cd466e3a277bc98e8491",
+    "id": "UNI26-359",
+    "question": "경영학과에서 BAA0090와 BAA0002을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "4a38cefffdd5a4d05ce3",
+    "id": "UNI26-360",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 수강 로드맵에 NCA2021을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 2.",
+    "pages": [
+      348
+    ]
+  },
+  {
+    "key": "3612eefca5eb9f00021c",
+    "id": "UNI26-361",
+    "question": "간호학과 수강 로드맵에 NSA0119을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 2.",
+    "pages": [
+      218
+    ]
+  },
+  {
+    "key": "a1cf250926b79d01f7fa",
+    "id": "UNI26-362",
+    "question": "메카융합공학과(야)에서 MVA0068와 MVA0021을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      289,
+      290
+    ]
+  },
+  {
+    "key": "48bc9b857900383eb30d",
+    "id": "UNI26-363",
+    "question": "스마트헬스케어학과 수강 로드맵에 AHA0131을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      434
+    ]
+  },
+  {
+    "key": "c8492fb9bd1a8cc192b8",
+    "id": "UNI26-364",
+    "question": "빅데이터창업비즈니스학과에서 BSA0026와 BSA3003을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      422
+    ]
+  },
+  {
+    "key": "1cc3ca3d74ca8e0510d5",
+    "id": "UNI26-365",
+    "question": "무용학과에서 DAA0048와 DAA0094을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 4학점.",
+    "pages": [
+      317
+    ]
+  },
+  {
+    "key": "05176c828ca86712e721",
+    "id": "UNI26-366",
+    "question": "신산업융합경영학과(야) 수강 로드맵에 NBA0069을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 2.",
+    "pages": [
+      470
+    ]
+  },
+  {
+    "key": "73714d4e229c8a9f224f",
+    "id": "UNI26-367",
+    "question": "유아교육과 수강 로드맵에 EDA0116을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 1.",
+    "pages": [
+      120
+    ]
+  },
+  {
+    "key": "5e6d149ff56e96c64630",
+    "id": "UNI26-368",
+    "question": "음악과에서 MUA0684와 MUA0572을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 3학점.",
+    "pages": [
+      296
+    ]
+  },
+  {
+    "key": "97e934b9a02d2d9d3290",
+    "id": "UNI26-369",
+    "question": "모빌리티기계공학과 수강 로드맵에 EOA0008을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      409
+    ]
+  },
+  {
+    "key": "1fa81a2db9a65a16b973",
+    "id": "UNI26-370",
+    "question": "생명보건학부 수강 로드맵에 BHA0006을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 2.",
+    "pages": [
+      455
+    ]
+  },
+  {
+    "key": "29ec62b10e661f7ce1e3",
+    "id": "UNI26-371",
+    "question": "세무학과에서 TXA0052와 TXA0025을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      190
+    ]
+  },
+  {
+    "key": "cc60ad025913c1c70493",
+    "id": "UNI26-372",
+    "question": "기초과학부 에너지화학전공 수강 로드맵에 CMA4021을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 에너지화학, 학기 4.",
+    "pages": [
+      333
+    ]
+  },
+  {
+    "key": "cf2f567a80d305d2dfcb",
+    "id": "UNI26-373",
+    "question": "국제무역학과(주간)에서 ITA0166와 ITA0173을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      175
+    ]
+  },
+  {
+    "key": "dbe758f396a61caaf46e",
+    "id": "UNI26-374",
+    "question": "AI전기공학과 수강 로드맵에 ESA1154을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 2.",
+    "pages": [
+      367
+    ]
+  },
+  {
+    "key": "ff9274593400801eb826",
+    "id": "UNI26-375",
+    "question": "의류학과에서 CTA0213와 CTA0221을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      200
+    ]
+  },
+  {
+    "key": "f4ce01be7fe48be3b29b",
+    "id": "UNI26-376",
+    "question": "수학과 수강 로드맵에 AMA0022을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      442
+    ]
+  },
+  {
+    "key": "d9d1cd3d9952aab37bef",
+    "id": "UNI26-377",
+    "question": "체육학과에서 PEA0179와 PEA0175을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 2학점.",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "b7032f3bf0fefbf2572f",
+    "id": "UNI26-378",
+    "question": "식품영양학과에서 FNA0101와 FNA0109을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      205,
+      206
+    ]
+  },
+  {
+    "key": "45cdafb73a3b40c9dbf3",
+    "id": "UNI26-379",
+    "question": "정보통신공학과에서 ICA0161와 ICA0158을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 15학점.",
+    "pages": [
+      269
+    ]
+  },
+  {
+    "key": "bb8946a8923ed3a733c0",
+    "id": "UNI26-380",
+    "question": "첨단바이오학부 미생물생명공학전공 수강 로드맵에 ABA1003을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 첨단바이오공통, 학기 3.4.",
+    "pages": [
+      337
+    ]
+  },
+  {
+    "key": "c26cfdc7630bd4fe5ab5",
+    "id": "UNI26-381",
+    "question": "철학과에서 PHA0074와 PHA0079을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      108,
+      109
+    ]
+  },
+  {
+    "key": "bed4bb67c52d92cf2c47",
+    "id": "UNI26-382",
+    "question": "건축학부 건축공학전공(4년제)에서 AEA0161와 AEA0175을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      251,
+      252
+    ]
+  },
+  {
+    "key": "8db953e377ac5b0f4b01",
+    "id": "UNI26-383",
+    "question": "통계학과에서 STA0064와 STA0023을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      195
+    ]
+  },
+  {
+    "key": "26c963c9f934223a3ed3",
+    "id": "UNI26-384",
+    "question": "자산경영빅데이터학과에서 BMA3012와 BMA2039을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      417,
+      418
+    ]
+  },
+  {
+    "key": "7ed53b4a5b8304f4bf90",
+    "id": "UNI26-385",
+    "question": "사회복지학과에서 CFA0102와 CFA0078을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      159
+    ]
+  },
+  {
+    "key": "ae091054c53daf2bcf15",
+    "id": "UNI26-386",
+    "question": "산업디자인학과에서 DEA0290와 DEA0335을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 5학점.",
+    "pages": [
+      309,
+      312
+    ]
+  },
+  {
+    "key": "492d4cd0b1cbaec6f7d4",
+    "id": "UNI26-387",
+    "question": "일어일문학과에서 JPA0065와 JPA0001을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      98,
+      99
+    ]
+  },
+  {
+    "key": "eacb56ca59b687bf4bc8",
+    "id": "UNI26-388",
+    "question": "우주항공공학부에서 APA1011와 APA1028을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      398,
+      399
+    ]
+  },
+  {
+    "key": "efdd659ad27fb3fb460d",
+    "id": "UNI26-389",
+    "question": "건축학부 건축학전공(5년제)에서 ARA0123와 ARA0124을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      256,
+      257
+    ]
+  },
+  {
+    "key": "76a7cba2380e6e088e7d",
+    "id": "UNI26-390",
+    "question": "법학과에서 LAA0099와 LAA0079을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "합산",
+    "expected": "두 과목의 합계 6학점.",
+    "pages": [
+      125,
+      126
+    ]
+  },
+  {
+    "key": "5ce4ed7388b7ee1f2859",
+    "id": "UNI26-391",
+    "question": "국어국문학과 수강 로드맵에 KLA0020을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      81
+    ]
+  },
+  {
+    "key": "8527b91c54b4c38bf419",
+    "id": "UNI26-392",
+    "question": "『열역학』이 에너지기계공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      403
+    ]
+  },
+  {
+    "key": "1853b39acbb92ce50828",
+    "id": "UNI26-393",
+    "question": "『집합론』이 기초과학부 수리과학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      323
+    ]
+  },
+  {
+    "key": "ed633ef16fa143bd3c0c",
+    "id": "UNI26-394",
+    "question": "『일반물리실험1』이 기초과학부 반도체물리학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      328
+    ]
+  },
+  {
+    "key": "02c80bdc0a651a2ad062",
+    "id": "UNI26-395",
+    "question": "국제관계학과 수강 로드맵에 IRA0115을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3.4, 학기 계절.",
+    "pages": [
+      138
+    ]
+  },
+  {
+    "key": "c60c8cc6be9c0f67c6d2",
+    "id": "UNI26-396",
+    "question": "『초등체육교육』이 특수교육과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      114
+    ]
+  },
+  {
+    "key": "c4595b6caa70423decbf",
+    "id": "UNI26-397",
+    "question": "스마트그린공학부 환경에너지공학전공 수강 로드맵에 EEA0162을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2.3.4, 학기 1,2.",
+    "pages": [
+      238
+    ]
+  },
+  {
+    "key": "9a43f23562ab5c6287ec",
+    "id": "UNI26-398",
+    "question": "『인공지능응용』이 기계공학부 기계공학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      462
+    ]
+  },
+  {
+    "key": "24782ce8934366838727",
+    "id": "UNI26-399",
+    "question": "스마트그린공학부 건설시스템공학전공 수강 로드맵에 CEA0122을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      243
+    ]
+  },
+  {
+    "key": "ead173c32834ff7898ee",
+    "id": "UNI26-400",
+    "question": "『진로및전공탐색』이 반도체물리학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "b21e5e37426e576b8b68",
+    "id": "UNI26-401",
+    "question": "행정학과(주/야) 수강 로드맵에 PAA0079을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      133
+    ]
+  },
+  {
+    "key": "11e16ac9afb92d36c425",
+    "id": "UNI26-402",
+    "question": "영어영문학과 수강 로드맵에 ENA0102을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 2.",
+    "pages": [
+      85
+    ]
+  },
+  {
+    "key": "d89c0f1bae0762c5e9cb",
+    "id": "UNI26-403",
+    "question": "산업시스템공학과 수강 로드맵에 IEA0140을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 1.",
+    "pages": [
+      223
+    ]
+  },
+  {
+    "key": "0b71fab55d1a24284023",
+    "id": "UNI26-404",
+    "question": "스마트오션모빌리티공학과 수강 로드맵에 SBA0147을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      231
+    ]
+  },
+  {
+    "key": "3768885c0c33bce922e4",
+    "id": "UNI26-405",
+    "question": "『표면처리』이 신소재공학부에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      438
+    ]
+  },
+  {
+    "key": "0f65a03861d842ab3c9b",
+    "id": "UNI26-406",
+    "question": "사학과 수강 로드맵에 MHA0028을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      104
+    ]
+  },
+  {
+    "key": "cab6a8326463bb01c1ef",
+    "id": "UNI26-407",
+    "question": "에너지융합공학과(계약학과) 수강 로드맵에 DHA0008을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 2.",
+    "pages": [
+      426
+    ]
+  },
+  {
+    "key": "dc88a86ce624de44c518",
+    "id": "UNI26-408",
+    "question": "『멀티모달을위한유전체 빅데이터와인공지능』이 AI생명과학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      385
+    ]
+  },
+  {
+    "key": "06a4baf1ef64d027e298",
+    "id": "UNI26-409",
+    "question": "미디어커뮤니케이션학과 수강 로드맵에 MCA0084을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      152
+    ]
+  },
+  {
+    "key": "58772fff5e043f47ce24",
+    "id": "UNI26-410",
+    "question": "기술경영공학과 수강 로드맵에 IMA0009을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "6d1e6b6532d4c41edee1",
+    "id": "UNI26-411",
+    "question": "『보건학실험』이 첨단바이오학부 생명보건학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      342
+    ]
+  },
+  {
+    "key": "5438da02b796b3a66322",
+    "id": "UNI26-412",
+    "question": "독어독문학과 수강 로드맵에 GMA0132을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      89
+    ]
+  },
+  {
+    "key": "d4125fbba6506ef8baa1",
+    "id": "UNI26-413",
+    "question": "『사회보험론』이 글로벌비즈니스학부에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      171
+    ]
+  },
+  {
+    "key": "aa12df686b909e564d8b",
+    "id": "UNI26-414",
+    "question": "『확률통계』이 인공지능공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      372
+    ]
+  },
+  {
+    "key": "3b1a280b302a591ba761",
+    "id": "UNI26-415",
+    "question": "중국학과 수강 로드맵에 CNA0092을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      142
+    ]
+  },
+  {
+    "key": "ca7d74fad9728a1d380b",
+    "id": "UNI26-416",
+    "question": "회계학과 수강 로드맵에 ACA0055을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      184
+    ]
+  },
+  {
+    "key": "5c1615921101897293c6",
+    "id": "UNI26-417",
+    "question": "사회학과 수강 로드맵에 SOA0003을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 1,2.",
+    "pages": [
+      148
+    ]
+  },
+  {
+    "key": "d83eb307394e7a20d491",
+    "id": "UNI26-418",
+    "question": "경영학과 수강 로드맵에 BAA0020을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "bfc813375d3fc1d91eae",
+    "id": "UNI26-419",
+    "question": "『리더십과비즈니스실습』이 메타융합콘텐츠학부 메타융합콘텐츠전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      349
+    ]
+  },
+  {
+    "key": "2ee73e3a89e53432e698",
+    "id": "UNI26-420",
+    "question": "『간호연구:조사방법론』이 간호학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      218
+    ]
+  },
+  {
+    "key": "388d4185915c999f3c23",
+    "id": "UNI26-421",
+    "question": "메카융합공학과(야) 수강 로드맵에 MVA0001을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 1,2.",
+    "pages": [
+      290
+    ]
+  },
+  {
+    "key": "046256ce86df4d4a5d81",
+    "id": "UNI26-422",
+    "question": "『스포츠빅데이터』이 스마트헬스케어학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "99e953c8c409260b8cc7",
+    "id": "UNI26-423",
+    "question": "빅데이터창업비즈니스학과 수강 로드맵에 BSA2052을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      422
+    ]
+  },
+  {
+    "key": "a008c2005b0b39708e9c",
+    "id": "UNI26-424",
+    "question": "무용학과 수강 로드맵에 DAA0024을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      316
+    ]
+  },
+  {
+    "key": "179537410c7560515916",
+    "id": "UNI26-425",
+    "question": "『사업계획서작성』이 신산업융합경영학과(야)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "7bc15e46cdd9c90a4941",
+    "id": "UNI26-426",
+    "question": "『유아교사를위한논술』이 유아교육과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      120
+    ]
+  },
+  {
+    "key": "9849a4907bbcfdc70c59",
+    "id": "UNI26-427",
+    "question": "음악과 수강 로드맵에 MUA0186을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 1.",
+    "pages": [
+      294
+    ]
+  },
+  {
+    "key": "d60d7d70dee21f1f7cb1",
+    "id": "UNI26-428",
+    "question": "『응용구조역학』이 모빌리티기계공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      411
+    ]
+  },
+  {
+    "key": "ddd4d2b1ffa30de4c895",
+    "id": "UNI26-429",
+    "question": "『산업안전보건학』이 생명보건학부에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      455
+    ]
+  },
+  {
+    "key": "7ecc94ec4405ce1efaaf",
+    "id": "UNI26-430",
+    "question": "세무학과 수강 로드맵에 TXA0010을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 2.",
+    "pages": [
+      189
+    ]
+  },
+  {
+    "key": "da7ea2446f59d4253881",
+    "id": "UNI26-431",
+    "question": "『현장실습3』이 기초과학부 에너지화학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      332
+    ]
+  },
+  {
+    "key": "1fe1400c33adce127675",
+    "id": "UNI26-432",
+    "question": "국제무역학과(주간) 수강 로드맵에 ITA0153을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 1, 학기 2.",
+    "pages": [
+      174
+    ]
+  },
+  {
+    "key": "8c8a6905fc883bee0810",
+    "id": "UNI26-433",
+    "question": "『전기전자물성』이 AI전기공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      366
+    ]
+  },
+  {
+    "key": "ec43e131e28edbdb3e84",
+    "id": "UNI26-434",
+    "question": "의류학과 수강 로드맵에 CTA0175을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 2.",
+    "pages": [
+      201
+    ]
+  },
+  {
+    "key": "afb6216e7083ba92aa0c",
+    "id": "UNI26-435",
+    "question": "『선형대수1』이 수학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      442
+    ]
+  },
+  {
+    "key": "416dea74c5fa27d19544",
+    "id": "UNI26-436",
+    "question": "체육학과 수강 로드맵에 PEA0215을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "bba6f904d692c72d82e0",
+    "id": "UNI26-437",
+    "question": "식품영양학과 수강 로드맵에 FNA0086을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      206
+    ]
+  },
+  {
+    "key": "de9c9797dc14cd400eea",
+    "id": "UNI26-438",
+    "question": "정보통신공학과 수강 로드맵에 ICA0098을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      269
+    ]
+  },
+  {
+    "key": "e531de4b7dcf5cec32a1",
+    "id": "UNI26-439",
+    "question": "『캡스톤디자인』이 첨단바이오학부 미생물생명공학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      338
+    ]
+  },
+  {
+    "key": "f9df5c1b6d4a9d43c9ab",
+    "id": "UNI26-440",
+    "question": "철학과 수강 로드맵에 PHA0030을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 2.",
+    "pages": [
+      109
+    ]
+  },
+  {
+    "key": "8c9e14d96d042629afee",
+    "id": "UNI26-441",
+    "question": "건축학부 건축공학전공(4년제) 수강 로드맵에 AEA0181을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 2.",
+    "pages": [
+      252
+    ]
+  },
+  {
+    "key": "42e276c04914df1e16e0",
+    "id": "UNI26-442",
+    "question": "통계학과 수강 로드맵에 STA0001을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 2.",
+    "pages": [
+      195
+    ]
+  },
+  {
+    "key": "b88888933bad1e831c4a",
+    "id": "UNI26-443",
+    "question": "자산경영빅데이터학과 수강 로드맵에 BMA1022을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 2.",
+    "pages": [
+      417
+    ]
+  },
+  {
+    "key": "2f559f581332d5fc096f",
+    "id": "UNI26-444",
+    "question": "사회복지학과 수강 로드맵에 CFA0135을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 4, 학기 1.",
+    "pages": [
+      160
+    ]
+  },
+  {
+    "key": "95a2546567c9e907d857",
+    "id": "UNI26-445",
+    "question": "산업디자인학과 수강 로드맵에 DEA0344을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 2.",
+    "pages": [
+      310
+    ]
+  },
+  {
+    "key": "c6ed8afebe110f81f6aa",
+    "id": "UNI26-446",
+    "question": "일어일문학과 수강 로드맵에 JPA0050을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 2, 학기 1.",
+    "pages": [
+      98
+    ]
+  },
+  {
+    "key": "2d9a1eb93f16f78c4105",
+    "id": "UNI26-447",
+    "question": "우주항공공학부 수강 로드맵에 APA1018을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      398
+    ]
+  },
+  {
+    "key": "a8858c71870e7e04c594",
+    "id": "UNI26-448",
+    "question": "건축학부 건축학전공(5년제) 수강 로드맵에 ARA0142을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      257
+    ]
+  },
+  {
+    "key": "031da13702da9dfce9e7",
+    "id": "UNI26-449",
+    "question": "법학과 수강 로드맵에 LAA0015을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?",
+    "fixture": null,
+    "primer": "",
+    "category": "편성",
+    "expected": "표의 학년 3, 학기 1.",
+    "pages": [
+      125
+    ]
+  },
+  {
+    "key": "8dd4aae551f37ae63403",
+    "id": "UNI26-450",
+    "question": "『국어음운론』이 국어국문학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      80
+    ]
+  },
+  {
+    "key": "489fed699caf8519ef6f",
+    "id": "UNI26-451",
+    "question": "에너지기계공학과 다음 학기 계획에 할애할 학생연구프로젝트(URP)Ⅰ(EHA0022)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      404
+    ]
+  },
+  {
+    "key": "ae611f20ee6d484a060c",
+    "id": "UNI26-452",
+    "question": "기초과학부 수리과학전공 다음 학기 계획에 할애할 수치해석학2(MAA2019)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      324
+    ]
+  },
+  {
+    "key": "d238c87ede1f9a15f6a1",
+    "id": "UNI26-453",
+    "question": "기초과학부 반도체물리학전공 다음 학기 계획에 할애할 학생연구프로젝트2 (URP2)(SNA1004)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      327
+    ]
+  },
+  {
+    "key": "3c69358b9783bdd243ca",
+    "id": "UNI26-454",
+    "question": "『비교정치론』이 국제관계학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      137
+    ]
+  },
+  {
+    "key": "ecc3825d1f6f9fb8ce79",
+    "id": "UNI26-455",
+    "question": "특수교육과 다음 학기 계획에 할애할 특수교과교재연구및지도법 (캡스톤디자인)(SEA0239)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      114
+    ]
+  },
+  {
+    "key": "3918d876167a442a11fa",
+    "id": "UNI26-456",
+    "question": "『대기오염개론』이 스마트그린공학부 환경에너지공학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      237
+    ]
+  },
+  {
+    "key": "a845ae396e2a270b0585",
+    "id": "UNI26-457",
+    "question": "기계공학부 기계공학전공 다음 학기 계획에 할애할 재료강도학(MNA0030)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      462
+    ]
+  },
+  {
+    "key": "aa5fe6633a4095193e0c",
+    "id": "UNI26-458",
+    "question": "『도로공학』이 스마트그린공학부 건설시스템공학전공에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      245
+    ]
+  },
+  {
+    "key": "fb680cf12879b1186dd7",
+    "id": "UNI26-459",
+    "question": "반도체물리학과 다음 학기 계획에 할애할 반도체물성및실험2(PSA0090)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      446
+    ]
+  },
+  {
+    "key": "6d007d0d1de72f39c571",
+    "id": "UNI26-460",
+    "question": "『재무행정론』이 행정학과(주/야)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      132
+    ]
+  },
+  {
+    "key": "4b6be40217e5b844d227",
+    "id": "UNI26-461",
+    "question": "『영국의문화』이 영어영문학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      85
+    ]
+  },
+  {
+    "key": "85afd6644ab38f96b28d",
+    "id": "UNI26-462",
+    "question": "『물류시스템』이 산업시스템공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      225
+    ]
+  },
+  {
+    "key": "029ed9dcfa7e60ae41ef",
+    "id": "UNI26-463",
+    "question": "『오션모빌리티종합실험( 캡스톤디자인)』이 스마트오션모빌리티공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      232
+    ]
+  },
+  {
+    "key": "ab3ccd6d7c2fbcb1156b",
+    "id": "UNI26-464",
+    "question": "신소재공학부 다음 학기 계획에 할애할 표준현장실습4(MSA0070)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "12학점",
+    "pages": [
+      439
+    ]
+  },
+  {
+    "key": "52d8f4b37990346667d8",
+    "id": "UNI26-465",
+    "question": "『서양고.중세사』이 사학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      103
+    ]
+  },
+  {
+    "key": "fd81f63bc0ae8decae45",
+    "id": "UNI26-466",
+    "question": "『현장역량강화학습4』이 에너지융합공학과(계약학과)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      427
+    ]
+  },
+  {
+    "key": "c3505b3efd44a950dfbd",
+    "id": "UNI26-467",
+    "question": "AI생명과학과 다음 학기 계획에 할애할 AI학생연구프로젝트 (URP)I(BOA2051)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      385
+    ]
+  },
+  {
+    "key": "f891ef50aa35314bcdfe",
+    "id": "UNI26-468",
+    "question": "『PR의이해』이 미디어커뮤니케이션학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      151
+    ]
+  },
+  {
+    "key": "8f5aadc32ec3e77c3e15",
+    "id": "UNI26-469",
+    "question": "『과학기술정책론』이 기술경영공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      353
+    ]
+  },
+  {
+    "key": "fc6f416e443b2994929a",
+    "id": "UNI26-470",
+    "question": "첨단바이오학부 생명보건학전공 다음 학기 계획에 할애할 학생연구프로젝트1 (URP1)(ABA1003)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      342
+    ]
+  },
+  {
+    "key": "eb5e0974f52bd2d88f29",
+    "id": "UNI26-471",
+    "question": "『전공탐색I』이 독어독문학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      88
+    ]
+  },
+  {
+    "key": "50fe178638005e1f0147",
+    "id": "UNI26-472",
+    "question": "글로벌비즈니스학부 다음 학기 계획에 할애할 재무학원론(GBA2015)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      171
+    ]
+  },
+  {
+    "key": "e4dcdd76615081780f8f",
+    "id": "UNI26-473",
+    "question": "인공지능공학과 다음 학기 계획에 할애할 인공지능융합개론(AIA1002)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      372
+    ]
+  },
+  {
+    "key": "772afb65784a4be06fce",
+    "id": "UNI26-474",
+    "question": "『영상으로이해하는중국』이 중국학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      143
+    ]
+  },
+  {
+    "key": "223f0291a6892caa43aa",
+    "id": "UNI26-475",
+    "question": "『관리회계(캡스톤디자인)』이 회계학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      185
+    ]
+  },
+  {
+    "key": "40d3654400520782091f",
+    "id": "UNI26-476",
+    "question": "『환경사회학』이 사회학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      148
+    ]
+  },
+  {
+    "key": "d4ac12a0def00f5e1e9e",
+    "id": "UNI26-477",
+    "question": "『증권시장론』이 경영학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      180
+    ]
+  },
+  {
+    "key": "32ae6636bb1ee18ec2ac",
+    "id": "UNI26-478",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 다음 학기 계획에 할애할 실감미디어스튜디오(NCA3009)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      349
+    ]
+  },
+  {
+    "key": "59c59a20522a7c9ffd2a",
+    "id": "UNI26-479",
+    "question": "간호학과 다음 학기 계획에 할애할 인간성장과발달(NSA0121)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      216
+    ]
+  },
+  {
+    "key": "fafba0758ad20929f461",
+    "id": "UNI26-480",
+    "question": "『프론티어공학설계』이 메카융합공학과(야)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      290
+    ]
+  },
+  {
+    "key": "26610908afb895e1e1d0",
+    "id": "UNI26-481",
+    "question": "스마트헬스케어학과 다음 학기 계획에 할애할 웰니스여가및레크리에이션(AHA0109)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      433
+    ]
+  },
+  {
+    "key": "2446227e5faf20cddd76",
+    "id": "UNI26-482",
+    "question": "『드론이해및운용』이 빅데이터창업비즈니스학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      423
+    ]
+  },
+  {
+    "key": "327428ae2e262ab5a3cd",
+    "id": "UNI26-483",
+    "question": "『한국무용의전통과 현대적재해석』이 무용학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      316
+    ]
+  },
+  {
+    "key": "d1165ef9aa4b70edc446",
+    "id": "UNI26-484",
+    "question": "신산업융합경영학과(야) 다음 학기 계획에 할애할 국제관계와기술경쟁(NBA0084)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      471
+    ]
+  },
+  {
+    "key": "b595f4024fe64bd9485f",
+    "id": "UNI26-485",
+    "question": "유아교육과 다음 학기 계획에 할애할 유아교사론(어드벤처디자인)(EDA0112)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      119
+    ]
+  },
+  {
+    "key": "edc743e84bbd65511370",
+    "id": "UNI26-486",
+    "question": "『문화행정을위한기초NCS』이 음악과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      297
+    ]
+  },
+  {
+    "key": "c10d35dd745c3e757e44",
+    "id": "UNI26-487",
+    "question": "모빌리티기계공학과 다음 학기 계획에 할애할 기구학(EOA0006)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      410
+    ]
+  },
+  {
+    "key": "ac3a83c1a472713183e9",
+    "id": "UNI26-488",
+    "question": "생명보건학부 다음 학기 계획에 할애할 세포생물학(BHA2003)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      455
+    ]
+  },
+  {
+    "key": "d3f9239228ee18393e59",
+    "id": "UNI26-489",
+    "question": "『국제조세정책』이 세무학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      190
+    ]
+  },
+  {
+    "key": "bb582e8b04947516eeb3",
+    "id": "UNI26-490",
+    "question": "기초과학부 에너지화학전공 다음 학기 계획에 할애할 학생연구프로젝트1 (URP1)(SNA1003)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      332
+    ]
+  },
+  {
+    "key": "fdb782c8f09bc82737e5",
+    "id": "UNI26-491",
+    "question": "『무역정책론』이 국제무역학과(주간)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      175
+    ]
+  },
+  {
+    "key": "aaa496a4755c9f265ed5",
+    "id": "UNI26-492",
+    "question": "AI전기공학과 다음 학기 계획에 할애할 AI전력시스템설계(ESA1155)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      367
+    ]
+  },
+  {
+    "key": "7cbee3fbcba82776eb04",
+    "id": "UNI26-493",
+    "question": "『어패럴테크니컬디자인 (캡스톤디자인)』이 의류학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      201
+    ]
+  },
+  {
+    "key": "7bcd761e87051d74a87c",
+    "id": "UNI26-494",
+    "question": "수학과 다음 학기 계획에 할애할 복소수함수론1(AMA0014)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "3학점",
+    "pages": [
+      442
+    ]
+  },
+  {
+    "key": "567040480049c4d32fa0",
+    "id": "UNI26-495",
+    "question": "『운동재활트레이닝』이 체육학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      212
+    ]
+  },
+  {
+    "key": "9e2cbbaf40bb47e95960",
+    "id": "UNI26-496",
+    "question": "『고급영양학』이 식품영양학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      206
+    ]
+  },
+  {
+    "key": "93520922995e36cdbf6e",
+    "id": "UNI26-497",
+    "question": "『이산수학』이 정보통신공학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      268
+    ]
+  },
+  {
+    "key": "4acea33cadbc293d6b11",
+    "id": "UNI26-498",
+    "question": "첨단바이오학부 미생물생명공학전공 다음 학기 계획에 할애할 학생연구프로젝트2 (URP2)(ABA1004)의 학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "category": "학점",
+    "expected": "2학점",
+    "pages": [
+      337
+    ]
+  },
+  {
+    "key": "a59c52f53e51d17c5d3d",
+    "id": "UNI26-499",
+    "question": "『독일철학』이 철학과에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공선택",
+    "pages": [
+      109
+    ]
+  },
+  {
+    "key": "692e756f3732277858a4",
+    "id": "UNI26-500",
+    "question": "『건축재료역학』이 건축학부 건축공학전공(4년제)에서는 어떤 이수구분으로 올라와 있나요?",
+    "fixture": null,
+    "primer": "",
+    "category": "이수구분",
+    "expected": "전공필수",
+    "pages": [
+      251
+    ]
+  }
+]

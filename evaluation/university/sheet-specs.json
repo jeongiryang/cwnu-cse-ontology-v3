@@ -1,0 +1,374 @@
+{
+  "UNI-X01": {
+    "department": "건축학부 건축공학전공(4년제)",
+    "course": [
+      "AEA0096",
+      "건축환경공학1",
+      "Architectural Environment Engineering1",
+      3,
+      "전공필수",
+      "2",
+      "1",
+      251
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "AEA0096",
+        "건축환경공학1",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 130
+  },
+  "UNI-X02": {
+    "department": "건축학부 건축학전공(5년제)",
+    "course": [
+      "ARA0116",
+      "건축개론",
+      "Architectural introduction",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      256
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "ARA0116",
+        "건축개론",
+        3,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 163
+  },
+  "UNI-X03": {
+    "department": "경영학과",
+    "course": [
+      "BAA0078",
+      "경영통계",
+      "Management Statistics",
+      3,
+      "전공필수",
+      "1",
+      "2",
+      179
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "BAA0078",
+        "경영통계",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 130
+  },
+  "UNI-X04": {
+    "department": "국어국문학과",
+    "course": [
+      "KLA0001",
+      "문학개론",
+      "Introduction to Literature",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      80
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "KLA0001",
+        "문학개론",
+        3,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 130
+  },
+  "UNI-X05": {
+    "department": "국제관계학과",
+    "course": [
+      "IRA0100",
+      "글로벌이슈와국제협력",
+      "Global Issues and International Cooperation",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      136
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "IRA0100",
+        "글로벌이슈와국제협력",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 130
+  },
+  "UNI-X06": {
+    "department": "국제무역학과(주간)",
+    "course": [
+      "ITA0183",
+      "무역학원론",
+      "International Trade Principles",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      174
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "ITA0183",
+        "무역학원론",
+        3,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 130
+  },
+  "UNI-X07": {
+    "department": "기술경영공학과",
+    "course": [
+      "IMA0005",
+      "기술경영개론",
+      "Introduction to Technology Management",
+      3,
+      "전공필수",
+      "1",
+      "2",
+      353
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "IMA0005",
+        "기술경영개론",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 140140
+  },
+  "UNI-X08": {
+    "department": "독어독문학과",
+    "course": [
+      "GMA0108",
+      "초급독일어I",
+      "German for Beginners I",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      88
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "GMA0108",
+        "초급독일어I",
+        3,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 130
+  },
+  "UNI-X09": {
+    "department": "메카융합공학과(야)",
+    "course": [
+      "MVA0051",
+      "일상속의과학기술",
+      "Science and Technology in the Life",
+      3,
+      "전공필수",
+      "2",
+      "1",
+      289
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "MVA0051",
+        "일상속의과학기술",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 130
+  },
+  "UNI-X10": {
+    "department": "무용학과",
+    "course": [
+      "DAA0001",
+      "한국무용1",
+      "Korean Dance1",
+      2,
+      "전공필수",
+      "1",
+      "1",
+      315
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "DAA0001",
+        "한국무용1",
+        2,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 130
+  },
+  "UNI-X11": {
+    "department": "미디어커뮤니케이션학과",
+    "course": [
+      "MCA0123",
+      "커뮤니케이션연구방법",
+      "Communication Research Methods",
+      3,
+      "전공필수",
+      "3",
+      "2",
+      153
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "MCA0123",
+        "커뮤니케이션연구방법",
+        3,
+        "A0",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 3,
+    "required_total": 130
+  },
+  "UNI-X12": {
+    "department": "법학과",
+    "course": [
+      "LAA0002",
+      "민법총칙 ※",
+      "General Principles of Civil Law",
+      3,
+      "전공필수",
+      "1",
+      "1",
+      124
+    ],
+    "rows": [
+      [
+        "학수번호",
+        "교과목명",
+        "취득학점",
+        "성적등급",
+        "공식인정구분"
+      ],
+      [
+        "LAA0002",
+        "민법총칙 ※",
+        3,
+        "F",
+        "전공필수"
+      ]
+    ],
+    "total_earned": 0,
+    "required_total": 135
+  }
+}
