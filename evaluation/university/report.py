@@ -53,7 +53,7 @@ def clean(text):
 
 
 def publish(run,out,legacy=False):
-    cases=read(run/"cases.json")
+    cases=read(run/"grading-cases.json") if (run/"grading-cases.json").exists() else read(run/"cases.json")
     gold=references() if legacy else {}
     source=read_jsonl(run/"responses.jsonl")
     by_key={r["key"]:r for r in source}
@@ -93,10 +93,12 @@ def publish(run,out,legacy=False):
             "latency_basis":"all available client observations, including terminal errors; separate serial measurements for documented overlaps only",
             "separate_timing_count":len(repeat_keys),
             "qualifying_model_writers":dict(Counter((r.get("writer") or {}).get("model") for r in source if (r.get("writer") or {}).get("chunks")))}
+    if (run/"reference-errata.json").is_file():result["source_reference_errata"]=read(run/"reference-errata.json")
     result["first_attempt_timings_s"]={f:distribution([r.get(f) for r in source]) for f in LATENCY}
     out.mkdir(parents=True,exist_ok=True)
     if (run/"workbooks.jsonl").is_file():
-        books=read_jsonl(run/"workbooks.jsonl");spec=read(run/"sheets.json")
+        books=read_jsonl(run/"workbooks.jsonl")
+        spec=read(run/("grading-sheets.json" if (run/"grading-sheets.json").exists() else "sheets.json"))
         if len(books)!=len(spec) or {r["id"] for r in books}!=set(spec):raise ValueError("Incomplete workbook coverage")
         if legacy:
             baseline=ROOT/"reports/history-replay/after"

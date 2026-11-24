@@ -21,7 +21,9 @@ PY
 "$python" -m evaluation.grounded_writer.reuse "$old" reports/grounded-writer/optimized reports/grounded-writer/first
 for run in "$old" "$new";do
     extra=();explicit=();mode=()
-    if [[ "$run" == "$new" ]];then extra=(--cases "$run/cases.json")
+    if [[ "$run" == "$new" ]];then
+        "$python" -m evaluation.university.reference_errata "$run"
+        extra=(--cases "$run/grading-cases.json")
     else explicit=(--explicit "$run/explicit.json");mode=(--legacy);fi
     "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader4.jsonl" \
         --protocol vllm --url "${REVIEW4_URL:-http://127.0.0.1:19631}" --model Qwen/Qwen3.5-4B --workers 12 "${extra[@]}" &

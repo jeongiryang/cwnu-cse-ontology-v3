@@ -1,0 +1,11 @@
+{
+  "sha256": "b42971f72891f3d484637583503a7c47c8ec093f9c500ea1c60dd6f95b7bac49",
+  "sheets_sha256": "766e4b38357ab6bb4d42a3b55736a626b1061540ddc6e482654ee2bf095d6c5a",
+  "frozen_utc": "2026-11-24T09:30:53.038397+00:00",
+  "before_first_answer_on_build": "87db6c0263fa957eee0955e1779f405ad18992b2",
+  "student_conversations": 4,
+  "total_turns": 12,
+  "attached_workbooks": 3,
+  "recorded_question_overlap": 0,
+  "method": "Independent synthetic student conversations; source PDF and workbook inputs checked before inference."
+}

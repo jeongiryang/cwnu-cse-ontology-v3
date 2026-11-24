@@ -38,9 +38,12 @@ def compare_sheet(sheet,actual):
     if sheet.get("issue") and not any(sheet["issue"] in a["reason"] for a in actual.get("issues",[])):
         diff.append({"field":"issues","expected":sheet["issue"]})
     return diff
-def ask(client,question,ticket=None,anchor=""):
+def ask(client,question,ticket=None,anchor="",*,room_mode=False,room_id=None):
     t=perf_counter();first=None;parts=[];pages=[];trace={};timings={};error=None;done=False
     payload={"question":question,"previous_question":anchor}
+    if room_mode:
+        payload={"question":question,"conversation_id":room_id}
+    observed_room=None;room_state={}
     if ticket:payload["audit_id"]=ticket
     with client.stream("POST","/api/chat",json=payload) as resp:
         resp.raise_for_status()
@@ -53,13 +56,15 @@ def ask(client,question,ticket=None,anchor=""):
             if event=="delta" and item["text"]:
                 if first is None and item["text"].strip():first=perf_counter()-t
                 parts.append(item["text"])
+            elif event=="conversation":observed_room=item.get("id")
             elif event=="sources":pages=item["pages"]
             elif event=="done":
-                done=True;trace=item.get("trace",{});timings=item.get("timings",{})
+                done=True;trace=item.get("trace",{});timings=item.get("timings",{});room_state=item.get("conversation",{})
             elif event=="error":
                 error={k:item.get(k) for k in ("stage","type","detail","code","partial")}
                 trace=item.get("trace",{});timings=item.get("timings",{})
-    return {"trace":trace,"recorded_utc":datetime.now(timezone.utc).isoformat(),"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
+    if room_mode and (not observed_room or room_id and room_id!=observed_room):raise RuntimeError("Room identity changed")
+    return {**({"_room":observed_room,"room_state":room_state} if room_mode else {}),"trace":trace,"recorded_utc":datetime.now(timezone.utc).isoformat(),"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
             "writer":trace.get("writer"),"intent_route":(trace.get("intent") or {}).get("route"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
             "evidence_ids":[v["id"] for v in trace.get("evidence",[]) if isinstance(v,dict) and "id" in v],
             "followup_anchor":trace.get("followup_anchor",""),"first_s":round(first,4) if first is not None else None,
@@ -69,6 +74,7 @@ def main():
     for arg in ("directory","root"):p.add_argument(arg,type=Path)
     p.add_argument("build");p.add_argument("--production",default="http://127.0.0.1:19929")
     p.add_argument("--transcripts",default="http://127.0.0.1:19853")
+    p.add_argument("--rooms",action="store_true",help="Use the normal browser conversation API, starting a fresh room per scenario")
     p.add_argument("--config-reference",help="Compare the candidate model and curriculum configuration with the live release")
     p.add_argument("--grounded-writer",help="Verify the single named output model and LLM-only mode; retain all other live settings")
     p.add_argument("--lookup-writer",help="Expected optional output model for field lookups")
@@ -114,22 +120,26 @@ def main():
             if i%100==0:verify_build()
             fx=case["fixture"];client=iso if fx else prod
             item={k:case[k] for k in ("key","id","question","fixture","primer")};item.update(build=args.build)
+            room_id=None
             def ask_with_file(text,anchor=""):
-                try:return ask(client,text,tickets.get(fx),anchor)
+                try:return ask(client,text,tickets.get(fx),anchor,room_mode=args.rooms,room_id=room_id)
                 except httpx.HTTPStatusError as exc:
                     if not fx or exc.response.status_code!=410:raise
                     ensure_upload(fx)
                     item["refreshed_expired_file"]=True
-                    return ask(client,text,tickets[fx],anchor)
+                    if room_id:raise RuntimeError("Attached file expired during the sealed conversation") from exc
+                    return ask(client,text,tickets[fx],anchor,room_mode=args.rooms)
             start=perf_counter()
             try:
                 anchor=""
                 if case["primer"]:
                     item["prior"]=ask_with_file(case["primer"])
+                    room_id=item["prior"].pop("_room",None)
                     if not item["prior"]["done"]:raise RuntimeError("Prior turn did not complete")
                     anchor=item["prior"]["followup_anchor"]
                 start=perf_counter()
                 answer=ask_with_file(case["question"],anchor)
+                answer.pop("_room",None)
                 item.update(answer)
                 if args.grounded_writer and answer["done"]:
                     writer=answer.get("writer") or {}

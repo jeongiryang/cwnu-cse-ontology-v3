@@ -61,7 +61,21 @@ async def run(args):
                 archived=(row.get("writer") or {}).get("evidence_sha256")
                 fixture=row["fixture"]
                 if fixture and fixture not in ledgers:ledgers[fixture]=unpack_sheet(args.release,directory,sheets[fixture],knowledge)
-                anchor=(row.get("prior") or {}).get("followup_anchor","")
+                prior=row.get("prior") or {}
+                anchor=prior.get("followup_anchor","")
+                context={}
+                if "room_state" in row:
+                    from curriculum.chat_rooms import ChatRooms
+                    history=[]
+                    if prior:
+                        temporary=ChatRooms()
+                        try:
+                            ticket=temporary.begin(None,row["primer"])
+                            temporary.finish(ticket,row["primer"],prior["answer"],prior["trace"])
+                            history=temporary.begin(ticket.room,row["question"]).turns
+                        finally:temporary.close()
+                    context={"room_history":history}
+                    anchor=""
                 if not row.get("done"):
                     observed={"match":False,"error":row.get("error")}
                 elif "parameterized" in row.get("routes",[]):
@@ -95,13 +109,15 @@ async def run(args):
                                         row["evidence_ids"]==[r["id"] for r in trace.get("evidence",[])] and
                                         row["routes"]==trace.get("routes"))
                         if archived:
-                            signature=writer_evidence.evidence_signature(question,packet,pages,trace.get("interview_refs"))
+                            presentation=(trace.get("conversation") or {}).get("presentation_request")
+                            delivered=question+"\n현재 요청한 설명 방식: "+presentation if presentation else question
+                            signature=writer_evidence.evidence_signature(delivered,packet,pages,trace.get("interview_refs"))
                             observed.update(match=observed["match"] and signature==archived,verification="writer_input_sha256")
                         else:observed["verification"]="source_ids_routes_and_fields"
                         return
                         yield
                     with patch.object(chat,"generate_body",intercept):
-                        async for event,payload in chat.answer(knowledge,models,row["question"],ledgers.get(fixture),anchor):
+                        async for event,payload in chat.answer(knowledge,models,row["question"],ledgers.get(fixture),anchor,**context):
                             if event=="error":observed.update(match=False,error=payload.get("detail"))
                 out.write(json.dumps({"key":row["key"],"id":row["id"],**observed},ensure_ascii=False,separators=(",",":"))+"\n")
     finally:

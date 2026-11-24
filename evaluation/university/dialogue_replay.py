@@ -43,15 +43,21 @@ def main():
     parser.add_argument("--endpoint",required=True)
     parser.add_argument("--build",required=True)
     parser.add_argument("--mode",required=True,choices=("anchor","room"))
+    parser.add_argument("--sheets",type=Path,help="Sealed workbook inputs for conversations with an attachment")
     a=parser.parse_args()
     a.directory.mkdir(parents=True,exist_ok=True)
     cases=[];scenarios=json.loads(a.scenarios.read_bytes())
+    sheets=json.loads(a.sheets.read_bytes()) if a.sheets else {}
     for session in scenarios:
+        fixture=session.get("fixture")
+        if fixture and fixture not in sheets:raise ValueError("Unknown conversation workbook")
         keys=[];earlier=[]
         for i,turn in enumerate(session["turns"],1):
             identifier=f"{session['id']}-{i}"
-            key=sha256(json.dumps([identifier,*earlier,turn["question"]],ensure_ascii=False).encode()).hexdigest()[:20]
-            cases.append({**turn,"key":key,"id":identifier,"fixture":None,"primer":earlier[-1] if earlier else "",
+            condition=[identifier,*earlier,turn["question"]]
+            if fixture:condition.extend([fixture,sheets[fixture]["sha256"],sheets[fixture]["form"]])
+            key=sha256(json.dumps(condition,ensure_ascii=False).encode()).hexdigest()[:20]
+            cases.append({**turn,"key":key,"id":identifier,"fixture":fixture,"primer":earlier[-1] if earlier else "",
                           "prior_keys":list(keys),"scenario":session["id"],"perspective":session["perspective"]})
             keys.append(key);earlier.append(turn["question"])
     log=a.directory/"responses.jsonl"
@@ -67,6 +73,20 @@ def main():
             if health["build"]!=a.build:raise ValueError("Service build changed")
             return health
         (a.directory/"health.json").write_text(json.dumps(verify(),ensure_ascii=False),encoding="utf8")
+        tickets={}
+        if sheets:
+            from evaluation.history_replay.replay import upload, compare_sheet
+            root=Path(__file__).resolve().parents[2]
+            path=a.directory/"sheets.json"
+            if path.exists() and json.loads(path.read_bytes())!=sheets:raise ValueError("Workbook conditions changed")
+            path.write_text(json.dumps(sheets,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+            recorded=a.directory/"workbooks.jsonl"
+            seen={r["id"] for r in map(json.loads,recorded.read_bytes().splitlines())} if recorded.exists() else set()
+            for key,spec in sheets.items():
+                cap,result,elapsed=upload(client,root,spec,a.directory)
+                tickets[key]=cap
+                if key not in seen:append(recorded,{"id":key,"build":a.build,"form":spec["form"],"sha256":spec["sha256"],
+                        "expected":spec["expected"],"actual":result,"differences":compare_sheet(spec,result),"elapsed_s":elapsed})
         for session in scenarios:
             turns=[r for r in cases if r["scenario"]==session["id"]]
             if all(r["key"] in done_keys for r in turns):continue
@@ -74,6 +94,7 @@ def main():
             room=None;anchor=""
             for turn in turns:
                 packet={"question":turn["question"]}
+                if turn["fixture"]:packet["audit_id"]=tickets[turn["fixture"]]
                 if a.mode=="room":packet["conversation_id"]=room
                 else:packet["previous_question"]=anchor
                 returned,obs=capture(client,packet)

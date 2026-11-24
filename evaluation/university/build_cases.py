@@ -42,6 +42,11 @@ MANUAL=[
 ]
 
 
+def scalar_credit(value):
+    tokens=(value or "").split()
+    return int(tokens[0]) if tokens and len(set(tokens))==1 and tokens[0].isdigit() else None
+
+
 def scan():
     catalog=defaultdict(list);tracks={};deps=[]
     with pdfplumber.open(SOURCE) as doc:
@@ -76,8 +81,8 @@ def scan():
                     if "이수유형" in h and "졸업학점" in h:
                         for a in t[1:]:
                             if CLEAN(a[h.index("이수유형")])!="단일전공":continue
-                            total=CLEAN(a[h.index("졸업학점")]);gap=CLEAN(a[h.index("졸업잔여학점")]) if "졸업잔여학점" in h else ""
-                            if total.isdigit() and gap.isdigit():tracks[dep]=(int(total),int(gap),n)
+                            total=scalar_credit(a[h.index("졸업학점")]);gap=scalar_credit(a[h.index("졸업잔여학점")]) if "졸업잔여학점" in h else None
+                            if total is not None and gap is not None:tracks[dep]=(total,gap,n)
                 p.close()
     return catalog,tracks
 
