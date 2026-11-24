@@ -6,6 +6,9 @@ import json
 import re
 from time import perf_counter
 
+from .deadlines import INTENT_SECONDS, CYPHER_SECONDS
+from .pasted_input import pasted_request
+from .conversation import SCOPE
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .grounding import academic_focus, segment_end, validate_segment
@@ -42,17 +45,20 @@ def msg(system,user):
     return [{"role":"system","content":system},{"role":"user","content":user}]
 
 
-async def answer(knowledge,models,question,audit=None,previous_question=""):
+async def answer(knowledge,models,question,audit=None,previous_question="",request_trace=None):
     start=perf_counter()
     timings={}
-    trace={"query":None,"query_error":None,"routes":[]}
+    trace={} if request_trace is None else request_trace
+    trace.update(query=None,query_error=None,routes=[])
     def elapsed():return round((perf_counter()-start)*1000,1)
     def span(t):return round((perf_counter()-t)*1000,1)
     stage="의도"
     try:
         yield "status",{"stage":stage}
         t=perf_counter()
-        service,question=interpret(knowledge,question,previous_question,audit)
+        paste,question=pasted_request(question)
+        if paste:service=SCOPE
+        else:service,question=interpret(knowledge,question,previous_question,audit)
         if not service:
             third_party=other_record_request(question)
             local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None
@@ -134,8 +140,13 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             intent={"route":"course" if direct else "summary","labels":[],"keywords":[],"names":[],"track":"","pages":[]}
             trace["routes"].append("scoped_retrieval")
         else:
-            raw=await models.generate("intent",msg(INTENT_PROMPT,question),budget=300,schema=INTENT_SCHEMA)
-            intent=json.loads(raw)
+            try:
+                async with asyncio.timeout(INTENT_SECONDS):
+                    raw=await models.generate("intent",msg(INTENT_PROMPT,question),budget=300,schema=INTENT_SCHEMA)
+                intent=json.loads(raw)
+            except TimeoutError:
+                intent={"route":"course" if direct else "summary","labels":[],"keywords":[],"names":[],"track":"","pages":[]}
+                trace["routes"].append("intent_timeout_parameterized")
         if intent["route"] not in INTENT_SCHEMA["properties"]["route"]["enum"]:
             raise ValueError("의도 형식 오류")
         timings["intent_ms"]=span(t)
@@ -155,17 +166,23 @@ async def answer(knowledge,models,question,audit=None,previous_question=""):
             if topics:
                 prompt+="\nAvailable query terms are auxiliary source lookups. Follow (v:CurriculumQueryTerm {project:'cwnu-cse-ontology-v3',id:'<topic>'})-[:<relationship>]->(n:CurriculumLiteral). Return source n.id. "+json.dumps({k:list(t['links']) for k,t in topics.items()},ensure_ascii=False)
             t=perf_counter()
-            query=await models.generate("cypher",msg(prompt,question+"\n"+json.dumps(intent,ensure_ascii=False)),budget=380)
+            try:
+                async with asyncio.timeout(CYPHER_SECONDS):
+                    query=await models.generate("cypher",msg(prompt,question+"\n"+json.dumps(intent,ensure_ascii=False)),budget=380)
+            except TimeoutError:
+                query=""
+                trace["routes"].append("cypher_timeout_parameterized")
+                trace["query_error"]="generation deadline"
             query=re.sub(r"^\s*```(?:cypher)?\s*|\s*```\s*$","",query,flags=re.I).strip()
             trace["query"]=query
             timings["cypher_ms"]=span(t)
             t=perf_counter()
             try:
-                ids=await asyncio.to_thread(knowledge.generated_ids,query)
+                if query:ids=await asyncio.to_thread(knowledge.generated_ids,query)
             except Exception as exc:
                 trace["query_error"]=type(exc).__name__+": "+str(exc).split("\n")[0][:220]
             timings["generated_db_ms"]=span(t)
-            trace["routes"].append("generated")
+            if query:trace["routes"].append("generated")
         else:
             timings["cypher_ms"]=0
         stage="근거 조회"

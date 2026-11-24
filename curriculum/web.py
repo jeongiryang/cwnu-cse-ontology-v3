@@ -4,6 +4,7 @@ from pathlib import Path
 import asyncio
 import json
 import os
+import logging
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
@@ -53,6 +54,11 @@ def home():
     return FileResponse(ROOT/"web"/"index.html")
 
 
+@app.get("/answer-view.js")
+def answer_view():
+    return FileResponse(ROOT/"web"/"answer-view.js",media_type="text/javascript")
+
+
 @app.get("/source.pdf")
 def source_file():
     return FileResponse(SOURCE,media_type="application/pdf")
@@ -77,12 +83,15 @@ def source_page(page:int):
 
 @app.post("/api/chat")
 async def chat(item:Question):
+    started=asyncio.get_running_loop().time()
     if not item.question.strip():raise HTTPException(422,"질문이 필요합니다.")
     result=app.state.audits.get(item.audit_id) if item.audit_id else None
     if item.audit_id and result is None:
         raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
     async def events():
-        async for event,payload in observed_answer(answer,app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question):
+        async for event,payload in observed_answer(answer,app.state.knowledge,app.state.models,item.question.strip(),result,item.previous_question,stream_start=started):
+            if event in ('done','error') and (event=='error' or payload['timings'].get('total_ms',0)>=8000):
+                logging.getLogger('uvicorn.error').info('chat_latency %s',json.dumps({'build':app.state.build,'event':event,'stage':payload.get('stage'),'code':payload.get('code'),'routes':payload['trace'].get('routes',[]),'timings':payload['timings']},ensure_ascii=False))
             yield f"event: {event}\ndata: {json.dumps(payload,ensure_ascii=False)}\n\n"
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-store, no-transform","X-Accel-Buffering":"no"})
 

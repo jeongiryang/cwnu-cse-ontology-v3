@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터공학과 교육과정</title>
 <style>
 :root{font-family:"Work Sans","Malgun Gothic",sans-serif;color:#182924;background:#f7f9f7;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:840px;margin:0 auto;padding:36px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.05em;margin:0}a{color:#17644c}section,details.panel{background:white;border:1px solid #d6dfd8;border-radius:12px;padding:20px;margin-bottom:16px}form{margin:0}textarea,select,input[type=number],input[type=file]{font:inherit;border:1px solid #becec4;border-radius:6px;padding:8px;width:100%;background:white;color:inherit}textarea{resize:vertical;min-height:75px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.status{font-size:.9rem;color:#56695e}button{font:inherit;font-weight:650;background:#18583d;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}summary{font-weight:650;cursor:pointer}.answer{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.turn{border-top:1px solid #e1e8e2;padding:16px 0}.turn h3{margin:0 0 10px;font-size:1rem}.refs{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}.grid{margin:16px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}label{display:block;font-size:.9rem}label select,label input{margin-top:5px}label.check{display:inline-block;margin:6px 12px 6px 0}.scroll{overflow:auto}table{border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #dde5dd;vertical-align:top}th{background:#f2f6f3}.fail{color:#932e1f}.review{color:#7e560d}.ok{color:#18583d}#chatlog:empty{display:none}
+.answer.formatted{white-space:normal;line-height:1.7;word-break:keep-all}.answer.formatted p,.answer.formatted ul,.answer.formatted ol,.answer.formatted pre{margin:.55em 0}.answer.formatted h4{font-size:1rem;margin:1em 0 .25em}.answer.formatted>:first-child{margin-top:0}.answer.formatted ul,.answer.formatted ol{padding-inline-start:1.5em}.answer.formatted li+li{margin-top:.22em}.answer.formatted code{font-size:.9em}.answer.formatted pre{white-space:pre-wrap;padding:.65em;background:#f2f6f3;border-radius:5px}.turn-notice{margin:.35em 0;color:#7b4c25;font-size:.9rem}
 </style></head><body><main>
 <header><h1>컴퓨터공학과 교육과정</h1><a href="/source.pdf" target="_blank" rel="noopener">원문 PDF</a></header>
 <section aria-label="교육과정 질문"><div id="chatlog" aria-live="off"></div><form id="chat"><label for="q">교육과정 질문</label><textarea id="q" maxlength="3000" required></textarea><div class="bar"><span class="status" id="cs" role="status"></span><button id="send">질문하기</button></div></form></section>
@@ -15,7 +16,7 @@
 <label class="check"><input type="checkbox" name="english_exempt"> 대학영어 이수면제 확인됨</label>
 <label class="check"><input type="checkbox" name="international"> 외국인 유학생</label>
 <div class="bar"><span class="status" id="us" role="status"></span><button id="runAudit">판정하기</button></div></form><div id="auditResult"></div></details>
-</main><script>
+</main><script src="/answer-view.js"></script><script>
 const el=id=>document.getElementById(id);
 let auditId=null, auditVersion=0, previousQuestion='';
 el('upload').addEventListener('change',()=>{auditId=null;previousQuestion='';auditVersion++;el('auditResult').replaceChildren();el('us').textContent='';});
@@ -23,17 +24,18 @@ function add(parent,tag,text,cls){const n=document.createElement(tag);if(text!==
 function refs(parent,pages){const r=add(parent,'div',undefined,'refs');for(const p of pages){const a=add(r,'a',p+'쪽');a.href='/source.pdf#page='+p;a.target='_blank';a.rel='noopener'}}
 function table(parent,headers,rows){const box=add(parent,'div',undefined,'scroll');const t=add(box,'table');const h=add(t,'tr');for(const c of headers)add(h,'th',c);for(const row of rows){const tr=add(t,'tr');for(const x of row)add(tr,'td',String(x??''))}}
 el('chat').onsubmit=async e=>{e.preventDefault();const question=el('q').value.trim();if(!question)return;el('send').disabled=true;
+const deadline=chatDeadline();
 const turn=add(el('chatlog'),'article',undefined,'turn');add(turn,'h3',question);const a=add(turn,'div','', 'answer');let pages=[],rows=[],finished=false;
-try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:auditId,previous_question:previousQuestion})});if(!response.ok){const error=await response.json();throw Error(error.detail||'요청 실패 '+response.status)}
+try{const response=await fetch('/api/chat',{method:'POST',signal:deadline.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:auditId,previous_question:previousQuestion})});if(!response.ok){const error=await response.json();throw Error(error.detail||'요청 실패 '+response.status)}
 el('q').value='';const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();let buffer='';
-while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=chunk.value;let at;
+stream: while(true){const chunk=await reader.read();if(chunk.done)break;buffer+=chunk.value;let at;
 while((at=buffer.indexOf('\n\n'))!==-1){const lines=buffer.slice(0,at).split('\n');buffer=buffer.slice(at+2);const event=lines[0].slice(7);const data=JSON.parse(lines[1].slice(6));
-if(event==='delta'){el('cs').textContent='답변 중';a.append(document.createTextNode(data.text))}
+if(event==='delta'){if(data.text.trim())deadline.bodyStarted();el('cs').textContent='답변 중';a.append(document.createTextNode(data.text))}
 else if(event==='status')el('cs').textContent=data.stage+' 중';
 else if(event==='sources')pages=data.pages;else if(event==='rows')rows=data.rows;
-else if(event==='done'){finished=true;previousQuestion=data.trace?.followup_anchor||'';el('cs').textContent='답변 완료'}else if(event==='error')throw Error(data.stage+' 단계 오류 · '+data.type)}}if(!finished)throw Error('응답 연결이 중단됐습니다.');
+else if(event==='done'){finished=true;previousQuestion=data.trace?.followup_anchor||'';renderCompletedAnswer(a);el('cs').textContent='답변 완료';break stream}else if(event==='error')throw Error(data.type==='DeadlineExceeded'?data.detail:data.stage+' 단계에서 응답을 마치지 못했습니다.')}}if(!finished)throw Error('응답 연결이 중단됐습니다.');
 refs(turn,pages);if(rows.length){const d=add(turn,'details');add(d,'summary','조회한 전체 목록 ('+rows.length+')');table(d,['쪽','항목'],rows.map(r=>[r.page,r.text]))}
-}catch(err){el('cs').textContent=err.message}finally{el('send').disabled=false;el('q').focus()}};
+}catch(err){const msg=deadline.message||err.message;add(turn,'p',(a.textContent?'답변 중단 · ':'')+msg,'turn-notice');el('cs').textContent='다시 질문할 수 있습니다.'}finally{deadline.close();el('send').disabled=false;el('q').focus()}};
 el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);for(const k of ['complete','english_exempt','international'])fd.set(k,String(form.elements[k].checked));
 auditId=null;previousQuestion='';const version=++auditVersion;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
 try{const r=await fetch('/api/audit',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'입력을 확인해 주세요.');
