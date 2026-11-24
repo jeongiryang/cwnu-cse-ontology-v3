@@ -6,7 +6,7 @@ import re
 import httpx
 
 from .chat_rooms import model_history
-from .conversation import CONTROL, OPERATIONS, OUTSIDE
+from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL
 from .university_graph import DEPARTMENTS, norm
 
 DEPENDENT=re.compile(r"방금|아까|앞서|앞에서|이전|처음말|그(?:럼|중|건|거|것|쪽|때|학과|전공|과목|수업|항목|숫자|부분|조건|예외|수치|둘)|거기|같은(?:항목|과목|기준)|두번째|첫번째|둘째|전자|후자|정정|잘못말|말고|다시|이어서|왜그|표로|한문장|한줄|요약|더자세|쉽게설명|근거.{0,4}(면|쪽)|(?:은|는|도)요[?.!？]?$")
@@ -110,7 +110,7 @@ def direct_followup(knowledge,question,last):
 async def resolve(knowledge,models,question,prior,audit=None):
     q=norm(question)
     fresh={"action":"new","lookup":requested_subject(knowledge,question),"turns":[]}
-    if CONTROL.search(q) or OPERATIONS.search(question) or OUTSIDE.search(q):
+    if CONTROL.search(q) or OPERATIONS.search(question) or OUTSIDE.search(q) or SOCIAL.fullmatch(q):
         return dict(fresh,remember=False)
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
@@ -124,15 +124,24 @@ async def resolve(knowledge,models,question,prior,audit=None):
     if pending=="학과·전공" and "건축" in last["resolved"] and re.fullmatch(r"[45]년제(?:요|입니다|예요|에요)?[.!?]?",q):
         duration=q[:3]
         named=[s["title"] for s in knowledge.university.scopes if s["title"].startswith("건축학부 ") and duration in s["title"]]
+    if len(named)==1 and credit_field(question) and not re.search("같은|방금|아까|차이|그중|단일이라고",q):
+        return check_scope(knowledge,fresh,audit)
     short=len(q)<37 and not re.search(r"근데|새로|다른질문|졸업.{0,12}몇|대신질문",q)
     if pending and short and (pending=="학과·전공" and len(named)==1 or pending=="이수유형" and any(t in q for t in TRACKS)):
         detail=" ".join(dict.fromkeys([question,*named]))
         resumed={"action":"lookup","lookup":last["resolved"]+" / "+detail,"turns":[last["n"]]}
         return check_scope(knowledge,resumed,audit)
-    requires=bool(DEPENDENT.search(q) or pending and short or re.fullmatch(r"(왜요|왜죠|예를들면|다음은|예외는|그리고|근거는)[.?!？]*",q))
+    elliptical=(len(q)<55 and not named and not identifiers(question)
+                and re.search("영문명|학수번호|편성학기|몇학점|학점만|합계도|같이|근거|성적표없이|요건만|왜|예외|예시|어떻게|도알려|수치는|그게|만약",q))
+    requires=bool(DEPENDENT.search(q) or pending and short or elliptical or re.fullmatch(r"(왜요|왜죠|예를들면|다음은|예외는|그리고|근거는)[.?!？]*",q))
     if not requires:return check_scope(knowledge,fresh,audit)
     quick=direct_followup(knowledge,question,last) if not pending else None
     if quick:return check_scope(knowledge,quick,audit)
+    if (any(t.get("evidence") or t.get("subjects") or t.get("pages") for t in prior)
+            or named and pending or audit):
+        # A single writer can resolve references against freshly read rows. Avoid making
+        # the student wait for a second model to restate a question the graph can already ground.
+        return {"action":"grounded","lookup":question,"turns":[t["n"] for t in prior]}
     history=model_history(prior)
     data={"최근문답":history,"현재질문":question}
     allowed={r["n"] for r in history}

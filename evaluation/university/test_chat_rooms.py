@@ -97,6 +97,21 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(message["최근문답"][0]["답변"],turns[0]["a"])
         self.assertNotIn("비교했습니다",plan["lookup"])
 
+    async def test_graph_backed_followup_requires_one_writer_only(self):
+        turns=[{"n":1,"q":"간호학과 확인","resolved":"간호학과 졸업 기준","a":"간호학과 기준입니다.",
+                "evidence":["학점구조 행"],"pages":[215],"subjects":["간호학과"]}]
+        plan=await resolve(self.knowledge,self.model,"그 수치의 원본 PDF 면은요?",turns)
+        self.assertEqual(plan["action"],"grounded")
+        self.model.generate.assert_not_awaited()
+
+    def test_nested_headers_preserve_underlying_scope(self):
+        from curriculum.university_query import track_values
+        row={"values":json.dumps([["전공 / 심화전공 / 계","114"],["졸업 학점","140 140"]])}
+        self.assertEqual(track_values(row),{"전공합계":114,"졸업총학점":140})
+        named={"values":json.dumps([["전공 / 주트랙 / 계","63"],["전공 / 융합전공","33"]])}
+        self.assertNotIn("전공합계",track_values(named))
+        self.assertEqual(track_values(named)["원표의전공별소계"],{"전공 / 주트랙 / 계":"63"})
+
     async def test_changed_or_invented_entity_is_rejected(self):
         turns=[{"n":1,"q":"간호학과","resolved":"간호학과 졸업 기준","a":"간호학과 기준입니다."}]
         self.model.generate.return_value=json.dumps({"action":"lookup","turns":[1],"query":"간호학과 ABC9999 학점","missing":""})

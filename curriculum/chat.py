@@ -17,7 +17,8 @@ from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
-from .context_resolution import resolve as resolve_context
+from .context_resolution import departments as conversation_departments, resolve as resolve_context
+from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
@@ -62,9 +63,24 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
             context=await resolve_context(knowledge,models,question,history,audit)
             if context["action"]=="restate":context["presentation_request"]=question
+            context["subjects"]=conversation_departments(knowledge,context["lookup"])
             trace["conversation"]=context
             timings["context_ms"]=span(context_start)
             question=context["lookup"]
+            if context["action"]=="grounded":
+                timings["intent_ms"]=span(t)
+                start_db=perf_counter();stage="근거 조회"
+                packet,pages,records=await asyncio.to_thread(contextual_packet,knowledge,question,history,audit)
+                context["subjects"]=packet["현재 조회 학과"]
+                trace.update(routes=["conversation_evidence"],document="university-2026",evidence=records,
+                             fields=["verified_history_sources"],followup_anchor=question)
+                timings.update(db_ms=span(start_db),cypher_ms=0)
+                yield "sources",{"pages":pages,"document":"university-2026"}
+                stage="한국어 답변"
+                async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):yield event
+                timings["total_ms"]=elapsed()
+                yield "done",{"timings":timings,"trace":trace}
+                return
             if context["action"]=="clarify":
                 service={"처리":"질문 주제 확인","확인할 항목":context["missing"],"후보":context["candidates"]}
                 clarification=True

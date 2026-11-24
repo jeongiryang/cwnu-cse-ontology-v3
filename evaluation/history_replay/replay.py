@@ -51,13 +51,13 @@ def ask(client,question,ticket=None,anchor=""):
             if not line.startswith("data: "):continue
             item=json.loads(line[6:])
             if event=="delta" and item["text"]:
-                if first is None:first=perf_counter()-t
+                if first is None and item["text"].strip():first=perf_counter()-t
                 parts.append(item["text"])
             elif event=="sources":pages=item["pages"]
             elif event=="done":
                 done=True;trace=item.get("trace",{});timings=item.get("timings",{})
             elif event=="error":
-                error={k:item.get(k) for k in ("stage","type","detail")}
+                error={k:item.get(k) for k in ("stage","type","detail","code","partial")}
                 trace=item.get("trace",{});timings=item.get("timings",{})
     return {"trace":trace,"recorded_utc":datetime.now(timezone.utc).isoformat(),"answer":"".join(parts),"done":done,"error":error,"source_pages":pages,"routes":trace.get("routes",[]),
             "writer":trace.get("writer"),"intent_route":(trace.get("intent") or {}).get("route"),"fields":trace.get("fields",[]),"validation":trace.get("validation",[]),"interview_refs":trace.get("interview_refs",[]),
@@ -114,25 +114,32 @@ def main():
             if i%100==0:verify_build()
             fx=case["fixture"];client=iso if fx else prod
             item={k:case[k] for k in ("key","id","question","fixture","primer")};item.update(build=args.build)
-            try:
-                anchor=""
-                if case["primer"]:
-                    item["prior"]=ask(client,case["primer"],tickets.get(fx))
-                    if not item["prior"]["done"]:raise RuntimeError("Prior turn did not complete")
-                    anchor=item["prior"]["followup_anchor"]
-                try:answer=ask(client,case["question"],tickets.get(fx),anchor)
+            def ask_with_file(text,anchor=""):
+                try:return ask(client,text,tickets.get(fx),anchor)
                 except httpx.HTTPStatusError as exc:
                     if not fx or exc.response.status_code!=410:raise
                     ensure_upload(fx)
                     item["refreshed_expired_file"]=True
-                    answer=ask(client,case["question"],tickets[fx],anchor)
+                    return ask(client,text,tickets[fx],anchor)
+            start=perf_counter()
+            try:
+                anchor=""
+                if case["primer"]:
+                    item["prior"]=ask_with_file(case["primer"])
+                    if not item["prior"]["done"]:raise RuntimeError("Prior turn did not complete")
+                    anchor=item["prior"]["followup_anchor"]
+                start=perf_counter()
+                answer=ask_with_file(case["question"],anchor)
+                item.update(answer)
                 if args.grounded_writer and answer["done"]:
                     writer=answer.get("writer") or {}
                     if writer.get("source")!="model_stream" or writer.get("model") not in {args.grounded_writer,args.lookup_writer} or not writer.get("chunks"):
                         raise RuntimeError("Missing evidence of live writer tokens")
-                item.update(answer)
             except (httpx.HTTPError,ValueError,RuntimeError) as e:
-                item.update(answer="",done=False,error={"stage":"stream","type":type(e).__name__,"detail":str(e)[:200]})
+                item.setdefault("answer","")
+                item.setdefault("recorded_utc",datetime.now(timezone.utc).isoformat())
+                item.setdefault("done_s",round(perf_counter()-start,4))
+                item.update(done=False,error={"stage":"stream","type":type(e).__name__,"detail":str(e)[:200]})
             append(log,item)
         verify_build()
         from evaluation.qa_ledger import SCHEMA,current

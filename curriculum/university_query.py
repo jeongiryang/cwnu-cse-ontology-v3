@@ -1,7 +1,10 @@
 """Resolve a student's department, course and rule against the published handbook graph."""
 from collections import Counter, defaultdict
 from math import log
+import json
 import re
+
+from .context_resolution import credit_field, departments
 
 from .query_trace import run
 from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, norm
@@ -30,6 +33,22 @@ RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text"""
+
+
+def track_values(row):
+    values={label:row[field] for label,field in TRACK_FIELDS.items() if field in row}
+    # Some colleges group an entire major under a three-level header. Other tracks have
+    # multiple named subtotals, which must keep their original headings.
+    original=json.loads(row["values"])
+    labels={"전공/심화전공/계":"전공합계","전공/소계":"전공합계","교양/소계":"교양합계","졸업학점":"졸업총학점"}
+    for heading,raw in original:
+        label=labels.get(norm(heading))
+        tokens=raw.split()
+        if label and label not in values and tokens and len(set(tokens))==1 and tokens[0].isdigit():
+            values[label]=int(tokens[0])
+    if "전공합계" not in values:
+        values["원표의전공별소계"]={k:v for k,v in original if "전공" in k and "계" in k.split("/")[-1] and v}
+    return values
 
 
 def grams(text):
@@ -77,6 +96,15 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
+        if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
+            return {"op":"page","page":1}
+        field=credit_field(question)
+        requested=departments(self.knowledge,question) if field else []
+        if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
+            tracks=[x for x in ("단일전공","부전공","복수전공","연계전공","융합전공") if x in q]
+            rows=[k for dep in requested for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조"
+                  and (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
+            if rows:return {"op":"tracks","subjects":requested,"ids":rows,"fields":[field]}
         page=PAGE.search(question)
         if page and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
             if "발췌" not in q:
@@ -163,7 +191,7 @@ class UniversityKnowledge:
             if op in ("courses","required","unmatched_course"):
                 base.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in {"name","code",*fields} and r.get(key) not in (None,"")})
             elif op=="tracks":
-                base.update({"이수유형":r["track"],**{label:r[key] for label,key in TRACK_FIELDS.items() if key in r}})
+                base.update({"이수유형":r["track"],**track_values(r)})
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}

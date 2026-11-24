@@ -1,0 +1,15 @@
+[Unit]
+Description=CWNU 2026 campus handbook graph
+
+[Service]
+Type=simple
+Environment=V3_NEO4J_CONFIG=%h/projects/cwnu-cse-ontology-v3/demo/private/handbook-neo4j.json
+Environment=V3_NEO4J_STATE=%h/projects/cwnu-cse-ontology-v3/demo/handbook-graph
+Environment=V3_NEO4J_BOLT_PORT=19790
+ExecStart=/usr/bin/python3 %h/projects/cwnu-cse-ontology-v3/demo/control/database.py
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

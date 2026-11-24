@@ -13,7 +13,7 @@ from evaluation.history_replay.replay import append
 
 def capture(client,packet):
     start=perf_counter()
-    first=None; answer=[]; pages=[];trace={};timings={};error=None;done=False;room=None;event=""
+    first=None; answer=[]; pages=[];trace={};timings={};room_state={};error=None;done=False;room=None;event=""
     with client.stream("POST","/api/chat",json=packet) as response:
         response.raise_for_status()
         if "text/event-stream" not in response.headers.get("content-type",""):raise ValueError("Missing SSE")
@@ -28,12 +28,12 @@ def capture(client,packet):
                 answer.append(body["text"])
             if event in ("done","error"):
                 done=event=="done"
-                trace=body.get("trace",{});timings=body.get("timings",{})
+                trace=body.get("trace",{});timings=body.get("timings",{});room_state=body.get("conversation",{})
                 if not done:error={k:body.get(k) for k in ("type","stage","code","detail")}
     return room,{"recorded_utc":datetime.now(timezone.utc).isoformat(),"answer":"".join(answer),"done":done,
                  "first_s":round(first,4) if first is not None else None,"done_s":round(perf_counter()-start,4),
                  "error":error,"source_pages":pages,"trace":trace,"routes":trace.get("routes",[]),
-                 "writer":trace.get("writer"),"timings":timings,"interview_refs":trace.get("interview_refs",[]),
+                 "writer":trace.get("writer"),"timings":timings,"room_state":room_state,"interview_refs":trace.get("interview_refs",[]),
                  "followup_anchor":trace.get("followup_anchor","")}
 
 

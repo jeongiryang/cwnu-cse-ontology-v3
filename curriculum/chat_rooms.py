@@ -104,6 +104,10 @@ class ChatRooms:
         entry={"n":ticket.count+1,"q":excerpt(question,680),"a":excerpt(answer,850),
                "resolved":excerpt(context.get("lookup") or question,680),
                "anchor":excerpt(trace.get("followup_anchor") or "",320)}
+        entry["evidence"]=[r["id"] for r in trace.get("evidence",[]) if isinstance(r,dict) and r.get("id")][:14]
+        entry["pages"]=sorted({r["page"] for r in trace.get("evidence",[]) if isinstance(r,dict) and isinstance(r.get("page"),int)})[:16]
+        entry["document"]=trace.get("document","excerpt")
+        entry["subjects"]=context.get("subjects") or (trace.get("intent") or {}).get("subjects",[])
         if context.get("missing"):entry["pending"]=context["missing"]
         turns=list(ticket.turns)
         if context.get("reset"):turns=[]

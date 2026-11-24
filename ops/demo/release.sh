@@ -19,14 +19,11 @@ if [[ ! -f "$venv/.installed" ]]; then
     "$venv/bin/python" -m pip --disable-pip-version-check install -q -r requirements.txt
     touch "$venv/.installed"
 fi
-export V3_NEO4J_CONFIG="$base/private/neo4j.json"
-# The importer refuses foreign or mismatched snapshots before writing any records.
-if ! "$venv/bin/python" -m curriculum verify; then
-    "$venv/bin/python" -m curriculum load
-fi
-if ! "$venv/bin/python" -m curriculum.university_verify; then
-    "$venv/bin/python" -m curriculum.university_graph
-    "$venv/bin/python" -m curriculum.university_verify
+if [[ -f ops/demo/handbook-graph.sh ]]; then
+    bash ops/demo/handbook-graph.sh "$venv/bin/python"
+else
+    export V3_NEO4J_CONFIG="$base/private/neo4j.json"
+    if ! "$venv/bin/python" -m curriculum verify; then "$venv/bin/python" -m curriculum load; fi
 fi
 # Never switch the live socket to a candidate that fails on real application requests.
 DEMO_RELEASE="$stage" bash ops/demo/serve.sh --host 127.0.0.1 --port 19842 9>&- &
