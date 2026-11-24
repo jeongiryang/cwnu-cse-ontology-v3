@@ -16,6 +16,7 @@ RUNS=[f"{lane}-{build}" for build,lanes in (
     (PREVIOUS,("rooms-legacy","rooms-independent","audit-fresh","audit-extra","internal","historic-rooms","historic-boundary")),
     (CANDIDATE,("audit-legacy","audit-prepared","audit-fresh","audit-extra","internal","historic-rooms","historic-boundary"))) for lane in lanes]
 NAMES=("cases.json","sheets.json","health.json","manifest.json","issued.jsonl","responses.jsonl","workbooks.jsonl","capture-seal.json","rejections.jsonl","result.json")
+REVIEWS=("grading-cases.json","judgments.json","reader4.jsonl","reader27.jsonl")
 
 
 def digest(data):
@@ -29,7 +30,7 @@ def add(tar,name,data):
     tar.addfile(entry,io.BytesIO(data))
 
 
-def snapshot(root,archive):
+def snapshot(root,archive,graded=False):
     meta={"created_utc":datetime.now(timezone.utc).isoformat(),"runs":{},"members":{}}
     temp=archive.with_suffix(".pending")
     with tarfile.open(temp,"w:gz",compresslevel=3) as tar:
@@ -39,7 +40,10 @@ def snapshot(root,archive):
             data=(directory/"responses.jsonl").read_bytes()
             saved=data[:data.rfind(b"\n")+1]
             meta["runs"][run]=saved.count(b"\n")
-            for name in NAMES:
+            if graded and (directory/"capture-seal.json").is_file():
+                judgments=json.loads((directory/"judgments.json").read_bytes())
+                if len(judgments)!=meta["runs"][run]:raise ValueError("Incomplete final grades at "+run)
+            for name in (NAMES+REVIEWS if graded else NAMES):
                 file=directory/name
                 if not file.is_file():continue
                 value=saved if name=="responses.jsonl" else file.read_bytes()
@@ -62,7 +66,7 @@ def ingest(archive,db_path):
             raise ValueError("Unexpected checkpoint members or runs")
         for name,expected in meta["members"].items():
             run,file=name.split("/")
-            if run not in meta["runs"] or file not in NAMES or not members[name].isfile():
+            if run not in meta["runs"] or file not in NAMES+REVIEWS or not members[name].isfile():
                 raise ValueError("Unexpected file in checkpoint")
             data=tar.extractfile(members[name]).read()
             if digest(data)!=expected:raise ValueError("Checkpoint digest mismatch")
@@ -72,7 +76,8 @@ def ingest(archive,db_path):
             db.execute("PRAGMA foreign_keys=ON");db.executescript(SCHEMA)
             for run,n in meta["runs"].items():
                 if n!=(root/run/"responses.jsonl").read_bytes().count(b"\n"):raise ValueError("Checkpoint count mismatch")
-                if db.execute("SELECT 1 FROM reviews WHERE run=? AND reader='final' LIMIT 1",(run,)).fetchone():
+                has_final=db.execute("SELECT 1 FROM reviews WHERE run=? AND reader='final' LIMIT 1",(run,)).fetchone()
+                if has_final and not (root/run/"judgments.json").is_file():
                     continue
                 current(db,root/run,run)
             if db.execute("PRAGMA quick_check").fetchone()[0]!="ok":raise ValueError("SQLite verification failed")
