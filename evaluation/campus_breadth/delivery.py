@@ -21,6 +21,11 @@ def digest(path):
 def pack(assets,left,right,history_only=False):
     out=assets/(("history-comparison-" if history_only else "comparison-")+right)
     files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz")}
+    review_dir=assets/("history-comparison-"+right)
+    if (review_dir/"historical-review.json").exists():
+        files["historical-review.json"]=review_dir/"historical-review.json"
+    if not history_only and (review_dir/"source-review.json").exists():
+        files["source-review.json"]=review_dir/"source-review.json"
     if not {"metrics.json","item-evidence.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
     for build in (left,right):
         base=assets/"runs"/build
@@ -48,7 +53,12 @@ def pack(assets,left,right,history_only=False):
     # One event after all referenced files have been closed.
     flag=assets/("historical-finished" if history_only else "finished");flag.mkdir(exist_ok=True)
     pending=flag/"delivery.pending"
-    pending.write_text(json.dumps({"candidate":right,"sha256":digest(package),"size":package.stat().st_size}),encoding="ascii")
+    proof=json.dumps({"candidate":right,"sha256":digest(package),"size":package.stat().st_size})
+    if history_only:
+        local=out/"delivery.pending.json"
+        local.write_text(proof,encoding="ascii")
+        local.replace(out/"delivery.json")
+    pending.write_text(proof,encoding="ascii")
     pending.replace(flag/"delivery.json")
 
 

@@ -9,6 +9,8 @@ from pathlib import Path
 
 from evaluation.additional_holdout.report import spreadsheet_value
 from evaluation.audit_split.capture import records
+from evaluation.campus_breadth.campaign import immutable
+from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read
 from evaluation.university.report import distribution, primary_stage
 
@@ -70,6 +72,18 @@ def compare(assets,left,right,history_only=False):
             r=read(file);changes.append({"build":b,"id":r["id"],"correct":r["scope_correct"],"department":r["form"]["department"]})
     info["non_cse_upload_checks"]=changes
     out=assets/(("history-comparison-" if history_only else "comparison-")+right);out.mkdir(exist_ok=True)
+    if history_only:
+        pending=list(read(base/right/"historical-matched-items.json"))
+        for suite in ("primers","room-limit"):
+            folder=base/right/suite
+            grades=read(folder/"judgments.json")
+            for row in records(folder/"responses.jsonl"):
+                item=finding(suite,row,grades[row["key"]])
+                if item:pending.append(item)
+        functional=[]
+        if not info["room_limit_protocol"][right]["result"]["passed"]:functional.append("room-limit")
+        functional.extend(r["id"] for r in changes if r["build"]==right and not r["correct"])
+        immutable(out/"historical-review.json",{"build":right,"items":pending,"functional":functional})
     (out/"metrics.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     with gzip.open(out/"item-evidence.jsonl.gz","wt",encoding="utf8") as fd:
         for row in anomalies:fd.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")

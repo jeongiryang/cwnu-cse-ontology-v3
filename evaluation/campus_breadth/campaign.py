@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 
 from evaluation.audit_split.capture import Arm, records
+from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read, upload
 from evaluation.university.report import distribution
 
@@ -194,6 +195,11 @@ def summary(root, delivery, build, arm):
                         "accuracy_pct":round(100*sum(m["grade"]=="P" for m in marks.values())/len(marks),3),
                         **{field:distribution([values[k].get(field) for k in marks]) for field in ("first_s","done_s")}}
     immutable(delivery/"scope-comparison.json",metrics)
+    open_items=[]
+    for key,mark in current.items():
+        item=finding("matched",values[key],mark)
+        if item:open_items.append(item)
+    immutable(delivery/"historical-matched-items.json",open_items)
 
 
 if __name__=="__main__":
