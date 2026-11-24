@@ -1,6 +1,7 @@
 """Measure the time requests actually spend waiting for a shared 27B inference slot."""
 import asyncio
 from contextlib import aclosing, asynccontextmanager
+from .deadlines import bounded_stream
 from contextvars import ContextVar
 from .query_trace import queries
 import os
@@ -9,10 +10,15 @@ from time import perf_counter_ns
 _current_waits = ContextVar("model_slot_waits", default=None)
 
 
-async def observed_answer(answer, *args):
+async def observed_answer(answer, *args, stream_start=None):
     waits = []
     executed = []
-    async with aclosing(answer(*args)) as events:
+    if stream_start is None:
+        stream=answer(*args)
+    else:
+        trace={}
+        stream=bounded_stream(answer(*args,request_trace=trace),started=stream_start,trace=trace)
+    async with aclosing(stream) as events:
         while True:
             token = _current_waits.set(waits)
             query_token = queries.set(executed)
@@ -52,12 +58,20 @@ class ModelSlots:
             return
         queued = gate.locked()
         start = perf_counter_ns()
-        async with gate:
+        waits = _current_waits.get()
+        try:
+            await gate.acquire()
+        except asyncio.CancelledError:
+            if waits is not None and queued:
+                waits.append({"role":role,"wait_ms":round((perf_counter_ns()-start)/1_000_000,3),"outcome":"cancelled_while_waiting"})
+            raise
+        try:
             wait_ms = (perf_counter_ns()-start)/1_000_000 if queued else 0.0
-            waits = _current_waits.get()
             if waits is not None:
                 waits.append({"role":role,"wait_ms":round(wait_ms,3)})
             yield
+        finally:
+            gate.release()
 
     async def generate(self, role, messages, **options):
         async with self.slot(role):
