@@ -1,5 +1,6 @@
 """Exercise the actual upload, room, graph and SSE routes; the test observer records the writer's inputs."""
 from pathlib import Path
+import gzip
 import json
 import os
 from types import SimpleNamespace
@@ -66,6 +67,19 @@ class PersonalScope(unittest.TestCase):
         self.assertIn("university_tracks",r["routes"])
         self.assertTrue(r["executed_cypher"])
         self.assertIn("간호학과",text)
+
+    def test_choice_and_waiver_effect_read_the_published_rows(self):
+        bank=json.loads(gzip.decompress((self.root/"reports/history-replay/manifest.json.gz").read_bytes()))
+        questions={case["id"]:case["question"] for case in bank}
+        for ident,fact in (("SO-D-022","중택1"),("NOISE-38","학점인정이아니므로"),("I4-259",'"부족학점":2')):
+            with self.subTest(ident=ident):
+                trace,text,_=self.ask(questions[ident])
+                self.assertEqual(trace["routes"],["scoped_table"])
+                self.assertTrue(trace["executed_cypher"])
+                self.assertIn(fact,text.replace(" ",""))
+        from curriculum.distilled import canonical
+        from curriculum.short_lookup import general_row
+        self.assertIsNone(general_row(web.app.state.knowledge.rules,canonical(questions["S5-103"])))
 
     def test_course_credit_change_does_not_require_a_personal_graduation_profile(self):
         r,text,_=self.ask("심층상담을 한 번 더 받으면 학점이 늘어요? 총학점은 지금 117.5이고 다른 과목은 안 들어요.")

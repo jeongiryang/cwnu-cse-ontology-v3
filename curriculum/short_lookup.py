@@ -102,9 +102,36 @@ def general_row(rules, q):
                 if len(limits)==1:
                     limit = limits.pop()
                     return table_answer(dict(부족학점=max(limit-earned,0)),tracks[:1],["general_total_credits","shortfall"])
+    if "면제" in q and re.search("학점|대체교양", q):
+        # Credit after a waiver and eligibility for the waiver use different source rows.
+        eligibility = re.search(r"점수|몇점|컷|커트|공인|시험|토익|토플|텝스|토스|오픽|플렉스|지텔프|toeic|toefl|teps|opic|flex|gtelp|\d{3}점", q)
+        other_scope = re.search("편입|야간|재직|성인학습|계약|사범|간호|외국인|예술|상한|인증|전공학점|전공필수|학수번호|잔여|중복|졸업판정|성적표|내파일|제파일|면제(?:안|못|아니)", q)
+        if not eligibility and not other_scope:
+            for condition in matches(rules, "ExemptionCondition"):
+                clause = norm(condition["text"])
+                subjects = [r for r in areas if norm(r["area"]) in clause and
+                            (norm(r["area"]) in q or any(t in q for t in re.findall(r"[가-힣]{3,}", r["method"])))]
+                if len(subjects) != 1:
+                    continue
+                facts = {}
+                rows = [condition, *subjects]
+                if "교양" in q:
+                    rows.extend(matches(rules, "RequirementException"))
+                    amounts = set()
+                    for amount in re.finditer(r"(전체|총)?교양(취득학점|이수학점|총학점|이수표|이수내역)?(?:학점)?(?:에서|에|이|은|을)?(\d{1,2})(?!\d)(?:학점|점)?", q):
+                        # An additional course's credits do not establish a student's total.
+                        if amount[1] or amount[2] or re.match("이면|으로충분|에서끝|만으로|밖에|을채웠|을이수했", q[amount.end():]):
+                            amounts.add(int(amount[3]))
+                    minimum = re.search(r"교양(?:과목)?최소이수학점(\d+)학점", clause)
+                    if len(amounts)==1 and minimum:
+                        value, limit = amounts.pop(), int(minimum[1])
+                        facts["공통 교양 최소학점 적용 시"] = {"기준": limit, "제시한 학점": value, "부족학점": max(0, limit - value)}
+                return table_answer(facts, rows, ["area", "method", "credits", "text"])
     selected = [r for r in areas if norm(r["area"]) in q and r.get("credits") is not None]
-    if len(selected)==1 and re.search("학점|몇점|필수", q) and not re.search("면제|대체|비교|부족|중복|합계|합쳐|학기|졸업", q):
-        r = selected[0]
+    choose = (len(selected)==1 and "택" in selected[0]["method"]
+              and re.search("하나|한과목|둘(?:을)?다|모두|전부|택일|택1", q)
+              and re.search("듣|들어|이수|선택|택", q))
+    if len(selected)==1 and (choose or re.search("학점|몇점|필수", q)) and not re.search("면제|대체|비교|부족|중복|합계|합쳐|학기|졸업", q):
         return table_answer({}, selected, ["area","method","credits"])
     return None
 
