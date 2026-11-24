@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# All timed student requests must already be captured before running the readers.
+set -euo pipefail
+old=$1
+new=$2
+evidence_release=$3
+runner=$(cd "$(dirname "$0")/../.." && pwd)
+python=${PYTHON:-python3}
+: "${V3_NEO4J_CONFIG:?The frozen graph configuration is required}"
+export V3_UNIVERSITY_GRAPH=1
+cd "$runner"
+"$python" - "$old" "$new" <<'PY'
+import json,sys
+from pathlib import Path
+for directory in map(Path,sys.argv[1:]):
+    cases=json.loads((directory/"cases.json").read_bytes())
+    samples=[json.loads(s) for s in (directory/"responses.jsonl").read_bytes().splitlines()]
+    if [s["key"] for s in samples]!=[c["key"] for c in cases]:
+        raise ValueError(f"Unsealed capture at {directory}")
+PY
+"$python" -m evaluation.grounded_writer.reuse "$old" reports/grounded-writer/optimized reports/grounded-writer/first
+for run in "$old" "$new";do
+    extra=();explicit=();mode=()
+    if [[ "$run" == "$new" ]];then extra=(--cases "$run/cases.json")
+    else explicit=(--explicit "$run/explicit.json");mode=(--legacy);fi
+    "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader4.jsonl" \
+        --protocol vllm --url "${REVIEW4_URL:-http://127.0.0.1:19631}" --model Qwen/Qwen3.5-4B --workers 12 "${extra[@]}" &
+    small=$!
+    "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader27.jsonl" \
+        --protocol ollama --url "${REVIEW27_URL:-http://127.0.0.1:18986}" --model qwen3.8:27b-q4_K_M --workers 1 "${extra[@]}"
+    wait "$small"
+    if [[ "$run" == "$old" ]];then "$python" -m evaluation.grounded_writer.explicit_checks "$run" "$run/explicit.json";fi
+    "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/preliminary.json" "${explicit[@]}" --nonpass-keys "$run/nonpass.json"
+    (cd "$evidence_release"; "$python" -u -m evaluation.grounded_writer.evidence "$run" "$evidence_release" "$run/evidence.jsonl" --only "$run/nonpass.json")
+    "$python" -m evaluation.grounded_writer.diagnose "$run/responses.jsonl" "$run/preliminary.json" "$run/evidence.jsonl" "$run/diagnoses.jsonl" \
+        --url "${REVIEW4_URL:-http://127.0.0.1:19631}" "${extra[@]}"
+    "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/judgments.json" "${explicit[@]}" --stages "$run/diagnoses.jsonl"
+    "$python" -m evaluation.university.report "$run" "$run/report" "${mode[@]}"
+    "$python" -m evaluation.qa_ledger "$run/evaluation.sqlite3" --run "$(basename "$run")" "$run"
+done
