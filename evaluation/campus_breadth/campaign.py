@@ -215,10 +215,19 @@ def limit_content(root,release,output,build,arm):
     immutable(output/"capture-seal.json",{"rows":len(samples),"sha256":sha256(data).hexdigest()})
 
 
+def matched_prefixes(arm):
+    return {"previous":["rooms-legacy","rooms-independent","audit-fresh","audit-extra","internal","historic-rooms"],
+            "frozen":["audit-legacy","audit-prepared","audit-fresh","audit-extra","internal","historic-rooms"],
+            "retest":["retest-"+v for v in ("legacy","prepared","fresh","extra","internal","historic-rooms")]}[arm]
+
+
+def directories(root, build, arm):
+    for prefix in matched_prefixes(arm):
+        print(root/(prefix+"-"+build))
+
+
 def summary(root, delivery, build, arm):
-    prefixes={"previous":["rooms-legacy","rooms-independent","audit-fresh","audit-extra","internal","historic-rooms"],
-              "frozen":["audit-legacy","audit-prepared","audit-fresh","audit-extra","internal","historic-rooms"],
-              "retest":["retest-"+v for v in ("legacy","prepared","fresh","extra","internal","historic-rooms")]}[arm]
+    prefixes=matched_prefixes(arm)
     original={};values={}
     for name in prefixes:
         d=root/(name+"-"+build)
@@ -257,10 +266,10 @@ if __name__=="__main__":
     sub=cmd.add_parser("limit_content")
     for n in ("root","release","output"):sub.add_argument(n,type=Path)
     sub.add_argument("build");sub.add_argument("arm",choices=("previous","frozen","retest"))
-    for task,params in (("policy_inputs",("root","output")),("summary",("root","delivery"))):
+    for task,params in (("policy_inputs",("root","output")),("summary",("root","delivery")),("directories",("root",))):
         sub=cmd.add_parser(task)
         for n in params:sub.add_argument(n,type=Path)
         sub.add_argument("build");sub.add_argument("arm",choices=("previous","frozen","retest"))
     opts=vars(parser.parse_args());job=opts.pop("task")
     {"capture":capture,"past_uploads":past_uploads,"policy_inputs":policy_inputs,"summary":summary,
-     "first_turns":first_turns,"limit_content":limit_content}[job](**opts)
+     "first_turns":first_turns,"limit_content":limit_content,"directories":directories}[job](**opts)

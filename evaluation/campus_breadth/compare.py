@@ -9,7 +9,8 @@ from pathlib import Path
 
 from evaluation.additional_holdout.report import spreadsheet_value
 from evaluation.audit_split.capture import records
-from evaluation.campus_breadth.campaign import immutable
+from evaluation.campus_breadth.campaign import immutable, matched_prefixes
+from evaluation.campus_breadth import paired_latency
 from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read
 from evaluation.history_replay.verify_uploads import assess
@@ -102,6 +103,14 @@ def compare(assets,left,right,history_only=False):
             r=read(file);changes.append({"build":b,"id":r["id"],"correct":r["scope_correct"],"department":r["form"]["department"]})
     info["non_cse_upload_checks"]=changes
     out=assets/(("history-comparison-" if history_only else "comparison-")+right);out.mkdir(exist_ok=True)
+    if history_only:
+        closed=[]
+        for build, arm in ((left,"frozen"),(right,"retest")):
+            matched=[assets.parent.parent/(prefix+"-"+build) for prefix in matched_prefixes(arm)]
+            closed.append(paired_latency.collect(matched,build,base/build/"scope/judgments.json"))
+    else:
+        closed=[paired_latency.collect([base/b/"breadth",base/b/"replacements"],b,None) for b in names]
+    info["paired_latency"]=paired_latency.compare(*closed,left,right,out/"paired-latency.jsonl.gz")
     if history_only:
         pending=list(read(base/right/"historical-matched-items.json"))
         for suite in ("primers","room-limit"):

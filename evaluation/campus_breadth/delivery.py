@@ -21,17 +21,21 @@ def digest(path):
 
 def pack(assets,left,right,history_only=False):
     out=assets/(("history-comparison-" if history_only else "comparison-")+right)
-    files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz","independent-review.json")}
+    files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz","paired-latency.jsonl.gz","independent-review.json")}
     review_dir=assets/("history-comparison-"+right)
     if (review_dir/"historical-review.json").exists():
         files["historical-review.json"]=review_dir/"historical-review.json"
     if not history_only and (review_dir/"source-review.json").exists():
         files["source-review.json"]=review_dir/"source-review.json"
-    if not {"metrics.json","item-evidence.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
+    if not {"metrics.json","item-evidence.jsonl.gz","paired-latency.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
     for build in (left,right):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
         files[build+"/workbook-review.json"]=base/"workbook-review.json"
+        files[build+"/historical-room-evidence.jsonl.gz"]=base/"historical-room-evidence.jsonl.gz"
+        for suite in (("room-limit",) if history_only else ("room-limit","breadth")):
+            for name in ("context-reader-inputs.jsonl","room-evidence.jsonl.gz"):
+                files[f"{build}/{suite}/{name}"]=base/suite/name
         suites=("primers","scope","room-limit") if history_only else ("breadth","replacements","primers","breadth-primers","scope","room-limit")
         for name in suites:
             for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):

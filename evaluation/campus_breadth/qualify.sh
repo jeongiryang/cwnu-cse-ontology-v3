@@ -10,7 +10,11 @@ grade_collections() {
     for collection in "$@"; do
         directory=$out/$collection
         [[ ! -s "$directory/report/summary.json" ]] || continue
-        bash evaluation/university/qualify_results.sh --independent "$directory" "$release"
+        if [[ $collection == breadth || $collection == room-limit ]]; then
+            EVALUATION_ROOM_CONTEXT=1 bash evaluation/university/qualify_results.sh --independent "$directory" "$release"
+        else
+            bash evaluation/university/qualify_results.sh --independent "$directory" "$release"
+        fi
     done
 }
 if [[ $phase == breadth ]]; then
@@ -41,6 +45,10 @@ reader_pid=$!
 wait "$reader_pid"
 "$PYTHON" -m evaluation.grounded_writer.adjudicate "$dir" "$dir/judgments.json"
 "$PYTHON" -m evaluation.campus_breadth.campaign summary "$root" "$out" "$build" "$arm"
+mapfile -t matched < <("$PYTHON" -m evaluation.campus_breadth.campaign directories "$root" "$build" "$arm")
+[[ ${#matched[@]} -eq 6 ]]
+"$PYTHON" evaluation/campus_breadth/room_evidence.py --release "$release" --fixtures "$tools" \
+    --build "$build" --output "$out/historical-room-evidence.jsonl.gz" "${matched[@]}"
 "$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "first-turns-$build" "$out/primers" \
     --run "room-limit-$build" "$out/room-limit" --run "history-uploads-$build" "$out/history-uploads"
 touch "$out/history-complete"
