@@ -5,17 +5,22 @@ umask 077
 demo=$1
 driver=$2
 build=$3
+mode=${4:-matched}
+tools_release=${5:-}
+[[ "$mode" == matched || "$mode" == breadth ]]
 [[ "$build" =~ ^[0-9a-f]{40}$ ]]
 root=$demo/private/university-2026
 study=$root/audit-split-paired
 release=$root/releases/$build
 state=$root/internal-candidates/$build/qualification
 results=$study/retest-internal-report-$build
+if [[ "$mode" == breadth ]]; then state=$root/internal-candidates/$build/qualification-breadth; fi
 python=$demo/runtime/web-venv/bin/python
 mkdir -p "$state"
 exec 9>"$state/run.lock"
 flock -n 9
-if [[ -s "$results/delivery.json" ]]; then exit 0; fi
+if [[ "$mode" == matched && -s "$results/delivery.json" && -z "$tools_release" ]]; then exit 0; fi
+if [[ -n "$tools_release" && -e "$study/campus-breadth/runs/$build/complete" ]]; then exit 0; fi
 phase() { echo "$1" > "$state/phase.next"; mv "$state/phase.next" "$state/phase"; }
 phase waiting-for-first-report
 while [[ ! -s "$study/internal-report/delivery.json" ]]; do sleep 30; done
@@ -99,7 +104,17 @@ for attempt in range(90):
     assert health["university_offering_rows"] == json.loads(Path(graph).read_bytes())["offering_rows"]
     break
 PY
-phase running-matched-retest
-bash "$study/additional-1000/retest.sh" "$demo" "$driver" "$study/additional-1000" "$build" "$url" "$V3_NEO4J_CONFIG"
-test -s "$results/delivery.json"
+if [[ "$mode" == matched ]]; then
+    phase running-matched-retest
+    if [[ ! -s "$results/delivery.json" ]]; then
+        bash "$study/additional-1000/retest.sh" "$demo" "$driver" "$study/additional-1000" "$build" "$url" "$V3_NEO4J_CONFIG"
+    fi
+    test -s "$results/delivery.json"
+fi
+if [[ -n "$tools_release" ]]; then
+    phase verifying-student-history-and-schoolwide-questions
+    arm=retest
+    if [[ "$mode" == breadth ]]; then arm=frozen; fi
+    PYTHON="$python" bash "$tools_release/evaluation/campus_breadth/qualify.sh" "$root" "$tools_release" "$study/campus-breadth" "$build" "$arm" "$url"
+fi
 phase complete

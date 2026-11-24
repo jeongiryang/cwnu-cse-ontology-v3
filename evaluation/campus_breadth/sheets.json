@@ -1,0 +1,311 @@
+{
+  "UNI-X06": {
+    "id": "UNI-X06",
+    "file": "evaluation/university/fixtures/UNI-X06.xlsx",
+    "sha256": "c015e819921639d2190b69526d55dbb1c9e03544114580ad9b9d7cc9e9f89505",
+    "form": {
+      "year": "2026",
+      "department": "국제무역학과(주간)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 130
+      }
+    }
+  },
+  "XLS-09": {
+    "id": "XLS-09",
+    "title": "2025 적용 교육과정의 개인 판정 요청",
+    "file": "evaluation/transcripts/XLS-09.xlsx",
+    "form": {
+      "year": "2025",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {},
+    "issue": "교육과정",
+    "sha256": "bc957cb954a8988341e89db6904947961bfed88a53d2333cd74394d496560020"
+  },
+  "UNI-X02": {
+    "id": "UNI-X02",
+    "file": "evaluation/university/fixtures/UNI-X02.xlsx",
+    "sha256": "46d31d8a2add8bcfe13aa54c75dbb753648c0ea7d2fa383749ea75de091e5281",
+    "form": {
+      "year": "2026",
+      "department": "건축학부 건축학전공(5년제)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 163
+      }
+    }
+  },
+  "UNI-X12": {
+    "id": "UNI-X12",
+    "file": "evaluation/university/fixtures/UNI-X12.xlsx",
+    "sha256": "eb36882be2406129a0d96621b8e0d452d1ae434ee7e0ff7aa09fdf10cd7fc682",
+    "form": {
+      "year": "2026",
+      "department": "법학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 135
+      }
+    }
+  },
+  "UNI-X08": {
+    "id": "UNI-X08",
+    "file": "evaluation/university/fixtures/UNI-X08.xlsx",
+    "sha256": "6d567eeb45facb404723e3ee9dc9d12d422bbd44a954291c56162305911077d5",
+    "form": {
+      "year": "2026",
+      "department": "독어독문학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X04": {
+    "id": "UNI-X04",
+    "file": "evaluation/university/fixtures/UNI-X04.xlsx",
+    "sha256": "1e6bf06e3ea41ac069a265296df6bbb88a22f15041ed7ae08c521b3d90ee7548",
+    "form": {
+      "year": "2026",
+      "department": "국어국문학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X07": {
+    "id": "UNI-X07",
+    "file": "evaluation/university/fixtures/UNI-X07.xlsx",
+    "sha256": "dc0ddce77c0acc358cbcd47ee7596f96cc7e9c62c9e6c2639c6e316c49d3a7ea",
+    "form": {
+      "year": "2026",
+      "department": "기술경영공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 140140
+      }
+    }
+  },
+  "CSE-H002": {
+    "id": "CSE-H002",
+    "file": "evaluation/audit_split/fixtures/CSE-H002.xlsx",
+    "sha256": "c373d9cd4a2f38ccbc885291ff6301c469735663312c4be5668ae00756e5aac2",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "UNI-X03": {
+    "id": "UNI-X03",
+    "file": "evaluation/university/fixtures/UNI-X03.xlsx",
+    "sha256": "62ec108e37856663cd074450f6c853615a71b3352944f6def3d5f79b46a75472",
+    "form": {
+      "year": "2026",
+      "department": "경영학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  },
+  "CSE-H001": {
+    "id": "CSE-H001",
+    "file": "evaluation/audit_split/fixtures/CSE-H001.xlsx",
+    "sha256": "6f9b1bf716cb1538cc7c59034c1520bfba5a18051a4a5e21475f35c0c0722803",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "UNI-X05": {
+    "id": "UNI-X05",
+    "file": "evaluation/university/fixtures/UNI-X05.xlsx",
+    "sha256": "7bc34dfedbb98c906ecc0fa11a0bd0186e316097c5e8f5a6af18d03a2b4f8c83",
+    "form": {
+      "year": "2026",
+      "department": "국제관계학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X10": {
+    "id": "UNI-X10",
+    "file": "evaluation/university/fixtures/UNI-X10.xlsx",
+    "sha256": "c4e47093e966bcc5a0a92a5f8642abfdd4b7997a9bc49fba2e91f9623e2098d6",
+    "form": {
+      "year": "2026",
+      "department": "무용학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X09": {
+    "id": "UNI-X09",
+    "file": "evaluation/university/fixtures/UNI-X09.xlsx",
+    "sha256": "1df3250e616437e505b2353762d64975108f2350982d0ffb9a2e15c59cc83d64",
+    "form": {
+      "year": "2026",
+      "department": "메카융합공학과(야)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X11": {
+    "id": "UNI-X11",
+    "file": "evaluation/university/fixtures/UNI-X11.xlsx",
+    "sha256": "c81d996132731b96b406d13a96cf4f30d93130880cee2ff6eb8487893b3acb04",
+    "form": {
+      "year": "2026",
+      "department": "미디어커뮤니케이션학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X01": {
+    "id": "UNI-X01",
+    "file": "evaluation/university/fixtures/UNI-X01.xlsx",
+    "sha256": "dad3bf39f68e5b8a4d03d4e54d6bcdafaeed12e5b183ae2998cd866a6118d2f3",
+    "form": {
+      "year": "2026",
+      "department": "건축학부 건축공학전공(4년제)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  }
+}

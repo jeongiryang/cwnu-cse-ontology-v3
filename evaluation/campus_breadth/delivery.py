@@ -1,0 +1,111 @@
+"""Deliver the completed supplemental comparisons and merge answer-bound records into the private ledger."""
+import argparse
+from contextlib import closing
+from hashlib import file_digest
+import json
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+
+from evaluation.internal_followup.receive import REMOTE, WATCH, WSL
+
+
+def digest(path):
+    with path.open("rb") as f:return file_digest(f,"sha256").hexdigest()
+
+
+def pack(assets,left,right):
+    out=assets/("comparison-"+right)
+    files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz")}
+    if not {"metrics.json","item-evidence.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
+    for build in (left,right):
+        base=assets/"runs"/build
+        files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
+        for name in ("breadth","primers","breadth-primers","scope"):
+            for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):
+                files[f"{build}/{name}/{filename}"]=base/name/filename
+        for filename in ("workbooks.jsonl","issued.jsonl","intervals.json","shift-주간.json","shift-야간.json"):
+            files[f"{build}/breadth/{filename}"]=base/"breadth"/filename
+    study=assets.parent
+    files["matched-retest.sqlite3"]=study/("retest-internal-report-"+right)/"evaluation.sqlite3"
+    listing={k:{"sha256":digest(v),"size":v.stat().st_size} for k,v in files.items()}
+    index=out/"index.json"
+    index.write_text(json.dumps({"builds":[left,right],"members":listing},ensure_ascii=False,indent=2),encoding="utf8")
+    recent=out/"delivery.pending";package=out/"delivery.tgz"
+    with tarfile.open(recent,"w:gz",compresslevel=3) as tar:
+        for k,path in files.items():tar.add(path,k,recursive=False)
+        tar.add(index,"index.json",recursive=False)
+    recent.replace(package)
+    # One event after all referenced files have been closed.
+    flag=assets/"finished";flag.mkdir(exist_ok=True)
+    pending=flag/"delivery.pending"
+    pending.write_text(json.dumps({"candidate":right,"sha256":digest(package),"size":package.stat().st_size}),encoding="ascii")
+    pending.replace(flag/"delivery.json")
+
+
+def merge(source, target):
+    with closing(sqlite3.connect(target.resolve().as_uri()+"?mode=rw",uri=True,timeout=90)) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("ATTACH DATABASE ? AS incoming",(source.resolve().as_uri()+"?mode=ro",))
+        if db.execute("PRAGMA incoming.quick_check").fetchone()[0]!="ok":raise ValueError("Invalid incoming ledger")
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            for table,keys in (("runs",("name",)),("attempts",("run","position")),("workbooks",("run","id")),
+                               ("queries",("run","position","ordinal")),("workbook_queries",("run","workbook","ordinal")),
+                               ("reviews",("run","position","reader"))):
+                columns=[r[1] for r in db.execute(f"PRAGMA main.table_info({table})")]
+                if columns!=[r[1] for r in db.execute(f"PRAGMA incoming.table_info({table})")]:raise ValueError("Different ledger schema")
+                if table=="attempts":proof=("question","answer_sha256","fixture","primer","original_json")
+                elif table=="runs":proof=()  # a final capture can add metadata to an already existing run
+                else:proof=[c for c in columns if c not in keys]
+                if proof:
+                    same=" AND ".join(f"a.{k}=b.{k}" for k in keys)
+                    differs=" OR ".join(f"a.{k} IS NOT b.{k}" for k in proof)
+                    if db.execute(f"SELECT 1 FROM main.{table} a JOIN incoming.{table} b ON {same} WHERE {differs} LIMIT 1").fetchone():
+                        raise ValueError("Conflicting captured record in "+table)
+                db.execute(f"INSERT OR IGNORE INTO main.{table} SELECT * FROM incoming.{table}")
+        if db.execute("PRAGMA quick_check").fetchone()[0]!="ok":raise ValueError("Invalid destination ledger")
+
+
+def receive(destination, ledger):
+    relative=REMOTE+"campus-breadth/"
+    watch=subprocess.run([*WSL,"ssh","-o","BatchMode=yes","-o","ServerAliveInterval=30","DSW","python3","-",relative+"finished"],
+                         input=WATCH.encode(),stdout=subprocess.PIPE,check=True)
+    proof=json.loads(watch.stdout);fixed=proof["candidate"]
+    if not re.fullmatch("[0-9a-f]{40}",fixed):raise ValueError("Unexpected candidate identifier")
+    destination.mkdir(parents=True,exist_ok=True);final=destination/("completed-campus-"+fixed[:8])
+    if final.is_dir():
+        if json.loads((final/"delivery.json").read_bytes())!=proof:raise ValueError("Archived delivery changed")
+        return
+    with TemporaryDirectory(dir=destination,prefix="campus-receive-") as td:
+        temp=Path(td);package=temp/"delivery.tgz";stage=temp/"unpacked";stage.mkdir()
+        wsl="/mnt/"+package.drive[0].lower()+package.as_posix()[2:]
+        subprocess.run([*WSL,"scp","-q","DSW:"+relative+"comparison-"+fixed+"/delivery.tgz",wsl],check=True)
+        if package.stat().st_size!=proof["size"] or digest(package)!=proof["sha256"]:raise ValueError("Incomplete transfer")
+        with tarfile.open(package,"r:gz") as tar:
+            index=json.load(tar.extractfile("index.json"));members=tar.getmembers()
+            if (len(members)!=len(index["members"])+1 or {m.name for m in members}!=set(index["members"])|{"index.json"}
+                    or any(not m.isfile() for m in members)):raise ValueError("Unexpected delivery members")
+            for m in members:
+                path=(stage/m.name).resolve()
+                if not path.is_relative_to(stage.resolve()):raise ValueError("Unexpected path")
+                path.parent.mkdir(parents=True,exist_ok=True)
+                with tar.extractfile(m) as source,path.open("wb") as output:
+                    shutil.copyfileobj(source,output)
+                if m.name!="index.json" and digest(path)!=index["members"][m.name]["sha256"]:raise ValueError("Different member hash")
+        for build in index["builds"]:merge(stage/build/"supplement.sqlite3",ledger)
+        merge(stage/"matched-retest.sqlite3",ledger)
+        (stage/"delivery.json").write_text(json.dumps(proof),encoding="utf8")
+        stage.rename(final)
+    print("Archived private result",final,flush=True)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);cmd=p.add_subparsers(dest="action",required=True)
+    s=cmd.add_parser("pack");s.add_argument("assets",type=Path);s.add_argument("left");s.add_argument("right")
+    s=cmd.add_parser("receive");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
+    a=vars(p.parse_args());action=a.pop("action");(pack if action=="pack" else receive)(**a)
