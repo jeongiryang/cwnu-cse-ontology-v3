@@ -47,7 +47,7 @@ def publish(driver,root,results,left,right,mode):
           "초기 이력 재시험판":[report/"history-replay/after"]}),
         ("과거 대화 64",("historic-rooms","retest-historic-rooms" if retest else "historic-rooms"),
          {"기존 대화 검증판":[context/n for n in ("development","retest","attached")]})]
-    summary={};regressions=[];detail=[]
+    summary={};regressions=[];detail=[];previous_fixes=[]
     for label,(one,two),archives in suites:
         runs=(root/f"{one}-{left}",root/f"{two}-{right}")
         arms=[reviewed(s) for s in runs]
@@ -55,6 +55,18 @@ def publish(driver,root,results,left,right,mode):
         specs=read(runs[1]/"cases.json")
         with gzip.open(runs[1]/"report/comparisons.json.gz","rt",encoding="utf8") as f:
             refs={r["key"]:r for r in json.load(f)}
+        if label=="과거 3,443":
+            positions={c["key"]:i for i,c in enumerate(specs)}
+            for old in reviewed(report/"university-2026/remediation"):
+                row,mark,_=old;key=row["key"];i=positions[key];ref=refs[key]
+                first,second=(arm[i] for arm in arms)
+                for observed in (first,second):pair_check(observed,old)
+                previous_fixes.append({"문항":row["id"],"질문":row["question"],"첨부":row["fixture"],"선행 질문":row["primer"],
+                    "과거 판정":mark["grade"],"과거 실제 답변":row["answer"],"과거 사유":mark["reason"],
+                    "왼쪽 판정":first[1]["grade"],"왼쪽 실제 답변":first[0]["answer"],"오른쪽 판정":second[1]["grade"],
+                    "오른쪽 실제 답변":second[0]["answer"],"이번 진단 단계":second[1].get("stage",""),
+                    "이번 진단 근거":second[1].get("cause") or second[1].get("reason",""),"기준 답변":ref["expected"],
+                    "PDF 면":", ".join(map(str,ref["reference_pages"]))})
         prior={label:[v for p in paths for v in reviewed(p)] for label,paths in archives.items()}
         if any(len(v)!=len(specs) for v in (*arms,*prior.values())):raise ValueError("Incomplete historical comparison")
         stats={"전체":len(specs),"과거판 중 한 번 이상 완전정답":0,"그중 왼쪽 미해결":0,"그중 오른쪽 미해결":0}
@@ -87,6 +99,14 @@ def publish(driver,root,results,left,right,mode):
     with (results/"과거에-맞았던-문항.csv").open("w",encoding="utf-8-sig",newline="") as out:
         writer=csv.DictWriter(out,fieldnames=fields);writer.writeheader()
         writer.writerows({k:cell(v) for k,v in item.items()} for item in regressions)
+    with (results/"과거-수정대상-55건.csv").open("w",encoding="utf-8-sig",newline="") as out:
+        writer=csv.DictWriter(out,fieldnames=list(previous_fixes[0]));writer.writeheader()
+        writer.writerows({k:cell(v) for k,v in item.items()} for item in previous_fixes)
+    summary["이전 보완 대상"]={"추적 문항":len(previous_fixes),
+        "그때 완전정답 미달":sum(r["과거 판정"]!="P" for r in previous_fixes),
+        "지금도 완전정답 미달":sum(r["과거 판정"]!="P" and r["오른쪽 판정"]!="P" for r in previous_fixes),
+        "그때 완전정답에서 다시 미달":sum(r["과거 판정"]=="P" and r["오른쪽 판정"]!="P" for r in previous_fixes),
+        "문항별 결과":previous_fixes}
     (results/"과거정답-이력.jsonl.gz").write_bytes(gzip.compress(
         "".join(json.dumps(r,ensure_ascii=False)+"\n" for r in detail).encode(),mtime=0))
     for prefix,build in (("historic",left),("retest-historic" if retest else "historic",right)):
