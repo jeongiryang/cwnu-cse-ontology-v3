@@ -2,11 +2,12 @@
 # Start on the isolated fixed build after cause review, then grade all four closed streams.
 set -euo pipefail
 demo=$1; driver=$2; extra=$3; fixed=$4; url=$5
+graph_config=${6:-$demo/private/grounded-writer/academic-graph/neo4j.json}
 root=$demo/private/university-2026
 previous=7a07f95aba2c9fdf89a41816cced4a3e41231825
 frozen=a38889cbee4aa19a17962972451c120c8fde25df
 export PYTHON="$demo/runtime/web-venv/bin/python" PYTHONPATH="$driver" PYTHONUNBUFFERED=1
-export V3_NEO4J_CONFIG="$demo/private/grounded-writer/academic-graph/neo4j.json" V3_UNIVERSITY_GRAPH=1
+export V3_NEO4J_CONFIG="$graph_config" V3_UNIVERSITY_GRAPH=1
 export V3_DISTILLED_PLANNER=http://127.0.0.1:19804 EVALUATION_FIXTURE_ROOT="$driver"
 cd "$driver"
 test -s "$root/audit-split-paired/extended-report/comparison.json"

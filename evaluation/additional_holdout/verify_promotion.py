@@ -1,0 +1,54 @@
+"""Verify the qualified build through the public URL with two original student conditions."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import httpx
+from evaluation.history_replay.replay import ask
+
+
+def verify(url, expected_build, exam, output):
+    cases=json.loads((exam/"cases.json").read_bytes())
+    files=json.loads((exam/"sheets.json").read_bytes())
+    selected=[next(c for c in cases if c["fixture"]==fx) for fx in ("CSE-J001","CSE-J002")]
+    records=[]
+    with httpx.Client(base_url=url,timeout=55,follow_redirects=True,trust_env=False,
+                      headers={"ngrok-skip-browser-warning":"demo-check"}) as client:
+        health=client.get("/api/health").raise_for_status().json()
+        if health["build"]!=expected_build or health["source_pages"]!=615 or health["answer_mode"]!="grounded_llm_stream":
+            raise ValueError("Public URL does not serve the qualified build")
+        writer=health["models"]["answer"]
+        if writer!="qwen3.8:27b-q4_K_M":raise ValueError("Different answer model on the public URL")
+        for case in selected:
+            spec=files[case["fixture"]];file=exam/spec["file"]
+            if hashlib.sha256(file.read_bytes()).hexdigest()!=spec["sha256"]:
+                raise ValueError("Public check workbook no longer matches the sealed input")
+            with file.open("rb") as stream:
+                result=client.post("/api/audit",data=spec["form"],files={"workbook":(file.name,stream)})
+            data=result.raise_for_status().json()
+            course=data.get("coursework_status")
+            certification=(data.get("graduation_certification") or {}).get("status")
+            if (course,certification)!=(spec["coursework_status"],spec["certification_status"]):
+                raise ValueError(f"Public transcript decisions differ for {case['id']}")
+            response=ask(client,case["question"],data["audit_id"],room_mode=True)
+            generation=response.get("writer") or {}
+            if not (response["done"] and response["first_s"] is not None and
+                    generation.get("source")=="model_stream" and generation.get("model")==writer and
+                    re.search("[가-힣]",response["answer"])):
+                raise ValueError("Missing Korean model stream for "+case["id"])
+            records.append({"id":case["id"],"question":case["question"],"fixture":case["fixture"],
+                            "fixture_sha256":spec["sha256"],"coursework_status":course,"certification":certification,
+                            "expected":case["expected"],"answer":response["answer"],"source_pages":response.get("source_pages"),
+                            "first_s":response["first_s"],"done_s":response["done_s"],"writer":writer})
+        end=client.get("/api/health").raise_for_status().json()
+        if end.get("build")!=expected_build:raise ValueError("Release changed during public smoke")
+    output.write_text(json.dumps({"url":url,"build":expected_build,"checks":records},ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("url");parser.add_argument("expected_build")
+    parser.add_argument("exam",type=Path);parser.add_argument("output",type=Path)
+    verify(**vars(parser.parse_args()))
