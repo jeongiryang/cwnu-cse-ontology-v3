@@ -1,0 +1,69 @@
+{
+  "XLS-02": {
+    "id": "XLS-02",
+    "title": "졸업논문 누락, 총학점은 여전히 130",
+    "file": "evaluation/transcripts/XLS-02.xlsx",
+    "form": {
+      "year": "2026",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false",
+      "international": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130
+      },
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      }
+    },
+    "issue": null,
+    "sha256": "606074ef38aaf9aeebc6dc1407d4e3362b1ea57c245f99db5413e9f791dc9021"
+  },
+  "UNI-X03": {
+    "id": "UNI-X03",
+    "file": "evaluation/university/fixtures/UNI-X03.xlsx",
+    "sha256": "62ec108e37856663cd074450f6c853615a71b3352944f6def3d5f79b46a75472",
+    "form": {
+      "year": "2026",
+      "department": "경영학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 3,
+        "required": 130
+      }
+    }
+  },
+  "UNI-X12": {
+    "id": "UNI-X12",
+    "file": "evaluation/university/fixtures/UNI-X12.xlsx",
+    "sha256": "eb36882be2406129a0d96621b8e0d452d1ae434ee7e0ff7aa09fdf10cd7fc682",
+    "form": {
+      "year": "2026",
+      "department": "법학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 0,
+        "required": 135
+      }
+    }
+  }
+}

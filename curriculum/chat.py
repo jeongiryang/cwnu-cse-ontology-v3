@@ -18,7 +18,7 @@ from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
-from .context_evidence import contextual_packet
+from .context_evidence import contextual_packet, file_observations
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
@@ -96,7 +96,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if university and not service and personal_ask and not other_record_request(question):
             stage="개인 이수 판정"
             fields=["status","profile","rules","issues"]
-            packet={"제출한 파일의 판정":{k:audit[k] for k in fields if k in audit}}
+            packet={"제출한 파일의 판정":{**{k:audit[k] for k in fields if k in audit},**file_observations(audit,question)}}
             pages=audit["pages"]
             trace.update(audit_calculation=audit.get('audit_trace'),routes=["university_audit"],document="university-2026",fields=fields,
                          evidence=[{"id":f"cwnu:changwon:2026:p{p}","page":p} for p in pages])

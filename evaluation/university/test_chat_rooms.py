@@ -122,6 +122,13 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((p["action"],p["missing"]),("clarify","비교 대상"))
         self.model.generate.assert_not_awaited()
 
+    async def test_an_aged_out_first_turn_is_not_inferred_from_another_course(self):
+        turns=[{"n":n,"q":"과목","resolved":"간호학과","a":"학과 조회","subjects":["간호학과"]} for n in range(3,7)]
+        p=await resolve(self.knowledge,self.model,"맨 처음 질문에 나온 그 과목의 번호는요?",turns)
+        self.assertEqual(p["action"],"clarify")
+        self.assertIn("참조 범위",p["missing"])
+        self.model.generate.assert_not_awaited()
+
     def test_nested_headers_preserve_underlying_scope(self):
         from curriculum.university_query import track_values
         row={"values":json.dumps([["전공 / 심화전공 / 계","114"],["졸업 학점","140 140"]])}

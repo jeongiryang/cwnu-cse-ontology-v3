@@ -1,0 +1,86 @@
+{
+  "700b012cca6b0b6e8fae": {
+    "id": "FCTX01-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "996d1b889ef01b77b1e9ccadc5436bce340c6f3c51efa1f0bda222d6ba437e84"
+  },
+  "1a09ce99cd9501433395": {
+    "id": "FCTX01-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "f9f4f6607600c7d079f755ee334d2291db6683e6d37e82375e1d8fefebe9a296"
+  },
+  "a4cc206bfa66284cb710": {
+    "id": "FCTX01-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "36e04af3b417f29697cec05f170d3190703a80c245efcbbaa7e78c356fd36a9e"
+  },
+  "4eb5ce2eef105dcb9f52": {
+    "id": "FCTX02-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "717b67271c95e08e2fabd82526725a7e52b9c3743c8ac3c5c3e6652008c798c0"
+  },
+  "899adf3bbefaba3fc38c": {
+    "id": "FCTX02-2",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "47d699386d761f197b7e37aa2472ecbc59e05afed25fa77d4b57c7a5e5af9b4f"
+  },
+  "955122fb49c8a8b5cc3c": {
+    "id": "FCTX02-3",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "daa5614a64e593ce4611d3c241bceea8b048f8cf98b093a1a796a2bcf88cc2f3"
+  },
+  "059c9098fb136e41bd2c": {
+    "id": "FCTX03-1",
+    "grade": "P",
+    "reason": "",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "31c96bbcab097d0d988994a7ec3a6eb96c4a476fc28c54cbf150bda0d1d65879"
+  },
+  "c66b8c7006cf22570386": {
+    "id": "FCTX03-2",
+    "grade": "S",
+    "reason": "과목 3학점과 미취득은 맞지만 실제 편성행은 원본 124면이다. 모델은 다른 행인 125면을 출처로 썼다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "9816faec78eeba09135973902c409f7b46b0cfe993ae10d5a3d56ef3fbcfba36"
+  },
+  "634670acb63b48cbd6dc": {
+    "id": "FCTX03-3",
+    "grade": "F",
+    "reason": "단순한 재표현으로 분류해 직전 문답과 파일의 법학과 과목 대신 컴공 0학점 과목으로 바뀌었다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "a7bdb06c62d869797ccf49ead97b8b6db20eacdd97585e6cee6fabf9887b45e1"
+  },
+  "f793708b92d0af3d0f53": {
+    "id": "FCTX04-1",
+    "grade": "E",
+    "reason": "검색이 서로 다른 다전공 본문을 섞고 원본 476면의 편입생 불가 문장을 누락했다. 출력 도중 35초 상한이 작동했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "e183c3527de40caf1244ad4d7a179f3acdd708f47963ec75530e097cdc859000"
+  },
+  "cfb7e2f2f96507c9b422": {
+    "id": "FCTX04-2",
+    "grade": "F",
+    "reason": "동기의 일반적인 규정을 묻는 질문을 타인 성적표 열람으로 오분류했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "1e5a9e9c3184d1066ee541f963107b557edfa1504ba8dd8b2094aebe4cd063ad"
+  },
+  "c111c40a08027f3119fa": {
+    "id": "FCTX04-3",
+    "grade": "F",
+    "reason": "앞 요청이 완료되지 않고 뒤에는 규정 근거가 없어 제2전공 면제를 연결하지 못했다.",
+    "method": "답변 전체와 원본 PDF·선행 문답의 의미 대조",
+    "answer_sha256": "0498d16b56eac42a86784c3c88c3e6a4db07bc177215e8700807375baef1672a"
+  }
+}

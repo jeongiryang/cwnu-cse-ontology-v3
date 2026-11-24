@@ -7,7 +7,7 @@ import re
 from .context_resolution import credit_field, departments
 
 from .query_trace import run
-from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, norm
+from .university_graph import DEPARTMENTS, DOC, ORIGINAL_SHA256, course_title, norm
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
                "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
@@ -79,7 +79,10 @@ class UniversityKnowledge:
         self.name_start=defaultdict(list)
         for k,r in self.units.items():
             if r["kind"]=="교과목":
-                self.by_code[r["code"]].append(k);self.by_name[norm(r["name"])].append(k)
+                self.by_code[r["code"]].append(k)
+                name=norm(r["name"]);self.by_name[name].append(k)
+                plain=course_title(r["name"])
+                if plain and name!=plain:self.by_name[plain].append(k)
             if r["department"]:self.by_dept[r["department"]].append(k)
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
@@ -110,10 +113,32 @@ class UniversityKnowledge:
         return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments)
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
 
+    def policy_section(self,question):
+        q=norm(question)
+        if not re.search("신청|자격|편입|추천|허용|선발|졸업논문|논문평가|포기|중복인정",q):return None
+        subjects=[s for s in self.scopes if s["kind"]=="주제" and norm(s["title"]) in q
+                  and s["chapter"]=="다전공 및 모듈형 교육과정"]
+        if not subjects and re.search("제[12]전공",q):
+            subjects=[s for s in self.scopes if s["title"]=="복수전공" and s["kind"]=="주제"]
+        if len(subjects)!=1:return None
+        scope=subjects[0]
+        terms=[w for w in ("편입","졸업논문","포기","중복","면제","추천","신청","선발","이수학기") if w in q]
+        ranked=[]
+        for key,r in self.units.items():
+            if not scope["start"]<=r["page"]<=scope["end"] or r["kind"]!="본문":continue
+            body=norm(r["text"])
+            hits=sum(1 for w in terms if w in body)
+            if hits:ranked.append((hits,key))
+        if not ranked:return None
+        ranked.sort(key=lambda pair:(-pair[0],pair[1]))
+        return {"op":"policy","section":scope["title"],"subjects":[],"ids":[k for _,k in ranked[:4]]}
+
     def select(self,question,previous=""):
         q=norm(question)
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}
+        section=self.policy_section(question)
+        if section:return section
         field=credit_field(question)
         requested=departments(self.knowledge,question) if field else []
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
@@ -207,6 +232,7 @@ class UniversityKnowledge:
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}
+        if op=="policy":packet["조회규정"]=plan["section"]
         if op=="courses" and plan.get("credit_sum"):
             course_values={}
             for r in actual:

@@ -3,10 +3,10 @@ import json
 import re
 
 from .chat_rooms import model_history
-from .context_resolution import TRACKS, departments
+from .context_resolution import TRACKS, credit_field, departments
 from .query_trace import run
-from .university_graph import DOC, norm
-from .university_query import FETCH, PAGE_FETCH, track_values
+from .university_graph import DOC, course_title, norm
+from .university_query import FETCH, PAGE_FETCH, TRACK_FIELDS, track_values
 
 
 def find_scopes(knowledge,question,history):
@@ -26,6 +26,22 @@ def find_scopes(knowledge,question,history):
     return (scopes or earlier)[:3]
 
 
+def file_observations(audit,text):
+    """Select actual recognized/excluded rows separately from handbook offerings."""
+    q=norm(text)
+    selected={}
+    for group in ("recognized","excluded","issues"):
+        rows=audit.get(group,[])
+        picked=[]
+        for row in rows:
+            name=course_title(row.get("name") or row.get("course") or "")
+            code=norm(row.get("code") or "")
+            if len(rows)<=3 or (name and name in q) or (code and code in q):
+                picked.append({k:row[k] for k in ("name","course","code","credits","category","outcome","reason") if k in row})
+        if picked:selected[group]=picked[:8]
+    return selected
+
+
 def contextual_packet(knowledge,question,history,audit):
     # Stored answers are used to resolve a reference, while every academic value comes from a new read.
     uni=knowledge.university
@@ -40,6 +56,15 @@ def contextual_packet(knowledge,question,history,audit):
         mentioned=uni.course_evidence(turn["resolved"],prior_scopes)
         verified=[k for k in turn.get("evidence",()) if k in uni.units and uni.units[k]["kind"]=="교과목"]
         earlier_courses.extend([*mentioned,*verified])
+    recent=question+" "+" ".join(t["q"] for t in history[-3:])
+    file_rows=file_observations(audit,recent) if audit else {}
+    if audit:
+        supported=[r for group in ("recognized","excluded") for r in file_rows.get(group,[]) if r.get("code")]
+        explicit=[r for r in supported if (course_title(r.get("name") or r.get("course") or r["code"]) in norm(recent)
+                                           or norm(r["code"]) in norm(recent))]
+        only_course=len(audit.get("recognized",[]))+len(audit.get("excluded",[]))==1
+        for row in explicit or (supported if only_course else []):
+            earlier_courses.extend(uni.course_evidence(row["code"],scopes))
     course_ids=list(dict.fromkeys([*current_course_ids,*earlier_courses]))
     source_ids=list(dict.fromkeys([*course_ids,*source_ids]))[:24]
     current_tracks=[name for name in TRACKS if name in norm(question)]
@@ -50,7 +75,13 @@ def contextual_packet(knowledge,question,history,audit):
     track_ids=[key for dep in scopes for key in uni.by_dept[dep] if uni.units[key]["kind"]=="학점구조"
                and (not tracks or norm(uni.units[key]["track"]) in tracks)]
     if course_ids and not re.search("졸업|요건|기준|단일전공|복수전공|교양합계",norm(question)):track_ids=[]
-    wanted=list(dict.fromkeys([*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
+    policy=uni.policy_section(question)
+    policy_ids=policy["ids"] if policy else []
+    if policy_ids:track_ids=[]
+    wanted=list(dict.fromkeys([*policy_ids,*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
+    if audit and course_ids and not track_ids and not policy_ids:
+        # Aggregate audit rules cite many pages. A course lookup should cite the offering itself.
+        wanted=[k for k in wanted if not re.fullmatch(r"cwnu:changwon:2026:p\d+",k)]
     literal_ids=[k for k in source_ids if k.startswith("pdf19:")]
     page_ids=[int(m[1]) for k in wanted if (m:=re.fullmatch(r"cwnu:changwon:2026:p(\d+)",k))]
     pages=set();sources=[];records=[];schedule={};size=0
@@ -93,6 +124,17 @@ def contextual_packet(knowledge,question,history,audit):
         row.update(근거=r.get("text","")[:430])
         include(key,page,row)
     packet={"최근문답":model_history(history),"대화에 연결한 근거":records,"현재 조회 학과":scopes}
+    if re.search("같이|함께|까지|추가|붙여|두숫자|두항목",norm(question)):
+        fields=[credit_field(question)]
+        for turn in reversed(history):
+            previous=credit_field(turn["resolved"]) or credit_field(turn["q"])
+            if previous and previous not in fields:
+                fields.append(previous);break
+        requested=[name for name,field in TRACK_FIELDS.items() if field in fields]
+        if len(requested)>1:
+            focused=[{"학과":r["학과"],"이수유형":r["이수유형"],**{label:r[label] for label in requested}}
+                     for r in records if "이수유형" in r and all(label in r for label in requested)]
+            if focused:packet["요청 항목별 값"]=focused
     # Offer arithmetic only for a determinate pair. The writer handles references and wording.
     if len(schedule)==2 and all(len(vals)==1 for vals in schedule.values()):
         pair=[(name,*next(iter(vals))) for (_,name),vals in schedule.items()]
@@ -110,5 +152,5 @@ def contextual_packet(knowledge,question,history,audit):
         packet["직전답변의원본PDF면"]=previous_pages
     if audit:
         packet["현재제출파일"]={"프로필":audit.get("profile"),"전체판정":audit.get("status"),
-                            "요건":audit.get("rules",[])[:16]}
+                            "요건":audit.get("rules",[])[:16],**file_rows}
     return packet,sorted(pages),sources

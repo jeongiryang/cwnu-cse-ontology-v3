@@ -5,7 +5,7 @@ import re
 
 from .query_trace import run
 from .transcript import PASS,FAIL,REVIEW,read_rows,earned
-from .university_graph import DEPARTMENTS,norm
+from .university_graph import DEPARTMENTS,course_title,norm
 from .university_query import track_values, TRACK_FIELDS
 
 
@@ -30,7 +30,7 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
             WHERE u.department=$dept OR u.chapter='교양 교육과정' RETURN properties(u) AS u""",dept=department)]
     bycode=defaultdict(list);byname=defaultdict(list)
     for r in catalog:
-        bycode[r["code"]].append(r);byname[norm(r["name"])].append(r)
+        bycode[r["code"]].append(r);byname[course_title(r["name"])].append(r)
     provisional=defaultdict(list)
     for row in source:
         code=str(row.get("code") or "").strip().upper();name=str(row.get("name") or "").strip()
@@ -40,12 +40,12 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
             excluded.append({**reference,"outcome":row.get("grade") or row.get("state"),"reason":"이수 제외"});continue
         if passed is None:
             issues.append({**reference,"reason":"이수 상태 확인 필요"});continue
-        matches=bycode[code] if code else byname[norm(name)]
-        if name:matches=[r for r in matches if norm(r["name"])==norm(name)]
+        matches=bycode[code] if code else byname[course_title(name)]
+        if name:matches=[r for r in matches if course_title(r["name"])==course_title(name)]
         unique={(r["code"],norm(r["name"]),r.get("credits"),norm(r.get("category",""))):r for r in matches if r.get("credits") is not None}
         official=norm(row.get("category") or "")
         residual=official in ("졸업잔여","졸업잔여학점","졸업잔여인정")
-        external=not unique and not bycode.get(code) and not byname.get(norm(name)) and bool(code) and bool(name) and row.get("official_allocation") and residual
+        external=not unique and not bycode.get(code) and not byname.get(course_title(name)) and bool(code) and bool(name) and row.get("official_allocation") and residual
         if len(unique)!=1 and not external:
             issues.append({**reference,"reason":"이 학과의 원래 과목과 공식 인정구분 확인 필요"});continue
         selected=next(iter(unique.values())) if unique else {}

@@ -20,6 +20,10 @@ def norm(text):
     return re.sub(r"[\s·ㆍ._\-()]","",str(text)).casefold()
 
 
+def course_title(text):
+    return norm(text).rstrip("※*†‡")
+
+
 def clean(text):
     return " ".join(str(text).split())
 

@@ -122,6 +122,13 @@ async def resolve(knowledge,models,question,prior,audit=None):
         if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and re.search("두번째|첫번째|그거|그과목|그수치|아까|앞에서|방금",q):
             return clarify(question,"앞에서 언급한 대상")
         return check_scope(knowledge,dict(fresh,reset=reset),audit)
+    # Earlier exchanges may have aged out of the bounded window. Avoid guessing their contents.
+    visible=model_history(prior)
+    first_visible=visible[0]["n"] if visible else prior[-1]["n"]+1
+    ordinal=re.search(r"(\d+)번째(?:질문|문답|대답|답변)",q)
+    requested_turn=int(ordinal[1]) if ordinal else (1 if re.search("맨처음|첫질문|첫답변|대화시작할때",q) else None)
+    if requested_turn and requested_turn<first_visible and not identifiers(question):
+        return clarify(question,"현재 참조 범위를 지난 대화의 과목명 또는 규정")
     last=prior[-1]
     pending=last.get("pending")
     named=departments(knowledge,question)
@@ -145,6 +152,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
     if not requires and not relational and (not linked or named or identifiers(question)):
         return check_scope(knowledge,fresh,audit)
     quick=direct_followup(knowledge,question,last) if not pending else None
+    if quick and quick["action"]=="restate" and (linked or audit):quick=None
     if quick:return check_scope(knowledge,quick,audit)
     if (any(t.get("evidence") or t.get("subjects") or t.get("pages") for t in prior)
             or named and pending or audit):

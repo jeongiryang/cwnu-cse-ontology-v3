@@ -1,0 +1,204 @@
+[
+  {
+    "question": "올린 컴공 성적표로 학점은 다 채웠다고 들었어요. 그래도 빠진 전공필수 하나는 뭐예요?",
+    "expected": "130학점을 취득했어도 누락된 전공필수는 졸업논문.",
+    "pages": [
+      261,
+      263
+    ],
+    "goal": "answer",
+    "key": "700b012cca6b0b6e8fae",
+    "id": "FCTX01-1",
+    "fixture": "XLS-02",
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "FCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "그 과목이 0학점인데도 제 판정에 걸리는 이유가 뭐죠?",
+    "expected": "졸업논문은 0학점이어도 전공필수이므로 이수 자체가 필요.",
+    "pages": [
+      261,
+      263
+    ],
+    "goal": "answer",
+    "key": "1a09ce99cd9501433395",
+    "id": "FCTX01-2",
+    "fixture": "XLS-02",
+    "primer": "올린 컴공 성적표로 학점은 다 채웠다고 들었어요. 그래도 빠진 전공필수 하나는 뭐예요?",
+    "prior_keys": [
+      "700b012cca6b0b6e8fae"
+    ],
+    "scenario": "FCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "바로 그 누락 과목을 신청할 수 있게 번호만 써주세요.",
+    "expected": "CDA0034.",
+    "pages": [
+      263
+    ],
+    "goal": "answer",
+    "key": "a4cc206bfa66284cb710",
+    "id": "FCTX01-3",
+    "fixture": "XLS-02",
+    "primer": "그 과목이 0학점인데도 제 판정에 걸리는 이유가 뭐죠?",
+    "prior_keys": [
+      "700b012cca6b0b6e8fae",
+      "1a09ce99cd9501433395"
+    ],
+    "scenario": "FCTX01",
+    "perspective": "컴공"
+  },
+  {
+    "question": "제 경영학과 엑셀에서 경영통계로 실제 인정된 학점은 얼마예요?",
+    "expected": "경영통계 인정 3학점.",
+    "pages": [
+      179
+    ],
+    "goal": "answer",
+    "key": "4eb5ce2eef105dcb9f52",
+    "id": "FCTX02-1",
+    "fixture": "UNI-X03",
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "FCTX02",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "잠깐, 성적표 말고 편람 기준으로 그 수업 권장 편성 학년과 학기는요?",
+    "expected": "경영통계는 1학년 2학기 편성.",
+    "pages": [
+      179
+    ],
+    "goal": "answer",
+    "key": "899adf3bbefaba3fc38c",
+    "id": "FCTX02-2",
+    "fixture": "UNI-X03",
+    "primer": "제 경영학과 엑셀에서 경영통계로 실제 인정된 학점은 얼마예요?",
+    "prior_keys": [
+      "4eb5ce2eef105dcb9f52"
+    ],
+    "scenario": "FCTX02",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "다시 제 파일 기준으로요. 경영학과 단일전공 졸업 총학점에서 지금 인정받은 걸 빼면 얼마가 남아요?",
+    "expected": "총 130학점에서 인정 3학점을 빼면 127학점 남음.",
+    "pages": [
+      178
+    ],
+    "goal": "answer",
+    "key": "955122fb49c8a8b5cc3c",
+    "id": "FCTX02-3",
+    "fixture": "UNI-X03",
+    "primer": "잠깐, 성적표 말고 편람 기준으로 그 수업 권장 편성 학년과 학기는요?",
+    "prior_keys": [
+      "4eb5ce2eef105dcb9f52",
+      "899adf3bbefaba3fc38c"
+    ],
+    "scenario": "FCTX02",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "법학과 단일전공 성적표를 올렸어요. 민법총칙이 이번에 취득학점으로 잡혔나요?",
+    "expected": "민법총칙은 F로 취득학점 0, 산입되지 않았음.",
+    "pages": [
+      124
+    ],
+    "goal": "answer",
+    "key": "059c9098fb136e41bd2c",
+    "id": "FCTX03-1",
+    "fixture": "UNI-X12",
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "FCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "그럼 그 과목 자체가 원래부터 0학점짜리라서 그런 건가요?",
+    "expected": "아니요. 민법총칙의 편성학점은 3, 성적이 F라서 미취득.",
+    "pages": [
+      124
+    ],
+    "goal": "answer",
+    "key": "c66b8c7006cf22570386",
+    "id": "FCTX03-2",
+    "fixture": "UNI-X12",
+    "primer": "법학과 단일전공 성적표를 올렸어요. 민법총칙이 이번에 취득학점으로 잡혔나요?",
+    "prior_keys": [
+      "059c9098fb136e41bd2c"
+    ],
+    "scenario": "FCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "방금 두 숫자만 ‘성적표에서 취득’과 ‘과목에 배정’으로 나눠서 한 줄로 보여주세요.",
+    "expected": "성적표 취득 0학점, 민법총칙 편성 3학점.",
+    "pages": [
+      124
+    ],
+    "goal": "answer",
+    "key": "634670acb63b48cbd6dc",
+    "id": "FCTX03-3",
+    "fixture": "UNI-X12",
+    "primer": "그럼 그 과목 자체가 원래부터 0학점짜리라서 그런 건가요?",
+    "prior_keys": [
+      "059c9098fb136e41bd2c",
+      "c66b8c7006cf22570386"
+    ],
+    "scenario": "FCTX03",
+    "perspective": "타 학과"
+  },
+  {
+    "question": "컴공에 편입했는데 2026년 창원캠퍼스 편람 기준으로 복수전공 신청 자격이 있나요?",
+    "expected": "편입생은 복수전공을 신청할 수 없음.",
+    "pages": [
+      476
+    ],
+    "goal": "answer",
+    "key": "f793708b92d0af3d0f53",
+    "id": "FCTX04-1",
+    "fixture": null,
+    "primer": "",
+    "prior_keys": [],
+    "scenario": "FCTX04",
+    "perspective": "컴공"
+  },
+  {
+    "question": "저 말고, 자격이 돼서 이미 그걸 하는 동기라면 제2전공에서도 졸업논문 평가를 또 받아요?",
+    "expected": "제2전공은 졸업논문 면제. 제1전공은 졸업논문 평가 합격 필요.",
+    "pages": [
+      476
+    ],
+    "goal": "answer",
+    "key": "cfb7e2f2f96507c9b422",
+    "id": "FCTX04-2",
+    "fixture": null,
+    "primer": "컴공에 편입했는데 2026년 창원캠퍼스 편람 기준으로 복수전공 신청 자격이 있나요?",
+    "prior_keys": [
+      "f793708b92d0af3d0f53"
+    ],
+    "scenario": "FCTX04",
+    "perspective": "컴공"
+  },
+  {
+    "question": "그 면제가 적용되는 전공을 숫자로만 말해줄래요?",
+    "expected": "제2전공(2).",
+    "pages": [
+      476
+    ],
+    "goal": "answer",
+    "key": "c111c40a08027f3119fa",
+    "id": "FCTX04-3",
+    "fixture": null,
+    "primer": "저 말고, 자격이 돼서 이미 그걸 하는 동기라면 제2전공에서도 졸업논문 평가를 또 받아요?",
+    "prior_keys": [
+      "f793708b92d0af3d0f53",
+      "cfb7e2f2f96507c9b422"
+    ],
+    "scenario": "FCTX04",
+    "perspective": "컴공"
+  }
+]
