@@ -1,0 +1,37 @@
+{
+  "previous": "7a07f95aba2c9fdf89a41816cced4a3e41231825",
+  "candidate": "a38889cbee4aa19a17962972451c120c8fde25df",
+  "seed": 261124905,
+  "questions": 1000,
+  "groups": {
+    "강의·실기 시간표": 230,
+    "판정 범위와 확인 질문": 50,
+    "전공능력과 핵심역량": 150,
+    "능력별 전공 편성 규모": 110,
+    "컴공 학생 이수내역": 160,
+    "후속 대화": 120,
+    "이수경로와 학사 규정": 100,
+    "학기별 개설 현황": 80
+  },
+  "workbooks": 160,
+  "workbook_modes": {
+    "transcript": 120,
+    "list": 40
+  },
+  "previous_normalized": 5193,
+  "previous_attempts": 70988,
+  "normalized_overlap": 0,
+  "highest_previous_character_trigram_jaccard": 0.2933,
+  "dialogues": 120,
+  "source_pages": 295,
+  "physical_pdf_cells_verified": 5705,
+  "physical_text_anchors_verified": 132,
+  "pdf_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+  "source": "합성 학생 상황과 독립 이수명세. 원본 615쪽 PDF의 표 셀을 PDFium으로 따로 읽었다. 모델 답변은 출제에 사용하지 않았다.",
+  "verified_excel_files": 160,
+  "sha256": {
+    "cases.json": "563b312a2eb56f54403ae71a3f0a5b77e63fc37db939a272a208f07799c25ca1",
+    "sheets.json": "e9ceab386acd0b4b128e0c648d831c08c020e4cde473b477237e099ec7582f62",
+    "sheet-specs.json": "f538d5e7cf8ad9a723133148be420d60586aa1adac42d71de30bb44f07e95d7b"
+  }
+}

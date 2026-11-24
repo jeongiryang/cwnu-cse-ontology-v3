@@ -5,6 +5,7 @@ import { Workbook, SpreadsheetFile } from "@oai/artifact-tool";
 
 const directory = path.resolve(process.argv[2]);
 const preview = process.argv[3];
+const fixturePrefix = process.argv[4] ?? "evaluation/audit_split/fixtures";
 const specs = JSON.parse(await readFile(path.join(directory, "sheet-specs.json"), "utf8"));
 const output = path.join(directory, "fixtures");
 await mkdir(output, {recursive: true});
@@ -24,11 +25,11 @@ for (const [id, spec] of Object.entries(specs)) {
   if (end !== "B") sheet.getRange(`C:${end}`).format.columnWidth = 18;
   const file = path.join(output, id+".xlsx");
   await (await SpreadsheetFile.exportXlsx(wb)).save(file);
-  if (preview && id === "CSE-H001") {
+  if (preview && id === Object.keys(specs)[0]) {
     const image = await wb.render({sheetName: sheet.name,range:"A1:F9",scale:1.25,format:"png"});
     await writeFile(preview,new Uint8Array(await image.arrayBuffer()));
   }
-  sheets[id] = {id, file:`evaluation/audit_split/fixtures/${id}.xlsx`,
+  sheets[id] = {id, file:`${fixturePrefix}/${id}.xlsx`,
     sha256:createHash("sha256").update(await readFile(file)).digest("hex"),
     form:spec.form, expected:spec.expected, rules:spec.rules,
     coursework_status:spec.expected_coursework, certification_status:spec.expected_certification};

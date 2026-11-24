@@ -1,9 +1,10 @@
 """One timed student at a time. Counterbalance the previous and frozen release for every condition."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 
 import httpx
 from evaluation.history_replay.replay import append, ask, compare_sheet, read, upload
@@ -95,27 +96,64 @@ def matched_dirs(root, old, new):
     ]
 
 
+def additional_dirs(root, previous, candidate, assets):
+    manifest_bytes=(assets/"manifest.json").read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest()!=(assets/"READY").read_text().strip():
+        raise ValueError("Changed supplementary manifest")
+    manifest=json.loads(manifest_bytes)
+    if (manifest["previous"],manifest["candidate"])!=(previous,candidate):
+        raise ValueError("Wrong supplementary comparison builds")
+    pair=[root/f"audit-extra-{build}" for build in (previous,candidate)]
+    for name in ("cases.json","sheets.json","manifest.json"):
+        data=(assets/name).read_bytes()
+        if name!="manifest.json" and hashlib.sha256(data).hexdigest()!=manifest["sha256"][name]:
+            raise ValueError(f"Supplementary input differs: {name}")
+        for run in pair:
+            run.mkdir(parents=True,exist_ok=True)
+            path=run/name
+            if path.exists():
+                if path.read_bytes()!=data:raise ValueError(f"Sealed input changed: {path}")
+            else:
+                tmp=run/(name+".partial");tmp.write_bytes(data);tmp.replace(path)
+    return pair
+
+
 def main(args):
     old,new=args.previous,args.candidate
-    fixtures=Path(__file__).resolve().parents[2]
-    import hashlib
+    fixtures=args.fixture_root or Path(__file__).resolve().parents[2]
     from contextlib import ExitStack
     with ExitStack() as stack:
         clients=[stack.enter_context(httpx.Client(base_url=url,trust_env=False,timeout=55)) for url in args.urls]
         streams=[]
-        for pair,count in zip(matched_dirs(args.root,old,new),(3443,500,1000)):
+        def load_stream(pair,count,files):
             for name in ("cases.json","sheets.json"):
                 if (pair[0]/name).read_bytes()!=(pair[1]/name).read_bytes():raise ValueError("Different sealed inputs")
             cases=read(pair[0]/"cases.json")
             if len(cases)!=count or len({c["key"] for c in cases})!=count:raise ValueError("Invalid cohort")
-            arms=[Arm(d,c,b,fixtures) for d,c,b in zip(pair,clients,(old,new))]
+            arms=[Arm(d,c,b,files) for d,c,b in zip(pair,clients,(old,new))]
             for a in arms:
                 health=a.health();(a.directory/"health.json").write_text(json.dumps(health,ensure_ascii=False),encoding="utf8")
                 saved=[r["key"] for r in records(a.log)]
                 if saved!=[c["key"] for c in cases[:len(saved)]]:raise ValueError("Archived prefix differs")
-            streams.append((cases,arms))
-        counts=[0,0,0];schedule=(0,2,0,1,0,2,0)
-        while any(n<len(s[0]) for n,s in zip(counts,streams)):
+            return cases,arms
+        for pair,count in zip(matched_dirs(args.root,old,new),(3443,500,1000)):
+            streams.append(load_stream(pair,count,fixtures))
+        counts=[min(len(a.done) for a in arms) for _,arms in streams]
+        while True:
+            pending=args.additional is not None and len(streams)==3
+            if pending and (args.additional/"READY").is_file():
+                pair=additional_dirs(args.root,old,new,args.additional)
+                stream=load_stream(pair,1000,args.additional)
+                old_inputs={c["question"] for cases,_ in streams for c in cases}
+                if any(c["question"] in old_inputs for c in stream[0]):raise ValueError("Added holdout overlaps earlier questions")
+                streams.append(stream);counts.append(min(len(a.done) for a in stream[1]))
+                print(utc(),"added sealed holdout",counts,flush=True)
+                pending=False
+            if not any(n<len(s[0]) for n,s in zip(counts,streams)):
+                if pending:
+                    sleep(10);continue
+                break
+            schedule=(0,2,0,1,0,2,0) if len(streams)==3 else (0,2,0,1,3,0,2,0,3)
             for index in schedule:
                 cases,arms=streams[index]
                 n=counts[index]
@@ -141,4 +179,6 @@ def main(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("root",type=Path);p.add_argument("previous");p.add_argument("candidate");p.add_argument("urls",nargs=2)
+    p.add_argument("--fixture-root",type=Path)
+    p.add_argument("--additional",type=Path)
     main(p.parse_args())

@@ -3,7 +3,9 @@
 set -euo pipefail
 demo=$1
 root=$demo/private/university-2026
-driver=$(cd "$(dirname "$0")/../.." && pwd)
+coordinator=$(cd "$(dirname "$0")" && pwd)
+driver=${2:-$(cd "$coordinator/../.." && pwd)}
+additional=${3:-}
 previous=7a07f95aba2c9fdf89a41816cced4a3e41231825
 candidate=a38889cbee4aa19a17962972451c120c8fde25df
 original=017b7150a81be33ef4c15399e4f704816651de4b
@@ -31,7 +33,7 @@ finish(){
     if [[ "$code" == 0 || ! -e "$state/started-capture" ]];then thaw;fi
 }
 trap finish EXIT
-phase scheduling
+if [[ ! -e "$state/started-capture" ]];then phase scheduling;fi
 for unit in "${waiters[@]}";do
     if systemctl --user is-active --quiet "$unit";then
         # These are this project's waiting successor jobs. The original student capture continues.
@@ -64,7 +66,12 @@ while systemctl --user is-active --quiet cwnu-2026-full-legacy-qualification;do 
 test "$(wc -l < "$prior_work/responses.jsonl")" -eq 3443
 phase capturing-first-attempts
 touch "$state/started-capture"
-"$PYTHON" -m evaluation.audit_split.capture "$root" "$previous" "$candidate" http://127.0.0.1:19865 http://127.0.0.1:19866
+if [[ -n "$additional" ]];then
+    PYTHONPATH="$driver" "$PYTHON" "$coordinator/capture.py" "$root" "$previous" "$candidate" \
+        http://127.0.0.1:19865 http://127.0.0.1:19866 --fixture-root "$driver" --additional "$additional"
+else
+    "$PYTHON" -m evaluation.audit_split.capture "$root" "$previous" "$candidate" http://127.0.0.1:19865 http://127.0.0.1:19866
+fi
 phase reviewing-sealed-answers
 before_legacy=$root/rooms-legacy-$previous;before_500=$root/rooms-independent-$previous
 before_1000=$root/audit-fresh-$previous
@@ -91,5 +98,9 @@ for lane in legacy prepared fresh;do
     "$PYTHON" -m evaluation.university.compare_releases "$old" "$new" "$new/report/paired-comparison.json"
 done
 "$PYTHON" -m evaluation.audit_split.summarize "$root" "$previous" "$candidate" "$state/report"
-"$PYTHON" -m evaluation.audit_split.workbook_report "$root" "$previous" "$candidate" "$state/report"
+"$PYTHON" "$coordinator/workbook_report.py" "$root" "$previous" "$candidate" "$state/report"
+if [[ -n "$additional" ]];then
+    phase reviewing-additional-answers
+    bash "$additional/run.sh" grade "$demo" "$driver" "$previous" "$candidate" "$additional"
+fi
 phase paired-report-ready
