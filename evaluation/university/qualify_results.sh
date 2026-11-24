@@ -4,12 +4,13 @@ set -euo pipefail
 old=$1
 new=$2
 evidence_release=$3
+if [[ "$old" == --independent ]];then runs=("$new");else runs=("$old" "$new");fi
 runner=$(cd "$(dirname "$0")/../.." && pwd)
 python=${PYTHON:-python3}
 : "${V3_NEO4J_CONFIG:?The frozen graph configuration is required}"
 export V3_UNIVERSITY_GRAPH=1
 cd "$runner"
-"$python" - "$old" "$new" <<'PY'
+"$python" - "${runs[@]}" <<'PY'
 import json,sys
 from pathlib import Path
 for directory in map(Path,sys.argv[1:]):
@@ -18,12 +19,15 @@ for directory in map(Path,sys.argv[1:]):
     if [s["key"] for s in samples]!=[c["key"] for c in cases]:
         raise ValueError(f"Unsealed capture at {directory}")
 PY
-archives=(reports/grounded-writer/optimized reports/grounded-writer/first)
-if [[ -n "${PRIOR_LEGACY:-}" ]];then archives+=("$PRIOR_LEGACY");fi
-"$python" -m evaluation.grounded_writer.reuse "$old" "${archives[@]}"
-for run in "$old" "$new";do
+if [[ "$old" != --independent ]];then
+    archives=(reports/grounded-writer/optimized reports/grounded-writer/first)
+    if [[ -n "${PRIOR_LEGACY:-}" ]];then archives+=("$PRIOR_LEGACY");fi
+    "$python" -m evaluation.grounded_writer.reuse "$old" "${archives[@]}"
+fi
+for run in "${runs[@]}";do
     extra=();explicit=();mode=()
-    if [[ "$run" == "$new" ]];then
+    if [[ "$old" == --independent ]];then extra=(--cases "$run/cases.json")
+    elif [[ "$run" == "$new" ]];then
         "$python" -m evaluation.university.reference_errata "$run"
         extra=(--cases "$run/grading-cases.json")
         if [[ -n "${PRIOR_INDEPENDENT:-}" ]];then "$python" -m evaluation.grounded_writer.reuse "$run" "$PRIOR_INDEPENDENT" "${extra[@]}";fi

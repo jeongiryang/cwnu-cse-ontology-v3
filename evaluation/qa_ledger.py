@@ -100,12 +100,13 @@ def history(db):
 
 def current(db,path,run):
     source=next((p for p in (path/"responses.jsonl",path/"responses.jsonl.gz") if p.exists()),None)
-    if not source:raise FileNotFoundError(path)
+    if not source and not any((path/name).is_file() for name in ("workbooks.jsonl","workbooks.jsonl.gz")):
+        raise FileNotFoundError(path)
     metadata={f.stem:json.loads(f.read_bytes()) for f in (path/"health.json",path/"manifest.json",path/"run-info.json",path/"reference-errata.json") if f.is_file()}
     db.execute("INSERT OR REPLACE INTO runs VALUES(?,?)",(run,packed(metadata)))
     cases_path=path/("grading-cases.json" if (path/"grading-cases.json").exists() else "cases.json")
     cases={case["key"]:case for case in json.loads(cases_path.read_bytes())} if cases_path.is_file() else {}
-    for pos,item in enumerate(rows(source),1):
+    for pos,item in enumerate(rows(source) if source else (),1):
         save(db,run,pos,item)
         case=cases.get(item["key"])
         if case:

@@ -1,0 +1,24 @@
+{
+  "frozen_product": "7a07f95aba2c9fdf89a41816cced4a3e41231825",
+  "cases_sha256": "4b3ac5419e2dd92b555ba3a2d01df794349380ab1f03cf2158c30c1c71208564",
+  "original_bank_sha256": "b16ab0f217ee4980891af1e2bc244c19831396d85433ad4960139c6c3b958c90",
+  "previously_exercised_in_room_limit_test": [
+    "UNI26-037",
+    "UNI26-038",
+    "UNI26-039",
+    "UNI26-040",
+    "UNI26-041",
+    "UNI26-042",
+    "UNI26-043",
+    "UNI26-044",
+    "UNI26-045",
+    "UNI26-046",
+    "UNI26-047",
+    "UNI26-048",
+    "UNI26-049"
+  ],
+  "fresh_total": 500,
+  "retained_unexposed_originals": 487,
+  "new_source_verified_replacements": 13,
+  "explanation": "원래 500개를 그대로 측정한 표도 보존한다. 대화 길이 한도 검사에서 이미 전송한 13개를 별도의 미노출 500문항 통계에서만 제외한다."
+}

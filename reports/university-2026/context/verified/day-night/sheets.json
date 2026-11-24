@@ -1,0 +1,46 @@
+{
+  "shift-주간": {
+    "id": "shift-주간",
+    "file": "evaluation/university/fixtures/UNI-X04.xlsx",
+    "sha256": "1e6bf06e3ea41ac069a265296df6bbb88a22f15041ed7ae08c521b3d90ee7548",
+    "form": {
+      "year": "2026",
+      "department": "행정학과(주간)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "required": 130
+      },
+      "remaining": {
+        "required": 30
+      }
+    }
+  },
+  "shift-야간": {
+    "id": "shift-야간",
+    "file": "evaluation/university/fixtures/UNI-X04.xlsx",
+    "sha256": "1e6bf06e3ea41ac069a265296df6bbb88a22f15041ed7ae08c521b3d90ee7548",
+    "form": {
+      "year": "2026",
+      "department": "행정학과(야간)",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "required": 130
+      },
+      "remaining": {
+        "required": 38
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "build": "7a07f95aba2c9fdf89a41816cced4a3e41231825",
+  "groups": {
+    "전체": {
+      "conditions": 34,
+      "grades": {
+        "P": 34
+      },
+      "full": 34,
+      "accuracy_pct": 100.0,
+      "finished": 34,
+      "timings_s": {
+        "first_s": {
+          "n": 34,
+          "median": 1.39625,
+          "p95": 3.7468
+        },
+        "done_s": {
+          "n": 34,
+          "median": 3.12395,
+          "p95": 10.0882
+        }
+      }
+    },
+    "컴공": {
+      "conditions": 14,
+      "grades": {
+        "P": 14
+      },
+      "full": 14,
+      "accuracy_pct": 100.0,
+      "finished": 14,
+      "timings_s": {
+        "first_s": {
+          "n": 14,
+          "median": 1.5556,
+          "p95": 8.3299
+        },
+        "done_s": {
+          "n": 14,
+          "median": 3.39745,
+          "p95": 10.9707
+        }
+      }
+    },
+    "이전 발화가 있는 질문": {
+      "conditions": 22,
+      "grades": {
+        "P": 22
+      },
+      "full": 22,
+      "accuracy_pct": 100.0,
+      "finished": 22,
+      "timings_s": {
+        "first_s": {
+          "n": 22,
+          "median": 1.65815,
+          "p95": 3.04
+        },
+        "done_s": {
+          "n": 22,
+          "median": 3.3156,
+          "p95": 6.5745
+        }
+      }
+    },
+    "타 학과": {
+      "conditions": 14,
+      "grades": {
+        "P": 14
+      },
+      "full": 14,
+      "accuracy_pct": 100.0,
+      "finished": 14,
+      "timings_s": {
+        "first_s": {
+          "n": 14,
+          "median": 1.2864499999999999,
+          "p95": 2.2181
+        },
+        "done_s": {
+          "n": 14,
+          "median": 3.17485,
+          "p95": 4.2223
+        }
+      }
+    },
+    "학과 미지정": {
+      "conditions": 6,
+      "grades": {
+        "P": 6
+      },
+      "full": 6,
+      "accuracy_pct": 100.0,
+      "finished": 6,
+      "timings_s": {
+        "first_s": {
+          "n": 6,
+          "median": 1.33515,
+          "p95": 1.7646
+        },
+        "done_s": {
+          "n": 6,
+          "median": 2.5509,
+          "p95": 3.6381
+        }
+      }
+    }
+  },
+  "accuracy_basis": "original_first_attempt",
+  "latency_basis": "all available client observations, including terminal errors; separate serial measurements for documented overlaps only",
+  "separate_timing_count": 0,
+  "qualifying_model_writers": {
+    "qwen3.8:27b-q4_K_M": 34
+  },
+  "first_attempt_timings_s": {
+    "first_s": {
+      "n": 34,
+      "median": 1.39625,
+      "p95": 3.7468
+    },
+    "done_s": {
+      "n": 34,
+      "median": 3.12395,
+      "p95": 10.0882
+    }
+  }
+}
