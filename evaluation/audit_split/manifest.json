@@ -1,0 +1,25 @@
+{
+  "build": "a38889cbee4aa19a17962972451c120c8fde25df",
+  "prior": "7a07f95aba2c9fdf89a41816cced4a3e41231825",
+  "seed": 261124737,
+  "counts": {
+    "학과 편성표": 350,
+    "컴공 개인 이수": 250,
+    "불충분·범위·보안": 50,
+    "규정·예외 적용": 200,
+    "대화 맥락": 150
+  },
+  "workbooks": 250,
+  "fixture_modes": {
+    "transcript": 229,
+    "list": 21
+  },
+  "previous_normalized_questions": 4008,
+  "normalized_overlap": 0,
+  "unique_condition_keys": 1000,
+  "pdf_physical_pages": 201,
+  "pdf_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+  "cases_sha256": "139faa7d90b6e05d353622e6f435cbb663d17c06424207d39e7777d2f5c2f7c9",
+  "sheet_specs_sha256": "abbbabd4f8fc4ab69bade9f8794d1be557887d2141719fe9c46c35ff761b4133",
+  "design": "합성 학생 상황. 공개·후보 답변을 보지 않고 PDF의 원래 행·열과 별도 가상 이수명세로 정답을 작성. 기존 기록과 질문 문자열, 신규 편성표·대화에서는 기존에 질문에 등장한 과목명·코드도 제외. 생산 앱에서 문항·기대값을 읽지 않는다."
+}

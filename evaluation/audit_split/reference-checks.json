@@ -1,0 +1,14 @@
+{
+  "questions": 1000,
+  "unique_xlsx": 250,
+  "independent_numeric_and_rule_checks": 250,
+  "synthetic_conditions": {
+    "transcript/충족": 53,
+    "transcript/미충족": 93,
+    "transcript/확인 필요": 83,
+    "list/확인 필요": 21
+  },
+  "sheets_manifest_sha256": "383699cfa70ed986b8e4856e16ae8ba37cff966272a51a402403165aea60d302",
+  "archived_attempts_compared": 70988,
+  "overlap_with_qa_database": 0
+}

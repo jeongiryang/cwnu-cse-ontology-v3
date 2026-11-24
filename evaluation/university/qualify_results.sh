@@ -40,7 +40,7 @@ for run in "${runs[@]}";do
     wait "$small"
     if [[ "$run" == "$old" ]];then "$python" -m evaluation.grounded_writer.explicit_checks "$run" "$run/explicit.json";fi
     "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/preliminary.json" "${explicit[@]}" --nonpass-keys "$run/nonpass.json"
-    (cd "$evidence_release"; "$python" -u -m evaluation.grounded_writer.evidence "$run" "$evidence_release" "$run/evidence.jsonl" --only "$run/nonpass.json")
+    (cd "$evidence_release"; "$python" -u -m evaluation.grounded_writer.evidence "$run" "${EVALUATION_FIXTURE_ROOT:-$evidence_release}" "$run/evidence.jsonl" --only "$run/nonpass.json")
     "$python" -m evaluation.grounded_writer.diagnose "$run/responses.jsonl" "$run/preliminary.json" "$run/evidence.jsonl" "$run/diagnoses.jsonl" \
         --url "${REVIEW4_URL:-http://127.0.0.1:19631}" "${extra[@]}"
     "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/judgments.json" "${explicit[@]}" --stages "$run/diagnoses.jsonl"

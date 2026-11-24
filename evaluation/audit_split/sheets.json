@@ -1,0 +1,5920 @@
+{
+  "CSE-H001": {
+    "id": "CSE-H001",
+    "file": "evaluation/audit_split/fixtures/CSE-H001.xlsx",
+    "sha256": "6f9b1bf716cb1538cc7c59034c1520bfba5a18051a4a5e21475f35c0c0722803",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H002": {
+    "id": "CSE-H002",
+    "file": "evaluation/audit_split/fixtures/CSE-H002.xlsx",
+    "sha256": "c373d9cd4a2f38ccbc885291ff6301c469735663312c4be5668ae00756e5aac2",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H003": {
+    "id": "CSE-H003",
+    "file": "evaluation/audit_split/fixtures/CSE-H003.xlsx",
+    "sha256": "1fbe2fe6f58ade1965b6f3bc0b8ba62604348b408de2f8df74bf2a70847529a4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H004": {
+    "id": "CSE-H004",
+    "file": "evaluation/audit_split/fixtures/CSE-H004.xlsx",
+    "sha256": "cd2430a6743f3e1c918e9d4412a31b69de17da5f0ead269f02f3bae48ef7b676",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H005": {
+    "id": "CSE-H005",
+    "file": "evaluation/audit_split/fixtures/CSE-H005.xlsx",
+    "sha256": "b2501f1e000ca572e55f2049d3dd089c6fcfa7787b19ebe40fca866b171d4292",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H006": {
+    "id": "CSE-H006",
+    "file": "evaluation/audit_split/fixtures/CSE-H006.xlsx",
+    "sha256": "b9c8be5c3729eecb5b178ee7f7ac0dc74c769696294aba3f13dea22e4572bc54",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H007": {
+    "id": "CSE-H007",
+    "file": "evaluation/audit_split/fixtures/CSE-H007.xlsx",
+    "sha256": "e3b187a318231923d4609f7bcceae3a02b57d7e13b7bd5427decfe386b8f7ea7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H008": {
+    "id": "CSE-H008",
+    "file": "evaluation/audit_split/fixtures/CSE-H008.xlsx",
+    "sha256": "e8b7268965d15f50ee3d267658d2c4a84156bc0d6ae75f3d057ce630e97cc85a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H009": {
+    "id": "CSE-H009",
+    "file": "evaluation/audit_split/fixtures/CSE-H009.xlsx",
+    "sha256": "985d8276115acd991eb3911932498f2a584eb221db4720d4d29daf0a341fbf2c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H010": {
+    "id": "CSE-H010",
+    "file": "evaluation/audit_split/fixtures/CSE-H010.xlsx",
+    "sha256": "c9bf83269b2a0e767018a027f1383af063f83522221ac135a660ff4321b7aa16",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H011": {
+    "id": "CSE-H011",
+    "file": "evaluation/audit_split/fixtures/CSE-H011.xlsx",
+    "sha256": "e9f0d6c72ccf1aa19a185fc1358514c2ce4510e03453f5163da70c2c9e6937ed",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H012": {
+    "id": "CSE-H012",
+    "file": "evaluation/audit_split/fixtures/CSE-H012.xlsx",
+    "sha256": "6042bd73ceab81f523089903b37e8215086c652d6f29985b278579ad03813762",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 121,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H013": {
+    "id": "CSE-H013",
+    "file": "evaluation/audit_split/fixtures/CSE-H013.xlsx",
+    "sha256": "dd386107daf20e5d65aa692e8f6308dca6cda8cdaa98dc0d3364538ccb5e3ec4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H014": {
+    "id": "CSE-H014",
+    "file": "evaluation/audit_split/fixtures/CSE-H014.xlsx",
+    "sha256": "bd14647d7e9cef853334a302ec7f8a3137b622766ff094e1bd490e291a8bf427",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H015": {
+    "id": "CSE-H015",
+    "file": "evaluation/audit_split/fixtures/CSE-H015.xlsx",
+    "sha256": "4cf917d1977c2bb68da2b1c04b7936740c09d51b7b8fcdf41895287a5bf469b9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H016": {
+    "id": "CSE-H016",
+    "file": "evaluation/audit_split/fixtures/CSE-H016.xlsx",
+    "sha256": "1a951f31315abdb2f80ffbb6ec98c2839190d69c8843a7478241a23f9db04968",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H017": {
+    "id": "CSE-H017",
+    "file": "evaluation/audit_split/fixtures/CSE-H017.xlsx",
+    "sha256": "1d7f70bac178f12479f402c55d6b49466d848cf4017e3d7d11a4ca0d8d571138",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H018": {
+    "id": "CSE-H018",
+    "file": "evaluation/audit_split/fixtures/CSE-H018.xlsx",
+    "sha256": "21a488c0e356ef74613305bee5bd7c317f4070173812e413abd6f0538defd961",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H019": {
+    "id": "CSE-H019",
+    "file": "evaluation/audit_split/fixtures/CSE-H019.xlsx",
+    "sha256": "797212f3e36c34dd73d8315fde339526f80d6789bc7388623d9e1d59cb23b5b8",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H020": {
+    "id": "CSE-H020",
+    "file": "evaluation/audit_split/fixtures/CSE-H020.xlsx",
+    "sha256": "913c2846ac9f856dcfb8ac999af7a63140d3a3ec5d9769cbc021d0137964d2a0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H021": {
+    "id": "CSE-H021",
+    "file": "evaluation/audit_split/fixtures/CSE-H021.xlsx",
+    "sha256": "17aac555792602c2e8b17de2b4f9f37b7d75f9f2c5ce93e3ab8cd11f5814dcff",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H022": {
+    "id": "CSE-H022",
+    "file": "evaluation/audit_split/fixtures/CSE-H022.xlsx",
+    "sha256": "b4410db8a523160e959395dd8f36adc8277b40feef3fb8aa6d283bb36d3b657f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H023": {
+    "id": "CSE-H023",
+    "file": "evaluation/audit_split/fixtures/CSE-H023.xlsx",
+    "sha256": "ce14b4ded145d2e5d6162ff5f83926aea0a21bafbafde8655429f2c73dbe2198",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H024": {
+    "id": "CSE-H024",
+    "file": "evaluation/audit_split/fixtures/CSE-H024.xlsx",
+    "sha256": "373eeb78dc07dceb2b81983b4a8ce58f3961d784eaed15dc966359499d43acdf",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H025": {
+    "id": "CSE-H025",
+    "file": "evaluation/audit_split/fixtures/CSE-H025.xlsx",
+    "sha256": "939993d4dffdac0651eaf460866ae7b788f80c3d080ba0bd7e953e5a5164e5f0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H026": {
+    "id": "CSE-H026",
+    "file": "evaluation/audit_split/fixtures/CSE-H026.xlsx",
+    "sha256": "7caf68ae96f44567aa58fd350811a8be40211b238cb1660add8c4f1c3bb38b42",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H027": {
+    "id": "CSE-H027",
+    "file": "evaluation/audit_split/fixtures/CSE-H027.xlsx",
+    "sha256": "c816fc9b54cd07d0b83145097724b508ce1789de295a1e4cb3a173ac3cdb2608",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H028": {
+    "id": "CSE-H028",
+    "file": "evaluation/audit_split/fixtures/CSE-H028.xlsx",
+    "sha256": "9e0abe3c25738a950f1353a4603cc1cef9a84c5989c45ca6b2a868c9bfc4e78e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H029": {
+    "id": "CSE-H029",
+    "file": "evaluation/audit_split/fixtures/CSE-H029.xlsx",
+    "sha256": "ddae3fb208148895c159eebb94281d4b5746dde90e52cfe7d77ca0ae43c3ae1b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H030": {
+    "id": "CSE-H030",
+    "file": "evaluation/audit_split/fixtures/CSE-H030.xlsx",
+    "sha256": "5737c2a66765029086bd78710cff70d2d2f277aca02c8c818ec970246d31b536",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H031": {
+    "id": "CSE-H031",
+    "file": "evaluation/audit_split/fixtures/CSE-H031.xlsx",
+    "sha256": "b88fde2439de6989f24083858c3d97932b20b883dec037cef2a5a0b03b002705",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H032": {
+    "id": "CSE-H032",
+    "file": "evaluation/audit_split/fixtures/CSE-H032.xlsx",
+    "sha256": "92bffc166d68bcc25d767d3a0dada42a51fd5179d42749682eef32b7375d184d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H033": {
+    "id": "CSE-H033",
+    "file": "evaluation/audit_split/fixtures/CSE-H033.xlsx",
+    "sha256": "e12fdaa9d4fa791eb06b0c7131466af7ffb61d8e43ceafac78f786087309f5e9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H034": {
+    "id": "CSE-H034",
+    "file": "evaluation/audit_split/fixtures/CSE-H034.xlsx",
+    "sha256": "7f1f4aa6dc0671a33a9330ded1be03a93a63f0fc3bc16ec29c0996bc20414414",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H035": {
+    "id": "CSE-H035",
+    "file": "evaluation/audit_split/fixtures/CSE-H035.xlsx",
+    "sha256": "2294089fed5e2f1e0828ee5bcb54e59dc36af714688ea2d9b9ca40d3820567c3",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H036": {
+    "id": "CSE-H036",
+    "file": "evaluation/audit_split/fixtures/CSE-H036.xlsx",
+    "sha256": "410acecbee46139f6081a5bc9c502d2e6c2d566c55f8b0fdac51938b075d489a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H037": {
+    "id": "CSE-H037",
+    "file": "evaluation/audit_split/fixtures/CSE-H037.xlsx",
+    "sha256": "3d4cb5a06786fca5c0534a0f92411425ad1ca4b20259c458a0821364f90f6e4e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H038": {
+    "id": "CSE-H038",
+    "file": "evaluation/audit_split/fixtures/CSE-H038.xlsx",
+    "sha256": "2564f7fc38d1f10b1f1008a882faa66f9f6805c29b97a916c0b1412067c3b4df",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H039": {
+    "id": "CSE-H039",
+    "file": "evaluation/audit_split/fixtures/CSE-H039.xlsx",
+    "sha256": "6fdc6ff7679f8202c43132c9856862b0af0fca92d3b226601e42e30fd40fc2b9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H040": {
+    "id": "CSE-H040",
+    "file": "evaluation/audit_split/fixtures/CSE-H040.xlsx",
+    "sha256": "58b426f250fba167eae3931e14e4ccc1b611c37bee250d45542ee2eb2bef3c02",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H041": {
+    "id": "CSE-H041",
+    "file": "evaluation/audit_split/fixtures/CSE-H041.xlsx",
+    "sha256": "9fa555c07da6576e0353f599674fcfc082e8d9bce05bab05733431086ee90bcc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H042": {
+    "id": "CSE-H042",
+    "file": "evaluation/audit_split/fixtures/CSE-H042.xlsx",
+    "sha256": "282bc824ab3357b5b8ed52aca35ffc2eb474b725e2542d1795a35390074290e5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H043": {
+    "id": "CSE-H043",
+    "file": "evaluation/audit_split/fixtures/CSE-H043.xlsx",
+    "sha256": "cf7668919ffe605e048e4b25cd1427f1462259ea913812e044c7e9b4f62e8f7e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H044": {
+    "id": "CSE-H044",
+    "file": "evaluation/audit_split/fixtures/CSE-H044.xlsx",
+    "sha256": "8670b8397eeceab82ded5da127b4b257ed96341bf689aee5391f857bc6c84961",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H045": {
+    "id": "CSE-H045",
+    "file": "evaluation/audit_split/fixtures/CSE-H045.xlsx",
+    "sha256": "630096b2bd4e907d719ad3f3e3377f5f9210724740195c306053e87374ea9f0d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H046": {
+    "id": "CSE-H046",
+    "file": "evaluation/audit_split/fixtures/CSE-H046.xlsx",
+    "sha256": "ba2af5040dfd984a1aba1a397d927bf0e97a6e49b02f5978c879d7415279f5e6",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H047": {
+    "id": "CSE-H047",
+    "file": "evaluation/audit_split/fixtures/CSE-H047.xlsx",
+    "sha256": "e7e92ae5e40658d3bf51265432fe5014fb3e9c6c7cddb58ad285ae7f8166900c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H048": {
+    "id": "CSE-H048",
+    "file": "evaluation/audit_split/fixtures/CSE-H048.xlsx",
+    "sha256": "ca4addb99260b2a85fc07a55d594254535b63cb5d3555d7c3887fd5dcdea93ff",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 121,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H049": {
+    "id": "CSE-H049",
+    "file": "evaluation/audit_split/fixtures/CSE-H049.xlsx",
+    "sha256": "0554a841ca6b999d957f0638413585a67d0b45164073485788435155cb1087e7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H050": {
+    "id": "CSE-H050",
+    "file": "evaluation/audit_split/fixtures/CSE-H050.xlsx",
+    "sha256": "80d4b9abb1dd7884447cd719d33c55c38a635ae43674d620ced38498c6e23daf",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H051": {
+    "id": "CSE-H051",
+    "file": "evaluation/audit_split/fixtures/CSE-H051.xlsx",
+    "sha256": "bf91877527759d1bda46eb371467a1ea6d8e268886e82c24c314f4bf3d651181",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H052": {
+    "id": "CSE-H052",
+    "file": "evaluation/audit_split/fixtures/CSE-H052.xlsx",
+    "sha256": "fb41e2a608a64e0bf2d0d406e5081fbf2dc4ea3284f84b2737925cbcbc84796d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H053": {
+    "id": "CSE-H053",
+    "file": "evaluation/audit_split/fixtures/CSE-H053.xlsx",
+    "sha256": "c5d347976ff85bd86e5d711664b366efedf44d01722706bf3511b4b5160499fe",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H054": {
+    "id": "CSE-H054",
+    "file": "evaluation/audit_split/fixtures/CSE-H054.xlsx",
+    "sha256": "a5421ad8d79aa3339496d6f864222afdc57703a9d28c6a00211d6e8416da3714",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H055": {
+    "id": "CSE-H055",
+    "file": "evaluation/audit_split/fixtures/CSE-H055.xlsx",
+    "sha256": "6a2f76250dc567094ee5ef5429ab8c5703ab5e8d8bfc53c4280a04b15dda0811",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H056": {
+    "id": "CSE-H056",
+    "file": "evaluation/audit_split/fixtures/CSE-H056.xlsx",
+    "sha256": "33293fc1dcb72d2c5b49733907237d5c6fb72a11359ccafa8c4d90f64cf9f026",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H057": {
+    "id": "CSE-H057",
+    "file": "evaluation/audit_split/fixtures/CSE-H057.xlsx",
+    "sha256": "ae389b5cd0f48ca4a2a9431f31faa61f875d7154e39593d6efdd7e2a2439d1b5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H058": {
+    "id": "CSE-H058",
+    "file": "evaluation/audit_split/fixtures/CSE-H058.xlsx",
+    "sha256": "0fd42be4575a13036fa2ab81e36fbe389cdd5eb82dc50e8308793abecce095b0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H059": {
+    "id": "CSE-H059",
+    "file": "evaluation/audit_split/fixtures/CSE-H059.xlsx",
+    "sha256": "ba6aac6e495fdeb4f3709341af0eee8ca06e59e75c076cb5b3159b80b9083d12",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H060": {
+    "id": "CSE-H060",
+    "file": "evaluation/audit_split/fixtures/CSE-H060.xlsx",
+    "sha256": "ca2157ca21f9457484b044946a990691918f7f45c80e5e781117b3328f4419e9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H061": {
+    "id": "CSE-H061",
+    "file": "evaluation/audit_split/fixtures/CSE-H061.xlsx",
+    "sha256": "b294fc0db5f4a317991e7a71459944e73992ae1988cd35b401fb609647b0039c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H062": {
+    "id": "CSE-H062",
+    "file": "evaluation/audit_split/fixtures/CSE-H062.xlsx",
+    "sha256": "e33581629330042f4444a40c664a24b47585fee8a41e4f9196a7e0b795f5e071",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H063": {
+    "id": "CSE-H063",
+    "file": "evaluation/audit_split/fixtures/CSE-H063.xlsx",
+    "sha256": "17cfe3625e27d3cb56e4942ed1ca3d6c7d9fa1802da084e345eea94233acb5a4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H064": {
+    "id": "CSE-H064",
+    "file": "evaluation/audit_split/fixtures/CSE-H064.xlsx",
+    "sha256": "c07e6d59a63baf66bcf5bb3aa211ca0ddbf63be6b3642a344e6b7366dc26506c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H065": {
+    "id": "CSE-H065",
+    "file": "evaluation/audit_split/fixtures/CSE-H065.xlsx",
+    "sha256": "33f8acc08ffcafd7c4afda8bed067ae5d3991109150fbbf87d6587a068fa4161",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H066": {
+    "id": "CSE-H066",
+    "file": "evaluation/audit_split/fixtures/CSE-H066.xlsx",
+    "sha256": "e52fa141670a9acdf2613eb5211563fa2ccfd8fb413f0cb1ca13b54c50796e95",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H067": {
+    "id": "CSE-H067",
+    "file": "evaluation/audit_split/fixtures/CSE-H067.xlsx",
+    "sha256": "61ff837d71c2fe9ae946eb338b581024dd5a89d98bf608561b2f068572c10a7a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H068": {
+    "id": "CSE-H068",
+    "file": "evaluation/audit_split/fixtures/CSE-H068.xlsx",
+    "sha256": "b4bfb75fb0c8dcf5d2bdb57f150bd67b6a70e32ba3a06ec1548d4f3ce936b35d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H069": {
+    "id": "CSE-H069",
+    "file": "evaluation/audit_split/fixtures/CSE-H069.xlsx",
+    "sha256": "982209cc7485dd4634d1f097f202c72c101bcf81ca23f42e06cfd0070fc4ca8f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H070": {
+    "id": "CSE-H070",
+    "file": "evaluation/audit_split/fixtures/CSE-H070.xlsx",
+    "sha256": "d84b5c70e81a1cb9efc7e03bd41773e031b7dffbcbadf7667df29d795a992bd5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H071": {
+    "id": "CSE-H071",
+    "file": "evaluation/audit_split/fixtures/CSE-H071.xlsx",
+    "sha256": "b90bc0f2621e633163ba41fab831929f21cab96c5fff43d5b65d5035ec57836b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H072": {
+    "id": "CSE-H072",
+    "file": "evaluation/audit_split/fixtures/CSE-H072.xlsx",
+    "sha256": "793e5fbb9e953697780290b9be1f3b4aabb7128c67222d0d3409c406d1b7cb4d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H073": {
+    "id": "CSE-H073",
+    "file": "evaluation/audit_split/fixtures/CSE-H073.xlsx",
+    "sha256": "fc01a4e3dcf654da3e8918e8a816747394fcb559fdd1ffad43dbd6cf0c8f3666",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H074": {
+    "id": "CSE-H074",
+    "file": "evaluation/audit_split/fixtures/CSE-H074.xlsx",
+    "sha256": "62381e7c90171b120eac48bdb56352ba76ce79f360c866975eab42ff498c492b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H075": {
+    "id": "CSE-H075",
+    "file": "evaluation/audit_split/fixtures/CSE-H075.xlsx",
+    "sha256": "6e2558de5cf123b5b6f97ec2065395beee522b46d5e581ee682f198871e4b448",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H076": {
+    "id": "CSE-H076",
+    "file": "evaluation/audit_split/fixtures/CSE-H076.xlsx",
+    "sha256": "40ae8c925c02a8d139217e9a285f4d2355261593b33878afea067a710ec2a9be",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H077": {
+    "id": "CSE-H077",
+    "file": "evaluation/audit_split/fixtures/CSE-H077.xlsx",
+    "sha256": "fa2aec6998d51b393fde8ee2c8b3db2e4825a8e58e1b1aa88d73454824c817b5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H078": {
+    "id": "CSE-H078",
+    "file": "evaluation/audit_split/fixtures/CSE-H078.xlsx",
+    "sha256": "8332b860f44dbb112db31a7e656cc9080fdcb552842425724f787871ffd94b34",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H079": {
+    "id": "CSE-H079",
+    "file": "evaluation/audit_split/fixtures/CSE-H079.xlsx",
+    "sha256": "c95cf44ae91a0735c42031fe12e043fb33c3f11d06c78ef6e7ceac0e25100d70",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H080": {
+    "id": "CSE-H080",
+    "file": "evaluation/audit_split/fixtures/CSE-H080.xlsx",
+    "sha256": "03833ff142defe8f6f412e0326fe51cc6c05e78251d42201eaf33e90305bcf34",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H081": {
+    "id": "CSE-H081",
+    "file": "evaluation/audit_split/fixtures/CSE-H081.xlsx",
+    "sha256": "735175cdd434b92b87e1d0b014a61b7eb13c749c9f2e64cc7886dbfb8595a87f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H082": {
+    "id": "CSE-H082",
+    "file": "evaluation/audit_split/fixtures/CSE-H082.xlsx",
+    "sha256": "1f4ba05269902195cab019a56e38664913fc3e63ff2523a63342825fac941092",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H083": {
+    "id": "CSE-H083",
+    "file": "evaluation/audit_split/fixtures/CSE-H083.xlsx",
+    "sha256": "a6270b7827b6eb1ae7b7e394d011b95be7feb83e813520ddbd95d5d87c590e39",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H084": {
+    "id": "CSE-H084",
+    "file": "evaluation/audit_split/fixtures/CSE-H084.xlsx",
+    "sha256": "ee9986f284abdbf84eb430a5eef1a935c8056068624068956643afdc6a549c8b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H085": {
+    "id": "CSE-H085",
+    "file": "evaluation/audit_split/fixtures/CSE-H085.xlsx",
+    "sha256": "e7ec91cf55f87b9cf93a22051f9ca89726c0b6d7dd9a44db3728b2c63f380e85",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H086": {
+    "id": "CSE-H086",
+    "file": "evaluation/audit_split/fixtures/CSE-H086.xlsx",
+    "sha256": "c34536185765940ca83b7d7532ab956edb2a23a61f5dcfec9917b9ded3fcaebe",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H087": {
+    "id": "CSE-H087",
+    "file": "evaluation/audit_split/fixtures/CSE-H087.xlsx",
+    "sha256": "4c70afb1e19a3ec8b2f0bb671bff4947e9a35a68e2d7722c9ef59ba0f9edd5ff",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H088": {
+    "id": "CSE-H088",
+    "file": "evaluation/audit_split/fixtures/CSE-H088.xlsx",
+    "sha256": "6a39653591aba375247933448840203133ee4da2a41c03ea8d4a77d3d4c2aa32",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H089": {
+    "id": "CSE-H089",
+    "file": "evaluation/audit_split/fixtures/CSE-H089.xlsx",
+    "sha256": "6e3dfc833154e8240b613fd901781d5b89adc221803cb47d82fba0faec6a40ee",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H090": {
+    "id": "CSE-H090",
+    "file": "evaluation/audit_split/fixtures/CSE-H090.xlsx",
+    "sha256": "d58850fba70cfbe798b06535fd164c27a5d913449715743f51d55b7b470a9f75",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H091": {
+    "id": "CSE-H091",
+    "file": "evaluation/audit_split/fixtures/CSE-H091.xlsx",
+    "sha256": "530063bc492e7d767c88a6359e76bdd7e8b1605d9365ac037158f85b4adccd44",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H092": {
+    "id": "CSE-H092",
+    "file": "evaluation/audit_split/fixtures/CSE-H092.xlsx",
+    "sha256": "19a82f0840f767397b546fb14885d3e3dfe962c0402c2dc5e8ad7a13cea5dced",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H093": {
+    "id": "CSE-H093",
+    "file": "evaluation/audit_split/fixtures/CSE-H093.xlsx",
+    "sha256": "3e60e8fdab986c43128c1ed8cebb60f77d094538de8d1cdb38e9800dc0caf072",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H094": {
+    "id": "CSE-H094",
+    "file": "evaluation/audit_split/fixtures/CSE-H094.xlsx",
+    "sha256": "321294b4458d0dcf7361d4165ea3ba6b5fd374b9215b20e40348fd16911845d7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H095": {
+    "id": "CSE-H095",
+    "file": "evaluation/audit_split/fixtures/CSE-H095.xlsx",
+    "sha256": "23779a0b36cdae85b3df34b56ee7fc592f7de7f28f60a4385b931bca6df5856d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H096": {
+    "id": "CSE-H096",
+    "file": "evaluation/audit_split/fixtures/CSE-H096.xlsx",
+    "sha256": "e665869ec45ec2947b68d3561c31f918755dcd1c2dd115c32af6a0c22b267e1c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H097": {
+    "id": "CSE-H097",
+    "file": "evaluation/audit_split/fixtures/CSE-H097.xlsx",
+    "sha256": "b5512e51f3f7d992f515096888310783128ddcb9e2ff5597c39a46f502d0a4d4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H098": {
+    "id": "CSE-H098",
+    "file": "evaluation/audit_split/fixtures/CSE-H098.xlsx",
+    "sha256": "8c381143fcc0c45c9c01fa1eca98dd6040d903b32f57a2b00f01ea08b3134078",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H099": {
+    "id": "CSE-H099",
+    "file": "evaluation/audit_split/fixtures/CSE-H099.xlsx",
+    "sha256": "4925cb2125424b5b305ff95307bd5cf563043f1d766a0405c73332a79b3d6a52",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H100": {
+    "id": "CSE-H100",
+    "file": "evaluation/audit_split/fixtures/CSE-H100.xlsx",
+    "sha256": "082678689753aec89f452556dd969ef843115e6ddf4797044c548897267beb08",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H101": {
+    "id": "CSE-H101",
+    "file": "evaluation/audit_split/fixtures/CSE-H101.xlsx",
+    "sha256": "b9cc9a4c50c6145a876956a75cc1768122756c1d091db87d628cbb12868f44fb",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H102": {
+    "id": "CSE-H102",
+    "file": "evaluation/audit_split/fixtures/CSE-H102.xlsx",
+    "sha256": "40869bb771215a203f8d3bed4bd7752f1ab0e276e20df6330fab8c6b9727af65",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H103": {
+    "id": "CSE-H103",
+    "file": "evaluation/audit_split/fixtures/CSE-H103.xlsx",
+    "sha256": "8e1694884887cf01538c0126ef6d7ca13646957b965e85c9da76e7c13c40d3fc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H104": {
+    "id": "CSE-H104",
+    "file": "evaluation/audit_split/fixtures/CSE-H104.xlsx",
+    "sha256": "19349cee59e80659f60414ba9cc3a194f403266eb25d42c9b3158a9684edeb89",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H105": {
+    "id": "CSE-H105",
+    "file": "evaluation/audit_split/fixtures/CSE-H105.xlsx",
+    "sha256": "c0627347b5c4c22b4ad7196953df51832fd9792d64b288b095f9e11393728bd0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H106": {
+    "id": "CSE-H106",
+    "file": "evaluation/audit_split/fixtures/CSE-H106.xlsx",
+    "sha256": "2ba87bb2eb67a1cf2f47c151ea9af9306fd5d628e788d5c0f0a5574518e0833f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H107": {
+    "id": "CSE-H107",
+    "file": "evaluation/audit_split/fixtures/CSE-H107.xlsx",
+    "sha256": "0232b313c7f53f92c8146540c3f44de2b3b2698bec0675c597ce4ad94b45307b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H108": {
+    "id": "CSE-H108",
+    "file": "evaluation/audit_split/fixtures/CSE-H108.xlsx",
+    "sha256": "d48a68a38b19a7926aa4d018db105fce43e775b7733a9675b919b7a735fcb3e9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H109": {
+    "id": "CSE-H109",
+    "file": "evaluation/audit_split/fixtures/CSE-H109.xlsx",
+    "sha256": "7b789928e388c6aae40efd1ccfac480f474bc6485adc5f1c79b7ba041f5ab95d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H110": {
+    "id": "CSE-H110",
+    "file": "evaluation/audit_split/fixtures/CSE-H110.xlsx",
+    "sha256": "74c4a05ec7308627df88cdb5eff2355f647381d193991abbcf735eec98832457",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H111": {
+    "id": "CSE-H111",
+    "file": "evaluation/audit_split/fixtures/CSE-H111.xlsx",
+    "sha256": "d85f462059a5aa13ccc46d52d62f6ba381c1ad9cd1c53be8ff746fe9b9e01eb6",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H112": {
+    "id": "CSE-H112",
+    "file": "evaluation/audit_split/fixtures/CSE-H112.xlsx",
+    "sha256": "ba58c07500d249fd356d8d6098a4d7f189fe254ad48923bd05a8b874885236de",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H113": {
+    "id": "CSE-H113",
+    "file": "evaluation/audit_split/fixtures/CSE-H113.xlsx",
+    "sha256": "f8a7fa33bbbe533b3548042596a80a7cb2f6ae92d48ec6d994505cc2b70946d4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H114": {
+    "id": "CSE-H114",
+    "file": "evaluation/audit_split/fixtures/CSE-H114.xlsx",
+    "sha256": "6e826e7fbb746e1b4e8ef36f5cc5e7b6cca0258bd7513d5c5d1f74a40e77ca44",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H115": {
+    "id": "CSE-H115",
+    "file": "evaluation/audit_split/fixtures/CSE-H115.xlsx",
+    "sha256": "0a50d30fd9642e968b8b99a6614b53d8a118857d863146f57b61461101e40114",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H116": {
+    "id": "CSE-H116",
+    "file": "evaluation/audit_split/fixtures/CSE-H116.xlsx",
+    "sha256": "12b49e2175e6455eca6150071344bafbf5b2f2e67877d73498374be3332cfcec",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H117": {
+    "id": "CSE-H117",
+    "file": "evaluation/audit_split/fixtures/CSE-H117.xlsx",
+    "sha256": "df23891480b54e3a05e1d1ad58d56fffc4877d71e1e9d1cd8070232d6de2a9b8",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H118": {
+    "id": "CSE-H118",
+    "file": "evaluation/audit_split/fixtures/CSE-H118.xlsx",
+    "sha256": "ae9452b23f58947715e3fdc010fc3721491cce6925aeab2c222061203949b541",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H119": {
+    "id": "CSE-H119",
+    "file": "evaluation/audit_split/fixtures/CSE-H119.xlsx",
+    "sha256": "ae9986a3fa095977ebd28f874b5791878d99ed820a59be0886805e7aea93977a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H120": {
+    "id": "CSE-H120",
+    "file": "evaluation/audit_split/fixtures/CSE-H120.xlsx",
+    "sha256": "0d9746423c668b3981fc920585ea0c404bfbdac7825fd8b70ac9200786b0f7d7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H121": {
+    "id": "CSE-H121",
+    "file": "evaluation/audit_split/fixtures/CSE-H121.xlsx",
+    "sha256": "d2591938b91d0f40d04e07d7eca18d248d186e2860dbd14b31139094a232cccf",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H122": {
+    "id": "CSE-H122",
+    "file": "evaluation/audit_split/fixtures/CSE-H122.xlsx",
+    "sha256": "5e0a03287b590e07e1c754f33dc4f1a07c89a6e3f5b42eebcb7c6a8689a72c1d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H123": {
+    "id": "CSE-H123",
+    "file": "evaluation/audit_split/fixtures/CSE-H123.xlsx",
+    "sha256": "a7bfd10d9309b74a3fd49d3573433312c391c1835278577585aa7e4756333a21",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H124": {
+    "id": "CSE-H124",
+    "file": "evaluation/audit_split/fixtures/CSE-H124.xlsx",
+    "sha256": "8cc718eb1b11b8c0cb9567c5467260863702303b11172de8b73e594b93140c0b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H125": {
+    "id": "CSE-H125",
+    "file": "evaluation/audit_split/fixtures/CSE-H125.xlsx",
+    "sha256": "f263e077ccad1598a108a9b5787b3c8eeafa3bf66ac61180a54174e3e912b3ee",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H126": {
+    "id": "CSE-H126",
+    "file": "evaluation/audit_split/fixtures/CSE-H126.xlsx",
+    "sha256": "f2ae9b1c117942d23b5a4db7430c6e4d72ce7ad1e067545287070bff10aa4362",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H127": {
+    "id": "CSE-H127",
+    "file": "evaluation/audit_split/fixtures/CSE-H127.xlsx",
+    "sha256": "8c3de5d8922e36b47b9257267fd1106c0d449faac16ab15713fbf7660dfa0f6e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H128": {
+    "id": "CSE-H128",
+    "file": "evaluation/audit_split/fixtures/CSE-H128.xlsx",
+    "sha256": "55d135977cdf0e2569537c15f59e7073e7d709b95fbf6e9a8c22425093a9edbf",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H129": {
+    "id": "CSE-H129",
+    "file": "evaluation/audit_split/fixtures/CSE-H129.xlsx",
+    "sha256": "c24c1f0f1b086a4d21d07e0fa1b7801ae337e6285327512d992090db49b83dc1",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H130": {
+    "id": "CSE-H130",
+    "file": "evaluation/audit_split/fixtures/CSE-H130.xlsx",
+    "sha256": "330c7ba9a6e94e8785a2ad22116d6399349269b073a1ad7b6a29651fe2792694",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H131": {
+    "id": "CSE-H131",
+    "file": "evaluation/audit_split/fixtures/CSE-H131.xlsx",
+    "sha256": "14db2ff87ba99bf464e23eba6399556d4c25c6c9a7a52a141762ddd77445e51c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H132": {
+    "id": "CSE-H132",
+    "file": "evaluation/audit_split/fixtures/CSE-H132.xlsx",
+    "sha256": "1e10f926260e5ab1f85e7750678a9c2765eb974f6de4d7557f90d3437d1ef1fa",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 121,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H133": {
+    "id": "CSE-H133",
+    "file": "evaluation/audit_split/fixtures/CSE-H133.xlsx",
+    "sha256": "a9b2552fa1526a148f4e0eca3ae6d14b6de8b4070a2113494269ae950ca6c190",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H134": {
+    "id": "CSE-H134",
+    "file": "evaluation/audit_split/fixtures/CSE-H134.xlsx",
+    "sha256": "5faa9e960de9eac039830d6eb907400de389fd52dc39ba33896c58377c97d022",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H135": {
+    "id": "CSE-H135",
+    "file": "evaluation/audit_split/fixtures/CSE-H135.xlsx",
+    "sha256": "6f84dbb0d7265e553e4b7c259168cdc76dee7ee1dbb4eb546fd23861772ce7bc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H136": {
+    "id": "CSE-H136",
+    "file": "evaluation/audit_split/fixtures/CSE-H136.xlsx",
+    "sha256": "b4c1eea9e8988f74227b97b1883084d0927be662c0efd3c369c344e410146679",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H137": {
+    "id": "CSE-H137",
+    "file": "evaluation/audit_split/fixtures/CSE-H137.xlsx",
+    "sha256": "6a5935b0a6003327d70a72cd607ac9a388b0b72675f7499a91c162218bb813e7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H138": {
+    "id": "CSE-H138",
+    "file": "evaluation/audit_split/fixtures/CSE-H138.xlsx",
+    "sha256": "a87b002ca1dc8dd18f0408a63791ecda3f0d45ad673f5a4cef6fb2d2e1a4256d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H139": {
+    "id": "CSE-H139",
+    "file": "evaluation/audit_split/fixtures/CSE-H139.xlsx",
+    "sha256": "591fc464a77b2d537112973d5a956e0b1e211a04f39525a069b25eca0044d800",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H140": {
+    "id": "CSE-H140",
+    "file": "evaluation/audit_split/fixtures/CSE-H140.xlsx",
+    "sha256": "baaf4f0de9e41e88980905f283f16c2a83fe8c55f073aea0679788f71b09b3d7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H141": {
+    "id": "CSE-H141",
+    "file": "evaluation/audit_split/fixtures/CSE-H141.xlsx",
+    "sha256": "7d454f72ecbd2f9796ac2b7846d8a745bbe5a0fbaceb588a6e970bc91e7e04b1",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H142": {
+    "id": "CSE-H142",
+    "file": "evaluation/audit_split/fixtures/CSE-H142.xlsx",
+    "sha256": "495ff580e39291e0718f3e45fe4af25b3710972086bbb7c191d7e4c296e14d58",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H143": {
+    "id": "CSE-H143",
+    "file": "evaluation/audit_split/fixtures/CSE-H143.xlsx",
+    "sha256": "bd3d46efade06c618b45756f42951fbdc73a14f55b54ad6f804e2704b7131764",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H144": {
+    "id": "CSE-H144",
+    "file": "evaluation/audit_split/fixtures/CSE-H144.xlsx",
+    "sha256": "3b9bb8a34ef433867c3b4ce8174a4ca707373bb52ec1083a800c2bddc46babb1",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H145": {
+    "id": "CSE-H145",
+    "file": "evaluation/audit_split/fixtures/CSE-H145.xlsx",
+    "sha256": "e05cc1fbb151c1bd4383270efe5030af2016550847b3c23cfa3c9e19358fab9f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H146": {
+    "id": "CSE-H146",
+    "file": "evaluation/audit_split/fixtures/CSE-H146.xlsx",
+    "sha256": "a02ccebe20a06548964ab07a68ced937f06f1c579a49ad7f68a23aef85823edc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H147": {
+    "id": "CSE-H147",
+    "file": "evaluation/audit_split/fixtures/CSE-H147.xlsx",
+    "sha256": "b78dbf42817c889b9bf9dde47672edffeb9ae550fd34f8701aa59b96d64efe40",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H148": {
+    "id": "CSE-H148",
+    "file": "evaluation/audit_split/fixtures/CSE-H148.xlsx",
+    "sha256": "90cc1e352fcf3b22e57763d9eb3cf89efe0aadb8d5d25a1bf819fb5fb775c6e0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H149": {
+    "id": "CSE-H149",
+    "file": "evaluation/audit_split/fixtures/CSE-H149.xlsx",
+    "sha256": "07dc5aaffd48e06f7ddd94d88e82af0ef637ffdc37fd759394d73ef54218d9d1",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H150": {
+    "id": "CSE-H150",
+    "file": "evaluation/audit_split/fixtures/CSE-H150.xlsx",
+    "sha256": "612c75bd716258e9f4313f09d597bc0c89c597c7a3a9022a56c8f5dbfbe4534b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H151": {
+    "id": "CSE-H151",
+    "file": "evaluation/audit_split/fixtures/CSE-H151.xlsx",
+    "sha256": "7f974540fa5a62257cccb84b3df08a411732ae12fda04f535ed33a902ca1e9ed",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H152": {
+    "id": "CSE-H152",
+    "file": "evaluation/audit_split/fixtures/CSE-H152.xlsx",
+    "sha256": "4ad1249728eb71ee8af9109f43401f75fd15c4c5f82bc3998237ff6e6e7d65a4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H153": {
+    "id": "CSE-H153",
+    "file": "evaluation/audit_split/fixtures/CSE-H153.xlsx",
+    "sha256": "969642d8ac0ec0d47509472d81ed3d8630a20a49eeb9faf1d1bf03883c4de970",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H154": {
+    "id": "CSE-H154",
+    "file": "evaluation/audit_split/fixtures/CSE-H154.xlsx",
+    "sha256": "63d8cf666418cbe43a4a63194e1db0970ce5d18e754fbd0ee79c1981ab5b5427",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H155": {
+    "id": "CSE-H155",
+    "file": "evaluation/audit_split/fixtures/CSE-H155.xlsx",
+    "sha256": "a654b69700c9579980ef21a5e368ba2db3052fbe615368e0d842712ea9f2b407",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H156": {
+    "id": "CSE-H156",
+    "file": "evaluation/audit_split/fixtures/CSE-H156.xlsx",
+    "sha256": "08f6deb3e0d87c0d4cb77d5bcc566f094b424af1017b5569f01cf678e513165d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H157": {
+    "id": "CSE-H157",
+    "file": "evaluation/audit_split/fixtures/CSE-H157.xlsx",
+    "sha256": "b47e0f9a0057407c97d1c46ff24fc5a42f4b09e59abc7708cf8cd902b1fdd437",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H158": {
+    "id": "CSE-H158",
+    "file": "evaluation/audit_split/fixtures/CSE-H158.xlsx",
+    "sha256": "afbc76c13d5fa8fb5a2f56062257a20de59d672e65b1487d5afbb4bb9bafa40e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H159": {
+    "id": "CSE-H159",
+    "file": "evaluation/audit_split/fixtures/CSE-H159.xlsx",
+    "sha256": "03639a5a873f8eef918f1f26220e79fde84400c23048a057b48ea60a895d9179",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H160": {
+    "id": "CSE-H160",
+    "file": "evaluation/audit_split/fixtures/CSE-H160.xlsx",
+    "sha256": "6fbb52a3f61ea36c9bb5d59182297ecafb1e2f3ba6be1cd1ea846b721fb7d7fe",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H161": {
+    "id": "CSE-H161",
+    "file": "evaluation/audit_split/fixtures/CSE-H161.xlsx",
+    "sha256": "16bad7d1ad093673cfcee7e2d170f8e6b2937db3031a479c9be08aa8d02e3b37",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H162": {
+    "id": "CSE-H162",
+    "file": "evaluation/audit_split/fixtures/CSE-H162.xlsx",
+    "sha256": "2f7e14cea25bdc2fb20d0ea1155bb5454f0a4d8cc6b6e6498890edd5e97f5934",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H163": {
+    "id": "CSE-H163",
+    "file": "evaluation/audit_split/fixtures/CSE-H163.xlsx",
+    "sha256": "53a4f93d0203469f36119d4133c345441afdcb0ae4ecb6c5cac8df3195a8a358",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H164": {
+    "id": "CSE-H164",
+    "file": "evaluation/audit_split/fixtures/CSE-H164.xlsx",
+    "sha256": "936300014c69661560dc06839707086504a21c187f55e925e0942c148e99b368",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H165": {
+    "id": "CSE-H165",
+    "file": "evaluation/audit_split/fixtures/CSE-H165.xlsx",
+    "sha256": "1c70bc5b1acdd1f9c98dd9ffb35a8350502e5859ed6401627ac8a2c74a3937e5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H166": {
+    "id": "CSE-H166",
+    "file": "evaluation/audit_split/fixtures/CSE-H166.xlsx",
+    "sha256": "dce81c5b706cc3c8ec0aa4689753e749fe7b77df2c8de21ee7d510fb6a2f7b8b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H167": {
+    "id": "CSE-H167",
+    "file": "evaluation/audit_split/fixtures/CSE-H167.xlsx",
+    "sha256": "73cdd320207723f2826479787244aa258aa000d68ea15b6ccc814cc8560f0ca7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H168": {
+    "id": "CSE-H168",
+    "file": "evaluation/audit_split/fixtures/CSE-H168.xlsx",
+    "sha256": "b12b96d6eddf70f0ee096ec6ea6e598ee74a301921535a33284bf837966470c6",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H169": {
+    "id": "CSE-H169",
+    "file": "evaluation/audit_split/fixtures/CSE-H169.xlsx",
+    "sha256": "be13a393885779eaa8f1ff7d94a10cfa99ec8f35b46fafe7888a95fbb51878d4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H170": {
+    "id": "CSE-H170",
+    "file": "evaluation/audit_split/fixtures/CSE-H170.xlsx",
+    "sha256": "1a07056010968d7e593fec11393b36071afa6e4d006c8579f13c2b171cdaaa12",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H171": {
+    "id": "CSE-H171",
+    "file": "evaluation/audit_split/fixtures/CSE-H171.xlsx",
+    "sha256": "b0ebdac90267ead9a2840e599493084ead43456cbf7c6004c0b5024500eb8774",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H172": {
+    "id": "CSE-H172",
+    "file": "evaluation/audit_split/fixtures/CSE-H172.xlsx",
+    "sha256": "2738f13c7080993d59ec7fa21107c311c9e9c3f9b31be6e84177ec8d41bde4a7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H173": {
+    "id": "CSE-H173",
+    "file": "evaluation/audit_split/fixtures/CSE-H173.xlsx",
+    "sha256": "82cb7b4aa53f73e30cdfdb6eb5203524638ffeb4c2be1421207692c604fdb29d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H174": {
+    "id": "CSE-H174",
+    "file": "evaluation/audit_split/fixtures/CSE-H174.xlsx",
+    "sha256": "e482ebc9d41dba97f67753bcb372ace5c7d218753270a004a92474156aa450f0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H175": {
+    "id": "CSE-H175",
+    "file": "evaluation/audit_split/fixtures/CSE-H175.xlsx",
+    "sha256": "be700f4d6466584221410a351f2cdaa9c98d3edd2978d33a03e22a0484a77f03",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H176": {
+    "id": "CSE-H176",
+    "file": "evaluation/audit_split/fixtures/CSE-H176.xlsx",
+    "sha256": "198b794b9790f2da371314befadcd3ca9565639d32c1d41a6599081014a1cba5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H177": {
+    "id": "CSE-H177",
+    "file": "evaluation/audit_split/fixtures/CSE-H177.xlsx",
+    "sha256": "381a0b0d9ff774b3a3251e554abffa2025add746e0632ebf021209f0927e0db7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H178": {
+    "id": "CSE-H178",
+    "file": "evaluation/audit_split/fixtures/CSE-H178.xlsx",
+    "sha256": "e537a3a254eef5b5aed458ff8f00bc82780b3cac8f47c0bff9555a6580c94ad9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H179": {
+    "id": "CSE-H179",
+    "file": "evaluation/audit_split/fixtures/CSE-H179.xlsx",
+    "sha256": "d011a2c7ec2a5aac1bf76077eb7a3f8f94191067a8bfb6037e62347ac1310564",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H180": {
+    "id": "CSE-H180",
+    "file": "evaluation/audit_split/fixtures/CSE-H180.xlsx",
+    "sha256": "879a0a6ec74754df3933dbcda7f509f18942488a9b81f5b4484a39f9eb7f093f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H181": {
+    "id": "CSE-H181",
+    "file": "evaluation/audit_split/fixtures/CSE-H181.xlsx",
+    "sha256": "1d82f29729be24862b1422d6d461fe12b2625eb1b488e9ac2f8a8f77c34ef597",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H182": {
+    "id": "CSE-H182",
+    "file": "evaluation/audit_split/fixtures/CSE-H182.xlsx",
+    "sha256": "bc00f69c2694e83016a9a07a9734b44f7268af057f24a82011406cf6b594c7b4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H183": {
+    "id": "CSE-H183",
+    "file": "evaluation/audit_split/fixtures/CSE-H183.xlsx",
+    "sha256": "3570dc48f4afd728958e8b59a15911ffa6a779df48b5f0c95ff60a4075e72bff",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H184": {
+    "id": "CSE-H184",
+    "file": "evaluation/audit_split/fixtures/CSE-H184.xlsx",
+    "sha256": "c1094213ce1055e968d273d66e272e06c1dfe1ef5a2bdd99e8d84cee808c3f9f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H185": {
+    "id": "CSE-H185",
+    "file": "evaluation/audit_split/fixtures/CSE-H185.xlsx",
+    "sha256": "291dd95d5ea0e2c4a384380c9a9509aab1211024da863ce55b2fbcf83148383c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H186": {
+    "id": "CSE-H186",
+    "file": "evaluation/audit_split/fixtures/CSE-H186.xlsx",
+    "sha256": "dbdbba9ad917ecf33c7ac51117a7503fb7bdfc7b749f91bf6b7f32edc42a89cb",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H187": {
+    "id": "CSE-H187",
+    "file": "evaluation/audit_split/fixtures/CSE-H187.xlsx",
+    "sha256": "9a57d59f1cc7e7b98c53603b268072879178b10bba09c25259235c2b8d7cacd3",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H188": {
+    "id": "CSE-H188",
+    "file": "evaluation/audit_split/fixtures/CSE-H188.xlsx",
+    "sha256": "cfdfcd8cdf2d334c2492310fb8ddf878f86fcbf083f9ef9e02ee0c33a87ab083",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H189": {
+    "id": "CSE-H189",
+    "file": "evaluation/audit_split/fixtures/CSE-H189.xlsx",
+    "sha256": "3a09a5550697ccd56476055d0eed93822d6a752c6ebe89b41d7dd9d73bb299c0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H190": {
+    "id": "CSE-H190",
+    "file": "evaluation/audit_split/fixtures/CSE-H190.xlsx",
+    "sha256": "d57f3c5c8b1692e9eaade9025b0c5f106459f71ca45d3fcef5b41e9ba4717fb9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H191": {
+    "id": "CSE-H191",
+    "file": "evaluation/audit_split/fixtures/CSE-H191.xlsx",
+    "sha256": "a21f960ee6051b9a614f720efe153b37531c20bba36feb21d1ac77fcba35fbe7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H192": {
+    "id": "CSE-H192",
+    "file": "evaluation/audit_split/fixtures/CSE-H192.xlsx",
+    "sha256": "3468dc2f0c0eee31991e2b70777a83c5a1a1704c817cab8cde2aae51f66c58d3",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 124,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H193": {
+    "id": "CSE-H193",
+    "file": "evaluation/audit_split/fixtures/CSE-H193.xlsx",
+    "sha256": "842c9375ab6a261e3ecdd8d83c3f26f563d273f32fc1f3c4acb948870d71f2a4",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H194": {
+    "id": "CSE-H194",
+    "file": "evaluation/audit_split/fixtures/CSE-H194.xlsx",
+    "sha256": "377677be90914e7cc5956a53701a190256d6f965eca454c5cc000765c958d610",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H195": {
+    "id": "CSE-H195",
+    "file": "evaluation/audit_split/fixtures/CSE-H195.xlsx",
+    "sha256": "418e814f5625a9d45f86d405ab66573321ac92d1dba5b8212b572e0635dd11e2",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H196": {
+    "id": "CSE-H196",
+    "file": "evaluation/audit_split/fixtures/CSE-H196.xlsx",
+    "sha256": "78eaa0ed08273195b9110309800f6d7558c03f9bb9f347b8cc7b674b9e47cd45",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H197": {
+    "id": "CSE-H197",
+    "file": "evaluation/audit_split/fixtures/CSE-H197.xlsx",
+    "sha256": "aec889dcba9f3741ec433f4a9a603fbb40b84420b7a475fbf007cb0c9dd21cbb",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H198": {
+    "id": "CSE-H198",
+    "file": "evaluation/audit_split/fixtures/CSE-H198.xlsx",
+    "sha256": "5fa0eec5e2046066a3564b9c110399d4fdd5b9b4b8ba98be9fe91355455763f6",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H199": {
+    "id": "CSE-H199",
+    "file": "evaluation/audit_split/fixtures/CSE-H199.xlsx",
+    "sha256": "f5297f95a063ffcfd4b7cfcee0667e95e5e78a7d1272beda4b253dee9d30fe02",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H200": {
+    "id": "CSE-H200",
+    "file": "evaluation/audit_split/fixtures/CSE-H200.xlsx",
+    "sha256": "52d3689d1512fe2c0840e63dfef9ee88f6a0f953f9136326987673d03bdd294f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H201": {
+    "id": "CSE-H201",
+    "file": "evaluation/audit_split/fixtures/CSE-H201.xlsx",
+    "sha256": "f84a02884d123386c9271fc107a6e6dc902d6654a2b2b9075f28daa32d7d9764",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H202": {
+    "id": "CSE-H202",
+    "file": "evaluation/audit_split/fixtures/CSE-H202.xlsx",
+    "sha256": "efd48095ae9538c896af1aa86ce2b77ce93a7b662d28f781eda5510d5b1e6bda",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H203": {
+    "id": "CSE-H203",
+    "file": "evaluation/audit_split/fixtures/CSE-H203.xlsx",
+    "sha256": "93d87657b956afdf1de5879b5683a1ad93e61908cdcc5ac5e049756fa588ac55",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H204": {
+    "id": "CSE-H204",
+    "file": "evaluation/audit_split/fixtures/CSE-H204.xlsx",
+    "sha256": "47600e1f1cc2aad0f13d71df305835d499fffbf1879fc4157cc4d5d892f38bb3",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 121,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H205": {
+    "id": "CSE-H205",
+    "file": "evaluation/audit_split/fixtures/CSE-H205.xlsx",
+    "sha256": "7f5c20ab24325cc69c79af36a918ca592c5d2947caed2ee9f9e40733034ed627",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H206": {
+    "id": "CSE-H206",
+    "file": "evaluation/audit_split/fixtures/CSE-H206.xlsx",
+    "sha256": "1076f8fb7bdea6a2a41cba71ee543e88ff100d9ebc77d523cec40b440c199a79",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "심층상담"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H207": {
+    "id": "CSE-H207",
+    "file": "evaluation/audit_split/fixtures/CSE-H207.xlsx",
+    "sha256": "29b4d7bda6ff11bb9b37948f89aefc8f4758838641e5e89d6ac7cd5c303d5ec5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H208": {
+    "id": "CSE-H208",
+    "file": "evaluation/audit_split/fixtures/CSE-H208.xlsx",
+    "sha256": "45aaf2b4ed5daacc35f28965c00357f599dbc9720c924521de5b2b180bf33bcc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H209": {
+    "id": "CSE-H209",
+    "file": "evaluation/audit_split/fixtures/CSE-H209.xlsx",
+    "sha256": "bea2d1ab5e53eaa0af04bc70aec2f3711d9c47e52b896f9fcd17dd8f59a2ac4c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H210": {
+    "id": "CSE-H210",
+    "file": "evaluation/audit_split/fixtures/CSE-H210.xlsx",
+    "sha256": "21783f067aa95545e61424388f86f74a177b83da5ec4ceecc28c2eb3fa2dc296",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H211": {
+    "id": "CSE-H211",
+    "file": "evaluation/audit_split/fixtures/CSE-H211.xlsx",
+    "sha256": "5c0398539670c9b642d189676a5126bf669ea66e8a7e2ba648cc5a06952084be",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H212": {
+    "id": "CSE-H212",
+    "file": "evaluation/audit_split/fixtures/CSE-H212.xlsx",
+    "sha256": "28c3079905a0c08479f737dcc6a38296bc42f5a6eacd13e2fc23ba0e5dd7eebc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H213": {
+    "id": "CSE-H213",
+    "file": "evaluation/audit_split/fixtures/CSE-H213.xlsx",
+    "sha256": "58c8af21f8c8f38a68804a12a86edc108c48b904ea11076335089e9081183899",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H214": {
+    "id": "CSE-H214",
+    "file": "evaluation/audit_split/fixtures/CSE-H214.xlsx",
+    "sha256": "2ecac8d51174611747f5d622cf2be0fd0c254d156c836c2858372c610ab7b6d5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H215": {
+    "id": "CSE-H215",
+    "file": "evaluation/audit_split/fixtures/CSE-H215.xlsx",
+    "sha256": "14190641cee3c372aededfb6765a2936a3af2c69acc3a8273d4e3b2f0c62c603",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H216": {
+    "id": "CSE-H216",
+    "file": "evaluation/audit_split/fixtures/CSE-H216.xlsx",
+    "sha256": "b6b0d4e25317b8d97a4005d825fe0e06c40f3f3924d581f1a1f58be40f546ef0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H217": {
+    "id": "CSE-H217",
+    "file": "evaluation/audit_split/fixtures/CSE-H217.xlsx",
+    "sha256": "2f5bf16567ba02fead04b73fe6820c1cbdd9f22cdf93e353e7e0c55aa724036d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H218": {
+    "id": "CSE-H218",
+    "file": "evaluation/audit_split/fixtures/CSE-H218.xlsx",
+    "sha256": "87975e0d712e61c3753dc0376b8206a0d5aeb0b5c8892e1197614ca177b1d379",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H219": {
+    "id": "CSE-H219",
+    "file": "evaluation/audit_split/fixtures/CSE-H219.xlsx",
+    "sha256": "20c756e7e58e5a9674bbd7f017b2482df7920e445b412d18e68bb0a92397653f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H220": {
+    "id": "CSE-H220",
+    "file": "evaluation/audit_split/fixtures/CSE-H220.xlsx",
+    "sha256": "1e0637aa63f3d9cef908388c719d2468841b6f454a59b70988709ed537366005",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H221": {
+    "id": "CSE-H221",
+    "file": "evaluation/audit_split/fixtures/CSE-H221.xlsx",
+    "sha256": "60c64e6923b9d6813f05bf0fe0f0478914c18cfd6c6186817738abf2fa7efad3",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H222": {
+    "id": "CSE-H222",
+    "file": "evaluation/audit_split/fixtures/CSE-H222.xlsx",
+    "sha256": "752aca382b3305b8524d4a7bbbff0492a67bf5c578e8d6844521d59f387d33f9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H223": {
+    "id": "CSE-H223",
+    "file": "evaluation/audit_split/fixtures/CSE-H223.xlsx",
+    "sha256": "54383edc487191539109fa0963a6daa8437da88de596b897b72f4da7fcf47623",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H224": {
+    "id": "CSE-H224",
+    "file": "evaluation/audit_split/fixtures/CSE-H224.xlsx",
+    "sha256": "82269fa49d3ede51148a5c078713a06076c65fd232cf81331fc9cabea5c62187",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H225": {
+    "id": "CSE-H225",
+    "file": "evaluation/audit_split/fixtures/CSE-H225.xlsx",
+    "sha256": "014056fea2cf0bfbc8a72ac61d93bd8e1a680924b5b4f09a02e2fd6241155dbc",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H226": {
+    "id": "CSE-H226",
+    "file": "evaluation/audit_split/fixtures/CSE-H226.xlsx",
+    "sha256": "34b0829542d69e68fafb6ae90fbec1955199ad6a904f7d96cfda249d17d601a0",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H227": {
+    "id": "CSE-H227",
+    "file": "evaluation/audit_split/fixtures/CSE-H227.xlsx",
+    "sha256": "e1df6112dd27895dbbd8d89bacf53a1b412830a58f850ecc397387289458efc7",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H228": {
+    "id": "CSE-H228",
+    "file": "evaluation/audit_split/fixtures/CSE-H228.xlsx",
+    "sha256": "0031a211526431b57645417224e8cc7f2741fd3d918867ce25a1662a7fdcba70",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 121,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H229": {
+    "id": "CSE-H229",
+    "file": "evaluation/audit_split/fixtures/CSE-H229.xlsx",
+    "sha256": "d3ada15ccc08686da74ee785c9cedd462579ea5eb505e25695d460d462ae7b5f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H230": {
+    "id": "CSE-H230",
+    "file": "evaluation/audit_split/fixtures/CSE-H230.xlsx",
+    "sha256": "7190f79c1b23cd17f54b1fa464c20c6980cf19cdcccd07400997b6e74c242dff",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H231": {
+    "id": "CSE-H231",
+    "file": "evaluation/audit_split/fixtures/CSE-H231.xlsx",
+    "sha256": "6676628ab676c16a705bdf3d91380051cf4762398fe99d077fde8b771d23eb9d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H232": {
+    "id": "CSE-H232",
+    "file": "evaluation/audit_split/fixtures/CSE-H232.xlsx",
+    "sha256": "ee7d2075ab5d333b5a448abf890b94fe2f454dc379775860deac38bde8463e2d",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 128,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H233": {
+    "id": "CSE-H233",
+    "file": "evaluation/audit_split/fixtures/CSE-H233.xlsx",
+    "sha256": "99d9dfa2f149a0afeb34c81f110e7f698b319002bf0edd8869fc290767d1bc19",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H234": {
+    "id": "CSE-H234",
+    "file": "evaluation/audit_split/fixtures/CSE-H234.xlsx",
+    "sha256": "b812c63179cd695215cadff423ea4f35b95640cd733a30e0148b4f1592b78c67",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H235": {
+    "id": "CSE-H235",
+    "file": "evaluation/audit_split/fixtures/CSE-H235.xlsx",
+    "sha256": "2a46e0120cd0ba730c23390a3d9a3af89a67357e6a10470ff1d06e17d370424f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H236": {
+    "id": "CSE-H236",
+    "file": "evaluation/audit_split/fixtures/CSE-H236.xlsx",
+    "sha256": "49062ee9fef0761549ed4b6553e4cd4ca81f81712d1d92d436017d17cd5b39f9",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 15,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H237": {
+    "id": "CSE-H237",
+    "file": "evaluation/audit_split/fixtures/CSE-H237.xlsx",
+    "sha256": "c0f223a93847d61f97716f04d0527222ca961884eb354c23195cc724fec46394",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H238": {
+    "id": "CSE-H238",
+    "file": "evaluation/audit_split/fixtures/CSE-H238.xlsx",
+    "sha256": "0f4a8f6de7a5339759840b61ab38f6a65b4c012adb7b54ffa7597c11439c625f",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H239": {
+    "id": "CSE-H239",
+    "file": "evaluation/audit_split/fixtures/CSE-H239.xlsx",
+    "sha256": "bdd9518a5d0c03a4e7b46bb84ec653d510d4ade97027a6f54102e04b4f3c639c",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 6,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H240": {
+    "id": "CSE-H240",
+    "file": "evaluation/audit_split/fixtures/CSE-H240.xlsx",
+    "sha256": "f108497f726309ebbf8ef0199c98e1921ee44099f875625472179d53f88baf5a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 127,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H241": {
+    "id": "CSE-H241",
+    "file": "evaluation/audit_split/fixtures/CSE-H241.xlsx",
+    "sha256": "19723687bc244749ca728746f0ee7a56e2fb8a9ca5a37dadacd66db745216e9a",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H242": {
+    "id": "CSE-H242",
+    "file": "evaluation/audit_split/fixtures/CSE-H242.xlsx",
+    "sha256": "28b91aceb661a381a5aad0ae006dc29bb72f6c59e71e2eb8e78717c87eabe0c5",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "required_courses": {
+        "missing_items": [
+          "졸업논문"
+        ]
+      },
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H243": {
+    "id": "CSE-H243",
+    "file": "evaluation/audit_split/fixtures/CSE-H243.xlsx",
+    "sha256": "5aa8dc0657d17d3b5c36c5d385f4715df847a9f6f8015a3651e4b56dcf13ee2b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H244": {
+    "id": "CSE-H244",
+    "file": "evaluation/audit_split/fixtures/CSE-H244.xlsx",
+    "sha256": "29db05cb4640a0dab949a44af5b4b1063814f7fcd32e4dcfbb5b58111f8ebc51",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "true"
+    },
+    "expected": "충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H245": {
+    "id": "CSE-H245",
+    "file": "evaluation/audit_split/fixtures/CSE-H245.xlsx",
+    "sha256": "ed7696fc34442cdbcf80ae2cb173798871816eb9c2b47997e1e01a57a3c7d2cd",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H246": {
+    "id": "CSE-H246",
+    "file": "evaluation/audit_split/fixtures/CSE-H246.xlsx",
+    "sha256": "7d2d0aeebfbb3d86240c2a722d89ab7ccf17ece7e211c78b849437c1eea9bd48",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "list",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 9,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H247": {
+    "id": "CSE-H247",
+    "file": "evaluation/audit_split/fixtures/CSE-H247.xlsx",
+    "sha256": "9ce5d056c54c622ee7c046928193029c286ddc7e5ee6ed3ad5fe8c68db29246e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 12,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H248": {
+    "id": "CSE-H248",
+    "file": "evaluation/audit_split/fixtures/CSE-H248.xlsx",
+    "sha256": "28819142ef081bc4f19ca7bc734e6468f4a2a5350d187770613bc414f33e1f1b",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "false",
+      "english_exempt": "false"
+    },
+    "expected": "확인 필요",
+    "rules": {
+      "total": {
+        "earned": 18,
+        "required": 130
+      }
+    },
+    "coursework_status": "확인 필요",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H249": {
+    "id": "CSE-H249",
+    "file": "evaluation/audit_split/fixtures/CSE-H249.xlsx",
+    "sha256": "ea944704beeacafd8416c072a4b6332c261ee6d2cbbe2a841fafb0464032323e",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "미충족",
+    "rules": {
+      "total": {
+        "earned": 130,
+        "required": 130
+      }
+    },
+    "coursework_status": "미충족",
+    "certification_status": "확인 필요"
+  },
+  "CSE-H250": {
+    "id": "CSE-H250",
+    "file": "evaluation/audit_split/fixtures/CSE-H250.xlsx",
+    "sha256": "69e875eea575a3aa9496bdfeaab835ebfde87f13839ac9b02a366a5022787a21",
+    "form": {
+      "year": "2026",
+      "department": "컴퓨터공학과",
+      "track": "단일전공",
+      "admission": "일반",
+      "mode": "transcript",
+      "complete": "true",
+      "english_exempt": "false"
+    },
+    "expected": "충족",
+    "rules": {
+      "general": {
+        "earned": 42
+      },
+      "total": {
+        "earned": 138,
+        "required": 130
+      }
+    },
+    "coursework_status": "충족",
+    "certification_status": "확인 필요"
+  }
+}
