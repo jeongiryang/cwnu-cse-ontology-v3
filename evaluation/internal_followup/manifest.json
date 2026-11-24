@@ -1,0 +1,30 @@
+{
+  "count": 200,
+  "groups": {
+    "입학연도별 학점표": 48,
+    "컴공 엑셀의 개별 과목": 40,
+    "교직 교과교육영역": 30,
+    "예외가 있는 학사 규정": 24,
+    "마이크로디그리 선택": 50,
+    "확인 질문·상담 범위": 8
+  },
+  "seed": 2026112423,
+  "workbooks_reused": 40,
+  "workbook_modes": {
+    "transcript": 24,
+    "list": 16
+  },
+  "prior_turns": 22,
+  "prior_questions_and_primers": 6313,
+  "prior_attempts": 72262,
+  "normalized_duplicates": 0,
+  "max_previous_trigram_jaccard": 0.2192,
+  "verified_cells": 553,
+  "verified_text_anchors": 88,
+  "physical_pages": 38,
+  "pdf_sha256": "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471",
+  "sha256": {
+    "cases.json": "0e329d33f2fb3dc351cd7e291697073111711cde8f1fb844a348ad5f6e9b0893",
+    "sheets.json": "5ad72546b14370b97a5346e79f8a43fd3e8d71c1cf8a2b1c198d5c3291f36e1b"
+  }
+}
