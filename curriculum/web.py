@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from .chat import answer
 from .chat_rooms import ChatRooms, RoomProblem
+from .audit_scope import CSE, is_cse, scope_ticket
 from .audit_context import AuditResults
 from .models import Models, RC12_TAG
 from .model_queue import ModelSlots, observed_answer
@@ -146,22 +147,23 @@ async def chat(item:Question):
 
 @app.post("/api/audit")
 async def transcript(response:Response,workbook:UploadFile=File(...),year:int=Form(...),track:str=Form(...),admission:str=Form(...),
-                     mode:str=Form(...),complete:bool=Form(True),english_exempt:bool=Form(False),international:bool=Form(False),department:str=Form('컴퓨터공학과')):
+                     mode:str=Form(...),complete:bool=Form(True),english_exempt:bool=Form(False),international:bool=Form(False),department:str=Form(CSE,max_length=100)):
     from .query_trace import queries
     response.headers["Cache-Control"] = "no-store"
-    raw=await workbook.read(12*1024**2+1)
-    await workbook.close()
+    try:
+        if not is_cse(department):
+            result=scope_ticket(department.strip(),track)
+            return {**result,"audit_id":app.state.audits.put(result)}
+        raw=await workbook.read(12*1024**2+1)
+    finally:
+        await workbook.close()
     audit_queries=[]
     trace_token=queries.set(audit_queries)
     try:
         args=dict(year=year,track=track,admission=admission,mode=mode,complete=complete,english_exempt=english_exempt,international=international)
-        if department=="컴퓨터공학과":
-            result=await asyncio.to_thread(audit,app.state.knowledge,raw,**args)
-        else:
-            if not hasattr(app.state.knowledge,"university"):raise ValueError("전체 편람 그래프가 필요합니다.")
-            from .university_audit import audit as audit_department
-            result=await asyncio.to_thread(audit_department,app.state.knowledge,raw,department,**args)
-        result['audit_trace']={'operation':'졸업요건 계산','department':department,'executed_cypher':audit_queries,
+        result=await asyncio.to_thread(audit,app.state.knowledge,raw,**args)
+        result.update(supported=True,department=CSE)
+        result['audit_trace']={'operation':'졸업요건 계산','department':CSE,'executed_cypher':audit_queries,
                                'rules':[r['key'] for r in result.get('rules',[])],'source_pages':result.get('pages',[]),
                                'coursework_status':result['coursework_status'],'graduation_certification':result['graduation_certification']}
         ticket=app.state.audits.put(result)

@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from curriculum import chat, writer_evidence
+from curriculum.audit_scope import CSE, is_cse, scope_ticket
 from curriculum.conversation import interpret
 from curriculum.grounding import academic_focus
 from curriculum.models import Models
@@ -33,11 +34,10 @@ def unpack_sheet(root, directory, metadata, knowledge):
     form=dict(metadata["form"])
     form["year"]=int(form["year"])
     for field in ("complete","english_exempt","international"):form[field]=str(form.get(field,field=="complete")).lower()=="true"
-    department=form.pop("department","컴퓨터공학과")
-    if department!="컴퓨터공학과":
-        from curriculum.university_audit import audit as audit_department
-        return audit_department(knowledge,raw,department,**form)
-    return audit(knowledge,raw,**form)
+    department=form.pop("department",CSE)
+    if not is_cse(department):
+        return scope_ticket(department,form["track"])
+    return {**audit(knowledge,raw,**form),"department":CSE,"supported":True}
 
 
 async def run(args):

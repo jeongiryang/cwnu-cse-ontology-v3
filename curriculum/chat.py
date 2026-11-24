@@ -11,6 +11,7 @@ from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
+from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, scope_decision
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -18,7 +19,7 @@ from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
-from .context_evidence import contextual_packet, file_observations
+from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
@@ -55,12 +56,28 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         service,question=pasted_request(question)
         university=getattr(knowledge,"university",None)
         clarification=False
+        history=room_history if room_history is not None else []
+        if room_history is None and previous_question:
+            history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
+        blocked=blocked_department(audit)
+        if blocked:
+            # Old room answers may contain a former department-specific calculation.
+            history=[{**turn,"a":""} for turn in history]
+        if not service and not other_record_request(question):
+            service=scope_decision(knowledge,question,audit,history)
+        uploaded_track=(audit or {}).get("track","")
+        if blocked:audit=None
+        if service and service.get("처리")==SCOPE:
+            trace["conversation"]={"action":"scope","audit_scope":service.get("신청 학과",""),
+                                   "subjects":conversation_departments(knowledge,question)}
+            if service.get("추가 확인"):trace["conversation"]["missing"]=MAJOR
+        if university and audit and not service:
+            # A computer-science student's file does not change the official policy of a different major.
+            named=conversation_departments(knowledge,question)
+            if named and CSE not in named:
+                if not personal_request(question,True):audit=None
         if university and not service and not other_record_request(question):
             context_start=perf_counter()
-            # Older API clients can still supply a single course anchor.
-            history=room_history if room_history is not None else []
-            if room_history is None and previous_question:
-                history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
             context=await resolve_context(knowledge,models,question,history,audit)
             if context["action"]=="restate":context["presentation_request"]=question
             context["subjects"]=conversation_departments(knowledge,context["lookup"])
@@ -85,30 +102,12 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 service={"처리":"질문 주제 확인","확인할 항목":context["missing"],"후보":context["candidates"]}
                 clarification=True
             if history:previous_question=""
-        elif service or other_record_request(question):
+        elif "conversation" not in trace and (service or other_record_request(question)):
             trace["conversation"]={"action":"new","remember":False}
         if not service:service,question=interpret(knowledge,question,previous_question,audit)
         if university and not audit and not service and re.search("성적표|이수내역|엑셀|파일",question):
             record=service_answer(question,knowledge)
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
-        department_audit=bool(audit and audit.get("source_document")=="university-2026")
-        personal_ask=department_audit and re.search("엑셀|성적표|취득|이수표|제 |내 |부족|파일|판정",question)
-        if university and not service and personal_ask and not other_record_request(question):
-            stage="개인 이수 판정"
-            from .transcript import decision_facts
-            fields=["coursework_status","graduation_certification","profile","rules","issues"]
-            packet={"제출한 파일의 판정":{**decision_facts(audit),**{k:audit[k] for k in ("profile","rules","issues")},**file_observations(audit,question)}}
-            pages=sorted(set(audit["pages"]) | set(audit.get("graduation_certification",{}).get("pages",[])))
-            trace.update(audit_calculation=audit.get('audit_trace'),routes=["university_audit"],document="university-2026",fields=fields,
-                         evidence=[{"id":f"cwnu:changwon:2026:p{p}","page":p} for p in pages])
-            timings.update(intent_ms=span(t),db_ms=0,cypher_ms=0)
-            yield "sources",{"pages":pages,"document":"university-2026"}
-            async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
-                yield event
-            timings["total_ms"]=elapsed()
-            yield "done",{"timings":timings,"trace":trace}
-            return
-        if department_audit:audit=None
         if university and not service and not audit and not other_record_request(question):
             plan=university.select(question,previous_question)
             if plan:
@@ -139,7 +138,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if not (explicit_comparison or quoted_cap):service=service_answer(question,knowledge)
         else:local=None
         plan={}
-        typed=curriculum_fields_with_scope(knowledge,question,service) if service and not clarification else None
+        typed=curriculum_fields_with_scope(knowledge,question,service) if service and not clarification and service.get("처리")!=SCOPE else None
         if typed:service=None
         if not (local or service or typed):
             typed=specific_policy(knowledge,question) or department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
@@ -179,7 +178,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 trace["audit_calculation"]=audit.get('audit_trace')
                 route="audit"
             elif service:
-                if university and service.get("처리")=="개인 졸업판정 입력 부족":
+                if university and service.get("처리")=="개인 졸업판정 입력 부족" and "추가로 필요한 정보" not in service:
                     year=re.search(r"(?<!\d)(20\d\d|\d\d)\s*학번",question)
                     depts=conversation_departments(knowledge,question)
                     tracks=[name for name in TRACKS if name in question.replace(" ","")]
@@ -190,9 +189,29 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     missing=[label for label in ("입학년도","학과","이수유형","본인 이수내역") if label not in known]
                     service={"처리":service["처리"],"학생이 제공한 정보":known,"추가로 필요한 정보":missing}
                 if university and service.get("처리")=="교육과정 범위 안내" and "지원" in service:
-                    service={**service,"지원":["2026학년도 창원캠퍼스 교육과정","본인 이수내역의 졸업요건 판정"]}
+                    service={**service,"지원":[PUBLIC,CSE+" 학생의 개인 졸업요건 판정"]}
                 packet={"서비스 범위":service}
                 pages,fields,route=[],["app_features"],"service"
+                if service.get("처리")==SCOPE:
+                    route="audit_scope"
+                    public=public_part(question)
+                    if university and public and service.get("신청 학과"):
+                        department=service["신청 학과"]
+                        tracks=[name for name in TRACKS if name in question] or ([uploaded_track] if uploaded_track in TRACKS else [])
+                        if public=="course":
+                            names=university.named_courses(question)
+                            if not names:
+                                names=next((v for turn in reversed(history) if (v:=university.named_courses(turn["q"]))),[])
+                            lookup=" ".join([department,*names,"편성학점"]) if names else ""
+                        else:
+                            lookup=" ".join([department,*tracks,public])
+                        public_plan=university.select(lookup) if lookup else None
+                        if public_plan and public_plan["op"] in ("tracks","courses"):
+                            facts,rows=await asyncio.to_thread(university.retrieve,public_plan)
+                            packet.update(facts)
+                            evidence=[{"id":r["id"],"page":r["page"]} for r in rows]
+                            pages=sorted({r["page"] for r in rows})
+                            trace["document"]="university-2026"
             else:
                 if typed:
                     rows,fields,route=typed.rows,typed.fields,typed.route

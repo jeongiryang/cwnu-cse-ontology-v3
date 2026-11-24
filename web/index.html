@@ -7,9 +7,9 @@
 </style></head><body><main>
 <header><h1>2026학년도 창원캠퍼스 교육과정</h1><a href="/university-source.pdf" target="_blank" rel="noopener">원문 PDF</a></header>
 <section aria-label="교육과정 질문"><div id="archives"></div><div class="chat-tools"><button type="button" id="newRoom">새 대화</button></div><p id="roomNotice" class="turn-notice" role="status" hidden></p><div id="chatlog" aria-live="off"></div><form id="chat"><label for="q">교육과정 질문</label><textarea id="q" maxlength="3000" required></textarea><div class="bar"><span class="status" id="cs" role="status"></span><button id="send">질문하기</button></div></form></section>
-<details class="panel" id="auditPanel"><summary>엑셀로 이수요건 확인</summary><form id="upload">
+<details class="panel" id="auditPanel"><summary>컴퓨터공학과 학생용 · 엑셀로 이수요건 확인</summary><form id="upload">
 <div class="grid"><label>적용 교육과정 연도<input type="number" name="year" value="2026" min="2000" max="2100" required></label>
-<label>학과<select id="department" name="department"><option>컴퓨터공학과</option></select></label><label>이수 유형<select name="track"><option>단일전공</option><option>부전공</option><option>복수전공</option><option>연계전공</option><option>융합전공</option></select></label>
+<label>본인 주전공<select id="department" name="department" required><option value="" selected>선택해 주세요</option><option>컴퓨터공학과</option><option>다른 학과</option></select></label><label>이수 유형<select name="track"><option>단일전공</option><option>부전공</option><option>복수전공</option><option>연계전공</option><option>융합전공</option></select></label>
 <label>학생 유형<select name="admission"><option>일반</option><option>편입</option><option>전과</option><option>재입학</option></select></label>
 <label>엑셀 종류<select name="mode"><option value="list">이수 완료 과목 목록</option><option value="transcript">성적표</option></select></label></div>
 <label>학수번호 또는 과목명이 있는 엑셀 파일<input type="file" name="workbook" accept=".xlsx" required></label>
@@ -75,11 +75,18 @@ refs(turn,pages,interviews,documentId);if(rows.length){const d=add(turn,'details
  deadline.close();el('send').disabled=roomClosed;el('newRoom').disabled=false;el('runAudit').disabled=false;
  if(roomClosed)el('newRoom').focus();else el('q').focus();
 }};
-el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);for(const k of ['complete','english_exempt','international'])fd.set(k,String(form.elements[k].checked));
+const scopeNotice='개인 이수요건 판정은 컴퓨터공학과 학생이 이용할 수 있습니다. 모든 학과의 편람 기준은 채팅에서 확인할 수 있습니다.';
+el('department').onchange=()=>{const outside=el('department').value==='다른 학과';
+const input=el('upload').elements.workbook;input.disabled=outside;el('us').textContent=outside?scopeNotice:'';
+if(outside){input.value='';++auditVersion;if(auditId&&(roomId||roomClosed))nextRoom();auditId=null;el('auditResult').replaceChildren()}};
+el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;
+if(form.elements.department.value!=='컴퓨터공학과'){el('us').textContent=scopeNotice;return}
+const fd=new FormData(form);for(const k of ['complete','english_exempt','international'])fd.set(k,String(form.elements[k].checked));
 if(roomId||roomClosed)nextRoom();
 auditId=null;const version=++auditVersion;el('newRoom').disabled=true;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
 try{const r=await fetch('/api/audit',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'입력을 확인해 주세요.');
 if(version!==auditVersion)return;auditId=data.audit_id;
+if(data.supported===false){el('us').textContent=scopeNotice;return}
 const coursework=data.coursework_status,cert=data.graduation_certification;
 add(box,'h3','학점·과목 이수요건 · '+coursework,coursework==='충족'?'ok':coursework==='미충족'?'fail':'review');
 add(box,'p',data.profile);add(box,'h3','졸업인증 · '+cert.status,'review');add(box,'p',cert.evidence);
@@ -88,5 +95,4 @@ if(data.rules.length)table(box,['요건','판정','인정 / 필요','부족·확
 if(data.issues.length){const d=add(box,'details');d.open=true;add(d,'summary','확인할 이수내역');table(d,['위치','과목','사유'],data.issues.map(x=>[x.row,x.course,x.reason]))}
 if(data.recognized.length){const d=add(box,'details');add(d,'summary','인정 과목 ('+data.recognized.length+')');table(d,['학수번호','과목','학점','구분'],data.recognized.map(x=>[x.code,x.name,x.credits,x.category]))}
 refs(box,data.pages,[],data.source_document);el('us').textContent='판정 완료'}catch(err){el('us').textContent=err.message}finally{el('runAudit').disabled=false;el('newRoom').disabled=false;el('send').disabled=roomClosed}};
-fetch('/api/departments').then(r=>r.json()).then(items=>{for(const name of items){if(name!=='컴퓨터공학과'){const option=document.createElement('option');option.textContent=name;el('department').append(option)}}}).catch(()=>{});
 </script></body></html>

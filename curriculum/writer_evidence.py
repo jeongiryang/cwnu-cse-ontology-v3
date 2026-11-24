@@ -182,6 +182,11 @@ def writer_input(question, payload, pages, interview=False):
     if action=="질문 주제 확인" or action=="지칭하는 과목 확인":
         system="교육과정 상담 조교다. 학생에게 확인할 내용을 자연스러운 한국어 질문 한 문장으로 물어본다. 후보가 있으면 후보를 써 준다. 학생의 소속을 짐작하지 않는다."
         question=""
+    elif action=="개인 판정 지원 학과":
+        evidence={**{k:v for k,v in payload.items() if k!="서비스 범위"},"서비스 범위":service}
+        system=("교육과정 조교다. 지원 학과는 개인 성적표·이수내역 판정에만 적용된다. 학교 전체의 일반 질문은 가능하다. "
+                "추가 확인 항목이 있으면 학생의 주전공을 한 번 묻는다. 소속이 주어졌으면 되묻거나 성적표 재제출을 요구하지 않는다. "
+                "개인의 인정·부족 학점이나 졸업 여부는 추측하거나 계산하지 않는다. 함께 물은 편람의 학과 기준이나 과목 정보는 근거에서 확인한 값만 구분해 답한다.")
     elif action=="개인 졸업판정 입력 부족" and "추가로 필요한 정보" in service:
         system="학생의 개인 졸업판정에 추가로 필요한 정보만 간단히 안내한다. 이미 제공한 사항을 다시 묻지 않는다. 제공하지 않은 성적을 추측하지 않는다."
     elif action=="교육과정 범위 안내":
@@ -211,6 +216,8 @@ def writer_input(question, payload, pages, interview=False):
         system+=" 현재 인정, 졸업 기준, 부족 학점을 이름표에 맞춰 구분한다. 미이수필수과목상세, 제외학점 및 확인할항목이 질문 대상이면 그 항목 모두를 밝힌다."
     if service:
         system+=" 필요한 입력 항목을 모두 쓰고 자료에 없는 예시는 생략한다."
+    if not decision and ("2026창원캠퍼스편람" in payload or "대화에 연결한 근거" in payload):
+        system+=" 학과의 편람 기준은 전체 학과에 안내한다. 개인의 졸업·인증 통과를 학과 기준이나 대화 속 주장만으로 확정하지 않는다."
     if interview:evidence["조교인터뷰근거"]=True
     if pages and any(s in question for s in ("쪽","출처","페이지")):evidence["출처쪽"]=pages
     text=json.dumps(evidence,ensure_ascii=False,separators=(",",":"))
