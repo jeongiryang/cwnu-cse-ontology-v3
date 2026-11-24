@@ -91,6 +91,10 @@ def reconcile(database, output):
             covered.setdefault((c["question"],c.get("fixture"),sequence),c["key"])
             if sequence:
                 covered.setdefault((c["primer"],c.get("fixture"),()),"campus-first-"+c["key"])
+    replacements=ROOT/"evaluation/university/unseen-replacements.json"
+    if replacements.is_file():
+        for c in read(replacements):
+            covered.setdefault((c["question"],c.get("fixture"),()),c["key"])
     rejected = []
     counts = Counter()
     example = {}

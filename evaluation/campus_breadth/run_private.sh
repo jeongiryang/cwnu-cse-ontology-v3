@@ -26,6 +26,22 @@ else
     printf '%s\n' "$fixed" > "$assets/started.pending"; mv "$assets/started.pending" "$assets/started-candidate"
 fi
 cd "$tools"
+await_review() {
+    local status successor
+    recheck=0
+    while true; do
+        if "$python" -m evaluation.campus_breadth.history_status "$assets" "$fixed" "$@"; then
+            return
+        else
+            status=$?
+            if [[ $status != 3 ]]; then exit "$status"; fi
+        fi
+        successor=$fixed
+        if [[ -s "$assets/reviewed-candidate" ]]; then successor=$(cat "$assets/reviewed-candidate"); fi
+        if [[ "$successor" != "$fixed" ]]; then fixed=$successor; recheck=1; return; fi
+        sleep 30
+    done
+}
 while true; do
     [[ "$fixed" =~ ^[0-9a-f]{40}$ && -f "$root/releases/$fixed/curriculum/audit_scope.py" ]]
     printf '%s\n' "$fixed" > "$assets/active.pending"; mv "$assets/active.pending" "$assets/active-historical-candidate"
@@ -44,26 +60,27 @@ while true; do
         mv "$assets/historical-finished/delivery.pending" "$assets/historical-finished/delivery.json"
     fi
     phase resolving-historical-findings-before-unseen
-    while true; do
-        if "$python" -m evaluation.campus_breadth.history_status "$assets" "$fixed"; then
-            break 2
-        else
-            result=$?
-            if [[ $result != 3 ]]; then exit "$result"; fi
-        fi
-        # Unresolved original answers can only advance with a source review or a separately measured new build.
-        successor=$fixed
-        if [[ -s "$assets/reviewed-candidate" ]]; then successor=$(cat "$assets/reviewed-candidate"); fi
-        if [[ "$successor" != "$fixed" ]]; then fixed=$successor; break; fi
-        sleep 30
+    await_review
+    if [[ $recheck == 1 ]]; then continue; fi
+    if [[ ! -s "$assets/first-independent-candidate" ]]; then
+        printf '%s\n' "$fixed" > "$assets/first-independent.pending"
+        mv "$assets/first-independent.pending" "$assets/first-independent-candidate"
+    fi
+    phase running-separate-independent-questions
+    for build in "$frozen" "$fixed"; do
+        bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$build" breadth "$tools"
     done
+    if [[ ! -s "$assets/comparison-$fixed/delivery.json" ]]; then
+        phase comparing-same-student-conditions
+        "$python" -m evaluation.campus_breadth.compare "$assets" "$frozen" "$fixed"
+        phase preserving-earlier-independent-comparison
+        "$python" -m evaluation.campus_breadth.deferred finish "$root" "$assets"
+        "$python" -m evaluation.campus_breadth.delivery pack "$assets" "$frozen" "$fixed"
+    fi
+    phase resolving-independent-findings
+    await_review --independent
+    if [[ $recheck == 1 ]]; then continue; fi
+    "$python" -m evaluation.campus_breadth.history_status "$assets" "$fixed" --close
+    break
 done
-phase running-separate-unseen-questions
-for build in "$frozen" "$fixed"; do
-    bash "$tools/evaluation/internal_followup/qualify_private_candidate.sh" "$demo" "$driver" "$build" breadth "$tools"
-done
-phase comparing-same-student-conditions
-cd "$tools"
-"$python" -m evaluation.campus_breadth.compare "$assets" "$frozen" "$fixed"
-"$python" -m evaluation.campus_breadth.delivery pack "$assets" "$frozen" "$fixed"
 phase complete

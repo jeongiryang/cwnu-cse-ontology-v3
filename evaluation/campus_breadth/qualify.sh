@@ -17,8 +17,10 @@ if [[ $phase == breadth ]]; then
     test -f "$out/history-complete"
     "$PYTHON" -m evaluation.campus_breadth.campaign capture "$out/breadth" "$assets" "$tools" "$build" "$url"
     "$PYTHON" -m evaluation.campus_breadth.campaign first_turns "$out/breadth" "$out/breadth-primers"
-    grade_collections breadth breadth-primers
-    "$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "schoolwide-$build" "$out/breadth" --run "schoolwide-first-$build" "$out/breadth-primers"
+    "$PYTHON" -m evaluation.campus_breadth.campaign capture "$out/replacements" "$assets/deferred-unseen/bank" "$tools" "$build" "$url"
+    grade_collections breadth breadth-primers replacements
+    "$PYTHON" -m evaluation.qa_ledger "$out/supplement.sqlite3" --run "schoolwide-$build" "$out/breadth" \
+        --run "schoolwide-first-$build" "$out/breadth-primers" --run "replacements-$build" "$out/replacements"
     touch "$out/complete"
     exit 0
 fi

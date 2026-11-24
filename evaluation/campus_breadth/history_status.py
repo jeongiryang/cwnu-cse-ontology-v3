@@ -1,5 +1,6 @@
 """Keep unseen student inputs sealed while earlier answers still have an unresolved finding."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -32,13 +33,45 @@ def unresolved(report, reviews=None):
     return len(items)-len(reviewed)+len(report["functional"])
 
 
+def review(assets, build, independent):
+    directory=assets/(("comparison-" if independent else "history-comparison-")+build)
+    report=directory/("independent-review.json" if independent else "historical-review.json")
+    findings=json.loads(report.read_bytes())
+    if findings["build"]!=build:raise ValueError("Wrong comparison build")
+    notes=directory/"source-review.json"
+    source=json.loads(notes.read_bytes()) if notes.is_file() else None
+    return unresolved(findings,source),{"findings_sha256":sha256(report.read_bytes()).hexdigest(),"source_review":source}
+
+
+def close(assets,build):
+    decision={}
+    for name in ("historical","independent"):
+        pending,evidence=review(assets,build,name=="independent")
+        if pending:raise ValueError("Unresolved "+name+" findings")
+        decision[name]=evidence
+    proof=(assets/("comparison-"+build)/"delivery.json").read_bytes()
+    if json.loads(proof)["candidate"]!=build:raise ValueError("Different final measured build")
+    decision["candidate"]=build
+    decision["package_sha256"]=json.loads(proof)["sha256"]
+    finish=assets/"finished"
+    finish.mkdir(exist_ok=True)
+    for filename,data in (("resolution.json",(json.dumps(decision,ensure_ascii=False,indent=2)+"\n").encode()),("delivery.json",proof)):
+        path=finish/filename
+        if path.exists() and path.read_bytes()!=data:raise ValueError("Changed final study")
+        if not path.exists():
+            temp=path.with_suffix(".pending")
+            temp.write_bytes(data)
+            temp.replace(path)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("assets",type=Path);p.add_argument("build")
+    p.add_argument("--independent",action="store_true")
+    p.add_argument("--close",action="store_true")
     a=p.parse_args()
-    directory=a.assets/("history-comparison-"+a.build)
-    report=json.loads((directory/"historical-review.json").read_bytes())
-    if report["build"]!=a.build:raise ValueError("Wrong historical comparison")
-    notes=directory/"source-review.json"
-    pending=unresolved(report,json.loads(notes.read_bytes()) if notes.is_file() else None)
-    raise SystemExit(3 if pending else 0)
+    if a.close:
+        close(a.assets,a.build)
+    else:
+        pending,_=review(a.assets,a.build,a.independent)
+        raise SystemExit(3 if pending else 0)

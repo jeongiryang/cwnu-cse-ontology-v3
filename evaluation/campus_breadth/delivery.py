@@ -21,7 +21,7 @@ def digest(path):
 
 def pack(assets,left,right,history_only=False):
     out=assets/(("history-comparison-" if history_only else "comparison-")+right)
-    files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz")}
+    files={p.name:p for p in out.iterdir() if p.name in ("metrics.json","오답과-지연.csv","item-evidence.jsonl.gz","independent-review.json")}
     review_dir=assets/("history-comparison-"+right)
     if (review_dir/"historical-review.json").exists():
         files["historical-review.json"]=review_dir/"historical-review.json"
@@ -32,7 +32,7 @@ def pack(assets,left,right,history_only=False):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
         files[build+"/workbook-review.json"]=base/"workbook-review.json"
-        suites=("primers","scope","room-limit") if history_only else ("breadth","primers","breadth-primers","scope","room-limit")
+        suites=("primers","scope","room-limit") if history_only else ("breadth","replacements","primers","breadth-primers","scope","room-limit")
         for name in suites:
             for filename in ("cases.json","responses.jsonl","capture-seal.json","reader4.jsonl","reader27.jsonl","judgments.json"):
                 files[f"{build}/{name}/{filename}"]=base/name/filename
@@ -40,10 +40,18 @@ def pack(assets,left,right,history_only=False):
         if not history_only:
             for filename in ("workbooks.jsonl","issued.jsonl","intervals.json"):
                 files[f"{build}/breadth/{filename}"]=base/"breadth"/filename
+            for filename in ("issued.jsonl","intervals.json"):
+                files[f"{build}/replacements/{filename}"]=base/"replacements"/filename
         for filename in ("shift-주간.json","shift-야간.json"):
             files[f"{build}/history-uploads/{filename}"]=base/"history-uploads"/filename
     study=assets.parent
     files["matched-retest.sqlite3"]=study/("retest-internal-report-"+right)/"evaluation.sqlite3"
+    if not history_only:
+        for filename in ("earlier-results.sqlite3","closed.json"):
+            files["deferred-unseen/"+filename]=assets/"deferred-unseen"/filename
+        closed=json.loads((assets/"deferred-unseen/closed.json").read_bytes())
+        for build in closed:
+            files["deferred-unseen/"+build+"/unseen-500.json"]=study.parent/("unseen-extra-"+build)/"report/unseen-500.json"
     listing={k:{"sha256":digest(v),"size":v.stat().st_size} for k,v in files.items()}
     index=out/"index.json"
     index.write_text(json.dumps({"builds":[left,right],"members":listing},ensure_ascii=False,indent=2),encoding="utf8")
@@ -53,13 +61,12 @@ def pack(assets,left,right,history_only=False):
         tar.add(index,"index.json",recursive=False)
     recent.replace(package)
     # One event after all referenced files have been closed.
-    flag=assets/("historical-finished" if history_only else "finished");flag.mkdir(exist_ok=True)
+    flag=assets/("historical-finished" if history_only else "independent-results");flag.mkdir(exist_ok=True)
     pending=flag/"delivery.pending"
     proof=json.dumps({"candidate":right,"sha256":digest(package),"size":package.stat().st_size})
-    if history_only:
-        local=out/"delivery.pending.json"
-        local.write_text(proof,encoding="ascii")
-        local.replace(out/"delivery.json")
+    local=out/"delivery.pending.json"
+    local.write_text(proof,encoding="ascii")
+    local.replace(out/"delivery.json")
     pending.write_text(proof,encoding="ascii")
     pending.replace(flag/"delivery.json")
 
@@ -119,6 +126,7 @@ def unpack_receipt(destination, ledger, proof, history_only=False):
                 if m.name!="index.json" and digest(path)!=index["members"][m.name]["sha256"]:raise ValueError("Different member hash")
         for build in index["builds"]:merge(stage/build/"supplement.sqlite3",ledger)
         merge(stage/"matched-retest.sqlite3",ledger)
+        if not history_only:merge(stage/"deferred-unseen/earlier-results.sqlite3",ledger)
         (stage/"delivery.json").write_text(json.dumps(proof),encoding="utf8")
         stage.rename(final)
     print("Archived private result",final,flush=True)
@@ -140,7 +148,9 @@ def receive(destination, ledger,history_only=False):
 NEXT_HISTORY = """from pathlib import Path
 import ctypes, json, os, sys
 base=Path.home()/sys.argv[1]
-received=set(sys.argv[2:])
+prefix=sys.argv[2]
+if prefix not in ('history-comparison-','comparison-'):raise ValueError('Unknown series')
+received=set(sys.argv[3:])
 lib=ctypes.CDLL(None,use_errno=True)
 fd=lib.inotify_init1(os.O_CLOEXEC)
 if fd<0:raise OSError(ctypes.get_errno(),"inotify_init1")
@@ -152,21 +162,20 @@ try:
     while True:
         finished=base/'finished'
         if finished.is_dir():watch(finished)
-        for directory in sorted(base.glob('history-comparison-*')):
-            build=directory.name[len('history-comparison-'):]
+        for directory in sorted(base.glob(prefix+'*')):
+            build=directory.name[len(prefix):]
             if build in received:continue
             watch(directory)
             flag=directory/'delivery.json'
             if flag.is_file():
                 proof=json.loads(flag.read_bytes())
-                if proof['candidate']!=build:raise ValueError('Different completed historical build')
+                if proof['candidate']!=build:raise ValueError('Different completed build')
                 print(json.dumps(proof),flush=True);sys.exit(0)
         if (finished/'delivery.json').is_file():
-            # The final build also has an earlier historical receipt.
             final_build=json.loads((finished/'delivery.json').read_bytes())['candidate']
-            if final_build not in received and (base/('history-comparison-'+final_build)/'delivery.json').is_file():
+            if final_build not in received and (base/(prefix+final_build)/'delivery.json').is_file():
                 continue
-            if final_build not in received:raise ValueError('Missing historical receipt for final build')
+            if final_build not in received:raise ValueError('Missing receipt for final build')
             print('null',flush=True);break
         os.read(fd,16384)
 finally:
@@ -181,7 +190,7 @@ def receive_histories(destination,ledger):
     seen=set()
     while True:
         try:
-            proof=notice(NEXT_HISTORY,REMOTE+"campus-breadth",*sorted(seen))
+            proof=notice(NEXT_HISTORY,REMOTE+"campus-breadth","history-comparison-",*sorted(seen))
             if proof is None:return
             bundle=unpack_receipt(destination,ledger,proof,history_only=True)
             build=proof["candidate"]
@@ -198,6 +207,40 @@ def receive_histories(destination,ledger):
         seen.add(build)
 
 
+def receive_independent(destination,ledger):
+    from evaluation.campus_breadth.history_status import unresolved
+    from evaluation.history_replay.reconcile import reconcile
+    seen=set()
+    while True:
+        try:
+            proof=notice(NEXT_HISTORY,REMOTE+"campus-breadth","comparison-",*sorted(seen))
+            if proof is None:
+                final=notice(WATCH,REMOTE+"campus-breadth/finished")
+                directory=unpack_receipt(destination,ledger,final)
+                decision=directory/"resolution.json"
+                with TemporaryDirectory(dir=directory) as temp:
+                    file=Path(temp)/"resolution.json"
+                    wsl="/mnt/"+file.drive[0].lower()+file.as_posix()[2:]
+                    subprocess.run([*WSL,"scp","-q","DSW:"+REMOTE+"campus-breadth/finished/resolution.json",wsl],check=True)
+                    item=json.loads(file.read_bytes())
+                    if (item["candidate"]!=final["candidate"] or item["package_sha256"]!=final["sha256"]):
+                        raise ValueError("Unrelated final review")
+                    for kind in ("historical","independent"):
+                        findings=directory/(kind+"-review.json")
+                        if (digest(findings)!=item[kind]["findings_sha256"]
+                                or unresolved(json.loads(findings.read_bytes()),item[kind]["source_review"])):
+                            raise ValueError("Unresolved final review")
+                    if decision.exists() and decision.read_bytes()!=file.read_bytes():raise ValueError("Changed final review")
+                    file.replace(decision)
+                return
+            unpack_receipt(destination,ledger,proof)
+            reconcile(ledger,destination)
+            seen.add(proof["candidate"])
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode!=255:raise
+            sleep(30)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);cmd=p.add_subparsers(dest="action",required=True)
     s=cmd.add_parser("pack");s.add_argument("assets",type=Path);s.add_argument("left");s.add_argument("right")
@@ -205,5 +248,6 @@ if __name__=="__main__":
     s=cmd.add_parser("receive");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
     s.add_argument("--history-only",action="store_true")
     s=cmd.add_parser("receive-histories");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
+    s=cmd.add_parser("receive-independent");s.add_argument("destination",type=Path);s.add_argument("ledger",type=Path)
     a=vars(p.parse_args());action=a.pop("action")
-    {"pack":pack,"receive":receive,"receive-histories":receive_histories}[action](**a)
+    {"pack":pack,"receive":receive,"receive-histories":receive_histories,"receive-independent":receive_independent}[action](**a)

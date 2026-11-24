@@ -12,15 +12,18 @@ from evaluation.audit_split.capture import records
 from evaluation.campus_breadth.campaign import immutable
 from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read
-from evaluation.university.report import distribution, primary_stage
+from evaluation.history_replay.verify_uploads import assess
+from evaluation.university.report import distribution, primary_stage, summary
 
 
 def compare(assets,left,right,history_only=False):
     names=(left,right);info={};anomalies=[]
     base=assets/"runs"
+    independent={build:({}, {}) for build in names}
+    independent_findings=[]
     for build in names:
         if not (base/build/("history-complete" if history_only else "complete")).exists():raise ValueError("Supplementary checks are still open")
-    collections=("primers","scope","room-limit") if history_only else ("breadth","primers","breadth-primers","scope","room-limit")
+    collections=("primers","scope","room-limit") if history_only else ("breadth","replacements","primers","breadth-primers","scope","room-limit")
     for suite in collections:
         dirs=[base/build/suite for build in names]
         rows=[records(p/"responses.jsonl") for p in dirs]
@@ -46,6 +49,14 @@ def compare(assets,left,right,history_only=False):
                     raise ValueError("Different channel inputs")
                 m=grades[r["key"]]
                 if m["answer_sha256"]!=sha256((r.get("answer") or "").encode()).hexdigest():raise ValueError("Answer changed")
+                if suite in ("breadth","replacements"):
+                    responses,labels=independent[build]
+                    if r["key"] in responses:raise ValueError("Overlapping independent banks")
+                    responses[r["key"]]=r
+                    labels[r["key"]]=m
+                if build==right and suite in ("breadth","replacements","breadth-primers"):
+                    item=finding(suite,r,m)
+                    if item:independent_findings.append(item)
                 slow=[f for f in clocks if r.get(f) is not None and r[f]>=clocks[f]["p95"]]
                 if m["grade"]=="P" and not slow:continue
                 t=r.get("timings",{});trace=r.get("trace") or {}
@@ -59,17 +70,34 @@ def compare(assets,left,right,history_only=False):
                     "실행 경로":r.get("routes",[]),"단계별 시간":t,"실행 쿼리":trace.get("executed_cypher",[]),
                     "근거 ID":r.get("evidence_ids",[])})
         info[suite]=group
+    if not history_only:
+        first=(assets/"first-independent-candidate").read_text().strip()
+        info["independent_basis"]={"first_corrected_build":first,"current_corrected_build":right,
+                                   "current_first_exposure":first==right}
+        info["independent_pooled"]={build:summary(list(rows),rows,marks,rows)
+                                    for build,(rows,marks) in independent.items()}
     info["matched_6207"]={b:read(base/b/"scope-comparison.json") for b in names}
     info["historical_workbooks"]={b:{k:v for k,v in read(base/b/"workbook-review.json").items() if k!="rows"}
                                   for b in names}
     info["room_limit_protocol"]={b:read(base/b/"room-limit/protocol.json") for b in names}
     changes=[]
+    workbook_issues=[]
     for b in names:
+        supplement=read(base/b/"breadth/sheets.json") if not history_only else {}
+        uploaded=set()
         for r in ([] if history_only else records(base/b/"breadth/workbooks.jsonl")):
+            ident=r["id"]
+            spec=supplement[ident]
+            if ident in uploaded or r["build"]!=b or (r["sha256"],r["form"])!=(spec["sha256"],spec["form"]):
+                raise ValueError("Different independent workbook, form or build")
+            uploaded.add(ident)
+            if b==right and assess(spec,r["actual"])["differences"]:
+                workbook_issues.append("workbook/"+ident)
             if r["form"].get("department","컴퓨터공학과")!="컴퓨터공학과":
                 a=r["actual"];changes.append({"build":b,"id":r["id"],"supported":a.get("supported"),
                     "correct":a.get("code")=="audit_department_scope" and a.get("supported") is False and not a.get("rules"),
                     "department":r["form"]["department"]})
+        if uploaded!=supplement.keys():raise ValueError("Independent workbook inputs are incomplete")
         for file in (base/b/"history-uploads").glob("shift-*.json"):
             r=read(file);changes.append({"build":b,"id":r["id"],"correct":r["scope_correct"],"department":r["form"]["department"]})
     info["non_cse_upload_checks"]=changes
@@ -86,6 +114,8 @@ def compare(assets,left,right,history_only=False):
         if not info["room_limit_protocol"][right]["result"]["passed"]:functional.append("room-limit")
         functional.extend("workbook/"+key for key in info["historical_workbooks"][right]["failures"])
         immutable(out/"historical-review.json",{"build":right,"items":pending,"functional":functional})
+    else:
+        immutable(out/"independent-review.json",{"build":right,"items":independent_findings,"functional":workbook_issues})
     (out/"metrics.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     with gzip.open(out/"item-evidence.jsonl.gz","wt",encoding="utf8") as fd:
         for row in anomalies:fd.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")
