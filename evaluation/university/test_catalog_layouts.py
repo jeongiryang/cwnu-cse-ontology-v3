@@ -33,6 +33,12 @@ class CourseCatalogLayouts(unittest.TestCase):
                     self.assertTrue(row["text"])
         self.assertFalse(any(row.get("code") == "FRA016" for row in self.pages[93]["units"]))
 
+    def test_credit_hour_and_week_columns_keep_their_printed_units(self):
+        for page,code,values in [(278,"PMA0001",(3,3,0,None)),(374,"AIA1003",(0,0,0,None)),(95,"FRA0157",(3,0,None,4))]:
+            with self.subTest(page=page,code=code):
+                row,=[r for r in self.pages[page]["units"] if r.get("code")==code]
+                self.assertEqual(tuple(row.get(k) for k in ("credits","theory_hours","practical_hours","practical_weeks")),values)
+
 
 if __name__ == "__main__":
     unittest.main()

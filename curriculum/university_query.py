@@ -4,7 +4,7 @@ from math import log
 import json
 import re
 
-from .context_resolution import credit_field, departments
+from .context_resolution import credit_field, departments, repeated_credit_change
 
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
@@ -12,13 +12,15 @@ from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256,
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
                "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
+HOUR_FIELDS={"이론시수":"theory_hours","실기시수":"practical_hours","실습기간(주)":"practical_weeks"}
 TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
               "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
 EXPLICIT_FIELDS={"code":r"학수번호|코드|과목번호","name":r"과목명|무슨과목|어떤과목|과목이름",
                  "category":r"이수구분|전필|전선|필수인지|선택인지|필수야|필수과목",
                  "english":r"영문|영어이름|영어명","credits":r"학점|몇점","year":r"학년",
-                 "term":r"학기|언제개설","area":r"영역"}
+                 "term":r"학기|언제개설","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:시간|시수)",
+                 "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수"}
 TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
         "다전공 및 모듈형 교육과정":r"모듈형|소단위전공|마이크로디그리|usg|복수전공신청|융합부전공",
         "선택 이수 과정":r"평생교육사|사회복지사|문화예술교육사|군사학|국제처교과|취업전략센터|drive부트",
@@ -34,7 +36,7 @@ RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
-u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required"""
+u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.credits AS credits"""
 
 
 def track_values(row):
@@ -147,6 +149,16 @@ class UniversityKnowledge:
             return {"op":"page","page":1}
         section=self.policy_section(question)
         if section:return section
+        if repeated_credit_change(question):
+            targets=departments(self.knowledge,question)
+            ids=self.course_evidence(question,targets)
+            if (ids and len({course_title(self.units[k]["name"]) for k in ids})==1
+                    and all(self.units[k].get("credits")==0 for k in ids)):
+                # A student's stated balance is distinct from a department's graduation threshold.
+                student=re.search(r"(?:총(?:취득|이수)?학점(?:은|이|이요)?(?:지금|현재)|(?:지금|현재)(?:총(?:취득|이수)?학점|누적학점)(?:은|이)?)"
+                                  r"(\d{1,3}(?:\.\d+)?)(?=학점|이고|인데|입니다|이에요|예요|[,!?。]|$)",re.sub(r"\s+","",question))
+                return {"op":"zero_credit_repeat","subjects":targets,"ids":ids,"fields":["credits"],
+                        "stated_credits":float(student[1]) if student else None}
         field=credit_field(question)
         requested=departments(self.knowledge,question) if field else []
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
@@ -195,6 +207,8 @@ class UniversityKnowledge:
                 canonical_rows=[k for k in local if self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")]
                 rows=canonical_rows or local
                 fields=[k for k,p in EXPLICIT_FIELDS.items() if re.search(p,q)]
+                if re.search("수업시간|총시수|주당몇시간|몇시간수업",q):
+                    fields.extend(k for k in HOUR_FIELDS.values() if k not in fields)
                 if codes and "name" not in fields:fields.insert(0,"name")
                 return dict(result,op="courses",ids=rows[:48],fields=fields,credit_sum=bool(re.search('합계|합하면|합쳐|함께.{0,12}몇학점|모두.{0,8}몇학점',q)))
         if depts and re.search("학점|졸업요건|전공요건|이수요건",q) and not re.search("과목수|편성표|교직|이수과목|인증|논문|선수",q):
@@ -231,12 +245,21 @@ class UniversityKnowledge:
             else:rows=plan.get("ids",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
         actual=[result[k] for k in rows if k in result]
+        if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
+                and all(r.get("credits")==0 for r in actual)):
+            earned=actual[0]["credits"]
+            facts={"과목":actual[0]["name"],"편성학점":earned,"다시 이수할 때 추가되는 학점":earned,"확인한 편성행 수":len(actual)}
+            if plan["stated_credits"] is not None:
+                facts.update(학생이_제시한_현재학점=plan["stated_credits"],해당_과목만_다시_이수한_후=plan["stated_credits"]+earned)
+            return {"2026창원캠퍼스편람":[{"과목":actual[0]["name"],"학수번호":actual[0]["code"],"PDF면":actual[0]["page"]}],
+                    "과목 학점 변동":facts},actual
         fields=plan.get("fields") or list(COURSE_FIELDS.values())
         selected=[]
         for r in actual:
             base={"학과":self.session_labels.get(r["id"],r["department"]),"PDF면":r["page"]}
-            if op in ("courses","required","unmatched_course"):
-                base.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in {"name","code",*fields} and r.get(key) not in (None,"")})
+            if op in ("courses","required","unmatched_course","zero_credit_repeat"):
+                base.update({label:r[key] for label,key in (COURSE_FIELDS|HOUR_FIELDS).items()
+                             if key in {"name","code",*fields} and r.get(key) not in (None,"")})
             elif op=="tracks":
                 base.update({"이수유형":r["track"],**track_values(r)})
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})

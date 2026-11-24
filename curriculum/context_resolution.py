@@ -35,8 +35,15 @@ def departments(knowledge,text):
     return list(dict.fromkeys(result))
 
 
+def repeated_credit_change(question):
+    q=norm(question)
+    return ("학점" in q and re.search(r"재수강|재이수|한번더|다음학기에도|다시(?:듣|들|수강|이수|받)|또(?:듣|들|받|수강)",q)
+            and re.search(r"늘|증가|추가|더해|쌓|올라|달라|그대로",q))
+
+
 def credit_field(question):
     q=norm(question)
+    if repeated_credit_change(question):return None
     if identifiers(question) or re.search("면제|대체|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정된",q):return None
     if re.search("잔여학점|졸업잔여",q):return "remaining"
     if re.search("전공필수.{0,12}학점|전필.{0,8}학점",q):return "major_required"

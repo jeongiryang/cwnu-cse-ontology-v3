@@ -67,6 +67,25 @@ class PersonalScope(unittest.TestCase):
         self.assertTrue(r["executed_cypher"])
         self.assertIn("간호학과",text)
 
+    def test_course_credit_change_does_not_require_a_personal_graduation_profile(self):
+        r,text,_=self.ask("심층상담을 한 번 더 받으면 학점이 늘어요? 총학점은 지금 117.5이고 다른 과목은 안 들어요.")
+        self.assertEqual(r["routes"],["university_zero_credit_repeat"])
+        self.assertIn('"해당_과목만_다시_이수한_후":117.5',text.replace(" ",""))
+        self.assertTrue(r["executed_cypher"])
+
+    def test_transcript_visibility_and_graduation_cap_reach_the_same_writer(self):
+        r,text,_=self.ask("컴공 교양 상한을 넘어 채운 학점은 성적증명서에서 사라지나요? 졸업 잔여에도 들어가나요?")
+        self.assertIn("TA-05-02",r["interview_refs"])
+        self.assertIn("총 취득학점",text)
+        self.assertIn("잔여학점",text)
+
+    def test_hours_and_weeks_are_addressable_from_a_department_course(self):
+        _,text,_=self.ask("재료금속공학과 PMA0001의 학점, 이론시수와 실기시수는?")
+        self.assertIn('"이론시수":3',text.replace(" ",""))
+        self.assertIn('"실기시수":0',text.replace(" ",""))
+        _,text,_=self.ask("불어불문학과 FRA0157의 실습 기간이 몇 주인가요?")
+        self.assertIn('"실습기간(주)":4',text.replace(" ",""))
+
     def test_other_upload_never_calculates_and_mixed_question_still_reads_public_rows(self):
         obj=self.upload("경영학과")
         self.assertFalse(obj["supported"])

@@ -12,9 +12,9 @@ from .store import ROOT, connection, read_bundle
 
 DOC = "cwnu:changwon:2026"
 CODE = re.compile(r"[A-Z]{2,6}[0-9]{3,5}")
-LAYOUT_VERSION = "2026-11-24-2"
+LAYOUT_VERSION = "2026-11-25-1"
 COURSE_LAYOUTS = ROOT / "data" / "university-course-layouts.json.gz"
-COURSE_FIELDS = ("code", "name", "english", "category", "area", "credits", "year", "term")
+COURSE_FIELDS = ("code", "name", "english", "category", "area", "credits", "year", "term", "theory_hours", "practical_hours", "practical_weeks")
 DEPARTMENTS = {"학과","존속학과","자율전공학부"}
 
 
@@ -76,6 +76,18 @@ def named_values(grid,index,depth):
     return list(zip(labels,grid[index]))
 
 
+def course_header_depth(grid, header, first_code):
+    # Background shading can split a single printed course into several physical strips.
+    # Its title and numeric credits may start above the center of its course code.
+    title=next((j for j,h in enumerate(header) if h in ("과목명","교과목명","교과목")),None)
+    credit_columns=[j for j,h in enumerate(header) if "학점" in h]
+    if title is not None:
+        for i,row in enumerate(grid[:first_code]):
+            if norm(row[title]) not in ("",header[title]) and any(re.fullmatch(r"\d+(?:\.\d+)?",row[j]) for j in credit_columns):
+                return i
+    return first_code
+
+
 def table_units(page,ti,table):
     grid=layout(table)
     if not grid:return
@@ -84,7 +96,7 @@ def table_units(page,ti,table):
     course_rows=[i for i,r in enumerate(grid) if codecol is not None and CODE.fullmatch(norm(r[codecol]).upper())]
     trackcol=next((i for i,s in enumerate(header) if s=="이수유형"),None)
     tracks=[i for i,r in enumerate(grid) if trackcol is not None and re.search("단일전공|복수전공|부전공|연계전공|융합전공",norm(r[trackcol]))]
-    depth=course_rows[0] if course_rows else tracks[0] if tracks else 1
+    depth=course_header_depth(grid,header,course_rows[0]) if course_rows else tracks[0] if tracks else 1
     before=[ln[2] for ln in page["lines"] if ln[1] <= table["y"][0]+1]
     caption=next((clean(x) for x in reversed(before) if 2<len(x)<95),"")
     tid=f"{DOC}:p{page['page']}:t{ti}"
@@ -101,10 +113,21 @@ def table_units(page,ti,table):
                 kind="교과목"
                 fields={"code":code,"name":title,"english":col("영문명","영문교과목명"),
                         "category":col("이수구분","구분"),"area":col("영역")}
-                credit=next((v for k,v in pairs if norm(k.split("/")[-1])=="학점" and re.fullmatch(r"\d+(\.\d+)?",v)),"")
-                if not credit:
-                    credit=next((v.split("-")[0] for j,v in enumerate(raw) if "학점" in header[j] and re.fullmatch(r"\d+[-/]\d+[-/]\d+",v)),"")
-                if credit:fields["credits"]=float(credit)
+                measures={"학점":"credits","이론":"theory_hours","실기":"practical_hours"}
+                for k,v in pairs:
+                    label=norm(k.split("/")[-1])
+                    measure=measures.get(label)
+                    if label=="실습" and any(s in norm(k) for s in ("시수","시간수")):
+                        measure="practical_hours"
+                    if measure and re.fullmatch(r"\d+(?:\.\d+)?",v):
+                        fields[measure]=float(v)
+                    elif measure=="practical_hours" and (weeks:=re.fullmatch(r"(\d+)\s*주",v)):
+                        fields["practical_weeks"]=int(weeks[1])
+                if "credits" not in fields:
+                    for j,v in enumerate(raw):
+                        if "학점" in header[j] and re.fullmatch(r"\d+[-/]\d+[-/]\d+",v):
+                            fields["credits"]=float(re.split("[-/]",v,maxsplit=1)[0])
+                            break
                 if codecol==3 and "학기" in header[0]:
                     fields["year"],fields["term"]=raw[0],raw[1]
                 else:
@@ -205,7 +228,7 @@ def install():
                     retired = p.get("retired_course_rows", [])
                     if retired:
                         tx.run("""MATCH (u:UniversityEvidence) WHERE u.id IN $ids
-                            REMOVE u.code,u.name,u.english,u.category,u.area,u.credits,u.year,u.term""",
+                            REMOVE u.code,u.name,u.english,u.category,u.area,u.credits,u.year,u.term,u.theory_hours,u.practical_hours,u.practical_weeks""",
                                ids=retired).consume()
                         tx.run("""MATCH (c:UniversityCourse)-[link:OFFERED_AS]->(u:UniversityEvidence)
                             WHERE u.id IN $ids DELETE link WITH DISTINCT c

@@ -11,6 +11,22 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
     return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs)
 
 
+def with_record_policy(knowledge,question,result):
+    """Keep the transcript rule with the graduation cap and any calculated amounts."""
+    q=canonical(question)
+    if ("교양" not in q or not re.search("초과|상한|한도|넘(?:은|는|긴|친|었)",q)
+            or not re.search("총취득|누적학점|성적표|성적증명|성적에|총학점에|기록|표시",q)):
+        return result
+    cap=[r for r in knowledge.rules if r["kind"]=="CreditRecognitionCap"]
+    if not cap:return result
+    policy=cited(knowledge,["general_cap_record"],cap,fields=["credits","arts_credits"])
+    if result is None:return policy
+    facts={**result.facts,"조교 규정":list(dict.fromkeys([*result.facts.get("조교 규정",[]),*policy.facts["조교 규정"]]))}
+    rows={r["id"]:r for r in [*result.rows,*cap]}
+    return Answer(facts,list(rows.values()),list(dict.fromkeys([*result.fields,*policy.fields])),
+                  route=result.route,interview_ids=tuple(dict.fromkeys([*result.interview_ids,*policy.interview_ids])))
+
+
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
@@ -22,9 +38,6 @@ def specific_policy(knowledge,question):
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         if areas:
             return cited(knowledge,["balanced"],areas,{"영역별이수방법":{r["area"]:r["text"] for r in areas}},["area","method"])
-    if "교양" in q and re.search("초과|상한",q) and re.search("총취득|성적에|총학점에|기록|표시",q):
-        cap=[r for r in rules if r["kind"]=="CreditRecognitionCap"]
-        return cited(knowledge,["general_cap_record"],cap,fields=["credits","arts_credits"])
     if re.search("편입|다른대학|타대학",q) and re.search("같은과목|같은이름|이름이같|이름만|과목명일치",q) and re.search("인정|대체",q):
         return cited(knowledge,["required_substitution"],facts={"공식개별인정자료제출":False,"과목명만으로인정확정가능":False,"확인사항":["대학의 공식 인정과목","인정 이수구분"]})
     return None

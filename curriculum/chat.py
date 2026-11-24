@@ -24,7 +24,7 @@ from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
-from .policies import applicability, specific_policy
+from .policies import applicability, specific_policy, with_record_policy
 from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
@@ -144,6 +144,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             typed=specific_policy(knowledge,question) or department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
             if not service and not typed:
                 typed=applicability(knowledge,question) or scoped_lookup(knowledge,question)
+            typed=with_record_policy(knowledge,question,typed)
             if not service and not typed:
                 plan_start=perf_counter()
                 plan=await models.plan(question) if hasattr(models,"plan") else {}
