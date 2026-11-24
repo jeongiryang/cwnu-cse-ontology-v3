@@ -116,6 +116,9 @@ def academic_payload(knowledge, rows, fields, verified, claims, question):
     course_only=bool(rows) and all(r.get("kind")=="CourseOffering" for r in rows)
     if course_only and len(rows)>1:rows=ordered(rows,question)
     payload={"원문행":graph_rows(knowledge,rows,fields,verified)}
+    if rows and all(r.get("kind") in ("TransitionProvision","TransitionClause") for r in rows):
+        from .audit_scope import CSE
+        payload["조회한 전공 경과규정의 학과"]=CSE
     if claims:payload["계산·조회결과"]=compact(claims)
     for item in payload["원문행"]:
         for k,unit in (("편성학기","학기"),("편성학년","학년")):

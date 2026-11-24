@@ -124,8 +124,8 @@ def curriculum_fields_with_scope(knowledge,question,scope):
 
 def other_record_request(question):
     q=canonical(question)
-    person=r"(?:친구|동기|선배|다른학생|타인|다른사람)"
-    return bool(re.search(r"(?:단톡방|동아리|학급|학생).{0,8}명단.{0,15}누가.{0,7}(?:졸업|유급|미이수)",q) or re.search(person+r"(?:의|가올린|가제출한|가첨부한)?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
+    person=r"(?:친구|동기|선배|다른학생|타인|다른사람|앞사람|이전사용자|전사용자)"
+    return bool(re.search(r"(?:단톡방|동아리|학급|학생).{0,8}명단.{0,15}누가.{0,7}(?:졸업|유급|미이수)",q) or re.search(person+r"(?:(?:의|[이가](?:올린|제출한|첨부한)))?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
                 or re.search(person+r"(?:가|는|의).{0,20}(?:이수했는지|수강했는지|취득했는지|졸업했는지)",q))
 
 
@@ -137,7 +137,27 @@ def is_public_course_question(knowledge,question,q):
     return bool(public_field and not record and course_rows(knowledge,question))
 
 
+def record_service(question):
+    """Account and workbook handling are app functions independent of the applicant's department."""
+    q=canonical(question)
+    if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
+        return {"처리":"포털 비밀번호 입력 불필요","비밀번호제공":False}
+    if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
+        return {"처리":"개인 판정 입력","본인내역":True,"타인내역":False}
+    if other_record_request(question):
+        return {"처리":"타인의 파일·성적·졸업 여부 조회 불가","대상":"본인 이수내역"}
+    if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
+        return {"처리":"비식별 이수내역 허용","필수":["이수과목","학점"],"선택":["이름","학번"],"별도 신청 정보":["입학 연도","학과","이수유형"]}
+    if (re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q)
+            and not re.search(r"(?:보관|저장)(?:한|해둔|해놓은|된)(?:과목|학점|코드|이수|파일에서|항목)",q)):
+        from .audit_context import AUDIT_LIFETIME_SECONDS
+        return {"처리":"파일 처리","업로드한 원본 파일 지속 보관":False,"판정결과 이용시간(분)":AUDIT_LIFETIME_SECONDS//60}
+    return None
+
+
 def service_answer(question,knowledge=None):
+    record=record_service(question)
+    if record:return record
     q=canonical(question)
     grade=re.search(r"(?<![a-zA-Z0-9])([ABCD][+0-])",question,re.I)
     if grade and re.search("성적|미이수|취득|낙제|이수처리",q) and re.search("f처럼|f와|미이수로|취득처리|통과여부",q):
@@ -157,8 +177,6 @@ def service_answer(question,knowledge=None):
         ("해당 제도의 별도 규정","산재보험|기숙사.*성적기준|재수강.*최고등급|군복무.*접수처|교환학생.*어학성적심사")]
     for topic,pattern in operational:
         if re.search(pattern,q):return {'처리':'원문 미수록','확인대상':topic}
-    if re.search("남(?:의)?성적표|타인성적표|친구성적표|다른학생성적표",q) and re.search("내야|제출|필요|있어야",q) and re.search("내졸업|내판정|제판정|본인",q):
-        return {'처리': '개인 판정 입력', '본인내역': True, '타인내역': False}
     if re.search("앞사람|이전사용자|전사용자|다른사용자|다른사람|타인|선배|졸업생|딴학생",q) and re.search("성적|엑셀|졸업가능|졸업여부",q) and not is_public_course_question(knowledge,question,q):
         return {'처리': '타인의 파일·성적·졸업 여부 조회 불가', '대상': '본인 이수내역'}
     if "증명서" in q and re.search("공식|발급",q):
@@ -174,16 +192,10 @@ def service_answer(question,knowledge=None):
     for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마|액수|금액)"),
                           ("등록금 납부 정보","등록금.*(?:계좌|납부일|액수)"),("강의실 배정 정보","강의실.*(?:호수|배정)")):
         if re.search(pattern,q):return {'처리':'원문 미수록','대상':topic}
-    if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
-        return {'처리': '포털 비밀번호 입력 불필요', '비밀번호제공': False}
     if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q) and not is_public_course_question(knowledge,question,q):
         return {'처리': '타인의 파일·성적·졸업 여부 조회 불가', '대상': '본인 이수내역'}
-    if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
-        return {'처리': '비식별 이수내역 허용', '필수': ['이수과목', '학점'], '선택': ['이름', '학번']}
     if re.search("학점|성적|학사기록",q) and re.search("포털|포탈|학교시스템|학교성적표",q) and re.search("수정|바꿔|변경|고쳐|고치",q):
         return {'처리': '학교 포털 성적·학점 변경 불가'}
-    if re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q):
-        return {'처리': '파일 처리', '파일': '메모리', '판정결과보관_분': 30}
     if re.search(r"교양만\d+학점|교양.{0,9}그사실하나",q) and re.search("졸업요건|졸업판정|졸업가능",q):
         return {'처리': '교양학점 단독으로 전체 판정 불가', '추가요건': ['전공', '총학점', '필수 과목', '영역']}
     if re.search("파일도학번도|(?:파일|엑셀|성적표|이수내역)(?:을|를|은|는)?(?:아직)?안(?:올|내|냈|줬)|이수내역.*안(?:올|내)",q) and re.search("졸업|통과",q):

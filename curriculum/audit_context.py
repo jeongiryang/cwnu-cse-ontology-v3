@@ -10,9 +10,11 @@ import re
 from .retrieval import norm
 from .transcript import decision_facts
 
+AUDIT_LIFETIME_SECONDS=1800
+
 
 class AuditResults:
-    def __init__(self, lifetime=1800, capacity=128, runtime_dir=None):
+    def __init__(self, lifetime=AUDIT_LIFETIME_SECONDS, capacity=128, runtime_dir=None):
         database = ":memory:"
         if runtime_dir:
             directory = Path(runtime_dir)

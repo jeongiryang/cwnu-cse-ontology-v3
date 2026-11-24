@@ -44,7 +44,7 @@ def repeated_credit_change(question):
 def credit_field(question):
     q=norm(question)
     if repeated_credit_change(question):return None
-    if identifiers(question) or re.search("면제|대체|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정된",q):return None
+    if identifiers(question) or re.search("면제|대체|갈음|경과조치|경과규정|소급|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정된",q):return None
     if re.search("잔여학점|졸업잔여",q):return "remaining"
     if re.search("전공필수.{0,12}학점|전필.{0,8}학점",q):return "major_required"
     if re.search("전공.{0,12}(합계|몇학점|이수학점|최소학점)",re.sub("|".join(TRACKS),"",q)) and "졸업총" not in q:return "major"

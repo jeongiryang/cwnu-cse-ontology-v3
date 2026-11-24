@@ -133,10 +133,38 @@ class PersonalScope(unittest.TestCase):
         self.assertEqual(scope["학생이 제공한 정보"],{"입학년도":2026,"학과":"컴퓨터공학과"})
         self.assertEqual(scope["추가로 필요한 정보"],["이수유형","본인 이수내역"])
 
+    def test_record_handling_does_not_require_a_department_or_read_a_private_record(self):
+        ticket=self.upload("경영학과")["audit_id"]
+        cases=(("이 앱은 졸업판정에 올린 엑셀을 파일로 저장하나요?","파일 처리"),
+               ("엑셀 이름학번 가려두 판정가능?","비식별 이수내역 허용"),
+               ("포털비번도 적어야댐? 내성적표 볼때","포털 비밀번호 입력 불필요"),
+               ("앞사람이 올린 엑셀 나도 좀 볼 수 있어?","타인의 파일·성적·졸업 여부 조회 불가"),
+               ("내졸업판정 남 성적표도 내야댐?","개인 판정 입력"))
+        for q,action in cases:
+            with self.subTest(action=action):
+                tr,text,_=self.ask(q,ticket)
+                payload=json.loads(text.split("\n근거·계산값\n")[1])
+                self.assertEqual(payload["서비스 범위"]["처리"],action)
+                self.assertNotIn("제출한 파일의 판정",payload)
+                self.assertNotIn("audit_scope",tr["routes"])
+
     def test_clarification_keeps_unknown_cohort_and_track(self):
         _,text,_=self.ask("제 전공 최소학점은 얼마인가요? 학번과 전공 유형은 아직 말씀드리지 않았습니다.")
         scope=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]
         self.assertEqual(scope["확인할 항목"],["학과·전공","적용 교육과정 연도(학번)","이수유형"])
+
+    def test_conditional_rule_uses_the_selected_historical_table(self):
+        tr,text,_=self.ask("졸업 상담 전 검산 중이에요. 2015 과정의 전공선택을 38학점 채웠을 때 경과조치 본표 기준 남은 학점만 계산해주세요.")
+        packet=json.loads(text.split("\n근거·계산값\n")[1])
+        self.assertEqual(packet["계산·조회결과"]["부족학점"],10)
+        self.assertEqual(packet["조회한 전공 경과규정의 학과"],"컴퓨터공학과")
+        self.assertTrue(tr["executed_cypher"])
+
+    def test_a_grade_rule_can_be_answered_without_a_personal_audit(self):
+        _,text,_=self.ask("대학영어가 C+면 F처럼 미이수로 빼는 건가요? 성적표 판정 기준을 묻는 거예요.")
+        result=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]
+        self.assertEqual(result["취득성적"],"C+")
+        self.assertEqual(result["미취득성적"],"F")
 
     def test_published_area_requirement_and_total_are_distinct(self):
         tr,text,_=self.ask("균형교양 12학점을 채웠지만 자연·과학·기술의 이해 과목이 없습니다. 영역 조건을 충족했나요?")

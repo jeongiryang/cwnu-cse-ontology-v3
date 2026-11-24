@@ -13,7 +13,7 @@ from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
 from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, required_record_inputs, scope_decision
 from .grounding import academic_focus
-from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
+from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
 from .department_courses import department_courses
 from .policy_calculations import joined_policies, policy_math
@@ -63,8 +63,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if blocked:
             # Old room answers may contain a former department-specific calculation.
             history=[{**turn,"a":""} for turn in history]
-        if not service and not other_record_request(question):
-            service=scope_decision(knowledge,question,audit,history)
+        if not service:
+            service=record_service(question) or scope_decision(knowledge,question,audit,history)
         uploaded_track=(audit or {}).get("track","")
         if blocked:audit=None
         if service and service.get("처리")==SCOPE:

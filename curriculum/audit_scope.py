@@ -70,6 +70,13 @@ def public_part(question):
 
 def personal_request(question, attached=False):
     q = norm(question)
+    if not attached:
+        own_record=re.search(r"(?:내|제|본인|제가올린|첨부한|올린|제출한)(?:성적표|이수내역|엑셀|파일|졸업여부|판정결과)",q)
+        asks_for_degree=re.search(r"졸업.{0,6}(?:가능|할수|되는지|되나요|확정해|판정해)|내(?:졸업|판정)해",q)
+        example=re.search(r"일반학생이|어떤학생이|예를들|가정하|시험삼아|했다면|받았다면|채웠을때",q)
+        table_or_rule=re.search(r"경과조치|본표기준|표기준|pdf기준|판정기준|중복(?:산입|인정)|한번더쓸|만으로.{0,15}(?:갈음|대신|대체)",q)
+        if not own_record and (table_or_rule or example) and (not asks_for_degree or example and not OWN.search(q)):
+            return False
     # A published distribution rule can be explained with a student's example
     # without consulting an individual record or deciding overall eligibility.
     if (not attached and re.search("균형교양|균교",q) and "영역" in q
