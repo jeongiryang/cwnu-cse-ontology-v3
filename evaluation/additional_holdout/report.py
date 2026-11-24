@@ -13,6 +13,9 @@ from evaluation.qa_ledger import SCHEMA, current
 from evaluation.university.report import distribution, primary_stage, read, read_jsonl
 
 
+CLOCKS = ("first_s", "done_s")
+
+
 def pairs(root,a,b,retest=False):
     for label,one,two,fixed,n in (("기존 3,443","rooms-legacy","audit-legacy","retest-legacy",3443),
                                   ("준비 500","rooms-independent","audit-prepared","retest-prepared",500),
@@ -23,12 +26,13 @@ def pairs(root,a,b,retest=False):
 
 
 def sealed(root,a,b,retest=False):
+    all_times = [{field: [] for field in CLOCKS} for _ in range(2)]
     for label,(one,two),n in pairs(root,a,b,retest):
         for f in ("cases.json","sheets.json"):
             if (one/f).read_bytes()!=(two/f).read_bytes():raise ValueError("Unmatched inputs "+label)
         cases=read(one/"cases.json")
         if len(cases)!=n or len(set(c["key"] for c in cases))!=n:raise ValueError("Wrong cohort size")
-        for directory,build in ((one,a),(two,b)):
+        for arm,(directory,build) in enumerate(((one,a),(two,b))):
             seal=read(directory/"capture-seal.json")
             raw=(directory/"responses.jsonl").read_bytes()
             if seal["rows"]!=n or seal["build"]!=build or seal["sha256"]!=hashlib.sha256(raw).hexdigest():
@@ -42,6 +46,23 @@ def sealed(root,a,b,retest=False):
             fields=("key","id","question","fixture","primer")
             if [[row[f] for f in fields] for row in rows] != [[c[f] for f in fields] for c in cases]:
                 raise ValueError("Different student inputs in "+directory.name)
+            for field in CLOCKS:
+                all_times[arm][field].extend(row.get(field) for row in rows)
+    return [{field: distribution(values)["p95"] for field, values in arm.items()} for arm in all_times]
+
+
+def latency_flags(row, group_metrics, overall_p95):
+    flags = []
+    for field, label in (("first_s", "첫 글자"), ("done_s", "완료")):
+        value = row.get(field)
+        if value is None:
+            continue
+        for scope, limit in (("문항군", group_metrics[field]["p95"]), ("전체", overall_p95[field])):
+            if limit is not None and value >= limit:
+                flags.append(f"{label} {scope} P95 이상")
+    if row.get("done_s") is not None and row["done_s"] >= 60:
+        flags.append("60초 이상")
+    return flags
 
 
 def counts(rows,marks):
@@ -64,16 +85,19 @@ def csv_file(path,rows,headers):
 
 
 def publish(root,a,b,retest=False):
-    sealed(root,a,b,retest)
+    overall_p95 = sealed(root,a,b,retest)
     dest=root/"audit-split-paired"/(f"retest-report-{b}" if retest else "extended-report")
     labels=("고정판 첫 시도","수정판 재시험") if retest else ("직전판","고정판")
     dest.mkdir(parents=True,exist_ok=True)
     aggregate=[([],[]),([],[])];result={};audit=[];details=[];books=[];conflicts=[]
+    transitions = {}
+    regressions = []
     with closing(sqlite3.connect(dest/"evaluation.sqlite3")) as db, db:
         db.execute("PRAGMA foreign_keys=ON");db.executescript(SCHEMA)
         for label,dirs,_ in pairs(root,a,b,retest):
             inputs=read(dirs[0]/"cases.json");by_arm=[]
             result[label]={}
+            transitions[label] = Counter()
             for idx,(arm,path) in enumerate(zip(labels,dirs)):
                 raw=read_jsonl(path/"responses.jsonl");grades=read(path/"judgments.json")
                 if set(grades)!={r["key"] for r in raw}:raise ValueError("Incomplete semantic review")
@@ -96,9 +120,13 @@ def publish(root,a,b,retest=False):
             for pos,case in enumerate(inputs):
                 key=case["key"];entry={"문항군":label,"문항":case["id"],"학생 질문":case["question"],"선행 질문":case["primer"],"첨부":case["fixture"]}
                 is_anomaly=False
-                for arm,(raw,marks,metrics,refs) in zip(labels,by_arm):
+                previous_grade, next_grade = (data[1][pos]["grade"] for data in by_arm)
+                transition = f"{previous_grade}→{next_grade}"
+                transitions[label][transition] += 1
+                entry["판정 변화"] = transition
+                for index,(arm,(raw,marks,metrics,refs)) in enumerate(zip(labels,by_arm)):
                     row=raw[pos];mark=marks[pos];timings=row.get("timings") or {}
-                    slow=[k for k in ("first_s","done_s") if row.get(k) is not None and row[k]>=metrics[k]["p95"]]
+                    slow = latency_flags(row, metrics, overall_p95[index])
                     disagreement=mark.get("reader4")!=mark.get("reader27")
                     is_anomaly |= bool(slow or mark["grade"]!="P" or disagreement)
                     record={"실제 답변":row["answer"],"판정":mark["grade"],"채점":mark,"지연 지표":slow,
@@ -117,6 +145,13 @@ def publish(root,a,b,retest=False):
                            "기준 PDF 면":", ".join(map(str,ref["reference_pages"]))}
                     if slow or mark["grade"]!="P":audit.append(brief)
                     if disagreement:conflicts.append({**brief,"4B":mark.get("reader4"),"27B":mark.get("reader27"),"답변 SHA256":mark["answer_sha256"]})
+                if previous_grade == "P" and next_grade != "P":
+                    reviewed = entry[labels[1]]["채점"]
+                    regressions.append({
+                        "문항군":label,"문항":case["id"],"학생 질문":case["question"],"선행 질문":case["primer"],"첨부":case["fixture"],
+                        "판정 변화":transition,labels[0]:entry[labels[0]]["실제 답변"],labels[1]:entry[labels[1]]["실제 답변"],
+                        "기준 답변":entry["기준 답변"],"기준 자료":entry["기준 자료"],"기준 PDF 면":", ".join(map(str,entry["근거 PDF 면"])),
+                        "채점 사유":reviewed.get("reason"),"진단 단계":reviewed.get("stage"),"진단 근거":reviewed.get("cause")})
                 if is_anomaly:details.append(entry)
         assert db.execute("PRAGMA quick_check").fetchone()[0]=="ok"
     result["전체"]={arm:counts(raw,marks) for arm,(raw,marks) in zip(labels,aggregate)}
@@ -127,6 +162,10 @@ def publish(root,a,b,retest=False):
           "진단 근거","진단 방식","첫 글자 초","완료 초","지연 지표","첫 글자 전 최장 단계","전체 최장 단계"]
     csv_file(dest/"오답과-지연.csv",audit,cols)
     csv_file(dest/"채점자-판단차이.csv",conflicts,cols+["4B","27B","답변 SHA256"])
+    csv_file(dest/"기존정답-이후오답.csv", regressions,
+             ["문항군","문항","학생 질문","선행 질문","첨부","판정 변화",*labels,"기준 답변","기준 자료","기준 PDF 면","채점 사유","진단 단계","진단 근거"])
+    transitions["전체"] = sum(transitions.values(), Counter())
+    (dest/"판정변화.json").write_text(json.dumps(transitions, ensure_ascii=False, indent=2)+"\n",encoding="utf8")
     csv_file(dest/"컴공-이수와-인증.csv",books,["문항군","버전","첨부","기존 통합란","이수 기준","이수 표시","인증 기준","인증 표시"])
     lines=["# 고정판과 수정판 재시험 비교" if retest else "# 네 문항군 첫 시도 비교","","연구실 서버에서 학생 한 명의 요청을 순서대로 보냈다. 첫 글자는 공백을 제외한 첫 답변 본문이다. 첨부 업로드와 선행 발화 시간은 따로 기록했다.","",
            "| 문항군 | 버전 | 완전정답 | 완전정답률 | 첫 글자 중앙값 / P95 (초) | 완료 중앙값 / P95 (초) |","|---|---|---:|---:|---:|---:|"]
@@ -135,7 +174,8 @@ def publish(root,a,b,retest=False):
             def clocks(k):return " / ".join("미기록" if s[k][p] is None else f"{s[k][p]:.2f}" for p in ("median","p95"))
             lines.append(f"| {label} | {arm} | {s['complete']:,}/{s['n']:,} | {s['accuracy_pct']:.2f}% | {clocks('first_s')} | {clocks('done_s')} |")
     lines.extend(["","첫 글자 전에 실패한 요청도 정확도 분모에 포함했다. 본문을 관측한 요청으로 첫 글자 시간을 집계했고, 종료 시각이 기록된 요청은 전송 실패까지 걸린 시간도 완료 지표에 포함했다. 비교 데이터에는 각 지표의 관측 건수가 있다.",
-                  "오답과 지연 표에는 각 문항군·버전에서 첫 글자 또는 완료가 95백분위 이상인 응답과 모든 부분정답·오답·실패가 들어간다. 채점자가 다르게 본 문항은 원자료 대조용 목록에 담았다."])
+                  "오답과 지연 표에는 부분정답·오답·실패와 함께, 각 버전의 전체 또는 문항군 95백분위 이상인 응답과 완료까지 60초 이상 걸린 응답을 담았다.",
+                  f"먼저 비교한 버전에서 완전정답이었다가 다음 버전에서 부분정답·오답·실패가 된 문항은 {len(regressions):,}건이다. 기존정답-이후오답 표에서 두 답변과 원자료를 대조할 수 있다. 채점자가 다르게 본 문항도 따로 기록했다."])
     (dest/"README.md").write_text("\n".join(lines)+"\n",encoding="utf8")
 
 
