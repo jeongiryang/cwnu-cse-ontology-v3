@@ -1,7 +1,7 @@
 """Separate a student's own record from public information about any department."""
 import re
 
-from .context_resolution import departments
+from .context_resolution import TRACKS, departments
 from .university_graph import norm
 
 CSE = "컴퓨터공학과"
@@ -70,6 +70,11 @@ def public_part(question):
 
 def personal_request(question, attached=False):
     q = norm(question)
+    # A published distribution rule can be explained with a student's example
+    # without consulting an individual record or deciding overall eligibility.
+    if (not attached and re.search("균형교양|균교",q) and "영역" in q
+            and not (RECORD.search(q) or re.search("졸업|개인판정|판정해",q))):
+        return False
     if PUBLIC_ONLY.search(q) and not re.search(r"다시(?:제|내)파일|(?:개인|성적표에서취득).{0,25}(?:함께|각각|나눠)", q):
         return False
     if (re.search("편람|규정|일반기준|최소학점|몇학점이?필요",q)
@@ -82,6 +87,25 @@ def personal_request(question, attached=False):
     if VERDICT.search(q) and (OWN.search(q) or EARNED.search(q) or attached or re.search(r"\d+(?:\.\d+)?학점|학생인데|학과인데|전공인데|나졸업|저졸업|판정해",q)):
         return True
     return bool(attached and re.search(r"이번(?:결과|과목)|취득학점|인정된|인정받|내역|내목록|제기록", q))
+
+
+def required_record_inputs(question, department="", previous=""):
+    known={}
+    # Only reuse the preceding student-supplied profile in a pending audit clarification.
+    for message in (previous,question):
+        year=re.search(r"(?<!\d)(20\d\d|\d\d)\s*학번",message)
+        if year:known["입학년도"]=2000+int(year[1]) if len(year[1])==2 else int(year[1])
+        text=norm(message)
+        tracks=[name for name in TRACKS if name in text]
+        if tracks:
+            uncertain=any(re.search(re.escape(name)+r"(?:인지|일지|이?아니|이?아닌|이?맞는지)",text) for name in tracks)
+            if len(tracks)==1 and not uncertain:
+                known["이수유형"]=tracks[0]
+            else:
+                known.pop("이수유형",None)
+    if department:known["학과"]=department
+    missing=[key for key in ("학과","입학년도","이수유형","본인 이수내역") if key not in known]
+    return {"학생이 제공한 정보":known,"추가로 필요한 정보":missing}
 
 
 def scope_decision(knowledge, question, audit, history):
@@ -109,8 +133,8 @@ def scope_decision(knowledge, question, audit, history):
         return {"처리": SCOPE, "신청 학과": department, "개인 판정 지원": CSE, "일반 조회": PUBLIC}
     if not audit:
         if not department:
-            return {"처리": SCOPE, "추가 확인": MAJOR, "개인 판정 지원": CSE, "일반 조회": PUBLIC}
+            return {"처리": SCOPE, "추가 확인": MAJOR, "개인 판정 지원": CSE, "일반 조회": PUBLIC,
+                    **required_record_inputs(question)}
         if short_major:
-            return {"처리":"개인 졸업판정 입력 부족","학생이 제공한 정보":{"학과":department},
-                    "추가로 필요한 정보":["적용 교육과정","이수유형","본인 이수내역"]}
+            return {"처리":"개인 졸업판정 입력 부족",**required_record_inputs(question,department,last["q"])}
     return None

@@ -11,7 +11,7 @@ from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
-from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, scope_decision
+from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, required_record_inputs, scope_decision
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -100,6 +100,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 return
             if context["action"]=="clarify":
                 service={"처리":"질문 주제 확인","확인할 항목":context["missing"],"후보":context["candidates"]}
+                if context.get("missing_fields"):service["확인할 항목"]=context["missing_fields"]
                 clarification=True
             if history:previous_question=""
         elif "conversation" not in trace and (service or other_record_request(question)):
@@ -180,15 +181,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 route="audit"
             elif service:
                 if university and service.get("처리")=="개인 졸업판정 입력 부족" and "추가로 필요한 정보" not in service:
-                    year=re.search(r"(?<!\d)(20\d\d|\d\d)\s*학번",question)
                     depts=conversation_departments(knowledge,question)
-                    tracks=[name for name in TRACKS if name in question.replace(" ","")]
-                    known={}
-                    if year:known["입학년도"]=int(year[1]) if len(year[1])==4 else 2000+int(year[1])
-                    if len(depts)==1:known["학과"]=depts[0]
-                    if len(tracks)==1:known["이수유형"]=tracks[0]
-                    missing=[label for label in ("입학년도","학과","이수유형","본인 이수내역") if label not in known]
-                    service={"처리":service["처리"],"학생이 제공한 정보":known,"추가로 필요한 정보":missing}
+                    service={"처리":service["처리"],**required_record_inputs(question,depts[0] if len(depts)==1 else "")}
                 if university and service.get("처리")=="교육과정 범위 안내" and "지원" in service:
                     service={**service,"지원":[PUBLIC,CSE+" 학생의 개인 졸업요건 판정"]}
                 packet={"서비스 범위":service}

@@ -65,6 +65,12 @@ def graph_rows(knowledge, rows, fields, verified):
                 selected["표의셀"]={cells[i][0]:cells[i][1] for i in indexes if i in cells}
             elif not cells:selected["원문"]=source[key]["text"]
             else:selected["표의셀"]={label:val for label,val in cells.values()}
+            if row.get("name")=="전공과목(학점)":
+                counts={}
+                for label,value in selected.get("표의셀",{}).items():
+                    pair=re.fullmatch(r"(\d+)\s*\(\s*(\d+(?:\.\d+)?)\s*\)",str(value).strip())
+                    if pair:counts[label]={"과목 수":int(pair[1]),"편성 학점":compact(float(pair[2]))}
+                if counts:selected["열별 과목 수와 편성 학점"]=counts
         for name in columns:
             if "#" in name:
                 prefix,name=name.rsplit("#",1)
@@ -185,7 +191,7 @@ def writer_input(question, payload, pages, interview=False):
     elif action=="개인 판정 지원 학과":
         evidence={**{k:v for k,v in payload.items() if k!="서비스 범위"},"서비스 범위":service}
         system=("교육과정 조교다. 지원 학과는 개인 성적표·이수내역 판정에만 적용된다. 학교 전체의 일반 질문은 가능하다. "
-                "추가 확인 항목이 있으면 학생의 주전공을 한 번 묻는다. 소속이 주어졌으면 되묻거나 성적표 재제출을 요구하지 않는다. "
+                "주전공을 확인해야 하면 어느 학과인지 묻고, 지원 학과 학생의 판정에 추가로 필요한 정보도 짧게 안내한다. 소속이 확인된 경우 이미 제공한 정보를 되묻지 않는다. "
                 "개인의 인정·부족 학점이나 졸업 여부는 추측하거나 계산하지 않는다. 함께 물은 편람의 학과 기준이나 과목 정보는 근거에서 확인한 값만 구분해 답한다.")
     elif action=="개인 졸업판정 입력 부족" and "추가로 필요한 정보" in service:
         system="학생의 개인 졸업판정에 추가로 필요한 정보만 간단히 안내한다. 이미 제공한 사항을 다시 묻지 않는다. 제공하지 않은 성적을 추측하지 않는다."
@@ -198,7 +204,9 @@ def writer_input(question, payload, pages, interview=False):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
     rows=evidence.get("원문행") or []
-    if "공통학기" in results or rows and any("편성학기" in r for r in rows) and not any("학년" in r for r in rows):
+    has_term="공통학기" in results or any("편성학기" in r for r in rows)
+    has_year=any("학년" in r or "편성학년" in r for r in rows)
+    if has_term and not has_year:
         system+=" 학기는 학기 단위로만 서술한다. 학년은 주어지지 않았다."
     if "부족점수" in results:
         system+=" 목표 도달 후 더 필요한 점수는 부족점수이며, 초과 점수와 구별한다."

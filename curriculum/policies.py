@@ -30,6 +30,23 @@ def with_record_policy(knowledge,question,result):
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
+    if re.search("균형교양|균교",q) and "영역" in q:
+        areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
+        absent=[]
+        for row in areas:
+            name=re.escape(canonical(row["area"]))
+            if re.search(name+r"(?:영역|교과목|과목|수업|을|를|이|가|은|는|에서|의)*(?:하나도|한개도)?(?:없|안들|못들|미이수|이수하지않|듣지않)",q):
+                absent.append(row["area"])
+        group=next((r for r in rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[])),None)
+        if group and absent and not re.search("없지(?:는)?않|없진않|없는(?:건|것은)아니|졸업판정|자유선택",q):
+            exceptions=[r for r in rules if r["kind"]=="RequirementException" and "영역별" in r["text"]]
+            facts={"일반 기준 필수 영역":group["areas"],"일반 기준 총학점":group["credits"],"질문에서 과목이 없다고 한 영역":absent}
+            taken=re.search(r"(?:균형\s*교양|균교)\s*(?:에서|은|는|을|를)?\s*(\d+(?:\.\d+)?)\s*학점\s*(?:을|만|은|는|까지)?\s*(?:채웠|들었|이수했|취득했|모았)",question)
+            if taken:
+                earned=float(taken[1])
+                facts["질문에서 제시한 이수학점"]=earned
+                facts["일반 기준 총학점 충족"]=earned>=group["credits"]
+            return cited(knowledge,["balanced"],[*areas,group,*exceptions],facts,["area","method","credits"])
     if re.search("균형교양|균교",q) and "자유선택" in q and "영역" in q:
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         return cited(knowledge,["balanced","graduation_residual"],areas,{"자유선택학점으로미이수영역대체가능":False,

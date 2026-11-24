@@ -123,6 +123,44 @@ class PersonalScope(unittest.TestCase):
         self.assertEqual(tr["routes"],["audit_scope"])
         self.assertIn("간호학과",txt)
 
+    def test_missing_record_keeps_applicant_inputs_in_the_same_room(self):
+        _,text,room=self.ask("26학번인 건 확실하지만 아직 성적표를 안 냈어요. 이번 학기에 바로 졸업 가능한지 알 수 있을까요?")
+        scope=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]
+        self.assertEqual(scope["학생이 제공한 정보"],{"입학년도":2026})
+        self.assertEqual(scope["추가로 필요한 정보"],["학과","이수유형","본인 이수내역"])
+        _,text,_=self.ask("컴공이요",room=room)
+        scope=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]
+        self.assertEqual(scope["학생이 제공한 정보"],{"입학년도":2026,"학과":"컴퓨터공학과"})
+        self.assertEqual(scope["추가로 필요한 정보"],["이수유형","본인 이수내역"])
+
+    def test_clarification_keeps_unknown_cohort_and_track(self):
+        _,text,_=self.ask("제 전공 최소학점은 얼마인가요? 학번과 전공 유형은 아직 말씀드리지 않았습니다.")
+        scope=json.loads(text.split("\n근거·계산값\n")[1])["서비스 범위"]
+        self.assertEqual(scope["확인할 항목"],["학과·전공","적용 교육과정 연도(학번)","이수유형"])
+
+    def test_published_area_requirement_and_total_are_distinct(self):
+        tr,text,_=self.ask("균형교양 12학점을 채웠지만 자연·과학·기술의 이해 과목이 없습니다. 영역 조건을 충족했나요?")
+        evidence=json.loads(text.split("\n근거·계산값\n")[1])
+        facts=evidence["계산·조회결과"]
+        self.assertEqual(facts["질문에서 과목이 없다고 한 영역"],["자연과학기술의이해"])
+        self.assertTrue(facts["일반 기준 총학점 충족"])
+        self.assertTrue(any("영역별 최소이수학점 적용 제외" in r.get("원문","") for r in evidence["원문행"]))
+        self.assertTrue(tr["executed_cypher"])
+
+    def test_writer_receives_both_units_of_a_compound_cell(self):
+        _,text,_=self.ask("연구능력 전공과목수랑 학쩜합?")
+        row=json.loads(text.split("\n근거·계산값\n")[1])["원문행"][0]
+        self.assertEqual(row["표의셀"]["연구 능력"],"2(3)")
+        self.assertEqual(row["열별 과목 수와 편성 학점"]["연구 능력"],{"과목 수":2,"편성 학점":3})
+
+    def test_year_instruction_agrees_with_retrieved_offerings(self):
+        _,text,_=self.ask("3학년 학생인데 표준현장실습3과 표준현장실습4를 각각 정규학기/계절학기 중 언제 신청할 수 있어?")
+        self.assertIn("편성학년",text)
+        self.assertNotIn("학년은 주어지지 않았다",self.observer.last[0]["content"])
+        _,text,_=self.ask("『기초아랍어』, 『이주민보호와법』 두 수업을 같은 정규학기에 듣고 싶어요. 과목표에서 두 수업이 겹치는 학기는 몇 학기예요?")
+        self.assertNotIn("편성학년",text)
+        self.assertIn("학년은 주어지지 않았다",self.observer.last[0]["content"])
+
     def test_cse_file_still_computes_coursework_and_certification(self):
         obj=self.upload("컴퓨터공학과")
         self.assertTrue(obj["supported"])

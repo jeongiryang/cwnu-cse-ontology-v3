@@ -203,8 +203,6 @@ def general_conditions(knowledge,q):
         missing=[r["area"] for r in rows if r not in mentioned]
         if len(mentioned)>=2 and missing and re.search("충족|채웠|됐나|되나",q) and not re.search("없|안들|말고|제외",q):
             return Answer(dict(미이수영역=missing),rows,["area","method"])
-        if re.search("자연",q) and re.search("없|안들|빠[졌진]",q) and re.search("12(?:학점|점)",q):
-            return Answer({},rows+[track],["area","balanced_credits"])
     if "대학영어" in q and re.search("택1|하나만|둘다|모두이수",q):
         row=next(r for r in rules if r["kind"]=="Requirement" and r.get("area")=="글로벌의사소통")
         return Answer({},[row],["method","credits"])

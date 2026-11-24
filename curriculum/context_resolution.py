@@ -77,8 +77,18 @@ def clarify(question,slot,choices=(),turns=()):
 
 def check_scope(knowledge,decision,audit):
     slot,choices=missing_scope(knowledge,decision["lookup"],audit)
-    if slot:return clarify(decision["lookup"],slot,choices,decision.get("turns",()))
-    return decision
+    if not slot:return decision
+    question=decision["lookup"]
+    result=clarify(question,slot,choices,decision.get("turns",()))
+    q=norm(question)
+    if re.search("모르|밝히지|미정|말씀드리지|말하지않|말하지못|아직몰라|기재하지",q):
+        missing=[slot]
+        if re.search("학번|교육과정연도|적용연도",q) and not re.search(r"\d{2}(?:\d{2})?(?:학번|학년도)",q):
+            missing.append("적용 교육과정 연도(학번)")
+        if re.search("전공유형|이수유형",q) and not any(t in q for t in TRACKS) and slot!="이수유형":
+            missing.append("이수유형")
+        if len(missing)>1:result["missing_fields"]=missing
+    return result
 
 
 def identifiers(text):
