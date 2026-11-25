@@ -107,6 +107,23 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertIn("기업을 방문",descriptions["탐방실습"])
         self.assertEqual({r["page"] for r in rows},{51,52})
 
+    def test_required_course_completion_and_its_credit_value_are_independent(self):
+        question="전공필수 21학점을 채웠는데 0학점짜리 심층상담을 생략해도 전필이 끝난 거야?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        roles={r["이수구분"].replace(" ",""):r for r in packet["개설 구분에 따른 편성값"]}
+        self.assertTrue(roles["전공필수"]["해당 편성에서 이 과목 자체가 필수"])
+        self.assertFalse(roles["전공필수"]["학점 합계만으로 이 과목 이수를 대체할 수 있음"])
+        self.assertFalse(roles["전공선택"]["해당 편성에서 이 과목 자체가 필수"])
+
+    def test_course_credit_does_not_require_a_department_to_explain_fixed_targets(self):
+        question="대학영어Ⅰ이 2학점인 건 아는데 이것 때문에 졸업 총학점 목표 자체가 내려가진 않죠? 단일전공 26학번이에요."
+        self.assertNotEqual(asyncio.run(resolve(self.knowledge,None,question,[]))["action"],"clarify")
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        data=packet["과목 취득학점과 교육과정 졸업 기준"]
+        self.assertTrue(any("졸업학점" in rule for rule in data["적용 근거"]))
+        self.assertIn(2,[r["편성학점"] for r in data["교과목"]])
+        self.assertNotIn("질문에 명시한 학과의 기준",data)
+
     def test_required_language_score_and_degree_thesis_are_distinct_sources(self):
         plan=self.uni.select("졸업인증 서류에 영어 FLEX 629점을 적었어요. 컴공 학생과 영어영문학과의 점수 기준이 각각 얼마인가요?")
         packet,rows=self.uni.retrieve(plan)

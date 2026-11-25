@@ -160,7 +160,15 @@ def writer_input(question, payload, pages, interview=False):
         data={"과목명":evidence["같은 이름의 편성 과목"][0]["과목"],"조회 결과":evidence["개설 구분에 따른 편성값"]}
         system=("학생이 적은 학점과 이수구분을 편성표와 비교한다. 모든 후보에서 같은 값은 바로 알려 준다. "
                 "다른 값이 있으면 어느 학과의 어떤 값인지 예를 들고 어느 개설 구분을 뜻하는지 묻는다.")
+        if evidence.get("개별 이수 의무 비교"):
+            system=("교육과정 조교다. 전공필수로 지정된 경우의 개별 이수 의무부터 말하고, 선택으로 편성된 경우를 구분한다. "
+                    "학점 합계를 채웠는지와 지정 과목을 통과했는지는 서로 다른 조건이다. 학생의 학과는 추측하지 않는다. "
+                    "단정적인 네 또는 아니오로 시작하지 말고, 조건별 결론과 확인할 학과를 세 문장 이내로 쓴다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
+    if "과목 취득학점과 교육과정 졸업 기준" in evidence:
+        system=("교육과정 조교다. 과목의 취득학점과 입학 시 교육과정의 졸업 기준을 구분해, 개별 수업 때문에 기준이 바뀌는지 먼저 답한다. "
+                "편성표에 있는 과목 학점을 설명하고 특정 학과의 졸업 기준 숫자는 조회 결과에 있을 때만 사용한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "편성표에서 비교한 시수" in evidence:
         needed={"편성표 시수":evidence["편성표에서 비교한 시수"],
                 "과목": [{k:r[k] for k in ("과목","학수번호","학점") if k in r}
@@ -169,7 +177,7 @@ def writer_input(question, payload, pages, interview=False):
         system=("대학 교육과정 조교다. 두 과목의 이론·실기시수와 학점을 구별해 질문한 값과 단위만 한두 문장으로 답한다. "
                 "0시수도 확정값이다. 합이나 제외 후의 값은 제공된 계산을 사용한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(needed,ensure_ascii=False)}]
-    if any(key in evidence for key in ("조회한 장","과정 개설 원표","과정 교육과정표의 과목별 행","학과별 졸업논문 대체 요건","대화에서 학생이 지정한 순서의 과목")):
+    if any(key in evidence for key in ("조회한 장","과정 개설 원표","과정 교육과정표의 과목별 행","교과목 개요","학과별 졸업논문 대체 요건","대화에서 학생이 지정한 순서의 과목")):
         system=("국립창원대 교육과정 조교다. 학생이 물은 각 항목의 결과와 필요한 조건만 자연스러운 한국어 한두 문장으로 답한다. "
                 "두 대상을 비교할 때도 수치와 결과부터 쓴다. 계산값이 있으면 그대로 사용한다. "
                 "이수구분은 질문에 나온 과정 기준이다. 대체요건과 원래의 이수 의무를 구분한다. "

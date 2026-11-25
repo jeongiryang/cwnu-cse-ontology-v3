@@ -42,9 +42,19 @@ def repeated_credit_change(question):
             and re.search(r"늘|증가|추가|더해|쌓|올라|달라|그대로",q))
 
 
+def course_threshold_question(question):
+    q=norm(question)
+    return (re.search(r"졸업.{0,8}(?:학점|요건)",q) and re.search(r"목표|기준|최소",q)
+            and re.search(r"내려가|낮아|줄어|변하|바뀌|달라|그대로",q)
+            and not re.search(r"면제|경과|개편|편입|이수내역|성적표|파일|부족|재수강|재이수",q))
+
+
 def credit_field(question,knowledge=None):
     q=norm(question)
     if repeated_credit_change(question):return None
+    if course_threshold_question(question):
+        names=getattr(getattr(knowledge,"university",None),"named_courses",None)
+        if names and (names(question) or identifiers(question)):return None
     if ("편입" in q and "교양" in q and re.search("의무|필요|면제",q)
             or re.search("이미센|이미계산|이미포함|이미인정",q) and re.search("동시|또|두번|한번더",q)):
         return None

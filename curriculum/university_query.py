@@ -4,7 +4,7 @@ from math import log
 import json
 import re
 
-from .context_resolution import credit_field, departments, repeated_credit_change
+from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
 from .degree_courses import recommended_rows
@@ -321,6 +321,15 @@ class UniversityKnowledge:
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
         department_scope=departments(self.knowledge,question)
+        if course_threshold_question(question) and self.cohort_rules:
+            courses=self.course_evidence(question,department_scope)
+            if courses:
+                types=[t for t in TRACKS if t in q]
+                tracks=[k for d in department_scope for k in self.by_dept[d] if self.units[k]["kind"]=="학점구조"
+                        and (not types or self.units[k]["track"] in types)]
+                years=re.findall(r"(?<!\d)(\d{2}|\d{4})(?:학번|학년도)",q)
+                if any(y not in ("26","2026") for y in years):tracks=[]
+                return {"op":"course_threshold","subjects":department_scope,"ids":[*courses,*tracks,*self.cohort_rules]}
         if restricted_offerings(self.knowledge,q):return None
         if (len(department_scope)==1 and re.search("(?:학과|학부)(?:의|가|에서)?(?:지정|권장)",q)
                 and not re.search("이전|경과|소급|전공필수|전필",q)):
@@ -472,6 +481,14 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="course_threshold":
+            courses=[{"과목":r["name"],"편성학점":r["credits"]} for r in actual if r["kind"]=="교과목" and r.get("credits") is not None]
+            rules=[r["text"] for r in actual if r["kind"]=="본문" and "졸업학점" in r["text"]]
+            facts={"교과목":courses,"적용 근거":rules,"개별 과목 이수로 바뀌는 졸업 기준 학점":0}
+            if limits:=[{"학과":r["department"],"이수유형":r["track"],"졸업총학점":track_values(r)["졸업총학점"]}
+                        for r in actual if r["kind"]=="학점구조" and "졸업총학점" in track_values(r)]:
+                facts["질문에 명시한 학과의 기준"]=limits
+            return {"과목 취득학점과 교육과정 졸업 기준":facts},actual
         if op=="ordered_courses":
             ordered=[]
             for code in plan["codes"]:
@@ -523,6 +540,13 @@ class UniversityKnowledge:
                 if groups:
                     packet["개설 구분에 따른 편성값"]=[{**dict(attrs),"개설 구분 예시":list(dict.fromkeys(depts))[:2]}
                         for attrs,depts in groups.items()]
+                    if plan.get("course_obligation"):
+                        for item in packet["개설 구분에 따른 편성값"]:
+                            category=norm(item.get("이수구분",""))
+                            if category in ("전공필수","전공선택"):
+                                item["해당 편성에서 이 과목 자체가 필수"]=category=="전공필수"
+                                if category=="전공필수":item["학점 합계만으로 이 과목 이수를 대체할 수 있음"]=False
+                        packet["개별 이수 의무 비교"]=True
             return packet,actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
                 and all(r.get("credits")==0 for r in actual)):
