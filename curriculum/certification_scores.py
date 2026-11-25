@@ -135,7 +135,8 @@ def comparison_fields(comparison):
     outcomes=sorted(comparison["점수 비교"],key=lambda row:row.get("부족 점수",0))
     for i, row in enumerate(outcomes):
         data = {"시험":comparison["시험"], "학생이 현재 재학 중인 소속":row["적용 대상"],
-                "편람에서 이 재학생에게 적용되는 인증 열":row["원표의 열"]}
+                "적용 범위":"글로벌의사소통인증 중 해당 외국어 공인시험 점수 기준",
+                "이 재학생의 시험 점수 기준 열":row["원표의 열"]}
         data["최소 점수"] = f'{row["최소 점수"]}점'
         anchors = [row["적용 대상"], data["최소 점수"]]
         if not i:
@@ -148,6 +149,6 @@ def comparison_fields(comparison):
                 data["제시 점수"] = f'{comparison["제시 점수"]}점'
                 anchors.append(data["제시 점수"])
             anchors.append(("충족", "충분", "기준을 넘", "기준에 도달", "기준에 해당") if row["기준 충족"] else data["부족 점수"])
-        sections.append(("현재 이 학과에 재학 중인 학생이 자신의 졸업인증 서류에 해당 시험 성적을 냈다. "
-                         "재학생 소속, 공인점수 기준과 충족 여부를 말하고 부족할 때 차이를 덧붙인다.", data, anchors))
+        sections.append(("해당 학과 재학생에게 적용되는 시험 점수 기준을 설명한다. 시험 최저점과 제시 점수를 대조하고 "
+                         "점수 조건의 충족 여부와 부족분을 짧게 답한다. 전체 졸업인증 판정은 하지 않는다.", data, anchors))
     return sections
