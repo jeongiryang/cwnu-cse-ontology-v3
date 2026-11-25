@@ -152,6 +152,18 @@ SYSTEM = """창원대 컴퓨터공학과 교육과정 조교로서 학생이 물
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "조회한 학과 통계표" in evidence:
+        data=evidence["조회한 학과 통계표"]
+        system=("교육과정 조교다. 학생이 물은 표의 행·열과 값을 짧은 한국어로 답한다. "
+                "과목 수와 편성 학점을 구분하고 합계·차이는 제공된 계산값을 쓴다. "
+                "주·야간 표가 둘 다 있으면 학과 과정별로 구분한다. "
+                "연계성을 비교하면 각 전공능력의 수준과 비교 결과를 안내한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
+    if "조건으로 조회한 전공필수" in evidence:
+        data=evidence["조건으로 조회한 전공필수"]
+        system=("교육과정 조교다. 학점 조건으로 조회된 과목의 이름과 학점을 간단히 답한다. "
+                "목록을 빠짐없이 전달하고, 미확인 편성학점이 있으면 따로 밝힌다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "지정한 과목표 열" in evidence:
         cell=evidence["지정한 과목표 열"]
         system="교육과정 조교다. 조회가 끝난 한 과목의 요청 열과 값을 한국어 한 문장으로 알려준다. 과목명과 단위를 지킨다."

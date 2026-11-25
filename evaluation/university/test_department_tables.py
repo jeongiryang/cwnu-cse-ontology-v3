@@ -1,0 +1,74 @@
+import json
+import os
+import unittest
+
+from curriculum.degree_courses import credit_filtered_required, required_credit_condition
+from curriculum.department_tables import count_cells, table_packet, term_columns
+from curriculum.retrieval import Knowledge
+from curriculum.store import connection
+from curriculum.university_query import UniversityKnowledge
+
+
+class PrintedCells(unittest.TestCase):
+    def test_combined_and_single_semester_are_separate(self):
+        headings = ["1학기", "2학기", "1,2학기", "계절수업", "합계"]
+        self.assertEqual(term_columns("양학기 칸은 빼고 2학기와 1학기", headings), ["2학기", "1학기"])
+        self.assertEqual(term_columns("계절수업과 1,2학기", headings), ["계절수업", "1,2학기"])
+        self.assertEqual(count_cells([("1학기", "2"), ("계절수업", "-"), ("합계", "3")]), {"1학기": 2, "합계": 3})
+        self.assertEqual(count_cells([("1학기", "3"), ("계절수업", "-"), ("합계", "3")])["계절수업"], 0)
+
+    def test_printed_legend_is_needed_to_interpret_blank(self):
+        plan = {"subjects": ["시험학과"], "table_kind": "핵심역량 연계성", "columns": ["나", "가"], "arithmetic": ""}
+        values = json.dumps([["대학 핵심역량", "창의 역량"], ["가", ""], ["나", "◉"]], ensure_ascii=False)
+        row = {"kind": "표행", "values": values, "caption": "학과별 편성표"}
+        values = table_packet(plan, [row])["조회한 학과 통계표"]["해당 열"]
+        self.assertEqual(values["가"], {"원표 기재": "공란"})
+        legend = {"kind": "본문", "text": "◉: 연계성 높음, 공란: 연계성 없음"}
+        values = table_packet(plan, [row, legend])["조회한 학과 통계표"]["해당 열"]
+        self.assertEqual(list(values), ["나", "가"])
+        self.assertEqual([v["연계성"] for v in values.values()], ["높음", "없음"])
+
+    def test_credit_threshold_uses_each_offering_and_keeps_unknowns(self):
+        self.assertEqual(required_credit_condition("전공필수 중 학점이 0인 과목"), ("같음", 0))
+        self.assertEqual(required_credit_condition("2.5학점 이하 전필 과목"), ("이하", 2.5))
+        self.assertIsNone(required_credit_condition("성적표에서 2학점 이하 전필 과목이 부족해요?"))
+        course = lambda k, value: {"code": k, "name": k, "credits": value}
+        rows = [course("A", 0), course("A", 0), course("B", 3), course("C", None), course("D", 0), course("D", 1)]
+        plan = {"credit_condition": ("같음", 0), "subjects": ["시험학과"]}
+        packet, _ = credit_filtered_required(plan, rows)
+        result = packet["조건으로 조회한 전공필수"]
+        self.assertEqual(result["해당 과목"], [{"과목": "A", "학점": 0}])
+        self.assertEqual(set(result["편성학점 미확인 과목"]), {"C", "D"})
+
+
+@unittest.skipUnless(os.getenv("V3_NEO4J_CONFIG") and os.getenv("V3_UNIVERSITY_GRAPH") == "1",
+                     "Requires the installed private handbook graph")
+class DepartmentSourceLookup(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        driver, database = connection()
+        cls.addClassCleanup(driver.close)
+        knowledge = Knowledge(driver, database)
+        cls.uni = knowledge.university = UniversityKnowledge(knowledge)
+
+    def test_semesters_and_printed_total(self):
+        plan = self.uni.select("간호학과 개설현황에서 1학기와 2학기 과목 수 차이와 전체 합계는?")
+        packet, rows = self.uni.retrieve(plan)
+        statistics = packet["조회한 학과 통계표"]
+        self.assertEqual(statistics["선택한 두 열의 차이"]["개설 과목 수"], 6)
+        self.assertEqual(statistics["해당 열"]["합계"]["개설 과목 수"], 59)
+        self.assertEqual({r["page"] for r in rows}, {218})
+
+    def test_day_and_night_without_shift_include_both(self):
+        plan = self.uni.select("행정학과(주/야) 개설현황에서 1학기와 2학기 차이랑 전체 합계는?")
+        packet, rows = self.uni.retrieve(plan)
+        options = packet["조회한 학과 통계표"]["주·야간별 개설현황"]
+        self.assertEqual({r["학과"]: r["해당 열"]["합계"]["개설 과목 수"] for r in options},
+                         {"행정학과(주간)": 36, "행정학과(야간)": 32})
+        self.assertEqual({r["page"] for r in rows}, {132, 133})
+
+    def test_zero_credit_required_courses_use_complete_department_offerings(self):
+        packet, rows = self.uni.retrieve(self.uni.select("컴공 전필에서 0학점짜리 과목들 알려줘요"))
+        result = packet["조건으로 조회한 전공필수"]
+        self.assertEqual({x["과목"] for x in result["해당 과목"]}, {"심층상담", "졸업논문"})
+        self.assertTrue(rows)

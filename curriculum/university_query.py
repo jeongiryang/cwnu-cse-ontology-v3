@@ -5,8 +5,9 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
-from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source
-from .policy_calculations import general_credit_amount
+from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
+from .department_tables import DepartmentTables, table_packet
+from .policy_calculations import general_credit_amount, marginal_general_course
 
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
@@ -38,7 +39,8 @@ RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
-u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category"""
+u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category,
+CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells"""
 
 
 def track_values(row):
@@ -72,6 +74,8 @@ class UniversityKnowledge:
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
+            section_pages={r["page"]:norm(r["text"]) for r in session.run(
+                "MATCH (p:UniversityPage) WHERE p.text CONTAINS '주문식' RETURN p.physical AS page, p.text AS text")}
         self.category_fragments=catalogue_categories(self.units)
         for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
@@ -107,6 +111,7 @@ class UniversityKnowledge:
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
         self.session_profiles,self.session_labels=index_sessions(self.units,self.by_dept)
+        self.department_tables=DepartmentTables(self.units,self.session_labels,section_pages)
         for name in self.by_name:
             if len(name)>=3:self.name_start[name[:2]].append(name)
         self.old_codes={c["course_code"] for c in knowledge.courses}
@@ -197,6 +202,16 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
+        department_scope=departments(self.knowledge,question)
+        if len(department_scope)==1:
+            stats=self.department_tables.select(question,department_scope[0],self.session_profiles)
+            if stats:return stats
+            condition=required_credit_condition(question)
+            if condition and not self.named_courses(question) and not CODE_FIND.search(question):
+                return {"op":"required","subjects":department_scope,"credit_condition":condition}
+        if (marginal_general_course(q) and department_scope in ([],["컴퓨터공학과"]) and
+                any(name in self.old_names for name in self.named_courses(question))):
+            return None
         if cohort_comparison(question) and self.cohort_rules:
             subjects=departments(self.knowledge,question)
             local=[k for d in subjects for k in self.by_dept[d] if self.units[k]["kind"]=="표행"
@@ -323,6 +338,8 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
+        if op=="department_table":return table_packet(plan,actual),actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual
         if op=="course_scope":

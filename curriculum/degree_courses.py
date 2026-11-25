@@ -1,6 +1,7 @@
 """Join a department's degree table, catalogue and campus-wide course requirements."""
 from collections import defaultdict
 import json
+import operator
 import re
 
 from .university_graph import norm
@@ -41,6 +42,35 @@ def cohort_policy(rows):
 def language_waiver_topic(text):
     q=norm(text)
     return bool(re.search("대학영어|대영|글로벌의사소통",q) and re.search("면[제재]",q))
+
+
+def required_credit_condition(question):
+    q=re.sub(r"\s+","",question)
+    if not re.search("전공필수|전필",q) or not re.search("과목|수업",q):
+        return None
+    match=(re.search(r"(\d+(?:\.\d+)?)학점(이상|이하|초과|미만|짜리|인|과목)",q)
+           or re.search(r"(?:취득|편성|교과목|이수)?학점[이가은는](\d+(?:\.\d+)?)(이상|이하|초과|미만|인|짜리)",q))
+    if not match or re.search("요건|대체|면제|이수했|성적표|부족|학번이전",q):
+        return None
+    return (match[2] if match[2] in ("이상","이하","초과","미만") else "같음",float(match[1]))
+
+
+def credit_filtered_required(plan,rows):
+    relation,limit=plan["credit_condition"]
+    compare={"같음":operator.eq,"이상":operator.ge,"이하":operator.le,"초과":operator.gt,"미만":operator.lt}[relation]
+    groups=defaultdict(list)
+    for row in rows:groups[row["code"]].append(row)
+    hits=[];unknown=[]
+    for offerings in groups.values():
+        values={r["credits"] for r in offerings if r.get("credits") is not None}
+        if len(values)!=1:
+            unknown.append(offerings[0]["name"])
+        elif compare(next(iter(values)),limit):
+            hits.append(next(r for r in offerings if r.get("credits") is not None))
+    data={"학과":plan["subjects"],"이수구분":"전공필수","과목별 학점 조건":{relation:limit},
+          "해당 과목":[{"과목":r["name"],"학점":r["credits"]} for r in hits],"해당 과목 수":len(hits)}
+    if unknown:data["편성학점 미확인 과목"]=unknown
+    return {"조건으로 조회한 전공필수":data},rows
 
 
 def checklist_question(question):

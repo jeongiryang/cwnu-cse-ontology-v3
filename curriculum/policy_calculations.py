@@ -86,6 +86,11 @@ def score_and_restriction(knowledge,q):
     return None
 
 
+def marginal_general_course(q):
+    return bool("교양" in q and re.search("처음더들|추가이수|새로들",q)
+                and re.search("졸업학점|상한|졸업소요학점",q))
+
+
 def policy_math(knowledge, question):
     q=canonical(question)
     if score_forecast(question):
@@ -107,7 +112,7 @@ def policy_math(knowledge, question):
         held=int(amounts[0])
 
         return planned(dict(부족학점={r['degree_track']:max(0,r['major_total_credits']-held) for r in ordered}),ordered,"major_total_credits","shortfall")
-    if current and len(one)==1 and one[0]["category"].endswith("교양") and len(amounts)==1 and "교양" in q and re.search("처음더들|추가이수|새로들",q) and re.search("졸업학점|상한|졸업소요학점",q):
+    if current and len(one)==1 and one[0]["category"].endswith("교양") and len(amounts)==1 and marginal_general_course(q):
         cap=next(r for r in knowledge.rules if r["kind"]=="CreditRecognitionCap")
         ceiling=cap["arts_credits"] if "예술대" in q else cap["credits"]
         held=int(amounts[0]);credit=one[0]["credits"]
