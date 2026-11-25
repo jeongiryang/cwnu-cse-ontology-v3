@@ -7,6 +7,7 @@ import re
 from .retrieval import explicit_title_spans
 from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, scoped_writer_values, stated_duration, student_year, year_placement
 from .roadmap_cells import offering_index, placement_packet, placement_request
+from .department_rules import DepartmentRules, packet as department_rule_packet, rule_kind
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
@@ -130,6 +131,7 @@ class UniversityKnowledge:
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
             self.competency_fragments=joined_competencies(session.run(MERGED_COURSE_CODES))
             self.roadmap_revision,self.roadmap_offerings=offering_index(session)
+            self.department_rules = DepartmentRules(session, self.scopes)
             section_pages={r["page"]:norm(r["text"]) for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.text CONTAINS '주문식' RETURN p.physical AS page, p.text AS text")}
         self.corrected_categories=set()
@@ -400,6 +402,8 @@ class UniversityKnowledge:
             physical=int(page[1])+(8 if re.search("인쇄|책자",q) else 0)
             if historic and all(self.units[k]["page"]==physical for k in historic["ids"]):return historic
             subjects=departments(self.knowledge,question)
+            if rule_kind(question) and (rule := self.department_rules.plan(question, subjects, physical)):
+                return rule
             if (rec:=recommended_course_plan(self,question,subjects,page=physical)) and "fields" in rec:
                 return {"op":"page","page":physical,"question":question,"recommended":rec}
             if len(subjects)==1:
@@ -413,6 +417,8 @@ class UniversityKnowledge:
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
         department_scope=departments(self.knowledge,question)
+        if rule_kind(question) and (rule := self.department_rules.plan(question, department_scope)):
+            return rule
         if course_threshold_question(question) and self.cohort_rules:
             courses=self.course_evidence(question,department_scope)
             if courses:
@@ -545,6 +551,8 @@ class UniversityKnowledge:
     def retrieve(self,plan):
         op=plan["op"]
         with self.knowledge.session() as s:
+            if op == "department_rules":
+                return department_rule_packet(s, plan, self.department_rules.revision)
             if op=="roadmap_cells":
                 return placement_packet(s,plan,self.roadmap_revision,self.units)
             if op=="page":

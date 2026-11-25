@@ -6,6 +6,7 @@ from .chat_rooms import model_history
 from .audit_scope import CSE
 from .context_resolution import TRACKS, credit_field, departments
 from .degree_courses import recommended_rows
+from .department_rules import READ_RULES, details as department_rule_details
 from .policy_calculations import policy_math
 from .query_trace import run
 from .study_sessions import study_session
@@ -149,6 +150,10 @@ def contextual_packet(knowledge,question,history,audit):
         size+=length;records.append(row);sources.append({"id":key,"page":page});pages.add(page)
     with knowledge.session() as session:
         indexed={row["r"]["id"]:row["r"] for row in run(session,FETCH,ids=wanted)} if wanted else {}
+        rule_ids = [key for key in wanted if ":rule:" in key]
+        if rule_ids:
+            for row in run(session, READ_RULES, ids=rule_ids, revision=uni.department_rules.revision):
+                include(row["id"], row["page"], department_rule_details(row))
         for page in page_ids:
             page_row=run(session,PAGE_FETCH,doc=DOC,page=page).single()
             if page_row:
