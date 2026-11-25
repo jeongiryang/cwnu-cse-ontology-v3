@@ -6,7 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, course_threshold_fields, degree_sections,
+from .catalogue_writer import (competency_fields, cohort_sections, course_identity_fields, course_threshold_fields, degree_sections,
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
@@ -171,6 +171,12 @@ def writer_input(question, payload, pages, interview=False):
         system=("교육과정 조교다. 과목의 취득학점과 입학 시 교육과정의 졸업 기준을 구분해, 개별 수업 때문에 기준이 바뀌는지 먼저 답한다. "
                 "편성표에 있는 과목 학점을 설명하고 특정 학과의 졸업 기준 숫자는 조회 결과에 있을 때만 사용한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
+    if "과목명과 기입한 학수번호 대조" in evidence:
+        data=evidence["과목명과 기입한 학수번호 대조"]
+        system=("과목명 조회와 번호 조회를 구분해 사용자가 적은 번호가 맞는지 짧게 답한다. "
+                "서로 다른 과목이면 편람의 정확한 대응을 둘 다 알려준다. 과목명이 여러 개설 구분에 있고 "
+                "코드가 하나로 정해지지 않으면 적용할 개설 학과를 물어본다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "편성표에서 비교한 시수" in evidence:
         needed={"편성표 시수":evidence["편성표에서 비교한 시수"],
                 "과목": [{k:r[k] for k in ("과목","학수번호","학점") if k in r}
@@ -495,6 +501,7 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 async def writer_tokens(models, question, evidence, pages, trace, info):
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
+              or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
               or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence))
     if sections:
         for i,(instruction,data,anchors) in enumerate(sections):

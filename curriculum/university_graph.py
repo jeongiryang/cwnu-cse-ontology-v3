@@ -14,7 +14,8 @@ DOC = "cwnu:changwon:2026"
 CODE = re.compile(r"[A-Z]{2,6}[0-9]{3,5}")
 LAYOUT_VERSION = "2026-11-25-1"
 COURSE_LAYOUTS = ROOT / "data" / "university-course-layouts.json.gz"
-COURSE_FIELDS = ("code", "name", "english", "category", "area", "credits", "year", "term", "theory_hours", "practical_hours", "practical_weeks")
+COURSE_FIELDS = ("code", "name", "english", "category", "area", "credits", "year", "term", "competency", "related_department",
+                 "theory_hours", "practical_hours", "practical_weeks")
 DEPARTMENTS = {"학과","존속학과","자율전공학부"}
 
 
@@ -81,7 +82,8 @@ def printed_course_fields(pairs):
     labels=[norm(label.split(" / ")[-1]).replace("/","") for label,_ in pairs]
     fields={}
     for key,names in (("category",("이수구분",)),("year",("개설학년","이수학년","학년")),
-                      ("term",("개설학기","이수학기","학기"))):
+                      ("term",("개설학기","이수학기","학기")),("competency",("핵심역량",)),
+                      ("related_department",("관련학과","관련학과명"))):
         values=[value for h,(_,value) in zip(labels,pairs) if h in names]
         if len(values)==1 and values[0]:fields[key]=values[0]
     for header in ("개설학년학기","이수학년학기","학년학기","개설학기"):

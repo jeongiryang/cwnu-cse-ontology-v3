@@ -5,7 +5,7 @@ import unittest
 from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
-from curriculum.catalogue_writer import (competency_fields, course_threshold_fields, generated_section,
+from curriculum.catalogue_writer import (competency_fields, course_identity_fields, course_threshold_fields, generated_section,
                                         offering_scope_fields, ordered_fields, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
@@ -104,6 +104,26 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_number_verification_reads_both_sides_of_a_mismatched_pair(self):
+        question="과목명은 영양과건강으로 확정했어요. 메모에 쓴 GEA8837이 이 수업 번호인지 확인해 주세요."
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        facts=packet["과목명과 기입한 학수번호 대조"]
+        self.assertEqual({r["학수번호"] for r in facts["과목명으로 조회"]},{"GEA7283"})
+        self.assertEqual({r["과목명"] for r in facts["번호로 조회"]},{"노동의과거와현재이해"})
+        self.assertEqual({r["code"] for r in rows},{"GEA7283","GEA8837"})
+        _,_,anchors=course_identity_fields(facts)[0]
+        self.assertEqual(set(anchors),{"영양과건강","GEA7283","GEA8837","노동의과거와현재이해"})
+        matched,_=self.uni.retrieve(self.uni.select(question.replace("GEA8837","GEA7283")))
+        self.assertTrue(course_identity_fields(matched["과목명과 기입한 학수번호 대조"])[0][1]["두 번호가 같음"])
+
+    def test_general_education_area_category_and_competency_are_distinct(self):
+        for question,expected in (
+                ("GEA8649 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",{"영역":"인문예술","핵심역량":"실용적융복합"}),
+                ("GEA8602 교양구분이랑 영역명 머에여",{"이수구분":"확대교양","영역":"소양교육"})):
+            packet,_=self.uni.retrieve(self.uni.select(question))
+            row=packet["2026창원캠퍼스편람"][0]
+            self.assertEqual({k:"".join(row[k].split()) for k in expected},expected)
+
     def test_programme_classification_uses_the_programmes_own_course_cells(self):
         question="마이크로디그리 14번 첨단 반도체 및 전자소재 이수표의 MSA0023하고 MSA0016가 필수인지 선택인지 서로 헷갈려요."
         plan=self.uni.select(question)
@@ -141,8 +161,9 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertFalse(roles["전공필수"]["학점 합계만으로 이 과목 이수를 대체할 수 있음"])
         self.assertFalse(roles["전공선택"]["해당 편성에서 이 과목 자체가 필수"])
         parts=offering_scope_fields(packet)
-        self.assertEqual([v[1]["이 편성에서 해당 과목을 반드시 이수해야 함"] for v in parts],[True,False])
-        self.assertTrue(all(v[1]["다른 전공필수 과목의 이수 여부"]=="미제출" for v in parts))
+        self.assertEqual({k.replace(" ",""):v for k,v in parts[0][1]["이수구분별 해당 과목 자체의 필수 여부"].items()},
+                         {"전공필수":True,"전공선택":False})
+        self.assertEqual(parts[0][1]["모든 편성의 공통 학점"],"0학점")
         self.assertEqual(parts[-1][1]["확인할 학생 정보"],"소속 학과")
 
     def test_course_credit_does_not_require_a_department_to_explain_fixed_targets(self):

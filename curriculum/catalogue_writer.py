@@ -33,14 +33,47 @@ def course_threshold_fields(facts):
              "기준을 낮추는지부터 답하고 과목 학점은 수치로 안내한다. 자료 구조나 건수는 언급하지 않는다.",fields,anchors)]
 
 
+def course_identity_fields(facts):
+    if not facts:return []
+    title_rows=facts["과목명으로 조회"]
+    code_rows=facts["번호로 조회"]
+    titles=list(dict.fromkeys((r["과목명"],r["학수번호"]) for r in title_rows))
+    codes=list(dict.fromkeys((r["과목명"],r["학수번호"]) for r in code_rows))
+    if len(titles)!=1 or len(codes)>1:return []
+    name,code=titles[0]
+    entered=facts["입력한 번호"]
+    data={"학생이 확인하는 과목":name,"그 과목의 편람 학수번호":code,"학생이 입력한 번호":entered,
+          "두 번호가 같음":entered==code}
+    anchors=[name,code,entered]
+    if codes and entered!=code:
+        data["입력한 번호의 실제 과목"]=codes[0][0]
+        anchors.append(codes[0][0])
+    if not codes:data["입력한 번호의 편람 조회"]="일치하는 편성 행 없음"
+    return [("입력한 번호가 그 과목의 번호인지 답한다. 다르면 바른 번호를 말하고, "
+             "입력 번호가 어떤 과목인지 조회한 결과도 함께 알려준다.",data,anchors)]
+
+
 def offering_scope_fields(evidence):
     groups=evidence.get("개설 구분에 따른 편성값",[])
     if not 1<len(groups)<=3 or not all(g.get("이수구분") and g.get("개설 구분 예시") for g in groups):return []
     obligation=evidence.get("개별 이수 의무 비교")
     if obligation and not all("해당 편성에서 이 과목 자체가 필수" in g for g in groups):return []
     name=evidence["같은 이름의 편성 과목"][0]["과목"]
+    if obligation:
+        roles={g["이수구분"]:g["해당 편성에서 이 과목 자체가 필수"] for g in groups}
+        data={"과목":name,"이수구분별 해당 과목 자체의 필수 여부":roles,"확인할 학생 정보":"소속 학과"}
+        anchors=list(roles)
+        credits={g.get("학점") for g in groups}
+        if len(credits)==1 and None not in credits:
+            data["모든 편성의 공통 학점"]=f"{credits.pop():g}학점"
+            anchors.append(data["모든 편성의 공통 학점"])
+        else:
+            data["학과별 편성"]=[{k:g[k] for k in ("이수구분","학점","개설 구분 예시") if k in g} for g in groups]
+        return [("학과에 따라 이 과목 자체를 반드시 들어야 하는 경우와 생략 가능한 경우를 조건부로 설명한다. "
+                 "학점 합계만으로 지정 과목 이수를 대신할 수 없음을 밝히고 학생의 소속 학과를 묻는다. "
+                 "다른 과목의 이수 상태는 판단하지 않는다.",data,anchors)]
     sections=[]
-    for row in sorted(groups,key=lambda g:not g.get("해당 편성에서 이 과목 자체가 필수",False)):
+    for row in groups:
         school=row["개설 구분 예시"][0]
         data={"과목":name,"이 편성의 예시 학과":school,"이 학과에서의 이수구분":row["이수구분"]}
         anchors=[school,row["이수구분"]]
@@ -49,10 +82,6 @@ def offering_scope_fields(evidence):
             data["이 학과의 편성학점"]=credits
             anchors.append(credits)
         instruction="예시 학과를 조건으로 명시한 뒤 이 과목의 이수구분과 주어진 학점을 말한다."
-        if obligation:
-            data["이 편성에서 해당 과목을 반드시 이수해야 함"]=row["해당 편성에서 이 과목 자체가 필수"]
-            data["다른 전공필수 과목의 이수 여부"]="미제출"
-            instruction+=" 이 과목 하나의 이수 의무만 판단한다. 학점 합계나 다른 필수과목을 모두 채웠다고 단정하지 않는다."
         if len(sections)==len(groups)-1:
             data["확인할 학생 정보"]="소속 학과"
             instruction+=" 문장 끝에 학생의 학과를 묻는다."

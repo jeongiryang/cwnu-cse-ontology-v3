@@ -17,7 +17,8 @@ from .handbook_sections import HandbookSections
 from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm, printed_course_fields
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
-               "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
+               "학점":"credits","학년":"year","편성학기":"term","영역":"area",
+               "핵심역량":"competency","관련학과":"related_department"}
 HOUR_FIELDS={"이론시수":"theory_hours","실기시수":"practical_hours","실습기간(주)":"practical_weeks"}
 COURSE_OBLIGATION=re.compile(
     r"(?:꼭|반드시|필히)(?:들|수강|이수|통과)|(?:이수|수강|통과)해야(?:하|해|되|돼|만)|들어야(?:하|해|되|돼|만)"
@@ -26,11 +27,11 @@ COURSE_OBLIGATION=re.compile(
 TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
               "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
-EXPLICIT_FIELDS={"code":r"학수번호|코드|과목번호","name":r"과목명|무슨과목|어떤과목|과목이름",
-                 "category":r"이수구분|전필|전선|필수인지|선택인지|필수야|필수과목",
+EXPLICIT_FIELDS={"code":r"학수번호|코드|과목번호|수강신청(?:용)?번호|수업번호","name":r"과목명|무슨과목|어떤과목|과목이름|정식명칭|한글제목",
+                 "category":r"이수구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
                  "english":r"영문|영어이름|영어명","credits":r"학점|몇점","year":r"학년",
                  "term":r"학기|언제개설","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:시간|시수)",
-                 "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수"}
+                 "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량","related_department":r"관련학과"}
 TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
         "다전공 및 모듈형 교육과정":r"모듈형|소단위전공|마이크로디그리|usg|복수전공신청|융합부전공",
         "선택 이수 과정":r"평생교육사|사회복지사|문화예술교육사|군사학|국제처교과|취업전략센터|drive부트",
@@ -186,7 +187,7 @@ class UniversityKnowledge:
     def bind_course_columns(self,row):
         if row.get("kind")=="교과목":
             indexed=self.units[row["id"]]
-            row.update({k:indexed[k] for k in ("year","term","category") if indexed.get(k)
+            row.update({k:indexed[k] for k in ("year","term","category","competency","related_department") if indexed.get(k)
                         and (k!="category" or row["id"] not in self.category_fragments)})
         return row
 
@@ -238,6 +239,22 @@ class UniversityKnowledge:
         if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        if (len(names)==len(codes)==1 and set(fields)<={"name","code"}
+                and re.search(r"학수번호|코드|수업번호|과목번호|수강신청(?:용)?번호",rest)
+                and re.search(r"맞|확인|검토|옮|일치|메모|틀|번호인지|코드인지",rest)):
+            explicit=departments(self.knowledge,question)
+            scope=explicit or list(subjects)
+            code=codes[0][0].upper()+codes[0][1]
+            named=set(self.by_name[names[0]])
+            by_title=[k for k in self.course_evidence(question,scope) if k in named]
+            by_code=[k for k in self.by_code.get(code,()) if self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")]
+            if by_title:
+                overlap=set(by_code).intersection(by_title)
+                if overlap:
+                    by_title=[k for k in by_title if k in overlap]
+                    by_code=by_title
+                return {"op":"course_identity","subjects":scope,"ids":list(dict.fromkeys([*by_title,*by_code])),
+                        "title_ids":by_title,"code_ids":by_code,"entered_code":code}
         stated_category=bool(re.search("전공필수|전공선택|기초교양|균형교양|확대교양|전필|전선",rest))
         verify_offering=bool(stated_category and re.search("옮|입력|기입|적었|적어|써주|썼|맞|구분",rest))
         if verify_offering and "category" not in fields:fields.append("category")
@@ -246,7 +263,7 @@ class UniversityKnowledge:
         if obligation and "category" not in fields:fields.append("category")
         title_only=bool(names and not codes and re.fullmatch(r"\s*(?:요|이요|이요\?|[?!.,。])*\s*",rest))
         if title_only:fields=["category","credits"]
-        if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업인증|졸업요건|졸업학점|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|관련학과|주관|성적|부전공",rest):return None
+        if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업인증|졸업요건|졸업학점|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|주관|성적|부전공",rest):return None
         if "졸업" in rest and not obligation:return None
         explicit=departments(self.knowledge,question)
         subjects=explicit or list(subjects)
@@ -387,7 +404,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and not chapter and (lookup["op"]=="course_scope" or lookup.get("title_only") or lookup.get("course_obligation")
+        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
@@ -509,6 +526,18 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="course_identity":
+            def offerings(ids):
+                found=[]
+                for k in ids:
+                    if k in result:
+                        row=result[k]
+                        item={"과목명":row["name"],"학수번호":row["code"],
+                              "개설 구분":self.session_labels.get(k,row["department"]) or "공통 교양"}
+                        if item not in found:found.append(item)
+                return found
+            return {"과목명과 기입한 학수번호 대조":{"입력한 번호":plan["entered_code"],
+                    "과목명으로 조회":offerings(plan["title_ids"]),"번호로 조회":offerings(plan["code_ids"])}},actual
         if op=="course_threshold":
             courses=[{"과목":r["name"],"편성학점":r["credits"]} for r in actual if r["kind"]=="교과목" and r.get("credits") is not None]
             rules=[r["text"] for r in actual if r["kind"]=="본문" and "졸업학점" in r["text"]]
