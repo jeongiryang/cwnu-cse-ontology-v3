@@ -14,7 +14,7 @@ from .query_trace import run
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
 from .handbook_sections import HandbookSections
-from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm
+from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm, printed_course_fields
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
                "학점":"credits","학년":"year","편성학기":"term","영역":"area"}
@@ -47,7 +47,8 @@ LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
 u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category,
-u.area AS area, CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells,
+u.area AS area, CASE WHEN u.kind='교과목' THEN u.values END AS course_cells,
+CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells,
 CASE WHEN u.kind='표행' AND u.chapter='다전공 및 모듈형 교육과정' THEN u.values END AS section_values"""
 
 
@@ -124,6 +125,14 @@ class UniversityKnowledge:
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
             section_pages={r["page"]:norm(r["text"]) for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.text CONTAINS '주문식' RETURN p.physical AS page, p.text AS text")}
+        self.corrected_categories=set()
+        for key,row in self.units.items():
+            cells=row.pop("course_cells",None)
+            if cells:
+                fields=printed_course_fields(json.loads(cells))
+                if "category" in fields and norm(fields["category"])!=norm(row.get("category") or ""):
+                    self.corrected_categories.add(key)
+                row.update(fields)
         self.category_fragments=catalogue_categories(self.units)
         for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
@@ -174,6 +183,13 @@ class UniversityKnowledge:
         self.old_codes={c["course_code"] for c in knowledge.courses}
         self.old_names={norm(c["course_name"]) for c in knowledge.courses}
 
+    def bind_course_columns(self,row):
+        if row.get("kind")=="교과목":
+            indexed=self.units[row["id"]]
+            row.update({k:indexed[k] for k in ("year","term","category") if indexed.get(k)
+                        and (k!="category" or row["id"] not in self.category_fragments)})
+        return row
+
     def scopes_in(self,q):
         matches=[];spans=[]
         for v,s in self.scope_alias:
@@ -193,6 +209,15 @@ class UniversityKnowledge:
         for i in range(len(q)-1):
             for name in self.name_start.get(q[i:i+2],()):
                 if q.startswith(name,i):matches.add(name)
+        # A department may contain a separate course title. Count that course only
+        # when the question names it outside the department (or supplies its code).
+        if matches:
+            scopes=[norm(s["title"]) for s in self.scopes_in(q) if s["kind"] in DEPARTMENTS]
+            inner={name for name in matches if any(name in dep for dep in scopes)}
+            if inner:
+                stripped=q
+                for dep in sorted(scopes,key=len,reverse=True):stripped=stripped.replace(dep," ")
+                matches.difference_update(name for name in inner if name not in stripped)
         return sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
 
     def course_evidence(self,text,departments,*,include_common=True):
@@ -467,7 +492,9 @@ class UniversityKnowledge:
                 return packet,data
             if op=="required":
                 rows=[r["id"] for r in run(s,"""MATCH (s:UniversityScope)-[:COVERS]->(:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'교과목'})
-                    WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=[self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]])]
+                    WHERE s.title IN $depts AND (replace(u.category,' ','')='전공필수' OR u.id IN $corrected)
+                    RETURN DISTINCT u.id AS id ORDER BY id""",depts=[self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]],
+                    corrected=sorted(self.corrected_categories)) if norm(self.units[r["id"]].get("category") or "")=="전공필수"]
                 parent_depts={self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]}
                 rows.extend(k for k,(cat,_) in self.category_fragments.items() if cat=="전공필수" and self.units[k]["department"] in parent_depts)
                 if shifts:=set(plan["subjects"]) & self.session_profiles.keys():
@@ -477,6 +504,7 @@ class UniversityKnowledge:
             rule_ids=plan.get("obligation_rules",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids])}
         for k,row in result.items():
+            self.bind_course_columns(row)
             if k in self.category_fragments:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
@@ -497,7 +525,8 @@ class UniversityKnowledge:
                     if row.get("code")!=code:continue
                     entry={label:row[k] for label,k in COURSE_FIELDS.items() if row.get(k) not in (None,"")}
                     entry["개설 구분"]=self.session_labels.get(row["id"],row["department"]) or "공통 교양"
-                    if entry not in options:options.append(entry)
+                    if not any(entry.keys()==v.keys() and all(norm(entry[k])==norm(v[k]) for k in entry) for v in options):
+                        options.append(entry)
                 ordered.append(options[0] if len(options)==1 else {"학수번호":code,"편성표의 서로 다른 행":options})
             facts={"대화에서 학생이 지정한 순서의 과목":ordered}
             if all("학점" in row for row in ordered):

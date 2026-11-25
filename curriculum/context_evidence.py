@@ -158,6 +158,7 @@ def contextual_packet(knowledge,question,history,audit):
     for key in wanted:
         r=indexed.get(key)
         if not r:continue
+        uni.bind_course_columns(r)
         page=r["page"]
         if r["kind"]=="학점구조":
             row={"학과":uni.session_labels.get(key,r["department"] or r.get("name","")),"이수유형":r["track"],**track_values(r)}

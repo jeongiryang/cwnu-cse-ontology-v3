@@ -76,6 +76,23 @@ def named_values(grid,index,depth):
     return list(zip(labels,grid[index]))
 
 
+def printed_course_fields(pairs):
+    """Read course status and schedule by printed headers, preserving merged column order."""
+    labels=[norm(label.split(" / ")[-1]).replace("/","") for label,_ in pairs]
+    fields={}
+    for key,names in (("category",("이수구분",)),("year",("개설학년","이수학년","학년")),
+                      ("term",("개설학기","이수학기","학기"))):
+        values=[value for h,(_,value) in zip(labels,pairs) if h in names]
+        if len(values)==1 and values[0]:fields[key]=values[0]
+    for header in ("개설학년학기","이수학년학기","학년학기","개설학기"):
+        indices=[i for i,h in enumerate(labels) if h==header]
+        if len(indices)==2 and indices[1]==indices[0]+1:
+            for key,index in zip(("year","term"),indices):
+                if pairs[index][1]:fields[key]=pairs[index][1]
+            break
+    return fields
+
+
 def course_header_depth(grid, header, first_code):
     # Background shading can split a single printed course into several physical strips.
     # Its title and numeric credits may start above the center of its course code.
@@ -128,10 +145,7 @@ def table_units(page,ti,table):
                         if "학점" in header[j] and re.fullmatch(r"\d+[-/]\d+[-/]\d+",v):
                             fields["credits"]=float(re.split("[-/]",v,maxsplit=1)[0])
                             break
-                if codecol==3 and "학기" in header[0]:
-                    fields["year"],fields["term"]=raw[0],raw[1]
-                else:
-                    fields["term"]=col("개설학기","이수학기")
+                fields.update(printed_course_fields(pairs))
         elif i in tracks:
             kind="학점구조"
             fields={"track":raw[trackcol],"name":raw[0]}

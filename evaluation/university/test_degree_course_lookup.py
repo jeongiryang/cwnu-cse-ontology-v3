@@ -116,6 +116,19 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertIn("기업을 방문",descriptions["탐방실습"])
         self.assertEqual({r["page"] for r in rows},{51,52})
 
+    def test_specialization_column_does_not_replace_status_or_shift_semesters(self):
+        query="기초과학부 수리과학전공 MAA2005의 학년, 학기와 이수구분을 확인하려고요."
+        packet,_=self.uni.retrieve(self.uni.select(query))
+        course=packet["2026창원캠퍼스편람"][0]
+        self.assertEqual((course["학년"],course["편성학기"],course["이수구분"].replace(" ","")),("2","1","전공선택"))
+
+    def test_course_inside_department_name_is_not_a_third_summand(self):
+        q="정보통신공학과에서 ICA0161와 ICA0158을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?"
+        packet,_=self.uni.retrieve(self.uni.select(q))
+        self.assertEqual(packet["서로다른과목의학점합계"],15)
+        self.assertEqual({r["학수번호"] for r in packet["2026창원캠퍼스편람"]},{"ICA0161","ICA0158"})
+        self.assertIn("통신공학",self.uni.named_courses("정보통신공학과의 통신공학 수업도 궁금해요"))
+
     def test_required_course_completion_and_its_credit_value_are_independent(self):
         question="전공필수 21학점을 채웠는데 0학점짜리 심층상담을 생략해도 전필이 끝난 거야?"
         packet,_=self.uni.retrieve(self.uni.select(question))

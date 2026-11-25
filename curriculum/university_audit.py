@@ -35,6 +35,7 @@ def audit(knowledge,raw,department,*,year,track,admission,mode,complete,english_
             catalog=[r for r in catalog if r["department"]!=parent or university.session_labels.get(r["id"])==department]
     bycode=defaultdict(list);byname=defaultdict(list)
     for r in catalog:
+        university.bind_course_columns(r)
         bycode[r["code"]].append(r);byname[course_title(r["name"])].append(r)
     provisional=defaultdict(list)
     for row in source:
