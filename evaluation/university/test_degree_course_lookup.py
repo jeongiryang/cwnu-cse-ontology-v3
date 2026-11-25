@@ -224,6 +224,11 @@ class DegreeCourseLookup(unittest.TestCase):
         previous["a"]="학수번호는 XYZ1234입니다."
         other=asyncio.run(resolve(self.knowledge,None,"그건 실습기간이 몇 주인가요?",[previous]))
         self.assertNotIn("XYZ1234",other["lookup"])
+        thesis={"n":1,"q":"졸업논문은 전필인가요?","resolved":"졸업논문은 전필인가요?",
+                "a":"졸업논문(CDA0034)은 전필입니다.","subjects":[]}
+        hours=asyncio.run(resolve(self.knowledge,None,"그거 몇 학점이죠?",[thesis]))
+        self.assertEqual(hours["action"],"lookup")
+        self.assertIn("CDA0034",hours["lookup"])
         first=asyncio.run(resolve(self.knowledge,None,"그걸 우리 학과에서 인정해 준대요? 이름을 써 주세요.",[]))
         self.assertEqual(first["action"],"clarify")
         self.assertEqual(len(first["missing_fields"]),2)

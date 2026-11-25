@@ -263,7 +263,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
         scope=last.get("subjects") or departments(knowledge,last["resolved"])
         refs=last.get("catalogue_focus") or list(dict.fromkeys(university.units[k]["code"] for k in university.course_evidence(last["resolved"],scope)))
         answer=last.get("a","")
-        if (len(refs)>1 and re.search("학수번호|과목코드|과목번호",norm(last["resolved"]))
+        if (len(refs)>1 and len(university.named_courses(last["resolved"]))==1
                 and not re.search("예시|예를|예컨대|같은이름|학과마다|확인.{0,4}필요|여러",norm(answer))):
             stated=identifiers(answer)
             if len(stated)==1 and stated<=set(refs):
@@ -275,8 +275,7 @@ async def resolve(knowledge,models,question,prior,audit=None):
             labels=[university.units[university.by_code[c][0]]["name"] for c in refs if c in university.by_code]
             if labels and len(set(labels))==1 and re.search("실습기간|몇주|시수|학년|학기|이수구분|학점",q):
                 resolved=labels[0]+" "+question
-                if catalog_lookup(resolved,scope):
-                    return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
+                return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
             return clarify(question,"교과목",list(dict.fromkeys(labels))[:6],turns=[last["n"]])
     if catalog_lookup and not pending and not audit and not re.search("아까|방금|앞서|그(?:과목|수업|중|둘)|같이|함께|말고|이전에|앞에서|다시",q):
         previous_scope=next((t for t in reversed(prior) if t.get("subjects")),None)
