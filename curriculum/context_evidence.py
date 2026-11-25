@@ -111,6 +111,11 @@ def contextual_packet(knowledge,question,history,audit):
         for row in explicit or (supported if only_course else []):
             earlier_courses.extend(uni.course_evidence(row["code"],scopes))
     course_ids=list(dict.fromkeys([*current_course_ids,*earlier_courses]))
+    # A vertically split course cell can have many evidence IDs. Give each distinct
+    # course a place in the bounded fetch before including its other printed strips.
+    first={}
+    for key in course_ids:first.setdefault(uni.units[key]["code"],key)
+    course_ids=list(dict.fromkeys([*first.values(),*course_ids]))
     source_ids=list(dict.fromkeys([*course_ids,*source_ids]))[:24]
     current_tracks=[name for name in TRACKS if name in norm(question)]
     previous_tracks=next(([name for name in TRACKS if name in norm(t["resolved"])] for t in reversed(history)
@@ -131,7 +136,8 @@ def contextual_packet(knowledge,question,history,audit):
         wanted=[k for k in wanted if not re.fullmatch(r"cwnu:changwon:2026:p\d+",k)]
     literal_ids=[k for k in source_ids if k.startswith("pdf19:")]
     page_ids=[int(m[1]) for k in wanted if (m:=re.fullmatch(r"cwnu:changwon:2026:p(\d+)",k))]
-    pages=set();sources=[];records=[];schedule={};size=0
+    pages=set();sources=[];records=[];schedule={};hours={};size=0
+    asked_hours=bool(re.search("시수|실기|이론|실습시간|수업시간",norm(question)))
     def include(key,page,row):
         nonlocal size
         row["원본PDF면"]=page
@@ -160,6 +166,12 @@ def contextual_packet(knowledge,question,history,audit):
                 schedule.setdefault((r["code"],r["name"]),set()).add((r["credits"],r.get("year"),r.get("term")))
             row={k:r.get(v) for k,v in {"학과":"department","과목":"name","학수번호":"code","영문명":"english",
                                          "이수구분":"category","학점":"credits","학년":"year","학기":"term"}.items()}
+            if key in uni.category_fragments:row["이수구분"]=uni.category_fragments[key][0]
+            if asked_hours:
+                for label,field in (("이론시수","theory_hours"),("실기시수","practical_hours"),("실습기간(주)","practical_weeks")):
+                    if r.get(field) is not None:row[label]=r[field]
+                if key in course_ids and "이론시수" in row and "실기시수" in row:
+                    hours.setdefault(r["code"],set()).add((row["이론시수"],row["실기시수"]))
         else:row={"학과":r["department"],"항목":r.get("caption",""),"근거":r["text"][:460]}
         include(key,page,row)
     keys={"과목명":"course_name","학수번호":"course_code","학점":"credits","영문명":"english_name",
@@ -171,6 +183,21 @@ def contextual_packet(knowledge,question,history,audit):
         row.update(근거=r.get("text","")[:430])
         include(key,page,row)
     packet={"최근문답":model_history(history),"대화에 연결한 근거":records,"현재 조회 학과":scopes}
+    if asked_hours and len(hours)==2 and all(len(v)==1 for v in hours.values()):
+        hour_rows={code:{"이론시수":a,"실기시수":b} for code,items in hours.items() for a,b in items}
+        observed={uni.units[k]["code"] for k in current_course_ids}
+        prior_codes={uni.units[k]["code"] for k in earlier_courses}
+        comparison={"과목별 시수":hour_rows,"합계":{label:sum(v[label] for v in hour_rows.values()) for label in ("이론시수","실기시수")}}
+        comparison["주당 전체시수 합계"]=sum(comparison["합계"].values())
+        credits={code:{item[0] for (key,_),values in schedule.items() if key==code for item in values} for code in hours}
+        if all(len(v)==1 for v in credits.values()):
+            comparison["두 과목 편성학점 합계"]=sum(next(iter(v)) for v in credits.values())
+        if len(observed)==len(prior_codes)==1 and observed!=prior_codes and observed|prior_codes==set(hours):
+            previous,current=next(iter(prior_codes)),next(iter(observed))
+            comparison.update(직전_조회_과목=previous,이번_조회_과목=current)
+            if re.search("앞(?:쪽|의)?과목.{0,5}(?:빼|제외)",norm(question)):
+                comparison.update(제외되는_시수=hour_rows[previous],남는_시수=hour_rows[current])
+        packet["편성표에서 비교한 시수"]=comparison
     if re.search("같이|함께|까지|추가|붙여|두숫자|두항목",norm(question)):
         fields=[credit_field(question,knowledge)]
         for turn in reversed(history):

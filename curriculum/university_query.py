@@ -71,6 +71,18 @@ def grams(text):
     return {g for w in words for g in ([w]+[w[i:i+2] for i in range(len(w)-1)])}
 
 
+def named_page_rows(question, rows):
+    q=norm(question)
+    matches=[]
+    for row in rows:
+        pairs=json.loads(row["values"])
+        subjects=[v for k,v in pairs if re.fullmatch("학과(?:전공)?명?|전공명?|학부명?",norm(k)) and len(norm(v))>=2 and norm(v) in q]
+        labels=[k for k,v in pairs if len(norm(k))>=2 and norm(k) in q and v and v not in subjects]
+        if subjects and labels:
+            matches.append((row,{"행":subjects,"요청한 열":{k:v for k,v in pairs if k in labels}}))
+    return matches
+
+
 def certification_packet(plan,rows):
     q=norm(plan["question"])
     data={};groups={}
@@ -282,7 +294,7 @@ class UniversityKnowledge:
         if historic:=self.historical_credits.plan(question,previous):return historic
         page=PAGE.search(question)
         if page and "발췌" not in q and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
-            return {"op":"page","page":int(page[1])+(8 if re.search("인쇄|책자",q) else 0)}
+            return {"op":"page","page":int(page[1])+(8 if re.search("인쇄|책자",q) else 0),"question":question}
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
@@ -412,7 +424,15 @@ class UniversityKnowledge:
             if op=="page":
                 p=run(s,PAGE_FETCH,doc=DOC,page=plan["page"]).single()
                 data=[{"id":p["id"],"page":p["page"],"본문":'\n'.join(filter(None,(p['text'],p['image_text']))),"인쇄쪽":p["printed"]}] if p else []
-                return {"편람원문":data,"요청PDF면":plan["page"]},data
+                packet={"편람원문":data,"요청PDF면":plan["page"]}
+                if p and plan.get("question"):
+                    table=run(s,"""MATCH (p:UniversityPage {id:$page})-[:HAS_EVIDENCE]->(r:UniversityEvidence {kind:'표행'})
+                        RETURN r.id AS id,r.page AS page,r.values AS values ORDER BY r.id""",page=p["id"])
+                    matched=named_page_rows(plan["question"],table)
+                    if matched:
+                        packet["지정한 면에서 확인한 표의 행과 열"]=[fields for _,fields in matched]
+                        return packet,[*data,*({"id":r["id"],"page":r["page"]} for r,_ in matched)]
+                return packet,data
             if op=="required":
                 rows=[r["id"] for r in run(s,"""MATCH (s:UniversityScope)-[:COVERS]->(:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'교과목'})
                     WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=[self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]])]

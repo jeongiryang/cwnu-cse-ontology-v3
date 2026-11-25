@@ -47,7 +47,12 @@ class HistoricalCredits:
         if len(ids)!=1:return None
         header=self.headers.get(ids[0].rsplit(":r",1)[0])
         if not header:return None
-        return {"op":"historical_credits","subjects":names,"year":year,"ids":[header,ids[0]]}
+        # Some old tables print the discipline as a single character (e.g. 사).
+        # Preserve the student's unambiguous discipline name without inventing a department suffix.
+        name=names[0]
+        spelled=re.search(re.escape(name)+r"학(?:과|부|전공)?",question) if len(name)==1 else None
+        return {"op":"historical_credits","subjects":names,"year":year,"ids":[header,ids[0]],
+                "stated_subject":spelled[0] if spelled else name,"question":question}
 
 
 def historical_packet(plan, rows):
@@ -59,4 +64,20 @@ def historical_packet(plan, rows):
         if value and norm(group) not in ("학과전공","학년도"):
             key=norm(group) if norm(group)==norm(sub) else norm(group)+" "+norm(sub)
             fields[key]=int(value) if value.isdecimal() else value
-    return {"입학연도별 이수학점 원표":{"학과":plan["subjects"][0],"입학연도":plan["year"],"표의 항목":fields}}
+    facts={"학과":plan.get("stated_subject",plan["subjects"][0]),"입학연도":plan["year"],"단위":"학점","표의 항목":fields}
+    q=norm(plan.get("question",""))
+    comparisons={}
+    for key,value in fields.items():
+        if not isinstance(value,int):continue
+        label=norm(key)
+        names=[label]
+        if label.endswith("학점"):names.append(label[:-2])
+        if label.endswith("소계"):names.append(label.replace("이수학점",""))
+        for name in names:
+            if len(name)<2:continue
+            match=re.search(re.escape(name)+r"(?:칸|란|항목)?(?:에|은|는|을|를|이|가|으로|로)?(\d{1,3})(?!\d)",q)
+            if match:
+                comparisons[key]={"학생 기입":int(match[1]),"편람 기준":value,"수정 필요":int(match[1])!=value}
+                break
+    if comparisons:facts["학생이 적은 값과 원표 대조"]=comparisons
+    return {"입학연도별 이수학점 원표":facts}

@@ -344,6 +344,16 @@ class HandbookSections:
             if exam:packet["조회한 공인시험의 적용 기준"]=exam
             if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
                 packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
+                q=norm(plan["question"])
+                if (re.search("topik|한국어능력",q) and re.search("선택인증|필수인증|인증요건",q)
+                        and not re.search("학번|학년도|비교|편입|이전|이후",q)):
+                    text=" ".join(" ".join(v.split()) for v in conditions)
+                    applies=re.search(r"외국인\s*유학생은\s*필수인증\s*\([^)]+\)\s*만\s*적용",text)
+                    exam=re.search(r"한국어능력시험\s*\(TOPIK\)\s*(\d+)\s*급\s*이상",text,re.I)
+                    local=re.search(r"학과\s*자체\s*기준[^.]{0,125}?경우\s*해당\s*학과\s*기준을\s*따름",text)
+                    if applies and exam and local:
+                        packet["유학생 인증 판정 조항"]={"적용 인증":applies[0],"공통 시험 기준":exam[0],
+                            "최소 등급":int(exam[1]),"학과별 적용 조건":local[0]}
         return packet
 
 

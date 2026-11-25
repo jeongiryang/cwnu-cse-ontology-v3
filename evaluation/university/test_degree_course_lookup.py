@@ -3,6 +3,7 @@ import os
 import unittest
 
 from curriculum.context_resolution import resolve
+from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
 from curriculum.catalogue_writer import generated_section
 from curriculum.conversation import asks_capabilities
@@ -88,6 +89,46 @@ class DegreeCourseLookup(unittest.TestCase):
         question="사학과에서 졸업논문 대체시험 이름을 적어 달래요. 옆 행 철학과에도 같은 시험이 지정돼 있나요?"
         packet,rows=self.uni.retrieve(self.uni.select(question))
         self.assertEqual(packet["학과별 졸업논문 대체 요건"],{"사학과":"해당사항 없음","철학과":"해당사항 없음"})
+
+    def test_foreign_language_certification_keeps_department_exception(self):
+        question="외국인 유학생으로 한국어능력시험 4급을 땄는데, 내국인처럼 선택인증도 두 영역 챙겨야 하나요?"
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        facts=packet["유학생 인증 판정 조항"]
+        self.assertIn("만 적용",facts["적용 인증"])
+        self.assertEqual(facts["최소 등급"],4)
+        self.assertIn("해당 학과 기준을 따름",facts["학과별 적용 조건"])
+        self.assertIn(570,[r["page"] for r in rows])
+
+    def test_historic_table_compares_students_figures_with_official_cells(self):
+        q="2023학번 건설시스템공학전공 학생인데 졸업잔여 칸에 22, 졸업학점에 130을 썼는데 어디를 고쳐야 하나요?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        facts=packet["입학연도별 이수학점 원표"]
+        fields=facts["학생이 적은 값과 원표 대조"]
+        self.assertEqual(fields["졸업잔여학점"],{"학생 기입":22,"편람 기준":19,"수정 필요":True})
+        self.assertEqual(fields["졸업학점"],{"학생 기입":130,"편람 기준":130,"수정 필요":False})
+        self.assertEqual(facts["단위"],"학점")
+        self.assertIn(601,[r["page"] for r in rows])
+
+    def test_explicit_page_binds_requested_columns_to_named_department(self):
+        q="편람 원본 547쪽에서 국어국문학과 교직과정의 입학정원과 선발인원, 표시과목을 알려 주세요."
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        result=packet["지정한 면에서 확인한 표의 행과 열"]
+        self.assertEqual(len(result),1)
+        self.assertEqual({k:v.replace(" ","") for k,v in result[0]["요청한 열"].items()},
+                         {"표시과목":"국어","입학정원":"31","선발인원":"3"})
+        self.assertIn(":t1:r1",[r["id"].split(":p547")[1] for r in rows])
+
+    def test_course_switch_computes_both_hour_columns_including_zero(self):
+        department="사학과"
+        previous=department+" MHA0090 수업을 먼저 찾아 줘요."
+        now="비교 대상은 MHA0096예요. 앞 수업이랑 이 수업을 하나씩 신청하는 안의 이론 시수와 실기 시수 합을 따로 적어 줄래요?"
+        ids=self.uni.course_evidence("MHA0090",[department])
+        history=[{"n":1,"q":previous,"resolved":previous,"a":"","subjects":[department],"evidence":ids,"pages":[104]}]
+        packet,_,_=contextual_packet(self.knowledge,now,history,None)
+        result=packet["편성표에서 비교한 시수"]
+        self.assertEqual((result["직전_조회_과목"],result["이번_조회_과목"]),("MHA0090","MHA0096"))
+        self.assertEqual(result["합계"],{"이론시수":6,"실기시수":0})
+        self.assertEqual((result["주당 전체시수 합계"],result["두 과목 편성학점 합계"]),(6,6))
 
     def test_ordered_followup_keeps_both_course_codes_and_collapses_matching_printed_rows(self):
         subject="스마트오션모빌리티공학과"
