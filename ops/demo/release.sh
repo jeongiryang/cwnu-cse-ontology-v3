@@ -3,6 +3,19 @@ set -euo pipefail
 base="$HOME/projects/cwnu-cse-ontology-v3/demo"
 repo="$base/repository.git"
 tool_dir=$(cd "$(dirname "$0")" && pwd)
+slots="$base/private/university-2026/public-rollout/tools/ops/demo"
+if [[ -L "$HOME/.local/state/cwnu-demo/public.sock" && -f "$slots/activate-slot.sh" ]]; then
+    if [[ $# -eq 0 ]]; then
+        # The qualification event promotes new builds. A routine check keeps the active release.
+        sha=--current
+    elif [[ $# -eq 2 && $1 == --commit && $2 =~ ^[0-9a-f]{40}$ ]]; then
+        sha=$2
+    else
+        echo 'Usage: release.sh [--commit <Git commit>]' >&2
+        exit 2
+    fi
+    exec /bin/bash "$slots/activate-slot.sh" public "$sha"
+fi
 export GIT_SSH_COMMAND="ssh -i $base/private/deploy_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$base/private/github_hosts"
 exec 9>"$base/deploy.lock"
 if [[ $# -eq 0 ]]; then

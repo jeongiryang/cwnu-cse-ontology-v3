@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Register an event for this qualification. The ingress opens in publish-qualified.sh.
+# Register qualified rolling deployments on the existing public endpoint.
 set -euo pipefail
 umask 077
 tools=$(cd "$(dirname "$0")/../.." && pwd -P)
@@ -8,6 +8,11 @@ state="$demo/private/university-2026/public-rollout"
 units="$HOME/.config/systemd/user"
 install -d -m 700 "$state" "$units" "$units/cwnu-demo-web.service.d" "$units/cwnu-demo-health.service.d" \
     "$units/cwnu-demo-live-writer.service.d"
+install -d -m 700 "$demo/control"
+for entry in release.sh install-units.sh; do
+    install -m 700 "$tools/ops/demo/$entry" "$demo/control/$entry.next"
+    mv -f "$demo/control/$entry.next" "$demo/control/$entry"
+done
 if [[ -e "$state/tools" && ! -L "$state/tools" ]]; then exit 1; fi
 ln -sfn "$tools" "$state/tools.next"
 mv -Tf "$state/tools.next" "$state/tools"

@@ -1,5 +1,6 @@
 """Verify and archive a frozen model replay on the same GPUs as the corrected release."""
 import argparse
+from contextlib import closing
 import csv
 from datetime import datetime, timezone
 import gzip
@@ -103,7 +104,7 @@ def seal(root, assets, build):
     lanes = {}
     with TemporaryDirectory(dir=target) as temp:
         db_file = Path(temp) / "observations.sqlite3"
-        with sqlite3.connect(db_file) as db:
+        with closing(sqlite3.connect(db_file)) as db, db:
             db.executescript(SCHEMA)
             for _, (_, run), size in pairs(root, build, build, retest=True, include_internal=True):
                 current(db, run, "isolated-timing/" + run.name)

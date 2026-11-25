@@ -6,15 +6,26 @@ sha=$2
 action=${3:-activate}
 [[ "$action" == activate || "$action" == --roll || "$action" == --stage-only || "$action" == --activate-staged ]]
 [[ "$role" == public || "$role" == development ]]
-[[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+[[ "$sha" =~ ^[0-9a-f]{40}$ || ( "$sha" == --current && "$action" == activate ) ]]
 base="$HOME/projects/cwnu-cse-ontology-v3/demo"
 state="$base/private/university-2026/public-rollout"
 routes="$HOME/.local/state/cwnu-demo"
 repo="$base/repository.git"
-stage="$base/releases/$sha"
 python="$base/runtime/web-venv/bin/python"
 exec 7>"$state/slots/$role.lock"
 flock 7
+if [[ "$sha" == --current ]]; then
+    active_socket=$(readlink "$routes/$role.sock")
+    case "$active_socket" in
+        "$XDG_RUNTIME_DIR/cwnu-$role-blue.sock") color=blue ;;
+        "$XDG_RUNTIME_DIR/cwnu-$role-green.sock") color=green ;;
+        *) echo 'Unrecognized active slot' >&2; exit 1 ;;
+    esac
+    release=$(readlink -f "$state/slots/$role-$color.release")
+    sha=${release##*/}
+    [[ "$sha" =~ ^[0-9a-f]{40}$ && "$release" == "$base/releases/$sha" ]]
+fi
+stage="$base/releases/$sha"
 if [[ ! -d "$stage" ]]; then
     export GIT_SSH_COMMAND="ssh -i $base/private/deploy_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$base/private/github_hosts"
     git -C "$repo" fetch -q --no-tags origin "$sha"
