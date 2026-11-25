@@ -28,3 +28,4 @@ if ! "$python" -m curriculum.university_verify; then
     "$python" -m curriculum.university_graph
     "$python" -m curriculum.university_verify
 fi
+"$python" -m curriculum.roadmap_cells

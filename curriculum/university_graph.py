@@ -300,6 +300,8 @@ def install():
                 counts[label]=count
             linked=session.run("MATCH (:SourcePage)-[:EXCERPT_OF]->(:UniversityPage) RETURN count(*) AS n").single(strict=True)["n"]
             if linked!=19:raise ValueError(("excerpt_links",linked))
+            from .roadmap_cells import install as install_roadmaps
+            install_roadmaps(session)
             session.run("MATCH (d:UniversityDoc {id:$id,sha256:$sha}) SET d.ready=true,d.version=$v RETURN d.id",id=DOC,sha=ORIGINAL_SHA256,v=LAYOUT_VERSION).single(strict=True)
             print(json.dumps(dict(counts,excerpt_links=linked,sha256=ORIGINAL_SHA256),ensure_ascii=False),flush=True)
     finally:driver.close()

@@ -5,7 +5,8 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
-from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns
+from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, student_year, year_placement
+from .roadmap_cells import offering_index, placement_packet, placement_request
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
@@ -128,6 +129,7 @@ class UniversityKnowledge:
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
             self.competency_fragments=joined_competencies(session.run(MERGED_COURSE_CODES))
+            self.roadmap_revision,self.roadmap_offerings=offering_index(session)
             section_pages={r["page"]:norm(r["text"]) for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.text CONTAINS '주문식' RETURN p.physical AS page, p.text AS text")}
         self.corrected_categories=set()
@@ -253,7 +255,17 @@ class UniversityKnowledge:
         rest=norm(question)
         if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
+        rest=rest.replace("학쩜","학점")
+        if len(names)<=1 and placement_request(rest):
+            scope=departments(self.knowledge,question) or list(subjects)
+            ids=self.course_evidence(question,scope)
+            if self.roadmap_offerings.intersection(ids) and len({course_title(self.units[k]["name"]) for k in ids})==1:
+                return {"op":"roadmap_cells","ids":ids,"subjects":scope}
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        current_year=student_year(rest)
+        if current_year:
+            if "year" not in fields:fields.append("year")
+            if re.search("학기|계절|방학|언제",rest) and "term" not in fields:fields.append("term")
         if (len(names)==len(codes)==1 and set(fields)<={"name","code"}
                 and re.search(r"학수번호|코드|수업번호|과목번호|수강신청(?:용)?번호",rest)
                 and re.search(r"맞|확인|검토|옮|일치|메모|틀|번호인지|코드인지",rest)):
@@ -306,7 +318,7 @@ class UniversityKnowledge:
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
             if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
-                    "course_obligation":obligation}
+                    "course_obligation":obligation,"student_year":current_year}
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
               "bound_catalogue_field":len(fields)==1 and not obligation,"title_only":title_only,"verify_offering":verify_offering}
         if obligation:
@@ -517,6 +529,8 @@ class UniversityKnowledge:
     def retrieve(self,plan):
         op=plan["op"]
         with self.knowledge.session() as s:
+            if op=="roadmap_cells":
+                return placement_packet(s,plan,self.roadmap_revision,self.units)
             if op=="page":
                 p=run(s,PAGE_FETCH,doc=DOC,page=plan["page"]).single()
                 data=[{"id":p["id"],"page":p["page"],"본문":'\n'.join(filter(None,(p['text'],p['image_text']))),"인쇄쪽":p["printed"]}] if p else []
@@ -643,6 +657,8 @@ class UniversityKnowledge:
                     set(plan["fields"])-{"name","code"} and offerings):
                 packet["동명과목의 요청 열 대조"]=scope_columns(offerings,COURSE_FIELDS|HOUR_FIELDS,
                                                          plan["fields"],self.session_labels)
+                if plan.get("student_year"):
+                    packet["동명과목의 요청 열 대조"]["질문한 학년의 편성 여부"]=year_placement(offerings,plan["student_year"])
             if plan.get("verify_offering") or plan.get("course_obligation"):
                 groups={}
                 for item in choices:

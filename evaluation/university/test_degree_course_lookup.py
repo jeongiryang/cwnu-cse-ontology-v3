@@ -434,9 +434,29 @@ class DegreeCourseLookup(unittest.TestCase):
         fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["질문한 항목"]["학년"]
         self.assertEqual(fields["서로 다른 기재값 수"],3)
         self.assertEqual({v["편성값"] for v in fields["기재값과 개설 구분 예시"]},{"전 학년","1","4"})
-        plan=self.uni.select("졸업논문 배치는 몇 학년 몇 학기예요?")
+        plan=self.uni.select("졸업논문 편성표에는 몇 학년 몇 학기예요?")
         terms=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["질문한 항목"]["편성학기"]
         self.assertEqual(terms["서로 다른 기재값 수"],3)
+
+    def test_roadmap_placements_keep_department_and_ability_together(self):
+        plan=self.uni.select("로드맵에서 『모바일프로그래밍』의 학년·학기와 전공능력 세 칸을 함께 확인해줘.")
+        packet,sources=self.uni.retrieve(plan)
+        rows=packet["교육과정 로드맵의 과목 위치"]["원본 로드맵에서 확인한 배치"]
+        self.assertEqual({(r["학과"],r["학년"],r["학기"],r["로드맵의 전공능력 열"]) for r in rows},
+                         {("컴퓨터공학과",2,2,"문제해결 능력"),("인공지능공학과",2,2,"시스템 설계 및 개발 능력")})
+        self.assertTrue({260,370}.issubset({r["page"] for r in sources}))
+        plan=self.uni.catalog_lookup("이산수학은 로드맵에서 몇 학년 몇 학기에요?",["기초과학부 수리과학전공"])
+        rows=self.uni.retrieve(plan)[0]["교육과정 로드맵의 과목 위치"]["원본 로드맵에서 확인한 배치"]
+        self.assertEqual([(r["학년"],r["학기"],r["로드맵의 전공능력 열"]) for r in rows],[(2,1,"전공기초이해능력")])
+
+    def test_course_field_typo_and_student_year_use_the_complete_matching_schedule(self):
+        plan=self.uni.select("『표준현장실습1』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.")
+        fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["질문한 항목"]
+        self.assertEqual(fields["학점"]["모든 해당 편성행의 값"],3)
+        plan=self.uni.select("나 1학년인데 계절 현장실습1 신청 돼?")
+        fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
+        self.assertEqual(fields["질문한 학년의 편성 여부"]["해당 연도 교육과정의 배치"],"모든 편성행의 대상 학년에 미포함")
+        self.assertIn("편성학기",fields["질문한 항목"])
 
 
 if __name__=="__main__":

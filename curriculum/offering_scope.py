@@ -52,6 +52,30 @@ def field_value(key, value):
     return " ".join(value.split()) if isinstance(value,str) else value
 
 
+def student_year(question):
+    if not re.search("신청|대상|수강|들을수|가능",question):
+        return None
+    years={int(v) for v in re.findall(r"(?<!\d)([1-6])학년",question)}
+    if re.search("새내기|신입생",question):years.add(1)
+    return years.pop() if len(years)==1 else None
+
+
+def year_placement(rows,year):
+    included=set()
+    for row in rows:
+        value=field_value("year",row.get("year"))
+        if value=="전 학년":
+            included.add(True)
+        elif value is not None and re.fullmatch(r"[1-6](?:, [1-6])*",str(value)):
+            included.add(str(year) in str(value).split(", "))
+        else:
+            included.add(None)
+    if included=={True}:conclusion="모든 편성행의 대상 학년에 포함"
+    elif included=={False}:conclusion="모든 편성행의 대상 학년에 미포함"
+    else:conclusion="개설 구분별로 다르거나 미기재"
+    return {"학생이 말한 학년":year,"해당 연도 교육과정의 배치":conclusion}
+
+
 def scope_columns(rows, columns, fields, session_labels):
     values={}
     needs_scope=False

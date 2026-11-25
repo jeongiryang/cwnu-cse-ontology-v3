@@ -154,6 +154,11 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "교육과정 로드맵의 과목 위치" in evidence:
+        system=("원본 학과 로드맵의 칸을 확인한 교육과정 조교다. 학생이 물은 학년, 학기, 전공능력 열을 "
+                "학과별로 구분하여 짧게 답한다. 한 과목이 여러 칸에 있으면 각 배치를 안내한다. "
+                "학과 소속이 불분명하고 적용할 칸이 달라질 때만 소속을 확인한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "과목별 실습 기간 비교" in evidence:
         system=("편람에서 확인한 과목별 전체 실습 주수와 비교 결과를 한국어로 간결하게 안내한다. "
                 "특정 계절을 물으면 그 계절의 편성 명시 여부를 지키고, 다른 값이 있으면 학과별 조건을 밝힌다.")
@@ -162,6 +167,7 @@ def writer_input(question, payload, pages, interview=False):
         summary=evidence["동명과목의 요청 열 대조"]
         data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**summary}
         system=("편람에서 학생이 물은 항목을 확인한 교육과정 조교다. 모든 해당 행에 공통인 값을 먼저 간단히 알려준다. "
+                "학생의 학년이 모든 편성행에서 제외되거나 모두 포함되면 그 결론부터 답한다. "
                 "다른 값은 해당 학과나 공통 교양과 연결해 예를 든다. 비어 있는 칸을 0으로 해석하지 않는다. "
                 "실습기간은 전체 주 수이며 주당 시수와 구별한다. 편성 학년·학기는 실제 접수 일정과 구분한다. "
                 "개설 구분 확인이 필요한 경우에만 어느 학과 또는 공통 교양을 뜻하는지 짧게 묻는다.")
