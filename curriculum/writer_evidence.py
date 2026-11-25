@@ -157,6 +157,10 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if clause:=evidence.get("외국어 전공과 인증 열 선택에 관한 단서"):
+        system=("학생이 학과를 밝히지 않아도 원문의 두 경우를 조건별로 간단히 안내한다. "
+                "전공 외의 외국어 점수를 제출하는 경우와 전공 외국어로 자학과 기준을 적용하는 경우를 설명한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(clause,ensure_ascii=False)}]
     if repeat:=evidence.get("같은 과목을 다시 이수한 경우"):
         system=("학생이 다시 이수한 동일과목의 취득학점에 답한다. 원문에서 종전 성적을 어떻게 처리하는지와 "
                 "학점을 몇 번 인정하는지 설명하고, 계산된 최종 학점이 있으면 숫자와 단위로 안내한다. "

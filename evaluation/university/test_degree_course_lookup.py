@@ -203,8 +203,14 @@ class DegreeCourseLookup(unittest.TestCase):
         packet,_=self.uni.retrieve(self.uni.select(q))
         self.assertNotIn("외국어 인증 원표의 학과별 점수 판정",packet)
         q="공인영어에서 자학과 열과 타학과 열을 어떻게 골라요?"
-        _,rows=self.uni.retrieve(self.uni.select(q))
+        packet,rows=self.uni.retrieve(self.uni.select(q))
         self.assertTrue(any("전공외의 외국어" in r["text"] for r in rows))
+        self.assertTrue(packet["외국어 전공과 인증 열 선택에 관한 단서"])
+        q="컴공 졸업인증 TOEIC Speaking의 최저 점수가 어떻게 돼요?"
+        packet,_=self.uni.retrieve(self.uni.select(q))
+        fact,=packet["외국어 인증 원표의 학과별 점수 판정"]["점수 비교"]
+        self.assertEqual((fact["적용 대상"],fact["최소 점수"]),("컴퓨터공학과",80))
+        self.assertNotIn("기준 충족",fact)
 
     def test_major_application_context_keeps_same_course_retake_policy(self):
         q="복수전공 신청 뒤 같은 과목을 다시 이수하면 2학점과 이번 2학점이 총 취득학점에 두 번 들어가나요?"

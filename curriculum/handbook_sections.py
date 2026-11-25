@@ -332,7 +332,7 @@ class HandbookSections:
                         "ids":list(dict.fromkeys(self.theses[n][0][0] for n in named))}
         scopes = [s for s in self.scopes if s["chapter"] == chapter and s["kind"] in ("주제", "자율전공학부") and s["title"]!=chapter
                   and norm(s["title"]) in q]
-        if chapter == DEGREE and re.search("인증|마일리지|한국어능력|글로벌의사소통|delf|jlpt|jpt",q):
+        if chapter == DEGREE and (score_column_question(question) or re.search("인증|마일리지|한국어능력|글로벌의사소통|delf|jlpt|jpt",q)):
             subsection="졸업 논문" if "논문" in q else "졸업인증제"
             scopes=[s for s in self.scopes if s["chapter"]==chapter and s["title"]==subsection]
         if chapter == OPEN and "사림아너스" in q:
@@ -458,6 +458,10 @@ class HandbookSections:
             comparison = score_comparison(plan["question"], rows, departments)
             if comparison:
                 packet["외국어 인증 원표의 학과별 점수 판정"] = comparison
+            elif "자학과" in norm(plan["question"]) and "타학과" in norm(plan["question"]):
+                clauses = [r["text"] for r in rows if r["id"] in self.language_score_sources and r["kind"] == "본문"]
+                if clauses:
+                    packet["외국어 전공과 인증 열 선택에 관한 단서"] = clauses
             if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
                 packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
                 q=norm(plan["question"])
