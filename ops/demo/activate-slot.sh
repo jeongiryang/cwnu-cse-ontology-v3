@@ -3,6 +3,8 @@ set -euo pipefail
 umask 077
 role=$1
 sha=$2
+action=${3:-activate}
+[[ "$action" == activate || "$action" == --roll || "$action" == --stage-only || "$action" == --activate-staged ]]
 [[ "$role" == public || "$role" == development ]]
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
 base="$HOME/projects/cwnu-cse-ontology-v3/demo"
@@ -39,14 +41,21 @@ elif [[ "$active" == "$XDG_RUNTIME_DIR/cwnu-$role-green.sock" ]]; then old=$role
 elif [[ -z "$active" ]]; then slot=$role-blue
 else echo 'Unexpected gateway target' >&2; exit 1; fi
 if [[ "$role" == public ]]; then gateway=cwnu-demo-web; port=19929; else gateway=cwnu-demo-development; port=19939; fi
-if [[ -n "$old" && "$(readlink -f "$state/slots/$old.release")" == "$stage" && "${3:-}" != --roll ]]; then
+if [[ -n "$old" && "$(readlink -f "$state/slots/$old.release")" == "$stage" && "$action" == activate ]]; then
     systemctl --user enable --now "cwnu-demo-slot@$old.service" "$gateway.socket" "$gateway.service"
     "$python" -c 'import httpx,sys; assert httpx.get(sys.argv[1],timeout=10,trust_env=False).raise_for_status().json()["build"]==sys.argv[2]' "http://127.0.0.1:$port/api/health" "$sha"
     exit 0
 fi
-ln -sfn "$stage" "$state/slots/$slot.next"
-mv -Tf "$state/slots/$slot.next" "$state/slots/$slot.release"
-systemctl --user restart "cwnu-demo-slot@$slot.service"
+control=$(readlink -f "$state/tools")
+record="$state/slots/$slot.checked"
+if [[ "$action" == --activate-staged ]]; then
+    [[ "$(cat "$record")" == "$sha $control" && "$(readlink -f "$state/slots/$slot.release")" == "$stage" ]]
+    systemctl --user is-active --quiet "cwnu-demo-slot@$slot.service"
+else
+    ln -sfn "$stage" "$state/slots/$slot.next"
+    mv -Tf "$state/slots/$slot.next" "$state/slots/$slot.release"
+    systemctl --user restart "cwnu-demo-slot@$slot.service"
+fi
 socket="$XDG_RUNTIME_DIR/cwnu-$slot.sock"
 "$python" - "$socket" "$sha" <<'PY'
 import httpx,sys,time
@@ -63,16 +72,27 @@ with httpx.Client(transport=httpx.HTTPTransport(uds=sys.argv[1]),base_url="http:
         time.sleep(.5)
     else:raise RuntimeError("Standby slot did not serve the selected build")
 PY
+printf '%s %s\n' "$sha" "$control" > "$record"
+if [[ "$action" == --stage-only ]]; then echo "Staged $role $slot $sha"; exit 0; fi
 systemctl --user enable "cwnu-demo-slot@$slot.service"
 switch_to() { ln -sfn "$1" "$routes/$role.next"; mv -Tf "$routes/$role.next" "$routes/$role.sock"; }
 switch_to "$socket"
+printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%S.%NZ')" "$role" "${old:-none}" "$slot" "$sha" >> "$state/slots/promotions.tsv"
 if ! systemctl --user enable --now "$gateway.socket" "$gateway.service" || ! "$python" -c 'import httpx,sys; h=httpx.get(sys.argv[1],timeout=12,trust_env=False).raise_for_status().json(); assert h["build"]==sys.argv[2]' "http://127.0.0.1:$port/api/health" "$sha"; then
-    if [[ -n "$old" ]]; then switch_to "$active"; fi
+    if [[ -n "$old" ]]; then
+        switch_to "$active"
+        printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%S.%NZ')" "$role" "$slot" "$old" rollback >> "$state/slots/promotions.tsv"
+    fi
     systemctl --user disable --now "cwnu-demo-slot@$slot.service"
     exit 1
 fi
 if [[ "$role" == public ]]; then
     ln -sfn "$stage" "$base/current.next"; mv -Tf "$base/current.next" "$base/current"
 fi
+drop="$HOME/.config/systemd/user/$gateway.service.d"
+install -d -m 700 "$drop"
+printf '[Unit]\nWants=cwnu-demo-slot@%s.service\nAfter=cwnu-demo-slot@%s.service\n' "$slot" "$slot" > "$drop/active-slot.next"
+mv -f "$drop/active-slot.next" "$drop/active-slot.conf"
+systemctl --user daemon-reload
 if [[ -n "$old" ]]; then systemctl --user disable --now "cwnu-demo-slot@$old.service"; fi
 echo "$role $slot $sha"

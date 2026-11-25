@@ -17,6 +17,17 @@ def utc():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+def without_tokens(value):
+    if isinstance(value, list):
+        return [without_tokens(item) for item in value]
+    if isinstance(value, dict):
+        hidden = {"conversation_id", "audit_id", "lease", "token"}
+        if any(part in hidden for part in value.get("loc", []) if isinstance(part, str)):
+            hidden.add("input")
+        return {key: without_tokens(item) for key, item in value.items() if key not in hidden}
+    return value
+
+
 class Ledger:
     def __init__(self, directory, environment, build):
         self.directory = Path(directory)
@@ -64,6 +75,16 @@ class Journal:
 
     async def __call__(self, scope, receive, send):
         path = scope.get("path")
+        identity = [(b"x-cwnu-environment", self.ledger.environment.encode("ascii")),
+                    (b"x-cwnu-build", self.ledger.build.encode("ascii"))]
+        if os.environ.get("CWNU_SLOT"):
+            identity.append((b"x-cwnu-slot", os.environ["CWNU_SLOT"].encode("ascii")))
+        if scope["type"] == "http" and path == "/api/health":
+            async def health(event):
+                if event["type"] == "http.response.start":
+                    event = {**event, "headers": [*event.get("headers", []), *identity]}
+                await send(event)
+            return await self.application(scope, receive, health)
         if scope["type"] != "http" or scope["method"] != "POST" or path not in ("/api/chat", "/api/audit"):
             return await self.application(scope, receive, send)
         started = time.monotonic()
@@ -111,11 +132,14 @@ class Journal:
                 row["room_key"] = self.ledger.key(data.get("id"))
             elif kind in (b"done", b"error"):
                 row["outcome"] = kind.decode("ascii")
-                row["trace_json"] = json.dumps({k: data[k] for k in ("trace", "timings", "type", "code", "detail") if k in data},
+                row["trace_json"] = json.dumps(without_tokens({k: data[k] for k in ("trace", "timings", "type", "code", "detail") if k in data}),
                                                ensure_ascii=False)
 
         async def respond(event):
             nonlocal streaming, status, complete, last_save
+            if event["type"] == "http.response.start":
+                event = {**event, "headers": [*event.get("headers", []), *identity,
+                         (b"x-cwnu-request-id", row["id"].encode("ascii"))]}
             await send(event)
             if event["type"] == "http.response.start":
                 status = event["status"]
@@ -145,7 +169,12 @@ class Journal:
                             row["audit_key"] = self.ledger.key(data["audit_id"])
                         fields = ("status", "coursework_status", "graduation_certification", "supported", "department",
                                   "rules", "pages", "code", "detail", "audit_trace")
-                        row["result_json"] = json.dumps({k: data[k] for k in fields if k in data}, ensure_ascii=False)
+                        row["result_json"] = json.dumps(without_tokens({k: data[k] for k in fields if k in data}), ensure_ascii=False)
+                        detail = data.get("detail")
+                        if path == "/api/chat" and status and status >= 400:
+                            message = detail.get("message") if isinstance(detail, dict) else detail
+                            if isinstance(message, str):
+                                answers.append(message)
                 except (ValueError, UnicodeError):
                     pass
             if row["outcome"] == "received":

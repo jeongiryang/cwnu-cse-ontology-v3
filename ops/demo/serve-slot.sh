@@ -12,7 +12,7 @@ cd "$release"
 export V3_BUILD_ID=$(git rev-parse HEAD)
 [[ "$release" == "$base/releases/$V3_BUILD_ID" ]]
 deps=$(sha256sum requirements.txt | cut -d' ' -f1)
-export CWNU_ENVIRONMENT="$role" CWNU_TRAFFIC_DIR="$state/traffic/$role"
+export CWNU_ENVIRONMENT="$role" CWNU_SLOT="$slot" CWNU_TRAFFIC_DIR="$state/traffic/$role"
 export V3_AUDIT_RUNTIME_DIR="$XDG_RUNTIME_DIR/cwnu-session-$role" V3_UNIVERSITY_GRAPH=1
 export PYTHONPATH="$release"
 unset V3_LOOKUP_WRITER_URL V3_RC12_4B_WRITER_URL
