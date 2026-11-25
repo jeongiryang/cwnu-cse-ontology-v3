@@ -29,6 +29,20 @@ def cohort_comparison(question):
     return len(years)>1 and bool(re.search("적용|그대로|따라|따르|따르나",q)) and not re.search("성적표|이수내역|부족|엑셀|취득",q)
 
 
+def cohort_policy(rows):
+    rules=[r["text"] for r in rows if r["kind"]=="본문"]
+    columns={}
+    for text in rules:
+        match=re.search(r"졸업학점\s*및\s*영역별\s*이수학점은\s*([^.,]*?)을\s*적용하며\s*이수교과목은\s*([^.,]*?)을\s*적용한다",text)
+        if match:columns={"졸업학점 및 영역별 이수학점":match[1].strip(),"실제 이수할 교과목":match[2].strip()}
+    return {"학번별 적용 원칙":columns or rules,"학과 경과조치":[r["text"] for r in rows if r["kind"]=="표행"]}
+
+
+def language_waiver_topic(text):
+    q=norm(text)
+    return bool(re.search("대학영어|대영|글로벌의사소통",q) and re.search("면[제재]",q))
+
+
 def checklist_question(question):
     q=norm(question)
     years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
@@ -160,7 +174,8 @@ def checklist_packet(plan,rows,track_values):
         packet["학점배분표상 전공선택 합계"]=sum(breakdown.values())
     if recommended:packet["학과 권장 교과목"]=list(dict.fromkeys(recommended))
     if any("이수면제" in norm(note) and "학점인정이아니" in norm(note) for note in notes):
-        packet["대학영어 면제시 학점 자동부여"]=False
+        packet["대학영어 이수면제 규정"]={"면제로 취득하는 학점":0,
+                                    "따로 이수할 교양학점":foundation.get("글로벌의사소통",{}).get("이수학점")}
     ordinary=next((int(m[1]) for note in notes if (m:=re.search(r"교양과목이수학점은(\d+)학점이상",norm(note)))),None)
     if ordinary!=values.get("교양합계") or not values.get("균형교양"):
         packet["교양 적용 예외 원문"]=notes

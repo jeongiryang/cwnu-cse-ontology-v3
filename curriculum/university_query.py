@@ -5,7 +5,7 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
-from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, college_fields, general_rule_source
+from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source
 from .policy_calculations import general_credit_amount
 
 from .query_trace import run
@@ -321,9 +321,7 @@ class UniversityKnowledge:
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
-        if op=="cohort":
-            return {"학번별 적용 원칙":[r["text"] for r in actual if r["kind"]=="본문"],
-                    "학과 경과조치":[r["text"] for r in actual if r["kind"]=="표행"]},actual
+        if op=="cohort":return cohort_policy(actual),actual
         if op=="course_scope":
             choices=[{"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
                       "과목":r["name"],"학수번호":r["code"]} for r in actual]
@@ -351,7 +349,9 @@ class UniversityKnowledge:
         if plan.get("bound_catalogue_field") and len(selected)==1:
             label=next((label for label,key in (COURSE_FIELDS|HOUR_FIELDS).items() if key==fields[0]),None)
             if label in selected[0]:
-                packet["지정한 과목표 열"]={"과목":selected[0]["과목명"],"열":label,"값":selected[0][label]}
+                value=selected[0][label]
+                if fields==["credits"] and isinstance(value,(int,float)):value=f"{value:g}학점"
+                packet["지정한 과목표 열"]={"과목":selected[0]["과목명"],"열":label,"값":value}
         if op=="policy":
             packet["조회규정"]=plan["section"]
             conditions=[]

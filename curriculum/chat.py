@@ -16,6 +16,7 @@ from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
 from .department_courses import department_courses
+from .degree_courses import language_waiver_topic
 from .policy_calculations import joined_policies, policy_math
 from .conversation import interpret
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
@@ -122,6 +123,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
                              document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],
                              followup_anchor=question)
+                if plan["op"]=="degree_courses" and "대학영어 이수면제 규정" in packet:
+                    related=any(language_waiver_topic(v) for v in [question,*(h["q"] for h in history)])
+                    if not related:packet.pop("대학영어 이수면제 규정")
                 if plan["op"]=="course_scope":trace["conversation"]["missing"]="동명 교과목의 개설 구분"
                 if plan["op"]=="courses":
                     trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))

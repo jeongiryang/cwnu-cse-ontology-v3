@@ -67,6 +67,7 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(any("자연공학계열" in name for name in areas["AI융합기초"]["편성표 과목명"]))
         self.assertTrue(areas["열린사고와표현"]["대상자만 선택 가능"])
         self.assertIn("대학영어Ⅱ",areas["글로벌의사소통"]["편성표 과목명"])
+        self.assertEqual(packet["대학영어 이수면제 규정"],{"면제로 취득하는 학점":0,"따로 이수할 교양학점":2})
         self.assertEqual(packet["교양잔여 선택학점"],13)
         self.assertFalse(packet["확대교양 별도 필수학점"])
         self.assertTrue(any("각 1과목" in v for v in packet["균형교양"]["방법"]))
@@ -90,6 +91,7 @@ class DegreeCourseLookup(unittest.TestCase):
         degree=self.uni.select("24학번 국어국문학과에 26학번 필수 수업이 그대로 적용되나요?")
         packet,rows=self.uni.retrieve(degree)
         self.assertIn("학번별 적용 원칙",packet)
+        self.assertEqual(packet["학번별 적용 원칙"],{"졸업학점 및 영역별 이수학점":"입학 시 교육과정","실제 이수할 교과목":"개편된 교육과정"})
         self.assertTrue({13,81}<={r["page"] for r in rows})
 
     def test_waiver_leaves_each_threshold_intact(self):
