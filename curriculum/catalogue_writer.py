@@ -519,6 +519,25 @@ def confirmed_ledger_sections(question,facts):
         return changed+ledger_extra_fields(extra)
     if re.search("졸업인증|졸업가능|최종졸업|부족|충족|면제|가정",q):
         return []
+    area_field="파일에서 확인되는 균형교양 영역"
+    if area_field in requested and set(requested)<={area_field,"질문한 과목별 값"}:
+        summary=requested[area_field]
+        count=f'{summary["서로 다른 영역 수"]}개'
+        absent=summary["파일에서 확인되지 않은 영역"]
+        data={"제출한 파일에서 확인한 영역 수":count,"확인된 영역":summary["확인된 영역"],"파일에서 보이지 않는 영역":absent}
+        sections=[("이수내역에서 확인한 영역의 개수와 빠진 영역을 구분해 설명한다.",data,[count,*absent])]
+        if re.search("겹치|중복|같은영역|다른영역",q):
+            by_area={}
+            for name,area in summary.get("질문에 나온 이수 과목의 영역",{}).items():
+                by_area.setdefault(area,[]).append(name)
+            for area,names in by_area.items():
+                if len(names)>1:
+                    sections.append(("원표에서 같은 영역에 속하는 이 과목들을 알려주고 이수영역 수에서 한 번 세는 이유를 답한다.",
+                                     {"같은 균형교양 영역":area,"그 영역의 인정 과목":names},[area,*names]))
+                elif len(by_area)>1 and all(len(group)==1 for group in by_area.values()):
+                    sections.append(("질문한 과목들이 서로 다른 영역일 때 이 과목과 그 영역을 짝지어 설명한다.",
+                                     {"인정 과목":names[0],"균형교양 영역":area},[names[0],area]))
+        return sections+ledger_extra_fields(extra)
     if simple and all(x in q for x in ("잔여","전공","교양","총")):
         amounts=facts.get("현재인정학점",{})
         total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
@@ -562,13 +581,10 @@ def confirmed_ledger_sections(question,facts):
         if not match["과목명"]:return []
         amount=f'{match["편성학점"]:g}학점'
         data={"조회한 편성학점":amount,"파일에서 이 학점으로 인정된 과목":match["과목명"]}
-        anchors=[amount,*match["과목명"]]
+        sections.append(("제출한 이수내역에서 이 학점으로 편성된 과목명을 모두 적고 편성학점을 함께 안내한다.",
+                         data,[amount,*match["과목명"]]))
+        return sections+ledger_extra_fields(extra)
     else:return []
-    if extra:
-        data["추가로 물은 과목의 편성표 값"]=extra
-        anchors.extend([*extra,*(v for values in extra.values() for v in values.values())])
-    sections.append(("학생이 이어서 요청한 항목을 주어진 과목명과 짝지어 간결하게 답한다.",data,anchors))
-    return sections
 
 
 async def ledger_subtotal_sections(models, facts, question, info):

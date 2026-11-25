@@ -71,6 +71,22 @@ class AuditDecisions(unittest.TestCase):
         sections=confirmed_ledger_sections("전공 소계와 교양 소계는요?",{"질문에서 지정한 항목":values})
         self.assertEqual(sections[0][1],{"전공":"9학점","교양":"3학점"})
         self.assertIn(course["course_name"],sections[1][2])
+        values["질문한 과목별 값"]={"별도 과목":{"편성표 학수번호":"ABC0012"}}
+        sections=confirmed_ledger_sections("전공 소계와 교양 소계는요?",{"질문에서 지정한 항목":values})
+        self.assertEqual(sections[-1][2],["별도 과목","ABC0012"])
+        self.assertNotIn("별도 과목",sections[1][2])
+
+    def test_balanced_area_overlap_uses_each_recognized_course(self):
+        courses=[{"name":name,"code":str(i),"category":"균형교양","area":area,"page":4}
+                 for i,(name,area) in enumerate([("분석실습","디지털"),("정보활용","디지털"),("미술","인문")])]
+        ledger={"recognized":courses,"rules":[{"key":"balanced_areas","missing_items":["사회","자연"]}]}
+        q="제 파일의 분석실습과 정보활용은 영역이 겹치나요? 균형교양 영역 수와 빠진 영역은요?"
+        values,_,_=submission_measures(self.knowledge,q,ledger)
+        summary=values["파일에서 확인되는 균형교양 영역"]
+        self.assertEqual(summary["질문에 나온 이수 과목의 영역"],{"분석실습":"디지털","정보활용":"디지털"})
+        sections=confirmed_ledger_sections(q,{"질문에서 지정한 항목":values})
+        self.assertEqual(sections[0][2],["2개","사회","자연"])
+        self.assertEqual(sections[1][2],["디지털","분석실습","정보활용"])
 
     def test_confirmed_subtotal_stays_bound_to_pending_rows_and_secondary_course_lookup(self):
         question="제 표에 번호가 뒤바뀐 두 줄이 있어요. 확실한 다른 과목들 합만 계산하고 무엇을 대조할지 알려주세요."

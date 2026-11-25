@@ -63,6 +63,12 @@ def submission_measures(knowledge,question,ledger):
         missing=include_rule("balanced_areas")["missing_items"]
         eligible=[r for r in rows if r["category"]=="균형교양" and r.get("area")]
         areas=list(dict.fromkeys(r["area"] for r in eligible))
-        data["파일에서 확인되는 균형교양 영역"]={"확인된 영역":areas,"서로 다른 영역 수":len(areas),"파일에서 확인되지 않은 영역":missing}
+        summary={"확인된 영역":areas,"서로 다른 영역 수":len(areas),"파일에서 확인되지 않은 영역":missing}
+        named=[r for r in eligible if r.get("name") and canonical(r["name"]) in q]
+        if named:
+            summary["질문에 나온 이수 과목의 영역"]={r["name"]:r["area"] for r in named}
+            matched={(r["code"],r["name"]) for r in named if r.get("code")}
+            source.extend(c for c in knowledge.courses if (c["course_code"],c["course_name"]) in matched)
+        data["파일에서 확인되는 균형교양 영역"]=summary
         pages.update(r["page"] for r in eligible if r.get("page"))
     return data,source,sorted(pages)
