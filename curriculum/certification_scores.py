@@ -38,7 +38,7 @@ def requested_scale(question):
             return test, "구 TEPS"
         return None
     if test == "G-TELP":
-        level = re.search(r"(?:level|레벨)(\d+)|(\d+)급", q)
+        level = re.search(r"(?:level|레벨)\s*(\d+)|(\d+)\s*급", question, re.I)
         if not level:
             return None
         return test, f"G-TELP Level {level[1] or level[2]}"
