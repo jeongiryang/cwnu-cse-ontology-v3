@@ -99,6 +99,14 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual(actual,{"MSA0023":"필수","MSA0016":"필수"})
         self.assertEqual({r["page"] for r in rows},{515})
 
+    def test_course_content_comparison_reads_printed_descriptions_and_catalogue(self):
+        question="사림아너스디딤돌이랑 탐방실습 모두 합숙이라는데, 신입생 진로설계와 산업체 방문은 어느 과목 쪽인가요?"
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        descriptions={r["과목"]:r["내용"] for r in packet["교과목 개요"]}
+        self.assertIn("진로 설계",descriptions["사림아너스디딤돌"])
+        self.assertIn("기업을 방문",descriptions["탐방실습"])
+        self.assertEqual({r["page"] for r in rows},{51,52})
+
     def test_required_language_score_and_degree_thesis_are_distinct_sources(self):
         plan=self.uni.select("졸업인증 서류에 영어 FLEX 629점을 적었어요. 컴공 학생과 영어영문학과의 점수 기준이 각각 얼마인가요?")
         packet,rows=self.uni.retrieve(plan)

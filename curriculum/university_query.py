@@ -491,7 +491,7 @@ class UniversityKnowledge:
                     facts["제외하는 과목"]=omitted["과목명"]
                     facts["제외 후 편성학점 합계"]=total-omitted["학점"]
             return facts,actual
-        if op in ("program_guide","program_offerings","chapter_rule","thesis_rules"):
+        if op in ("program_guide","program_offerings","program_descriptions","chapter_rule","thesis_rules"):
             return self.handbook.packet(plan,actual),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual

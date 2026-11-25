@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from math import log1p
 import json
 import re
+import unicodedata
 
 from .university_graph import CODE, norm
 
@@ -39,6 +40,29 @@ collect([c.c0,c.text]) AS cells"""
 THESIS_ROWS = """MATCH (p:UniversityPage {chapter:$chapter})-[:HAS_EVIDENCE]->(r)-[:STARTS_CELL]->(c:UniversityCell)
 WHERE r.kind='표행' AND replace(r.text,' ','') CONTAINS '졸업논문대체요건='
 RETURN r.id AS id,r.values AS headers,collect([c.c0,c.text]) AS cells"""
+
+OVERVIEW_ROWS = """MATCH (t)-[:HAS_ROW]->(h:UniversityEvidence)-[:STARTS_CELL]->(heading:UniversityCell)
+WHERE replace(heading.text,' ','')='교과목개요'
+MATCH (t)-[:HAS_ROW]->(r:UniversityEvidence)-[:STARTS_CELL]->(c:UniversityCell)
+WHERE r.row=h.row+1
+RETURN DISTINCT r.id AS id,r.department AS department,c.text AS body"""
+
+
+def overview_entries(body):
+    for block in re.split(r"(?m)^\s*▪\s*",body)[1:]:
+        fields=re.split(r"\s*[:：]\s*|\n",block.strip(),maxsplit=1)
+        if len(fields)!=2:
+            continue
+        heading,description=fields
+        # Bracketed labels and footnotes start a different part of the printed cell.
+        description=re.split(r"(?m)^\s*(?:\[|[*]|-\s+)",description,maxsplit=1)[0].strip()
+        if not heading or not description:
+            continue
+        heading=unicodedata.normalize("NFKC",heading.strip())
+        parts=re.fullmatch(r"(.+?)([IVX]+|\d+)((?:\s*,\s*(?:[IVX]+|\d+))+)",heading)
+        names=[parts[1]+p for p in re.findall(r"[IVX]+|\d+",parts[2]+parts[3])] if parts else [heading]
+        for name in names:
+            yield name," ".join(description.split())
 
 
 def tokens(text):
@@ -79,6 +103,7 @@ class HandbookSections:
         self.catalog = defaultdict(dict)
         self.aliases = {}
         self.overlap_rules = []
+        self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
@@ -105,6 +130,9 @@ class HandbookSections:
             if chapter==DEGREE and row["kind"]=="본문" and re.search("외국인유학생은필수인증|한국어능력시험topik|학과자체기준에외국인",norm(row["text"])):
                 self.foreign_requirements.append(key)
         with knowledge.session() as session:
+            for row in session.run(OVERVIEW_ROWS):
+                for name,body in overview_entries(row["body"]):
+                    self.overviews[(row["department"] or "",name)].append((row["id"],body))
             for r in session.run(THESIS_ROWS,chapter=DEGREE):
                 physical=dict(r["cells"])
                 cols={norm(h):physical.get(i,v) for i,(h,v) in enumerate(json.loads(r["headers"]))}
@@ -190,6 +218,8 @@ class HandbookSections:
         return key
 
     def program_plan(self, question, q):
+        if overview := self.overview_plan(question):
+            return overview
         program = self.named_program(q)
         if not program and TOPIC[TEACHING].search(q):
             program = (TEACHING, "")
@@ -233,6 +263,24 @@ class HandbookSections:
             if earned and re.search("더필요|부족|남",q):plan["stated_credits"]=int(earned[1])
             return plan
         return None
+
+    def overview_plan(self, question):
+        q=norm(unicodedata.normalize("NFKC",question))
+        if not re.search(r"개요|내용|취지|무슨수업|어떤수업|어떤활동|뭘배우|무엇을배우|뭐배워|무슨활동|합숙|견학|어느과목|수업목적|교과목소개",q):
+            return None
+        named={d for d in self.entities if d in q}
+        matches=[(d,name,entries) for (d,name),entries in self.overviews.items()
+                 if norm(name) in q and (not named or any(x in norm(d) for x in named))]
+        matches=[item for item in matches if not any(item[1]!=other[1] and norm(item[1]) in norm(other[1]) for other in matches)]
+        if not matches or len({d for d,_,_ in matches})!=1:
+            return None
+        department=matches[0][0]
+        names={norm(name) for _,name,_ in matches}
+        offerings=[(key,facts) for group in self.catalog.get((OPEN,department),{}).values() for key,facts in group
+                   if norm(unicodedata.normalize("NFKC",facts["과목"])) in names]
+        overview=[(key,name,body) for _,name,entries in matches for key,body in entries]
+        return {"op":"program_descriptions","subjects":[department],"descriptions":overview,
+                "offerings":offerings,"ids":list(dict.fromkeys([k for k,_,_ in overview]+[k for k,_ in offerings]))}
 
     def rule_chapter(self, question):
         q = norm(question)
@@ -312,6 +360,13 @@ class HandbookSections:
                 "lookup_basis":"independent_source_terms"}
 
     def packet(self, plan, rows):
+        if plan["op"]=="program_descriptions":
+            present={r["id"]:r["page"] for r in rows}
+            packet={"학부":plan["subjects"][0],"교과목 개요":[{"과목":name,"내용":body,"PDF면":present[key]}
+                      for key,name,body in plan["descriptions"] if key in present]}
+            if offerings:=[facts for key,facts in plan["offerings"] if key in present]:
+                packet["같은 과목의 편성표"]=offerings
+            return packet
         if plan["op"]=="thesis_rules":
             ids={r["id"] for r in rows}
             return {"학과별 졸업논문 대체 요건":{n:self.theses[n][0][1] for n in plan["subjects"] if self.theses[n][0][0] in ids},
