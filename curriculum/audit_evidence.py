@@ -62,6 +62,14 @@ def compound_ledger_fields(knowledge,question,ledger):
     q=canonical(question)
     rules={r["key"]:r for r in ledger["rules"]}
     extra={};matched={}
+    paired=re.search(r"(교양|전공)\s*(?:[·ㆍ/,]|및|과|와|이?랑|하고)\s*(교양|전공)(?!필수|선택)",question)
+    if (paired and paired[1]!=paired[2] and re.search("합|각각|취득|인정|이수학점",q)
+            and all(key in rules for key in ("general","major"))):
+        areas={rules[key]["label"]:rules[key]["earned"] for key in ("general","major")}
+        extra["교양과 전공의 개별 인정학점 및 두 항목의 합"]={**areas,"두 항목만의 합계":sum(areas.values())}
+    if re.search("학점과목판정|학점과과목.{0,5}판정",q) and ledger.get("record_complete"):
+        missing=rules.get("required_courses",{}).get("missing_items",[])
+        if missing:extra["미이수 전공필수 과목"]=missing
     if "total" in rules and re.search("총(?:인정|취득)?학점|졸업인정총합",q):
         total=rules["total"]
         extra["파일 전체 졸업 인정 총학점"]={k:total[k] for k in ("earned","required","missing") if k in total}

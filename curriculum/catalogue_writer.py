@@ -60,9 +60,13 @@ async def degree_sections(models, question, facts, info):
     yield await generated_section(models,"균형교양과 교양잔여 조건을 간결하게 설명한다. 각 영역의 이수 방식과 학점을 구분한다.",
                                   last,[str(balanced["학점"]),str(residual)],info)
     if waiver:
-        yield await generated_section(models,"대학영어 이수가 면제되면 해당 영역 영어 과목 수강 의무가 없어짐을 밝힌다. "
-                                      "면제로 받는 학점과 다른 교양으로 이수할 학점을 구분한다.",
-                                      waiver,["면제",str(waiver["따로 이수할 교양학점"])],info,budget=96)
+        detail=dict(waiver)
+        if waiver.get("적용 상태","해당 시 적용")=="해당 시 적용":
+            detail["면제받지 않은 학생의 영어 선택 과목"]=foundation["글로벌의사소통"]["편성표 과목명"]
+        yield await generated_section(models,"학생이 면제받은 경우 영어 과목 수강 의무가 없어짐을 밝힌다. "
+                                      "면제로 받는 학점과 다른 교양으로 이수할 학점을 구분한다. "
+                                      "승인 여부가 미확정이면 일반 택1과 면제를 각각 조건부로 설명한다.",
+                                      detail,["면제",str(waiver["따로 이수할 교양학점"])],info,budget=128)
 
 
 async def cohort_sections(models, facts, info):

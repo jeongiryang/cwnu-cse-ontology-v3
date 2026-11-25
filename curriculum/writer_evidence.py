@@ -155,7 +155,8 @@ def writer_input(question, payload, pages, interview=False):
     if "입학연도별 이수학점 원표" in evidence or "산학협력 인증 교과목 인정기준" in evidence:
         system=("교육과정 조교다. 학생이 물은 적용 학년도·구분의 표와 주석을 이용해 두세 문장으로 답한다. "
                 "교양·전공 소계와 전체 졸업학점은 각각 다른 열이다. 제시한 학점이 있으면 해당 소계와만 비교한다. "
-                "인증의 동일 교과목 구분에는 구분별 최대 인정 개수를 적용한다.")
+                "인증에서는 학생이 실제로 제시한 서로 다른 구분 수와 구분별 상한을 적용해 결론부터 답한다. "
+                "개설 학과는 교과목의 구분을 바꾸지 않는다. 학생이 제출하지 않은 과목을 사례에 추가하지 않는다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "요청 과목의 편성표 값" in evidence:
         data={"과목별 편성값":evidence["요청 과목의 편성표 값"]}
@@ -214,8 +215,10 @@ def writer_input(question, payload, pages, interview=False):
         waiver=evidence.get("대학영어 이수면제 규정")
         if waiver:
             system+=" 학생이 언급한 대학영어 면제는 과목을 듣는 의무에만 적용된다. 면제 취득학점과 대신 이수할 교양학점을 구분한다."
-            if "글로벌의사소통" in foundation:
+            if "글로벌의사소통" in foundation and waiver.get("적용 상태")=="면제 적용":
                 foundation["글로벌의사소통"]={"이수면제 적용시":{"해당 영어과목 수강 의무":False,**waiver}}
+            elif "글로벌의사소통" in foundation:
+                foundation["글로벌의사소통"]={"면제 미적용시":foundation["글로벌의사소통"],"면제 적용시":waiver}
     if "학번별 적용 원칙" in evidence:
         system=("비교한 두 항목은 적용 시점이 다르다. 학생이 물은 필수과목 목록은 '실제 이수할 교과목' 원칙을 따라 설명한다. "
                 "학점 기준의 연도를 과목 목록에 적용하지 않는다. 학과 경과조치가 있으면 대상과 시행 시점을 간단히 덧붙인다.")

@@ -44,6 +44,21 @@ def language_waiver_topic(text):
     return bool(re.search("대학영어|대영|글로벌의사소통",q) and re.search("면[제재]",q))
 
 
+def waiver_context(questions):
+    """A question about eligibility alone does not establish an approved exemption."""
+    mentioned=False
+    for text in reversed(questions):
+        if not language_waiver_topic(text):continue
+        q=norm(text)
+        mentioned=True
+        if re.search("친구|다른학생|동기|예를들어|받는다면|받았다고가정|받을경우|받으면",q):continue
+        if re.search("면[제재].{0,8}(?:아니|취소|철회|못받|안받|받지못|받지않|안됐|거절|불승인)",q):
+            return "면제 미적용"
+        if re.search("면[제재].{0,5}(?:받[았앗은]|승인받|승인됐|처리됐|됐|되었|대상자입니다)",q):
+            return "면제 적용"
+    return "해당 시 적용" if mentioned else None
+
+
 def required_credit_condition(question):
     q=re.sub(r"\s+","",question)
     if not re.search("전공필수|전필",q) or not re.search("과목|수업|이름|뭐|어떤",q):

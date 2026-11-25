@@ -66,6 +66,34 @@ def grams(text):
     return {g for w in words for g in ([w]+[w[i:i+2] for i in range(len(w)-1)])}
 
 
+def certification_packet(plan,rows):
+    q=norm(plan["question"])
+    data={};groups={}
+    for row in rows:
+        if row["kind"]=="본문":
+            rule=row["text"].split("예시",1)[0].strip()
+            limit=re.search(r"구분별\s*최대\s*(\d+)\s*개",rule)
+            if limit:
+                data["구분별 상한 규정"]=rule
+                data["같은 교과목 구분에서 인정 가능한 최대 과목 수"]=int(limit[1])
+            continue
+        fields={norm(k):v for k,v in json.loads(row["values"])}
+        if minimum:=fields.get("산학협력인증"):data["영역 전체 인증 이수기준"]=minimum
+        if name:=fields.get("교과목"):
+            groups[name]={k:fields[k] for k in ("인정방법","인증기준") if fields.get(k)}
+    asked=[]
+    for group in groups:
+        labels=group.split()
+        # Students often omit the descriptive suffix from a catalogue heading.
+        aliases=[re.sub(r"(디자인|교육)$","",v) for v in labels]
+        if any(norm(v) in q for v in labels+aliases if len(v)>=2):asked.append(group)
+    if asked:
+        data["학생이 제시한 교과목 구분"]={k:groups[k] for k in asked}
+        data["서로 다른 제시 구분 수"]=len(asked)
+    else:data["구분별 인정 기준"]=groups
+    return {"산학협력 인증 교과목 인정기준":data}
+
+
 class UniversityKnowledge:
     def __init__(self,knowledge):
         self.knowledge=knowledge
@@ -213,7 +241,7 @@ class UniversityKnowledge:
         q=norm(question)
         if historic:=self.historical_credits.plan(question,previous):return historic
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
-            return {"op":"certification_limit","subjects":[],"ids":self.certification_limits}
+            return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         department_scope=departments(self.knowledge,question)
         if restricted_offerings(self.knowledge,q):return None
         if (len(department_scope)==1 and re.search("(?:학과|학부)(?:의|가|에서)?(?:지정|권장)",q)
@@ -360,7 +388,7 @@ class UniversityKnowledge:
         if op=="department_table":return table_packet(plan,actual),actual
         if op=="historical_credits":return historical_packet(plan,actual),actual
         if op=="certification_limit":
-            return {"산학협력 인증 교과목 인정기준":[r["text"] for r in actual]},actual
+            return certification_packet(plan,actual),actual
         if op=="recommendations":
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual

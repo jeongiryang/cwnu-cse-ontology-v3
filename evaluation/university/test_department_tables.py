@@ -2,7 +2,7 @@ import json
 import os
 import unittest
 
-from curriculum.degree_courses import credit_filtered_required, required_credit_condition
+from curriculum.degree_courses import credit_filtered_required, required_credit_condition, waiver_context
 from curriculum.department_tables import count_cells, table_packet, term_columns
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
@@ -10,6 +10,12 @@ from curriculum.university_query import UniversityKnowledge
 
 
 class PrintedCells(unittest.TestCase):
+    def test_exemption_in_bounded_history_needs_a_student_statement(self):
+        self.assertEqual(waiver_context(["대영 면재받앗고", "졸업 필수 과목은?"]),"면제 적용")
+        self.assertEqual(waiver_context(["대영 면제 받았는데", "대영 면제가 취소됐어요"]),"면제 미적용")
+        self.assertEqual(waiver_context(["대학영어 면제받으려면 몇 점?"]),"해당 시 적용")
+        self.assertEqual(waiver_context(["친구가 대영 면제 받았어요"]),"해당 시 적용")
+
     def test_combined_and_single_semester_are_separate(self):
         headings = ["1학기", "2학기", "1,2학기", "계절수업", "합계"]
         self.assertEqual(term_columns("양학기 칸은 빼고 2학기와 1학기", headings), ["2학기", "1학기"])
@@ -87,5 +93,8 @@ class DepartmentSourceLookup(unittest.TestCase):
     def test_certification_includes_limit_printed_below_category_table(self):
         plan=self.uni.select("산학협력 인증에서 같은 분야를 두 과목 들으면 되나요?")
         packet,rows=self.uni.retrieve(plan)
-        self.assertTrue(any("구분별 최대" in t for t in packet["산학협력 인증 교과목 인정기준"]))
+        self.assertEqual(packet["산학협력 인증 교과목 인정기준"]["같은 교과목 구분에서 인정 가능한 최대 과목 수"],1)
         self.assertEqual({r["page"] for r in rows},{570,575})
+        plan=self.uni.select("산학협력 인증에 다른 학과의 캡스톤을 한 과목씩 내면 두 분야인가요?")
+        fields=self.uni.retrieve(plan)[0]["산학협력 인증 교과목 인정기준"]
+        self.assertEqual(list(fields["학생이 제시한 교과목 구분"]),["캡스톤디자인"])
