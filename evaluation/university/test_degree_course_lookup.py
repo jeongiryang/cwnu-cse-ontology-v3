@@ -21,6 +21,11 @@ from curriculum.writer_evidence import verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
+    def test_distributed_credits_keep_course_count_and_area_count_separate(self):
+        from curriculum.distilled_rules import balanced_distribution
+        result=balanced_distribution("3개영역에서각각1.5학점짜리과목을2과목씩이수",{"가","나","다","라"},11)
+        self.assertEqual((result["총학점"],result["부족학점"],result["미이수영역수"]),(9,2,1))
+
     def test_mixed_offerings_keep_empty_columns_and_year_specific_eligibility(self):
         rows = [{"id":"a","department":"공과","year":"1","term":"1,2"},
                 {"id":"b","department":"사회과","year":"4","term":"2"}]
@@ -744,6 +749,20 @@ class DegreeCourseLookup(unittest.TestCase):
         fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
         self.assertEqual(fields["질문한 학년의 편성 여부"]["해당 연도 교육과정의 배치"],"모든 편성행의 대상 학년에 미포함")
         self.assertIn("편성학기",fields["질문한 항목"])
+
+
+    def test_required_credit_and_count_use_catalogue_and_track_together(self):
+        plan=self.uni.select("컴퓨터공학과 단일전공 전공필수는 지정된 과목을 모두 이수해야 하나요?")
+        result,sources=self.uni.retrieve(plan)
+        group=result["편성표 전공필수와 이수유형의 의무 대조"]
+        self.assertEqual((group["편성표 전공필수 수"],group["편성표 전공필수의 학점 합"],
+                          group["이수유형의 전공필수 기준학점"]),(9,21,21))
+        self.assertCountEqual(group["0학점이어도 필수인 과목"],["졸업논문","심층상담"])
+        self.assertTrue({"학점구조","교과목"}<={r["kind"] for r in sources})
+        plan=self.uni.select("전공필수 목록 CDA0034, CDA0173을 모두 이수해야 하나요?")
+        group=self.uni.retrieve(plan)[0]["편성표 전공필수와 이수유형의 의무 대조"]
+        self.assertEqual(group["제시된 번호 중 전공필수로 확인되지 않음"],["CDA0173"])
+        self.assertFalse(group["제시된 번호와 전체 전공필수 집합 일치"])
 
 
 if __name__=="__main__":

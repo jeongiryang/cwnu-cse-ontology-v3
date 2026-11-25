@@ -2,6 +2,7 @@
 import re
 
 from .distilled import Answer, canonical, course_rows
+from .distilled_rules import balanced_distribution
 
 
 def cited(knowledge, keys, rows=(), facts=None, fields=()):
@@ -61,6 +62,11 @@ def specific_policy(knowledge,question):
                      "영역충족조건":"해당 영역에 편성된 과목 이수"},["area","method"])
     if re.search("균형교양|균교",q) and re.search('각각|각영역|영역마다|영역별|네영역|4개영역',q):
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
+        if not re.search("편입|야간|재직|면제|특례",q):
+            group=next((r for r in rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required"
+                        and r.get("categories")==["균형교양"]),None)
+            if group and (counts:=balanced_distribution(q,set(group["areas"]),group["credits"])):
+                return cited(knowledge,["balanced"],[*areas,group],counts,["area","method","credits"])
         if areas:
             return cited(knowledge,["balanced"],areas,{"영역별이수방법":{r["area"]:r["text"] for r in areas}},["area","method"])
     if re.search("편입|다른대학|타대학",q) and re.search("같은과목|같은이름|이름이같|이름만|과목명일치",q) and re.search("인정|대체",q):

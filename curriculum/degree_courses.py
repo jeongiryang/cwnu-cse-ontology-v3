@@ -107,6 +107,53 @@ def checklist_question(question):
                 and not re.search("전공필수만|전공선택만|교양만|교양과목만|전필만",q))
 
 
+def asks_collective_obligation(question):
+    q=norm(question)
+    years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
+    return (all(y in ("26","2026") for y in years)
+            and bool(re.search("전공필수|전필",q) and re.search("모두|전부|전과목|빠짐없이",q)
+                     and re.search("이수해야|들어야|수강해야|반드시이수|빠짐없이이수",q))
+            and not re.search("성적표|내이력|내성적|이수목록|이수내역|이수했|미이수|선수|대체|면제|학번이전|경과|몇학년|학기에|교양|학점짜리",q))
+
+
+def collective_obligation_plan(university,question,subjects,codes):
+    if not subjects and codes:
+        owners = [{university.units[k]["department"] for k in university.by_code.get(code,())
+                   if university.units[k].get("department")} for code in codes]
+        if all(len(group)==1 for group in owners):
+            subjects=sorted(set.union(*owners))
+    if len(subjects)!=1:
+        return None
+    local,explicit,tracks=department_track_rows(university,norm(question),subjects[0])
+    if len(tracks)!=1:
+        return None
+    offerings=[r for r in local if r["kind"]=="교과목" and r["chapter"]=="전공 교육과정"
+               and (norm(r.get("category") or "") in ("전공필수","필수") or r.get("code") in codes)]
+    if not offerings or not set(codes).issubset(r["code"] for r in offerings):
+        return None
+    return {"op":"collective_required","ids":[tracks[0]["id"],*(r["id"] for r in offerings)],"given_codes":codes,
+            "subjects":subjects,"track":tracks[0]["track"],"assumed_track":not explicit,
+            "names_requested":bool(re.search("이름|명단|목록|과목명|나열",norm(question)))}
+
+
+def collective_obligation_packet(plan, rows, track_values):
+    rule=next(r for r in rows if r["kind"]=="학점구조")
+    catalogue={r["code"]:r for r in rows if r["kind"]=="교과목" and r.get("code")}
+    required={k:r for k,r in catalogue.items() if norm(r.get("category") or "") in ("전공필수","필수")}
+    values={"학과":plan["subjects"][0],"이수유형":plan["track"],"편성표 전공필수 수":len(required),
+            "이수유형의 전공필수 기준학점":track_values(rule).get("전공필수"),
+            "0학점이어도 필수인 과목":[r["name"].rstrip(" ※*†‡") for r in required.values() if r.get("credits")==0]}
+    if all(r.get("credits") is not None for r in required.values()):
+        values["편성표 전공필수의 학점 합"]=sum(r["credits"] for r in required.values())
+    if plan.get("names_requested"):
+        values["전체 지정 전공필수 과목명"]=[r["name"].rstrip(" ※*†‡") for r in required.values()]
+    if codes:=plan["given_codes"]:
+        values["제시된 번호 중 편성표의 전공필수"]=sorted(set(codes)&required.keys())
+        values["제시된 번호 중 전공필수로 확인되지 않음"]=sorted(set(codes)-required.keys())
+        values["제시된 번호와 전체 전공필수 집합 일치"]=set(codes)==required.keys()
+    return {"편성표 전공필수와 이수유형의 의무 대조":values}
+
+
 def general_rule_source(row):
     if row["chapter"]!="교양 교육과정":return False
     text=norm(row["text"])
@@ -191,12 +238,17 @@ def recommended_course_values(rows, fields, *, asks_obligation=False):
     return table
 
 
-def checklist_sources(university,question,department):
-    q=norm(question)
+def department_track_rows(university,q,department):
     local=[university.units[k] for k in university.by_dept[department]]
     tracks=[r for r in local if r["kind"]=="학점구조" and r.get("track")]
     explicit=[r for r in tracks if norm(r["track"]) in q]
     selected=explicit or [r for r in tracks if norm(r["track"])=="단일전공"]
+    return local,explicit,selected
+
+
+def checklist_sources(university,question,department):
+    q=norm(question)
+    local,explicit,selected=department_track_rows(university,q,department)
     if len(selected)!=1:return None
     track=selected[0]
     offerings=[r for r in local if r["kind"]=="교과목" and r["chapter"]=="전공 교육과정"

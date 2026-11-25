@@ -187,6 +187,28 @@ def score_answer(knowledge,q,question=None):
     return Answer(dict(시험=name,기준=literal),[r],["score_literal"])
 
 
+def balanced_distribution(q, areas, required):
+    numerals={"한":1,"두":2,"세":3,"네":4}
+    def count(token):
+        return numerals[token] if token in numerals else int(token)
+    unit=r"(\d+(?:\.\d+)?|한|두|세|네)"
+    credit=re.search(r"(?<![\d.])"+unit+r"(?:학점|점)(씩|짜리)",q)
+    if not credit or not re.search("각각|모든영역|각영역|영역마다|영역별|씩",q):
+        return None
+    number=re.search(r"(\d+|한|두|세|네)(?:개)?(?:모든)?영역",q)
+    covered=count(number[1]) if number else len(areas) if re.search("모든영역|각영역|영역마다|영역별|전영역",q) else None
+    if covered is None or not 0<covered<=len(areas):
+        return None
+    every=re.search(r"(\d+|한|두|세|네)(?:개)?과목씩",q)
+    per_area=count(every[1]) if every and credit[2]=="짜리" else 1
+    if not per_area:return None
+    each=float(credit[1]) if credit[1] not in numerals else numerals[credit[1]]
+    earned=covered*per_area*each
+    return dict(영역수=covered,영역당과목=per_area,과목당학점=each,총학점=earned,
+                필수영역수=len(areas),균형교양기준학점=required,미이수영역수=len(areas)-covered,
+                부족학점=max(0,required-earned))
+
+
 def general_conditions(knowledge,q):
     rules=knowledge.rules
     track=next(r for r in rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공")
@@ -195,22 +217,8 @@ def general_conditions(knowledge,q):
     if "균형" in q or sum(word in q for word in ("디지털커뮤니케이션","인문예술","사회와문화"))>=2:
         rows=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         required=track["balanced_credits"]
-        allocation = re.search(r"(\d{1,2}|한|두|세|네)(?:학점|점)(씩|짜리)", q)
-        if allocation and re.search("각각|모든영역|각영역|영역마다|영역별|씩", q):
-            numerals = {"한":1, "두":2, "세":3, "네":4}
-            def number(token):
-                return int(token) if token.isdigit() else numerals[token]
-            count = re.search(r"(\d+|한|두|세|네)(?:개)?(?:모든)?영역", q)
-            area_count = number(count[1]) if count else len(rows) if re.search("모든영역|각영역|영역마다|영역별|전영역", q) else None
-            course_count = re.search(r"(\d+|한|두|세|네)(?:개)?과목씩", q)
-            if area_count and 0 < area_count <= len(rows):
-                per_area = number(course_count[1]) if course_count and allocation[2]=="짜리" else 1
-                each = number(allocation[1])
-                total = area_count * per_area * each
-
-                gap = max(0, required-total)
-                return Answer(dict(영역수=area_count,영역당과목=per_area,과목당학점=each,총학점=total,미이수영역수=len(rows)-area_count,부족학점=gap),
-                              rows+[track],["area","balanced_credits","shortfall"])
+        if facts:=balanced_distribution(q,{r["area"] for r in rows},required):
+            return Answer(facts,rows+[track],["area","balanced_credits","shortfall"])
         mentioned=[r for r in rows if norm(r["area"]) in q]
         missing=[r["area"] for r in rows if r not in mentioned]
         if len(mentioned)>=2 and missing and re.search("충족|채웠|됐나|되나",q) and not re.search("없|안들|말고|제외",q):

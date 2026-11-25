@@ -84,7 +84,9 @@ def select_audit(question, result):
     personal_result = re.search("제(?:가|성적|파일|기록|목록)|내(?:가|성적|파일|기록|목록)|이수내역|성적표|엑셀|첨부|충족|통과|확정|처리됐|인정됐|결과|판정",q)
     if personal_result and re.search("졸업(?:자격)?인증|최종졸업|졸업(?:이|까지|도)?확정", q) and not re.search("신청기간|인증영역|인증기준|토익기준|몇개분야",q):
         # More detailed individual questions still need their normal course/credit rows.
-        if not re.search("몇학점|부족학점|어느과목|무슨과목|어떤과목|누락|빠진|합계",q):
+        has_coursework = re.search("몇학점|몇점|부족학점|어느과목|무슨과목|어떤과목|누락|빠진|합계|"
+                                   "전공필수|전공선택|기초교양|균형교양|(?:전공|교양|인정|잔여|총)학점|총량|다른전공",q)
+        if not has_coursework:
             return decision_facts(result),result["pages"],["coursework_status","graduation_certification"]
     if result.get("rules"):
         listed=listed_required_courses(q,result)

@@ -220,6 +220,12 @@ def writer_input(question, payload, pages, interview=False):
                     "학점 합계를 채웠는지와 지정 과목을 통과했는지는 서로 다른 조건이다. 학생의 학과는 추측하지 않는다. "
                     "단정적인 네 또는 아니오로 시작하지 말고, 조건별 결론과 확인할 학과를 세 문장 이내로 쓴다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
+    if details:=evidence.get("편성표 전공필수와 이수유형의 의무 대조"):
+        system=("학생이 물은 학과의 지정 전공필수 이수 의무와 해당 이수유형의 학점 기준을 간결히 답한다. "
+                "필수로 지정된 과목은 0학점이어도 이수 대상이다. 편성표 과목 수와 기준학점을 각각 쓴다. "
+                "번호를 제시한 경우 그 번호들이 실제 필수 목록과 일치하는지 확인한 결과를 따른다. "
+                "서로 다른 합계가 있으면 이수유형 기준과 편성 합계를 분리하고 개인의 최종 이수는 단정하지 않는다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(details,ensure_ascii=False)}]
     if "과목 취득학점과 교육과정 졸업 기준" in evidence:
         system=("교육과정 조교다. 과목의 취득학점과 입학 시 교육과정의 졸업 기준을 구분해, 개별 수업 때문에 기준이 바뀌는지 먼저 답한다. "
                 "편성표에 있는 과목 학점을 설명하고 특정 학과의 졸업 기준 숫자는 조회 결과에 있을 때만 사용한다.")

@@ -13,6 +13,7 @@ from .context_resolution import TRACKS, course_threshold_question, credit_field,
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
 from .degree_courses import RECOMMENDATION, recommended_course_plan, recommended_course_values, recommended_rows
+from .degree_courses import asks_collective_obligation, collective_obligation_plan, collective_obligation_packet
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
@@ -433,6 +434,10 @@ class UniversityKnowledge:
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
         department_scope=departments(self.knowledge,question)
+        if asks_collective_obligation(question):
+            codes=list(dict.fromkeys(prefix.upper()+number for prefix,number in CODE_FIND.findall(question)))
+            if (codes or not self.named_courses(question)) and (group:=collective_obligation_plan(self,question,department_scope,codes)):
+                return group
         if rule_kind(question) and (rule := self.department_rules.plan(question, department_scope)):
             return rule
         if course_threshold_question(question) and self.cohort_rules:
@@ -663,6 +668,7 @@ class UniversityKnowledge:
             return facts,actual
         if op in ("program_guide","program_offerings","program_descriptions","thesis_rules"):
             return self.handbook.packet(plan,actual),actual
+        if op=="collective_required":return collective_obligation_packet(plan,actual,track_values),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual
         if op=="historical_credits":return historical_packet(plan,actual),actual

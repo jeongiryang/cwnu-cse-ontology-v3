@@ -2,6 +2,7 @@
 import re
 
 from .distilled import Answer, canonical, course_rows
+from .degree_courses import asks_collective_obligation
 from .distilled_rules import LABEL, history_answer, track_fields
 from .retrieval import norm
 
@@ -40,10 +41,11 @@ def obligation(knowledge, question, courses):
     if re.search("소급|경과|부전공|대체|시수|영문|학수번호|전공능력|개설|선수|코드|각각|비교|이수구분",ask):
         return None
     required=[r for r in knowledge.courses if r["category"]=="전공필수"]
-    if "전공필수" in q and re.search("9과목|아홉과목|지정.*모두|전부.*이수",q) and re.search("모두|전부|전과목",ask):
+    if asks_collective_obligation(question) and (not courses or {c["course_code"] for c in courses}=={c["course_code"] for c in required}):
         tracks=[r for r in knowledge.rules if r["kind"]=="CurriculumTrack" and r["degree_track"]=="단일전공"]
-        return table_answer({},
-                            required+tracks,["category","major_required_credits"])
+        return table_answer({"지정 전공필수 과목수":len({c["course_code"] for c in required}),
+                             "0학점이어도 개별 이수가 필요한 과목":[c["course_name"] for c in required if c["credits"]==0]},
+                            required+tracks,["course_name","category","credits","major_required_credits"])
     # A section can list nine course codes even if only one is asked about.
     targets=course_rows(knowledge,ask) if " / " in question else courses
     if 1<=len(targets)<=3 and all(c["category"] in ("전공필수","전공선택") for c in targets):
