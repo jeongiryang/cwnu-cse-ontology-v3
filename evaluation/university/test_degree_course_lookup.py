@@ -96,6 +96,18 @@ class StatedCredits(unittest.TestCase):
 
 
 class CourseListVerification(unittest.IsolatedAsyncioTestCase):
+    async def test_retry_receives_the_missing_printed_source_value(self):
+        class Writer:
+            async def stream(self,messages,budget,schema):
+                if "Human Design" in messages[0]["content"]:
+                    yield '{"문장":"영문명은 Human Design입니다."}'
+                else:
+                    yield '{"문장":"편람에 과목이 있습니다."}'
+        info={}
+        answer=await generated_section(Writer(),"편람의 영문명을 안내한다.",{"영문명":"Human Design"},["Human Design"],info)
+        self.assertEqual(answer,"영문명은 Human Design입니다.")
+        self.assertEqual(info["missing_source_fields"],[["Human Design"]])
+
     async def test_wrong_inferred_year_is_removed_before_display(self):
         class Writer:
             attempts=0
@@ -191,6 +203,9 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertFalse(parts[0][1]["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"])
         self.assertEqual(parts[0][1]["해당 과목의 편성학점"],"0학점")
         self.assertEqual(parts[-1][1]["확인할 학생 정보"],"소속 학과")
+        self.assertIn("0학점",parts[0][2])
+        self.assertNotIn("0학점",offering_scope_fields(packet,question)[0][2])
+        self.assertIn("0학점",offering_scope_fields(packet,"10학점짜리라고 들었는데 생략해도 돼요?")[0][2])
 
     def test_course_credit_does_not_require_a_department_to_explain_fixed_targets(self):
         question="대학영어Ⅰ이 2학점인 건 아는데 이것 때문에 졸업 총학점 목표 자체가 내려가진 않죠? 단일전공 26학번이에요."

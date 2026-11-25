@@ -79,7 +79,7 @@ def course_identity_fields(facts):
              "다르면 입력 번호가 가리키는 실제 과목까지 짧게 설명한다.",data,anchors)]
 
 
-def offering_scope_fields(evidence):
+def offering_scope_fields(evidence,question=""):
     groups=evidence.get("개설 구분에 따른 편성값",[])
     if not 1<len(groups)<=3 or not all(g.get("이수구분") and g.get("개설 구분 예시") for g in groups):return []
     obligation=evidence.get("개별 이수 의무 비교")
@@ -87,18 +87,25 @@ def offering_scope_fields(evidence):
     name=evidence["같은 이름의 편성 과목"][0]["과목"]
     if obligation:
         sections=[]
+        same_credit=len({g.get("학점") for g in groups})==1
         for group in sorted(groups,key=lambda g:not g["해당 편성에서 이 과목 자체가 필수"]):
             required=group["해당 편성에서 이 과목 자체가 필수"]
             data={"과목":name,"학생 학과에서의 편성 조건":group["이수구분"],"이 과목 미이수 허용":not required}
-            anchors=[(group["이수구분"],"전필" if required else "전선","필수로" if required else "선택으로")]
+            anchors=[(group["이수구분"],"전필" if required else "전선","필수" if required else "선택")]
             if group.get("학점") is not None:
                 data["해당 과목의 편성학점"]=f'{group["학점"]:g}학점'
-                if not sections:anchors.append(data["해당 과목의 편성학점"])
+                # A confirmed premise need not be repeated to explain the obligation.
+                value=re.escape(f'{group["학점"]:g}')
+                stated=re.search(r"(?<![\d.])"+value+r"(?:\.0+)?\s*학점",question)
+                if not same_credit or (not sections and not stated):
+                    anchors.append(data["해당 과목의 편성학점"])
             if required:
                 data["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"]=group["학점 합계만으로 이 과목 이수를 대체할 수 있음"]
-                instruction="학과에서 전공필수로 편성된 경우만 설명한다. 합계학점을 채워도 이 과목 자체를 통과해야 한다고 분명히 말한다."
+                instruction="학생 소속 학과에서 이 과목을 필수로 지정한 경우를 조건으로 말한다. 편성학점과 관계없이 전공필수 합계를 채워도 이 과목을 이수해야 하는지 답한다."
             else:
-                instruction="학과에서 전공선택으로 편성된 경우 이 과목 자체를 생략해도 되는지 설명한다. 다른 전공필수의 완료 여부는 판단하지 않는다."
+                instruction="학생 소속 학과에서 이 과목을 선택으로 편성한 경우를 조건으로 말한다. 이 과목을 생략할 수 있는지 답한다. 다른 전공필수의 완료 여부는 판단하지 않는다."
+            if data.get("해당 과목의 편성학점") in anchors:
+                instruction+=" 이 조건의 편성학점을 숫자와 단위로 쓴다."
             if len(sections)==len(groups)-1:
                 data["확인할 학생 정보"]="소속 학과"
                 instruction+=" 이어서 학생의 소속 학과를 묻는다."
@@ -228,6 +235,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
 
 async def generated_section(models, instruction, data, anchors, info, *, budget=135, allow_years=True):
     """A paragraph stays private until its source labels have been covered."""
+    anchors=tuple(anchors)
+    printed={normalized(v):str(v) for a in anchors for v in (a if isinstance(a,tuple) else (a,)) if v}
     anchors=source_labels(anchors)
     prompt=json.dumps(data,ensure_ascii=False,separators=(",",":"))
     max_length=max(220 if budget>150 else 130,sum(max(map(len,group)) for group in anchors)+65)
@@ -247,7 +256,11 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
         if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" "):
             info.setdefault("verified_sections",[]).append({"fields":len(anchors),"generations":attempt+1})
             return paragraph
-        instruction+=" 주어진 각 항목명을 빠짐없이 쓰고 조회하지 않은 연도와 예시는 생략한다."
+        if missing:
+            values=[printed[group[0]] for group in missing]
+            info.setdefault("missing_source_fields",[]).append(values)
+            instruction+=" 직전 문장에 빠진 원표 값도 다음 문장에 포함한다. "+json.dumps(values,ensure_ascii=False)
+        if inferred_year:instruction+=" 근거에서 조회하지 않은 연도는 생략한다."
     raise ValueError("교육과정 안내 문단에서 조회한 적용 기준을 확인하지 못했습니다.")
 
 
