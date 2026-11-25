@@ -26,7 +26,9 @@ if [[ "$old" != --independent ]];then
 fi
 for run in "${runs[@]}";do
     extra=();explicit=();mode=()
-    if [[ "$old" == --independent ]];then extra=(--cases "$run/cases.json")
+    if [[ "$old" == --independent ]];then
+        reference=$("$python" -m evaluation.audit_split.thesis_references "$run")
+        extra=(--cases "$reference")
     elif [[ "$run" == "$new" ]];then
         "$python" -m evaluation.university.reference_errata "$run"
         extra=(--cases "$run/grading-cases.json")

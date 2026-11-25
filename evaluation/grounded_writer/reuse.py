@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from evaluation.grounded_writer.review import grade_input, read_jsonl, references
+from evaluation.audit_split.thesis_references import RULES as THESIS_ERRATA
 from evaluation.history_replay.replay import append
 
 
@@ -42,7 +43,10 @@ def reuse(run, archives, cases=None):
             records={f"{reader}.jsonl":read_jsonl(archive/f"{reader}.jsonl") for reader in filled}
         votes={reader:{r["key"]:r for r in records[f"{reader}.jsonl"]} for reader in filled}
         for row in source:
-            key=row["key"];old=previous.get(key)
+            key=row["key"]
+            # Earlier votes do not identify the rubric used for the corrected thesis questions.
+            if key in THESIS_ERRATA:continue
+            old=previous.get(key)
             if not old or not row.get("done") or not old.get("done"):continue
             if any(row[f]!=old[f] for f in ("id","question","primer","fixture","answer")):continue
             if row["fixture"] and books.get(row["fixture"])!=old_books.get(row["fixture"]):continue
