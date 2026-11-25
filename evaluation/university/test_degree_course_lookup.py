@@ -138,6 +138,13 @@ class DegreeCourseLookup(unittest.TestCase):
                          {"표시과목":"국어","입학정원":"31","선발인원":"3"})
         self.assertIn(":t1:r1",[r["id"].split(":p547")[1] for r in rows])
 
+    def test_page_number_preserves_the_requested_capability_matrix_columns(self):
+        q="경영학과 편람 원본 178쪽에서 '창의적사고 역량'과 '인사조직 관리능력', '마케팅 관리능력'의 연계성을 비교해 주세요."
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        self.assertEqual({r["page"] for r in rows},{178})
+        self.assertIn("조회한 학과 통계표",packet)
+        self.assertEqual(self.uni.select(q.replace("178쪽","547쪽"))["op"],"page")
+
     def test_course_switch_computes_both_hour_columns_including_zero(self):
         department="사학과"
         previous=department+" MHA0090 수업을 먼저 찾아 줘요."

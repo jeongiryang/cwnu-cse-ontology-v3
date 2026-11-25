@@ -88,7 +88,7 @@ class DepartmentTables:
                     shift = preceding[previous - 1][1]
             self.rows[row["department"]].append((key, kind, pairs[0][1], [h for h, _ in pairs[1:]], shift, row["page"]))
 
-    def select(self, question, department, session_profiles):
+    def select(self, question, department, session_profiles, *, physical_page=None):
         q = label(question)
         quoted = {label(s) for s in QUOTED.findall(question)}
         unquoted = label(QUOTED.sub(" ", question))
@@ -100,6 +100,8 @@ class DepartmentTables:
         dep = session_profiles.get(department, (department, None))[0]
         selected = []
         for key, kind, row_name, headings, shift, page in self.rows.get(dep, ()):
+            if physical_page is not None and page != physical_page:
+                continue
             if department in session_profiles and shift != department:
                 continue
             if kind == "개설현황":

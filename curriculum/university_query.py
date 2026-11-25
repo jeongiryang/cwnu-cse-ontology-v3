@@ -306,10 +306,17 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
-        if historic:=self.historical_credits.plan(question,previous):return historic
+        historic=self.historical_credits.plan(question,previous)
         page=PAGE.search(question)
         if page and "발췌" not in q and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
-            return {"op":"page","page":int(page[1])+(8 if re.search("인쇄|책자",q) else 0),"question":question}
+            physical=int(page[1])+(8 if re.search("인쇄|책자",q) else 0)
+            if historic and all(self.units[k]["page"]==physical for k in historic["ids"]):return historic
+            subjects=departments(self.knowledge,question)
+            if len(subjects)==1:
+                table=self.department_tables.select(question,subjects[0],self.session_profiles,physical_page=physical)
+                if table:return table
+            return {"op":"page","page":physical,"question":question}
+        if historic:return historic
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
