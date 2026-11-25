@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from evaluation.campus_breadth import source_cells
 
 
 def digest(path):
@@ -39,7 +40,7 @@ def payload(case):
     return item
 
 
-def verify(reference, replay, pdf, *, allow_unreviewed_changes=False):
+def verify(reference, replay, pdf, *, allow_unreviewed_changes=False, pdf_cells=None):
     original_seal = reference / "근거검사-봉인.json"
     previous = json.loads(original_seal.read_bytes())
     if digest(pdf) != previous["official_pdf_sha256"]:
@@ -57,7 +58,12 @@ def verify(reference, replay, pdf, *, allow_unreviewed_changes=False):
     changed = []
     reference_files = [name for name in previous["files"]
                        if name not in paths and name not in ("complete.json", "실제의도분류-필요문항.json")]
-    verified = {(row["id"],row["question"]) for name in reference_files for row in records(reference/name)}
+    verified = {}
+    for filename in reference_files:
+        for row in records(reference/filename):
+            verified.setdefault((row["id"],row["question"]),{})[filename] = row
+    checked_rows = {}
+    pages = None
     for name in paths:
         for before, after in zip(records(reference / name), records(replay / name), strict=True):
             inputs=("id","key","original","original_answer_sha256","question","primer","prior_keys","fixture","source_key")
@@ -65,8 +71,19 @@ def verify(reference, replay, pdf, *, allow_unreviewed_changes=False):
                     any(before.get(k)!=after.get(k) for k in inputs)):
                 raise ValueError(f"Historical input changed: {name} / {after['key']}")
             if payload(before) != payload(after):
-                if not allow_unreviewed_changes or (after["id"],after["question"]) in verified:
+                identity = (after["id"],after["question"])
+                reviews = verified.get(identity,{})
+                if not allow_unreviewed_changes or (reviews and (not pdf_cells or set(reviews)!={"course-source-cells.jsonl"})):
                     raise ValueError(f"Recheck this case against the PDF: {name} / {after['key']}")
+                if reviews:
+                    if pages is None:
+                        pages = {page["page"]:page for page in records(pdf_cells)}
+                    prior = reviews["course-source-cells.jsonl"]
+                    result = source_cells.check(after,pages)
+                    if (not result or not result["source_match"] or not prior["source_match"]
+                            or any(result[key]!=prior[key] for key in ("reference","cells","group","original"))):
+                        raise ValueError(f"Different source cells or incorrect lookup: {after['key']}")
+                    checked_rows[identity] = result
                 changed.append({"suite":name,"key":after["key"],"id":after["id"],"question":after["question"],
                                 "previous_status":before["status"],"status":after["status"]})
             counts[after["status"]] += 1
@@ -75,14 +92,15 @@ def verify(reference, replay, pdf, *, allow_unreviewed_changes=False):
     if (counts != json.loads((replay / "complete.json").read_bytes())
             or sum(counts.values()) != previous["sealed_inputs_checked"]):
         raise ValueError("Replay totals differ")
-    # For the inspected questions, every row, packet, calculation, query and
-    # original answer hash matched. Keep the PDF references on those questions.
+    # Retain identical reviews and replace independently recomputed observations.
     for name in reference_files:
         out = []
         for row in records(reference / name):
             field = "build" if "build" in row else "dir"
             if row[field] != old_build:
                 raise ValueError(f"Unexpected source review build in {name}")
+            if name=="course-source-cells.jsonl":
+                row=checked_rows.get((row["id"],row["question"]),row)
             row[field] = build
             out.append(json.dumps(row, ensure_ascii=False))
         data = ("\n".join(out) + "\n").encode()
@@ -97,6 +115,9 @@ def verify(reference, replay, pdf, *, allow_unreviewed_changes=False):
         report = replay / "달라진-조회-문항.jsonl.gz"
         store(report,gzip.compress(data,mtime=0))
         proof["changed_lookups"]={"count":len(changed),"file":report.name,"sha256":digest(report)}
+    if checked_rows:
+        proof["rechecked_against_source_cells"]={"count":len(checked_rows),"cells_sha256":digest(pdf_cells),
+                                              "ids":sorted(id_ for id_,_ in checked_rows)}
     store(replay / "근거검사-봉인.json", (json.dumps(proof,ensure_ascii=False,indent=2)+"\n").encode())
     return proof
 
@@ -107,6 +128,7 @@ if __name__ == "__main__":
         parser.add_argument(argument, type=Path)
     parser.add_argument("--allow-unreviewed-changes",action="store_true",
                         help="Require identical evidence for all PDF-verified questions and list other changed lookups.")
+    parser.add_argument("--pdf-cells",type=Path,help="Recompute affected offering and programme lookups from their original PDF cells.")
     args = parser.parse_args()
-    result = verify(args.reference, args.replay, args.pdf,allow_unreviewed_changes=args.allow_unreviewed_changes)
+    result = verify(args.reference, args.replay, args.pdf,allow_unreviewed_changes=args.allow_unreviewed_changes,pdf_cells=args.pdf_cells)
     print(result["build"], result["identical_recorded_inputs"], result["all_source_verified_questions"])

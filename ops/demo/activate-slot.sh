@@ -52,6 +52,11 @@ elif [[ "$active" == "$XDG_RUNTIME_DIR/cwnu-$role-green.sock" ]]; then old=$role
 elif [[ -z "$active" ]]; then slot=$role-blue
 else echo 'Unexpected gateway target' >&2; exit 1; fi
 if [[ "$role" == public ]]; then gateway=cwnu-demo-web; port=19929; else gateway=cwnu-demo-development; port=19939; fi
+if [[ -f "$stage/curriculum/roadmap_cells.py" && "$action" != --activate-staged ]]; then
+    graph_config="$base/private/handbook-neo4j.json"
+    if [[ "$role" == development ]]; then graph_config="$base/private/development-handbook-neo4j.json"; fi
+    (cd "$stage" && V3_NEO4J_CONFIG="$graph_config" "$base/runtime/envs/$deps/bin/python" -m curriculum.roadmap_cells)
+fi
 publish_student_site() {
     if [[ "$role" == public && -f "$state/student-site/enabled" && ! -f "$state/cloudflare/enabled" ]]; then
         bash "$state/tools/ops/demo/publish-student-site.sh" "${1:-$sha}"
