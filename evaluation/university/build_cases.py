@@ -47,6 +47,19 @@ def scalar_credit(value):
     return int(tokens[0]) if tokens and len(set(tokens))==1 and tokens[0].isdigit() else None
 
 
+def course_columns(header):
+    labels=[s.replace("/","") for s in header]
+    category=next((i for i,h in enumerate(labels) if h=="이수구분"),None)
+    year=next((i for i,h in enumerate(labels) if h in ("학년","개설학년","이수학년")),None)
+    term=next((i for i,h in enumerate(labels) if h in ("학기","개설학기","이수학기")),None)
+    for i,h in enumerate(labels[:-1]):
+        if h in ("개설학년학기","이수학년학기","학년학기","개설학기") and not labels[i+1]:
+            year,term=i,i+1
+            break
+    if None not in (category,year,term):
+        return category,year,term
+
+
 def scan():
     catalog=defaultdict(list);tracks={};ambiguous=set();deps=[]
     with pdfplumber.open(SOURCE) as doc:
@@ -70,12 +83,15 @@ def scan():
                     h=[CLEAN(v) for v in t[0]]
                     if "학수번호" in h and "과목명" in h and "영문명" in h and len(h)>=12:
                         k,name,en=map(h.index,("학수번호","과목명","영문명"))
+                        axes=course_columns(h)
+                        if not axes:continue
+                        category,year,term=axes
                         for a in t[1:]:
                             code=CLEAN(a[k])
                             if not re.fullmatch(r"[A-Z]{2,6}\d{3,5}",code) or code not in page_text:continue
                             if len(a)<=en+1 or not (a[name] and a[en] and re.fullmatch(r"[0-9]+",CLEAN(a[en+1]))):continue
-                            if not (a[0] and a[1] and a[k-1]):continue
-                            entry=[code,DISPLAY(a[name]),DISPLAY(a[en]),int(CLEAN(a[en+1])),CLEAN(a[k-1]),CLEAN(a[0]),CLEAN(a[1]),n]
+                            if not a[category]:continue
+                            entry=[code,DISPLAY(a[name]),DISPLAY(a[en]),int(CLEAN(a[en+1])),CLEAN(a[category]),CLEAN(a[year]),CLEAN(a[term]),n]
                             if len(entry[1])<2 or '|' in entry[1]:continue
                             catalog[dep].append(entry)
                     if "이수유형" in h and "졸업학점" in h:
@@ -94,7 +110,7 @@ def build():
     queue={}
     for dep,original in sorted(catalog.items()):
         # Choose different actual course identities for language, code, credit and timetable tasks.
-        courses=list({r[0]:r for r in original}.values());rng.shuffle(courses)
+        courses=list({r[0]:r for r in original if r[5] and r[6]}.values());rng.shuffle(courses)
         if len(courses)<9:continue
         a,b,c,d,e,f,g,h,i=courses[:9]
         q=[
