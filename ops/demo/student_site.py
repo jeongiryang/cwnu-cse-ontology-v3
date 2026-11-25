@@ -39,7 +39,7 @@ class StudentPage(HTMLParser):
         return self.question and self.meta == {"cwnu-api": https_url(api, origin_only=True), "cwnu-build": build}
 
 
-def render(release, destination, build, api):
+def render(release, destination, build, api, *, websocket=False):
     if not re.fullmatch("[0-9a-f]{40}", build):
         raise ValueError("Invalid deployment ID")
     api = https_url(api, origin_only=True)
@@ -63,6 +63,8 @@ def render(release, destination, build, api):
                 del mapped[number]
     document = OFFICIAL_PDF if pdf_sha == OFFICIAL_SHA else ""
     data = {"api": api, "document": document, "excerpt": mapped}
+    if websocket:
+        data["transport"] = "websocket"
     destination.mkdir(parents=True, exist_ok=True)
     def asset(name, content):
         path = destination / (name + "-" + sha256(content).hexdigest()[:16] + ".js")
@@ -74,6 +76,9 @@ def render(release, destination, build, api):
     meta = f'<meta name="cwnu-api" content="{escape(api, quote=True)}"><meta name="cwnu-build" content="{build}">'
     config = '<script type="application/json" id="student-site">' + json.dumps(data, separators=(",", ":")).replace("<", "\\u003c") + '</script>'
     setup = meta + config + f'<script src="{client}"></script>'
+    if websocket:
+        socket = asset("student-socket", (support / "student-socket.js").read_bytes())
+        setup += f'<script src="{socket}"></script>'
     html = (release / "web/index.html").read_text(encoding="utf8")
     def replace_once(old, new):
         nonlocal html

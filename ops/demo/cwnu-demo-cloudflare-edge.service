@@ -1,0 +1,18 @@
+[Unit]
+Description=Stream CWNU public chatbot answers through Cloudflare
+Requires=cwnu-demo-cloudflare-edge.socket
+Wants=cwnu-demo-web.socket cwnu-demo-cloudflare.service
+After=cwnu-demo-cloudflare-edge.socket cwnu-demo-web.socket
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+UMask=0077
+Environment=PYTHONPATH=%h/projects/cwnu-cse-ontology-v3/demo/runtime/cloudflare-websockets-17.4
+ExecStart=%h/projects/cwnu-cse-ontology-v3/demo/runtime/web-venv/bin/python -m uvicorn cloudflare_edge:create --factory --app-dir %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/tools/ops/demo --fd 3 --ws websockets-sansio --ws-max-size 65536 --no-access-log --timeout-graceful-shutdown 55
+Restart=always
+RestartSec=2
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

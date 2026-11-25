@@ -1,0 +1,19 @@
+[Unit]
+Description=Cloudflare Quick Tunnel for the CWNU student demo
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+UMask=0077
+Environment=TUNNEL_TRANSPORT_PROTOCOL=http2
+ExecStartPre=/usr/bin/truncate -s 0 %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/cloudflare/cloudflared.log
+ExecStart=%h/projects/cwnu-cse-ontology-v3/demo/runtime/cloudflared/current tunnel --no-autoupdate --metrics 127.0.0.1:19947 --url http://127.0.0.1:19949
+StandardOutput=append:%h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/cloudflare/cloudflared.log
+StandardError=inherit
+Restart=always
+RestartSec=8
+
+[Install]
+WantedBy=default.target
