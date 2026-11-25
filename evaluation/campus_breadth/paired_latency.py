@@ -97,6 +97,32 @@ def summary(arm):
             **{f: distribution([r[f] for r in arm.values()]) for f in ("first_s", "done_s")}}
 
 
+def student_times(rows):
+    # An error ends the HTTP request but doesn't complete the student's answer.
+    errors = [r for r in rows.values() if not r["done"]]
+    counts = {"attempts": len(rows), "finished": len(rows) - len(errors),
+              "ended_without_completion": len(errors), "no_first_text": sum(r["first_s"] is None for r in rows.values()),
+              "time_to_error_s": distribution([r["done_s"] for r in errors])}
+    observed = {k: {**r, "done_s": r["done_s"] if r["done"] else None} for k, r in rows.items()}
+    return observed, counts
+
+
+def verified_student_times(directories, build, reported, *, candidate):
+    rows = collect(directories, build, None, timing_only=True)
+    terminal = summary(rows)
+    keys = ("n", "first_s", "done_s")
+    if any(terminal[k] != reported[k] for k in keys):
+        raise ValueError("Streaming times differ from the closed first attempts")
+    if any(r["done"] and (r["first_s"] is None or r["done_s"] is None) for r in rows.values()):
+        raise ValueError("A completed answer has a missing timestamp")
+    visible, outcomes = student_times(rows)
+    if candidate and outcomes["ended_without_completion"]:
+        raise ValueError("A candidate answer did not complete")
+    if not outcomes["finished"]:
+        raise ValueError("No completed reference answers to time")
+    return {**summary(visible), "full": reported.get("full")}, outcomes
+
+
 def compare(before, after, left, right, out):
     if set(before) != set(after) or not before:
         raise ValueError("Need both complete matched sets")

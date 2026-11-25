@@ -11,7 +11,7 @@ import unittest
 import httpx
 
 from evaluation.campus_breadth.history_status import close
-from evaluation.campus_breadth.compare_successors import student_times
+from evaluation.campus_breadth.paired_latency import collect, student_times, summary, verified_student_times
 from evaluation.campus_breadth.course_assessment import archive_graded_rooms, prepare
 from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
@@ -100,6 +100,21 @@ def closed_study(root, *, timings_missing=False, replay=False, slow_reference_ar
 
 
 class QualifiedPublication(unittest.TestCase):
+    def test_observed_baseline_timeout_is_retained_without_blocking_a_repaired_version(self):
+        with TemporaryDirectory() as temp:
+            arm=Path(temp)
+            common={"question":"question","answer":"answer","build":BASE}
+            rows=[{**common,"id":"a","key":"a","done":True,"first_s":1.0,"done_s":3.0},
+                  {**common,"id":"b","key":"b","done":False,"first_s":None,"done_s":35.0}]
+            (arm/"responses.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
+            old=summary(collect([arm],BASE,None,timing_only=True))
+            visible,counts=verified_student_times([arm],BASE,old,candidate=False)
+            self.assertEqual((visible["done_s"]["n"],visible["done_s"]["p95"],counts["no_first_text"]),(1,3,1))
+            with self.assertRaisesRegex(ValueError,"did not complete"):
+                verified_student_times([arm],BASE,old,candidate=True)
+            with self.assertRaisesRegex(ValueError,"differ"):
+                verified_student_times([arm],BASE,{**old,"n":1},candidate=False)
+
     def test_deadline_counts_as_attempt_without_becoming_a_completed_answer(self):
         rows={"complete":{"done":True,"first_s":.5,"done_s":2},
               "partial":{"done":False,"first_s":1,"done_s":35},

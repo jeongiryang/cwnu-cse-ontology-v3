@@ -5,10 +5,10 @@ from pathlib import Path
 
 from evaluation.additional_holdout.report import sealed
 from evaluation.campus_breadth import paired_latency
+from evaluation.campus_breadth.paired_latency import student_times
 from evaluation.campus_breadth.campaign import matched_prefixes
 from evaluation.campus_breadth.history_status import unresolved
 from evaluation.campus_breadth.publication import speed_findings, verified_metrics
-from evaluation.university.report import distribution
 
 
 def arm(root, assets, build):
@@ -37,16 +37,6 @@ def arm(root, assets, build):
     reviewed = {"raw_full": summary["full"], "individually_source_supported": len(matched),
                 "full_after_source_review": summary["full"] + len(matched)}
     return raw, reviewed, metrics["isolated_hardware_latency"]["profile"]
-
-
-def student_times(rows):
-    # The capture driver also records done_s when an error terminates the HTTP stream.
-    errors = [r for r in rows.values() if not r["done"]]
-    counts = {"attempts": len(rows), "finished": len(rows) - len(errors),
-              "ended_without_completion": len(errors), "no_first_text": sum(r["first_s"] is None for r in rows.values()),
-              "time_to_error_s": distribution([r["done_s"] for r in errors])}
-    observed = {k: {**r, "done_s": r["done_s"] if r["done"] else None} for k, r in rows.items()}
-    return observed, counts
 
 
 def compare(root, assets, before, after):

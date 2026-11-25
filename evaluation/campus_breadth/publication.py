@@ -70,8 +70,22 @@ def qualified(assets):
         if not independent and (assets / "isolation-boundary.json").is_file() and isolated is None:
             raise ValueError("Missing timing replay on the isolated development hardware")
         timed = isolated["arms"] if isolated is not None else arms
-        if set(timed) != set(arms) or any(a["n"] != expected or a[field]["n"] != expected
-                                         for a in timed.values() for field in ("first_s", "done_s")):
+        if set(timed) != set(arms) or any(a["n"] != expected for a in timed.values()):
+            raise ValueError("Missing single-user streaming times for " + name)
+        outcomes = {}
+        if (assets / "paired-public-baseline").is_file():
+            from evaluation.campus_breadth.campaign import matched_prefixes
+            from evaluation.campus_breadth.paired_latency import verified_student_times
+            visible = {}
+            for sha, stats in timed.items():
+                if independent:
+                    dirs = [assets / "runs" / sha / suite for suite in ("breadth", "replacements")]
+                else:
+                    capture = "retest" if isolated is not None or sha == build else "frozen"
+                    dirs = [assets.parent.parent / (prefix + "-" + sha) for prefix in matched_prefixes(capture)]
+                visible[sha], outcomes[sha] = verified_student_times(dirs, sha, stats, candidate=sha == build)
+            timed = visible
+        elif any(a[field]["n"] != expected for a in timed.values() for field in ("first_s", "done_s")):
             raise ValueError("Missing single-user streaming times for " + name)
         regressions = speed_findings(timed, baseline, build)
         if regressions:
@@ -79,6 +93,8 @@ def qualified(assets):
         groups[name] = arms
         timings[name] = {"reference": "isolated frozen replay" if isolated is not None else "matched first attempts",
                          "arms": timed}
+        if outcomes:
+            timings[name]["stream_outcomes"] = outcomes
     result={"build": build, "evidence_sha256": receipt["sha256"], "first_attempts": groups,
             "same_hardware_latency": timings}
     if (assets/"paired-public-baseline").is_file():
