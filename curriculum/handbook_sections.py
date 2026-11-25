@@ -28,6 +28,7 @@ CHAPTER_CUES = {
 TOPIC = {chapter: re.compile(pattern) for chapter, pattern in CHAPTER_CUES.items()}
 COURSE_COLUMNS = {"과목명": "과목", "교과목명": "과목", "학수번호": "학수번호",
                   "개설학과": "개설학과", "이수구분": "이수구분", "학점": "편성학점",
+                  "표시과목":"표시과목","관련학과또는학부":"관련학과 또는 학부",
                   "개설학기": "개설학기", "이수학기": "개설학기","이론":"이론시수","실기":"실기시수"}
 PROGRAM_ROWS = """MATCH (p:UniversityPage)-[:HAS_TABLE]->(t)-[:HAS_ROW]->(h:UniversityEvidence {row:0})
 WHERE p.chapter IN $chapters AND h.text CONTAINS '학수번호'
@@ -91,6 +92,9 @@ def offerings(headers, cells, first_header, second_header):
             vs = columns.get(shared, [])
             if len(vs) == 1 and vs[0]:
                 facts[shared] = vs[0]
+        for shared in ("표시과목","관련학과 또는 학부"):
+            if printed_scope:=" ".join(columns.get(shared,())).strip():
+                facts[shared]=printed_scope
         if "과목" in facts:
             yield code, facts
 
@@ -229,7 +233,8 @@ class HandbookSections:
         if not program:
             return None
         catalog = self.catalog.get(program, {})
-        codes = list(dict.fromkeys(re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())))
+        explicit_codes = list(dict.fromkeys(re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())))
+        codes = explicit_codes
         if not codes:
             names = {norm(f["과목"]) for offers in catalog.values() for _, f in offers if norm(f["과목"]) in q}
             # Students often give a common course title once and list its numbered parts.
@@ -242,7 +247,9 @@ class HandbookSections:
                         series=re.search(re.escape(part[1])+r"([ⅰ-ⅹ\d]+(?:[·∙ㆍ‧,/및과와]+[ⅰ-ⅹ\d]+)+)",compact)
                         if series and part[2] in re.findall(r"[ⅰ-ⅹ]+|\d+",series[1]):names.add(name)
             if program[0] == TEACHING:
-                literal = {n for n in names if re.search(r"(?<![가-힣])"+re.escape(n), question.casefold())}
+                # Ignore title punctuation but keep word boundaries (중 국어 is not 중국어).
+                printed_text=re.sub(r"[·ㆍ._()\-]","",question.casefold())
+                literal = {n for n in names if re.search(r"(?<![가-힣])"+re.escape(n), printed_text)}
                 if literal:names=literal
             names = {n for n in names if not any(n != m and n in m for m in names)}
             codes = [code for code, offers in catalog.items() if any(norm(f["과목"]) in names for _, f in offers)]
@@ -253,9 +260,20 @@ class HandbookSections:
             codes=[]
         if codes and all(c in catalog for c in codes):
             records = [(key, facts) for c in codes for key, facts in catalog[c]]
+            if program[0]==TEACHING:
+                # A shared title can occur under distinct teaching certificates with different semesters.
+                scope_text=q
+                for course in sorted({norm(f["과목"]) for _,f in records},key=len,reverse=True):
+                    scope_text=scope_text.replace(course,"")
+                scoped=[(k,f) for k,f in records if f.get("표시과목") and norm(f["표시과목"]) in scope_text]
+                if scoped:
+                    scoped_codes={f["학수번호"] for _,f in scoped}
+                    if set(explicit_codes)<=scoped_codes and {f["과목"] for _,f in records}=={f["과목"] for _,f in scoped}:
+                        records=scoped
+                        codes=[c for c in codes if c in scoped_codes]
             return {"op": "program_offerings", "subjects": [], "program": title,
                     "ids": list(dict.fromkeys(key for key, _ in records)), "codes": codes,
-                    "program_key": program, "sum": bool(re.search("합계|합쳐|합산|합하면|학점과합|합을", q))}
+                    "program_key": program, "sum": bool(re.search("합계|합쳐|합산|합하면|학점과합|합을|더하면|더한학점", q))}
         if not codes and program in self.guides and re.search("학점|주관|개설|담당학과|기준|책임교수", q):
             overlap=self.overlap_rules if re.search("중복|두번|겹쳐|겹치|양쪽|두쪽",q) else []
             plan={"op":"program_guide","subjects":[],"program":title,"ids":[self.guides[program]["id"],*overlap]}

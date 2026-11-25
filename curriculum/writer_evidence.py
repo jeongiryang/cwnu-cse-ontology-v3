@@ -6,12 +6,12 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, course_identity_fields, course_threshold_fields, degree_sections,
+from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections,
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
-from .offering_scope import scoped_writer_values
+from .offering_scope import labelled_value, scoped_writer_values
 
 
 KEYS = {
@@ -166,6 +166,10 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "학과 권장 교과목에서 조회한 값" in evidence:
         table=evidence["학과 권장 교과목에서 조회한 값"]
+        if "조회한 행" in table:
+            table={**table,"조회한 행":[
+                {**row,"이수학기":labelled_value("편성학기",row["이수학기"])} if "이수학기" in row else row
+                for row in table["조회한 행"]]}
         system=("학과 지정·권장 교과목 질문에 편람 표에서 조회한 값으로 짧게 답한다. "
                 "같은 값은 한 번만 말하고 학과별 값이 달라지면 소속과 연결한다. 학점과 시수를 구분한다. "
                 "이수학기의 학년-학기 표기와 학기만 적힌 표기를 각각 그대로 설명한다. "
@@ -560,7 +564,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
-              or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question))
+              or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question)
+              or confirmed_ledger_sections(question,evidence.get("제출한 파일의 판정",{})))
     if sections:
         for i,(instruction,data,anchors) in enumerate(sections):
             first=True

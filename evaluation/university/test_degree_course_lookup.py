@@ -1,4 +1,5 @@
 import asyncio
+import json
 import os
 import unittest
 
@@ -14,7 +15,7 @@ from curriculum.retrieval import Knowledge
 from curriculum.offering_scope import scoped_writer_values
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
-from curriculum.writer_evidence import verified_course_names
+from curriculum.writer_evidence import verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
@@ -417,6 +418,42 @@ class DegreeCourseLookup(unittest.TestCase):
         answer=self.uni.retrieve(plan)[0]["학과 권장 교과목에서 조회한 값"]
         self.assertEqual(answer["조회한 행"][0]["이수학기"],"1-1")
         self.assertFalse(answer["이 권장표가 개별 과목의 필수 이수를 지정함"])
+
+    def test_recommendation_writer_keeps_year_and_term_distinct(self):
+        question="공업수학의 학과 권장 이수 시기는 언제죠?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        source=packet["학과 권장 교과목에서 조회한 값"]["조회한 행"]
+        values=json.loads(writer_input(question,packet,[])[-1]["content"].split("\n",1)[1])
+        self.assertEqual({r["이수학기"] for r in source},{"2-1","2학기"})
+        self.assertEqual({r["이수학기"] for r in values["조회한 행"]},{"2학년 1학기","2학기"})
+
+    def test_bare_required_and_major_required_share_the_individual_course_obligation(self):
+        question="졸업논문은 왜 학점이 0인데도 들어야 해요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        groups=packet["개설 구분에 따른 편성값"]
+        self.assertEqual({g["이수구분"].replace(" ","") for g in groups},{"필수","전공필수"})
+        self.assertTrue(all(g["해당 편성에서 이 과목 자체가 필수"] for g in groups))
+        sections=offering_scope_fields(packet,question)
+        self.assertEqual(len(sections),1)
+        self.assertEqual(sections[0][1]["공통 편성학점"],"0학점")
+        self.assertFalse(sections[0][1]["학점 합계로 개별 이수 대체 가능"])
+
+    def test_teaching_subject_selects_the_matching_rows_of_shared_course_titles(self):
+        for subject,code,term in (("전기","ESA1137","3학년 1학기"),("재료","MSA0059","3학년 1,2학기")):
+            with self.subTest(subject=subject):
+                question=f"교직 표시과목 {subject} 기준으로 공업교육론과 공업교과교재및연구법은 같은 학기인가요?"
+                packet,source=self.uni.retrieve(self.uni.select(question))
+                courses=packet["과정 교육과정표의 과목별 행"]
+                self.assertEqual(len(courses),2)
+                self.assertEqual({r["표시과목"].replace(" ","") for r in courses},{subject})
+                self.assertIn((code,term),[(r["학수번호"],r["개설학기"]) for r in courses])
+                self.assertEqual(len(source),1)
+        question="음악 교직 교과교육영역에서 MUA0644랑 MUA0645를 더하면 몇 학점이에요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        self.assertEqual(packet["편성학점 합계"],5)
+        question="교직 표시과목 중국어의 중국어교육론(어드벤쳐디자인)과 중국어교과교재및연구법은 같은 학기인가요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        self.assertEqual({r["개설학기"] for r in packet["과정 교육과정표의 과목별 행"]},{"2학년 1학기","3학년 2학기"})
 
     def test_recommendation_table_continues_across_pages_and_keeps_target_columns(self):
         plan=self.uni.select("원본 358쪽 학과권장교과목 표에서 GEA8565는 몇 학점이고 시수가 얼마예요?")

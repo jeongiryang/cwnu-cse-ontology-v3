@@ -6,6 +6,7 @@ import unittest
 
 from curriculum.audit_context import select_audit
 from curriculum.audit_evidence import audit_packet, compound_ledger_fields
+from curriculum.catalogue_writer import confirmed_ledger_sections
 from curriculum.ledger_query_values import submission_measures
 from curriculum.personal_courses import bind_ledger_courses, personal_course_answer
 from curriculum.transcript import audit, decision_facts
@@ -67,6 +68,23 @@ class AuditDecisions(unittest.TestCase):
         self.assertEqual(values["파일 전체의 이수구분별 인정학점"],{"전공":9,"교양":3})
         self.assertEqual([row["id"] for row in offerings],[course["id"]])
         self.assertEqual(values["파일에서 해당 편성학점으로 인정된 과목"]["과목명"],[course["course_name"]])
+        sections=confirmed_ledger_sections("전공 소계와 교양 소계는요?",{"질문에서 지정한 항목":values})
+        self.assertEqual(sections[0][1],{"전공":"9학점","교양":"3학점"})
+        self.assertIn(course["course_name"],sections[1][2])
+
+    def test_confirmed_subtotal_stays_bound_to_pending_rows_and_secondary_course_lookup(self):
+        question="제 표에 번호가 뒤바뀐 두 줄이 있어요. 확실한 다른 과목들 합만 계산하고 무엇을 대조할지 알려주세요."
+        ledger={"recognized":[],"issues":[{"row":"이수내역!5"}],"rules":[{"key":"total","earned":9,"required":130}]}
+        values,_,_=submission_measures(self.knowledge,question,ledger)
+        self.assertEqual(values["미확정 행을 제외한 인정학점 합계"],9)
+        values["질문한 과목별 값"]={"축구":{"편성표 학수번호":"GEA8643"}}
+        pending={"과목":"자료구조","성적표행":"이수내역!5","미확정근거":{"확인항목":["과목코드","원래 과목명"]}}
+        facts={"질문에서 지정한 항목":values,"확인사항":[pending]}
+        sections=confirmed_ledger_sections(question,facts)
+        self.assertEqual(sections[0][2],["9학점"])
+        self.assertIn("GEA8643",sections[1][2])
+        self.assertIn("자료구조",sections[1][2])
+        self.assertEqual(confirmed_ledger_sections(question+" 졸업인증도 확인해 주세요.",facts),[])
 
     def test_course_title_containing_foundation_is_not_a_foundation_credit_request(self):
         course={"name":"생성형AI기초","code":"GEA8834","credits":1,"category":"균형교양","page":7}

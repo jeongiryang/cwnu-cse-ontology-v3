@@ -708,9 +708,10 @@ class UniversityKnowledge:
                     if plan.get("course_obligation"):
                         for item in packet["개설 구분에 따른 편성값"]:
                             category=norm(item.get("이수구분",""))
-                            if category in ("전공필수","전공선택"):
-                                item["해당 편성에서 이 과목 자체가 필수"]=category=="전공필수"
-                                if category=="전공필수":item["학점 합계만으로 이 과목 이수를 대체할 수 있음"]=False
+                            if category in ("전공필수","필수","공통필수","전공선택","선택","공통선택"):
+                                required=category.endswith("필수")
+                                item["해당 편성에서 이 과목 자체가 필수"]=required
+                                if required:item["학점 합계만으로 이 과목 이수를 대체할 수 있음"]=False
                         packet["개별 이수 의무 비교"]=True
             return packet,actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual

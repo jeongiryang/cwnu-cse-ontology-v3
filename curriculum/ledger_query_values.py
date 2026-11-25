@@ -36,6 +36,8 @@ def submission_measures(knowledge,question,ledger):
     if "total" in rules and CONFIRMED_SUM.search(q):
         total=include_rule("total")
         data["파일 전체 졸업 인정 총학점"]={k:total[k] for k in ("earned","required","missing") if k in total}
+        if ledger.get("issues") and "earned" in total and re.search("다른(?:행|과목)",q):
+            data["미확정 행을 제외한 인정학점 합계"]=total["earned"]
     if re.search("전공(?:의)?(?:소계|합계|인정분)",q) and re.search("교양(?:의)?(?:소계|합계|인정분)",q):
         totals={}
         for key in ("major","general"):

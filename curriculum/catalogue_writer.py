@@ -88,6 +88,15 @@ def offering_scope_fields(evidence,question=""):
     if obligation:
         sections=[]
         same_credit=len({g.get("학점") for g in groups})==1
+        if same_credit and all(g["해당 편성에서 이 과목 자체가 필수"] for g in groups):
+            data={"과목":name,"조회된 모든 편성에서 이 과목 이수 의무":True,
+                  "학점 합계로 개별 이수 대체 가능":False,"원표별 이수구분 표기":[g["이수구분"] for g in groups]}
+            anchors=[name,"필수"]
+            if (credits:=groups[0].get("학점")) is not None:
+                data["공통 편성학점"]=f"{credits:g}학점"
+                anchors.append(data["공통 편성학점"])
+            return [("학생이 묻는 개별 과목의 이수 의무와 편성학점을 짧게 설명한다. 조회된 편성표에 공통인 판단을 답한다.",
+                     data,anchors)]
         for group in sorted(groups,key=lambda g:not g["해당 편성에서 이 과목 자체가 필수"]):
             required=group["해당 편성에서 이 과목 자체가 필수"]
             school=group["개설 구분 예시"][0]
@@ -328,6 +337,46 @@ async def recommendation_sections(models, facts, info):
     yield await generated_section(models,"예시 과목명 바로 옆에 편성학점을 쓰고 아직 이수하지 않았고 해당 영역에 "
                                   "인정되는 경우의 선택지로 안내한다. 예시 한 개만 짧게 답한다.",data,
                                   [course["과목"],credit+"학점"],info,budget=116)
+
+
+def confirmed_ledger_sections(question,facts):
+    requested=facts.get("질문에서 지정한 항목",{})
+    if not requested or re.search("졸업인증|졸업가능|최종졸업|부족|충족|면제|가정",normalized(question)):
+        return []
+    extra=requested.get("질문한 과목별 값",{})
+    if any(set(values)-{"편성표 학수번호","편성표 이수구분"} for values in extra.values()):
+        return []
+    if "미확정 행을 제외한 인정학점 합계" in requested:
+        if set(requested)-{"미확정 행을 제외한 인정학점 합계","파일 전체 졸업 인정 총학점","질문한 과목별 값"}:
+            return []
+        issues=facts.get("확인사항",[])
+        if not issues or not all(row.get("과목") and (row.get("미확정근거") or {}).get("확인항목") for row in issues):
+            return []
+        amount=f'{requested["미확정 행을 제외한 인정학점 합계"]:g}학점'
+        sections=[("미확정 행을 빼고 현재 확정할 수 있는 나머지 과목의 합계를 한 문장으로 안내한다.",
+                   {"미확정 행을 제외한 나머지 과목의 인정학점 합계":amount},[amount])]
+        fields=[{"과목":row["과목"],"성적표행":row.get("성적표행"),"대조할 항목":row["미확정근거"]["확인항목"]} for row in issues]
+        data={"원본과 대조할 행과 항목":fields}
+        aliases={"과목코드":("과목코드","학수번호","과목번호"),"원래 과목명":("과목명","수업명","과목이름","교과목명")}
+        anchors=[row["과목"] for row in fields]
+        anchors.extend(aliases.get(label,label) for label in dict.fromkeys(k for row in fields for k in row["대조할 항목"]))
+    elif {"파일 전체의 이수구분별 인정학점","파일에서 해당 편성학점으로 인정된 과목"}<=requested.keys():
+        if set(requested)-{"파일 전체의 이수구분별 인정학점","파일에서 해당 편성학점으로 인정된 과목","질문한 과목별 값"}:
+            return []
+        totals={k:f"{v:g}학점" for k,v in requested["파일 전체의 이수구분별 인정학점"].items()}
+        sections=[("각 이수구분과 해당 인정학점을 한 문장에 짝지어 답한다.",totals,
+                   [*(k.split()[0] for k in totals),*totals.values()])]
+        match=requested["파일에서 해당 편성학점으로 인정된 과목"]
+        if not match["과목명"]:return []
+        amount=f'{match["편성학점"]:g}학점'
+        data={"조회한 편성학점":amount,"파일에서 이 학점으로 인정된 과목":match["과목명"]}
+        anchors=[amount,*match["과목명"]]
+    else:return []
+    if extra:
+        data["추가로 물은 과목의 편성표 값"]=extra
+        anchors.extend([*extra,*(v for values in extra.values() for v in values.values())])
+    sections.append(("학생이 이어서 요청한 항목을 주어진 과목명과 짝지어 간결하게 답한다.",data,anchors))
+    return sections
 
 
 async def ledger_subtotal_sections(models, facts, question, info):
