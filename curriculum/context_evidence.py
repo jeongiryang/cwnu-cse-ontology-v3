@@ -141,7 +141,7 @@ def contextual_packet(knowledge,question,history,audit):
     literal_ids=[k for k in source_ids if k.startswith("pdf19:")]
     page_ids=[int(m[1]) for k in wanted if (m:=re.fullmatch(r"cwnu:changwon:2026:p(\d+)",k))]
     pages=set();sources=[];records=[];schedule={};hours={};size=0
-    asked_hours=bool(re.search("시수|실기|이론|실습시간|수업시간",norm(question)))
+    asked_hours=bool(re.search("시수|실기|이론|실습(?:시간|기간)|수업시간|기간기준|몇주|주수",norm(question)))
     def include(key,page,row):
         nonlocal size
         row["원본PDF면"]=page

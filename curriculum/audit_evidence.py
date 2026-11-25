@@ -3,7 +3,7 @@ import re
 from .distilled import canonical, course_rows
 from .personal_courses import CLAUSES, course_entries
 from .retrieval import explicit_title_spans, norm
-from .transcript import decision_facts, ledger_values
+from .transcript import decision_facts, foundation_choices, ledger_values
 from .query_trace import run
 from .ledger_query_values import submission_measures
 from .university_graph import DOC
@@ -42,8 +42,14 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
             foundation_sources.extend(methods)
             codes={r.get("code") for r in taken}
             foundation_sources.extend(c for c in knowledge.courses if c["course_code"] in codes)
+            choices={r["area"]:foundation_choices(knowledge,r["area"],methods,department="컴퓨터공학과",
+                        international=ledger.get("_ledger_context",{}).get("international",False)) for r in taken}
+            eligible={norm(name) for group in choices.values() for name in group}
+            foundation_sources.extend(c for c in knowledge.courses if norm(c["course_name"]) in eligible and c.get("category")=="기초교양")
             facts["과목 이수와 기초교양 영역 충족 대조"]={
-                "학점이 인정된 과목":[{"과목":r["name"],"학수번호":r["code"],"편성 영역":r["area"]} for r in taken],
+                "학점이 인정된 과목":[{"과목":r["name"],"학수번호":r["code"],"편성 영역":r["area"],
+                                 "인정학점":r["credits"],"이 학생의 해당 영역 필수 요건 충족":False} for r in taken],
+                "해당 학생의 영역별 이수 대상 과목":choices,
                 "충족되지 않은 영역의 원문 이수방법":list(dict.fromkeys(r["method"] for r in methods))}
             if ledger.get("record_complete") and re.search("최종|전체.*판정",question):
                 total=next((r for r in ledger.get("rules",[]) if r["key"]=="total"),{})

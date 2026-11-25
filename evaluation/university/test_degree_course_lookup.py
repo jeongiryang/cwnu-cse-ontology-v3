@@ -269,6 +269,11 @@ class DegreeCourseLookup(unittest.TestCase):
         previous["a"]="학수번호는 XYZ1234입니다."
         other=asyncio.run(resolve(self.knowledge,None,"그건 실습기간이 몇 주인가요?",[previous]))
         self.assertNotIn("XYZ1234",other["lookup"])
+        pending={**previous,"a":"과목명이 같은 학과가 여러 곳이에요. 어느 학과인가요?","pending":"동명 교과목의 개설 구분"}
+        follow=asyncio.run(resolve(self.knowledge,None,"그건 실습 기간 기준으로 몇 주인가요?",[pending]))
+        self.assertEqual(follow["action"],"lookup")
+        shared,_=self.uni.retrieve(self.uni.catalog_lookup(follow["lookup"],follow["course_subjects"]))
+        self.assertEqual(shared["동명과목의 요청 열 대조"]["질문한 항목"]["실습기간(주)"]["모든 해당 편성행의 값"],12)
         thesis={"n":1,"q":"졸업논문은 전필인가요?","resolved":"졸업논문은 전필인가요?",
                 "a":"졸업논문(CDA0034)은 전필입니다.","subjects":[]}
         hours=asyncio.run(resolve(self.knowledge,None,"그거 몇 학점이죠?",[thesis]))

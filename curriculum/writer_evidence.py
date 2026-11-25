@@ -389,10 +389,24 @@ def writer_input(question, payload, pages, interview=False):
     personal=evidence.get("제출한 파일의 판정")
     if personal:
         system="학생의 제출 파일을 설명하는 조교다. 질문한 항목과 개인 판정값을 간결한 한국어로 답한다. 학점은 학점 단위를 쓴다. 일부 목록에 없는 과목은 미기재이며 미이수로 단정할 수 없다. 인정·제외·미확정을 구별한다. 첫 문장에 질문한 값을 직접 쓴다."
+        if area:=personal.get("과목 이수와 기초교양 영역 충족 대조"):
+            data={"수강 과목과 적용 조건":area,"학점·과목 이수요건":personal.get("학점·과목 이수요건"),
+                  "졸업인증":personal.get("졸업인증"),"질문한 이수요건":personal.get("요건",[])}
+            for label in ("질문에서 지정한 항목","현재인정학점","질문한항목의인정학점","미이수필수과목상세","확인사항","제외"):
+                if personal.get(label):data[label]=personal[label]
+            system=("제출된 과목의 취득학점과 소속 계열에서 해당 필수 영역을 충족하는지를 각각 설명한다. "
+                    "영역에 편성된 과목도 학생의 이수 대상과 다르면 해당 영역 요건이 남는다. 원문에서 해당되는 대안을 한 가지 안내한다. "
+                    "학생이 함께 물은 인정학점과 최종 판정은 계산된 각 항목을 읽어서 답한다. 한국어로 짧게 쓴다.")
+            return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
         if personal.get("미이수필수과목상세") and re.search("0학점|영학점|상담",question):
             system+=" 미이수 목록은 학생이 아직 이수하지 않은 과목이다. 편성학점이 0인 항목의 과목명을 직접 답한다."
         if "예상인정총학점" in personal:
             system+=" 가정 전후 학점은 이미 계산됐다. 예상인정총학점과 과목별처리를 그대로 사용하고 기존에 인정된 과목은 한 번만 센다."
+            if personal.get("부분목록"):
+                system+=" 수치는 제출된 행에서 확인한 소계다. 전체 성적이 없어 실제 학생의 충족·미충족은 확인 필요하다. 내부 필드명과 참·거짓 코드는 자연스러운 말로 설명한다."
+                if "전체졸업확정가능" in personal and not re.search("몇|얼마|부족|차이|누락|기준학점",question):
+                    personal={k:v for k,v in personal.items() if k not in ("현재","가정후")}
+                    evidence={"제출한 파일의 판정":personal}
         if "질문에서 지정한 항목" in personal:
             system+=" 각 질문에 대응하는 '질문에서 지정한 항목'의 값을 모두 사용한다. 파일 전체와 일부 과목의 소계를 구분하고 이수 상태는 과목별로 확인한다. 편성표 학수번호·구분은 파일 등재 여부와 별개다. 답한 수치나 항목은 다시 설명하지 않는다."
             requested=personal["질문에서 지정한 항목"]

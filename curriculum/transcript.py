@@ -9,6 +9,7 @@ from zipfile import BadZipFile, ZipFile
 
 from openpyxl import load_workbook
 
+from .degree_courses import eligible_names
 from .retrieval import norm
 
 PASS, FAIL, REVIEW = "충족", "미충족", "확인 필요"
@@ -260,6 +261,23 @@ def ledger_values(value, ledger):
     return clean
 
 
+def foundation_choices(knowledge, area, rules, *, department, international, enrolled=()):
+    courses=[c["course_name"] for c in knowledge.courses
+             if c.get("category")=="기초교양" and norm(c.get("area",""))==norm(area)]
+    names=list(dict.fromkeys([*courses,*(r["name"] for r in enrolled)]))
+    university=getattr(knowledge,"university",None)
+    # The 19-page transcript service accepts only computer-engineering records.
+    field="공학" if department=="컴퓨터공학과" else ""
+    if university:
+        college=next((university.units[k].get("college") for k in university.by_dept.get(department,())
+                      if university.units[k].get("college")),"")
+        field=university.college_fields.get(college,(field,None))[0]
+    methods=[r["method"] for r in rules if r.get("method") and norm(r["area"])==norm(area)]
+    available,conditional=eligible_names(names,methods,field)
+    if international:available.extend(n for n,group in conditional.items() if group=="외국인 유학생")
+    return available
+
+
 def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
     """Apply the same source-backed rules to an observed or proposed set of accepted rows."""
     year,track,admission=context["year"],context["track"],context["admission"]
@@ -285,10 +303,9 @@ def evaluate_ledger(knowledge, plan, recognized, pending, excluded, context):
     missing=[]
     for area in dict.fromkeys(p["area"] for p in foundation):
         enrolled=[e for e in recognized if norm(e["area"])==norm(area)]
-        if area=="AI융합기초":enrolled=[e for e in enrolled if "인문사회계열을위한" not in e["name"]]
-        if area=="열린사고와표현" and not international:enrolled=[e for e in enrolled if "외국인" not in e["name"]]
         if area=="글로벌의사소통" and english_exempt:continue
-        if not enrolled:missing.append(area)
+        allowed=foundation_choices(knowledge,area,foundation,department=plan["department"],international=international,enrolled=enrolled)
+        if not any(e["name"] in allowed for e in enrolled):missing.append(area)
     checklist("foundation_areas","기초교양 필수 영역",missing,[1,2])
     balanced=next(p for p in knowledge.rules if p["kind"]=="RequirementCreditGroup" and p["credit_role"]=="required" and "균형교양" in p["categories"])
     checklist("balanced_areas","균형교양 영역별 1과목", [a for a in balanced["areas"] if not area_counts[norm(a)]],[1])

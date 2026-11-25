@@ -241,6 +241,15 @@ async def resolve(knowledge,models,question,prior,audit=None):
             plan=catalog_lookup(offered,named)
             if plan and plan["op"]=="courses":
                 return {"action":"lookup","lookup":offered,"course_subjects":named,"turns":[last["n"]]}
+        if (not audit and len(previous_names)==1 and not named and not identifiers(question)
+                and not university.named_courses(question) and re.search("그(?:건|게|거|과목|수업)|몇주|몇학점",q)
+                and re.search("실습기간|몇주|시수|학년|학기|이수구분|학점|영문명",q)):
+            # The course title is known even when its department-specific code is not.
+            # A different column may have the same value across all its offerings.
+            resolved=next(iter(previous_names))+" "+question
+            scope=last.get("subjects") or []
+            if catalog_lookup(resolved,scope):
+                return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
     if pending=="교과목" and catalog_lookup and len(q)<60 and (identifiers(question) or university.named_courses(question)):
         resolved=question+" / "+last["resolved"]
         scope=named or last.get("subjects",[])

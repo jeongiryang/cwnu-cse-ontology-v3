@@ -108,6 +108,10 @@ class AuditDecisions(unittest.TestCase):
         table=packet["과목 이수와 기초교양 영역 충족 대조"]
         self.assertEqual(table["파일 전체 졸업 인정 총학점"],130)
         self.assertEqual(table["학점이 인정된 과목"][0]["학수번호"],"GEA8811")
+        self.assertFalse(table["학점이 인정된 과목"][0]["이 학생의 해당 영역 필수 요건 충족"])
+        applicable=table["해당 학생의 영역별 이수 대상 과목"]["AI융합기초"]
+        self.assertNotIn("인문사회계열을위한인공지능입문",applicable)
+        self.assertIn("자연공학계열을위한인공지능입문",applicable)
         self.assertTrue(any("이공계열" in m for m in table["충족되지 않은 영역의 원문 이수방법"]))
         self.assertTrue(any(r.get("course_code")=="GEA8811" for r in sources))
 
