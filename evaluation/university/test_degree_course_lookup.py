@@ -418,6 +418,26 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual(fields["지정한 계절"],"동계")
         self.assertEqual(fields.get("비교 결과 과목"),"표준현장실습3")
 
+    def test_campus_columns_follow_printed_cells_even_when_shading_splits_rows(self):
+        key="cwnu:changwon:2026:p285:t1:r63"
+        self.assertEqual((self.uni.units[key]["year"],self.uni.units[key]["term"]),("4","1,2"))
+        plan=self.uni.select("『심층상담』 학수번호랑 핵심역량을 알려 주세요.")
+        packet,sources=self.uni.retrieve(plan)
+        values=packet["동명과목의 요청 열 대조"]["질문한 항목"]["핵심역량"]
+        self.assertEqual(values["서로 다른 기재값 수"],2)
+        self.assertEqual({v["편성값"] for v in values["기재값과 개설 구분 예시"]},{"의사소통","창의적사고"})
+        self.assertTrue({"cwnu:changwon:2026:p349:t1:r62","cwnu:changwon:2026:p349:t1:r63"}.issubset(
+                        {row["id"] for row in sources}))
+
+    def test_line_breaks_do_not_create_additional_years_or_terms(self):
+        plan=self.uni.select("심층상담을 신청할 수 있는 학년·학기를 확인해 주세요.")
+        fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["질문한 항목"]["학년"]
+        self.assertEqual(fields["서로 다른 기재값 수"],3)
+        self.assertEqual({v["편성값"] for v in fields["기재값과 개설 구분 예시"]},{"전 학년","1","4"})
+        plan=self.uni.select("졸업논문 배치는 몇 학년 몇 학기예요?")
+        terms=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["질문한 항목"]["편성학기"]
+        self.assertEqual(terms["서로 다른 기재값 수"],3)
+
 
 if __name__=="__main__":
     unittest.main()

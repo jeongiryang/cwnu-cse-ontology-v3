@@ -129,6 +129,9 @@ def contextual_packet(knowledge,question,history,audit):
     policy_ids=policy["ids"] if policy else []
     if policy_ids:track_ids=[]
     wanted=list(dict.fromkeys([*policy_ids,*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
+    asked_competency="핵심역량" in norm(question)
+    if asked_competency:
+        wanted=list(dict.fromkeys(part for k in wanted for part in (k,*uni.competency_fragments.get(k,("",()))[1])))
     if audit and re.search("졸업(?:자격)?인증|최종졸업|졸업.{0,4}확정",norm(question)):
         wanted.extend(f"{DOC}:p{page}" for page in audit.get("graduation_certification",{}).get("pages",[]))
     if audit and course_ids and not track_ids and not policy_ids:
@@ -168,6 +171,7 @@ def contextual_packet(knowledge,question,history,audit):
             row={k:r.get(v) for k,v in {"학과":"department","과목":"name","학수번호":"code","영문명":"english",
                                          "이수구분":"category","학점":"credits","학년":"year","학기":"term"}.items()}
             if key in uni.category_fragments:row["이수구분"]=uni.category_fragments[key][0]
+            if asked_competency and r.get("competency"):row["핵심역량"]=r["competency"]
             if asked_hours:
                 for label,field in (("이론시수","theory_hours"),("실기시수","practical_hours"),("실습기간(주)","practical_weeks")):
                     if r.get(field) is not None:row[label]=r[field]

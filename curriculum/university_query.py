@@ -5,7 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
-from .offering_scope import scope_columns
+from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
@@ -127,6 +127,7 @@ class UniversityKnowledge:
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
+            self.competency_fragments=joined_competencies(session.run(MERGED_COURSE_CODES))
             section_pages={r["page"]:norm(r["text"]) for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.text CONTAINS '주문식' RETURN p.physical AS page, p.text AS text")}
         self.corrected_categories=set()
@@ -137,6 +138,8 @@ class UniversityKnowledge:
                 if "category" in fields and norm(fields["category"])!=norm(row.get("category") or ""):
                     self.corrected_categories.add(key)
                 row.update(fields)
+        for key,(value,_) in self.competency_fragments.items():
+            self.units[key]["competency"]=value
         self.category_fragments=catalogue_categories(self.units)
         for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
@@ -537,6 +540,8 @@ class UniversityKnowledge:
                     rows=[k for k in rows if self.session_labels.get(k) in shifts or self.units[k]["department"] in plan["subjects"]]
             else:rows=plan.get("ids",[])
             rows=list(dict.fromkeys(part for k in rows for part in self.category_fragments.get(k,(None,(k,)))[1]))
+            if "competency" in plan.get("fields",()) or "competency" in plan.get("additional_columns",()):
+                rows=list(dict.fromkeys(part for k in rows for part in (k,*self.competency_fragments.get(k,("",()))[1])))
             rule_ids=plan.get("obligation_rules",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids])}
         for k,row in result.items():

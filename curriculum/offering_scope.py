@@ -1,12 +1,54 @@
 """Compare only the requested columns across homonymous catalogue offerings."""
 import re
+from itertools import groupby
+import json
+
+from .university_graph import printed_course_fields
+
+
+MERGED_COURSE_CODES="""MATCH (t:UniversityTable)-[:HAS_ROW]->(start:UniversityEvidence)-[:STARTS_CELL]->(c:UniversityCell)
+WHERE c.r1>c.r0+1 AND c.text =~ '[A-Z]{2,6}[0-9]{3,5}'
+MATCH (t)-[:HAS_ROW]->(r:UniversityEvidence)
+WHERE r.row>=c.r0 AND r.row<c.r1
+WITH c, r ORDER BY r.row
+WITH c, collect({id:r.id, kind:r.kind, code:r.code, cells:r.values}) AS strips
+WHERE any(u IN strips WHERE u.kind='교과목' AND u.code=c.text)
+RETURN c.text AS code,strips"""
+
+
+def joined_competencies(groups):
+    """Read pieces of the competency column within the bounds of one printed course code."""
+    joined={}
+    for group in groups:
+        strips=group["strips"]
+        if any(r["code"] and r["code"]!=group["code"] for r in strips):
+            continue
+        fragments=[]
+        for row in strips:
+            value=printed_course_fields(json.loads(row["cells"])).get("competency")
+            if value:
+                fragments.append(("".join(value.split()),row["id"]))
+        pieces=[value for value,_ in groupby(v for v,_ in fragments)]
+        if len(pieces)<2:
+            continue
+        entry=("".join(pieces),tuple(key for _,key in fragments))
+        for row in strips:
+            if row["code"]==group["code"]:
+                joined[row["id"]]=entry
+    return joined
 
 
 def field_value(key, value):
     if value is None or value=="":
         return None
-    if key in ("year","term") and isinstance(value,str) and re.fullmatch(r"[1-9](?:\s*[.,·]\s*[1-9])+",value):
-        return ", ".join(dict.fromkeys(re.findall(r"[1-9]",value)))
+    if isinstance(value,str):
+        text="".join(value.split())
+        if key in ("year","term") and re.fullmatch(r"[1-9](?:[.,·][1-9])+",text):
+            return ", ".join(dict.fromkeys(re.findall(r"[1-9]",text)))
+        if key=="year" and text in ("전","전학년"):
+            return "전 학년"
+        if key=="competency" or (key=="term" and re.fullmatch(r"[가-힣]+",text)):
+            return text
     return " ".join(value.split()) if isinstance(value,str) else value
 
 
