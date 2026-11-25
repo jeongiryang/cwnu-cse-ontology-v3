@@ -1,5 +1,6 @@
 """Capture a sealed course-question bank in actual rooms without sharing an answer key with the app."""
 import argparse
+from collections import defaultdict
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -18,6 +19,18 @@ def append(path, record):
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         handle.flush()
         os.fsync(handle.fileno())
+
+
+def room_history(records):
+    prior = defaultdict(list)
+    for row in records:
+        turns = prior[row["build"], row["scene"]]
+        yield {**row, "fixture": None, "primer": "\n".join(turns), "recorded_utc": row["started_utc"]}
+        turns.append(row["question"] + " / " + row["answer"])
+
+
+def run_name(seal, build):
+    return f"catalogue-holdout-{seal[:12]}-{build}"
 
 
 def capture(bank, seal, out, builds, sockets):
@@ -84,10 +97,10 @@ def capture(bank, seal, out, builds, sockets):
     with sqlite3.connect(out / "attempts.sqlite3") as db:
         db.executescript(SCHEMA)
         for build in builds:
-            label = f"catalogue-holdout-{sealed['sha256'][:12]}-{build}"
+            label = run_name(sealed["sha256"], build)
             db.execute("INSERT OR IGNORE INTO runs VALUES (?,?)",
                        (label, packed(dict(environment="development", build=build, inputs_sha256=sealed["sha256"]))))
-            for i, row in enumerate((r for r in records if r["build"] == build), 1):
+            for i, row in enumerate(room_history(r for r in records if r["build"] == build), 1):
                 save(db, label, i, row)
     temp = out / "complete.pending"
     temp.write_text(json.dumps({**identity, "responses_sha256": sha256(log).hexdigest(), "n": len(records)}))

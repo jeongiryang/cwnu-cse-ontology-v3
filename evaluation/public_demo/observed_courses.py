@@ -13,18 +13,28 @@ from evaluation.public_demo.cloudflare_transport import StudentTransport, quick_
 
 
 def compact(text):
-    return re.sub(r"[\s*_·()]", "", unicodedata.normalize("NFKC",text).casefold())
+    return re.sub(r"[\s*_·()]", "", unicodedata.normalize("NFKC",text).casefold()).replace("데이타","데이터")
+
+
+def credits(text, amount):
+    return bool(re.search(rf"(?<![\d.]){float(amount):g}(?:\.0+)?(?:학점|점)",text))
 
 
 def inspect(row, kind, reference):
     text=compact(row["answer"])
-    if kind=="list":
+    if kind in ("list","major"):
         check=reference["졸업과목목록"]
-        return (all(compact(title) in text for title in check["전공필수명"])
-                and "0학점" in text and "교양" in text and "전공선택" in text and "대학생활의설계" in text)
+        complete=(all(compact(title) in text for title in check["전공필수명"])
+                  and credits(text,0) and credits(text,check["필수학점"]))
+        if kind=="major":
+            return complete
+        return (complete and "교양" in text and bool(re.search("전공선택|전선",text))
+                and "대학생활의설계" in text and bool(re.search("택[일1]|한과목|선택|골라",text)))
     if kind=="course":
-        credits=reference["대학생활의설계"]["학점"]
-        return bool(re.search(rf"(?<![\d.]){credits}(?:\.0+)?학점|학점은{credits}(?:입니다|이에요)",text))
+        ref=reference["대학생활의설계"]
+        pages=row.get("source_pages") or []
+        bound=ref["원본PDF면"] in pages or bool(pages and ("대학생활의설계" in text or compact(ref["학수번호"]) in text))
+        return bound and (credits(text,ref["학점"]) or bool(re.search(rf"학점은{ref['학점']}(?:입니다|이에요)",text)))
     if kind=="waiver":
         g=reference["대학영어면제"]["교양"];t=reference["대학영어면제"]["졸업총학점"]
         if not {"general_total_credits","graduation_total_credits"}<=set(row.get("fields") or ()):return False
@@ -55,7 +65,7 @@ def check(url,build,source,out):
                  "recorded_utc":datetime.now(timezone.utc).isoformat()}
             reply=ask(client,row["question"],room_mode=True,room_id=room)
             room=reply.pop("_room")
-            correct=inspect(reply,kind,reference) if kind!="major" else all(compact(n) in compact(reply["answer"]) for n in reference["졸업과목목록"]["전공필수명"])
+            correct=inspect(reply,kind,reference)
             verified=(correct and reply["done"] and reply["first_s"] is not None and reply["done_s"] is not None
                       and (reply.get("writer") or {}).get("source")=="model_stream")
             append(out/"responses.jsonl",{**row,**reply,"passed":bool(verified)})

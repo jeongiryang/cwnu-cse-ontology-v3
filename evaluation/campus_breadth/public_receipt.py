@@ -56,6 +56,15 @@ def store(state, run):
         pending = database.with_suffix(".pending")
         with closing(sqlite3.connect(pending)) as dst:
             src.backup(dst)
+            if "observed_courses" in report:
+                from evaluation.campus_breadth.course_assessment import archive_graded_rooms, prepare
+                assets = state.parent / "audit-split-paired/campus-breadth"
+                source = Path((assets / "observed-course-source").read_text().strip())
+                previous = (assets / "paired-public-baseline").read_text().strip()
+                measured = source / ("holdout-" + previous + "-" + build)
+                prepare(source / "heldout-course-inputs.json", measured)
+                with dst:
+                    archive_graded_rooms(dst, measured)
             if dst.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise ValueError("Invalid public evaluation ledger")
         pending.replace(database)

@@ -12,6 +12,7 @@ import httpx
 
 from evaluation.campus_breadth.history_status import close
 from evaluation.campus_breadth.compare_successors import student_times
+from evaluation.campus_breadth.course_assessment import archive_graded_rooms, prepare
 from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
 from evaluation.qa_ledger import SCHEMA, save as save_attempt
@@ -23,6 +24,37 @@ BASE, BUILD = "a" * 40, "b" * 40
 
 
 class PublicCourseChecks(unittest.TestCase):
+    def test_graded_room_archive_keeps_each_builds_actual_prior_answer_and_query(self):
+        with TemporaryDirectory() as temp, closing(sqlite3.connect(":memory:")) as db:
+            folder=Path(temp)
+            bank=folder/"bank.json"
+            bank.write_text(json.dumps({"room":[["q1","first","fact A",[1]],["q2","next","fact B",[2]]]}))
+            raw=folder/"first-responses.jsonl"
+            builds=(BASE,BUILD)
+            with raw.open("w",encoding="utf8") as f:
+                for turn,word in enumerate(("first","next"),1):
+                    for i,sha in enumerate(builds):
+                        start=f"2026-10-01T01:00:0{2*turn+i}+00:00"
+                        row={"scene":"room","turn":turn,"id":f"q{turn}","key":f"q{turn}","question":word,
+                             "environment":"development","build":sha,"started_utc":start,"finished_utc":start,
+                             "done":True,"answer":word+sha[0],"trace":{"executed_cypher":[{"cypher":"RETURN $turn","parameters":{"turn":turn}}]}}
+                        f.write(json.dumps(row)+"\n")
+            def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+            save(folder/"complete.json",{"inputs_sha256":digest(bank),"responses_sha256":digest(raw),"edition":"PDF","builds":builds})
+            prepare(bank,folder)
+            for sha in builds:
+                marks={f"q{i}":{"grade":"P","reason":"ok","answer_sha256":hashlib.sha256((v+sha[0]).encode()).hexdigest()}
+                       for i,v in enumerate(("first","next"),1)}
+                save(folder/sha/"judgments.json",marks)
+            db.executescript(SCHEMA)
+            archive_graded_rooms(db,folder)
+            archive_graded_rooms(db,folder)
+            priors=db.execute("select primer, reference, utc from attempts where case_id='q2' order by build").fetchall()
+            self.assertEqual(priors,[("first / firsta","fact B","2026-10-01T01:00:04+00:00"),
+                                     ("first / firstb","fact B","2026-10-01T01:00:05+00:00")])
+            for table in ("attempts","queries","reviews"):
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM "+table).fetchone()[0],4)
+
     def test_total_threshold_ending_in_zero_is_not_a_zero_shortfall(self):
         reference={"대학영어면제":{"교양":[32,34,2],"졸업총학점":[128,130,2]}}
         row={"fields":["general_total_credits","graduation_total_credits"],

@@ -1,6 +1,5 @@
 """Prepare blind readers and bind the extra course checks to their captured answers."""
 import argparse
-from collections import defaultdict
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -9,6 +8,8 @@ from pathlib import Path
 from statistics import median
 
 from evaluation.campus_breadth.history_status import finding, unresolved
+from evaluation.campus_breadth.course_replay import room_history, run_name
+from evaluation.qa_ledger import current
 
 
 def read(path):
@@ -40,16 +41,33 @@ def prepare(bank, directory):
         selected = [r for r in rows if r["build"] == build]
         if [(r["scene"],r["turn"],r["key"],r["question"]) for r in selected] != expected:
             raise ValueError("Course questions or their preceding turns differ")
-        prior = defaultdict(list)
         cases = []
         with (arm / "responses.jsonl").open("w",encoding="utf8") as out:
-            for r in selected:
-                previous = prior[r["scene"]]
+            for r in room_history(selected):
                 case = source[r["scene"]][r["turn"] - 1]
-                cases.append({"key":r["key"],"id":r["id"],"question":r["question"],"expected":case[2],"references":case[3]})
-                out.write(json.dumps({**r,"primer":"\n".join(previous)},ensure_ascii=False) + "\n")
-                previous.append(r["question"]+" / "+r["answer"])
+                cases.append({**{k:r[k] for k in ("key","id","question","primer","fixture")},"expected":case[2],"references":case[3]})
+                out.write(json.dumps(r,ensure_ascii=False,separators=(",",":")) + "\n")
         write(arm / "cases.json",cases)
+        write(arm / "run-info.json",{"environment":"development","build":build,"inputs_sha256":proof["inputs_sha256"],
+                                     "responses_sha256":proof["responses_sha256"],"edition":proof["edition"]})
+
+
+def archive_graded_rooms(db, directory):
+    proof = read(directory / "complete.json")
+    for build in proof["builds"]:
+        arm = directory / build
+        label = run_name(proof["inputs_sha256"], build)
+        current(db, arm, label)
+        notes = arm / "source-review.json"
+        if notes.exists():
+            source_review = read(notes)
+            unresolved(read(arm / "findings.json"), source_review)
+            for item in source_review["items"]:
+                position, = db.execute("SELECT position FROM attempts WHERE run=? AND condition_key=?",
+                                       (label, item["key"])).fetchone()
+                db.execute("INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?,?)",
+                           (label, position, "source-review", "P", item["reference"] + " · " + item["reason"],
+                            item["answer_sha256"]))
 
 
 def time_stats(rows, key):
