@@ -70,6 +70,16 @@ class AuditDecisions(unittest.TestCase):
         self.assertEqual(rows["데이타통신"]["편성표 이수구분"],"전공필수")
         self.assertEqual(rows["데이타통신"]["제출 파일 인정학점"],3)
 
+    def test_two_named_rows_are_a_subtotal_even_when_the_next_sentence_requests_the_full_total(self):
+        ledger={"rules":[{"key":"total","earned":9}],"recognized":[{"name":"초급한국어","code":"","credits":1},
+                {"name":"우리시대의윤리","code":"","credits":2}],"issues":[],"excluded":[]}
+        for first in ("우리시대의윤리하고 초급한국어의 합계만 적었어요.","우리시대의윤리와 초급한국어를 적었어요."):
+            facts,rows=compound_ledger_fields(self.knowledge,first+" 이 둘의 학점 합계랑 파일 전체 총학점을 구분해 주세요.",ledger)
+            sums=facts["지정한 과목만의 인정학점 소계"]
+            self.assertEqual([s["합계"] for s in sums],[3])
+            self.assertEqual(facts["파일 전체 졸업 인정 총학점"]["earned"],9)
+            self.assertEqual({r["course_name"] for r in rows},{"초급한국어","우리시대의윤리"})
+
 
 if __name__ == "__main__":
     unittest.main()

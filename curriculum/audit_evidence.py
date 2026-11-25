@@ -89,10 +89,23 @@ def compound_ledger_fields(knowledge,question,ledger):
             status[c["course_name"]]=state
             matched[c["id"]]=c
         if status:extra["0학점 전공필수의 개별 이수 상태"]=status
+    preceding=[]
     for clause in clauses:
         courses=course_rows(knowledge,clause)
+        if (not courses and len(preceding)==2 and re.search(r"(?:이|그)(?:둘|두과목|두줄).{0,12}(?:합|소계)",clause)):
+            courses=preceding
+        else:
+            preceding=courses
         if not courses:continue
         courses.sort(key=lambda c:clause.find(norm(c["course_name"])) if norm(c["course_name"]) in clause else clause.find(norm(c["course_code"])))
+        located=[(c,m) for c in courses if (m:=re.search(re.escape(norm(c["course_name"]))+"|"+re.escape(norm(c["course_code"])),clause))]
+        located.sort(key=lambda x:x[1].start())
+        # A field after a coordinated list applies to all names. Separate fields
+        # between two names still bind to their own course only.
+        shared=len(located)>1 and all(re.fullmatch(r"(?:과|와|이?랑|하고|및|그리고|또는|또|은|는|도)*",
+                clause[prev.end():nxt.start()]) for (_,prev),(_,nxt) in zip(located,located[1:]))
+        joint_sum=shared and re.match(r"(?:의|을|를|만|두과목|두줄|인정학점|학점)*(?:합계|합산|소계|총합|더하면)",
+                                      clause[located[-1][1].end():])
         if re.search("봐주세요|살펴봐|내역에서.{0,80}확인해",clause):
             summary=extra.setdefault("제출 내역에서 확인을 요청한 과목",{})
             for c in courses:
@@ -103,7 +116,7 @@ def compound_ledger_fields(knowledge,question,ledger):
                 else:value="제출 내역에 기재되지 않음"
                 summary[c["course_name"]]=value
                 matched[c["id"]]=c
-        if 1<len(courses)<=6 and re.search("인정학점(?:의)?합|두(?:줄|과목).{0,10}합|둘만.{0,7}합",clause):
+        if 1<len(courses)<=6 and (joint_sum or re.search("인정학점(?:의)?합|두(?:줄|과목).{0,10}합|(?:이|그)?둘(?:의|만).{0,7}합",clause)):
             amounts={};pending=False
             for c in courses:
                 recorded=course_entries(ledger["recognized"],c)
@@ -111,14 +124,9 @@ def compound_ledger_fields(knowledge,question,ledger):
                 amounts[c["course_name"]]=None if unknown else sum(r["credits"] for r in recorded)
                 pending|=unknown
                 matched[c["id"]]=c
-            extra.setdefault("지정한 과목만의 인정학점 소계",[]).append({"과목별 인정학점":amounts,
-                "합계":None if pending else sum(amounts.values()),"미확정 행 존재":pending})
-        located=[(c,m) for c in courses if (m:=re.search(re.escape(norm(c["course_name"]))+"|"+re.escape(norm(c["course_code"])),clause))]
-        located.sort(key=lambda x:x[1].start())
-        # A field after a coordinated list applies to all names. Separate fields
-        # between two names still bind to their own course only.
-        shared=len(located)>1 and all(re.fullmatch(r"(?:과|와|이?랑|하고|및|그리고|또는|또|은|는|도)*",
-                clause[prev.end():nxt.start()]) for (_,prev),(_,nxt) in zip(located,located[1:]))
+            subtotal={"과목별 인정학점":amounts,"합계":None if pending else sum(amounts.values()),"미확정 행 존재":pending}
+            subtotals=extra.setdefault("지정한 과목만의 인정학점 소계",[])
+            if subtotal not in subtotals:subtotals.append(subtotal)
         for i,(c,match) in enumerate(located):
             rest=clause[match.end():]
             if shared:rest=clause[located[-1][1].end():]
