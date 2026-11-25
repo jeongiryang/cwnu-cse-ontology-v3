@@ -3,7 +3,10 @@ import json
 import re
 
 from .chat_rooms import model_history
+from .audit_scope import CSE
 from .context_resolution import TRACKS, credit_field, departments
+from .degree_courses import recommended_rows
+from .policy_calculations import policy_math
 from .query_trace import run
 from .study_sessions import study_session
 from .university_graph import DOC, course_title, norm
@@ -49,10 +52,41 @@ def file_observations(audit,text):
     return selected
 
 
+def additional_courses(knowledge,question,history,scopes):
+    """Recalculate the last stated balances and join them to this department's elective recommendations."""
+    q=norm(question)
+    if (scopes!=[CSE] or not history or not re.search("무슨|어떤|추천|뭘|골라",q)
+            or not re.search("더들|더수강|추가이수|추가로|보충",q)):return None
+    previous=history[-1]
+    if not previous.get("evidence"):return None
+    plan=policy_math(knowledge,previous["q"])
+    if not plan or "항목별 이수·부족 학점" not in plan.facts:return None
+    gaps=plan.facts["항목별 이수·부족 학점"]
+    if gaps.get("교양",{}).get("부족학점",0)<=0:return None
+    ids=[r["id"] for r in plan.rows]
+    if not set(ids).issubset(previous["evidence"]):return None
+    uni=knowledge.university
+    with knowledge.session() as session:
+        proof=[dict(id=row["id"],page=row["page"]) for row in run(session,"""
+            UNWIND $ids AS id MATCH (n:CurriculumLiteral {id:id})
+            MATCH (:SourcePage {excerpt_page:n.excerpt_page})-[:EXCERPT_OF]->(p:UniversityPage)
+            RETURN DISTINCT n.id AS id,p.physical AS page""",ids=ids)]
+        if {r["id"] for r in proof}!=set(ids):return None
+        offers=[r["r"] for r in run(session,FETCH,ids=recommended_rows(uni,scopes[0]))]
+    choices=[{"과목":r["name"],"학점":r["credits"],"구분":r["category"]}
+             for r in offers if r.get("name") and r.get("credits") and "교양" in norm(r.get("category",""))]
+    facts={"계산":plan.facts,"학과 권장 교양 예시":choices,"학생의 이수과목·영역 확인":False}
+    sources=proof+[{"id":r["id"],"page":r["page"]} for r in offers]
+    return {"현재 조회 학과":scopes,"추가 이수 선택 자료":facts},sorted({r["page"] for r in sources}),sources
+
+
 def contextual_packet(knowledge,question,history,audit):
     # Stored answers are used to resolve a reference, while every academic value comes from a new read.
     uni=knowledge.university
     scopes=find_scopes(knowledge,question,history)
+    if not audit:
+        choices=additional_courses(knowledge,question,history,scopes)
+        if choices:return choices
     source_ids=list(dict.fromkeys(turn["evidence"][i] for i in range(12) for turn in reversed(history)
                                  if i<len(turn.get("evidence",[]))))
     # Match the full, current edition even if the previous answer used an excerpt row.

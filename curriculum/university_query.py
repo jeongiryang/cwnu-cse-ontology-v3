@@ -134,6 +134,7 @@ class UniversityKnowledge:
         names=self.named_courses(question)
         codes=CODE_FIND.findall(question)
         if not names and not codes:return None
+        if len(set((a.upper(),b) for a,b in codes))>1:return None
         rest=norm(question)
         for name in names:rest=rest.replace(name," ")
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
@@ -175,6 +176,11 @@ class UniversityKnowledge:
             if len(subjects)==1:
                 plan=checklist_sources(self,question,subjects[0])
                 if plan:return plan
+        if re.search("전공필수|전필",q) and re.search("무슨|어떤|목록|과목명|과목.{0,3}알려|과목.{0,2}전부|전부.{0,4}과목",q):
+            subjects=departments(self.knowledge,question)
+            if (len(subjects)==1 and not CODE_FIND.search(question) and not self.named_courses(question)
+                    and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
+                return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
         if lookup and all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"]):
             return lookup
@@ -317,7 +323,13 @@ class UniversityKnowledge:
                 if r.get("credits") is not None:course_values.setdefault((r["code"],r["name"]),set()).add(r["credits"])
             if len(course_values)>1 and all(len(v)==1 for v in course_values.values()):
                 packet["서로다른과목의학점합계"]=sum(next(iter(v)) for v in course_values.values())
-        if op=="required":packet["서로다른필수과목수"]=len({(r["code"],r["name"]) for r in actual})
+        if op=="required":
+            courses={r["code"]:r for r in actual}
+            packet["서로다른필수과목수"]=len(courses)
+            if plan.get("fields")==["name","credits"] and courses and all(r.get("credits") is not None for r in courses.values()):
+                packet={"학과":plan["subjects"],"전공필수 과목명":[r["name"].rstrip(" ※*†‡") for r in courses.values()],
+                        "필수과목수":len(courses),"필수학점합계":sum(r["credits"] for r in courses.values()),
+                        "0학점 전공필수":[r["name"] for r in courses.values() if r["credits"]==0]}
         if op=="unmatched_course":packet["신청학과에서일치한편성행수"]=0
         if not selected:packet["관련원문조회결과"]="일치하는 근거 미확인"
         return packet,actual

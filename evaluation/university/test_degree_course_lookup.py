@@ -31,13 +31,17 @@ class DegreeCourseLookup(unittest.TestCase):
         plan=self.uni.select("컴공 졸업하려면 필수로 들어야 하는 과목 이름을 전부 알려줘")
         packet,rows=self.uni.retrieve(plan)
         required=packet["과목별 전공필수 전체"]
-        self.assertEqual((len(required),sum(r["학점"] for r in required)),(9,21))
-        self.assertEqual({r["이름"] for r in required if not r["학점"]},{"졸업논문","심층상담"})
-        self.assertEqual(packet["학점 요건에 맞춰 고르는 전공선택 편성 과목 수"],34)
-        areas=packet["교양 영역별 지정 과목과 선택 방식"]
-        self.assertIn("대학생활의설계",areas["기초교양 · 미래설계"])
-        self.assertTrue(any("택1" in v for v in areas["기초교양 · AI융합기초"]))
-        self.assertTrue(any("각 1과목" in v for v in areas["균형교양 · 사회와문화"]))
+        self.assertEqual((len(required),packet["전공필수 이수학점"]),(9,21))
+        self.assertEqual(set(packet["이수해야 하는 0학점 전공필수"]),{"졸업논문","심층상담"})
+        self.assertEqual(packet["전공선택 편성 과목 수"],34)
+        self.assertEqual(packet["학점배분표상 전공선택 합계"],57)
+        areas=packet["기초교양 영역별 이수법"]
+        self.assertIn("대학생활의설계",areas["미래설계"]["지정 과목"])
+        self.assertEqual(areas["AI융합기초"]["이수학점"],3)
+        self.assertIn("한 묶음에서 택1",areas["AI융합기초"])
+        self.assertEqual(packet["교양잔여 선택학점"],13)
+        self.assertFalse(packet["확대교양 별도 필수학점"])
+        self.assertTrue(any("각 1과목" in v for v in packet["균형교양"]["방법"]))
         self.assertEqual({33,261,262,263},{r["page"] for r in rows})
 
     def test_new_named_course_is_resolved_in_a_fresh_and_an_existing_room(self):

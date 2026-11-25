@@ -38,8 +38,14 @@ def credit_shortfalls(question,track,balances,exemption=None):
     if "graduation_total_credits" not in balances and re.search("총학점|총취득학점",canonical(question)):
         results[names["graduation_total_credits"]]={"원표 기준":track["graduation_total_credits"],"계산에 필요한 입력":"인정된 총학점"}
         fields.append("graduation_total_credits")
+    facts={"항목별 이수·부족 학점":results}
+    if len(balances)==2:
+        extra=results["교양"]["부족학점"]
+        facts["교양과 졸업총학점에 함께 인정되는 과목을 추가 취득할 경우"]={
+            "추가로 인정받을 교양학점":extra,"그 후 교양 부족":0,
+            "그 후 총학점 부족":max(0,results["졸업 총학점"]["부족학점"]-extra)}
     if exemption:fields.extend(["credit_recognition","replacement_general_credits_required"])
-    return planned({"항목별 이수·부족 학점":results},[track,exemption] if exemption else [track],*fields)
+    return planned(facts,[track,exemption] if exemption else [track],*fields)
 
 
 def general_credit_amount(question):
@@ -198,14 +204,14 @@ def policy_math(knowledge, question):
     if current_scope and not exempt and re.search("부족|모자|더필요",q) and not re.search("면제|추가이수|예상|친구|비교|초과|편입",q):
         balances=stated_balances(question)
         if len(balances)==2:return credit_shortfalls(question,track,balances)
-    if current_scope and exempt and credited and not re.search(r"\d+점|각각|부족분|몇점|신청방법|구비서류",q):
+    if current_scope and exempt and credited and not stated_balances(question) and not re.search(r"\d+점|각각|부족분|몇점|신청방법|구비서류",q):
         clause=next((r for r in knowledge.rules if r.get("kind")=="Exemption" and r.get("credit_recognition") is False and r.get("replacement_general_credits_required")),None)
         if clause:
             return planned({},[track,clause],"credit_recognition","replacement_general_credits_required","general_total_credits")
     if "대학영어" in q and len(selected)==1 and re.search("졸업.{0,6}총학점|졸업최소|총학점목표",q) and re.search("목표|기준|최소",q) and re.search("내려가|줄어|낮아|감소",q) and current_scope:
         return planned({},[track,*one],"graduation_total_credits")
     explicit_years=re.findall(r"(?<!\d)(\d{2}|(?:19|20)\d{2})(?=학번|학년도|년교육과정)",q) if english else []
-    if english and all(y in ("26","2026") for y in explicit_years) and "교양" in q and re.search("부족|모자|남|더들|더필요|맞아요|계산",q) and not re.search("편입|예외|사범|간호|야간|계약학과|재직|성인학습|소급|상한|과거",q):
+    if english and all(y in ("26","2026") for y in explicit_years) and "교양" in q and re.search("부족|모자|남|더들|더필요|맞아요|맞나요|계산|충족|채운|채웠",q) and not re.search("편입|예외|사범|간호|야간|계약학과|재직|성인학습|소급|상한|과거",q):
         balances=stated_balances(question)
         if balances:
             rows=[r for r in linked_rules(knowledge,"english-exemption-scales","EXEMPTION_SCORE") if r.get("replacement_general_credits_required")]

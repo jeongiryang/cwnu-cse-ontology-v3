@@ -23,6 +23,11 @@ def general_rule_source(row):
                                     "이수면제" in text and "학점인정" in text)
 
 
+def recommended_rows(university,department):
+    return [k for k in university.by_dept[department] if "권장교과목" in norm(university.units[k]["caption"])
+            and university.units[k]["kind"] in ("교과목","표행") and "학수번호=" in university.units[k]["text"]]
+
+
 def checklist_sources(university,question,department):
     q=norm(question)
     local=[university.units[k] for k in university.by_dept[department]]
@@ -36,15 +41,14 @@ def checklist_sources(university,question,department):
     if not offerings:return None
     breakdown=[r["id"] for r in local if r["kind"]=="표행" and r["page"]==track["page"]
                and "학점배분" in norm(r["caption"]) and "전공선택" in norm(r["text"])]
-    recommendation=[r["id"] for r in local if "권장교과목" in norm(r["caption"])
-                    and r["kind"] in ("표행","교과목") and "학수번호=" in r["text"]]
+    recommendation=recommended_rows(university,department) if re.search("권장|추천",q) else []
     ids=[track["id"],*(r["id"] for r in offerings),*breakdown,*recommendation,*university.general_rules]
     return {"op":"degree_courses","subjects":[department],"track":track["track"],"assumed_track":not explicit,
             "ids":list(dict.fromkeys(ids))}
 
 
 def checklist_packet(plan,rows,track_values):
-    required={};electives=set();general=defaultdict(list);notes=[];recommended=[];breakdown={}
+    required={};electives=set();general=defaultdict(dict);notes=[];recommended=[];breakdown={}
     track=next(r for r in rows if r["kind"]=="학점구조")
     for r in rows:
         if r["kind"]=="본문":
@@ -66,15 +70,38 @@ def checklist_packet(plan,rows,track_values):
                 if v:columns[norm(k)].append(v)
             if columns["구분"] and columns["영역"] and columns["이수방법"]:
                 area=re.sub(r"^\s*\d+\s*[.]\s*","",columns["영역"][0])
-                key=f'{norm(columns["구분"][0])} · {area}'
-                general[key]=list(dict.fromkeys([*general[key],*columns["이수방법"]]))
+                category=norm(columns["구분"][0])
+                rule=general[category].setdefault(area,{"방법":[]})
+                rule["방법"]=list(dict.fromkeys([*rule["방법"],*columns["이수방법"]]))
+                amounts=next((v for k,v in columns.items() if k.startswith("최소이수학점")),[])
+                if category=="기초교양" and amounts and amounts[0].isdecimal():rule["학점"]=int(amounts[0])
         if "학점배분" in norm(r["caption"]):
             labels=[norm(v) for k,v in pairs if norm(k)=="구분"]
             total=next((int(v) for k,v in pairs if norm(k)=="총계" and v.isdecimal()),None)
             if len(labels)>1 and total is not None:breakdown[" · ".join(dict.fromkeys(labels))]=total
-    return {"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정으로 단일전공 기준 안내":plan["assumed_track"],
-            "학점구조표":track_values(track),"과목별 전공필수 전체":list(required.values()),
-            "학점 요건에 맞춰 고르는 전공선택 편성 과목 수":len(electives),
-            "학점배분표의 전공선택 구성":breakdown if track.get("advanced") else {},
-            "교양 영역별 지정 과목과 선택 방식":dict(general),"교양 적용 예외 근거":notes,
-            "학과 권장 교과목":list(dict.fromkeys(recommended))}
+    foundation={}
+    for area,rule in general.get("기초교양",{}).items():
+        methods=rule["방법"]
+        choose_one=any("택1" in norm(m) for m in methods)
+        options=[m for m in methods if norm(m)!="택1"]
+        foundation[area]={"이수학점":rule.get("학점"),
+                          "한 묶음에서 택1" if choose_one else "지정 과목":options}
+    balanced=general.get("균형교양",{})
+    values=track_values(track)
+    packet={"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정":plan["assumed_track"],
+            "과목별 전공필수 전체":[r["이름"] for r in required.values()],"전공필수 이수학점":values.get("전공필수"),
+            "이수해야 하는 0학점 전공필수":[r["이름"] for r in required.values() if r["학점"]==0],
+            "전공선택 편성 과목 수":len(electives),"전공선택 최소학점":values.get("전공선택"),"심화전공 학점":values.get("심화전공"),
+            "교양 총학점":values.get("교양합계"),"기초교양 영역별 이수법":foundation,
+            "균형교양":{"학점":values.get("균형교양"),"영역":list(balanced),"방법":list(dict.fromkeys(m for v in balanced.values() for m in v["방법"]))},
+            "교양잔여 선택학점":values.get("교양잔여"),"확대교양 별도 필수학점":values.get("확대교양"),
+            "졸업 총학점":values.get("졸업총학점")}
+    if breakdown and track.get("advanced"):
+        packet["학점배분표상 전공선택 합계"]=sum(breakdown.values())
+    if recommended:packet["학과 권장 교과목"]=list(dict.fromkeys(recommended))
+    if any("이수면제" in norm(note) and "학점인정이아니" in norm(note) for note in notes):
+        packet["대학영어 면제시 학점 자동부여"]=False
+    ordinary=next((int(m[1]) for note in notes if (m:=re.search(r"교양과목이수학점은(\d+)학점이상",norm(note)))),None)
+    if ordinary!=values.get("교양합계") or not values.get("균형교양"):
+        packet["교양 적용 예외 원문"]=notes
+    return packet
