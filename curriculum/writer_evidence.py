@@ -152,6 +152,11 @@ SYSTEM = """창원대 컴퓨터공학과 교육과정 조교로서 학생이 물
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "교과목 개별 이수 의무" in evidence:
+        system=("교육과정 조교다. 이 학생이 그 과목 자체를 반드시 이수해야 하는지 먼저 답하고 편성표 이수구분을 근거로 든다. "
+                "전공필수는 0학점이어도 이수해야 하고 전공선택은 그 과목 자체가 필수는 아니다. 교양은 영역의 지정 또는 선택 규정과 "
+                "적용 예외로 판단한다. 선택 영역의 후보 한 과목을 개인 필수로 단정하지 않는다. 주어진 학점과 학생이 따로 물은 속성도 짧게 답한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence["교과목 개별 이수 의무"],ensure_ascii=False)}]
     if "입학연도별 이수학점 원표" in evidence or "산학협력 인증 교과목 인정기준" in evidence:
         system=("교육과정 조교다. 학생이 물은 적용 학년도·구분의 표와 주석을 이용해 두세 문장으로 답한다. "
                 "교양·전공 소계와 전체 졸업학점은 각각 다른 열이다. 제시한 학점이 있으면 해당 소계와만 비교한다. "

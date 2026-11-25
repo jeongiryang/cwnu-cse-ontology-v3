@@ -92,6 +92,19 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(any("각 1과목" in v for v in packet["균형교양"]["방법"]))
         self.assertEqual({33,34,49,261,262,263},{r["page"] for r in rows})
 
+    def test_stated_credit_does_not_hide_the_question_about_mandatory_attendance(self):
+        for question,department,category in (("졸업논문은 0학점인데도 꼭 이수해야 해요?","컴퓨터공학과","전공필수"),
+                                             ("체육학과 구급법은 안 들어도 돼요?","체육학과","전공선택")):
+            plan=self.uni.catalog_lookup(question,[department])
+            packet,_=self.uni.retrieve(plan)
+            course=packet["교과목 개별 이수 의무"]["과목 편성표"][0]
+            self.assertEqual(course["이수구분"].replace(" ",""),category)
+            self.assertNotIn("지정한 과목표 열",packet)
+        for name,method in (("대학생활의설계","대학생활의설계"),("인공지능과디지털사회","택1")):
+            packet,rows=self.uni.retrieve(self.uni.select(name+" 과목을 꼭 들어야 해요?"))
+            evidence=packet["교과목 개별 이수 의무"]["교양 영역의 이수방법과 적용 예외"]
+            self.assertTrue(any("이수방법="+method in rule.replace(" ","") for rule in evidence))
+
     def test_new_named_course_is_resolved_in_a_fresh_and_an_existing_room(self):
         question="대학생활의설계 몇 학점이야?"
         history=[{"n":1,"q":"컴공 졸업 과목","a":"이전 답","resolved":"컴퓨터공학과 졸업 과목",
