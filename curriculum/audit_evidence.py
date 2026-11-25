@@ -5,6 +5,7 @@ from .personal_courses import CLAUSES, course_entries
 from .retrieval import explicit_title_spans, norm
 from .transcript import decision_facts, ledger_values
 from .query_trace import run
+from .ledger_query_values import submission_measures
 from .university_graph import DOC
 
 
@@ -23,7 +24,7 @@ def certification_sources(knowledge, excerpt, original):
         return [dict(row) for row in rows]
 
 
-def audit_packet(knowledge, claims, ledger, question):
+def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     facts=ledger_values(claims,ledger)
     if facts.get("전체판정") or "판정" in facts or re.search("최종|졸업(?:자격)?인증|졸업.{0,5}(?:가능|확정|판정|할 수)",question):
         facts.update(decision_facts(ledger))
@@ -49,6 +50,9 @@ def audit_packet(knowledge, claims, ledger, question):
     if facts.get("확인사항"):
         facts["확인할항목"]=[v for x in facts["확인사항"] for v in (x.get("미확정근거") or {}).get("확인항목",[])]
     extra,offerings=compound_ledger_fields(knowledge,question,ledger)
+    filtered,filtered_rows,_=file_lookup if file_lookup is not None else submission_measures(knowledge,question,ledger)
+    extra.update(filtered)
+    offerings.extend(filtered_rows)
     if course_status:=facts.get("과목별인정"):
         rows.extend(c for c in course_rows(knowledge,question) if c["course_name"] in course_status)
     if extra:

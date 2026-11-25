@@ -11,6 +11,7 @@ from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
+from .ledger_query_values import submission_measures
 from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
@@ -152,6 +153,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if not service:
             third_party=other_record_request(question)
             local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None
+            file_lookup=submission_measures(knowledge,question,audit) if audit and not third_party else ({},[],[])
+            if not local and file_lookup[0]:local=({},file_lookup[2],["recognized"])
             if third_party:
                 service=service_answer(question,knowledge) or {"처리":"타인의 이수내역 열람 불가","대상":"본인 이수내역"}
             if not (local or service):
@@ -188,7 +191,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             if local:
                 claims,pages,fields=local
                 if not isinstance(claims,dict):raise TypeError("개인 판정값 형식 오류")
-                ledger_facts,offerings=audit_packet(knowledge,claims,audit,question)
+                ledger_facts,offerings=audit_packet(knowledge,claims,audit,question,file_lookup)
+                pages=sorted(set(pages)|set(file_lookup[2]))
                 if offerings:
                     verified=await asyncio.to_thread(knowledge.fetch,[r['id'] for r in offerings])
                     evidence=[{'id':r['id'],'page':r['page']} for r in verified]

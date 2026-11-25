@@ -6,6 +6,7 @@ import unittest
 
 from curriculum.audit_context import select_audit
 from curriculum.audit_evidence import audit_packet, compound_ledger_fields
+from curriculum.ledger_query_values import submission_measures
 from curriculum.personal_courses import bind_ledger_courses, personal_course_answer
 from curriculum.transcript import audit, decision_facts
 
@@ -40,6 +41,32 @@ class AuditDecisions(unittest.TestCase):
     def test_previous_ticket_without_separate_verdicts(self):
         legacy = {"status": "충족", "recognized": [], "excluded": [], "rules": [], "issues": []}
         self.assertEqual(decision_facts(legacy)["졸업인증"], "확인 필요")
+
+    def test_grade_subtotal_only_uses_confirmed_rows_with_a_known_grade(self):
+        question="제 파일에서 P로 획득한 학점만의 합, 철회한 네트워크프로그래밍의 인정분, 다른 성적까지 포함한 총합을 나눠 줄래요?"
+        ledger={"rules":[{"key":"total","earned":12}],"recognized":[
+            {"row":"표!2","name":"실습","credits":6},{"row":"표!3","name":"실험","credits":1},
+            {"row":"표!4","name":"다른 성적","credits":5}],
+            "_submitted_grades":{"표!2":"P","표!3":"PASS","표!4":"A0","표!5":"P"},
+            "excluded":[{"row":"표!5","course":"네트워크프로그래밍"}]}
+        values,_,_=submission_measures(self.knowledge,question,ledger)
+        self.assertEqual(values["성적등급별 인정학점"]["등급 소계"],7)
+        self.assertEqual(values["질문한 제외 행의 인정학점"],{"네트워크프로그래밍":0})
+        self.assertEqual(values["파일 전체 졸업 인정 총학점"]["earned"],12)
+        del ledger["_submitted_grades"]
+        values,_,_=submission_measures(self.knowledge,question,ledger)
+        self.assertIn("확인할 자료",values["성적등급별 인정학점"])
+
+    def test_offering_credits_filter_searches_all_confirmed_rows(self):
+        course=next(c for c in self.knowledge.courses if c["credits"]==6)
+        rows=[{"name":course["course_name"],"code":course["course_code"],"credits":6}]
+        ledger={"recognized":rows,"rules":[{"key":"major","label":"전공","earned":9},
+                                           {"key":"general","label":"교양","earned":3}]}
+        values,offerings,_=submission_measures(self.knowledge,
+            "파일 전체의 전공 소계와 교양 소계를 나누고 6학점으로 편성된 과목명을 써 주세요.",ledger)
+        self.assertEqual(values["파일 전체의 이수구분별 인정학점"],{"전공":9,"교양":3})
+        self.assertEqual([row["id"] for row in offerings],[course["id"]])
+        self.assertEqual(values["파일에서 해당 편성학점으로 인정된 과목"]["과목명"],[course["course_name"]])
 
     def test_named_courses_in_the_uploaded_list_keep_their_own_awarded_category_and_credit(self):
         names=["컴퓨터네트워크","취업과진로"]

@@ -117,7 +117,7 @@ def personal_course_answer(knowledge, question, result):
     count_requested=bool(re.search("인정된(?:수업이몇|과목수)|몇(?:개가인정|과목.{0,5}인정)|인정.{0,5}몇과목",q))
     sum_requested=bool(re.search("소계|합산|둘을합|둘만|둘로취득한학점|더하면|두(?:과목|줄).{0,9}합|인정학점합계",q))
     multi=2<=len(courses)<=6 and (count_requested or sum_requested or re.search("둘다|각각|빠진쪽|빠진과목",q))
-    if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총|총(?:인정|취득)?학점|졸업인정총",q):
+    if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총|총(?:인정|취득)?학점|졸업인정총|파일전체|다른성적.{0,8}총합",q):
         course_status={};numbers=[];accepted=0;pages=[c["excerpt_page"] for c in courses]
         category_requested=re.search("인정구분|이수구분|교양쪽|전공쪽|교양.{0,10}전공|전공.{0,10}교양",q)
         for c in courses:

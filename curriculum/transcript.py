@@ -209,6 +209,8 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
                  english_exempt=english_exempt,international=international,complete_allocation=allocation)
     result=evaluate_ledger(knowledge,plan,recognized,pending,excluded,context)
     result["_issue_facts"]=issue_facts
+    if mode=="transcript":
+        result["_submitted_grades"]={r["row"]:str(r["grade"]).strip().upper() for r in rows if r.get("grade")}
     return result
 
 
