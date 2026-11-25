@@ -26,15 +26,22 @@ def ledger_statement_matches(data, text):
                        r"한과목만|하나만수강|택일|동시수강불가|중복수강불가)")
         return re.search(restriction, value) is None
     decisions = data.get("판정 항목별 결과")
+    if "졸업인증의 공식 결과" in data:
+        decisions = {"졸업인증": data["졸업인증의 공식 결과"]}
     if not decisions:
         return True
     labels = list(re.finditer(r"이수(?:요건|조건)|졸업인증", value))
-    if not any(m.group() == "졸업인증" for m in labels) or not any(m.group() != "졸업인증" for m in labels):
+    def label_key(match):
+        return "졸업인증" if match.group() == "졸업인증" else "학점·과목 이수요건"
+    if {label_key(m) for m in labels} != set(decisions):
         return False
     for index, match in enumerate(labels):
         part = value[match.end():labels[index + 1].start() if index + 1 < len(labels) else None]
-        status = decisions["졸업인증" if match.group() == "졸업인증" else "학점·과목 이수요건"]
-        observed = re.search(r"미충족|충족하지(?:못|않)|충족되지않|충족|확인(?:이)?필요|별도확인|확인해야", part)
+        status = decisions[label_key(match)]
+        if re.search(r"확인(?:이)?필요(?:하지않|없)|확인할필요(?:가)?없",part):
+            return False
+        observed = re.search(r"미충족|충족하지(?:못|않)|충족되지않|충족|확인(?:이)?필요|"
+                             r"별도(?:로)?확인|확인(?:해|하셔|하여)야|확인할필요",part)
         if not observed:
             return False
         claim = observed.group()
@@ -373,7 +380,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and ("같은 균형교양 영역" in data or "판정 항목별 결과" in data):
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -545,8 +552,8 @@ def changed_ledger_totals(q,facts):
     if "졸업인증" in q:
         if not facts.get("졸업인증"):
             return []
-        sections.append(("졸업인증의 현재 확인 상태를 학생에게 짧게 알려준다.",
-                         {"졸업인증의 공식 결과":facts["졸업인증"]},["졸업인증",facts["졸업인증"]]))
+        sections.append(("졸업인증 항목의 현재 상태를 학생에게 자연스러운 한 문장으로 알려준다.",
+                         {"졸업인증의 공식 결과":facts["졸업인증"]},["졸업인증"]))
     return sections
 
 

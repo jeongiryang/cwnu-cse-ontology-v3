@@ -123,6 +123,11 @@ class AuditDecisions(unittest.TestCase):
         self.assertTrue(ledger_statement_matches(evidence,"학점·과목 이수요건은 미충족이고 졸업인증은 확인이 필요합니다."))
         self.assertFalse(ledger_statement_matches(evidence,"졸업인증은 미충족이고 학점·과목 이수요건은 확인 필요입니다."))
         self.assertFalse(ledger_statement_matches(evidence,"졸업인증은 확인이 필요합니다."))
+        certification={"졸업인증의 공식 결과":"확인 필요"}
+        self.assertTrue(ledger_statement_matches(certification,"졸업인증은 별도로 확인하셔야 합니다."))
+        self.assertTrue(ledger_statement_matches(certification,"졸업인증은 확인이 필요합니다."))
+        self.assertFalse(ledger_statement_matches(certification,"졸업인증은 확인이 필요하지 않습니다."))
+        self.assertFalse(ledger_statement_matches(certification,"졸업인증은 충족했습니다."))
         self.assertTrue(any("이공계열" in m for m in table["충족되지 않은 영역의 원문 이수방법"]))
         self.assertTrue(any(r.get("course_code")=="GEA8811" for r in sources))
 
