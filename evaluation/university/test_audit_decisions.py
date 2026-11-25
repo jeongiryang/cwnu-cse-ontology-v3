@@ -68,6 +68,19 @@ class AuditDecisions(unittest.TestCase):
         self.assertEqual([row["id"] for row in offerings],[course["id"]])
         self.assertEqual(values["파일에서 해당 편성학점으로 인정된 과목"]["과목명"],[course["course_name"]])
 
+    def test_course_title_containing_foundation_is_not_a_foundation_credit_request(self):
+        course={"name":"생성형AI기초","code":"GEA8834","credits":1,"category":"균형교양","page":7}
+        def rule(key):
+            return {"key":key,"label":key,"status":"확인 필요","earned":0,"pages":[1]}
+        ledger={"recognized":[course],"excluded":[],"issues":[],"record_complete":False,
+                "rules":[rule(k) for k in ("general","foundation","remaining","major")]}
+        question="잔여 인정분, 전공 인정분, 교양까지 합한 파일 총합은요? 인정된 생성형AI기초의 학수번호도 알려 주세요."
+        _,_,fields=select_audit(question,ledger)
+        self.assertIn("general",fields)
+        self.assertNotIn("foundation",fields)
+        _,_,fields=select_audit("제 파일에서 기초교양 인정학점과 생성형AI기초의 학수번호를 알려 주세요.",ledger)
+        self.assertIn("foundation",fields)
+
     def test_named_courses_in_the_uploaded_list_keep_their_own_awarded_category_and_credit(self):
         names=["컴퓨터네트워크","취업과진로"]
         offerings=[c for c in self.knowledge.courses if c["course_name"] in names]

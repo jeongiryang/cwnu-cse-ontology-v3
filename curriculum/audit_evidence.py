@@ -51,6 +51,10 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
         facts["확인할항목"]=[v for x in facts["확인사항"] for v in (x.get("미확정근거") or {}).get("확인항목",[])]
     extra,offerings=compound_ledger_fields(knowledge,question,ledger)
     filtered,filtered_rows,_=file_lookup if file_lookup is not None else submission_measures(knowledge,question,ledger)
+    if "성적등급별 인정학점" in filtered and claims.keys()=={"인정과목","인정학점합계"}:
+        # This fallback adds every name mentioned, including the subject of an unrelated code lookup.
+        facts.pop("인정학점합계",None)
+        facts.pop("인정과목",None)
     extra.update(filtered)
     offerings.extend(filtered_rows)
     if course_status:=facts.get("과목별인정"):

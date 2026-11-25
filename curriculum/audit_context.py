@@ -108,23 +108,31 @@ def select_audit(question, result):
         if not overall and not re.search("잔여.*(?:다채|몇학점|얼마|인정)|(?:확인된|확정된).*잔여",q):
             return dict(확인사항=rows[:6]),result["pages"],["issues"]
         selected_issues=rows[:6]
+    # Words inside a course name describe that course, not the requested degree rule.
+    titles = {norm(x["name"]) for x in result["recognized"]}
+    titles.update(norm(x.get("course")) for x in [*result["excluded"],*issues])
+    titles.update(norm(v) for v in rules.get("required_courses",{}).get("missing_items",[]))
+    category_question=q
+    for title in sorted(titles,key=len,reverse=True):
+        if title and re.search("기초|균형|교양|심화|전공선택|전공필수",title):
+            category_question=category_question.replace(title," ")
     selected = []
     if re.search("잔여|잔여분",q): selected.append("remaining")
     if re.search("총학점|총인정|인정총|졸업인정총|전체학점|전체인정|졸업총|전체취득|전체랑교양|총량|합쳐총몇|부족한학점이0",q): selected.append("total")
     if overall and re.search(r"\d{1,3}학점이?(?:인정|잡|반영)",q):selected.append("total")
-    if "균형" not in q and "기초" not in q and "영역" in q and re.search("빠[진졌]|비어|누락|부족|우선",q):
+    if "균형" not in category_question and "기초" not in category_question and "영역" in category_question and re.search("빠[진졌]|비어|누락|부족|우선",category_question):
         for k in ("balanced_areas","foundation_areas"):
             if rules.get(k,{}).get("missing_items"):selected.append(k)
-    if "균형" in q:
-        areas=re.search("영역|분야|빠진|빠졌|누락",q)
-        if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정(?:학점|수치)",q):selected.append("balanced")
+    if "균형" in category_question:
+        areas=re.search("영역|분야|빠진|빠졌|누락",category_question)
+        if not areas or re.search("균형교양(?:의)?(?:학점|총량)|균형(?:교양)?인정(?:학점|수치)",category_question):selected.append("balanced")
         if areas:selected.append("balanced_areas")
-    if "기초" in q and "전공기초" not in q:
-        if re.search("기초(?:교양)?영역",q):selected.append("foundation_areas")
-        if not "foundation_areas" in selected or re.search("기초교양인정학점|기초교양몇",q):selected.append("foundation")
-    if re.search("교양",q) and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|교양인정|전체교양|교양전체",q)): selected.append("general")
-    if re.search("전공선택|전선|심화",q): selected.append("major_elective")
-    if re.search(r"전공필수|전필|필수상담|(?<!\d)0학점|영학점",q):
+    if "기초" in category_question and "전공기초" not in category_question:
+        if re.search("기초(?:교양)?영역",category_question):selected.append("foundation_areas")
+        if "foundation_areas" not in selected or re.search("기초교양인정학점|기초교양몇",category_question):selected.append("foundation")
+    if "교양" in category_question and (not any(k in selected for k in ("balanced","balanced_areas","foundation","foundation_areas")) or re.search("교양총|교양합계|교양인정|전체교양|교양전체",category_question)): selected.append("general")
+    if re.search("전공선택|전선|심화",category_question): selected.append("major_elective")
+    if re.search(r"전공필수|전필|필수상담|(?<!\d)0학점|영학점",category_question):
         names_needed=re.search(r"과목|두개|상담|무엇|이름|(?<!\d)0학점|빠[진져졌]|없는|f받|뭐|머|취득하지",q)
         credits_needed=re.search("몇학점|몇점|학점합|부족학점|필수학점|전공필수몇|전공필수(?:로인정|인정|부족)|인정전공필수",q)
         if names_needed:selected.append("required_courses")
@@ -137,9 +145,6 @@ def select_audit(question, result):
     if re.search("필수과목|졸업논문|심층상담|알고리즘|운영체제|컴퓨터구조",q) and re.search("안채|미이수|빠[졌진]|누락|못채|없[어는나]",q):
         selected.append("required_courses")
     for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제"),("db개론","데이타베이스개론")):q=q.replace(alias,full)
-    titles = {norm(x["name"]) for x in result["recognized"]}
-    titles.update(norm(x.get("course")) for x in [*result["excluded"],*issues])
-    titles.update(norm(v) for v in rules.get("required_courses",{}).get("missing_items",[]))
     spans=[(m.start(),m.end(),title) for title in titles if title for m in re.finditer(re.escape(title),q)]
     mentioned={title for a,b,title in spans if not any(c<=a and b<=d and (a,b)!=(c,d) for c,d,_ in spans)}
     named=[x for x in result["recognized"] if norm(x["name"]) in mentioned or (x["code"] and norm(x["code"]) in q)]
