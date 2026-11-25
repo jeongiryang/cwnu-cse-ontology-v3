@@ -119,6 +119,7 @@ class DegreeCourseLookup(unittest.TestCase):
     def test_general_education_area_category_and_competency_are_distinct(self):
         for question,expected in (
                 ("GEA8649 이거 어느 교양 영역 과목이고 핵심역량은 뭘로 잡혀요?",{"영역":"인문예술","핵심역량":"실용적융복합"}),
+                ("GEA5051은 균형교양이야 확대교양이야? 어느 영역인지도 알려줘.",{"이수구분":"확대교양","영역":"언어의세계"}),
                 ("GEA8602 교양구분이랑 영역명 머에여",{"이수구분":"확대교양","영역":"소양교육"})):
             packet,_=self.uni.retrieve(self.uni.select(question))
             row=packet["2026창원캠퍼스편람"][0]

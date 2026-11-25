@@ -255,7 +255,9 @@ class UniversityKnowledge:
                     by_code=by_title
                 return {"op":"course_identity","subjects":scope,"ids":list(dict.fromkeys([*by_title,*by_code])),
                         "title_ids":by_title,"code_ids":by_code,"entered_code":code}
-        stated_category=bool(re.search("전공필수|전공선택|기초교양|균형교양|확대교양|전필|전선",rest))
+        categories=set(re.findall("전공필수|전공선택|기초교양|균형교양|확대교양|전필|전선",rest))
+        if len(categories)>1 and "category" not in fields:fields.append("category")
+        stated_category=bool(categories)
         verify_offering=bool(stated_category and re.search("옮|입력|기입|적었|적어|써주|썼|맞|구분",rest))
         if verify_offering and "category" not in fields:fields.append("category")
         obligation=bool(COURSE_OBLIGATION.search(rest))

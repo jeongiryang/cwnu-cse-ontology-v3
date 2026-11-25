@@ -82,10 +82,12 @@ def printed_course_fields(pairs):
     labels=[norm(label.split(" / ")[-1]).replace("/","") for label,_ in pairs]
     fields={}
     for key,names in (("category",("이수구분",)),("year",("개설학년","이수학년","학년")),
-                      ("term",("개설학기","이수학기","학기")),("competency",("핵심역량",)),
+                      ("term",("개설학기","이수학기","학기")),
                       ("related_department",("관련학과","관련학과명"))):
         values=[value for h,(_,value) in zip(labels,pairs) if h in names]
         if len(values)==1 and values[0]:fields[key]=values[0]
+    competencies=[value for header,value in pairs if norm(header.split(" / ")[0])=="핵심역량"]
+    if len(competencies)==1 and competencies[0]:fields["competency"]=competencies[0]
     for header in ("개설학년학기","이수학년학기","학년학기","개설학기"):
         indices=[i for i,h in enumerate(labels) if h==header]
         if len(indices)==2 and indices[1]==indices[0]+1:
