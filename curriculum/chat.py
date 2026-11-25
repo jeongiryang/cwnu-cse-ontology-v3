@@ -113,7 +113,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
         if university and not service and not audit and not other_record_request(question):
             room_scope=trace.get("conversation",{})
-            plan=university.catalog_lookup(question,room_scope["course_subjects"]) if "course_subjects" in room_scope else None
+            plan=room_scope.get("ordered_course_plan")
+            if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
                 plan=university.historical_credits.plan(question,reference)

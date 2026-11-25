@@ -194,6 +194,11 @@ async def resolve(knowledge,models,question,prior,audit=None):
     pending=last.get("pending")
     named=departments(knowledge,question)
     university=getattr(knowledge,"university",None)
+    prior_subjects=departments(knowledge,last.get("resolved") or last["q"])
+    paired=getattr(university,"ordered_course_plan",None)
+    if paired and not audit and not pending and (not named or not prior_subjects or named==prior_subjects):
+        pair=paired(question,last["q"],named or prior_subjects)
+        if pair:return {"action":"lookup","lookup":question,"ordered_course_plan":pair,"turns":[last["n"]]}
     handbook=getattr(university,"handbook",None)
     if handbook and not audit and re.search("그과정|방금물어본쪽|앞의과정|처음말한과정",q):
         previous_program=handbook.named_program(norm(last.get("resolved") or last["q"]))

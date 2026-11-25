@@ -27,12 +27,13 @@ CHAPTER_CUES = {
 TOPIC = {chapter: re.compile(pattern) for chapter, pattern in CHAPTER_CUES.items()}
 COURSE_COLUMNS = {"과목명": "과목", "교과목명": "과목", "학수번호": "학수번호",
                   "개설학과": "개설학과", "이수구분": "이수구분", "학점": "편성학점",
-                  "개설학기": "개설학기", "이수학기": "개설학기"}
+                  "개설학기": "개설학기", "이수학기": "개설학기","이론":"이론시수","실기":"실기시수"}
 PROGRAM_ROWS = """MATCH (p:UniversityPage)-[:HAS_TABLE]->(t)-[:HAS_ROW]->(h:UniversityEvidence {row:0})
 WHERE p.chapter IN $chapters AND h.text CONTAINS '학수번호'
 MATCH (t)-[:HAS_ROW]->(r:UniversityEvidence)-[:STARTS_CELL]->(c:UniversityCell)
 WHERE r.row>0
-RETURN r.id AS id,r.page AS page,r.chapter AS chapter,r.values AS headers,h.values AS first_header,
+OPTIONAL MATCH (t)-[:HAS_ROW]->(sub:UniversityEvidence {row:1})
+RETURN r.id AS id,r.page AS page,r.chapter AS chapter,r.department AS department,r.values AS headers,h.values AS first_header,sub.values AS second_header,
 collect([c.c0,c.text]) AS cells"""
 
 THESIS_ROWS = """MATCH (p:UniversityPage {chapter:$chapter})-[:HAS_EVIDENCE]->(r)-[:STARTS_CELL]->(c:UniversityCell)
@@ -49,11 +50,12 @@ def values(row):
     return {norm(k): v for k, v in json.loads(row)}
 
 
-def offerings(headers, cells, first_header):
+def offerings(headers, cells, first_header, second_header):
     """Preserve line position within vertically merged cells, including zero-credit rows."""
     columns = {}
-    for i, ((label, fallback), (_, printed)) in enumerate(zip(json.loads(headers),json.loads(first_header),strict=True)):
-        field = COURSE_COLUMNS.get(norm(printed)) or COURSE_COLUMNS.get(norm(label))
+    layers=zip(json.loads(headers),json.loads(first_header),json.loads(second_header or first_header),strict=True)
+    for i, ((label, fallback), (_, printed),(_, sub)) in enumerate(layers):
+        field = COURSE_COLUMNS.get(norm(printed)) or COURSE_COLUMNS.get(norm(label)) or COURSE_COLUMNS.get(norm(sub))
         if field:
             columns[field] = [" ".join(v.split()) for v in cells.get(i, fallback).splitlines()]
     codes = columns.get("학수번호", [])
@@ -78,6 +80,7 @@ class HandbookSections:
         self.aliases = {}
         self.overlap_rules = []
         self.theses = defaultdict(list)
+        self.foreign_requirements=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
         self.postings = defaultdict(lambda: defaultdict(list))
         self.sizes = Counter()
@@ -99,6 +102,8 @@ class HandbookSections:
                         self.aliases[norm(title)] = program
             if chapter == MODULES and row["kind"]=="본문" and "동일교과목중복인정" in norm(row["text"]) and re.search("md|모듈형",norm(row["text"])):
                 self.overlap_rules.append(key)
+            if chapter==DEGREE and row["kind"]=="본문" and re.search("외국인유학생은필수인증|한국어능력시험topik|학과자체기준에외국인",norm(row["text"])):
+                self.foreign_requirements.append(key)
         with knowledge.session() as session:
             for r in session.run(THESIS_ROWS,chapter=DEGREE):
                 physical=dict(r["cells"])
@@ -111,16 +116,20 @@ class HandbookSections:
                         self.theses[norm(name)].append((r["id"],entry))
             pages = {r["page"]: r["text"] for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.chapter IN $chapters RETURN p.physical AS page,p.text AS text",
-                chapters=[MODULES, TEACHING])}
+                chapters=[MODULES, TEACHING, OPEN])}
             boundaries = {p: self.boundaries(body) for p, body in pages.items()}
             tables = defaultdict(list)
-            for record in session.run(PROGRAM_ROWS, chapters=[MODULES, TEACHING]):
+            for record in session.run(PROGRAM_ROWS, chapters=[MODULES, TEACHING, OPEN]):
                 table = record["id"].rsplit(":r",1)[0]
-                for code,facts in offerings(record["headers"], dict(record["cells"]),record["first_header"]):
+                for code,facts in offerings(record["headers"], dict(record["cells"]),record["first_header"],record["second_header"]):
                     tables[(record["page"],table,record["chapter"])].append((record["id"],code,facts))
             for (page,table,chapter), courses in tables.items():
                 program=(TEACHING,"")
-                if chapter != TEACHING:
+                if chapter == OPEN:
+                    department=units[courses[0][0]]["department"]
+                    if not department:continue
+                    program=(OPEN,department)
+                elif chapter != TEACHING:
                     candidates=[]
                     for code in {c for _,c,_ in courses}:
                         positions=re.finditer(r"(?<![A-Z0-9])"+code+r"(?![A-Z0-9])",pages[page])
@@ -184,12 +193,24 @@ class HandbookSections:
         program = self.named_program(q)
         if not program and TOPIC[TEACHING].search(q):
             program = (TEACHING, "")
+        if not program and TOPIC[OPEN].search(q):
+            named=[k for k in self.catalog if k[0]==OPEN and norm(k[1]).removesuffix("학부") in q]
+            if len(named)==1:program=named[0]
         if not program:
             return None
         catalog = self.catalog.get(program, {})
         codes = list(dict.fromkeys(re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())))
         if not codes:
             names = {norm(f["과목"]) for offers in catalog.values() for _, f in offers if norm(f["과목"]) in q}
+            # Students often give a common course title once and list its numbered parts.
+            compact=re.sub(r"\s+","",question.casefold())
+            for offers in catalog.values():
+                for _,f in offers:
+                    name=norm(f["과목"])
+                    part=re.fullmatch(r"(.+?)([ⅰ-ⅹ]+|\d+)",name)
+                    if part:
+                        series=re.search(re.escape(part[1])+r"([ⅰ-ⅹ\d]+(?:[·∙ㆍ‧,/및과와]+[ⅰ-ⅹ\d]+)+)",compact)
+                        if series and part[2] in re.findall(r"[ⅰ-ⅹ]+|\d+",series[1]):names.add(name)
             if program[0] == TEACHING:
                 literal = {n for n in names if re.search(r"(?<![가-힣])"+re.escape(n), question.casefold())}
                 if literal:names=literal
@@ -204,7 +225,7 @@ class HandbookSections:
             records = [(key, facts) for c in codes for key, facts in catalog[c]]
             return {"op": "program_offerings", "subjects": [], "program": title,
                     "ids": list(dict.fromkeys(key for key, _ in records)), "codes": codes,
-                    "program_key": program, "sum": bool(re.search("합계|합쳐|합산|합하면", q))}
+                    "program_key": program, "sum": bool(re.search("합계|합쳐|합산|합하면|학점과합|합을", q))}
         if not codes and program in self.guides and re.search("학점|주관|개설|담당학과|기준|책임교수", q):
             overlap=self.overlap_rules if re.search("중복|두번|겹쳐|겹치|양쪽|두쪽",q) else []
             plan={"op":"program_guide","subjects":[],"program":title,"ids":[self.guides[program]["id"],*overlap]}
@@ -258,6 +279,8 @@ class HandbookSections:
             matching=[key for key in scores if name in norm(self.units[key]["text"])]
             if matching:evidence.append(max(matching,key=scores.get))
         ids=list(dict.fromkeys([*evidence,*(key for key,_ in scores.most_common(6))]))[:7]
+        if chapter==DEGREE and "외국인" in q and re.search("topik|한국어능력|선택인증",q):
+            ids=list(dict.fromkeys([*self.foreign_requirements,*ids]))
         if ids:
             return {"op": "chapter_rule", "subjects": [], "chapter": chapter, "ids": ids,"question":question}
         return None
@@ -319,6 +342,8 @@ class HandbookSections:
         if plan["chapter"]==DEGREE and "question" in plan:
             exam=exam_thresholds(plan["question"],rows)
             if exam:packet["조회한 공인시험의 적용 기준"]=exam
+            if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
+                packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
         return packet
 
 

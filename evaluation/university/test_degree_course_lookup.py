@@ -89,6 +89,17 @@ class DegreeCourseLookup(unittest.TestCase):
         packet,rows=self.uni.retrieve(self.uni.select(question))
         self.assertEqual(packet["학과별 졸업논문 대체 요건"],{"사학과":"해당사항 없음","철학과":"해당사항 없음"})
 
+    def test_ordered_followup_keeps_both_course_codes_and_collapses_matching_printed_rows(self):
+        subject="스마트오션모빌리티공학과"
+        previous=subject+" 편람에서 SBA0160랑 SBA0144 두 과목명을 순서대로 찾아 줄래요?"
+        current=subject+"에서 SBA0160부터 얘기했던 계획서요. 뒤쪽 수업을 전필로 써 놨는데 그 분류가 맞나? 앞쪽 수업의 구분도 옆에 써 줘요."
+        decision=asyncio.run(resolve(self.knowledge,None,current,[{"n":1,"q":previous,"resolved":previous,"a":"", "subjects":[subject]}]))
+        packet,rows=self.uni.retrieve(decision["ordered_course_plan"])
+        ordered=packet["대화에서 학생이 지정한 순서의 과목"]
+        self.assertEqual([r["학수번호"] for r in ordered],["SBA0160","SBA0144"])
+        self.assertEqual([r["이수구분"].replace(" ","") for r in ordered],["전공선택","전공선택"])
+        self.assertEqual({r["page"] for r in rows},{231,232})
+
     def test_course_name_across_word_boundary_does_not_select_a_different_subject(self):
         q="교직 국어 표시과목 준비 중이에요. 교과교육영역 표에 실린 세 과목 중 국어논리및논술만 남았는데, 몇 학년 몇 학기에 몇 학점인가요?"
         packet,rows=self.uni.retrieve(self.uni.select(q))

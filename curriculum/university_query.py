@@ -237,6 +237,24 @@ class UniversityKnowledge:
                     (area:=re.search(r"(?:^|\|)\s*영역\s*=\s*(?:\d+\.)?\s*([^|]+)",self.units[k]["text"])) and norm(area[1]) in areas]
         return plan
 
+    def ordered_course_plan(self,question,previous,subjects):
+        q=norm(question)
+        if not re.search(r"앞(?:쪽|과목|에서|의것)|뒤(?:쪽|의것)|첫(?:째|번째)|처음(?:것|과목)|두번째|나중에말한|그두과목",q):
+            return None
+        prior=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(previous)))
+        current={a.upper()+b for a,b in CODE_FIND.findall(question)}
+        if len(prior)!=2 or not current<=set(prior):return None
+        ids=[]
+        for code in prior:
+            offers=[k for k in self.course_evidence(code,subjects) if self.units[k]["code"]==code]
+            if not offers:return None
+            ids.extend(offers)
+        omit=None
+        if re.search("빼면|제외하면|제외했|뺀다면",q):
+            if re.search("앞(?:쪽|의)?과목|첫(?:째|번째)|처음(?:것|과목)",q):omit=0
+            elif re.search("뒤(?:쪽|의)?과목|두번째|나중에말한",q):omit=1
+        return {"op":"ordered_courses","subjects":subjects,"ids":ids,"codes":prior,"omit":omit}
+
     def policy_section(self,question):
         q=norm(question)
         for department in departments(self.knowledge,question):q=q.replace(norm(department),"")
@@ -411,6 +429,25 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="ordered_courses":
+            ordered=[]
+            for code in plan["codes"]:
+                options=[]
+                for row in actual:
+                    if row.get("code")!=code:continue
+                    entry={label:row[k] for label,k in COURSE_FIELDS.items() if row.get(k) not in (None,"")}
+                    entry["개설 구분"]=self.session_labels.get(row["id"],row["department"]) or "공통 교양"
+                    if entry not in options:options.append(entry)
+                ordered.append(options[0] if len(options)==1 else {"학수번호":code,"편성표의 서로 다른 행":options})
+            facts={"대화에서 학생이 지정한 순서의 과목":ordered}
+            if all("학점" in row for row in ordered):
+                total=sum(r["학점"] for r in ordered)
+                facts["두 과목의 편성학점 합계"]=total
+                if plan["omit"] is not None:
+                    omitted=ordered[plan["omit"]]
+                    facts["제외하는 과목"]=omitted["과목명"]
+                    facts["제외 후 편성학점 합계"]=total-omitted["학점"]
+            return facts,actual
         if op in ("program_guide","program_offerings","chapter_rule","thesis_rules"):
             return self.handbook.packet(plan,actual),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
@@ -454,6 +491,10 @@ class UniversityKnowledge:
         if op=="courses" and fields and selected and (plan.get("title_only") or any(f in HOUR_FIELDS.values() for f in fields)):
             packet["요청 과목의 편성표 값"]=[{("편성학점" if k=="학점" else k):v for k,v in r.items() if v not in ("",None)}
                                          for r in selected]
+            for course in packet["요청 과목의 편성표 값"]:
+                theory,practice=course.get("이론시수"),course.get("실기시수")
+                if isinstance(theory,(float,int)) and isinstance(practice,(float,int)):
+                    course["주당 전체시수"]=theory+practice
         if plan.get("bound_catalogue_field") and len(selected)==1:
             label=next((label for label,key in (COURSE_FIELDS|HOUR_FIELDS).items() if key==fields[0]),None)
             if label in selected[0]:
