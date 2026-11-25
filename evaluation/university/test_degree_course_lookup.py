@@ -398,6 +398,26 @@ class DegreeCourseLookup(unittest.TestCase):
         _,rows=self.uni.retrieve(selected)
         self.assertEqual([(r["code"],r["credits"]) for r in rows],[("PEA0181",2)])
 
+    def test_homonymous_courses_can_answer_shared_columns(self):
+        plan=self.uni.select("표준현장실습4는 몇 주이고 몇 학점인가요?")
+        packet,_=self.uni.retrieve(plan)
+        fields=packet["동명과목의 요청 열 대조"]
+        self.assertFalse(fields["학생의 개설 구분 확인 필요"])
+        self.assertEqual(fields["질문한 항목"]["학점"]["모든 해당 편성행의 값"],12)
+        self.assertEqual(fields["질문한 항목"]["실습기간(주)"]["모든 해당 편성행의 값"],12)
+        plan=self.uni.select("현대사회와회계의 영문 교과목명은?")
+        fields=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
+        self.assertTrue(fields["학생의 개설 구분 확인 필요"])
+        en=fields["질문한 항목"]["영문명"]["기재값과 개설 구분 예시"]
+        self.assertIn(("공통 교양","Accounting in Modern Life"),{(v["개설 구분 예시"],v["편성값"]) for v in en})
+
+    def test_coordinated_practicum_suffixes_use_both_courses(self):
+        plan=self.uni.select("표준현장실습1과 3 중 겨울방학에 더 오래 실습하는 쪽은 어느 쪽이고 몇 주예요?")
+        fields,_=self.uni.retrieve(plan)
+        self.assertEqual(set(fields["과목별 실습 기간 비교"]),{"표준현장실습1","표준현장실습3"})
+        self.assertEqual(fields["지정한 계절"],"동계")
+        self.assertEqual(fields.get("비교 결과 과목"),"표준현장실습3")
+
 
 if __name__=="__main__":
     unittest.main()

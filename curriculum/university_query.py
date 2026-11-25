@@ -5,6 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
+from .offering_scope import scope_columns
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
@@ -222,7 +223,15 @@ class UniversityKnowledge:
                 for dep in sorted(scopes,key=len,reverse=True):stripped=stripped.replace(dep," "*len(dep))
                 matches.difference_update(name for name in inner if name not in stripped)
                 q=stripped
-        return list(explicit_title_spans(q,matches))
+        found=list(explicit_title_spans(q,matches))
+        for title in found.copy():
+            series=re.fullmatch(r"(.+?)\d{1,2}",title)
+            if not series:continue
+            other=re.search(re.escape(title)+r"(?:과|와|이?랑|하고|및)(\d{1,2})(?=중|중에|두과목|중에서|은|는|의|$)",q)
+            if other:
+                expanded=series[1]+other[1]
+                if expanded in self.by_name and expanded not in found:found.append(expanded)
+        return found
 
     def course_evidence(self,text,departments,*,include_common=True):
         codes=[a.upper()+b for a,b in CODE_FIND.findall(text)]
@@ -284,6 +293,10 @@ class UniversityKnowledge:
             local=[k for k in ids if self.units[k]["department"] in subjects or self.session_labels.get(k) in subjects]
             if local:ids=local
         if not ids:return None
+        if (len(names)>1 and "practical_weeks" in fields and re.search("오래|더긴|긴쪽|짧은|장기",rest)):
+            season="동계" if re.search("동계|겨울",rest) else "하계" if re.search("하계|여름",rest) else ""
+            return {"op":"course_duration_compare","subjects":subjects,"ids":ids,"names":names,"season":season,
+                    "fields":fields,"shortest":bool(re.search("짧은|짧게|더짧",rest))}
         if len({self.units[k]["code"] for k in ids})!=1:
             if len(names)!=1 or codes or re.search("학과별|비교|각각|모두|차이|전부",rest):return None
             offers=[self.units[k] for k in ids]
@@ -410,7 +423,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity") or lookup.get("title_only") or lookup.get("course_obligation")
+        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
@@ -589,15 +602,41 @@ class UniversityKnowledge:
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual
+        if op=="course_duration_compare":
+            facts={}
+            ranges={}
+            for name in plan["names"]:
+                entries=[result[k] for k in plan["ids"] if k in result and k in self.by_name[name]]
+                season=plan["season"]
+                specified=[row for row in entries if not season or re.search("동계|겨울" if season=="동계" else "하계|여름",str(row.get("term","")))]
+                values=scope_columns(specified or entries,HOUR_FIELDS,["practical_weeks"],self.session_labels)
+                if season:values["요청한 계절이 명시된 행 존재"]=bool(specified)
+                display=entries[0]["name"].strip().rstrip("※*†‡").rstrip() if entries else name
+                facts[display]=values
+                weeks=[r.get("practical_weeks") for r in (specified or entries)]
+                if weeks and all(isinstance(w,(int,float)) for w in weeks) and (not season or specified):
+                    ranges[display]=(min(weeks),max(weeks))
+            packet={"과목별 실습 기간 비교":facts,"지정한 계절":plan["season"]}
+            if len(ranges)==len(facts):
+                for name,(low,high) in ranges.items():
+                    other=[bounds for label,bounds in ranges.items() if label!=name]
+                    if other and (high<min(lo for lo,_ in other) if plan["shortest"] else low>max(hi for _,hi in other)):
+                        packet["비교 결과 과목"]=name
+            return packet,actual
         if op=="course_scope":
             choices=[]
-            for r in actual:
+            offerings=[result[key] for key in plan["ids"] if key in result]
+            for r in offerings:
                 item={"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
                       "과목":r["name"],"학수번호":r["code"]}
                 if plan.get("verify_offering") or plan.get("course_obligation"):
                     item.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in plan["fields"] and r.get(key) is not None})
                 if item not in choices:choices.append(item)
             packet={"같은 이름의 편성 과목":choices}
+            if (not plan.get("verify_offering") and not plan.get("course_obligation") and
+                    set(plan["fields"])-{"name","code"} and offerings):
+                packet["동명과목의 요청 열 대조"]=scope_columns(offerings,COURSE_FIELDS|HOUR_FIELDS,
+                                                         plan["fields"],self.session_labels)
             if plan.get("verify_offering") or plan.get("course_obligation"):
                 groups={}
                 for item in choices:

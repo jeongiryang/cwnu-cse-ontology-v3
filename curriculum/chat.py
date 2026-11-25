@@ -110,6 +110,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         elif "conversation" not in trace and (service or other_record_request(question)):
             trace["conversation"]={"action":"new","remember":False}
         if not service:service,question=interpret(knowledge,question,previous_question,audit)
+        if university and not service and not audit and re.search(r"강의실.{0,7}(?:호수|번호|배정)",question):
+            if not re.search(r"학점|시수|실기|학수번호|이수구분|편성\s*(?:학기|학년)|영문명",question):
+                service=service_answer(question,knowledge)
         if university and not audit and not service and not public_record_rule(question) and re.search("성적표|이수내역|엑셀|파일",question):
             record=service_answer(question,knowledge)
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
@@ -139,7 +142,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     waiver=waiver_context([*(h["q"] for h in history),question])
                     if waiver in (None,"면제 미적용"):packet.pop("대학영어 이수면제 규정")
                     else:packet["대학영어 이수면제 규정"]["적용 상태"]=waiver
-                if plan["op"]=="course_scope":trace["conversation"]["missing"]="동명 교과목의 개설 구분"
+                if plan["op"]=="course_scope" and packet.get("동명과목의 요청 열 대조",{}).get("학생의 개설 구분 확인 필요",True):
+                    trace["conversation"]["missing"]="동명 교과목의 개설 구분"
                 if plan["op"]=="courses":
                     trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))
                 timings.update(cypher_ms=0,db_ms=span(t))

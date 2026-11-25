@@ -154,6 +154,18 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "과목별 실습 기간 비교" in evidence:
+        system=("편람에서 확인한 과목별 전체 실습 주수와 비교 결과를 한국어로 간결하게 안내한다. "
+                "특정 계절을 물으면 그 계절의 편성 명시 여부를 지키고, 다른 값이 있으면 학과별 조건을 밝힌다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
+    if "동명과목의 요청 열 대조" in evidence:
+        summary=evidence["동명과목의 요청 열 대조"]
+        data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**summary}
+        system=("편람에서 학생이 물은 항목을 확인한 교육과정 조교다. 모든 해당 행에 공통인 값을 먼저 간단히 알려준다. "
+                "다른 값은 해당 학과나 공통 교양과 연결해 예를 든다. 비어 있는 칸을 0으로 해석하지 않는다. "
+                "실습기간은 전체 주 수이며 주당 시수와 구별한다. 편성 학년·학기는 실제 접수 일정과 구분한다. "
+                "개설 구분 확인이 필요한 경우에만 어느 학과 또는 공통 교양을 뜻하는지 짧게 묻는다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "적용할 이수유형 확인" in evidence:
         system=("같은 학과의 이수유형별로 질문한 학점 기준을 안내한다. 숫자가 같은 유형은 묶어 짧게 설명하고 "
                 "마지막에 학생 본인의 이수유형을 묻는다. 원표의 빈칸은 0으로 단정하지 않는다.")
@@ -333,6 +345,17 @@ def writer_input(question, payload, pages, interview=False):
                 personal={k:personal[k] for k in ("질문에서 지정한 항목","확인사항","성적표행","현재","가정후","과목별처리",
                           "현재인정총학점","예상인정총학점","현재판정","가정후판정","학점·과목 이수요건","졸업인증","전체내역") if k in personal}
                 if numeric_rules:personal["조회한 이수기준"]=numeric_rules
+                evidence={"제출한 파일의 판정":personal}
+            total=requested.get("파일 전체 졸업 인정 총학점")
+            q=canonical(question)
+            if total and "인정학점" in total and not re.search("부족|필요|최소|기준|충족|판정|면제|요건|미달|모자|남은|졸업가능|졸업인증|확인항목",q):
+                # A subtotal question needs the earned amounts. Additional degree thresholds distract from them.
+                selected=dict(requested)
+                selected["파일 전체 졸업 인정 총학점"]={"인정학점":total["인정학점"]}
+                personal={k:v for k,v in personal.items() if k not in ("학점·과목 이수요건","졸업인증")}
+                if "조회한 이수기준" in personal:
+                    personal["조회한 이수기준"]=[{k:r[k] for k in ("요건","인정학점") if k in r} for r in personal["조회한 이수기준"]]
+                personal["질문에서 지정한 항목"]=selected
                 evidence={"제출한 파일의 판정":personal}
     decision = personal or evidence.get("현재제출파일") or {}
     if "졸업인증" in decision:
