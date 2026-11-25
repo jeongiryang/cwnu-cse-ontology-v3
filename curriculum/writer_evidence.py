@@ -588,7 +588,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
               or recommendation_area_fields(question,evidence)
               or exam_grade_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))
               or exam_score_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))
-              or offering_answer_fields(evidence)
+              or offering_answer_fields(evidence,question)
               or ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
               or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question)

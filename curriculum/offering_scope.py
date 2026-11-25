@@ -63,7 +63,7 @@ def student_year(question):
 
 def year_placement(rows,year,session_labels=None):
     included=set()
-    matching_terms=set()
+    matching_terms=defaultdict(set)
     school_rows=defaultdict(set)
     for row in rows:
         value=field_value("year",row.get("year"))
@@ -78,7 +78,8 @@ def year_placement(rows,year,session_labels=None):
         school_rows[school].add(applies)
         if applies:
             term=field_value("term",row.get("term"))
-            matching_terms.add(labelled_value("편성학기",term) if term is not None else "학기 미기재")
+            label = labelled_value("편성학기",term) if term is not None else "학기 미기재"
+            matching_terms[label].add(school)
     if included=={True}:conclusion="모든 편성행의 대상 학년에 포함"
     elif included=={False}:conclusion="모든 편성행의 대상 학년에 미포함"
     else:conclusion="개설 구분별로 다르거나 미기재"
@@ -92,6 +93,11 @@ def year_placement(rows,year,session_labels=None):
                 placement[label]={"개설 구분 수":len(schools),"예시":schools[0]}
     if matching_terms:
         placement["그 학년을 포함하는 행의 편성학기"]=sorted(matching_terms)
+        if len(included)>1:
+            placement["대상 학년의 학기별 편성"] = [
+                {"해당 행의 편성학기":term, "개설 구분 수":len(schools),
+                 **({"유일한 개설 구분":next(iter(schools))} if len(schools)==1 else {})}
+                for term,schools in sorted(matching_terms.items())]
     return placement
 
 

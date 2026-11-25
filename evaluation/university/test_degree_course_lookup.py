@@ -26,15 +26,37 @@ class StatedCredits(unittest.TestCase):
                 {"id":"b","department":"사회과","year":"4","term":"2"}]
         placement = year_placement(rows,1)
         summary = {"질문한 항목":{"학년":{},"편성학기":{}},"질문한 학년의 편성 여부":placement}
-        section, = offering_answer_fields({"동명과목의 요청 열 대조":summary})
-        self.assertCountEqual(section[2], ["1학년","공과","사회과","1학기·2학기"])
+        eligibility, terms = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertCountEqual(eligibility[2], ["1학년","공과","사회과"])
+        self.assertEqual(terms[1]["학기별 해당 편성"],
+                         [{"해당 행의 편성학기":"1학기·2학기","개설 구분 수":1,"유일한 개설 구분":"공과"}])
+        self.assertIn("1,2학기",terms[2][0])
         summary = {"질문한 항목":{"관련학과":{"서로 다른 기재값 수":1,
                    "기재값과 개설 구분 예시":[{"편성값":"체육","개설 구분 예시":"공통 교양","해당 값의 개설 구분 수":1}],
                    "미기재인 개설 구분 예시":"체육학과","미기재인 개설 구분 수":1}},"학생의 개설 구분 확인 필요":True}
-        section, = offering_answer_fields({"동명과목의 요청 열 대조":summary})
-        self.assertIn("공통 교양",section[2])
-        self.assertIn("체육학과",section[2])
-        self.assertIn("공란",section[2][-2])
+        printed, blank = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertEqual(printed[2],["공통 교양","체육"])
+        self.assertEqual(blank[1]["개설 구분"],"체육학과")
+        self.assertIn("공란",blank[2][-1])
+
+    def test_year_terms_and_missing_weekly_hours_stay_in_their_own_rows(self):
+        rows = [{"id":"a","department":"가학과","year":"1","term":"1,2"},
+                {"id":"b","department":"나학과","year":"전","term":"1,2"},
+                {"id":"c","department":"나학과","year":"전","term":""},
+                {"id":"d","department":"다학과","year":"4","term":"하계"}]
+        place = year_placement(rows,1)
+        summary = {"질문한 항목":{"학년":{},"편성학기":{}},"질문한 학년의 편성 여부":place}
+        eligibility, terms = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertEqual(eligibility[1]["이 학년을 편성"],{"학과·전공 수":2})
+        self.assertCountEqual(terms[1]["학기별 해당 편성"],[
+            {"해당 행의 편성학기":"1학기·2학기","개설 구분 수":2},
+            {"해당 행의 편성학기":"학기 미기재","개설 구분 수":1,"유일한 개설 구분":"나학과"}])
+        summary = {"질문한 항목":{"학점":{"모든 해당 편성행의 값":4},
+                  "실습기간(주)":{"모든 해당 편성행의 값":4},"실기시수":{"이 항목을 명시한 편성행 수":0}},
+                  "학생의 개설 구분 확인 필요":False}
+        values, blank = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertCountEqual(values[2],["4학점","4주"])
+        self.assertEqual(blank[1]["모든 해당 표에서 기재가 없는 열"],["실기시수"])
 
     def test_compares_all_reported_practicum_durations_in_season(self):
         def durations(weeks):
