@@ -159,6 +159,7 @@ class UniversityKnowledge:
         self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
         self.name_start=defaultdict(list)
         self.general_rules=[]
+        self.repeat_rules=[]
         self.cohort_rules=[]
         self.foundation_offerings=[]
         self.college_fields={}
@@ -171,6 +172,9 @@ class UniversityKnowledge:
                 for name in {norm(r["name"]),course_title(title),norm(bare)}-{""}:
                     self.by_name[name].append(k)
             if general_rule_source(r):self.general_rules.append(k)
+            if (r["kind"]=="본문" and r["chapter"]=="교육과정 개요"
+                    and "재수강으로간주" in norm(r["text"]) and "성적은삭제" in norm(r["text"])):
+                self.repeat_rules.append(k)
             if r["kind"]=="본문" and r["chapter"]=="교육과정 개요" and re.search("입학년도를기준으로적용|졸업학점및영역별이수학점은입학시",norm(r["text"])):
                 self.cohort_rules.append(k)
             for college,field in college_fields(r):self.college_fields[college]=(field,k)
@@ -393,7 +397,18 @@ class UniversityKnowledge:
         if not ranked:return None
         ranked.sort(key=lambda pair:(-pair[0],pair[1]))
         role=[name for word,name in (("편입","편입생"),("유학생","유학생"),("외국인","외국인"),("신입생","신입생")) if word in q]
-        return {"op":"policy","section":scope["title"],"subjects":[],"applicants":role,"ids":[k for _,k in ranked[:4]]}
+        plan={"op":"policy","section":scope["title"],"subjects":[],"applicants":role,"ids":[k for _,k in ranked[:4]]}
+        # A multiple-major application may be the background to a question
+        # about earning credit twice for the same completed subject.
+        duplicate=re.search("두번|두배|이중|중복|한번더|두차례",q)
+        repeated=re.search(r"재수강|재이수|(?:같은|동일)(?:교과목|과목|수업).{0,10}다시(?:이수|수강|들)",q)
+        if self.repeat_rules and repeated and duplicate and "학점" in q and not re.search("소급|지정되기전|나중에지정",q):
+            plan["ids"]=list(dict.fromkeys([*plan["ids"],*self.repeat_rules]))
+            plan["repeat_rule_ids"]=self.repeat_rules
+            amounts=[float(v) for v in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점",question)]
+            if len(amounts)>=2 and amounts[0]==amounts[1]:
+                plan["equal_attempt_credits"]=amounts[0]
+        return plan
 
     def select(self,question,previous=""):
         q=norm(question)
@@ -590,7 +605,7 @@ class UniversityKnowledge:
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids])}
             if op=="chapter_rule":
                 actual=[result[k] for k in rows if k in result]
-                packet=self.handbook.packet(plan,actual)
+                packet=self.handbook.packet(plan,actual,departments(self.knowledge,plan.get("question","")))
                 if set(packet)=={"조회한 장","해당 장의 원문과 규정 표"}:
                     hits=self.handbook.related_passages(plan,actual)
                     if hits:
@@ -773,6 +788,13 @@ class UniversityKnowledge:
                 packet["지정한 과목표 열"]={"과목":selected[0]["과목명"],"열":label,"값":value}
         if op=="policy":
             packet["조회규정"]=plan["section"]
+            if rule_ids:=plan.get("repeat_rule_ids"):
+                clauses=[r["text"] for r in actual if r["id"] in rule_ids]
+                if clauses:
+                    repeat={"원문":clauses,"종전 성적 삭제":True,"동일과목 학점 이중 산입":False}
+                    if "equal_attempt_credits" in plan:
+                        repeat["동일과목 재이수 후 최종 취득학점"]=plan["equal_attempt_credits"]
+                    packet["같은 과목을 다시 이수한 경우"]=repeat
             conditions=[]
             for r in actual:
                 for line in r["text"].splitlines():

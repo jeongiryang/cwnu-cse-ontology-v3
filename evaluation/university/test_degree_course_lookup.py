@@ -186,6 +186,37 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_certificate_reads_paired_score_cells_and_resolves_the_test_scale(self):
+        for named,points,limits in [("구 TEPS",471,[370,494]), ("New TEPS",211,[195,264]),
+                                    ("TOEFL iBT",60,[56,79]), ("G-TELP Level 3",58,[55,85])]:
+            with self.subTest(named=named):
+                q=f"졸업인증으로 {named} {points}점이면 컴공하고 영어영문학과 둘 다 충족해요?"
+                packet,rows=self.uni.retrieve(self.uni.select(q))
+                facts=packet["외국어 인증 원표의 학과별 점수 판정"]
+                self.assertIn(facts["근거 행"],{row["id"] for row in rows})
+                by_major={r["적용 대상"]:r for r in facts["점수 비교"]}
+                self.assertEqual(set(by_major),{"컴퓨터공학과","영어영문학과"})
+                for major,minimum in zip(("컴퓨터공학과","영어영문학과"),limits):
+                    self.assertEqual(by_major[major]["최소 점수"],minimum)
+                    self.assertEqual(by_major[major]["부족 점수"],max(0,minimum-points))
+        q="졸업인증에 버전 모르는 TEPS 239점이면 영어영문학과에서 인정해요?"
+        packet,_=self.uni.retrieve(self.uni.select(q))
+        self.assertNotIn("외국어 인증 원표의 학과별 점수 판정",packet)
+        q="공인영어에서 자학과 열과 타학과 열을 어떻게 골라요?"
+        _,rows=self.uni.retrieve(self.uni.select(q))
+        self.assertTrue(any("전공외의 외국어" in r["text"] for r in rows))
+
+    def test_major_application_context_keeps_same_course_retake_policy(self):
+        q="복수전공 신청 뒤 같은 과목을 다시 이수하면 2학점과 이번 2학점이 총 취득학점에 두 번 들어가나요?"
+        plan=self.uni.select(q)
+        packet,rows=self.uni.retrieve(plan)
+        result=packet["같은 과목을 다시 이수한 경우"]
+        self.assertEqual(result["동일과목 재이수 후 최종 취득학점"],2)
+        self.assertFalse(result["동일과목 학점 이중 산입"])
+        self.assertTrue(any("재수강으로 간주" in r["text"] and "삭제" in r["text"] for r in rows))
+        different=self.uni.policy_section("두 전공에서 각각 이수하는 동일과목을 복수전공 학점으로 중복인정할 수 있나요?")
+        self.assertNotIn("repeat_rule_ids",different)
+
     def test_number_verification_reads_both_sides_of_a_mismatched_pair(self):
         question="과목명은 영양과건강으로 확정했어요. 메모에 쓴 GEA8837이 이 수업 번호인지 확인해 주세요."
         packet,rows=self.uni.retrieve(self.uni.select(question))

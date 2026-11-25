@@ -7,6 +7,7 @@ import unicodedata
 
 from .university_graph import CODE, norm
 from .source_passages import SourcePassages
+from .certification_scores import score_column_question, score_comparison
 
 
 MODULES = "다전공 및 모듈형 교육과정"
@@ -111,6 +112,7 @@ class HandbookSections:
         self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
+        self.language_score_sources=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
         self.postings = defaultdict(lambda: defaultdict(list))
         self.sizes = Counter()
@@ -119,6 +121,11 @@ class HandbookSections:
             if chapter not in TOPIC or row["kind"] == "표머리":
                 continue
             self.sizes[chapter] += 1
+            if chapter == DEGREE:
+                text = norm(row["text"])
+                if ("학과학생인증기준" in text and "해당외국어공인점수" in text
+                        or "학과학생인증기준" in text and "toeic" in text and "비고" in text):
+                    self.language_score_sources.append(key)
             for word in tokens((row["caption"] or "") + " " + row["text"]):
                 self.postings[chapter][word].append(key)
             if chapter == MODULES and row.get("section_values"):
@@ -305,6 +312,8 @@ class HandbookSections:
 
     def rule_chapter(self, question):
         q = norm(question)
+        if score_column_question(question) and "논문" not in q and "면제" not in q:
+            return DEGREE
         if ("산학협력인증" in q or "비교과" in q and "마일리지" in q or "교육형활동" in q and "환산" in q
                 or "논문" in q and "인증" in q and "졸업확정" in q):return DEGREE
         if ("교과교육" in q and "기본이수" in q or "교직" in q and "교육봉사" in q):return TEACHING
@@ -348,6 +357,8 @@ class HandbookSections:
             matching=[key for key in scores if name in norm(self.units[key]["text"])]
             if matching:evidence.append(max(matching,key=scores.get))
         ids=list(dict.fromkeys([*evidence,*(key for key,_ in scores.most_common(6))]))[:7]
+        if chapter == DEGREE and score_column_question(question) and "논문" not in q:
+            ids = list(dict.fromkeys([*ids, *self.language_score_sources]))
         if chapter==DEGREE and "외국인" in q and re.search("topik|한국어능력|선택인증",q):
             ids=list(dict.fromkeys([*self.foreign_requirements,*ids]))
         if ids:
@@ -406,7 +417,7 @@ class HandbookSections:
         return {"op":"chapter_rule","chapter":chapter,"subjects":[],"ids":keys,
                 "lookup_basis":"independent_source_terms"}
 
-    def packet(self, plan, rows):
+    def packet(self, plan, rows, departments=()):
         if plan["op"]=="program_descriptions":
             present={r["id"]:r["page"] for r in rows}
             packet={"학부":plan["subjects"][0],"교과목 개요":[{"과목":name,"내용":body,"PDF면":present[key]}
@@ -444,6 +455,9 @@ class HandbookSections:
         if plan["chapter"]==DEGREE and "question" in plan:
             exam=exam_thresholds(plan["question"],rows)
             if exam:packet["조회한 공인시험의 적용 기준"]=exam
+            comparison = score_comparison(plan["question"], rows, departments)
+            if comparison:
+                packet["외국어 인증 원표의 학과별 점수 판정"] = comparison
             if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
                 packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
                 q=norm(plan["question"])

@@ -10,6 +10,7 @@ from .catalogue_writer import (competency_fields, cohort_sections, confirmed_led
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
+from .certification_scores import comparison_fields
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 from .offering_scope import labelled_value, scoped_writer_values, student_scope_values
@@ -156,6 +157,11 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if repeat:=evidence.get("같은 과목을 다시 이수한 경우"):
+        system=("학생이 다시 이수한 동일과목의 취득학점에 답한다. 원문에서 종전 성적을 어떻게 처리하는지와 "
+                "학점을 몇 번 인정하는지 설명하고, 계산된 최종 학점이 있으면 숫자와 단위로 안내한다. "
+                "학점 누계와 다전공에 대한 개별 이수 인정은 별개다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(repeat,ensure_ascii=False)}]
     if "교육과정 로드맵의 과목 위치" in evidence:
         system=("원본 학과 로드맵의 칸을 확인한 교육과정 조교다. 학생이 물은 학년, 학기, 전공능력 열을 "
                 "학과별로 구분하여 짧게 답한다. 한 과목이 여러 칸에 있으면 각 배치를 안내한다. "
@@ -572,7 +578,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=(recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
+    sections=(comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
+              or recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
               or recommendation_area_fields(question,evidence)
               or exam_grade_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))
               or exam_score_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))

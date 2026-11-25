@@ -1,0 +1,120 @@
+"""Interpret the two printed score columns of the foreign-language certificate table."""
+import json
+import re
+
+from .university_graph import norm
+
+
+# Vocabulary identifies the test and its language. Each threshold comes from the
+# selected edition's score cell, including parenthesized scores on a second scale.
+TESTS = {
+    "TOEIC Speaking": ("영문", r"toeicspeaking|토익스피킹|토스(?=점수|\d|시험)"),
+    "TOEIC": ("영문", r"toeic(?!speaking)|토익(?!스피킹)"),
+    "TOEFL": ("영문", r"toefl|토플"),
+    "TEPS": ("영문", r"teps|텝스"),
+    "G-TELP": ("영문", r"gtelp|지텔프"),
+    "FLEX": ("영문", r"flex|플렉스"),
+    "JPT": ("일문", r"jpt"),
+}
+
+
+def score_column_question(question):
+    q = norm(question)
+    return ("자학과" in q and "타학과" in q or "외국어공인점수" in q
+            or ("졸업인증" in q or "졸업자격인증" in q or "글로벌의사소통인증" in q)
+            and any(re.search(pattern, q) for _, pattern in TESTS.values()))
+
+
+def requested_scale(question):
+    q = norm(question)
+    matches = [test for test, (_, pattern) in TESTS.items() if re.search(pattern, q)]
+    if len(matches) != 1 or re.search("opic|오픽|jlpt|hsk|delf|면제|논문|외국인|topik|선택인증", q):
+        return None
+    test = matches[0]
+    if test == "TEPS":
+        if re.search("newteps|뉴텝스|신(?:teps|텝스)", q):
+            return test, "New TEPS"
+        if re.search("oldteps|구(?:teps|텝스)", q):
+            return test, "구 TEPS"
+        return None
+    if test == "G-TELP":
+        level = re.search(r"(?:level|레벨)(\d+)|(\d+)급", q)
+        if not level:
+            return None
+        return test, f"G-TELP Level {level[1] or level[2]}"
+    # FLEX is administered in multiple languages. Only compare the printed English row.
+    if test == "FLEX" and "영어" not in q and "영문" not in q:
+        return None
+    if test == "TOEFL" and re.search("pbt|cbt|itp|essential", q):
+        return None
+    return test, test
+
+
+def printed_minimum(test, scale, cell):
+    label = scale if test == "G-TELP" else test
+    for bullet in re.split(r"[⋅∙•]", cell):
+        line = norm(bullet)
+        match = re.fullmatch(re.escape(norm(label)) + r"[:：]?(\d+)(?:점)?(.*)", line)
+        if not match:
+            continue
+        remainder = match[2]
+        if test == "TEPS" and scale == "New TEPS":
+            new = re.fullmatch(r"newteps[:：]?(\d+)(?:점)?", remainder)
+            return int(new[1]) if new else None
+        if test == "TOEFL" and remainder != "ibt":
+            return None
+        return int(match[1])
+    return None
+
+
+def score_comparison(question, rows, departments):
+    if not score_column_question(question) or not (scale := requested_scale(question)):
+        return {}
+    test, name = scale
+    scores = re.findall(r"(?<!\d)(\d+)\s*점", question)
+    if len(scores) != 1:
+        return {}
+    points = int(scores[0])
+    for row in rows:
+        cells = dict(json.loads(row["values"])) if row.get("values") else {}
+        labels = {key[0]:key for key in cells if key.startswith(("타", "자")) and "학과" in key and "인증" in key}
+        if set(labels) != {"자", "타"}:
+            continue
+        majors = [major for major in cells.get("비고", "").split() if major.endswith("학과")]
+        owners = [major for major in majors if major.startswith(TESTS[test][0])]
+        if len(owners) != 1:
+            continue
+        owner = owners[0]
+        minima = {role:printed_minimum(test, name, cells[label]) for role,label in labels.items()}
+        if any(value is None for value in minima.values()):
+            continue
+        roles = [(major, "자" if norm(major).endswith(norm(owner)) else "타") for major in departments]
+        if not any(role == "자" for _, role in roles) and (owner in question or owner.replace("학과","과") in question):
+            roles.append((owner, "자"))
+        if not roles:
+            roles = [(owner, "자"), ("해당 외국어 전공 이외 학과", "타")]
+        comparison = []
+        for major, role in roles:
+            minimum = minima[role]
+            comparison.append({"적용 대상":major, "원표의 열":labels[role], "최소 점수":minimum,
+                               "기준 충족":points >= minimum, "부족 점수":max(0, minimum - points)})
+        return {"시험":name + (" iBT" if test == "TOEFL" else ""), "제시 점수":points,
+                "해당 외국어 전공":owner, "점수 비교":comparison, "근거 행":row["id"]}
+    return {}
+
+
+def comparison_fields(comparison):
+    if not comparison:
+        return []
+    sections = []
+    for i, row in enumerate(comparison["점수 비교"]):
+        data = {"시험":comparison["시험"], "제시 점수":f'{comparison["제시 점수"]}점', **row}
+        data["최소 점수"] = f'{row["최소 점수"]}점'
+        data["부족 점수"] = f'{row["부족 점수"]}점'
+        anchors = [row["적용 대상"], data["최소 점수"]]
+        if not i:
+            anchors.extend((comparison["시험"], data["제시 점수"]))
+        anchors.append(("충족", "충분", "기준을 넘", "기준에 도달", "기준에 해당") if row["기준 충족"] else data["부족 점수"])
+        sections.append(("이 학과의 외국어 공인점수 인증만 판정한다. 시험·점수와 학과별 기준, 충족 여부와 "
+                         "부족할 때의 차이를 한 문장에 설명한다.", data, anchors))
+    return sections
