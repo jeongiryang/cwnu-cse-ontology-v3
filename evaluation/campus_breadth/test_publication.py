@@ -24,6 +24,14 @@ BASE, BUILD = "a" * 40, "b" * 40
 
 
 class PublicCourseChecks(unittest.TestCase):
+    def test_credit_unit_may_precede_a_catalogue_total(self):
+        reference = {"졸업과목목록": {"전공필수명": ["전공세미나", "졸업논문"], "필수학점": 3}}
+        text = "전공세미나와 졸업논문을 이수합니다. 이 과목들의 학점 합계는 3이며, 졸업논문은 0학점입니다."
+        self.assertTrue(inspect({"answer": text}, "major", reference))
+        for other in ("13", "3.5", "-3"):
+            with self.subTest(other=other):
+                self.assertFalse(inspect({"answer": text.replace("3이며", other + "이며")}, "major", reference))
+
     def test_graded_room_archive_keeps_each_builds_actual_prior_answer_and_query(self):
         with TemporaryDirectory() as temp, closing(sqlite3.connect(":memory:")) as db:
             folder=Path(temp)

@@ -17,7 +17,15 @@ def compact(text):
 
 
 def credits(text, amount):
-    return bool(re.search(rf"(?<![\d.]){float(amount):g}(?:\.0+)?(?:학점|점)",text))
+    literal = format(float(amount), "g")
+    trailing_zeroes = "0*" if "." in literal else r"(?:\.0+)?"
+    number = rf"(?<![\d.+-]){re.escape(literal)}{trailing_zeroes}(?!\d|\.\d)"
+    if re.search(number + r"(?:학점|점)", text):
+        return True
+    # In Korean the unit can precede the value, as in '학점 합계는 21이며'.
+    label = r"(?:학점(?:합계|총계|소계)?|(?:합계|총계|소계)학점)(?:은|는|이|가|[:=])?"
+    ending = r"(?=$|[.,/，。]|입니다|이에요|예요|이며|이고|으로|로|이다|점)"
+    return bool(re.search(label + number + ending, text))
 
 
 def inspect(row, kind, reference):
