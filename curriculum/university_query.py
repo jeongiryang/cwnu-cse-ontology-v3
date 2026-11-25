@@ -438,7 +438,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare") or lookup.get("title_only") or lookup.get("course_obligation")
+        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","roadmap_cells") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
