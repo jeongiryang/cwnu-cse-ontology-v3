@@ -4,7 +4,7 @@ import json
 import operator
 import re
 
-from .university_graph import norm
+from .university_graph import DOC, norm
 
 
 def catalogue_categories(units):
@@ -122,9 +122,63 @@ def college_fields(row):
         r"([가-힣]+)계열\s*자율전공학부\s*/\s*([가-힣]+대학)",row["text"])]
 
 
+RECOMMENDATION = re.compile(r"(?:학과|학부)(?:의|가|에서)?(?:지정|권장)|(?:지정|권장)(?:교양)?교과목표")
+RECOMMENDATION_COLUMNS = {
+    "학수번호": r"학수번호|과목코드|코드|수업번호",
+    "학점": r"학점|학쩜",
+    "시수": r"시수|수업시간",
+    "이수학기": r"학년|학기|시점|시기|언제",
+    "구분(영역)": r"영역|이수구분",
+    "개설학과": r"개설학과|담당학과",
+}
+
+
+def recommendation_row(row):
+    if row["chapter"] != "전공 교육과정" or row["kind"] not in ("교과목", "표행"):
+        return False
+    text = norm(row["text"])
+    # A continued table can carry a running page title in place of its section caption.
+    return "학수번호=" in text and ("권장교과목" in norm(row["caption"]) or
+            all(key in text for key in ("구분영역=", "교과목명=", "이수학기=", "개설학과=")))
+
+
 def recommended_rows(university,department):
-    return [k for k in university.by_dept[department] if "권장교과목" in norm(university.units[k]["caption"])
-            and university.units[k]["kind"] in ("교과목","표행") and "학수번호=" in university.units[k]["text"]]
+    return [key for key in university.by_dept[department] if recommendation_row(university.units[key])]
+
+
+def recommended_course_plan(university, question, subjects, *, page=None):
+    q = norm(question)
+    if not RECOMMENDATION.search(q) or re.search("경과|해제|예전|소급|필수|의무|대체|전부이수|모두이수", q):
+        return None
+    edition_year = int(DOC.rsplit(":", 1)[1]) % 100
+    if any(int(year) % 100 != edition_year for year in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?:학번|학년도)", q)):
+        return None
+    fields = [name for name, pattern in RECOMMENDATION_COLUMNS.items() if re.search(pattern, q)]
+    if not fields and not re.search("과목명|교과목명|이름", q):
+        return None
+    ids = university.course_evidence(question, subjects, include_common=False)
+    ids = [key for key in ids if recommendation_row(university.units[key]) and
+           (page is None or university.units[key]["page"] == page)]
+    if not ids:
+        names = university.named_courses(question)
+        codes = re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())
+        if not (names or codes) or not subjects:return None
+        local = [key for dept in subjects for key in recommended_rows(university, dept)
+                 if page is None or university.units[key]["page"] == page]
+        if not local:return None
+        return {"op":"recommendations", "subjects":list(subjects), "ids":local, "not_listed":[*names,*codes]}
+    return {"op":"recommendations", "subjects":list(subjects), "ids":ids, "fields":["교과목명", *fields]}
+
+
+def recommended_course_values(rows, fields):
+    groups = defaultdict(list)
+    for row in rows:
+        cells = {norm(label):value for label, value in json.loads(row["values"])}
+        values = tuple(cells.get(norm(field), "") for field in fields)
+        if row["department"] not in groups[values]:
+            groups[values].append(row["department"])
+    return {"표제":"학과 권장 교과목", "조회한 행":[
+        {"표의 학과":departments, **dict(zip(fields, values))} for values, departments in groups.items()]}
 
 
 def checklist_sources(university,question,department):

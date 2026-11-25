@@ -163,6 +163,13 @@ def writer_input(question, payload, pages, interview=False):
         system=("편람에서 확인한 과목별 전체 실습 주수와 비교 결과를 한국어로 간결하게 안내한다. "
                 "특정 계절을 물으면 그 계절의 편성 명시 여부를 지키고, 다른 값이 있으면 학과별 조건을 밝힌다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
+    if "학과 권장 교과목에서 조회한 값" in evidence:
+        table=evidence["학과 권장 교과목에서 조회한 값"]
+        system=("학과 지정·권장 교과목 질문에 편람 표에서 조회한 값으로 짧게 답한다. "
+                "같은 값은 한 번만 말하고 학과별 값이 달라지면 소속과 연결한다. 학점과 시수를 구분한다. "
+                "이수학기의 학년-학기 표기와 학기만 적힌 표기를 각각 그대로 설명한다. "
+                "학생이 지정한 학과 권장표에서 찾지 못한 과목은 그 표에 기재되지 않은 것으로만 설명한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(table,ensure_ascii=False)}]
     if "동명과목의 요청 열 대조" in evidence:
         summary=evidence["동명과목의 요청 열 대조"]
         data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**summary}

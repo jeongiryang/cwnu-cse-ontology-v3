@@ -11,7 +11,7 @@ from .roadmap_cells import offering_index, placement_packet, placement_request
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
-from .degree_courses import recommended_rows
+from .degree_courses import RECOMMENDATION, recommended_course_plan, recommended_course_values, recommended_rows
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
@@ -248,6 +248,9 @@ class UniversityKnowledge:
 
     def catalog_lookup(self,question,subjects=()):
         """Bind a named course before reusing a previous turn's subject or evidence."""
+        if RECOMMENDATION.search(norm(question)):
+            if PAGE.search(question):return None
+            return recommended_course_plan(self,question,departments(self.knowledge,question) or subjects)
         names=self.named_courses(question)
         codes=CODE_FIND.findall(question)
         if not names and not codes:return None
@@ -390,11 +393,15 @@ class UniversityKnowledge:
             physical=int(page[1])+(8 if re.search("인쇄|책자",q) else 0)
             if historic and all(self.units[k]["page"]==physical for k in historic["ids"]):return historic
             subjects=departments(self.knowledge,question)
+            if (rec:=recommended_course_plan(self,question,subjects,page=physical)) and "fields" in rec:
+                return {"op":"page","page":physical,"question":question,"recommended":rec}
             if len(subjects)==1:
                 table=self.department_tables.select(question,subjects[0],self.session_profiles,physical_page=physical)
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if not page and RECOMMENDATION.search(q):
+            if rec:=recommended_course_plan(self,question,departments(self.knowledge,question)):return rec
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):return specific
@@ -537,6 +544,11 @@ class UniversityKnowledge:
                 p=run(s,PAGE_FETCH,doc=DOC,page=plan["page"]).single()
                 data=[{"id":p["id"],"page":p["page"],"본문":'\n'.join(filter(None,(p['text'],p['image_text']))),"인쇄쪽":p["printed"]}] if p else []
                 packet={"편람원문":data,"요청PDF면":plan["page"]}
+                if p and (rec:=plan.get("recommended")):
+                    rows=[r["r"] for r in run(s,FETCH,ids=rec["ids"])]
+                    if rows:
+                        packet["학과 권장 교과목에서 조회한 값"]=recommended_course_values(rows,rec["fields"])
+                        return packet,[*data,*rows]
                 if p and plan.get("question"):
                     table=run(s,"""MATCH (p:UniversityPage {id:$page})-[:HAS_EVIDENCE]->(r:UniversityEvidence {kind:'표행'})
                         RETURN r.id AS id,r.page AS page,r.values AS values ORDER BY r.id""",page=p["id"])
@@ -620,6 +632,12 @@ class UniversityKnowledge:
         if op=="certification_limit":
             return certification_packet(plan,actual),actual
         if op=="recommendations":
+            if "not_listed" in plan:
+                table=recommended_course_values(actual,["교과목명","학수번호"])
+                table["이 학과의 권장표에서 찾지 못한 과목"]=plan["not_listed"]
+                return {"학과 권장 교과목에서 조회한 값":table},actual
+            if "fields" in plan:
+                return {"학과 권장 교과목에서 조회한 값":recommended_course_values(actual,plan["fields"])},actual
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual

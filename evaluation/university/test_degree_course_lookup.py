@@ -398,6 +398,34 @@ class DegreeCourseLookup(unittest.TestCase):
         _,rows=self.uni.retrieve(selected)
         self.assertEqual([(r["code"],r["credits"]) for r in rows],[("PEA0181",2)])
 
+    def test_recommended_course_aliases_restrict_homonyms_to_the_printed_table(self):
+        packets=[]
+        for label in ("학과지정교과목","학과 권장 교과목"):
+            plan=self.uni.select(f"공업수학이 {label}인 건 알겠는데 거기 적힌 학수번호랑 학점은요?")
+            packet,source=self.uni.retrieve(plan)
+            rows=packet["학과 권장 교과목에서 조회한 값"]["조회한 행"]
+            self.assertEqual([(r["학수번호"],r["학점"]) for r in rows],[("GEA7301","3")])
+            self.assertIn("컴퓨터공학과",rows[0]["표의 학과"])
+            self.assertTrue(all(r["code"]=="GEA7301" for r in source))
+            packets.append(rows)
+        self.assertEqual(packets[0],packets[1])
+        plan=self.uni.catalog_lookup("공업수학의 학과 지정 교과목 표 이수학기를 알려주세요.",["신소재공학부"])
+        rows=self.uni.retrieve(plan)[0]["학과 권장 교과목에서 조회한 값"]["조회한 행"]
+        self.assertEqual([(r["표의 학과"],r["이수학기"]) for r in rows],[(["신소재공학부"],"2학기")])
+
+    def test_recommendation_table_continues_across_pages_and_keeps_target_columns(self):
+        plan=self.uni.select("원본 358쪽 학과권장교과목 표에서 GEA8565는 몇 학점이고 시수가 얼마예요?")
+        packet,source=self.uni.retrieve(plan)
+        rows=packet["학과 권장 교과목에서 조회한 값"]["조회한 행"]
+        self.assertEqual([(r["교과목명"],r["학점"],r["시수"]) for r in rows],[("공업수학2","3","3")])
+        self.assertEqual({r["page"] for r in source},{358})
+        plan=self.uni.select("지능로봇융합공학과 학과 권장 교과목을 모두 알려 주세요.")
+        _,source=self.uni.retrieve(plan)
+        self.assertEqual({r["page"] for r in source},{357,358})
+        plan=self.uni.select("정보통신공학과 학과지정교과목인 공업수학의 코드는요?")
+        packet,_=self.uni.retrieve(plan)
+        self.assertIn("공업수학",packet["학과 권장 교과목에서 조회한 값"]["이 학과의 권장표에서 찾지 못한 과목"])
+
     def test_homonymous_courses_can_answer_shared_columns(self):
         plan=self.uni.select("표준현장실습4는 몇 주이고 몇 학점인가요?")
         packet,_=self.uni.retrieve(plan)
