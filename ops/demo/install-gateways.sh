@@ -14,15 +14,28 @@ StartLimitIntervalSec=0
 [Service]
 Type=simple
 ExecStart=/bin/bash $state/tools/ops/demo/serve-slot.sh %i
+ExecStartPost=$base/runtime/web-venv/bin/python $state/tools/ops/demo/slot_health.py %i
 Restart=always
 RestartSec=2
+TimeoutStartSec=140
 TimeoutStopSec=90
 UMask=0077
 [Install]
 WantedBy=default.target
 UNIT
 for desc in public development; do
-    if [[ "$desc" == public ]]; then name=cwnu-demo-web; port=19929; else name=cwnu-demo-development; port=19939; fi
+    if [[ "$desc" == public ]]; then
+        name=cwnu-demo-web; port=19929
+        dependencies="cwnu-demo-live-writer.service cwnu-demo-live-planner.service cwnu-demo-handbook-graph.service"
+    else
+        name=cwnu-demo-development; port=19939
+        dependencies="cwnu-demo-model@writer.service cwnu-demo-model@planner.service cwnu-demo-development-graph.service"
+    fi
+    for color in blue green; do
+        drop="$u/cwnu-demo-slot@$desc-$color.service.d"
+        install -d -m 700 "$drop"
+        printf '[Unit]\nWants=%s\nAfter=%s\n' "$dependencies" "$dependencies" > "$drop/dependencies.conf"
+    done
     cat > "$u/$name.socket" <<UNIT
 [Unit]
 Description=CWNU $desc HTTP listener

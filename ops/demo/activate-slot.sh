@@ -57,21 +57,7 @@ else
     systemctl --user restart "cwnu-demo-slot@$slot.service"
 fi
 socket="$XDG_RUNTIME_DIR/cwnu-$slot.sock"
-"$python" - "$socket" "$sha" <<'PY'
-import httpx,sys,time
-with httpx.Client(transport=httpx.HTTPTransport(uds=sys.argv[1]),base_url="http://slot",timeout=5) as c:
-    for attempt in range(90):
-        try:
-            h=c.get("/api/health").raise_for_status().json()
-            if h["build"]==sys.argv[2] and h["source_pages"]==615 and h["answer_mode"]=="grounded_llm_stream":
-                assert h["models"]["answer"]=="qwen3.8:27b-q4_K_M"
-                assert h.get("university_offering_rows",0)>4000
-                assert 'id="q"' in c.get("/").raise_for_status().text
-                break
-        except httpx.HTTPError:pass
-        time.sleep(.5)
-    else:raise RuntimeError("Standby slot did not serve the selected build")
-PY
+"$python" "$control/ops/demo/slot_health.py" "$slot"
 printf '%s %s\n' "$sha" "$control" > "$record"
 if [[ "$action" == --stage-only ]]; then echo "Staged $role $slot $sha"; exit 0; fi
 systemctl --user enable "cwnu-demo-slot@$slot.service"
