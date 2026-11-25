@@ -31,10 +31,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--when-qualified", type=Path)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--origin", choices=(ORIGIN, "http://127.0.0.1:19986"), default=ORIGIN)
     args = parser.parse_args()
     if args.when_qualified and not args.when_qualified.is_file():
         raise SystemExit(0)
-    with httpx.Client(base_url=ORIGIN, timeout=httpx.Timeout(90, connect=3), trust_env=False) as client:
+    with httpx.Client(base_url=args.origin, timeout=httpx.Timeout(90, connect=3), trust_env=False) as client:
         if args.check_only:
             raise SystemExit(0 if resident(client) else 1)
         deadline = monotonic() + 30

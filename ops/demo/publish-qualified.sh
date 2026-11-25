@@ -38,12 +38,12 @@ save_measurements() {
     done
 }
 trap save_measurements EXIT
-systemctl --user start cwnu-demo-model@writer.service
-"$python" "$tools/ops/demo/resident_writer.py"
-bash "$tools/ops/demo/release.sh" --commit "$sha"
+systemctl --user start cwnu-demo-live-writer.service cwnu-demo-live-planner.service
+"$python" "$tools/ops/demo/resident_writer.py" --origin http://127.0.0.1:19986
+bash "$tools/ops/demo/activate-slot.sh" public "$sha"
 [[ "$(readlink -f "$demo/current")" == "$stage" ]]
-systemctl --user enable --now cwnu-demo-handbook-graph.service cwnu-demo-model@writer.service \
-    cwnu-demo-model@planner.service cwnu-demo-web.socket cwnu-demo-web.service
+systemctl --user enable --now cwnu-demo-handbook-graph.service cwnu-demo-live-writer.service \
+    cwnu-demo-live-planner.service cwnu-demo-web.socket cwnu-demo-web.service
 # A reboot already has a verified public smoke record. Restore the same listeners
 # without issuing another student's question or replacing that original record.
 recorded=$("$python" - "$state/published/delivery.json" "$state/qualified.json" "$site" <<'PY'

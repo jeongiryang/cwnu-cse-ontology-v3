@@ -7,7 +7,7 @@ demo="$HOME/projects/cwnu-cse-ontology-v3/demo"
 state="$demo/private/university-2026/public-rollout"
 units="$HOME/.config/systemd/user"
 install -d -m 700 "$state" "$units" "$units/cwnu-demo-web.service.d" "$units/cwnu-demo-health.service.d" \
-    "$units/cwnu-demo-model@writer.service.d"
+    "$units/cwnu-demo-live-writer.service.d"
 if [[ -e "$state/tools" && ! -L "$state/tools" ]]; then exit 1; fi
 ln -sfn "$tools" "$state/tools.next"
 mv -Tf "$state/tools.next" "$state/tools"
@@ -21,9 +21,12 @@ After=cwnu-demo-handbook-graph.service
 [Service]
 UnsetEnvironment=V3_RC12_4B_WRITER_URL V3_LOOKUP_WRITER_URL
 UNIT
-cat > "$units/cwnu-demo-model@writer.service.d/qualified.conf" <<'UNIT'
+if [[ -f "$units/cwnu-demo-model@writer.service.d/qualified.conf" ]] && grep -q -- '--when-qualified' "$units/cwnu-demo-model@writer.service.d/qualified.conf"; then
+    mv "$units/cwnu-demo-model@writer.service.d/qualified.conf" "$state/previous-development-warm.conf"
+fi
+cat > "$units/cwnu-demo-live-writer.service.d/qualified.conf" <<'UNIT'
 [Service]
-ExecStartPost=-%h/projects/cwnu-cse-ontology-v3/demo/runtime/web-venv/bin/python %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/tools/ops/demo/resident_writer.py --when-qualified %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/qualified.json
+ExecStartPost=-%h/projects/cwnu-cse-ontology-v3/demo/runtime/web-venv/bin/python %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/tools/ops/demo/resident_writer.py --origin http://127.0.0.1:19986
 TimeoutStartSec=5min
 UNIT
 cat > "$units/cwnu-demo-health.service.d/qualified.conf" <<'UNIT'

@@ -27,16 +27,16 @@ def reachable(origin):
 
 def model_available(role):
     import httpx
-    from resident_writer import ORIGIN, resident, warm
+    from resident_writer import resident, warm
     try:
         if role=="writer":
-            with httpx.Client(base_url=ORIGIN, timeout=httpx.Timeout(90,connect=3), trust_env=False) as client:
-                if "--check-only" in sys.argv or not (base/"private/university-2026/public-rollout/qualified.json").is_file():
+            with httpx.Client(base_url="http://127.0.0.1:19986", timeout=httpx.Timeout(90,connect=3), trust_env=False) as client:
+                if "--check-only" in sys.argv:
                     return resident(client)
                 warm(client)
                 return True
         spec=json.loads((base/"current/lab/distilled/artifact/training.json").read_bytes())
-        return get_json("http://127.0.0.1:19804/health")["adapter"]==spec["adapter_sha256"]
+        return get_json("http://127.0.0.1:19984/health")["adapter"]==spec["adapter_sha256"]
     except (OSError,ValueError,KeyError,RuntimeError,httpx.HTTPError):
         return False
 
@@ -57,8 +57,8 @@ public = reachable(site) if local else None
 origin = (True if public else reachable(config["DEMO_PUBLIC_URL"])) if local else None
 checks=[("web",local),("ingress",origin),("gateway",public if origin else None)]
 if "--dependencies" in sys.argv:
-    checks.extend([("handbook-graph",graph_available()),("model@writer",model_available("writer")),
-                   ("model@planner",model_available("planner"))])
+    checks.extend([("handbook-graph",graph_available()),("live-writer",model_available("writer")),
+                   ("live-planner",model_available("planner"))])
 if "--check-only" in sys.argv:
     print(json.dumps(dict(checks)))
     raise SystemExit(0 if all(ok for _,ok in checks) else 1)
@@ -69,6 +69,11 @@ for unit, ok in checks:
     failures = 0 if ok else prev.get("failures", 0) + 1
     last = prev.get("restart", 0)
     if unit != "gateway" and failures >= 2 and time.time() - last >= 1800:
+        if unit == "web":
+            active = (Path.home()/".local/state/cwnu-demo/public.sock").resolve().name
+            if active in ("cwnu-public-blue.sock", "cwnu-public-green.sock"):
+                slot = active.removeprefix("cwnu-").removesuffix(".sock")
+                subprocess.run(["systemctl","--user","restart",f"cwnu-demo-slot@{slot}.service"], check=True)
         subprocess.run(["systemctl","--user","restart","cwnu-demo-" + unit + ".service"], check=True)
         last = int(time.time())
     if failures:
