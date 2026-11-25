@@ -214,7 +214,7 @@ class UniversityKnowledge:
 
     def offering_source_ids(self, ids):
         return list(dict.fromkeys(k for ident in ids for k in
-                    (ident,*(source for _,source in self.offering_fragments.get(ident,{}).values()))))
+                    (ident,*(s for _,sources in self.offering_fragments.get(ident,{}).values() for s in sources))))
 
     def scopes_in(self,q):
         matches=[];spans=[]

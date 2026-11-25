@@ -46,8 +46,17 @@ def merged_offering_fields(groups):
         strips=group["strips"]
         if any(r["kind"]!="교과목" or r["code"]!=group["code"] for r in strips):continue
         parsed={r["id"]:{**r,**printed_course_fields(json.loads(r["cells"]))} for r in strips}
-        # One code can legitimately describe different offerings across year/term rows.
-        if any(len({field_value(key,r.get(key)) for r in parsed.values()}-{None})>1 for key in ("year","term")):continue
+        # In a narrow semester cell the two season names can occupy separate lines.
+        # Combine them only when the code cell, year and numerical conditions agree.
+        def values(key):
+            return {field_value(key,r.get(key)) for r in parsed.values()}-{None}
+        if len(values("year"))>1:continue
+        terms=values("term")
+        if len(terms)>1:
+            if terms!={"하계","동계"} or any(len(values(key))>1 for key in
+                   ("credits","theory_hours","practical_hours","practical_weeks")):continue
+            support=tuple(dict((r.get("term"),k) for k,r in parsed.items() if r.get("term")).values())
+            for ident in parsed:joined.setdefault(ident,{})["term"]=("하계 동계",support)
         for key in ("year","term","credits","theory_hours","practical_hours","practical_weeks","english","related_department","area"):
             filled={field_value(key,r.get(key)):ident for ident,r in parsed.items() if field_value(key,r.get(key)) is not None}
             if len(filled)!=1:continue
@@ -57,7 +66,7 @@ def merged_offering_fields(groups):
                 if any(r.get(other) is not None for r in parsed.values()):continue
             for ident,r in parsed.items():
                 if field_value(key,r.get(key)) is None:
-                    joined.setdefault(ident,{})[key]=(parsed[source][key],source)
+                    joined.setdefault(ident,{})[key]=(parsed[source][key],(source,))
     return joined
 
 

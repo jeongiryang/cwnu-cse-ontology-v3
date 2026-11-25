@@ -28,7 +28,7 @@ class StatedCredits(unittest.TestCase):
                     "cells":json.dumps([["개설학년",year],["개설학기",term]])}
         rows=[strip("a","3","",""),strip("b","3","1,2",0)]
         filled=merged_offering_fields([{"code":"STA0147","strips":rows}])
-        self.assertEqual(filled["a"],{"term":("1,2","b"),"credits":(0,"b")})
+        self.assertEqual(filled["a"],{"term":("1,2",("b",)),"credits":(0,("b",))})
         rows.append(strip("c","4","2",3))
         self.assertEqual(merged_offering_fields([{"code":"STA0147","strips":rows}]),{})
 
@@ -696,9 +696,8 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual([v["과목"] for v in both],["표준현장실습3","표준현장실습4"])
         self.assertGreater(len({r["department"] for r in rows}),2)
         seasons=both[0]["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
-        self.assertTrue({"계절","하계·동계","하계","동계"}.issubset({r["편성학기"] for r in seasons}))
-        terms=both[1]["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
-        self.assertEqual({r["편성학기"] for r in terms},{"1학기·2학기","이 열은 공란"})
+        self.assertEqual({r["편성학기"] for r in seasons},{"계절","하계·동계"})
+        self.assertEqual(both[1]["모든 해당 행에 공통인 값"]["편성학기"],"1학기·2학기")
         plan=self.uni.catalog_lookup(question,["컴퓨터공학과"])
         both=self.uni.retrieve(plan)[0]["질문한 과목별 편성학기 표기"]
         self.assertEqual([r["모든 해당 행에 공통인 값"]["편성학기"] for r in both],["하계·동계","1학기·2학기"])
