@@ -31,6 +31,25 @@ def norm(value):
     return re.sub(r"[^가-힣a-z0-9]+", "", unicodedata.normalize("NFKC", str(value or "")).lower())
 
 
+def explicit_title_spans(text,names):
+    """First independently mentioned occurrence of each normalized catalogue title."""
+    spans=[]
+    for name in set(names):
+        if not name:continue
+        start=text.find(name)
+        while start>=0:
+            end=start+len(name)
+            spans.append((start,end,name))
+            start=text.find(name,end)
+    found={}
+    edge=-1
+    for start,end,name in sorted(spans,key=lambda item:(item[0],-item[1])):
+        if end>edge:
+            found.setdefault(name,(start,end))
+            edge=end
+    return found
+
+
 def terms(value):
     words = re.findall(r"[가-힣A-Za-z0-9]+", unicodedata.normalize("NFKC", str(value)).lower())
     bag = Counter()

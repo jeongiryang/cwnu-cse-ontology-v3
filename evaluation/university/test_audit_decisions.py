@@ -80,6 +80,13 @@ class AuditDecisions(unittest.TestCase):
             self.assertEqual(facts["파일 전체 졸업 인정 총학점"]["earned"],9)
             self.assertEqual({r["course_name"] for r in rows},{"초급한국어","우리시대의윤리"})
 
+    def test_coordinated_titles_preserve_a_decimal_or_a_separate_short_title(self):
+        ledger={"rules":[{"key":"total","earned":6}],"recognized":[],"issues":[],"excluded":[]}
+        for titles in (("디지털4.0시대의글로벌사이버이슈","논리설계"),("표준현장실습1","현장실습1")):
+            q=f"제 표를 봐 주세요. {titles[0]}와 {titles[1]}의 이수구분도 각각 알려 주세요."
+            facts,_=compound_ledger_fields(self.knowledge,q,ledger)
+            self.assertEqual(set(facts["질문한 과목별 값"]),set(titles))
+
 
 if __name__ == "__main__":
     unittest.main()

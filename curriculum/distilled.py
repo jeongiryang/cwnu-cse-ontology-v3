@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from .retrieval import norm
+from .retrieval import explicit_title_spans, norm
 
 @dataclass
 class Answer:
@@ -66,9 +66,9 @@ def course_rows(knowledge,question):
         bounded = len(name)==2 and re.search(r"(?<![가-힣])"+re.escape(row["course_name"])+r"(?![가-힣])",question)
         if len(name)==2 and not bounded and re.match("[가-힣]",q[start+2:start+3]) and q[start+2:start+3] not in "과와는은을를이도랑수의가에하몇교":
             continue
-        matches.append((row,(start,start+len(name))))
-    spans=[pos for _,pos in matches if pos]
-    return [row for row,pos in matches if not pos or not any(a<=pos[0] and b>=pos[1] and (a,b)!=pos for a,b in spans)]
+        matches.append((row,name))
+    spans=explicit_title_spans(q,(name or norm(row["course_name"]) for row,name in matches))
+    return [row for row,name in matches if name is None or name in spans]
 
 def requested_fields(question,rows,plan):
     q=canonical(question)

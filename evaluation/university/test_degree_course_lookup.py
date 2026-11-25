@@ -185,6 +185,8 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual((course["학년"],course["편성학기"],course["이수구분"].replace(" ","")),("2","1","전공선택"))
 
     def test_course_inside_department_name_is_not_a_third_summand(self):
+        self.assertEqual(self.uni.named_courses("표준현장실습1과 현장실습1의 학점은요?"),["표준현장실습1","현장실습1"])
+        self.assertEqual(self.uni.named_courses("표준현장실습1의 학점은요?"),["표준현장실습1"])
         q="정보통신공학과에서 ICA0161와 ICA0158을 둘 다 이수하면 두 과목 학점 합계는 얼마가 되나요?"
         packet,_=self.uni.retrieve(self.uni.select(q))
         self.assertEqual(packet["서로다른과목의학점합계"],15)

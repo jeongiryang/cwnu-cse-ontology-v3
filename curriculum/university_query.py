@@ -4,6 +4,8 @@ from math import log
 import json
 import re
 
+from .retrieval import explicit_title_spans
+
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
@@ -217,9 +219,10 @@ class UniversityKnowledge:
             inner={name for name in matches if any(name in dep for dep in scopes)}
             if inner:
                 stripped=q
-                for dep in sorted(scopes,key=len,reverse=True):stripped=stripped.replace(dep," ")
+                for dep in sorted(scopes,key=len,reverse=True):stripped=stripped.replace(dep," "*len(dep))
                 matches.difference_update(name for name in inner if name not in stripped)
-        return sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
+                q=stripped
+        return list(explicit_title_spans(q,matches))
 
     def course_evidence(self,text,departments,*,include_common=True):
         codes=[a.upper()+b for a,b in CODE_FIND.findall(text)]

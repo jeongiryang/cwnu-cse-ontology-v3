@@ -6,7 +6,7 @@ from .retrieval import norm
 from .transcript import evaluate_ledger, rule_values
 
 
-CLAUSES=re.compile(r"[.!?？。\n]+|(?:덧붙여|아울러|상담\s*전에)")
+CLAUSES=re.compile(r"(?:[!?？。\n]|(?<!\d)\.|\.(?!\d))+|(?:덧붙여|아울러|상담\s*전에)")
 WITHDRAW=re.compile(r"철회|수강취소|이수취소|포기|뺀다면|빼면|이수하지않|안들으면|낙제하면")
 
 
