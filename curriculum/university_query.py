@@ -613,8 +613,8 @@ class UniversityKnowledge:
                 if season:values["요청한 계절이 명시된 행 존재"]=bool(specified)
                 display=entries[0]["name"].strip().rstrip("※*†‡").rstrip() if entries else name
                 facts[display]=values
-                weeks=[r.get("practical_weeks") for r in (specified or entries)]
-                if weeks and all(isinstance(w,(int,float)) for w in weeks) and (not season or specified):
+                weeks=[r["practical_weeks"] for r in (specified or entries) if isinstance(r.get("practical_weeks"),(int,float))]
+                if weeks and (not season or specified):
                     ranges[display]=(min(weeks),max(weeks))
             packet={"과목별 실습 기간 비교":facts,"지정한 계절":plan["season"]}
             if len(ranges)==len(facts):
@@ -622,6 +622,7 @@ class UniversityKnowledge:
                     other=[bounds for label,bounds in ranges.items() if label!=name]
                     if other and (high<min(lo for lo,_ in other) if plan["shortest"] else low>max(hi for _,hi in other)):
                         packet["비교 결과 과목"]=name
+                        packet["비교에 사용한 범위"]="각 과목의 전체 실습 주수가 기재된 편성행"
             return packet,actual
         if op=="course_scope":
             choices=[]
