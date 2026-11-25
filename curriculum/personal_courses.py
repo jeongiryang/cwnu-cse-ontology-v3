@@ -10,6 +10,17 @@ CLAUSES=re.compile(r"[.!?？。\n]+|(?:덧붙여|아울러|상담\s*전에)")
 WITHDRAW=re.compile(r"철회|수강취소|이수취소|포기|뺀다면|빼면|이수하지않|안들으면|낙제하면")
 
 
+def bind_ledger_courses(knowledge,question):
+    """Resolve a singular course reference to its nearest explicit clause in this message."""
+    def replace(match):
+        clauses=[part for part in CLAUSES.split(question[:match.start()]) if part.strip()]
+        if not clauses:return match[0]
+        rows=course_rows(knowledge,clauses[-1])
+        names={row["course_name"] for row in rows}
+        return next(iter(names)) if len(names)==1 else match[0]
+    return re.sub(r"그\s*(?:과목|수업)(?!들)",replace,question)
+
+
 def course_entries(records, course, *, unresolved=False):
     code, name = norm(course["course_code"]), norm(course["course_name"])
     return [r for r in records if (norm(r.get("code"))==code and (unresolved or norm(r.get("name") or r.get("course")) in ("",code,name)))
@@ -87,7 +98,7 @@ def personal_course_answer(knowledge, question, result):
     # Current file totals may also be mentioned in a general policy question.
     # With an active upload, a displayed verdict or marked grade identifies the ledger.
     shown=bool(re.search(r"(?:수강중|철회|미취득|낙제|누락|미충족|확인필요).{0,10}(?:적혀|적힌|표시|나오|떴|뜨|찍혀|기재)|(?:판정결과|이전판정|방금판정)",q))
-    personal=shown or bool(re.search("파일|성적표|첨부|올린|올려|올렸|제출|이수목록|내역|[내제]이력|[내제]기록|내표|제표|이표로|엑셀",q))
+    personal=shown or bool(re.search("파일|성적표|첨부|올린|올려|올렸|제출|이수(?:과목)?목록|내역|[내제]이력|[내제]기록|내표|제표|이표로|엑셀",q))
     if hypothetical and (personal or re.search("(?:내|제)(?:총|졸업|전필|기초|성적|교양|전공)",q)) and re.search("이수|인정|취득|수강|다시들|한번더",q):
         courses=course_rows(knowledge,question)
         return forecast(knowledge,courses,result,question)
@@ -104,17 +115,21 @@ def personal_course_answer(knowledge, question, result):
             return (dict(미이수영학점필수=c['course_name'],총취득학점=total['earned'],전체판정=result['status']),
                     sorted(set(result["pages"])|{c["excerpt_page"]}),["required_courses","credits","total"])
     count_requested=bool(re.search("인정된(?:수업이몇|과목수)|몇(?:개가인정|과목.{0,5}인정)|인정.{0,5}몇과목",q))
-    sum_requested=bool(re.search("소계|합산|둘을합|둘만|둘로취득한학점|더하면|두과목.{0,9}합|인정학점합계",q))
+    sum_requested=bool(re.search("소계|합산|둘을합|둘만|둘로취득한학점|더하면|두(?:과목|줄).{0,9}합|인정학점합계",q))
     multi=2<=len(courses)<=6 and (count_requested or sum_requested or re.search("둘다|각각|빠진쪽|빠진과목",q))
     if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총|총(?:인정|취득)?학점|졸업인정총",q):
         course_status={};numbers=[];accepted=0;pages=[c["excerpt_page"] for c in courses]
+        category_requested=re.search("인정구분|이수구분|교양쪽|전공쪽|교양.{0,10}전공|전공.{0,10}교양",q)
         for c in courses:
             found=course_entries(result["recognized"],c)
             if course_entries(result["issues"],c,unresolved=True):
                 course_status[c["course_name"]]={"인정":"확인 필요"};continue
             if found:
                 accepted+=1
-                value=found[0]["credits"];course_status[c["course_name"]]={"인정":True,"학점":value}
+                value=sum(r["credits"] for r in found);course_status[c["course_name"]]={"인정":True,"학점":value}
+                if category_requested:
+                    categories=list(dict.fromkeys(r["category"] for r in found))
+                    course_status[c["course_name"]]["파일의 인정 구분"]=categories[0] if len(categories)==1 else categories
             else:
                 value=0;state="인정 제외" if course_entries(result["excluded"],c) else "이수 행 미기재"
                 course_status[c["course_name"]]={"상태":state,"인정학점":0}

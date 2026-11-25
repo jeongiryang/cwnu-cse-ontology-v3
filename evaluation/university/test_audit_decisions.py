@@ -5,7 +5,8 @@ from types import SimpleNamespace
 import unittest
 
 from curriculum.audit_context import select_audit
-from curriculum.audit_evidence import audit_packet
+from curriculum.audit_evidence import audit_packet, compound_ledger_fields
+from curriculum.personal_courses import bind_ledger_courses, personal_course_answer
 from curriculum.transcript import audit, decision_facts
 
 
@@ -39,6 +40,35 @@ class AuditDecisions(unittest.TestCase):
     def test_previous_ticket_without_separate_verdicts(self):
         legacy = {"status": "충족", "recognized": [], "excluded": [], "rules": [], "issues": []}
         self.assertEqual(decision_facts(legacy)["졸업인증"], "확인 필요")
+
+    def test_named_courses_in_the_uploaded_list_keep_their_own_awarded_category_and_credit(self):
+        names=["컴퓨터네트워크","취업과진로"]
+        offerings=[c for c in self.knowledge.courses if c["course_name"] in names]
+        recognized=[{"name":c["course_name"],"code":c["course_code"],"category":c["category"],"credits":c["credits"]}
+                    for c in offerings]
+        ledger={"recognized":recognized,"issues":[],"excluded":[],"rules":[{"key":"total","earned":5}]}
+        question="보낸 이수 과목목록에서 컴퓨터네트워크와 취업과진로는 각각 교양 쪽인가요, 전공 쪽인가요? 인정 구분과 두 과목 학점을 알려주세요."
+        facts,pages,_=personal_course_answer(self.knowledge,question,ledger)
+        self.assertEqual(facts["과목별인정"]["컴퓨터네트워크"]["파일의 인정 구분"],"전공선택")
+        self.assertEqual(facts["과목별인정"]["취업과진로"]["파일의 인정 구분"],"확대교양")
+        self.assertEqual(facts["인정학점합계"],5)
+        self.assertEqual(set(pages),{c["excerpt_page"] for c in offerings})
+
+    def test_current_sentence_antecedent_and_shared_fields(self):
+        question=("모바일프로그래밍와 빅데이터를 봐 주세요. 데이타통신의 예전 행만 재수강삭제라고 돼요. "
+                  "그 과목 최종 인정학점과 이번 파일 총합을 알려주세요. 빅데이터와 데이타통신의 이수구분도 각각 적어야 해요.")
+        bound=bind_ledger_courses(self.knowledge,question)
+        self.assertIn("데이타통신 최종 인정학점",bound)
+        ambiguous="빅데이터와 데이타통신을 봤어요. 그 과목의 학점은요?"
+        self.assertEqual(bind_ledger_courses(self.knowledge,ambiguous),ambiguous)
+        ledger={"rules":[{"key":"total","earned":9}],"recognized":[{"name":"데이타통신","code":"","credits":3}],
+                "issues":[],"excluded":[]}
+        facts,_=compound_ledger_fields(self.knowledge,bound,ledger)
+        self.assertEqual(facts["파일 전체 졸업 인정 총학점"]["earned"],9)
+        rows=facts["질문한 과목별 값"]
+        self.assertEqual(rows["빅데이터"]["편성표 이수구분"],"전공선택")
+        self.assertEqual(rows["데이타통신"]["편성표 이수구분"],"전공필수")
+        self.assertEqual(rows["데이타통신"]["제출 파일 인정학점"],3)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ from .context_resolution import TRACKS, departments as conversation_departments,
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
-from .personal_courses import personal_course_answer
+from .personal_courses import bind_ledger_courses, personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
 from .policies import applicability, specific_policy, with_record_policy
 from .table_lookup import scoped_lookup
@@ -80,6 +80,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if not personal_request(question,True):audit=None
         if university and not service and not other_record_request(question):
             context_start=perf_counter()
+            if audit:question=bind_ledger_courses(knowledge,question)
             context=await resolve_context(knowledge,models,question,history,audit)
             if context["action"]=="restate":context["presentation_request"]=question
             context["subjects"]=context.get("course_subjects") or conversation_departments(knowledge,context["lookup"])
