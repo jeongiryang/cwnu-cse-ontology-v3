@@ -90,8 +90,10 @@ def offering_scope_fields(evidence,question=""):
         same_credit=len({g.get("학점") for g in groups})==1
         for group in sorted(groups,key=lambda g:not g["해당 편성에서 이 과목 자체가 필수"]):
             required=group["해당 편성에서 이 과목 자체가 필수"]
-            data={"과목":name,"학생 학과에서의 편성 조건":group["이수구분"],"이 과목 미이수 허용":not required}
-            anchors=[(group["이수구분"],"전필" if required else "전선","필수" if required else "선택")]
+            school=group["개설 구분 예시"][0]
+            data={"과목":name,"편성표에서 확인한 예시 학과":school,"그 학과에서의 이수구분":group["이수구분"],
+                  "이 과목 미이수 허용":not required}
+            anchors=[school,(group["이수구분"],"전필" if required else "전선","필수" if required else "선택")]
             if group.get("학점") is not None:
                 data["해당 과목의 편성학점"]=f'{group["학점"]:g}학점'
                 # A confirmed premise need not be repeated to explain the obligation.
@@ -101,9 +103,9 @@ def offering_scope_fields(evidence,question=""):
                     anchors.append(data["해당 과목의 편성학점"])
             if required:
                 data["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"]=group["학점 합계만으로 이 과목 이수를 대체할 수 있음"]
-                instruction="학생 소속 학과에서 이 과목을 필수로 지정한 경우를 조건으로 말한다. 편성학점과 관계없이 전공필수 합계를 채워도 이 과목을 이수해야 하는지 답한다."
+                instruction="편람에 나온 예시 학과의 이름을 밝히고, 그 학과처럼 필수인 경우에만 적용되는 판단을 설명한다. 전공필수 합계를 채워도 이 과목을 이수해야 하는지 답한다."
             else:
-                instruction="학생 소속 학과에서 이 과목을 선택으로 편성한 경우를 조건으로 말한다. 이 과목을 생략할 수 있는지 답한다. 다른 전공필수의 완료 여부는 판단하지 않는다."
+                instruction="편람에 나온 예시 학과의 이름을 밝히고, 그 학과처럼 선택인 경우 이 과목을 생략할 수 있는지 답한다. 다른 전공필수의 완료 여부는 판단하지 않는다."
             if data.get("해당 과목의 편성학점") in anchors:
                 instruction+=" 이 조건의 편성학점을 숫자와 단위로 쓴다."
             if len(sections)==len(groups)-1:

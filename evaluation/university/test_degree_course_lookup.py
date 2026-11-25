@@ -203,6 +203,10 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertFalse(parts[0][1]["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"])
         self.assertEqual(parts[0][1]["해당 과목의 편성학점"],"0학점")
         self.assertEqual(parts[-1][1]["확인할 학생 정보"],"소속 학과")
+        for _,data,anchors in parts:
+            self.assertIn(data["편성표에서 확인한 예시 학과"],anchors)
+            role=roles[data["그 학과에서의 이수구분"].replace(" ","")]
+            self.assertIn(data["편성표에서 확인한 예시 학과"],role["개설 구분 예시"])
         self.assertIn("0학점",parts[0][2])
         self.assertNotIn("0학점",offering_scope_fields(packet,question)[0][2])
         self.assertIn("0학점",offering_scope_fields(packet,"10학점짜리라고 들었는데 생략해도 돼요?")[0][2])
