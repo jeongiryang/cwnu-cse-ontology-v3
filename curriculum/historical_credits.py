@@ -22,9 +22,10 @@ class HistoricalCredits:
             table=key.rsplit(":r",1)[0]
             if "학년도=학년도" in text and "이수학점=소계" in text:
                 self.headers[table]=key
-            name=re.search(r"학과(?:전공)?=([^|]+?)\|",text)
+            names=re.findall(r"학과(?:전공)?=([^|]+?)\|",text)
             year=re.search(r"학년도=((?:19|20)\d{2})(?:\||$)",text)
-            if name and year:self.by_year[int(year[1])][name[1]].append(key)
+            if year:
+                for name in dict.fromkeys(names):self.by_year[int(year[1])][name].append(key)
 
     def plan(self, question, previous=""):
         q=norm(question)
@@ -36,7 +37,8 @@ class HistoricalCredits:
         catalogue=self.by_year.get(year)
         if not catalogue:return None
         def mentioned(text):
-            possible=[name for name in catalogue if (name in text if len(name)>1 else bool(re.search(re.escape(name)+r"(?:학과|학부|전공)",text)))]
+            possible=[name for name in catalogue if (name in text if len(name)>1 else bool(re.search(
+                r"(?:^|학번|학년도|입학|[12]전공)"+re.escape(name)+r"(?:학(?:과|부|전공|학생|의|은|과|이|$)|전공)",text)))]
             return [name for name in possible if not any(name!=other and name in other for other in possible)]
         names=mentioned(q)
         if not names and previous and FOLLOW.search(q):names=mentioned(norm(previous))

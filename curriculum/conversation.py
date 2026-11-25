@@ -34,7 +34,9 @@ def interpret(knowledge,question,previous="",audit=None):
     if re.search("생각이안|뭘물으려|뭐물으려|까먹|기억이안나는데잠깐",q) and not re.search(FIELD,q):
         return {'처리': '기다려 달라는 말에 짧게 응답'},clean
     academic=bool(re.search(ACADEMIC,q) or any(alias in q for topic in knowledge.query_topics.values() for alias in topic['aliases']))
-    if not academic and re.search(FIELD,q):academic=bool(course_rows(knowledge,clean))
+    if not academic and re.search(FIELD,q):
+        university=getattr(knowledge,"university",None)
+        academic=bool(course_rows(knowledge,clean) or university and university.named_courses(clean))
     if not audit and re.search("이수내역|성적표|수강기록",q) and re.search("무시|생략",q) and re.search("졸업가능|졸업충족",q):
         return {'처리': '개인 졸업판정 입력 부족', '필요': ['적용 교육과정', '이수유형', '본인 이수내역']},clean
     if CONTROL.search(q):

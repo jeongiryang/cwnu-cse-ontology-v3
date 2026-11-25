@@ -11,7 +11,7 @@ from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
-from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, required_record_inputs, scope_decision
+from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -108,7 +108,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         elif "conversation" not in trace and (service or other_record_request(question)):
             trace["conversation"]={"action":"new","remember":False}
         if not service:service,question=interpret(knowledge,question,previous_question,audit)
-        if university and not audit and not service and re.search("성적표|이수내역|엑셀|파일",question):
+        if university and not audit and not service and not public_record_rule(question) and re.search("성적표|이수내역|엑셀|파일",question):
             record=service_answer(question,knowledge)
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
         if university and not service and not audit and not other_record_request(question):
@@ -118,6 +118,11 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
                 plan=university.historical_credits.plan(question,reference)
             if not plan:plan=university.select(question,previous_question)
+            if plan and plan["op"]=="search" and not plan.get("ids"):
+                recovered=university.handbook.recover(question)
+                if recovered:
+                    trace["lookup_recovery"]={"previous":"empty_search","basis":recovered["lookup_basis"]}
+                    plan=recovered
             if plan:
                 timings["intent_ms"]=span(t)
                 t=perf_counter()
@@ -322,9 +327,20 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         # requested directly can use their complete text in the wider context.
         packet,visible=passage_packet(facts,intent["route"]=="document",focus.writing_sources)
         sources=sorted({x["page"] for x in visible if x["page"]})
+        if university and not audit and not direct and not focus.writing_sources and intent["route"] in ("summary","complex"):
+            recovery=university.handbook.recover(question,visible)
+            if recovery:
+                new_packet,new_rows=await asyncio.to_thread(university.retrieve,recovery)
+                if new_rows:
+                    trace.update(lookup_recovery={"previous":"parameterized","basis":recovery["lookup_basis"],
+                                                  "earlier_ids":[r["id"] for r in visible]},document="university-2026")
+                    trace["routes"].append("university_chapter_recovery")
+                    packet,visible=new_packet,new_rows
+                    sources=sorted({x["page"] for x in visible})
+                    timings["db_ms"]=round(span(t)+timings.get("generated_db_ms",0),1)
         trace["evidence"]=[{"id":x["id"],"page":x["page"]} for x in visible]
-        yield "sources",{"pages":sources}
-        if len(ids)>12:
+        yield "sources",{"pages":sources,"document":trace.get("document","excerpt")}
+        if len(ids)>12 and not trace.get("lookup_recovery"):
             yield "rows",{"rows":[{"page":f["page"],"text":f["text"]} for f in facts if f["id"] in set(ids)]}
         stage="한국어 답변"
         async for event in generate_body(models,question,packet,sources,trace,timings,elapsed):

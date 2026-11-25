@@ -71,6 +71,9 @@ def missing_scope(knowledge,question,audit):
     q=norm(question)
     if "주간" in q and "야간" in q and re.search("모르|몰라|불명|확실하지|미확인",q) and re.search("학적|소속|내과정",q):
         return "본인 학적의 주간·야간 과정",["주간","야간"]
+    handbook=getattr(uni,"handbook",None)
+    if handbook and (handbook.rule_chapter(question) or handbook.named_program(q)):
+        return "",[]
     field=credit_field(question,knowledge)
     if not field:
         names_only=re.search(r"(?:전공필수|전필).{0,10}(?:목록|과목명|명단|전부|어떤과목)",norm(question))
@@ -116,7 +119,7 @@ def identifiers(text):
 
 def requested_subject(knowledge,question):
     # A student's own department can differ from the handbook table they ask about.
-    if re.search("비교|각각|둘다|두학과|차이",norm(question)):return question
+    if re.search("비교|각각|둘다|두학과|차이|옆행|같은시험|같은기준",norm(question)):return question
     parts=re.split(r"(?:학생인데|소속인데|인데|소속이지만|학생이지만|이고[, ]+|[.!?。][ \t]*)",question)
     for i in range(len(parts)-1,0,-1):
         target=parts[i].strip()
@@ -191,6 +194,13 @@ async def resolve(knowledge,models,question,prior,audit=None):
     pending=last.get("pending")
     named=departments(knowledge,question)
     university=getattr(knowledge,"university",None)
+    handbook=getattr(university,"handbook",None)
+    if handbook and not audit and re.search("그과정|방금물어본쪽|앞의과정|처음말한과정",q):
+        previous_program=handbook.named_program(norm(last.get("resolved") or last["q"]))
+        if previous_program in handbook.guides:
+            guide=handbook.guides[previous_program]["title"]
+            field_question=question.split("말고",1)[-1]
+            return {"action":"lookup","lookup":f"{guide} {previous_program[0]} {field_question}","turns":[last["n"]]}
     if checklist_question(question) and not named and not audit and not any(t.get("subjects") for t in prior):
         return clarify(question,"학과·전공")
     catalog_lookup=getattr(university,"catalog_lookup",None)

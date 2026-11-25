@@ -13,6 +13,7 @@ from .policy_calculations import general_credit_amount, marginal_general_course,
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
+from .handbook_sections import HandbookSections
 from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
@@ -45,7 +46,8 @@ LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
 u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category,
-u.area AS area, CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells"""
+u.area AS area, CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells,
+CASE WHEN u.kind='표행' AND u.chapter='다전공 및 모듈형 교육과정' THEN u.values END AS section_values"""
 
 
 def track_values(row):
@@ -146,6 +148,7 @@ class UniversityKnowledge:
         self.session_profiles,self.session_labels=index_sessions(self.units,self.by_dept)
         self.department_tables=DepartmentTables(self.units,self.session_labels,section_pages)
         self.historical_credits=HistoricalCredits(self.units)
+        self.handbook=HandbookSections(knowledge,self.units,self.scopes)
         certification_tables={r["page"] for r in self.units.values() if "산학협력인증이수교과목" in norm(r["caption"])}
         self.certification_limits=[
             k for k,r in self.units.items() if r["chapter"]=="졸업" and (
@@ -153,6 +156,8 @@ class UniversityKnowledge:
                 or r["kind"]=="표행" and "산학협력인증=교과목" in norm(r["text"]))]
         for name in self.by_name:
             if len(name)>=3:self.name_start[name[:2]].append(name)
+        short=[re.escape(name) for name in sorted(self.by_name) if len(name)==2]
+        self.short_titles=re.compile(r"(?<![가-힣\w])("+"|".join(short)+r")(?=(?:은|는|이|가|을|를|랑|와|과|의|도)?(?:[^가-힣\w]|$))")
         self.old_codes={c["course_code"] for c in knowledge.courses}
         self.old_names={norm(c["course_name"]) for c in knowledge.courses}
 
@@ -170,6 +175,8 @@ class UniversityKnowledge:
 
     def named_courses(self,text):
         q=norm(text);matches=set()
+        if (len(q)<=3 or re.search(r"['\"‘“『「]|학수번호|코드|몇\s*학점|편성|이수구분|학기|시수",text)):
+            matches.update(m[1] for m in self.short_titles.finditer(text.casefold()))
         for i in range(len(q)-1):
             for name in self.name_start.get(q[i:i+2],()):
                 if q.startswith(name,i):matches.add(name)
@@ -232,6 +239,7 @@ class UniversityKnowledge:
 
     def policy_section(self,question):
         q=norm(question)
+        for department in departments(self.knowledge,question):q=q.replace(norm(department),"")
         if not re.search("신청|자격|편입|추천|허용|선발|졸업논문|논문평가|포기|중복인정",q):return None
         subjects=[s for s in self.scopes if s["kind"]=="주제" and norm(s["title"]) in q
                   and s["chapter"]=="다전공 및 모듈형 교육과정"]
@@ -254,8 +262,12 @@ class UniversityKnowledge:
     def select(self,question,previous=""):
         q=norm(question)
         if historic:=self.historical_credits.plan(question,previous):return historic
+        page=PAGE.search(question)
+        if page and "발췌" not in q and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
+            return {"op":"page","page":int(page[1])+(8 if re.search("인쇄|책자",q) else 0)}
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
+        if specific:=self.handbook.program_plan(question,q):return specific
         department_scope=departments(self.knowledge,question)
         if restricted_offerings(self.knowledge,q):return None
         if (len(department_scope)==1 and re.search("(?:학과|학부)(?:의|가|에서)?(?:지정|권장)",q)
@@ -272,7 +284,8 @@ class UniversityKnowledge:
         if (marginal_general_course(q) and department_scope in ([],["컴퓨터공학과"]) and
                 any(name in self.old_names for name in self.named_courses(question))):
             return None
-        if cohort_comparison(question) and self.cohort_rules:
+        chapter=self.handbook.rule_chapter(question)
+        if cohort_comparison(question) and self.cohort_rules and not (chapter=="졸업" and "인증" in q):
             subjects=departments(self.knowledge,question)
             local=[k for d in subjects for k in self.by_dept[d] if self.units[k]["kind"]=="표행"
                    and "경과조치=" in norm(self.units[k]["text"]) and any(word in norm(self.units[k]["text"]) for word in ("입학","적용연도","학번"))]
@@ -288,12 +301,13 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and (lookup["op"]=="course_scope" or lookup.get("title_only") or lookup.get("course_obligation") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
+        if lookup and not chapter and (lookup["op"]=="course_scope" or lookup.get("title_only") or lookup.get("course_obligation") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}
         section=self.policy_section(question)
         if section:return section
+        if chapter and (section:=self.handbook.rules(question,chapter)):return section
         if general_credit_amount(question) is not None and not self.named_courses(question):return None
         if repeated_credit_change(question):
             targets=departments(self.knowledge,question)
@@ -312,15 +326,13 @@ class UniversityKnowledge:
             rows=[k for dep in requested for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조"
                   and (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
             if rows:return {"op":"tracks","subjects":requested,"ids":rows,"fields":[field]}
-        page=PAGE.search(question)
-        if page and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
-            if "발췌" not in q:
-                page_no=int(page[1])+(8 if re.search("인쇄|책자",q) else 0)
-                return {"op":"page","page":page_no}
         if page and int(page[1])<=19 and not re.search("전체편람|원본pdf|전체pdf|인쇄|책자",q):return None
         codes=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(question)))
         names=self.named_courses(question)
-        scopes=[s for s in self.scopes_in(q) if not any(norm(s["title"]) in n and n!=norm(s["title"]) for n in names)]
+        standalone=q
+        for name in sorted(names,key=len,reverse=True):standalone=standalone.replace(name," ")
+        scopes=[s for s in self.scopes_in(q) if norm(s["title"]) in standalone
+                or not any(norm(s["title"]) in n and n!=norm(s["title"]) for n in names)]
         if not scopes and previous and re.search(r"그학과|그전공|그과목|그럼|거기|그수업",q):
             scopes=self.scopes_in(norm(previous))
             if not names and not codes:
@@ -399,6 +411,8 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op in ("program_guide","program_offerings","chapter_rule","thesis_rules"):
+            return self.handbook.packet(plan,actual),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual
         if op=="historical_credits":return historical_packet(plan,actual),actual

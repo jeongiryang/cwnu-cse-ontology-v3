@@ -69,9 +69,16 @@ def public_part(question):
     return ""
 
 
+def public_record_rule(question):
+    q=norm(question)
+    return bool("기본이수" in q and re.search("교직|교과교육",q) and re.search("인정|산입|분류",q)
+                and not VERDICT.search(q) and not re.search("첨부|파일|부족분|이수여부|대신판정",q))
+
+
 def personal_request(question, attached=False):
     q = norm(question)
     if cohort_comparison(question):return False
+    if not attached and public_record_rule(question):return False
     if not attached:
         own_record=re.search(r"(?:내|제|본인|제가올린|첨부한|올린|제출한)(?:성적표|이수내역|엑셀|파일|졸업여부|판정결과)",q)
         asks_for_degree=re.search(r"졸업.{0,6}(?:가능|할수|되는지|되나요|확정해|판정해)|내(?:졸업|판정)해",q)

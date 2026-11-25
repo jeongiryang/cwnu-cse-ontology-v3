@@ -70,6 +70,31 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_programme_classification_uses_the_programmes_own_course_cells(self):
+        question="마이크로디그리 14번 첨단 반도체 및 전자소재 이수표의 MSA0023하고 MSA0016가 필수인지 선택인지 서로 헷갈려요."
+        plan=self.uni.select(question)
+        packet,rows=self.uni.retrieve(plan)
+        actual={r["학수번호"]:r["이수구분"] for r in packet["과정 교육과정표의 과목별 행"]}
+        self.assertEqual(actual,{"MSA0023":"필수","MSA0016":"필수"})
+        self.assertEqual({r["page"] for r in rows},{515})
+
+    def test_required_language_score_and_degree_thesis_are_distinct_sources(self):
+        plan=self.uni.select("졸업인증 서류에 영어 FLEX 629점을 적었어요. 컴공 학생과 영어영문학과의 점수 기준이 각각 얼마인가요?")
+        packet,rows=self.uni.retrieve(plan)
+        text=" ".join(r["근거"] for r in packet["해당 장의 원문과 규정 표"])
+        self.assertIn("FLEX: 530",text)
+        self.assertIn("FLEX: 630",text)
+        self.assertIn(570,[r["page"] for r in rows])
+        question="사학과에서 졸업논문 대체시험 이름을 적어 달래요. 옆 행 철학과에도 같은 시험이 지정돼 있나요?"
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        self.assertEqual(packet["학과별 졸업논문 대체 요건"],{"사학과":"해당사항 없음","철학과":"해당사항 없음"})
+
+    def test_course_name_across_word_boundary_does_not_select_a_different_subject(self):
+        q="교직 국어 표시과목 준비 중이에요. 교과교육영역 표에 실린 세 과목 중 국어논리및논술만 남았는데, 몇 학년 몇 학기에 몇 학점인가요?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        courses=packet["과정 교육과정표의 과목별 행"]
+        self.assertEqual([(r["과목"],r["개설학기"],r["편성학점"]) for r in courses],[("국어논리및논술","3학년 2학기","2")])
+
     def test_degree_course_names_and_choice_requirements_read_from_original_rows(self):
         plan=self.uni.select("컴공 졸업하려면 필수로 들어야 하는 과목 이름을 전부 알려줘")
         packet,rows=self.uni.retrieve(plan)
