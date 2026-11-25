@@ -137,12 +137,19 @@ if [[ "$mode" == history && "$build" == "$frozen" && -f "$boundary" && -n "$tool
 fi
 if [[ "$mode" == matched ]]; then
     phase running-matched-retest
-    if [[ -f "$boundary" && -n "$tools_release" ]]; then hardware_profile "$profile_dir/start.json"; fi
+    first_capture="$assets/closed-input-capture-$build/receipt.json"
+    if [[ -f "$boundary" && -n "$tools_release" ]]; then
+        if [[ -s "$first_capture" ]]; then
+            (cd "$tools_release" && PYTHONPATH="$tools_release" "$python" -m evaluation.campus_breadth.isolated_timing import-first-capture "$root" "$assets" "$build")
+        else
+            hardware_profile "$profile_dir/start.json"
+        fi
+    fi
     if [[ ! -s "$results/delivery.json" ]]; then
         bash "$study/additional-1000/retest.sh" "$demo" "$driver" "$study/additional-1000" "$build" "$url" "$V3_NEO4J_CONFIG"
     fi
     test -s "$results/delivery.json"
-    if [[ -f "$boundary" && -n "$tools_release" ]]; then hardware_profile "$profile_dir/end.json"; fi
+    if [[ -f "$boundary" && -n "$tools_release" && ! -s "$first_capture" ]]; then hardware_profile "$profile_dir/end.json"; fi
 fi
 if [[ -n "$tools_release" ]]; then
     stage=history

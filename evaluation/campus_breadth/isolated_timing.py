@@ -31,6 +31,50 @@ def layout(profile):
     return {name: (info["gpus"], info["cpu_list"]) for name, info in profile["models"].items()}
 
 
+def import_first_capture(root, assets, build):
+    source = assets / ("closed-input-capture-" + build)
+    receipt = read(source / "receipt.json")
+    if receipt["build"] != build or receipt["concurrency"] != 1 or receipt["total"] != 6207:
+        raise ValueError("Invalid first-capture receipt")
+    frozen = "a38889cbee4aa19a17962972451c120c8fde25df"
+    sealed(root, frozen, build, retest=True, include_internal=True)
+    start, end = (read(source / name) for name in ("start.json", "end.json"))
+    if layout(start) != layout(end) or start["writer"] != end["writer"] or start["writer"] != MODEL:
+        raise ValueError("The first requests did not share the recorded placement")
+    first = datetime.fromisoformat(start["utc"])
+    last = datetime.fromisoformat(end["utc"])
+
+    def check_clock(file, field):
+        with file.open("rb") as records:
+            for line in records:
+                clock = datetime.fromisoformat(json.loads(line)[field])
+                if clock < first or clock > last:
+                    raise ValueError("A student request is outside the measured hardware interval: " + str(file))
+
+    lanes = {}
+    for _, (_, directory), size in pairs(root, frozen, build, retest=True, include_internal=True):
+        replies = directory / "responses.jsonl"
+        lanes[directory.name] = {"rows": size, "response_sha256": digest(replies)}
+        check_clock(directory / "issued.jsonl", "issued_utc")
+        check_clock(replies, "recorded_utc")
+    if lanes != receipt["lanes"]:
+        raise ValueError("The first-capture lane digests differ")
+    timing = read(assets.parent / ("single-user-retest-" + build + ".json"))
+    if timing["missing_timing"] or timing["overlapping_requests"]:
+        raise ValueError("The first capture did not meet the single-user timing conditions")
+    destination = assets / "runs" / build / "timing-hardware"
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in ("start.json", "end.json"):
+        src, dst = source / name, destination / name
+        if dst.exists():
+            if dst.read_bytes() != src.read_bytes():
+                raise ValueError("A different hardware profile already exists: " + str(dst))
+            continue
+        pending = dst.with_suffix(".pending")
+        pending.write_bytes(src.read_bytes())
+        pending.replace(dst)
+
+
 def profile(destination, boundary):
     definition = read(boundary)["isolated_hardware"]
     with httpx.Client(base_url="http://127.0.0.1:18986", timeout=100, trust_env=False) as client:
@@ -134,8 +178,10 @@ if __name__ == "__main__":
     finish.add_argument("root", type=Path)
     finish.add_argument("assets", type=Path)
     finish.add_argument("build")
+    capture = subs.add_parser("import-first-capture")
+    capture.add_argument("root", type=Path)
+    capture.add_argument("assets", type=Path)
+    capture.add_argument("build")
     args = vars(parser.parse_args())
-    if args.pop("command") == "profile":
-        profile(**args)
-    else:
-        seal(**args)
+    command = args.pop("command")
+    {"profile": profile, "seal": seal, "import-first-capture": import_first_capture}[command](**args)
