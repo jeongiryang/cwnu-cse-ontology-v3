@@ -39,7 +39,7 @@ cutover=0
 verified=0
 save_measurements() {
     local part
-    for part in staged active origin public public-courses; do
+    for part in staged active origin public public-courses public-extra-courses; do
         if [[ -s "$run/$part/responses.jsonl" || -s "$run/$part/workbooks.jsonl" ]]; then
             "$python" -m evaluation.qa_ledger "$state/public-evaluation.sqlite3" \
                 --run "demo-$(basename "$run")-$part" "$run/$part" || return

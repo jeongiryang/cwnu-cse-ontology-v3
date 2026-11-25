@@ -7,6 +7,7 @@ import sqlite3
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import httpx
 
@@ -17,13 +18,32 @@ from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
 from evaluation.qa_ledger import SCHEMA, save as save_attempt
 from ops.demo.resident_writer import MODEL, warm
-from evaluation.public_demo.observed_courses import inspect
+from evaluation.public_demo.observed_courses import check_archived_rooms, inspect
 
 
 BASE, BUILD = "a" * 40, "b" * 40
 
 
 class PublicCourseChecks(unittest.TestCase):
+    def test_replayed_public_course_answer_uses_the_room_and_source_review(self):
+        with TemporaryDirectory() as temp:
+            source=Path(temp);bank=source/"supplemental-observed-rooms.json"
+            turns=[{"request_id":str(i),"question":q,"expected":gold} for i,(q,gold) in enumerate(
+                (("단일전공은 몇 학점인가요?","해당 학점"),("그 과목도 들어야 해요?","해당 과목은 전공필수")))]
+            save(bank,{"recorded":turns});notes=source/("extra-traffic-"+BUILD)/"source-reviews.json";notes.parent.mkdir()
+            save(notes,[{"id":str(i),"question":t["question"],"expected":t["expected"],"grade":"P","answer_sha256":hashlib.sha256(t["expected"].encode()).hexdigest()} for i,t in enumerate(turns)])
+            save(source/("clinical-qualification-"+BUILD+".json"),{"build":BUILD,"passed":True,"evidence":{
+                path.relative_to(source).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in (bank,notes)}})
+            def reply(text):return {"_room":"shared","answer":text,"done":True,"first_s":.5,"done_s":1.,"writer":{"source":"model_stream"}}
+            with patch("evaluation.public_demo.observed_courses.ask",side_effect=[reply(t["expected"]) for t in turns]) as ask:
+                check_archived_rooms(None,BUILD,source,source/"identical")
+                self.assertEqual([c.kwargs["room_id"] for c in ask.call_args_list],[None,"shared"])
+            with patch("evaluation.public_demo.observed_courses.ask",side_effect=[reply(turns[0]["expected"]),reply("0학점입니다.")]),patch(
+                    "evaluation.public_demo.observed_courses.grade_new_wording",return_value={"0":{"grade":"P"},"1":{"grade":"S"}}):
+                with self.assertRaisesRegex(ValueError,"differs from the source"):
+                    check_archived_rooms(None,BUILD,source,source/"different")
+                self.assertEqual(len((source/"different/responses.jsonl").read_bytes().splitlines()),2)
+
     def test_credit_unit_may_precede_a_catalogue_total(self):
         reference = {"졸업과목목록": {"전공필수명": ["전공세미나", "졸업논문"], "필수학점": 3}}
         text = "전공세미나와 졸업논문을 이수합니다. 이 과목들의 학점 합계는 3이며, 졸업논문은 0학점입니다."

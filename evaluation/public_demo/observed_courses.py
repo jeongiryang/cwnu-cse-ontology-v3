@@ -10,6 +10,7 @@ import httpx
 
 from evaluation.history_replay.replay import append, ask
 from evaluation.public_demo.cloudflare_transport import StudentTransport, quick_origin
+from evaluation.public_demo.workbook_answers import digest, grade_new_wording
 
 
 def compact(text):
@@ -55,6 +56,41 @@ def inspect(row, kind, reference):
     raise ValueError("Unknown observed condition")
 
 
+def check_archived_rooms(client,build,source,out):
+    bank=source/"supplemental-observed-rooms.json"
+    if not bank.is_file():return
+    proof=json.loads((source/("clinical-qualification-"+build+".json")).read_bytes())
+    notes=source/("extra-traffic-"+build)/"source-reviews.json"
+    for file in (bank,notes):
+        if proof["build"]!=build or not proof["passed"] or proof["evidence"].get(file.relative_to(source).as_posix())!=digest(file.read_bytes()):
+            raise ValueError("Changed supplemental course or threshold evidence")
+    approved={r["id"]:r for r in json.loads(notes.read_bytes())}
+    out.mkdir(parents=True,exist_ok=True)
+    cases=[];results={};changed=False
+    for group in json.loads(bank.read_bytes()).values():
+        room=None;prior=""
+        for case in group:
+            ident=case["request_id"];reference=approved[ident]
+            if (reference["question"],reference["expected"],reference["grade"])!=(case["question"],case["expected"],"P"):
+                raise ValueError("Unresolved supplemental course answer")
+            stamp=datetime.now(timezone.utc).isoformat();reply=ask(client,case["question"],room_mode=True,room_id=room)
+            next_room=reply.pop("_room")
+            row={**reply,"build":build,"environment":"public","id":ident,"key":ident,"recorded_utc":stamp,"question":case["question"],"primer":prior or None,"fixture":None}
+            append(out/"responses.jsonl",row)
+            if not next_room or room and room!=next_room:raise ValueError("Public course conversation changed rooms")
+            room=next_room
+            if not row["done"] or row["first_s"] is None or row["done_s"] is None or (row.get("writer") or {}).get("source")!="model_stream":raise ValueError("Incomplete public course stream")
+            cases.append({"id":ident,"key":ident,"question":row["question"],"expected":case["expected"],"primer":row["primer"],"fixture":None})
+            checksum=digest(row["answer"].encode());changed |= checksum!=reference["answer_sha256"]
+            results[ident]={"grade":"P","id":ident,"reason":"","method":"동일 조건의 원자료 판정","answer_sha256":checksum}
+            prior=row["question"]+" / "+row["answer"]
+    if set(results)!=set(approved) or not cases:raise ValueError("Incomplete supplemental course coverage")
+    (out/"cases.json").write_text(json.dumps(cases,ensure_ascii=False),encoding="utf8")
+    if changed:results=grade_new_wording(out)
+    (out/"judgments.json").write_text(json.dumps(results,ensure_ascii=False),encoding="utf8")
+    if set(results)!=set(approved) or any(r["grade"]!="P" for r in results.values()):raise ValueError("Public course answer differs from the source")
+
+
 def check(url,build,source,out):
     first=[json.loads(l) for l in (source/"original-room-a.jsonl").read_bytes().splitlines()]
     second=[json.loads(l) for l in (source/"original-room-b.jsonl").read_bytes().splitlines()]
@@ -78,6 +114,7 @@ def check(url,build,source,out):
                       and (reply.get("writer") or {}).get("source")=="model_stream")
             append(out/"responses.jsonl",{**row,**reply,"passed":bool(verified)})
             if not verified:raise ValueError("Public course regression for "+entry["id"])
+        check_archived_rooms(client,build,source,out.parent/"public-extra-courses")
 
 
 if __name__=="__main__":

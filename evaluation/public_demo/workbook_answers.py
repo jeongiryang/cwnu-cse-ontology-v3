@@ -16,6 +16,19 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def grade_new_wording(archive):
+    """Use the same reference-based readers as the full study for a new public response."""
+    for label,protocol,url,model in (
+        ("reader4","vllm",os.environ.get("REVIEW4_URL","http://127.0.0.1:19631"),"Qwen/Qwen3.5-4B"),
+        ("reader27","ollama",os.environ.get("REVIEW27_URL","http://127.0.0.1:18986"),"qwen3.8:27b-q4_K_M"),
+    ):
+        subprocess.run([sys.executable,"-m","evaluation.grounded_writer.review",str(archive/"responses.jsonl"),
+            str(archive/(label+".jsonl")),"--cases",str(archive/"cases.json"),"--protocol",protocol,
+            "--url",url,"--model",model,"--workers","1"],check=True)
+    from evaluation.grounded_writer.adjudicate import grade_records
+    return grade_records(archive)
+
+
 def verify(source, build, smoke, archive):
     proof=read(source/("clinical-qualification-"+build+".json"))
     if proof["build"]!=build or not proof["passed"]:
@@ -42,16 +55,7 @@ def verify(source, build, smoke, archive):
         changed |= row["answer"]!=original["answer"]
     result={}
     if changed:
-        # New wording is welcome. Re-use the same independent semantic readers as the full study.
-        for label,protocol,url,model in (
-            ("reader4","vllm",os.environ.get("REVIEW4_URL","http://127.0.0.1:19631"),"Qwen/Qwen3.5-4B"),
-            ("reader27","ollama",os.environ.get("REVIEW27_URL","http://127.0.0.1:18986"),"qwen3.8:27b-q4_K_M"),
-        ):
-            subprocess.run([sys.executable,"-m","evaluation.grounded_writer.review",str(archive/"responses.jsonl"),
-                str(archive/(label+".jsonl")),"--cases",str(archive/"cases.json"),"--protocol",protocol,
-                "--url",url,"--model",model,"--workers","1"],check=True)
-        from evaluation.grounded_writer.adjudicate import grade_records
-        result=grade_records(archive)
+        result=grade_new_wording(archive)
     else:
         for ident,raw in captures.items():
             result[raw["key"]]={"id":ident,"grade":"P","reason":"","method":"동일 조건·동일 답변 원문 판정 재사용",
