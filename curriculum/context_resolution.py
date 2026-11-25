@@ -68,6 +68,9 @@ def credit_field(question,knowledge=None):
 def missing_scope(knowledge,question,audit):
     uni=getattr(knowledge,"university",None)
     if not uni or audit:return "",[]
+    q=norm(question)
+    if "주간" in q and "야간" in q and re.search("모르|몰라|불명|확실하지|미확인",q) and re.search("학적|소속|내과정",q):
+        return "본인 학적의 주간·야간 과정",["주간","야간"]
     field=credit_field(question,knowledge)
     if not field:
         names_only=re.search(r"(?:전공필수|전필).{0,10}(?:목록|과목명|명단|전부|어떤과목)",norm(question))
@@ -165,6 +168,12 @@ async def resolve(knowledge,models,question,prior,audit=None):
         return dict(fresh,remember=False)
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
+    historical=getattr(getattr(knowledge,"university",None),"historical_credits",None)
+    if historical and not audit:
+        previous=(prior[-1].get("resolved") or prior[-1]["q"]) if prior else ""
+        if plan:=historical.plan(question,previous):
+            return {"action":"lookup","lookup":question,"historical_year":plan["year"],
+                    "historical_subject":plan["subjects"][0],"turns":[] if historical.plan(question) else [prior[-1]["n"]]}
     if not prior:
         if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
             return clarify(question,"비교 대상")

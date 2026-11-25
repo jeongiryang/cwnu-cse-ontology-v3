@@ -120,6 +120,8 @@ def required_record_inputs(question, department="", previous=""):
 def scope_decision(knowledge, question, audit, history):
     blocked = blocked_department(audit)
     last = history[-1] if history else {}
+    historical=getattr(getattr(knowledge,"university",None),"historical_credits",None)
+    if not audit and historical and historical.plan(question,last.get("resolved") or last.get("q","")):return None
     own = declared_major(knowledge, question)
     pending = last.get("pending") == MAJOR
     names = departments(knowledge, question)

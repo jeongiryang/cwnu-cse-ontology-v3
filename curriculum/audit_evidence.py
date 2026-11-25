@@ -1,5 +1,7 @@
 """Match ledger outcomes to the actual course offering before explaining a missing subject."""
 import re
+from .distilled import canonical, course_rows
+from .personal_courses import CLAUSES, course_entries
 from .retrieval import norm
 from .transcript import decision_facts, ledger_values
 from .query_trace import run
@@ -46,4 +48,75 @@ def audit_packet(knowledge, claims, ledger, question):
         facts["현재인정학점"]={r["label"]:r["earned"] for r in rules if "earned" in r}
     if facts.get("확인사항"):
         facts["확인할항목"]=[v for x in facts["확인사항"] for v in (x.get("미확정근거") or {}).get("확인항목",[])]
+    extra,offerings=compound_ledger_fields(knowledge,question,ledger)
+    if extra:
+        facts["질문에서 지정한 항목"]=extra
+        rows=list({r["id"]:r for r in [*rows,*offerings]}.values())
     return facts,rows
+
+
+def compound_ledger_fields(knowledge,question,ledger):
+    """Bind each question clause to the ledger-wide total or its own named subjects."""
+    clauses=[canonical(c) for c in CLAUSES.split(question) if c.strip()]
+    if len(clauses)<2 or not ledger.get("rules"):return {},[]
+    q=canonical(question)
+    rules={r["key"]:r for r in ledger["rules"]}
+    extra={};matched={}
+    if "total" in rules and re.search("총(?:인정|취득)?학점|졸업인정총합",q):
+        total=rules["total"]
+        extra["파일 전체 졸업 인정 총학점"]={k:total[k] for k in ("earned","required","missing") if k in total}
+        if "면제" in q and "english_exempt" in ledger.get("_ledger_context",{}):
+            extra["영어 이수면제 적용"]=ledger["_ledger_context"]["english_exempt"]
+            extra["면제 적용 후 총학점 기준"]=total["required"]
+    if re.search("0학점|영학점|학점이0",q) and re.search("전필|필수",q) and re.search("통과|인정|미이수|미취득",q):
+        status={}
+        for c in knowledge.courses:
+            if c.get("credits")!=0 or c.get("category")!="전공필수":continue
+            confirmed=course_entries(ledger["recognized"],c)
+            if course_entries(ledger["issues"],c,unresolved=True):state="최종 인정행 확인 필요"
+            elif confirmed:state="이수 인정"
+            elif course_entries(ledger["excluded"],c):state="성적표에서 인정 제외"
+            else:state="이수 기록 없음"
+            status[c["course_name"]]=state
+            matched[c["id"]]=c
+        if status:extra["0학점 전공필수의 개별 이수 상태"]=status
+    for clause in clauses:
+        courses=course_rows(knowledge,clause)
+        if not courses:continue
+        courses.sort(key=lambda c:clause.find(norm(c["course_name"])) if norm(c["course_name"]) in clause else clause.find(norm(c["course_code"])))
+        if re.search("봐주세요|살펴봐|내역에서.{0,80}확인해",clause):
+            summary=extra.setdefault("제출 내역에서 확인을 요청한 과목",{})
+            for c in courses:
+                accepted=course_entries(ledger["recognized"],c)
+                if course_entries(ledger["issues"],c,unresolved=True):value="최종 인정 행 확인 필요"
+                elif accepted:value={"인정":True,"인정학점":sum(r["credits"] for r in accepted)}
+                elif course_entries(ledger["excluded"],c):value="성적표에서 인정 제외"
+                else:value="제출 내역에 기재되지 않음"
+                summary[c["course_name"]]=value
+                matched[c["id"]]=c
+        if 1<len(courses)<=6 and re.search("인정학점(?:의)?합|두(?:줄|과목).{0,10}합|둘만.{0,7}합",clause):
+            amounts={};pending=False
+            for c in courses:
+                recorded=course_entries(ledger["recognized"],c)
+                unknown=bool(course_entries(ledger["issues"],c,unresolved=True))
+                amounts[c["course_name"]]=None if unknown else sum(r["credits"] for r in recorded)
+                pending|=unknown
+                matched[c["id"]]=c
+            extra.setdefault("지정한 과목만의 인정학점 소계",[]).append({"과목별 인정학점":amounts,
+                "합계":None if pending else sum(amounts.values()),"미확정 행 존재":pending})
+        for i,c in enumerate(courses):
+            match=re.search(re.escape(norm(c["course_name"]))+"|"+re.escape(norm(c["course_code"])),clause)
+            if not match:continue
+            rest=clause[match.end():]
+            if i+1<len(courses):
+                nxt=courses[i+1];rest=re.split(re.escape(norm(nxt["course_name"]))+"|"+re.escape(norm(nxt["course_code"])),rest,1)[0]
+            values={}
+            if re.search("학수번호|과목코드",rest):values["편성표 학수번호"]=c["course_code"]
+            if "이수구분" in rest:values["편성표 이수구분"]=c["category"]
+            if re.search("의인정학점|에서인정된학점",rest):
+                unknown=course_entries(ledger["issues"],c,unresolved=True)
+                values["제출 파일 인정학점"]="최종 인정행 확인 필요" if unknown else sum(r["credits"] for r in course_entries(ledger["recognized"],c))
+            if values:
+                extra.setdefault("질문한 과목별 값",{})[c["course_name"]]=values
+                matched[c["id"]]=c
+    return extra,list(matched.values())

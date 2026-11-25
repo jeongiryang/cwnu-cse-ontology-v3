@@ -30,6 +30,8 @@ class PrintedCells(unittest.TestCase):
 
     def test_credit_threshold_uses_each_offering_and_keeps_unknowns(self):
         self.assertEqual(required_credit_condition("전공필수 중 학점이 0인 과목"), ("같음", 0))
+        self.assertEqual(required_credit_condition("컴공 전필인데 학점 안 붙는 거 이름 두 개 뭐였지?"), ("같음", 0))
+        self.assertEqual(required_credit_condition("컴공0학점 전필 과목명이 머엿죠"), ("같음", 0))
         self.assertEqual(required_credit_condition("2.5학점 이하 전필 과목"), ("이하", 2.5))
         self.assertIsNone(required_credit_condition("성적표에서 2학점 이하 전필 과목이 부족해요?"))
         course = lambda k, value: {"code": k, "name": k, "credits": value}
@@ -72,3 +74,18 @@ class DepartmentSourceLookup(unittest.TestCase):
         result = packet["조건으로 조회한 전공필수"]
         self.assertEqual({x["과목"] for x in result["해당 과목"]}, {"심층상담", "졸업논문"})
         self.assertTrue(rows)
+
+    def test_prior_cohort_headers_and_distinct_subtotals(self):
+        q="그때 적용 표에서 전공 106학점은 전체 졸업학점인가요, 전공 소계인가요? 생명보건학부 교양 소계도 따로 알려줘요."
+        plan=self.uni.historical_credits.plan(q,"2020학번 생명보건학부의 졸업학점이 궁금해요.")
+        packet,rows=self.uni.retrieve(plan)
+        data=packet["입학연도별 이수학점 원표"]["표의 항목"]
+        self.assertEqual((data["교양이수학점 소계"],data["전공이수학점 소계"],data["졸업학점"]),(26,106,133))
+        self.assertEqual({r["page"] for r in rows},{600})
+        self.assertIsNone(self.uni.historical_credits.plan("2022학번 회계 학생인데 제 졸업여부를 성적표로 계산해 주세요"))
+
+    def test_certification_includes_limit_printed_below_category_table(self):
+        plan=self.uni.select("산학협력 인증에서 같은 분야를 두 과목 들으면 되나요?")
+        packet,rows=self.uni.retrieve(plan)
+        self.assertTrue(any("구분별 최대" in t for t in packet["산학협력 인증 교과목 인정기준"]))
+        self.assertEqual({r["page"] for r in rows},{570,575})

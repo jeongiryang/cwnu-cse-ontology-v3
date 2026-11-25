@@ -6,6 +6,10 @@ from .retrieval import norm
 from .transcript import evaluate_ledger, rule_values
 
 
+CLAUSES=re.compile(r"[.!?？。\n]+|(?:덧붙여|아울러|상담\s*전에)")
+WITHDRAW=re.compile(r"철회|수강취소|이수취소|포기|뺀다면|빼면|이수하지않|안들으면|낙제하면")
+
+
 def course_entries(records, course, *, unresolved=False):
     code, name = norm(course["course_code"]), norm(course["course_name"])
     return [r for r in records if (norm(r.get("code"))==code and (unresolved or norm(r.get("name") or r.get("course")) in ("",code,name)))
@@ -17,7 +21,11 @@ def forecast(knowledge, courses, result, question):
     if not ctx or not result["rules"]:
         return dict(추가확인='적용 과정과 학적'),result["pages"],["profile"]
     q=canonical(question)
-    if re.search("취소|포기|뺀다면|빼면|빼고|대체|바꾼다면|이수하지않|안들으면|못들으면|낙제하면|f라면|f받으면",q):
+    changes=[clause for clause in CLAUSES.split(question) if WITHDRAW.search(canonical(clause))]
+    removing=bool(changes)
+    if removing:
+        courses=course_rows(knowledge," / ".join(changes))
+    if re.search("빼고|대체|바꾼다면|못들으면|f라면|f받으면",q) or (removing and re.search("대신|교체|추가이수",q)):
         return (dict(추가확인='추가할 과목과 제외할 과목 구분'),
                 result["pages"],["scenario_scope"])
     # A student can mention multiple missing requirements while proposing to take just one.
@@ -35,7 +43,12 @@ def forecast(knowledge, courses, result, question):
         if course_entries(result["issues"],course,unresolved=True):
             return (dict(확인할과목=name,최종인정행확정전추가=False),
                     result["pages"],["issues","scenario_scope"])
-        already=bool(course_entries(current,course))
+        accepted=course_entries(current,course)
+        already=bool(accepted)
+        if removing:
+            rows=[r for r in rows if r not in accepted]
+            additions.append({"과목":name,"학수번호":code,"기존이수인정":already,"철회 가정에서 제외한 인정학점":sum(r["credits"] for r in accepted)})
+            continue
         additions.append({"과목":name,"학수번호":code,"기존이수인정":already,
                           "편성학점":course["credits"],"가정에서새로산입":not already})
         if already:continue
@@ -93,7 +106,7 @@ def personal_course_answer(knowledge, question, result):
     count_requested=bool(re.search("인정된(?:수업이몇|과목수)|몇(?:개가인정|과목.{0,5}인정)|인정.{0,5}몇과목",q))
     sum_requested=bool(re.search("소계|합산|둘을합|둘만|둘로취득한학점|더하면|두과목.{0,9}합|인정학점합계",q))
     multi=2<=len(courses)<=6 and (count_requested or sum_requested or re.search("둘다|각각|빠진쪽|빠진과목",q))
-    if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총",q):
+    if multi and not re.search("전체판정|전공합|전공필수합|모든|최종판정|졸업잔여|교양총|총(?:인정|취득)?학점|졸업인정총",q):
         course_status={};numbers=[];accepted=0;pages=[c["excerpt_page"] for c in courses]
         for c in courses:
             found=course_entries(result["recognized"],c)

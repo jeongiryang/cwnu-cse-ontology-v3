@@ -114,6 +114,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if university and not service and not audit and not other_record_request(question):
             room_scope=trace.get("conversation",{})
             plan=university.catalog_lookup(question,room_scope["course_subjects"]) if "course_subjects" in room_scope else None
+            if "historical_year" in room_scope:
+                reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
+                plan=university.historical_credits.plan(question,reference)
             if not plan:plan=university.select(question,previous_question)
             if plan:
                 timings["intent_ms"]=span(t)

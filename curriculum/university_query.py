@@ -7,10 +7,12 @@ import re
 from .context_resolution import credit_field, departments, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
-from .policy_calculations import general_credit_amount, marginal_general_course
+from .degree_courses import recommended_rows
+from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
 from .study_sessions import index_sessions, study_session
+from .historical_credits import HistoricalCredits, historical_packet
 from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
@@ -112,6 +114,12 @@ class UniversityKnowledge:
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
         self.session_profiles,self.session_labels=index_sessions(self.units,self.by_dept)
         self.department_tables=DepartmentTables(self.units,self.session_labels,section_pages)
+        self.historical_credits=HistoricalCredits(self.units)
+        certification_tables={r["page"] for r in self.units.values() if "산학협력인증이수교과목" in norm(r["caption"])}
+        self.certification_limits=[
+            k for k,r in self.units.items() if r["chapter"]=="졸업" and (
+                r["page"] in certification_tables and ("구분별최대" in norm(r["text"]) or r["kind"]=="표행" and "인정방법=" in r["text"])
+                or r["kind"]=="표행" and "산학협력인증=교과목" in norm(r["text"]))]
         for name in self.by_name:
             if len(name)>=3:self.name_start[name[:2]].append(name)
         self.old_codes={c["course_code"] for c in knowledge.courses}
@@ -151,6 +159,7 @@ class UniversityKnowledge:
         if not names and not codes:return None
         if len(set((a.upper(),b) for a,b in codes))>1:return None
         rest=norm(question)
+        if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
         title_only=bool(names and not codes and re.fullmatch(r"\s*(?:요|이요|이요\?|[?!.,。])*\s*",rest))
@@ -202,7 +211,16 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
+        if historic:=self.historical_credits.plan(question,previous):return historic
+        if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
+            return {"op":"certification_limit","subjects":[],"ids":self.certification_limits}
         department_scope=departments(self.knowledge,question)
+        if restricted_offerings(self.knowledge,q):return None
+        if (len(department_scope)==1 and re.search("(?:학과|학부)(?:의|가|에서)?(?:지정|권장)",q)
+                and not re.search("이전|경과|소급|전공필수|전필",q)):
+            if department_scope==["컴퓨터공학과"]:return None
+            ids=recommended_rows(self,department_scope[0])
+            if ids:return {"op":"recommendations","subjects":department_scope,"ids":ids}
         if len(department_scope)==1:
             stats=self.department_tables.select(question,department_scope[0],self.session_profiles)
             if stats:return stats
@@ -340,6 +358,11 @@ class UniversityKnowledge:
         actual=[result[k] for k in rows if k in result]
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual
+        if op=="historical_credits":return historical_packet(plan,actual),actual
+        if op=="certification_limit":
+            return {"산학협력 인증 교과목 인정기준":[r["text"] for r in actual]},actual
+        if op=="recommendations":
+            return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual
         if op=="course_scope":
@@ -366,6 +389,9 @@ class UniversityKnowledge:
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}
+        if op=="courses" and fields and selected and (plan.get("title_only") or any(f in HOUR_FIELDS.values() for f in fields)):
+            packet["요청 과목의 편성표 값"]=[{("편성학점" if k=="학점" else k):v for k,v in r.items() if v not in ("",None)}
+                                         for r in selected]
         if plan.get("bound_catalogue_field") and len(selected)==1:
             label=next((label for label,key in (COURSE_FIELDS|HOUR_FIELDS).items() if key==fields[0]),None)
             if label in selected[0]:

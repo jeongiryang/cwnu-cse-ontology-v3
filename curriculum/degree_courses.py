@@ -46,12 +46,15 @@ def language_waiver_topic(text):
 
 def required_credit_condition(question):
     q=re.sub(r"\s+","",question)
-    if not re.search("전공필수|전필",q) or not re.search("과목|수업",q):
+    if not re.search("전공필수|전필",q) or not re.search("과목|수업|이름|뭐|어떤",q):
         return None
+    if re.search("요건|대체|면제|이수했|성적표|부족|학번이전",q):return None
+    if re.search(r"학점(?:이|은|을)?(?:안붙|붙지않|안주|주지않|없는)|(?:영|무)학점",q):
+        return ("같음",0)
     match=(re.search(r"(\d+(?:\.\d+)?)학점(이상|이하|초과|미만|짜리|인|과목)",q)
-           or re.search(r"(?:취득|편성|교과목|이수)?학점[이가은는](\d+(?:\.\d+)?)(이상|이하|초과|미만|인|짜리)",q))
-    if not match or re.search("요건|대체|면제|이수했|성적표|부족|학번이전",q):
-        return None
+           or re.search(r"(?:취득|편성|교과목|이수)?학점[이가은는](\d+(?:\.\d+)?)(이상|이하|초과|미만|인|짜리)",q)
+           or re.search(r"(\d+(?:\.\d+)?)학점(?:짜리|인)?(전필|전공필수)",q))
+    if not match:return None
     return (match[2] if match[2] in ("이상","이하","초과","미만") else "같음",float(match[1]))
 
 
@@ -80,6 +83,7 @@ def checklist_question(question):
     obligation=re.search("들어야|이수해야|수강해야|필수|필요한|꼭들|반드시",q)
     if not obligation:return False
     if re.search("성적표|이수내역|대체|수강제한|선수|편입|경과조치|재수강|이수했|남은과목|내가들은|학번이전",q):return False
+    if re.search("(?:학과|학부)(?:의|가|에서)?(?:지정|권장)",q) and not re.search("전공필수|전필|교양전체",q):return False
     implicit=re.search(r"졸업.{0,8}(?:들어야|수강해야|이수해야)(?:하|되)는?(?:거|것|건|게|뭐|뭘)",q)
     if not implicit and not re.search("과목|수업|뭘|뭐뭐",q):return False
     if "졸업" not in q and (re.search("전공필수|전공선택|전필|전선|교양|더|추가|추천|권장|개설|다음학기|이번학기|신청|계획",q) or not re.search("목록|과목명|과목이름|수업이름|명단",q)):return False

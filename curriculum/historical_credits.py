@@ -1,0 +1,60 @@
+"""Resolve the edition's earlier-admission tables using both levels of their printed headers."""
+import json
+import re
+from collections import defaultdict
+
+from .university_graph import norm
+
+
+YEAR = re.compile(r"(?<!\d)((?:19|20)?\d{2})(?:학번|년도입학|년입학|학년도입학|학년도적용)")
+PERSONAL = re.compile("성적표|엑셀|이수내역|개인판정|졸업(?:이?가능|할수|여부|판정|자격충족)")
+FOLLOW = re.compile("그때|그표|해당표|아까|앞서|같은표|그학번|그학과|그기준")
+
+
+class HistoricalCredits:
+    def __init__(self, units):
+        self.by_year=defaultdict(lambda: defaultdict(list))
+        self.headers={}
+        for key,row in units.items():
+            if row["chapter"]!="졸업" or row["kind"]!="표행":continue
+            text=norm(row["text"])
+            if "학년도=" not in text or "교양이수학점=" not in text or "전공이수학점=" not in text:continue
+            table=key.rsplit(":r",1)[0]
+            if "학년도=학년도" in text and "이수학점=소계" in text:
+                self.headers[table]=key
+            name=re.search(r"학과(?:전공)?=([^|]+?)\|",text)
+            year=re.search(r"학년도=((?:19|20)\d{2})(?:\||$)",text)
+            if name and year:self.by_year[int(year[1])][name[1]].append(key)
+
+    def plan(self, question, previous=""):
+        q=norm(question)
+        if PERSONAL.search(q) or not re.search("학점|소계|이수기준|적용표",q):return None
+        years=YEAR.findall(q)
+        if not years and previous and FOLLOW.search(q):years=YEAR.findall(norm(previous))
+        if len(set(years))!=1:return None
+        year=int(years[0]);year=2000+year if year<100 else year
+        catalogue=self.by_year.get(year)
+        if not catalogue:return None
+        def mentioned(text):
+            possible=[name for name in catalogue if (name in text if len(name)>1 else bool(re.search(re.escape(name)+r"(?:학과|학부|전공)",text)))]
+            return [name for name in possible if not any(name!=other and name in other for other in possible)]
+        names=mentioned(q)
+        if not names and previous and FOLLOW.search(q):names=mentioned(norm(previous))
+        if len(names)!=1:return None
+        ids=catalogue[names[0]]
+        if len(ids)!=1:return None
+        header=self.headers.get(ids[0].rsplit(":r",1)[0])
+        if not header:return None
+        return {"op":"historical_credits","subjects":names,"year":year,"ids":[header,ids[0]]}
+
+
+def historical_packet(plan, rows):
+    header,row=(json.loads(r["values"]) for r in rows)
+    if [norm(k) for k,_ in header]!=[norm(k) for k,_ in row]:
+        raise ValueError("입학연도별 이수학점표의 두 단 머리글이 일치하지 않습니다.")
+    fields={}
+    for (group,sub),(_,value) in zip(header,row):
+        if value and norm(group) not in ("학과전공","학년도"):
+            key=norm(group) if norm(group)==norm(sub) else norm(group)+" "+norm(sub)
+            fields[key]=int(value) if value.isdecimal() else value
+    return {"입학연도별 이수학점 원표":{"학과":plan["subjects"][0],"입학연도":plan["year"],"표의 항목":fields}}

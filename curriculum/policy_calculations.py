@@ -60,15 +60,18 @@ def general_credit_amount(question):
     return float(amounts[0]) if earned else None
 
 
-def score_and_restriction(knowledge,q):
-    if re.search("수강제한|제한대상|제한학과",q) and re.search("정원|자리|잔여석|학점시수|몇명",q):
-        topic="restricted-enrollment";rel="RESTRICTED_OFFERING"
-        selected=[r for r in linked_rules(knowledge,topic,rel) if canonical(r["course_name"]) in q or r["course_code"].lower() in q]
-        if selected:
-            values=knowledge.query_topics[topic]["edge_fields"][rel]
+def restricted_offerings(knowledge,q):
+    if "제한" not in q or not getattr(knowledge,"query_topics",None):return []
+    return [r for r in linked_rules(knowledge,"restricted-enrollment","RESTRICTED_OFFERING")
+            if canonical(r["course_name"]) in q or r["course_code"].lower() in q]
 
-            conditions={r["course_name"]:values[r["id"]] for r in selected}
-            return planned({"수강제한근거":conditions},selected,"restricted_department","credits_hours_literal")
+
+def score_and_restriction(knowledge,q):
+    if selected:=restricted_offerings(knowledge,q):
+        values=knowledge.query_topics["restricted-enrollment"]["edge_fields"]["RESTRICTED_OFFERING"]
+        conditions={r["course_name"]:{**values[r["id"]],"제한 사유":r["reason"],"학수번호":r["course_code"]}
+                    for r in selected}
+        return planned({"수강제한근거":conditions},selected,"restricted_department","credits_hours_literal","reason","course_code")
     if re.search("gtelp|지텔프",q):
         topic="english-exemption-scales";rel="EXEMPTION_SCORE"
         rows=[r for r in linked_rules(knowledge,topic,rel) if r["test"]=="G-TELP"]

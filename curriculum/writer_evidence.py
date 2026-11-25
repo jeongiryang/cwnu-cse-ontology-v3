@@ -152,11 +152,23 @@ SYSTEM = """창원대 컴퓨터공학과 교육과정 조교로서 학생이 물
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "입학연도별 이수학점 원표" in evidence or "산학협력 인증 교과목 인정기준" in evidence:
+        system=("교육과정 조교다. 학생이 물은 적용 학년도·구분의 표와 주석을 이용해 두세 문장으로 답한다. "
+                "교양·전공 소계와 전체 졸업학점은 각각 다른 열이다. 제시한 학점이 있으면 해당 소계와만 비교한다. "
+                "인증의 동일 교과목 구분에는 구분별 최대 인정 개수를 적용한다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
+    if "요청 과목의 편성표 값" in evidence:
+        data={"과목별 편성값":evidence["요청 과목의 편성표 값"]}
+        if "서로다른과목의학점합계" in evidence:data["학점 합계"]=evidence["서로다른과목의학점합계"]
+        system=("교육과정 조교다. 요청한 과목의 표 값과 단위를 한두 문장으로 알려준다. "
+                "편성학점은 이 과목의 학점이며 시수는 수업 시간이다. 이름만 들어오면 확인된 학수번호·구분·학점을 간단히 소개한다. "
+                "조회 열에 없는 내용이나 미확인 사항, 시간표 상담은 덧붙이지 않는다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "조회한 학과 통계표" in evidence:
         data=evidence["조회한 학과 통계표"]
         system=("교육과정 조교다. 학생이 물은 표의 행·열과 값을 짧은 한국어로 답한다. "
                 "과목 수와 편성 학점을 구분하고 합계·차이는 제공된 계산값을 쓴다. "
-                "주·야간 표가 둘 다 있으면 학과 과정별로 구분한다. "
+                "주·야간 과정은 서로 다른 학생에게 적용되는 별개 표다. 전체 개설 수 역시 각 과정의 값을 그대로 답한다. 과정 사이 합산은 하지 않는다. "
                 "연계성을 비교하면 각 전공능력의 수준과 비교 결과를 안내한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "조건으로 조회한 전공필수" in evidence:
@@ -202,7 +214,8 @@ def writer_input(question, payload, pages, interview=False):
         waiver=evidence.get("대학영어 이수면제 규정")
         if waiver:
             system+=" 학생이 언급한 대학영어 면제는 과목을 듣는 의무에만 적용된다. 면제 취득학점과 대신 이수할 교양학점을 구분한다."
-            if "글로벌의사소통" in foundation:foundation["글로벌의사소통"]["면제 적용시"]=waiver
+            if "글로벌의사소통" in foundation:
+                foundation["글로벌의사소통"]={"이수면제 적용시":{"해당 영어과목 수강 의무":False,**waiver}}
     if "학번별 적용 원칙" in evidence:
         system=("비교한 두 항목은 적용 시점이 다르다. 학생이 물은 필수과목 목록은 '실제 이수할 교과목' 원칙을 따라 설명한다. "
                 "학점 기준의 연도를 과목 목록에 적용하지 않는다. 학과 경과조치가 있으면 대상과 시행 시점을 간단히 덧붙인다.")
@@ -248,6 +261,19 @@ def writer_input(question, payload, pages, interview=False):
             system+=" 미이수 목록은 학생이 아직 이수하지 않은 과목이다. 편성학점이 0인 항목의 과목명을 직접 답한다."
         if "예상인정총학점" in personal:
             system+=" 가정 전후 학점은 이미 계산됐다. 예상인정총학점과 과목별처리를 그대로 사용하고 기존에 인정된 과목은 한 번만 센다."
+        if "질문에서 지정한 항목" in personal:
+            system+=" 각 질문에 대응하는 '질문에서 지정한 항목'의 값을 모두 사용한다. 파일 전체와 일부 과목의 소계를 구분하고 이수 상태는 과목별로 확인한다. 편성표 학수번호·구분은 파일 등재 여부와 별개다. 답한 수치나 항목은 다시 설명하지 않는다."
+            requested=personal["질문에서 지정한 항목"]
+            # A compound question can ask about two specific rows and the file total.
+            # Suppress unrelated unearned subjects only when those subjects weren't asked for.
+            if ("지정한 과목만의 인정학점 소계" in requested or "질문한 과목별 값" in requested
+                    or "0학점 전공필수의 개별 이수 상태" in requested) and not re.search(
+                    "모든|전부|필수.{0,8}(?:누락|빠진|미이수)|영역|졸업잔여|전공(?:합계|총학점)|다른전공|교양(?:합계|총합).{0,6}(?:부족|미달)",canonical(question)):
+                numeric_rules=[r for r in personal.get("요건",[]) if "인정학점" in r]
+                personal={k:personal[k] for k in ("질문에서 지정한 항목","확인사항","성적표행","현재","가정후","과목별처리",
+                          "현재인정총학점","예상인정총학점","현재판정","가정후판정","학점·과목 이수요건","졸업인증","전체내역") if k in personal}
+                if numeric_rules:personal["조회한 이수기준"]=numeric_rules
+                evidence={"제출한 파일의 판정":personal}
     decision = personal or evidence.get("현재제출파일") or {}
     if "졸업인증" in decision:
         system+=" 개인의 전체 졸업 또는 인증을 물으면 학점·과목 이수요건 결과와 졸업인증 확인 상태를 각각 밝혀라. 과목 이수나 0학점 졸업논문 성적만으로 졸업인증 통과를 단정할 수 없다. 개별 과목이나 학점만 물으면 그 항목에 답한다."

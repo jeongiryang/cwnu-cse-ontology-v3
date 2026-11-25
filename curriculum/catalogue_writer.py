@@ -37,8 +37,10 @@ async def degree_sections(models, question, facts, info):
     foundation=facts["기초교양 영역별 이수법"]
     fixed=[];choices={}
     all_options=bool(re.search("교양.{0,12}(후보|선택지|과목명|이름|목록)|택1.{0,8}(전부|전체|이름)|후보.{0,10}전부",normalized(question)))
+    waiver=facts.get("대학영어 이수면제 규정")
     for area,rule in foundation.items():
         names=rule["편성표 과목명"]
+        if waiver and area=="글로벌의사소통":continue
         if "지정 과목" in rule:fixed.extend(names)
         else:
             choices[area]={"필요 학점":rule["이수학점"],"이수 방법":"이 영역에서 한 과목 선택","편성 과목":names}
@@ -57,10 +59,10 @@ async def degree_sections(models, question, facts, info):
           "교양 안에서 선택할 잔여학점":residual}
     yield await generated_section(models,"균형교양과 교양잔여 조건을 간결하게 설명한다. 각 영역의 이수 방식과 학점을 구분한다.",
                                   last,[str(balanced["학점"]),str(residual)],info)
-    if waiver:=facts.get("대학영어 이수면제 규정"):
-        yield await generated_section(models,"학생이 말한 대학영어 면제를 적용할 때 따로 이수해야 하는 학점과 "
-                                      "면제로 취득하는 학점을 한국어 한 문장으로 구분한다.",
-                                      waiver,[str(waiver["따로 이수할 교양학점"])],info,budget=84)
+    if waiver:
+        yield await generated_section(models,"대학영어 이수가 면제되면 해당 영역 영어 과목 수강 의무가 없어짐을 밝힌다. "
+                                      "면제로 받는 학점과 다른 교양으로 이수할 학점을 구분한다.",
+                                      waiver,["면제",str(waiver["따로 이수할 교양학점"])],info,budget=96)
 
 
 async def cohort_sections(models, facts, info):
