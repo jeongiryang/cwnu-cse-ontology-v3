@@ -260,7 +260,9 @@ class UniversityKnowledge:
             scope=departments(self.knowledge,question) or list(subjects)
             ids=self.course_evidence(question,scope)
             if self.roadmap_offerings.intersection(ids) and len({course_title(self.units[k]["name"]) for k in ids})==1:
-                return {"op":"roadmap_cells","ids":ids,"subjects":scope}
+                requested=[key for key,pattern in (("학년","학년"),("학기","학기"),("로드맵의 전공능력 열","능력|어느열")) if re.search(pattern,rest)]
+                return {"op":"roadmap_cells","ids":ids,"subjects":scope,"requested":requested or ["학년","학기","로드맵의 전공능력 열"],
+                        "all_departments":bool(re.search("전부|모든학과|학과별로모두|전체목록",rest))}
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
         current_year=student_year(rest)
         if current_year:

@@ -171,6 +171,8 @@ def offering_index(session):
 
 
 def placement_request(question):
+    if re.search("수강로드맵|내로드맵|나의로드맵|제로드맵",question) and re.search("편성된|편성표|개설학기|개설된",question):
+        return False
     return (re.search("로드맵|이수체계도",question) and re.search("학년|학기|전공능력|능력열|배치|어느칸|위치",question)
             and not re.search("필수|별표|표시|이수구분|학점|시수|간격|먼저|다음과목|순서|같은칸|차이|몇학기뒤",question))
 
@@ -191,7 +193,19 @@ def placement_packet(session,plan,revision,units):
         sources.extend([{"id":item["id"],"page":item["page"]},{"id":item["source"],"page":item["page"]}])
     unplaced=sorted({units[k]["department"] for k in plan["ids"] if units[k]["department"]}-located)
     data={"원본 로드맵에서 확인한 배치":rows}
-    if unplaced:data["편성표에 있으며 로드맵 위치 추가 확인이 필요한 학과"]=unplaced
+    if len(located)>4 and not plan.get("all_departments"):
+        profiles=defaultdict(list)
+        for row in rows:profiles[row["학과"]].append(row)
+        examples={}
+        for group in profiles.values():
+            signature=tuple(tuple(item[k] for k in plan["requested"]) for item in group)
+            examples.setdefault(signature,group)
+        data["원본 로드맵에서 확인한 배치"]=[r for group in list(examples.values())[:3] for r in group]
+        data["확인된 학과 수"]=len(located)
+        data["표시 범위"]="학과별로 요청한 배치가 달라지는지 비교한 예시"
+    if unplaced:
+        data["편성표에 있으며 로드맵 위치 추가 확인이 필요한 학과"]=unplaced if plan.get("all_departments") else unplaced[:3]
+        data["로드맵 위치를 확인하지 못한 학과 수"]=len(unplaced)
     return {"교육과정 로드맵의 과목 위치":data},[*sources,*({"id":k,"page":units[k]["page"]} for k in plan["ids"])]
 
 

@@ -448,6 +448,8 @@ class DegreeCourseLookup(unittest.TestCase):
         plan=self.uni.catalog_lookup("이산수학은 로드맵에서 몇 학년 몇 학기에요?",["기초과학부 수리과학전공"])
         rows=self.uni.retrieve(plan)[0]["교육과정 로드맵의 과목 위치"]["원본 로드맵에서 확인한 배치"]
         self.assertEqual([(r["학년"],r["학기"],r["로드맵의 전공능력 열"]) for r in rows],[(2,1,"전공기초이해능력")])
+        plan=self.uni.select("에너지기계공학과 수강 로드맵에 EHA0021을 넣으려고요. 편성된 학년과 학기는 각각 어떻게 돼요?")
+        self.assertNotEqual(plan["op"],"roadmap_cells")
 
     def test_course_field_typo_and_student_year_use_the_complete_matching_schedule(self):
         plan=self.uni.select("『표준현장실습1』 이수구분이 뭐고 몇 학쩜인지도 궁금해요.")
