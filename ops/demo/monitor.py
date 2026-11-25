@@ -26,12 +26,18 @@ def reachable(origin):
         return False
 
 def model_available(role):
+    import httpx
+    from resident_writer import ORIGIN, resident, warm
     try:
         if role=="writer":
-            return any(m["name"]=="qwen3.8:27b-q4_K_M" for m in get_json("http://127.0.0.1:18986/api/tags")["models"])
+            with httpx.Client(base_url=ORIGIN, timeout=httpx.Timeout(90,connect=3), trust_env=False) as client:
+                if "--check-only" in sys.argv or not (base/"private/university-2026/public-rollout/qualified.json").is_file():
+                    return resident(client)
+                warm(client)
+                return True
         spec=json.loads((base/"current/lab/distilled/artifact/training.json").read_bytes())
         return get_json("http://127.0.0.1:19804/health")["adapter"]==spec["adapter_sha256"]
-    except (OSError,ValueError,KeyError):
+    except (OSError,ValueError,KeyError,RuntimeError,httpx.HTTPError):
         return False
 
 def graph_available():

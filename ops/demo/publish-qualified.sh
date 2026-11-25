@@ -38,6 +38,8 @@ save_measurements() {
     done
 }
 trap save_measurements EXIT
+systemctl --user start cwnu-demo-model@writer.service
+"$python" "$tools/ops/demo/resident_writer.py"
 bash "$tools/ops/demo/release.sh" --commit "$sha"
 [[ "$(readlink -f "$demo/current")" == "$stage" ]]
 systemctl --user enable --now cwnu-demo-handbook-graph.service cwnu-demo-model@writer.service \

@@ -8,10 +8,13 @@ import tarfile
 from tempfile import TemporaryDirectory
 import unittest
 
+import httpx
+
 from evaluation.campus_breadth.history_status import close
 from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
 from evaluation.qa_ledger import SCHEMA, save as save_attempt
+from ops.demo.resident_writer import MODEL, warm
 
 
 BASE, BUILD = "a" * 40, "b" * 40
@@ -114,6 +117,28 @@ class QualifiedPublication(unittest.TestCase):
         self.assertEqual(speed_findings(arms, BASE, BUILD), [])
         arms[BUILD]["first_s"]["p95"] = 1.4
         self.assertEqual(len(speed_findings(arms, BASE, BUILD)), 1)
+
+    def test_preloads_only_a_cold_writer_without_submitting_a_student_request(self):
+        requests = []
+        running = []
+
+        def handle(request):
+            if request.url.path == "/api/ps":
+                return httpx.Response(200, json={"models": running})
+            self.assertEqual((request.method, request.url.path), ("POST", "/api/generate"))
+            payload = json.loads(request.content)
+            self.assertEqual(payload["model"], MODEL)
+            self.assertNotIn("prompt", payload)
+            self.assertNotIn("messages", payload)
+            self.assertEqual(payload["keep_alive"], -1)
+            requests.append(payload)
+            running.append({"name": MODEL, "size_vram": 100})
+            return httpx.Response(200, json={"done": True, "response": ""})
+
+        with httpx.Client(base_url="http://localhost", transport=httpx.MockTransport(handle)) as client:
+            self.assertEqual(warm(client), "loaded")
+            self.assertEqual(warm(client), "resident")
+        self.assertEqual(len(requests), 1)
 
 
 if __name__ == "__main__":

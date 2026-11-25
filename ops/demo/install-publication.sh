@@ -6,7 +6,8 @@ tools=$(cd "$(dirname "$0")/../.." && pwd -P)
 demo="$HOME/projects/cwnu-cse-ontology-v3/demo"
 state="$demo/private/university-2026/public-rollout"
 units="$HOME/.config/systemd/user"
-install -d -m 700 "$state" "$units" "$units/cwnu-demo-web.service.d" "$units/cwnu-demo-health.service.d"
+install -d -m 700 "$state" "$units" "$units/cwnu-demo-web.service.d" "$units/cwnu-demo-health.service.d" \
+    "$units/cwnu-demo-model@writer.service.d"
 if [[ -e "$state/tools" && ! -L "$state/tools" ]]; then exit 1; fi
 ln -sfn "$tools" "$state/tools.next"
 mv -Tf "$state/tools.next" "$state/tools"
@@ -19,6 +20,11 @@ Wants=cwnu-demo-handbook-graph.service
 After=cwnu-demo-handbook-graph.service
 [Service]
 UnsetEnvironment=V3_RC12_4B_WRITER_URL V3_LOOKUP_WRITER_URL
+UNIT
+cat > "$units/cwnu-demo-model@writer.service.d/qualified.conf" <<'UNIT'
+[Service]
+ExecStartPost=-%h/projects/cwnu-cse-ontology-v3/demo/runtime/web-venv/bin/python %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/tools/ops/demo/resident_writer.py --when-qualified %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/qualified.json
+TimeoutStartSec=5min
 UNIT
 cat > "$units/cwnu-demo-health.service.d/qualified.conf" <<'UNIT'
 [Service]

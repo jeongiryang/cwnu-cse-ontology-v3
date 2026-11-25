@@ -8,6 +8,8 @@
 
 앱과 HTTPS 터널은 종료 시 자동 재시작한다. 10분마다 내부·공개 주소, Neo4j 편람과 모델 식별자를 확인한다. 연속 두 번 실패하면 해당 연구실 서비스를 재시작하고, 반복 복구 사이에는 최소 30분의 간격을 둔다. 게이트웨이 단독 장애는 별도 기록한다. 서버 부팅 때는 systemd linger로 웹·그래프·모델·터널이 로그인 없이 기동한다.
 
+공개 버전의 답변 서버를 기동하면 27B가 GPU에 올라 있는지 확인한다. 메모리가 비어 있으면 편람 챗봇과 동일한 실행 설정으로 모델을 미리 읽는다. 상태 검사에서도 메모리에서 빠진 모델을 다시 올린다. [Ollama 모델 사전 로딩](https://docs.ollama.com/faq#how-can-i-preload-a-model-into-ollama-to-get-faster-response-times)
+
 ```sh
 systemctl --user status cwnu-demo-qualified-publish.path cwnu-demo-web cwnu-demo-handbook-graph cwnu-demo-ingress
 systemctl --user list-timers 'cwnu-demo-*'
