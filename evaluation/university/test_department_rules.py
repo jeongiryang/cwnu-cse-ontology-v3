@@ -3,7 +3,7 @@ import json
 import unittest
 
 from curriculum.department_rules import BUNDLE, DepartmentRules, READ_RULES, packet
-from curriculum.catalogue_writer import exam_grade_fields
+from curriculum.catalogue_writer import exam_grade_fields, exam_score_fields
 
 
 class Result(list):
@@ -48,6 +48,9 @@ class DepartmentRuleLookup(unittest.TestCase):
         rows, _ = self.lookup("일문과 논문 대체로 JPT 690점을 내면 얼마 부족해요?")
         compare = rows[0]["제시 점수와 논문 대체 기준 비교"]["JPT"]
         self.assertEqual(compare, {"제시 점수": 690, "최소 점수": 800, "부족 점수": 110})
+        submitted, alternative = exam_score_fields("JPT 기준과 표에 함께 실린 JLPT 급수 대안은?", rows)
+        self.assertIn("110점", submitted[2])
+        self.assertCountEqual(alternative[2], ["JLPT","1급","330점","N1","150점"])
         rows, _ = self.lookup("독문과와 불문과의 논문 대체 시험 단계는?")
         self.assertEqual(len(rows), 2)
         self.assertTrue(all("B1" in r["졸업 논문 대체 요건"] for r in rows))

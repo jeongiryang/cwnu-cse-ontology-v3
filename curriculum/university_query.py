@@ -713,7 +713,7 @@ class UniversityKnowledge:
                 packet["동명과목의 요청 열 대조"]=scope_columns(offerings,COURSE_FIELDS|HOUR_FIELDS,
                                                          plan["fields"],self.session_labels)
                 if plan.get("student_year"):
-                    packet["동명과목의 요청 열 대조"]["질문한 학년의 편성 여부"]=year_placement(offerings,plan["student_year"])
+                    packet["동명과목의 요청 열 대조"]["질문한 학년의 편성 여부"]=year_placement(offerings,plan["student_year"],self.session_labels)
                 if "practical_weeks" in plan["fields"] and (stated:=stated_duration(plan.get("question",""),offerings,self.session_labels)):
                     packet["동명과목의 요청 열 대조"]["학생이 적은 수치의 대조"]=stated
             if plan.get("verify_offering") or plan.get("course_obligation"):

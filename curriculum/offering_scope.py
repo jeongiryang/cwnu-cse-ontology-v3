@@ -1,6 +1,7 @@
 """Compare only the requested columns across homonymous catalogue offerings."""
 import re
 from itertools import groupby
+from collections import defaultdict
 import json
 
 from .university_graph import printed_course_fields
@@ -60,9 +61,10 @@ def student_year(question):
     return years.pop() if len(years)==1 else None
 
 
-def year_placement(rows,year):
+def year_placement(rows,year,session_labels=None):
     included=set()
     matching_terms=set()
+    school_rows=defaultdict(set)
     for row in rows:
         value=field_value("year",row.get("year"))
         if value=="전 학년":
@@ -72,6 +74,8 @@ def year_placement(rows,year):
         else:
             applies=None
         included.add(applies)
+        school=(session_labels or {}).get(row.get("id")) or row.get("department") or "공통 교양"
+        school_rows[school].add(applies)
         if applies:
             term=field_value("term",row.get("term"))
             matching_terms.add(labelled_value("편성학기",term) if term is not None else "학기 미기재")
@@ -79,6 +83,13 @@ def year_placement(rows,year):
     elif included=={False}:conclusion="모든 편성행의 대상 학년에 미포함"
     else:conclusion="개설 구분별로 다르거나 미기재"
     placement={"학생이 말한 학년":year,"해당 연도 교육과정의 배치":conclusion}
+    if len(included)>1:
+        for label, schools in (
+                ("이 학년을 편성한 개설 구분", [s for s,flags in school_rows.items() if True in flags]),
+                ("다른 학년만 편성한 개설 구분", [s for s,flags in school_rows.items() if flags=={False}]),
+                ("학년 판정이 미확정인 개설 구분", [s for s,flags in school_rows.items() if True not in flags and None in flags])):
+            if schools:
+                placement[label]={"개설 구분 수":len(schools),"예시":schools[0]}
     if matching_terms:
         placement["그 학년을 포함하는 행의 편성학기"]=sorted(matching_terms)
     return placement

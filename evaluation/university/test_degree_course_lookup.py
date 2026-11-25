@@ -13,13 +13,38 @@ from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
-from curriculum.offering_scope import scoped_writer_values, student_scope_values
+from curriculum.offering_scope import scoped_writer_values, student_scope_values, year_placement
+from curriculum.offering_answers import offering_answer_fields
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
 from curriculum.writer_evidence import verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
+    def test_mixed_offerings_keep_empty_columns_and_year_specific_eligibility(self):
+        rows = [{"id":"a","department":"공과","year":"1","term":"1,2"},
+                {"id":"b","department":"사회과","year":"4","term":"2"}]
+        placement = year_placement(rows,1)
+        summary = {"질문한 항목":{"학년":{},"편성학기":{}},"질문한 학년의 편성 여부":placement}
+        section, = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertCountEqual(section[2], ["1학년","공과","사회과","1학기·2학기"])
+        summary = {"질문한 항목":{"관련학과":{"서로 다른 기재값 수":1,
+                   "기재값과 개설 구분 예시":[{"편성값":"체육","개설 구분 예시":"공통 교양","해당 값의 개설 구분 수":1}],
+                   "미기재인 개설 구분 예시":"체육학과","미기재인 개설 구분 수":1}},"학생의 개설 구분 확인 필요":True}
+        section, = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        self.assertIn("공통 교양",section[2])
+        self.assertIn("체육학과",section[2])
+        self.assertIn("공란",section[2][-2])
+
+    def test_compares_all_reported_practicum_durations_in_season(self):
+        def durations(weeks):
+            values = [{"편성값":v,"개설 구분 예시":str(i),"해당 값의 개설 구분 수":1} for i,v in enumerate(weeks)]
+            return {"질문한 항목":{"실습기간(주)":{"서로 다른 기재값 수":len(weeks),"기재값과 개설 구분 예시":values}}}
+        facts = {"과목별 실습 기간 비교":{"교과A":durations([4]),"교과B":durations([6,8])},"비교 결과 과목":"교과B",
+                 "지정한 계절":"동계"}
+        section, = offering_answer_fields(facts)
+        self.assertCountEqual(section[2],["교과A","4주","교과B","6주","8주"])
+
     def test_recommendation_keeps_individual_terms_and_validates_named_course(self):
         facts = {"원문행":[{"과목명":"물리학","영역":"4영역"},{"과목명":"공업수학","영역":"4영역"}],
                  "계산·조회결과":{"서로다른영역수":1,"권장이수시기":{

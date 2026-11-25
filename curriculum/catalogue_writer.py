@@ -67,6 +67,34 @@ def exam_grade_fields(question, rules):
              {"학과": row["적용학과"], "질문한 시험": fields}, anchors)]
 
 
+def exam_score_fields(question, rules):
+    if len(rules)!=1 or not (scores:=rules[0].get("제시 점수와 논문 대체 기준 비교")):
+        return []
+    sections = []
+    for exam, result in scores.items():
+        data = {key:f"{value}점" for key,value in result.items()}
+        anchors = [exam, data["제시 점수"], data["최소 점수"]]
+        anchors.append(data["부족 점수"] if result["부족 점수"] else ("충족","이상","부족하지"))
+        sections.append(("학생의 점수와 논문 대체 최소 점수를 비교해 충족 여부와 부족분을 함께 말한다.",
+                         {"시험":exam, **data}, anchors))
+    compared = {normalized(exam) for exam in scores}
+    q = normalized(question)
+    for line in re.split(r"[①-⑳]", rules[0]["졸업 논문 대체 요건"]):
+        line = line.strip()
+        tokens = re.findall(r"(?<![a-zA-Z])[a-zA-Z][a-zA-Z0-9-]+",line)
+        if not line:
+            continue
+        named = [token for token in tokens if normalized(token) not in compared and normalized(token) in q]
+        if not named and any(normalized(token) in compared for token in tokens):
+            continue
+        if not named and not re.search("대안|다른|전체|전부|대체시험", q):
+            continue
+        marks = re.findall(r"(?<![a-zA-Z0-9])(?:[A-Za-z][0-9]+|[0-9]+\s*(?:점|급))",line)
+        sections.append(("같은 학과의 논문 대체 원표에 함께 적힌 이 대안의 이름과 각 급수·조건을 안내한다.",
+                         {"같은 표의 대안":line}, [*named,*marks]))
+    return sections
+
+
 def recommendation_row_fields(question, table):
     """Carry the graph row's identity and each requested column through generation."""
     rows = table.get("조회한 행", [])
