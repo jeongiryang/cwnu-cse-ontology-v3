@@ -79,8 +79,8 @@ class Models:
         if self.roles[role].protocol=="ollama": return data["message"]["content"]
         return data["choices"][0]["message"]["content"]
 
-    async def stream(self,messages,budget=520,role="answer"):
-        url,body=self.payload(role,messages,budget,True,None)
+    async def stream(self,messages,budget=520,role="answer",schema=None):
+        url,body=self.payload(role,messages,budget,True,schema)
         ollama=self.roles[role].protocol=="ollama"
         async with self.http.stream("POST",url,json=body) as reply:
             reply.raise_for_status()

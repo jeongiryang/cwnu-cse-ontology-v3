@@ -40,9 +40,9 @@ class CourseListVerification(unittest.IsolatedAsyncioTestCase):
     async def test_wrong_inferred_year_is_removed_before_display(self):
         class Writer:
             attempts=0
-            async def stream(self,messages,budget):
+            async def stream(self,messages,budget,schema):
                 self.attempts+=1
-                yield "2024년에 개편된 교육과정이에요." if self.attempts==1 else "개편된 교육과정이 적용됩니다."
+                yield '{"문장":"2024년에 개편된 교육과정이에요."}' if self.attempts==1 else '{"문장":"개편된 교육과정이 적용됩니다."}'
         info={}
         result=await generated_section(Writer(),"",{},["개편된 교육과정"],info,allow_years=False)
         self.assertEqual(result,"개편된 교육과정이 적용됩니다.")

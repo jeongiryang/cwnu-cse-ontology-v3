@@ -13,12 +13,16 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
     """A paragraph stays private until its source labels have been covered."""
     anchors=[normalized(anchor) for anchor in anchors if anchor]
     prompt=json.dumps(data,ensure_ascii=False,separators=(",",":"))
+    schema={"type":"object","properties":{"문장":{"type":"string","minLength":5,"maxLength":220 if budget>150 else 130}},
+            "required":["문장"],"additionalProperties":False}
+    instruction+=" 학생에게 바로 보여줄 간결한 한국어 한 문장을 JSON으로 쓴다. 인사·머리말·목록·마크다운은 생략한다."
     for attempt in range(2):
         messages=[{"role":"system","content":instruction},{"role":"user","content":prompt}]
         pieces=[]
-        async with aclosing(models.stream(messages,budget=budget)) as stream:
+        async with aclosing(models.stream(messages,budget=max(budget,160),schema=schema)) as stream:
             async for part in stream:pieces.append(part)
-        paragraph="".join(pieces).strip()
+        try:paragraph=json.loads("".join(pieces))["문장"].strip()
+        except (ValueError,KeyError,TypeError,AttributeError):paragraph=""
         compact=normalized(paragraph)
         missing=[anchor for anchor in anchors if anchor not in compact]
         inferred_year=not allow_years and re.search(r"\d{2,4}\s*(?:년|학번)",paragraph)
@@ -37,21 +41,20 @@ async def degree_sections(models, question, facts, info):
         names=rule["편성표 과목명"]
         if "지정 과목" in rule:fixed.extend(names)
         else:
-            choices[area]={"필요 학점":rule["이수학점"]}
-            if all_options or len(names)<=2:
-                choices[area]["선택 가능한 과목"]=names
-                if rule["대상자만 선택 가능"]:choices[area]["조건부 선택"]=rule["대상자만 선택 가능"]
+            choices[area]={"필요 학점":rule["이수학점"],"이수 방법":"이 영역에서 한 과목 선택","편성 과목":names}
+            if rule["대상자만 선택 가능"]:choices[area]["조건부 선택"]=rule["대상자만 선택 가능"]
     elective=facts["학점배분표상 전공선택 합계"]
     first={"전공선택 합계 학점":elective,"반드시 이수하는 지정 교양 과목":fixed}
     title_anchors=[re.sub(r"\s*\([A-Za-z][^)]*\)$","",name) for name in fixed]
     yield await generated_section(models,"전공선택 학점과 반드시 이수하는 고정 교양 과목을 짧게 안내한다. 두 조건을 구분한다.",
                                   first,[str(elective),*title_anchors],info)
     if choices:
-        yield await generated_section(models,"기초교양에서 영역마다 한 과목을 고르는 조건이다. 각 영역명을 빠짐없이 쓰고 "
-                                      "조회된 학점과 과목명이 있으면 그 선택지를 한 단락으로 설명한다.",
+        detail="각 영역명을 밝히고 요청한 과목명도 포함한다." if all_options else "세부 후보의 나열은 생략하고 영역명·학점 및 영역별 택1만 밝힌다."
+        yield await generated_section(models,"기초교양에서 영역마다 한 과목을 고르는 조건이다. "+detail,
                                       choices,choices,info,budget=240 if all_options else 135)
     balanced=facts["균형교양"];residual=facts["교양잔여 선택학점"]
-    last={"균형교양":balanced,"교양 안에서 선택할 잔여학점":residual}
+    last={"균형교양":{"최소 학점":balanced["학점"],"영역 수":len(balanced["영역"]),"이수방법":balanced["방법"]},
+          "교양 안에서 선택할 잔여학점":residual}
     yield await generated_section(models,"균형교양과 교양잔여 조건을 간결하게 설명한다. 각 영역의 이수 방식과 학점을 구분한다.",
                                   last,[str(balanced["학점"]),str(residual)],info)
     if waiver:=facts.get("대학영어 이수면제 규정"):
@@ -66,5 +69,7 @@ async def cohort_sections(models, facts, info):
                                   "원표의 두 속성 그대로 안내한다. 연도를 추측하지 않는다.",policy,policy.values(),info,
                                   allow_years=False,budget=90)
     if exceptions:=facts.get("학과 경과조치"):
+        subjects=[m[1].strip() for clause in exceptions if (m:=re.search(r"경과조치=\s*[▸※▶]?\s*([^|.]{2,40}?)의\s*경우",clause))]
         yield await generated_section(models,"학과 경과조치에 명시한 적용 대상과 시행 시점을 학생에게 짧게 알려준다. "
-                                      "다른 과목으로 일반화하지 않는다.",exceptions,[],info,budget=130)
+                                      "이 조치가 적용되는 과목 또는 요건 이름을 문장에 쓴다.",
+                                      {"해당 요건":subjects,"원문":exceptions},subjects,info,budget=130)
