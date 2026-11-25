@@ -13,6 +13,15 @@ def source_labels(anchors):
     return [tuple(normalized(v) for v in (a if isinstance(a,tuple) else (a,)) if v) for a in anchors if a]
 
 
+CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z0-9])")
+
+
+def identity_numbers_match(data,text):
+    if not isinstance(data,dict) or "그 과목의 편람 학수번호" not in data:return True
+    expected={data["그 과목의 편람 학수번호"],data["학생이 입력한 번호"]}
+    return expected==set(CATALOGUE_NUMBER.findall(text))
+
+
 def course_threshold_fields(facts):
     courses=facts.get("교과목",[])
     if len(courses)!=1 or facts.get("개별 과목 이수로 바뀌는 졸업 기준 학점")!=0:return []
@@ -37,8 +46,22 @@ def course_identity_fields(facts):
     if not facts:return []
     title_rows=facts["과목명으로 조회"]
     code_rows=facts["번호로 조회"]
-    titles=list(dict.fromkeys((r["과목명"],r["학수번호"]) for r in title_rows))
-    codes=list(dict.fromkeys((r["과목명"],r["학수번호"]) for r in code_rows))
+    def pairs(rows):
+        result={}
+        for row in rows:
+            title=row["과목명"].rstrip(" ※*†‡")
+            result.setdefault((normalized(title),row["학수번호"]),(title,row["학수번호"]))
+        return list(result.values())
+    titles=pairs(title_rows)
+    codes=pairs(code_rows)
+    if 1<len(titles)<=4 and len({normalized(n) for n,_ in titles})==1 and len(codes)==1:
+        scopes={}
+        for row in title_rows:scopes.setdefault(row["학수번호"],[]).append(row["개설 구분"])
+        examples={code:("공통 교양" if "공통 교양" in values else values[0]) for code,values in scopes.items()}
+        fields={"확인하는 과목":titles[0][0],"해당 과목의 번호와 개설 구분 예시":examples,
+                "입력한 번호":facts["입력한 번호"],"입력한 번호의 실제 과목":codes[0][0]}
+        return [("과목명이 같아도 개설 구분별 번호가 다르다. 각 번호와 해당 개설 구분을 짝지어 안내하고 "
+                 "기입한 번호가 가리키는 과목도 알려준다.",fields,[*examples,*examples.values(),codes[0][0],facts["입력한 번호"]])]
     if len(titles)!=1 or len(codes)>1:return []
     name,code=titles[0]
     entered=facts["입력한 번호"]
@@ -49,8 +72,8 @@ def course_identity_fields(facts):
         data["입력한 번호의 실제 과목"]=codes[0][0]
         anchors.append(codes[0][0])
     if not codes:data["입력한 번호의 편람 조회"]="일치하는 편성 행 없음"
-    return [("입력한 번호가 그 과목의 번호인지 답한다. 다르면 바른 번호를 말하고, "
-             "입력 번호가 어떤 과목인지 조회한 결과도 함께 알려준다.",data,anchors)]
+    return [("확인하려는 과목의 편람 학수번호를 문장 맨 앞에 평문으로 쓴다. 그 과목명과 입력 번호의 일치 여부를 안내하고 "
+             "다르면 입력 번호가 가리키는 실제 과목까지 짧게 설명한다.",data,anchors)]
 
 
 def offering_scope_fields(evidence):
@@ -163,22 +186,35 @@ async def stream_source_fields(models, instruction, data, anchors, info):
               {"role":"user","content":json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
     pending=""
     visible=False
+    code=data.get("그 과목의 편람 학수번호") if isinstance(data,dict) else None
+    # A confirmed catalogue number is itself an answer. Only the model's exact
+    # leading number is exposed early. An incomplete or longer code stays buffered.
+    lead=re.compile(r"^\s*"+re.escape(code)+r"(?=[^A-Za-z0-9])") if code else None
+    released=0
     async with aclosing(models.stream(messages,budget=190)) as stream:
         async for part in stream:
             if visible:
                 yield part
             else:
                 pending+=part
+                if lead and not released and (prefix:=lead.match(pending)):
+                    released=prefix.end()
+                    info["verified_first_code"]=code
+                    yield pending[:released]
                 text=normalized(pending)
-                if all(any(a in text for a in options) for options in required):
+                if all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
                     visible=True
                     info.setdefault("verified_sections",[]).append({"fields":len(required),"generations":1,"streamed":True})
-                    yield pending
+                    if len(pending)>released:yield pending[released:]
     if not visible:
-        # Nothing was exposed. Retry the same row with the bounded writer.
+        # Any already visible number came directly from the source row.
         info.setdefault("field_stream_retries",0)
         info["field_stream_retries"]+=1
-        yield await generated_section(models,instruction,data,anchors,info,budget=190)
+        sentence=await generated_section(models,instruction,data,anchors,info,budget=190)
+        if released:
+            prefix=lead.match(sentence)
+            sentence=sentence[prefix.end():] if prefix else " — "+sentence
+        yield sentence
 
 
 async def generated_section(models, instruction, data, anchors, info, *, budget=135, allow_years=True):
@@ -199,7 +235,7 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
         compact=normalized(paragraph)
         missing=[group for group in anchors if not any(anchor in compact for anchor in group)]
         inferred_year=not allow_years and re.search(r"\d{2,4}\s*(?:년|학번)",paragraph)
-        if paragraph and not missing and not inferred_year:
+        if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" "):
             info.setdefault("verified_sections",[]).append({"fields":len(anchors),"generations":attempt+1})
             return paragraph
         instruction+=" 주어진 각 항목명을 빠짐없이 쓰고 조회하지 않은 연도와 예시는 생략한다."

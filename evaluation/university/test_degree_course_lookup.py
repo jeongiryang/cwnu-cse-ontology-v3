@@ -17,6 +17,31 @@ from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_graph_verified_leading_code_streams_before_a_checked_course_name(self):
+        class Model:
+            def __init__(self,parts):self.parts=parts
+            async def stream(self,messages,**options):
+                for part in self.parts:yield part
+        async def render(parts):
+            data={"그 과목의 편람 학수번호":"ABC1234","학생이 입력한 번호":"ABC1234"}
+            return [token async for token in stream_source_fields(Model(parts),"과목을 확인한다.",data,
+                    ["예시과목","ABC1234"],{})]
+        self.assertEqual(asyncio.run(render(["ABC12","34","가 ","예시과목의 번호입니다."])),
+                         ["ABC1234","가 예시과목의 번호입니다."])
+        info={}
+        async def retry():
+            class Incorrect(Model):
+                async def stream(self,messages,**options):
+                    if options.get("schema"):
+                        yield '{"문장":"ABC1234가 예시과목의 번호입니다."}'
+                    else:
+                        for part in self.parts:yield part
+            return [token async for token in stream_source_fields(Incorrect(["ABC1234","5가 예시과목의 번호입니다."]),
+                    "과목을 확인한다.",{"그 과목의 편람 학수번호":"ABC1234","학생이 입력한 번호":"ABC1234"},
+                    ["예시과목","ABC1234"],info)]
+        self.assertEqual(asyncio.run(retry()),["ABC1234가 예시과목의 번호입니다."])
+        self.assertNotIn("verified_first_code",info)
+
     def test_competency_writer_can_only_attribute_a_level_to_its_printed_columns(self):
         table={"표":"핵심역량 연계성","행":"의사소통 역량","해당 열":{
             "전기/전자분야의 문제해결능력":{"연계성":"적음"},"전문기술 역량 향상 능력":{"연계성":"높음"}}}
