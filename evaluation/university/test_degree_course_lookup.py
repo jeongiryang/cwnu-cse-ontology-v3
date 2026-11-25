@@ -5,7 +5,7 @@ import unittest
 from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
-from curriculum.catalogue_writer import generated_section, ordered_fields, stream_source_fields
+from curriculum.catalogue_writer import competency_fields, generated_section, ordered_fields, stream_source_fields
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
@@ -16,6 +16,15 @@ from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_competency_writer_can_only_attribute_a_level_to_its_printed_columns(self):
+        table={"표":"핵심역량 연계성","행":"의사소통 역량","해당 열":{
+            "전기/전자분야의 문제해결능력":{"연계성":"적음"},"전문기술 역량 향상 능력":{"연계성":"높음"}}}
+        high,low=competency_fields("둘 중 더 강하게 연결된 쪽은?",table)
+        self.assertEqual(high[2],["전문기술 역량 향상 능력","높음"])
+        self.assertEqual(low[2],["전기/전자분야의 문제해결능력","적음"])
+        self.assertTrue(high[1]["질문한 항목 중 가장 강하게 연결"])
+        self.assertFalse(low[1]["질문한 항목 중 가장 강하게 연결"])
+
     def test_writer_releases_the_bound_fields_before_the_model_finishes(self):
         class Writer:
             async def stream(self,*args,**kwargs):

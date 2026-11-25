@@ -9,6 +9,31 @@ def normalized(value):
     return re.sub(r"[\s·._*()-]", "", unicodedata.normalize("NFKC",str(value)).casefold())
 
 
+def competency_fields(question, table):
+    if table.get("표")!="핵심역량 연계성":
+        return []
+    groups={}
+    for name,cell in table.get("해당 열",{}).items():
+        level=cell.get("연계성")
+        if level not in ("높음","적음","없음"):
+            return []
+        groups.setdefault(level,[]).append(name)
+    compare=bool(re.search(r"더\s*강|강하게|강도|어느\s*쪽",question))
+    sections=[]
+    for level in ("높음","적음","없음"):
+        names=groups.get(level,[])
+        if not names:continue
+        data={"해당 전공능력":names,"표의 연계성":level}
+        if compare and len(groups)>1:
+            data["질문한 항목 중 가장 강하게 연결"]=not sections
+        elif compare and len(names)>1:
+            data["비교한 항목의 연계성이 같음"]=True
+        instruction=("열에 적힌 전공능력 이름과 표의 연계성 등급을 그대로 써서 안내한다. "
+                     "비교 결과가 있으면 함께 설명한다. 다른 역량명이나 등급을 붙이지 않는다.")
+        sections.append((instruction,data,[*names,level]))
+    return sections
+
+
 def ordered_fields(question, rows):
     """Project only the requested properties from a pair whose order the student supplied."""
     if len(rows)!=2 or any("편성표의 서로 다른 행" in r for r in rows):return []
