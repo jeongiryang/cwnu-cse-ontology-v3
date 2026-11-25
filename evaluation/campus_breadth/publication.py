@@ -89,10 +89,21 @@ def qualified(assets):
         if (set(arms)!={baseline,build} or any(a["n"]!=6207 for a in arms.values())
                 or speed_findings(arms,baseline,build)):
             raise ValueError("The comparison with the previous public build needs remediation")
+        outcomes=study["stream_outcomes"]
+        for sha,counts in outcomes.items():
+            if (counts["attempts"]!=6207 or counts["finished"]+counts["ended_without_completion"]!=6207
+                    or arms[sha]["done_s"]["n"]!=counts["finished"]
+                    or arms[sha]["first_s"]["n"]!=6207-counts["no_first_text"]):
+                raise ValueError("Completion or first-text counts differ from observed streams")
+        if (set(outcomes)!={baseline,build} or outcomes[build]["ended_without_completion"]
+                or outcomes[build]["no_first_text"]):
+            raise ValueError("The corrected release has incomplete student streams")
         corrected=study["source_reviews"]
         if corrected[build]["full_after_source_review"]<corrected[baseline]["full_after_source_review"]:
             raise ValueError("Quality dropped from the previous public build")
         result["previous_public_first_attempts"]=arms
+        result["previous_public_stream_outcomes"]=outcomes
+        result["previous_public_source_review"]=corrected
     if (assets/"observed-course-source").is_file():
         from evaluation.campus_breadth.course_assessment import prepare, summarize
         if not (assets/"paired-public-baseline").is_file():raise ValueError("Missing public course baseline")

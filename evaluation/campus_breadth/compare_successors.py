@@ -8,6 +8,7 @@ from evaluation.campus_breadth import paired_latency
 from evaluation.campus_breadth.campaign import matched_prefixes
 from evaluation.campus_breadth.history_status import unresolved
 from evaluation.campus_breadth.publication import speed_findings, verified_metrics
+from evaluation.university.report import distribution
 
 
 def arm(root, assets, build):
@@ -38,6 +39,16 @@ def arm(root, assets, build):
     return raw, reviewed, metrics["isolated_hardware_latency"]["profile"]
 
 
+def student_times(rows):
+    # The capture driver also records done_s when an error terminates the HTTP stream.
+    errors = [r for r in rows.values() if not r["done"]]
+    counts = {"attempts": len(rows), "finished": len(rows) - len(errors),
+              "ended_without_completion": len(errors), "no_first_text": sum(r["first_s"] is None for r in rows.values()),
+              "time_to_error_s": distribution([r["done_s"] for r in errors])}
+    observed = {k: {**r, "done_s": r["done_s"] if r["done"] else None} for k, r in rows.items()}
+    return observed, counts
+
+
 def compare(root, assets, before, after):
     if before == after:
         raise ValueError("Two distinct measured builds are required")
@@ -45,10 +56,13 @@ def compare(root, assets, before, after):
     new, new_review, new_hardware = arm(root, assets, after)
     if old_hardware != new_hardware:
         raise ValueError("Development timing hardware differs between the two releases")
+    old, old_streams = student_times(old)
+    new, new_streams = student_times(new)
     folder = assets / ("public-to-corrected-" + before[:12] + "-" + after[:12])
     folder.mkdir(exist_ok=True, mode=0o700)
     result = paired_latency.compare(old, new, before, after, folder / "per-item-latency.jsonl.gz")
     result.update(source_reviews={before: old_review, after: new_review}, model_hardware=old_hardware,
+                  stream_outcomes={before: old_streams, after: new_streams},
                   material_latency_changes=speed_findings(result["arms"], before, after))
     temp = folder / "summary.pending"
     temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

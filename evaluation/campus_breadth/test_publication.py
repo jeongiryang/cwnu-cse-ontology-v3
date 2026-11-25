@@ -11,6 +11,7 @@ import unittest
 import httpx
 
 from evaluation.campus_breadth.history_status import close
+from evaluation.campus_breadth.compare_successors import student_times
 from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
 from evaluation.qa_ledger import SCHEMA, save as save_attempt
@@ -67,6 +68,17 @@ def closed_study(root, *, timings_missing=False, replay=False, slow_reference_ar
 
 
 class QualifiedPublication(unittest.TestCase):
+    def test_deadline_counts_as_attempt_without_becoming_a_completed_answer(self):
+        rows={"complete":{"done":True,"first_s":.5,"done_s":2},
+              "partial":{"done":False,"first_s":1,"done_s":35},
+              "silent":{"done":False,"first_s":None,"done_s":30}}
+        observed,stats=student_times(rows)
+        self.assertEqual((stats["attempts"],stats["finished"],stats["ended_without_completion"],stats["no_first_text"]),(3,1,2,1))
+        self.assertEqual(stats["time_to_error_s"]["median"],32.5)
+        self.assertEqual((observed["partial"]["first_s"],observed["partial"]["done_s"]),(1,None))
+        self.assertIsNone(observed["silent"]["first_s"])
+        self.assertEqual(rows["partial"]["done_s"],35)
+
     def test_consumes_closed_historical_and_independent_receipts(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
