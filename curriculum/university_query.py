@@ -19,6 +19,7 @@ from .query_trace import run
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
 from .handbook_sections import HandbookSections
+from .source_passages import read_source_passages
 from .university_graph import DEPARTMENTS, DOC, LAYOUT_VERSION, ORIGINAL_SHA256, course_title, norm, printed_course_fields
 
 COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category","영문명":"english",
@@ -587,6 +588,16 @@ class UniversityKnowledge:
                 rows=list(dict.fromkeys(part for k in rows for part in (k,*self.competency_fragments.get(k,("",()))[1])))
             rule_ids=plan.get("obligation_rules",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids])}
+            if op=="chapter_rule":
+                actual=[result[k] for k in rows if k in result]
+                packet=self.handbook.packet(plan,actual)
+                if set(packet)=={"조회한 장","해당 장의 원문과 규정 표"}:
+                    hits=self.handbook.related_passages(plan,actual)
+                    if hits:
+                        passages,pages=read_source_passages(s,hits)
+                        packet["조회한 쪽의 본문 단락과 표 주석"]=passages
+                        return packet,[*actual,*pages]
+                return packet,actual
         for k,row in result.items():
             self.bind_course_columns(row)
             if k in self.category_fragments:
@@ -635,7 +646,7 @@ class UniversityKnowledge:
                     facts["제외하는 과목"]=omitted["과목명"]
                     facts["제외 후 편성학점 합계"]=total-omitted["학점"]
             return facts,actual
-        if op in ("program_guide","program_offerings","program_descriptions","chapter_rule","thesis_rules"):
+        if op in ("program_guide","program_offerings","program_descriptions","thesis_rules"):
             return self.handbook.packet(plan,actual),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual

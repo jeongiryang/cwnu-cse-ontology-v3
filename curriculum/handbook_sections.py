@@ -6,6 +6,7 @@ import re
 import unicodedata
 
 from .university_graph import CODE, norm
+from .source_passages import SourcePassages
 
 
 MODULES = "다전공 및 모듈형 교육과정"
@@ -146,9 +147,11 @@ class HandbookSections:
                 if len(names)==len(entries):
                     for name,entry in zip(names,entries):
                         self.theses[norm(name)].append((r["id"],entry))
-            pages = {r["page"]: r["text"] for r in session.run(
-                "MATCH (p:UniversityPage) WHERE p.chapter IN $chapters RETURN p.physical AS page,p.text AS text",
-                chapters=[MODULES, TEACHING, OPEN])}
+            page_rows = [(r["page"],r["chapter"],r["text"]) for r in session.run(
+                "MATCH (p:UniversityPage) WHERE p.chapter IN $chapters RETURN p.physical AS page,p.chapter AS chapter,p.text AS text",
+                chapters=list(TOPIC))]
+            self.passages = SourcePassages(page_rows)
+            pages = {page:text for page,chapter,text in page_rows if chapter in (MODULES,TEACHING,OPEN)}
             boundaries = {p: self.boundaries(body) for p, body in pages.items()}
             tables = defaultdict(list)
             for record in session.run(PROGRAM_ROWS, chapters=[MODULES, TEACHING, OPEN]):
@@ -302,7 +305,7 @@ class HandbookSections:
 
     def rule_chapter(self, question):
         q = norm(question)
-        if ("비교과" in q and "마일리지" in q or "교육형활동" in q and "환산" in q
+        if ("산학협력인증" in q or "비교과" in q and "마일리지" in q or "교육형활동" in q and "환산" in q
                 or "논문" in q and "인증" in q and "졸업확정" in q):return DEGREE
         if ("교과교육" in q and "기본이수" in q or "교직" in q and "교육봉사" in q):return TEACHING
         if "입학" in q and "개편" in q and "영역별이수학점" in q:return GENERAL
@@ -348,8 +351,34 @@ class HandbookSections:
         if chapter==DEGREE and "외국인" in q and re.search("topik|한국어능력|선택인증",q):
             ids=list(dict.fromkeys([*self.foreign_requirements,*ids]))
         if ids:
-            return {"op": "chapter_rule", "subjects": [], "chapter": chapter, "ids": ids,"question":question}
+            return {"op": "chapter_rule", "subjects": [], "chapter": chapter, "ids": ids,"question":question,
+                    "passage_ranges":[(s["start"],s["end"]) for s in scopes]}
         return None
+
+    def related_passages(self, plan, rows):
+        question=plan.get("question","")
+        if not question or not rows:
+            return []
+        chapter=plan["chapter"]
+        known=" ".join(r["text"] for r in rows)
+        named=[]
+        if chapter==OPEN:
+            for group in self.scopes:
+                if group["chapter"]!=chapter or group["kind"]!="자율전공학부":
+                    continue
+                name=group["title"].split()[0].removesuffix("학부")
+                if name and name in question:
+                    named.append((name,(group["start"],group["end"])))
+            for name,_ in named:
+                question=question.replace(name,"")
+        if not named:
+            return self.passages.search(chapter,question,plan.get("passage_ranges",[]),known=known)
+        hits=[]
+        for _,area in named:
+            hits.extend(self.passages.search(chapter,question,[area],limit=2,known=known))
+        for rank,hit in enumerate(hits):
+            hit["rank"]=rank
+        return hits
 
     def recover(self, question, earlier=()):
         """Require independent, uncommon terms from the question in the same source row."""

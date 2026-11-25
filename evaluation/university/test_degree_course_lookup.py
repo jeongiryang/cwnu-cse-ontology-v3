@@ -437,6 +437,19 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(any("3시간" in group for group in anchors))
         self.assertEqual({r["page"] for r in source},{390})
 
+    def test_program_regulation_and_catalogue_name_are_recovered_from_the_printed_page(self):
+        question="평생교육사 법령과목 ‘노인교육론’으로 묶인 우리 학교 과목명과 번호는요?"
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        text=" ".join(r["원문"] for r in packet["조회한 쪽의 본문 단락과 표 주석"])
+        self.assertIn("노인과사회",text)
+        self.assertIn("GEA3025",text)
+        self.assertTrue(any(r["id"]=="cwnu:changwon:2026:p541" for r in rows))
+        question="인문계열과 사회계열은 학과 배정 인원을 계산할 때 어느 연도 정원을 써요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        passages=packet["조회한 쪽의 본문 단락과 표 주석"]
+        self.assertTrue(any(r["PDF면"]==53 and "2025학년도 입학정원" in r["원문"] for r in passages))
+        self.assertTrue(any(r["PDF면"]==56 and "2026학년도 입학정원" in r["원문"] for r in passages))
+
     def test_partial_department_examples_do_not_become_the_only_eligible_departments(self):
         question="2학년이고 표준현장실습3을 신청하려 해요. 정규학기와 계절학기 중 언제 가능한가요?"
         packet,source=self.uni.retrieve(self.uni.select(question))
