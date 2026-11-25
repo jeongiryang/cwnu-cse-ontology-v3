@@ -187,9 +187,9 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertFalse(roles["전공필수"]["학점 합계만으로 이 과목 이수를 대체할 수 있음"])
         self.assertFalse(roles["전공선택"]["해당 편성에서 이 과목 자체가 필수"])
         parts=offering_scope_fields(packet)
-        self.assertEqual({k.replace(" ",""):v for k,v in parts[0][1]["이수구분별 해당 과목 자체의 필수 여부"].items()},
-                         {"전공필수":True,"전공선택":False})
-        self.assertEqual(parts[0][1]["모든 편성의 공통 학점"],"0학점")
+        self.assertEqual([p[1]["이 과목 미이수 허용"] for p in parts],[False,True])
+        self.assertFalse(parts[0][1]["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"])
+        self.assertEqual(parts[0][1]["해당 과목의 편성학점"],"0학점")
         self.assertEqual(parts[-1][1]["확인할 학생 정보"],"소속 학과")
 
     def test_course_credit_does_not_require_a_department_to_explain_fixed_targets(self):

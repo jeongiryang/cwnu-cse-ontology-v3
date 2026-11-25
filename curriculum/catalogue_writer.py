@@ -32,7 +32,10 @@ def course_threshold_fields(facts):
     credits=f'{course["편성학점"]:g}학점'
     fields={"과목":course["과목"],"이 과목을 이수해 얻는 학점":credits,"졸업 기준의 적용 시점":policy,
             "개별 수강이 졸업 기준을 변경함":False}
-    anchors=[course["과목"],credits,"졸업"]
+    course_name=course["과목"]
+    numbered=re.search(r"[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]$",course_name)
+    alternative=course_name[:-1]+str("ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ".index(numbered[0])+1) if numbered else course_name
+    anchors=[(course_name,alternative),credits,"졸업"]
     limits=facts.get("질문에 명시한 학과의 기준",[])
     if len(limits)>1:return []
     if limits:
@@ -83,18 +86,24 @@ def offering_scope_fields(evidence):
     if obligation and not all("해당 편성에서 이 과목 자체가 필수" in g for g in groups):return []
     name=evidence["같은 이름의 편성 과목"][0]["과목"]
     if obligation:
-        roles={g["이수구분"]:g["해당 편성에서 이 과목 자체가 필수"] for g in groups}
-        data={"과목":name,"이수구분별 해당 과목 자체의 필수 여부":roles,"확인할 학생 정보":"소속 학과"}
-        anchors=list(roles)
-        credits={g.get("학점") for g in groups}
-        if len(credits)==1 and None not in credits:
-            data["모든 편성의 공통 학점"]=f"{credits.pop():g}학점"
-            anchors.append(data["모든 편성의 공통 학점"])
-        else:
-            data["학과별 편성"]=[{k:g[k] for k in ("이수구분","학점","개설 구분 예시") if k in g} for g in groups]
-        return [("학과에 따라 이 과목 자체를 반드시 들어야 하는 경우와 생략 가능한 경우를 조건부로 설명한다. "
-                 "학점 합계만으로 지정 과목 이수를 대신할 수 없음을 밝히고 학생의 소속 학과를 묻는다. "
-                 "다른 과목의 이수 상태는 판단하지 않는다.",data,anchors)]
+        sections=[]
+        for group in sorted(groups,key=lambda g:not g["해당 편성에서 이 과목 자체가 필수"]):
+            required=group["해당 편성에서 이 과목 자체가 필수"]
+            data={"과목":name,"학생 학과에서의 편성 조건":group["이수구분"],"이 과목 미이수 허용":not required}
+            anchors=[(group["이수구분"],"전필" if required else "전선","필수로" if required else "선택으로")]
+            if group.get("학점") is not None:
+                data["해당 과목의 편성학점"]=f'{group["학점"]:g}학점'
+                if not sections:anchors.append(data["해당 과목의 편성학점"])
+            if required:
+                data["전공필수 합계학점 충족으로 이 지정과목 이수를 대체할 수 있음"]=group["학점 합계만으로 이 과목 이수를 대체할 수 있음"]
+                instruction="학과에서 전공필수로 편성된 경우만 설명한다. 합계학점을 채워도 이 과목 자체를 통과해야 한다고 분명히 말한다."
+            else:
+                instruction="학과에서 전공선택으로 편성된 경우 이 과목 자체를 생략해도 되는지 설명한다. 다른 전공필수의 완료 여부는 판단하지 않는다."
+            if len(sections)==len(groups)-1:
+                data["확인할 학생 정보"]="소속 학과"
+                instruction+=" 이어서 학생의 소속 학과를 묻는다."
+            sections.append((instruction,data,anchors))
+        return sections
     sections=[]
     for row in groups:
         school=row["개설 구분 예시"][0]
