@@ -1,6 +1,6 @@
 """Replay the exact 5,943 student conditions after a source-confirmed product change."""
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -23,7 +23,7 @@ def carry(source, target, name):
         temporary.replace(target/name)
 
 
-def run(root, extra, fixtures, previous, frozen, fixed, url, *, closed_inputs=False):
+def run(root, extra, fixtures, previous, frozen, fixed, url, *, closed_inputs=False, window=nullcontext):
     # The same script also works when installed next to report.py outside the frozen application.
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from report import pairs, sealed
@@ -49,18 +49,22 @@ def run(root, extra, fixtures, previous, frozen, fixed, url, *, closed_inputs=Fa
             streams.append((cases,arm))
         positions=[len(arm.done) for _,arm in streams]
         while any(i<len(cases) for i,(cases,_) in zip(positions,streams)):
-            for index in (0,2,0,1,3,0,2,0,3):
-                cases,arm=streams[index];i=positions[index]
-                if i==len(cases):continue
-                if i%100==0:arm.health()
-                arm.measure(cases[i]);positions[index]+=1
-            if sum(positions)%100<9:print(utc(),positions,flush=True)
+            with window():
+                for _ in range(8):
+                    for index in (0,2,0,1,3,0,2,0,3):
+                        cases,arm=streams[index];i=positions[index]
+                        if i==len(cases):continue
+                        if i%100==0:arm.health()
+                        arm.measure(cases[i]);positions[index]+=1
+            print(utc(),positions,flush=True)
+        with window():
+            for cases,arm in streams:
+                for fx in arm.sheets:
+                    if fx not in arm.files:arm.attach(fx)
+                arm.health()
+                if [r["key"] for r in records(arm.log)]!=[c["key"] for c in cases]:
+                    raise ValueError("Incomplete post-fix retest")
         for cases,arm in streams:
-            for fx in arm.sheets:
-                if fx not in arm.files:arm.attach(fx)
-            arm.health()
-            if [r["key"] for r in records(arm.log)]!=[c["key"] for c in cases]:
-                raise ValueError("Incomplete post-fix retest")
             seal={"build":fixed,"rows":len(cases),"sheets":len(arm.files),
                   "sha256":hashlib.sha256(arm.log.read_bytes()).hexdigest(),"stage":"post_fix_retest"}
             receipt=arm.directory/"capture-seal.json"

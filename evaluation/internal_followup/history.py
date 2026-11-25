@@ -15,7 +15,10 @@ from evaluation.history_replay.replay import append, ask, read
 from evaluation.university.verify_room_limit import verify as limit_check
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from capture import FROZEN, PREVIOUS, close_arm, finished_response, release
+if __package__:
+    from .capture import FROZEN, PREVIOUS, close_arm, finished_response, release
+else:
+    from capture import FROZEN, PREVIOUS, close_arm, finished_response, release
 
 
 def inventory(driver):
