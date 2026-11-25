@@ -122,7 +122,8 @@ def college_fields(row):
         r"([가-힣]+)계열\s*자율전공학부\s*/\s*([가-힣]+대학)",row["text"])]
 
 
-RECOMMENDATION = re.compile(r"(?:학과|학부)(?:의|가|에서)?(?:지정|권장)|(?:지정|권장)(?:교양)?교과목표")
+RECOMMENDATION = re.compile(r"(?:학과|학부)(?:의|가|에서)?(?:지정|권장)|(?:지정|권장)(?:교양)?교과목표|"
+                            r"(?:학과|학부)(?:에서|가).{0,16}(?:들으래|들으라|수강하라|권하는)")
 RECOMMENDATION_COLUMNS = {
     "학수번호": r"학수번호|과목코드|코드|수업번호",
     "학점": r"학점|학쩜",
@@ -156,6 +157,8 @@ def recommended_course_plan(university, question, subjects, *, page=None):
     fields = [name for name, pattern in RECOMMENDATION_COLUMNS.items() if re.search(pattern, q)]
     if not fields and not re.search("과목명|교과목명|이름", q):
         return None
+    if len(university.named_courses(question)) > 1 and re.search("서로다른|합계|합하면|중복", q):
+        return None
     ids = university.course_evidence(question, subjects, include_common=False)
     ids = [key for key in ids if recommendation_row(university.units[key]) and
            (page is None or university.units[key]["page"] == page)]
@@ -167,18 +170,23 @@ def recommended_course_plan(university, question, subjects, *, page=None):
                  if page is None or university.units[key]["page"] == page]
         if not local:return None
         return {"op":"recommendations", "subjects":list(subjects), "ids":local, "not_listed":[*names,*codes]}
-    return {"op":"recommendations", "subjects":list(subjects), "ids":ids, "fields":["교과목명", *fields]}
+    return {"op":"recommendations", "subjects":list(subjects), "ids":ids, "fields":["교과목명", *fields],
+            "asks_obligation":bool(re.search("꼭|반드시|해야|생략|건너뛰", q))}
 
 
-def recommended_course_values(rows, fields):
+def recommended_course_values(rows, fields, *, asks_obligation=False):
     groups = defaultdict(list)
     for row in rows:
         cells = {norm(label):value for label, value in json.loads(row["values"])}
         values = tuple(cells.get(norm(field), "") for field in fields)
         if row["department"] not in groups[values]:
             groups[values].append(row["department"])
-    return {"표제":"학과 권장 교과목", "조회한 행":[
+    table = {"표제":"학과 권장 교과목", "조회한 행":[
         {"표의 학과":departments, **dict(zip(fields, values))} for values, departments in groups.items()]}
+    if asks_obligation:
+        table["이 표의 이수 성격"]="권장"
+        table["이 권장표가 개별 과목의 필수 이수를 지정함"]=False
+    return table
 
 
 def checklist_sources(university,question,department):

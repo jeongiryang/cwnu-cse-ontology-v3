@@ -11,6 +11,7 @@ from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
+from curriculum.offering_scope import scoped_writer_values
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
 from curriculum.writer_evidence import verified_course_names
@@ -412,6 +413,10 @@ class DegreeCourseLookup(unittest.TestCase):
         plan=self.uni.catalog_lookup("공업수학의 학과 지정 교과목 표 이수학기를 알려주세요.",["신소재공학부"])
         rows=self.uni.retrieve(plan)[0]["학과 권장 교과목에서 조회한 값"]["조회한 행"]
         self.assertEqual([(r["표의 학과"],r["이수학기"]) for r in rows],[(["신소재공학부"],"2학기")])
+        plan=self.uni.select("컴퓨터개론은 학과에서 권장하는 학기랑 꼭 이수해야 하는지가 궁금해요.")
+        answer=self.uni.retrieve(plan)[0]["학과 권장 교과목에서 조회한 값"]
+        self.assertEqual(answer["조회한 행"][0]["이수학기"],"1-1")
+        self.assertFalse(answer["이 권장표가 개별 과목의 필수 이수를 지정함"])
 
     def test_recommendation_table_continues_across_pages_and_keeps_target_columns(self):
         plan=self.uni.select("원본 358쪽 학과권장교과목 표에서 GEA8565는 몇 학점이고 시수가 얼마예요?")
@@ -425,6 +430,33 @@ class DegreeCourseLookup(unittest.TestCase):
         plan=self.uni.select("정보통신공학과 학과지정교과목인 공업수학의 코드는요?")
         packet,_=self.uni.retrieve(plan)
         self.assertIn("공업수학",packet["학과 권장 교과목에서 조회한 값"]["이 학과의 권장표에서 찾지 못한 과목"])
+
+    def test_term_is_bound_to_its_unit_and_blank_cells_stay_in_their_column(self):
+        plan=self.uni.select("모바일프로그래밍의 편성 학기는 언제인가요?")
+        compared=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
+        self.assertEqual(scoped_writer_values(compared)["모든 해당 행에 공통인 값"],{"편성학기":"2학기"})
+        plan=self.uni.select("이산수학의 편성 학기는 언제인가요?")
+        compared=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
+        entries=scoped_writer_values(compared)["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
+        self.assertIn({"표의 개설 구분":"컴퓨터공학과","편성학기":"2학기"},entries)
+        self.assertIn({"표의 개설 구분":"정보통신공학과","편성학기":"1학기"},entries)
+        plan=self.uni.select("관련학과가 어디예요? 『일반화학』 문의하려고요.")
+        compared=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]
+        entries=scoped_writer_values(compared)["편람의 개설 구분과 해당 열의 기재 예시"]["관련학과"]
+        self.assertIn({"표의 개설 구분":"공통 교양","관련학과":"공학융합학부"},entries)
+        self.assertIn({"표의 개설 구분":"생명보건학부","관련학과":"이 열은 공란"},entries)
+
+    def test_seasonal_term_comparison_uses_each_course_across_applicable_departments(self):
+        question="표준현장실습3과 4 중 여름·겨울 표기인 쪽과 1·2학기 표기인 쪽을 나눠 적고 싶어요."
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        both=packet["질문한 과목별 편성학기 표기"]
+        self.assertEqual([v["과목"] for v in both],["표준현장실습3","표준현장실습4"])
+        self.assertGreater(len({r["department"] for r in rows}),2)
+        terms=both[1]["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
+        self.assertEqual({r["편성학기"] for r in terms},{"1학기·2학기","이 열은 공란"})
+        plan=self.uni.catalog_lookup(question,["컴퓨터공학과"])
+        both=self.uni.retrieve(plan)[0]["질문한 과목별 편성학기 표기"]
+        self.assertEqual([r["모든 해당 행에 공통인 값"]["편성학기"] for r in both],["하계·동계","1학기·2학기"])
 
     def test_homonymous_courses_can_answer_shared_columns(self):
         plan=self.uni.select("표준현장실습4는 몇 주이고 몇 학점인가요?")

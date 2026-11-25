@@ -11,6 +11,7 @@ from .catalogue_writer import (competency_fields, cohort_sections, course_identi
                                recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
+from .offering_scope import scoped_writer_values
 
 
 KEYS = {
@@ -170,14 +171,23 @@ def writer_input(question, payload, pages, interview=False):
                 "이수학기의 학년-학기 표기와 학기만 적힌 표기를 각각 그대로 설명한다. "
                 "학생이 지정한 학과 권장표에서 찾지 못한 과목은 그 표에 기재되지 않은 것으로만 설명한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(table,ensure_ascii=False)}]
+    if "질문한 과목별 편성학기 표기" in evidence:
+        system=("학생이 비교한 과목들의 편성 학기를 과목별로 짧게 적는다. 하계·동계, 계절 또는 "
+                "정규 학기의 기재 차이를 보존하고, 일부 편성표만 해당할 때에는 그 범위를 밝힌다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "동명과목의 요청 열 대조" in evidence:
         summary=evidence["동명과목의 요청 열 대조"]
-        data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**summary}
-        system=("편람에서 학생이 물은 항목을 확인한 교육과정 조교다. 모든 해당 행에 공통인 값을 먼저 간단히 알려준다. "
-                "학생의 학년이 모든 편성행에서 제외되거나 모두 포함되면 그 결론부터 답한다. "
-                "다른 값은 해당 학과나 공통 교양과 연결해 예를 든다. 비어 있는 칸을 0으로 해석하지 않는다. "
-                "실습기간은 전체 주 수이며 주당 시수와 구별한다. 편성 학년·학기는 실제 접수 일정과 구분한다. "
-                "개설 구분 확인이 필요한 경우에만 어느 학과 또는 공통 교양을 뜻하는지 짧게 묻는다.")
+        data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**scoped_writer_values(summary)}
+        system=("학생이 물은 값과 단위를 편람 그대로 두세 문장으로 답한다. "
+                "예시와 공란은 각각 해당 표의 해당 열에만 적용한다.")
+        if "관련학과" in summary["질문한 항목"]:
+            system+=" '관련학과'는 표에 적힌 문의처다. 개설 구분과 구별한다."
+        if "실습기간(주)" in summary["질문한 항목"]:
+            system+=" 실습기간은 총 주 수다. 주당 수업 시수와 구별한다."
+        if "질문한 학년의 편성 여부" in summary:
+            system+=" 제시된 학년의 편람상 편성 여부부터 답한다. 실제 접수 승인은 별도다."
+        if summary["학생의 개설 구분 확인 필요"]:
+            system+=" 값이 다르면 표의 구분을 붙이고 필요한 소속만 짧게 되묻는다."
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "적용할 이수유형 확인" in evidence:
         system=("같은 학과의 이수유형별로 질문한 학점 기준을 안내한다. 숫자가 같은 유형은 묶어 짧게 설명하고 "
@@ -535,6 +545,16 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    if summary:=evidence.get("동명과목의 요청 열 대조"):
+        table=scoped_writer_values(summary)
+        common=table.get("모든 해당 행에 공통인 값",{})
+        fields=set(summary["질문한 항목"])
+        if (not summary["학생의 개설 구분 확인 필요"] and len(common)==len(fields) and
+                0<len(fields)<=2 and "질문한 학년의 편성 여부" not in summary):
+            instruction="학생이 묻는 공통 편성값을 단위까지 적어 간결한 한 문장으로 답한다."
+            async with aclosing(stream_source_fields(models,instruction,common,list(common.values()),info)) as stream:
+                async for part in stream:yield part
+            return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))

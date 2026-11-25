@@ -101,3 +101,38 @@ def scope_columns(rows, columns, fields, session_labels):
         if missing:
             values[label]["미기재인 개설 구분 예시"]=missing[0]
     return {"질문한 항목":values,"학생의 개설 구분 확인 필요":needs_scope}
+
+
+def labelled_value(column, value):
+    """Bind a printed number to its column before the language model sees it."""
+    if column in ("학년", "편성학기"):
+        text = str(value).strip()
+        if column == "편성학기" and (parts := re.fullmatch(r"([1-6])-([12])", text)):
+            return f"{parts[1]}학년 {parts[2]}학기"
+        if re.fullmatch(r"[1-6](?:, [1-6])*", text):
+            unit = "학년" if column == "학년" else "학기"
+            return "·".join(item + unit for item in text.split(", "))
+        if text == "하계동계":return "하계·동계"
+    units = {"학점":"학점","실습기간(주)":"주","실기시수":"시수","이론시수":"시수"}
+    if column in units and isinstance(value,(int,float)):
+        return f"{value:g}{units[column]}"
+    return value
+
+
+def scoped_writer_values(summary):
+    common, grouped = {}, {}
+    for column, result in summary["질문한 항목"].items():
+        if "모든 해당 편성행의 값" in result:
+            common[column] = labelled_value(column, result["모든 해당 편성행의 값"])
+            continue
+        entries = [{"표의 개설 구분":item["개설 구분 예시"], column:labelled_value(column,item["편성값"])}
+                   for item in result.get("기재값과 개설 구분 예시",())]
+        if result.get("미기재인 개설 구분 예시"):
+            entries.append({"표의 개설 구분":result["미기재인 개설 구분 예시"],column:"이 열은 공란"})
+        grouped[column] = entries or "모든 해당 표에서 이 열은 공란"
+    values={}
+    if common:values["모든 해당 행에 공통인 값"]=common
+    if grouped:values["편람의 개설 구분과 해당 열의 기재 예시"]=grouped
+    if year:=summary.get("질문한 학년의 편성 여부"):
+        values["학생이 제시한 학년의 편성 여부"]=year
+    return values

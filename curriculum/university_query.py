@@ -5,7 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
-from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, student_year, year_placement
+from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, scoped_writer_values, student_year, year_placement
 from .roadmap_cells import offering_index, placement_packet, placement_request
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
@@ -259,6 +259,13 @@ class UniversityKnowledge:
         if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
         rest=rest.replace("학쩜","학점")
+        if (len(names)>1 and re.search("하계|동계|여름|겨울|계절",rest) and re.search("표기|편성학기|학기",rest)
+                and re.search("나눠|나누|비교|각각|중|구분",rest)
+                and not re.search("주수|몇주|오래|학점|시수|학년",rest)):
+            scope=departments(self.knowledge,question) or list(subjects)
+            ids=self.course_evidence(question,scope)
+            if all(any(key in self.by_name[name] for key in ids) for name in names):
+                return {"op":"term_comparison","subjects":scope,"ids":ids,"names":names}
         if len(names)<=1 and placement_request(rest):
             scope=departments(self.knowledge,question) or list(subjects)
             ids=self.course_evidence(question,scope)
@@ -547,7 +554,7 @@ class UniversityKnowledge:
                 if p and (rec:=plan.get("recommended")):
                     rows=[r["r"] for r in run(s,FETCH,ids=rec["ids"])]
                     if rows:
-                        packet["학과 권장 교과목에서 조회한 값"]=recommended_course_values(rows,rec["fields"])
+                        packet["학과 권장 교과목에서 조회한 값"]=recommended_course_values(rows,rec["fields"],asks_obligation=rec["asks_obligation"])
                         return packet,[*data,*rows]
                 if p and plan.get("question"):
                     table=run(s,"""MATCH (p:UniversityPage {id:$page})-[:HAS_EVIDENCE]->(r:UniversityEvidence {kind:'표행'})
@@ -637,7 +644,8 @@ class UniversityKnowledge:
                 table["이 학과의 권장표에서 찾지 못한 과목"]=plan["not_listed"]
                 return {"학과 권장 교과목에서 조회한 값":table},actual
             if "fields" in plan:
-                return {"학과 권장 교과목에서 조회한 값":recommended_course_values(actual,plan["fields"])},actual
+                values=recommended_course_values(actual,plan["fields"],asks_obligation=plan["asks_obligation"])
+                return {"학과 권장 교과목에서 조회한 값":values},actual
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual
@@ -663,6 +671,14 @@ class UniversityKnowledge:
                         packet["비교 결과 과목"]=name
                         packet["비교에 사용한 범위"]="각 과목의 전체 실습 주수가 기재된 편성행"
             return packet,actual
+        if op=="term_comparison":
+            courses=[]
+            for name in plan["names"]:
+                entries=[row for row in actual if row["id"] in self.by_name[name]]
+                if not entries:continue
+                values=scope_columns(entries,{"편성학기":"term"},["term"],self.session_labels)
+                courses.append({"과목":entries[0]["name"],**scoped_writer_values(values)})
+            return {"질문한 과목별 편성학기 표기":courses},actual
         if op=="course_scope":
             choices=[]
             offerings=[result[key] for key in plan["ids"] if key in result]
