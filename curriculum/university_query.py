@@ -5,6 +5,7 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
+from .degree_courses import checklist_question, checklist_sources, checklist_packet, general_rule_source
 from .policy_calculations import general_credit_amount
 
 from .query_trace import run
@@ -37,7 +38,7 @@ RETURN p.id AS id,p.physical AS page,p.printed AS printed,p.text AS text,p.image
 LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
-u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits"""
+u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category"""
 
 
 def track_values(row):
@@ -82,12 +83,16 @@ class UniversityKnowledge:
                     if len(norm(v))>=3:self.scope_alias.append((norm(v),s))
         self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
         self.name_start=defaultdict(list)
+        self.general_rules=[]
         for k,r in self.units.items():
             if r["kind"]=="교과목":
                 self.by_code[r["code"]].append(k)
-                name=norm(r["name"]);self.by_name[name].append(k)
-                plain=course_title(r["name"])
-                if plain and name!=plain:self.by_name[plain].append(k)
+                title=r["name"].rstrip(" ※*†‡")
+                # A parenthesized Latin subtitle can be omitted when asking for the Korean course.
+                bare=re.sub(r"\s*\([A-Za-z][A-Za-z\d\s./&-]*\)$","",title)
+                for name in {norm(r["name"]),course_title(title),norm(bare)}-{""}:
+                    self.by_name[name].append(k)
+            if general_rule_source(r):self.general_rules.append(k)
             if r["department"]:self.by_dept[r["department"]].append(k)
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
@@ -116,12 +121,31 @@ class UniversityKnowledge:
                 if q.startswith(name,i):matches.add(name)
         return sorted((v for v in matches if not any(v in other for other in matches if other!=v)),key=q.index)
 
-    def course_evidence(self,text,departments):
+    def course_evidence(self,text,departments,*,include_common=True):
         codes=[a.upper()+b for a,b in CODE_FIND.findall(text)]
         keys=[k for c in codes for k in self.by_code.get(c,())]
         keys.extend(k for name in self.named_courses(text) for k in self.by_name[name])
-        return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments or self.session_labels.get(k) in departments)
+        return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments or self.session_labels.get(k) in departments
+                    or include_common and self.units[k]["chapter"]=="교양 교육과정" and not self.units[k]["department"])
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
+
+    def catalog_lookup(self,question,subjects=()):
+        """Bind a named course before reusing a previous turn's subject or evidence."""
+        names=self.named_courses(question)
+        codes=CODE_FIND.findall(question)
+        if not names and not codes:return None
+        rest=norm(question)
+        for name in names:rest=rest.replace(name," ")
+        fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|관련학과|주관|성적|부전공",rest):return None
+        explicit=departments(self.knowledge,question)
+        subjects=explicit or list(subjects)
+        own_offerings=bool(explicit and re.search("개설|편성한|학과의|전공과목",rest))
+        ids=self.course_evidence(question,subjects,include_common=not own_offerings)
+        if not ids:return None
+        # Only take the short path for one unambiguous catalogue entry.
+        if len({self.units[k]["code"] for k in ids})!=1:return None
+        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
 
     def policy_section(self,question):
         q=norm(question)
@@ -146,6 +170,14 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
+        if checklist_question(question):
+            subjects=departments(self.knowledge,question)
+            if len(subjects)==1:
+                plan=checklist_sources(self,question,subjects[0])
+                if plan:return plan
+        lookup=self.catalog_lookup(question)
+        if lookup and all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"]):
+            return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}
         section=self.policy_section(question)
@@ -247,6 +279,7 @@ class UniversityKnowledge:
             else:rows=plan.get("ids",[])
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
         actual=[result[k] for k in rows if k in result]
+        if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
                 and all(r.get("credits")==0 for r in actual)):
             earned=actual[0]["credits"]

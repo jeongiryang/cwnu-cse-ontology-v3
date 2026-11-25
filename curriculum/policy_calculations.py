@@ -1,5 +1,6 @@
 """Keep each rule's applicability and arithmetic together for multi-part questions."""
 import re
+import unicodedata
 
 from .course_planning import planned
 from .distilled import canonical, course_rows
@@ -12,6 +13,33 @@ from .vocabulary import linked_rules
 def tagged_amount(q,label):
     m=re.search(label+r"(?:은|는|이|가|을|를|으로|학점은|학점이|학점|인정학점이|인정학점은)?(?:지금|이미|현재)?(\d{1,3})(?!\d)",q)
     return int(m[1]) if m else None
+
+
+def stated_balances(question):
+    """Bind submitted amounts to their own ledger columns, preserving fractional credits."""
+    text=re.sub(r"\s+","",unicodedata.normalize("NFKC",question))
+    fields={"general_total_credits":r"교양(?:이수표|이수내역|성적표|인정내역|취득내역)?",
+            "graduation_total_credits":r"(?<!교양)(?<!전공)(?:졸업)?(?:총|누적|전체)"}
+    values={}
+    for field,label in fields.items():
+        pattern=(label+r"(?:총)?(?:취득|인정|이수|누계)?(?:학점)?(?:으로|에는|에서|은|는|이|가|을|를|상|에)?"
+                 r"(?:지금|현재|이미|딱)?[:=]?(\d{1,3}(?:\.\d+)?)(?!\d|\.\d)(?:학점)?(?!학번|학년|과목|점수)")
+        matches={float(m[1]) for m in re.finditer(pattern,text)
+                 if not re.search("기준|최소|목표|요구",text[max(0,m.start()-3):m.start()])}
+        if len(matches)==1:values[field]=matches.pop()
+    return values
+
+
+def credit_shortfalls(question,track,balances,exemption=None):
+    names={"general_total_credits":"교양","graduation_total_credits":"졸업 총학점"}
+    results={names[k]:{"인정된 학점":v,"원표 기준":track[k],"부족학점":max(0,track[k]-v)}
+             for k,v in balances.items()}
+    fields=list(balances)
+    if "graduation_total_credits" not in balances and re.search("총학점|총취득학점",canonical(question)):
+        results[names["graduation_total_credits"]]={"원표 기준":track["graduation_total_credits"],"계산에 필요한 입력":"인정된 총학점"}
+        fields.append("graduation_total_credits")
+    if exemption:fields.extend(["credit_recognition","replacement_general_credits_required"])
+    return planned({"항목별 이수·부족 학점":results},[track,exemption] if exemption else [track],*fields)
 
 
 def general_credit_amount(question):
@@ -167,6 +195,9 @@ def policy_math(knowledge, question):
     credited=re.search("학점(?:을|이)?(?:자동|넣|부여|인정)|학점.{0,12}자동(?:인정|부여|산입)|자동.{0,5}학점|자동적립|학점을주는",q)
     exempt=english or (exams and re.search("기준.{0,4}넘|안들어도|면제기준",q))
     current_scope=not re.search(r"20(?:0\d|1\d|2[0-5])|(?<!\d)(?:0\d|1\d|2[0-5])학번|편입|소급|과거|경과|간호|사범|성인학습|재직자",q)
+    if current_scope and not exempt and re.search("부족|모자|더필요",q) and not re.search("면제|추가이수|예상|친구|비교|초과|편입",q):
+        balances=stated_balances(question)
+        if len(balances)==2:return credit_shortfalls(question,track,balances)
     if current_scope and exempt and credited and not re.search(r"\d+점|각각|부족분|몇점|신청방법|구비서류",q):
         clause=next((r for r in knowledge.rules if r.get("kind")=="Exemption" and r.get("credit_recognition") is False and r.get("replacement_general_credits_required")),None)
         if clause:
@@ -175,15 +206,11 @@ def policy_math(knowledge, question):
         return planned({},[track,*one],"graduation_total_credits")
     explicit_years=re.findall(r"(?<!\d)(\d{2}|(?:19|20)\d{2})(?=학번|학년도|년교육과정)",q) if english else []
     if english and all(y in ("26","2026") for y in explicit_years) and "교양" in q and re.search("부족|모자|남|더들|더필요|맞아요|계산",q) and not re.search("편입|예외|사범|간호|야간|계약학과|재직|성인학습|소급|상한|과거",q):
-        held=gen
-        if held is None:
-            match=re.search(r"교양(?:이수표|이수내역|성적표|인정내역|취득내역|총취득학점|취득학점|인정학점|이수학점)(?:에|에는|에서|상|은|이|이현재|으로)?(\d{1,3})학점",q)
-            if match:held=int(match[1])
-        if held is not None:
+        balances=stated_balances(question)
+        if balances:
             rows=[r for r in linked_rules(knowledge,"english-exemption-scales","EXEMPTION_SCORE") if r.get("replacement_general_credits_required")]
             if rows:
-                deficit=max(0,general-held)
-                return planned(dict(이미이수=held,부족학점=deficit),[track,rows[0]],"general_total_credits","credit_recognition","replacement_general_credits_required")
+                return credit_shortfalls(question,track,balances,rows[0])
     if gen is not None and re.search("일반|컴공",q) and re.search("최소|모자|부족|더필요",q) and re.search("직장|재직|성인",q):
         exceptions=matches(knowledge.rules,'RequirementException')
         return planned(dict(교양부족학점=max(0,general-gen)),[track]+exceptions,"scope","general_total_credits")

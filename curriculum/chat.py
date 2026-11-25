@@ -80,7 +80,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             context_start=perf_counter()
             context=await resolve_context(knowledge,models,question,history,audit)
             if context["action"]=="restate":context["presentation_request"]=question
-            context["subjects"]=conversation_departments(knowledge,context["lookup"])
+            context["subjects"]=context.get("course_subjects") or conversation_departments(knowledge,context["lookup"])
             trace["conversation"]=context
             timings["context_ms"]=span(context_start)
             question=context["lookup"]
@@ -110,7 +110,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             record=service_answer(question,knowledge)
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
         if university and not service and not audit and not other_record_request(question):
-            plan=university.select(question,previous_question)
+            room_scope=trace.get("conversation",{})
+            plan=university.catalog_lookup(question,room_scope["course_subjects"]) if "course_subjects" in room_scope else None
+            if not plan:plan=university.select(question,previous_question)
             if plan:
                 timings["intent_ms"]=span(t)
                 t=perf_counter()
@@ -269,6 +271,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             prompt=("Generate a read-only Neo4j Cypher query. Nodes have fields id, name, text and excerpt_page. "
                     "Use the exact case-sensitive labels and properties below. Return matching nodes as RETURN DISTINCT n.id AS id LIMIT 350. "
                     "Use Korean literal values for filters. No procedure calls, parameters, markdown, explanations or aggregate values.\n"+schema)
+            if "CourseOffering" in types:
+                categories=sorted({row["category"] for row in knowledge.courses if row.get("category")})
+                prompt+="\nCourseOffering.category uses these exact stored values: "+json.dumps(categories,ensure_ascii=False)
             topics=knowledge.matching_topics(question)
             if topics:
                 prompt+="\nAvailable query terms are auxiliary source lookups. Follow (v:CurriculumQueryTerm {project:'cwnu-cse-ontology-v3',id:'<topic>'})-[:<relationship>]->(n:CurriculumLiteral). Return source n.id. "+json.dumps({k:list(t['links']) for k,t in topics.items()},ensure_ascii=False)

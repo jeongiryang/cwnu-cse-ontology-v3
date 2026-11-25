@@ -7,6 +7,7 @@ import httpx
 
 from .chat_rooms import model_history
 from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL
+from .degree_courses import checklist_question
 from .university_graph import DEPARTMENTS, norm
 
 DEPENDENT=re.compile(r"방금|아까|앞서|앞에서|이전|처음말|그(?:럼|중|건|거|것|쪽|때|학과|전공|과목|수업|항목|숫자|부분|조건|예외|수치|둘)|거기|같은(?:항목|과목|기준)|두번째|첫번째|둘째|전자|후자|정정|잘못말|말고|다시|이어서|왜그|표로|한문장|한줄|요약|더자세|쉽게설명|근거.{0,4}(면|쪽)|(?:은|는|도)요[?.!？]?$")
@@ -68,7 +69,9 @@ def missing_scope(knowledge,question,audit):
     uni=getattr(knowledge,"university",None)
     if not uni or audit:return "",[]
     field=credit_field(question,knowledge)
-    if not field:return "",[]
+    if not field:
+        if checklist_question(question) and not departments(knowledge,question):return "학과·전공",[]
+        return "",[]
     scope=departments(knowledge,question)
     q=norm(question)
     if field=="balanced" and not scope:return "",[]
@@ -187,6 +190,18 @@ async def resolve(knowledge,models,question,prior,audit=None):
         detail=" ".join(dict.fromkeys([question,*named]))
         resumed={"action":"lookup","lookup":last["resolved"]+" / "+detail,"turns":[last["n"]]}
         return check_scope(knowledge,resumed,audit)
+    # A named course supplies its own referent. Keep the prior department as a
+    # search preference, without restricting common courses to department-owned rows.
+    catalog_lookup=getattr(knowledge.university,"catalog_lookup",None)
+    if catalog_lookup and not pending and not audit and not re.search("아까|방금|앞서|그(?:과목|수업|중|둘)|같이|함께|말고|이전에|앞에서|다시",q):
+        previous_scope=next((t for t in reversed(prior) if t.get("subjects")),None)
+        subjects=named or (previous_scope["subjects"] if previous_scope else [])
+        catalog=catalog_lookup(question,subjects)
+        if catalog:
+            used=[previous_scope["n"]] if previous_scope and not named else []
+            return {**fresh,"action":"lookup","course_subjects":subjects,"turns":used}
+        if not named and len(subjects)==1 and checklist_question(question):
+            return check_scope(knowledge,{"action":"lookup","lookup":subjects[0]+" "+question,"turns":[previous_scope["n"]]},audit)
     elliptical=(len(q)<55 and not named and not identifiers(question)
                 and re.search("영문명|학수번호|편성학기|몇학점|학점만|합계도|같이|근거|성적표없이|요건만|왜|예외|예시|어떻게|도알려|수치는|그게|만약",q))
     requires=bool(DEPENDENT.search(q) or pending and short or elliptical or re.fullmatch(r"(왜요|왜죠|예를들면|다음은|예외는|그리고|근거는)[.?!？]*",q))

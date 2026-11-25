@@ -1,0 +1,63 @@
+import asyncio
+import os
+import unittest
+
+from curriculum.context_resolution import resolve
+from curriculum.policy_calculations import policy_math, stated_balances
+from curriculum.retrieval import Knowledge
+from curriculum.store import connection
+from curriculum.university_query import UniversityKnowledge
+
+
+class StatedCredits(unittest.TestCase):
+    def test_label_order_fraction_and_waived_course_value(self):
+        self.assertEqual(stated_balances("총 이수학점은 129.5. 교양이 35학점이고 영어 2학점을 면제받았어요."),
+                         {"graduation_total_credits":129.5,"general_total_credits":35})
+        self.assertEqual(stated_balances("교양 총취득학점 31. 총학점은 몇 점 더 필요해요?"),
+                         {"general_total_credits":31})
+
+
+@unittest.skipUnless(os.getenv("V3_NEO4J_CONFIG") and os.getenv("V3_UNIVERSITY_GRAPH")=="1",
+                     "Requires the installed private handbook graph")
+class DegreeCourseLookup(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        driver,database=connection()
+        cls.addClassCleanup(driver.close)
+        cls.knowledge=Knowledge(driver,database)
+        cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
+
+    def test_degree_course_names_and_choice_requirements_read_from_original_rows(self):
+        plan=self.uni.select("컴공 졸업하려면 필수로 들어야 하는 과목 이름을 전부 알려줘")
+        packet,rows=self.uni.retrieve(plan)
+        required=packet["과목별 전공필수 전체"]
+        self.assertEqual((len(required),sum(r["학점"] for r in required)),(9,21))
+        self.assertEqual({r["이름"] for r in required if not r["학점"]},{"졸업논문","심층상담"})
+        self.assertEqual(packet["학점 요건에 맞춰 고르는 전공선택 편성 과목 수"],34)
+        areas=packet["교양 영역별 지정 과목과 선택 방식"]
+        self.assertIn("대학생활의설계",areas["기초교양 · 미래설계"])
+        self.assertTrue(any("택1" in v for v in areas["기초교양 · AI융합기초"]))
+        self.assertTrue(any("각 1과목" in v for v in areas["균형교양 · 사회와문화"]))
+        self.assertEqual({33,261,262,263},{r["page"] for r in rows})
+
+    def test_new_named_course_is_resolved_in_a_fresh_and_an_existing_room(self):
+        question="대학생활의설계 몇 학점이야?"
+        history=[{"n":1,"q":"컴공 졸업 과목","a":"이전 답","resolved":"컴퓨터공학과 졸업 과목",
+                  "subjects":["컴퓨터공학과"],"evidence":["irrelevant"],"pages":[261]}]
+        context=asyncio.run(resolve(self.knowledge,None,question,history))
+        for plan in (self.uni.select(question),self.uni.catalog_lookup(question,context["course_subjects"])):
+            _,rows=self.uni.retrieve(plan)
+            self.assertEqual([(r["code"],r["credits"],r["page"]) for r in rows],[("GEA8001",1,34)])
+        self.assertEqual(context["action"],"lookup")
+
+    def test_waiver_leaves_each_threshold_intact(self):
+        for general,total,expected in [(32,128,(2,2)),(35,129,(0,1)),(33,132,(1,0))]:
+            q=f"26학번 컴공 단일전공이고 대학영어 면제인데 교양 {general}, 총학점 {total}. 각각 몇 점 부족해요?"
+            answer=policy_math(self.knowledge,q)
+            values=answer.facts["항목별 이수·부족 학점"]
+            self.assertEqual((values["교양"]["부족학점"],values["졸업 총학점"]["부족학점"]),expected)
+            self.assertIn("graduation_total_credits",answer.fields)
+
+
+if __name__=="__main__":
+    unittest.main()
