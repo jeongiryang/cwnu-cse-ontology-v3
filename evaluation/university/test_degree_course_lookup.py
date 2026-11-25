@@ -7,7 +7,8 @@ from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
 from curriculum.catalogue_writer import (competency_fields, course_identity_fields, course_threshold_fields, generated_section,
-                                        offering_scope_fields, ordered_fields, recommendation_row_fields, stream_source_fields)
+                                        identity_numbers_match, offering_scope_fields, ordered_fields, recommendation_area_fields,
+                                        recommendation_row_fields, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
@@ -19,6 +20,23 @@ from curriculum.writer_evidence import verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
+    def test_recommendation_keeps_individual_terms_and_validates_named_course(self):
+        facts = {"원문행":[{"과목명":"물리학","영역":"4영역"},{"과목명":"공업수학","영역":"4영역"}],
+                 "계산·조회결과":{"서로다른영역수":1,"권장이수시기":{
+                     "물리학":{"학년":1,"학기":1},"공업수학":{"학년":2,"학기":1}}}}
+        sections = recommendation_area_fields("이수 시기는 다른데 영역도 달라요?",facts)
+        self.assertEqual(sections[1][1]["과목별 권장 시기"],{"물리학":"1학년 1학기","공업수학":"2학년 1학기"})
+        source = {"교과목명":"물리학1","조회한 원표의 학수번호":"GXA1234"}
+        self.assertTrue(identity_numbers_match(source,"물리학1은 2학점입니다."))
+        self.assertFalse(identity_numbers_match(source,"물리학11은 2학점입니다."))
+        self.assertFalse(identity_numbers_match(source,"물리학1(GXA1235)은 2학점입니다."))
+        class Writer:
+            async def stream(self,*args,**kwargs):
+                for piece in ("물리학", "1", "은 ", "2학점", "입니다."):yield piece
+        async def collect():
+            return [p async for p in stream_source_fields(Writer(),"이름과 학점을 쓴다.",source,["물리학1","2학점"],{})]
+        self.assertEqual(asyncio.run(collect()),["물리학1","은 2학점","입니다."])
+
     def test_graph_verified_leading_code_streams_before_a_checked_course_name(self):
         class Model:
             def __init__(self,parts):self.parts=parts

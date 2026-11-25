@@ -6,9 +6,9 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections,
+from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields,
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
-                               recommendation_row_fields, recommendation_sections, stream_source_fields)
+                               recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 from .offering_scope import labelled_value, scoped_writer_values, student_scope_values
@@ -572,6 +572,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
+              or recommendation_area_fields(question,evidence)
+              or exam_grade_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))
               or ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
               or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question)

@@ -3,6 +3,7 @@ import json
 import unittest
 
 from curriculum.department_rules import BUNDLE, DepartmentRules, READ_RULES, packet
+from curriculum.catalogue_writer import exam_grade_fields
 
 
 class Result(list):
@@ -59,3 +60,12 @@ class DepartmentRuleLookup(unittest.TestCase):
         self.assertEqual(rows[0]["학과(전공) 지정 자격증"], "해당사항 없음")
         self.assertEqual(rows[0]["단과대학"], "인문대학")
         self.assertIsNone(self.rules.plan("불문과 졸업논문 대체요건", [], page=570))
+
+    def test_compare_official_exam_names_and_qualifications(self):
+        question = "국문과 논문 대체 한자능력시험과 한국어능력시험(Tokl)의 등급이 같나요?"
+        rows, _ = self.lookup(question)
+        section, = exam_grade_fields(question, rows)
+        self.assertEqual(section[1]["질문한 시험"], [
+            {"원표 시험명":"한자능력시험","원표 약칭":None,"인정 조건":"국가공인","최소 등급":"3급"},
+            {"원표 시험명":"국어능력인증시험","원표 약칭":"Tokl","인정 조건":"","최소 등급":"3급"}])
+        self.assertFalse(exam_grade_fields("국문과 졸업 논문 대체 가능한 것 전부", rows))

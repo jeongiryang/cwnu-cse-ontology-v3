@@ -19,9 +19,52 @@ CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z
 
 
 def identity_numbers_match(data,text):
+    if isinstance(data,dict) and (recommended := data.get("조회한 원표의 학수번호")):
+        codes = set(CATALOGUE_NUMBER.findall(text))
+        named = re.search(re.escape(data["교과목명"])+r"(?=[^\w]|(?:은|는|이|가|을|를|의|와|과|에서|에)(?=\W))", text)
+        return bool(named) and codes <= {recommended}
     if not isinstance(data,dict) or "그 과목의 편람 학수번호" not in data:return True
     expected={data["그 과목의 편람 학수번호"],data["학생이 입력한 번호"]}
     return expected==set(CATALOGUE_NUMBER.findall(text))
+
+
+def exam_grade_fields(question, rules):
+    if len(rules) != 1 or not re.search(r"등급|몇\s*급|최소\s*급수", question):
+        return []
+    row = rules[0]
+    rule = row.get("졸업 논문 대체 요건", "")
+    # A source cell can list several different tests with similar names.
+    # Read a complete numbered criterion, including its printed qualification.
+    pattern = (r"(?P<title>.+?(?:시험|검정|평가))\s*(?:\((?P<alias>[A-Za-z][A-Za-z0-9.-]*)\))?\s*"
+               r"(?P<condition>[가-힣 ]*?)\s*(?P<level>\d+\+?)\s*급\s*이상")
+    exams = []
+    for clause in re.split(r"[①-⑳]", rule):
+        match = re.fullmatch(pattern, " ".join(clause.split()))
+        if match:
+            exams.append(match.groupdict())
+    q = normalized(question)
+    aliases = {normalized(e["alias"]) for e in exams if e["alias"] and normalized(e["alias"]) in q}
+    selected = []
+    for exam in exams:
+        title = normalized(exam["title"])
+        alias = normalized(exam["alias"]) if exam["alias"] else ""
+        # When an explicit abbreviation immediately follows the student's wording,
+        # the graph's own abbreviation determines which printed test they meant.
+        qualified_elsewhere = any(title + other in q for other in aliases if other != alias)
+        if alias in aliases or (title in q and not qualified_elsewhere):
+            selected.append(exam)
+    if len(selected) < 2:
+        return []
+    fields = []
+    anchors = []
+    for exam in selected:
+        grade = exam["level"] + "급"
+        fields.append({"원표 시험명": exam["title"], "원표 약칭": exam["alias"],
+                       "인정 조건": exam["condition"].strip(), "최소 등급": grade})
+        anchors.extend((exam["title"], exam["alias"], exam["condition"].strip(), grade))
+    return [("원표 시험명과 약칭으로 각 시험의 인정 조건과 최소 등급을 비교해 짧게 답한다. "
+             "학생의 표현과 다른 정식 명칭은 원표를 따른다.",
+             {"학과": row["적용학과"], "질문한 시험": fields}, anchors)]
 
 
 def recommendation_row_fields(question, table):
@@ -55,9 +98,31 @@ def recommendation_row_fields(question, table):
         anchors.append(term)
     if len(anchors) == 1:
         return []
-    instruction = ("권장 교과목 표에서 찾은 과목의 이름과 요청된 각 열의 값을 함께 안내한다. "
+    instruction = ("조회된 교과목명으로 문장을 시작하고 요청된 각 열의 값을 함께 안내한다. "
                    "숫자가 같아도 학점과 시수의 단위를 각각 적는다.")
     return [(instruction, data, anchors)]
+
+
+def recommendation_area_fields(question, evidence):
+    result = evidence.get("계산·조회결과", {})
+    total = result.get("서로다른영역수")
+    terms = result.get("권장이수시기", {})
+    if not total or len(terms) < 2 or not re.search("시기|학기", question):
+        return []
+    areas = {r["과목명"]: r["영역"] for r in evidence.get("원문행", [])
+             if r.get("과목명") in terms and r.get("영역")}
+    if set(areas) != set(terms) or len(set(areas.values())) != total:
+        return []
+    timing = {}
+    for name, term in terms.items():
+        if not isinstance(term, dict) or not term.get("학년") or not term.get("학기"):
+            return []
+        timing[name] = f'{term["학년"]}학년 {term["학기"]}학기'
+    count_anchor = ("같은", "동일", "한 영역", "한 개", "하나", "1개") if total == 1 else (f"{total}개", f"{total}곳")
+    return [("학생이 들을 과목들의 교양 영역과 서로 다른 영역 수를 한 문장으로 설명한다.",
+             {"과목별 영역": areas, "서로 다른 영역 수": total}, [*dict.fromkeys(areas.values()), count_anchor]),
+            ("각 교과목에 대응하는 권장 이수 시기를 간결하게 비교한다.",
+             {"과목별 권장 시기": timing}, [*timing, *timing.values()])]
 
 
 def course_threshold_fields(facts):
@@ -252,9 +317,12 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     pending=""
     visible=False
     code=data.get("그 과목의 편람 학수번호") if isinstance(data,dict) else None
-    # A confirmed catalogue number is itself an answer. Only the model's exact
-    # leading number is exposed early. An incomplete or longer code stays buffered.
+    # Only expose the exact source identifier or course name at the beginning of
+    # the model's own sentence. Longer identifiers and titles stay buffered.
     lead=re.compile(r"^\s*"+re.escape(code)+r"(?=[^A-Za-z0-9])") if code else None
+    name = data.get("교과목명") if isinstance(data,dict) and "조회한 원표의 학수번호" in data else None
+    if name and not lead:
+        lead = re.compile(r"^\s*"+re.escape(name)+r"(?=[\s(,.:]|(?:은|는|이|가|의|을|를)(?=\s))")
     released=0
     async with aclosing(models.stream(messages,budget=190)) as stream:
         async for part in stream:
@@ -264,7 +332,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
                 pending+=part
                 if lead and not released and (prefix:=lead.match(pending)):
                     released=prefix.end()
-                    info["verified_first_code"]=code
+                    if code:info["verified_first_code"]=code
+                    else:info["verified_first_course"]=name
                     yield pending[:released]
                 text=normalized(pending)
                 if all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
