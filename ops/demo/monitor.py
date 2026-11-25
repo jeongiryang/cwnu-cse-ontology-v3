@@ -10,7 +10,9 @@ base = Path.home() / "projects/cwnu-cse-ontology-v3/demo"
 state_file = base / "private/health-state.json"
 state = json.loads(state_file.read_text()) if state_file.exists() else {}
 config = dict(line.split("=", 1) for line in (base / "private/ingress.env").read_text().splitlines() if "=" in line)
-site = config.get("DEMO_SITE_URL", "https://cwnu-cse-demo.vercel.app")
+site = config.get("DEMO_SITE_URL", config["DEMO_PUBLIC_URL"]).rstrip("/")
+origin_url = config["DEMO_PUBLIC_URL"].rstrip("/")
+static_site = base / "private/university-2026/public-rollout/student-site/enabled"
 expected = (base / "current").resolve().name
 def get_json(url):
     request=urllib.request.Request(url,headers={"ngrok-skip-browser-warning":"health"})
@@ -52,9 +54,18 @@ def graph_available():
     except (OSError,ValueError,KeyError,DriverError,Neo4jError):
         return False
 
+def page_available():
+    from student_site import StudentPage
+    try:
+        request = urllib.request.Request(site + "/", headers={"User-Agent": "CWNU-public-page-monitor"})
+        with urllib.request.urlopen(request,timeout=8) as response:
+            return StudentPage(response.read(150000).decode()).matches(expected, origin_url)
+    except (OSError, ValueError):
+        return False
+
 local = reachable("http://127.0.0.1:19929")
-public = reachable(site) if local else None
-origin = (True if public else reachable(config["DEMO_PUBLIC_URL"])) if local else None
+origin = reachable(origin_url) if local else None
+public = (page_available() if static_site.is_file() else (origin if site == origin_url else reachable(site))) if local else None
 checks=[("web",local),("ingress",origin),("gateway",public if origin else None)]
 if "--dependencies" in sys.argv:
     checks.extend([("handbook-graph",graph_available()),("live-writer",model_available("writer")),

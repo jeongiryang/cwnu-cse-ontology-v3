@@ -5,12 +5,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 import httpx
 from evaluation.history_replay.replay import append, ask
 
 
-def verify(url, expected_build, exam, output, browser=False, archive=None):
+def verify(url, expected_build, exam, output, browser=False, archive=None, api_origin=None):
     cases=json.loads((exam/"cases.json").read_bytes())
     files=json.loads((exam/"sheets.json").read_bytes())
     selected=[next(c for c in cases if c["fixture"]==fx) for fx in ("CSE-J001","CSE-J002")]
@@ -19,9 +20,23 @@ def verify(url, expected_build, exam, output, browser=False, archive=None):
         archive.mkdir(parents=True,exist_ok=True)
         (archive/"cases.json").write_text(json.dumps(selected,ensure_ascii=False),encoding="utf8")
     headers={"User-Agent":"Mozilla/5.0 (compatible; CWNU public demo check)"} if browser else {"ngrok-skip-browser-warning":"demo-check"}
-    with httpx.Client(base_url=url,timeout=55,follow_redirects=True,trust_env=False,
+    if api_origin:
+        from ops.demo.student_site import StudentPage, https_url
+        api_origin=https_url(api_origin,origin_only=True)
+        address=urlsplit(https_url(url))
+        home=httpx.get(url.rstrip("/")+"/",headers=headers,timeout=15,trust_env=False,follow_redirects=True).raise_for_status()
+        if not StudentPage(home.text).matches(expected_build,api_origin):
+            raise ValueError("The public student screen points to a different API or product")
+        headers={**headers,"ngrok-skip-browser-warning":"student-client","Origin":f"{address.scheme}://{address.netloc}"}
+    with httpx.Client(base_url=api_origin or url,timeout=55,follow_redirects=True,trust_env=False,
                       headers=headers) as client:
-        if browser:
+        if api_origin:
+            for path in ("/api/chat","/api/audit"):
+                preflight=client.options(path,headers={"Access-Control-Request-Method":"POST",
+                    "Access-Control-Request-Headers":"content-type,ngrok-skip-browser-warning"}).raise_for_status()
+                if preflight.headers.get("access-control-allow-origin")!=headers["Origin"]:
+                    raise ValueError("The student origin cannot call "+path)
+        elif browser:
             home=client.get("/").raise_for_status()
             if "text/html" not in home.headers.get("content-type","") or not re.search(r'''id=["']q["']''',home.text):
                 raise ValueError("Public URL did not return the student chat page")
@@ -67,7 +82,9 @@ def verify(url, expected_build, exam, output, browser=False, archive=None):
                             "first_s":response["first_s"],"done_s":response["done_s"],"writer":writer})
         end=client.get("/api/health").raise_for_status().json()
         if end.get("build")!=expected_build:raise ValueError("Release changed during public smoke")
-    output.write_text(json.dumps({"url":url,"build":expected_build,"checks":records},ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    result={"url":url,"build":expected_build,"checks":records}
+    if api_origin:result["api_origin"]=api_origin
+    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 
 if __name__=="__main__":
@@ -76,4 +93,5 @@ if __name__=="__main__":
     parser.add_argument("exam",type=Path);parser.add_argument("output",type=Path)
     parser.add_argument("--browser",action="store_true")
     parser.add_argument("--archive",type=Path)
+    parser.add_argument("--api-origin")
     verify(**vars(parser.parse_args()))

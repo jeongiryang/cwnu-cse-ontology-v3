@@ -52,9 +52,15 @@ elif [[ "$active" == "$XDG_RUNTIME_DIR/cwnu-$role-green.sock" ]]; then old=$role
 elif [[ -z "$active" ]]; then slot=$role-blue
 else echo 'Unexpected gateway target' >&2; exit 1; fi
 if [[ "$role" == public ]]; then gateway=cwnu-demo-web; port=19929; else gateway=cwnu-demo-development; port=19939; fi
+publish_student_site() {
+    if [[ "$role" == public && -f "$state/student-site/enabled" ]]; then
+        bash "$state/tools/ops/demo/publish-student-site.sh" "$sha"
+    fi
+}
 if [[ -n "$old" && "$(readlink -f "$state/slots/$old.release")" == "$stage" && "$action" == activate ]]; then
     systemctl --user enable --now "cwnu-demo-slot@$old.service" "$gateway.socket" "$gateway.service"
     "$python" -c 'import httpx,sys; assert httpx.get(sys.argv[1],timeout=10,trust_env=False).raise_for_status().json()["build"]==sys.argv[2]' "http://127.0.0.1:$port/api/health" "$sha"
+    publish_student_site
     exit 0
 fi
 control=$(readlink -f "$state/tools")
@@ -71,6 +77,7 @@ socket="$XDG_RUNTIME_DIR/cwnu-$slot.sock"
 "$python" "$control/ops/demo/slot_health.py" "$slot"
 printf '%s %s\n' "$sha" "$control" > "$record"
 if [[ "$action" == --stage-only ]]; then echo "Staged $role $slot $sha"; exit 0; fi
+publish_student_site
 systemctl --user enable "cwnu-demo-slot@$slot.service"
 switch_to() { ln -sfn "$1" "$routes/$role.next"; mv -Tf "$routes/$role.next" "$routes/$role.sock"; }
 switch_to "$socket"

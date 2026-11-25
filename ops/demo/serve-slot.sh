@@ -18,6 +18,10 @@ export PYTHONPATH="$release"
 unset V3_LOOKUP_WRITER_URL V3_RC12_4B_WRITER_URL
 install -d -m 700 "$V3_AUDIT_RUNTIME_DIR" "$CWNU_TRAFFIC_DIR"
 if [[ "$role" == public ]]; then
+    if [[ -s "$state/student-site/origin" ]]; then
+        export CWNU_STUDENT_ORIGIN
+        read -r CWNU_STUDENT_ORIGIN < "$state/student-site/origin"
+    fi
     export V3_OLLAMA=http://127.0.0.1:19986 V3_DISTILLED_PLANNER=http://127.0.0.1:19984
     export V3_NEO4J_CONFIG="$base/private/handbook-neo4j.json"
     cores=0-7,32-39

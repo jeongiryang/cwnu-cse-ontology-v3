@@ -1,6 +1,10 @@
 # 공개 시연 운영
 
-[공개 챗봇](https://cwnu-cse-demo.vercel.app/)은 연구실 DSW에서 실행된다. 고정 Vercel 주소가 ngrok 원본으로 요청과 스트리밍 응답을 전달한다. Vercel에는 게이트웨이 경로 설정만 배포한다. [Vercel 외부 원본 라우팅](https://vercel.com/docs/routing/rewrites) 웹·Neo4j·모델은 루프백에 바인딩한다. ngrok은 웹 포트만 공개하고 요청 본문 캡처를 끈다. 업로드한 엑셀 파일은 저장하지 않는다. 판정 결과는 서버 계정의 tmpfs에서 최대 128건을 보관하며 30분 동안 유효하다. 웹 배포·재시작을 지나서도 같은 탭에서 이어 물을 수 있고, 서버 재부팅 시 메모리 저장소가 초기화된다.
+학생 화면은 GitHub Pages가 제공한다. 브라우저가 연구실 DSW의 ngrok HTTPS 주소에 직접 질문과 성적표를 보내고 한국어 답변을 스트리밍으로 받는다. 모델·그래프·판정 코드와 실제 사용 기록은 연구실에 보관한다. 웹·Neo4j·모델은 루프백에 바인딩하고 ngrok은 운영 웹 포트만 전달한다. 업로드한 엑셀 파일은 보관하지 않는다. 판정 세션은 서버 계정의 tmpfs에 최대 128건을 보관하며 30분간 유효하다. [공개 챗봇](https://jeongiryang.github.io/cwnu-handbook-demo/) · [학생용 화면 저장소](https://github.com/jeongiryang/cwnu-handbook-demo)
+
+학교가 공개한 615쪽 PDF와 그래프 원본의 SHA-256이 일치한다. 학생용 화면은 학내 원문으로 바로 연결하고, 19쪽 발췌본은 대응하는 원본 쪽으로 연결한다. 대응을 확인하지 못한 페이지는 연구실 보관본을 연다. ngrok 무료 한도는 월 HTTP 요청 20,000건과 외부 전송 1GB다. 6,207건 전수검사는 연구실 내부 주소로 실행한다. [학교 공식 PDF](https://www.changwon.ac.kr/common/nttPdfView.do?fileKey=fd6e24ce242bc279a9e26b4daa77a1fc&rs=) · [ngrok 무료 한도](https://ngrok.com/docs/pricing-limits/free-plan-limits) · [GitHub Pages 한도](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+
+공개 배포 시 `publish-student-site.sh`가 측정한 제품 커밋에서 HTML과 JavaScript를 만들고 화면 전용 저장소에 반영한다. 전용 배포 키와 공개 주소 설정은 서버의 `private/university-2026/public-rollout/student-site/`에 둔다. 새 화면이 같은 제품 커밋과 운영 API를 가리키는지 확인한 뒤 운영 연결을 전환한다.
 
 사용자가 중지를 요청할 때까지 공개 주소를 운영한다. 연구실 내부의 개발 주소는 `http://127.0.0.1:19939`이다. 운영 답변·질의 모델은 GPU 0, 개발 답변·질의 모델은 GPU 1~3을 사용한다. 운영 웹은 19929, 답변 모델은 19986, 질의 모델은 19984, 그래프는 19790 포트에 연결한다. 개발 웹은 각각 19939, 18986, 19804, 19791 포트를 사용한다. 환경마다 모델 대기열과 대화·성적표 저장소가 독립적이다.
 

@@ -38,6 +38,7 @@ def store(state, run):
         raise ValueError("Public verification does not match the measured build")
     report.update(url=smoke["url"], verified_utc=datetime.now(timezone.utc).isoformat(),
                   checks=smoke["checks"], attempt=run.name)
+    if smoke.get("api_origin"):report["api_origin"]=smoke["api_origin"]
     folder = state / "published" / build
     folder.mkdir(parents=True, exist_ok=True)
     write(folder / "report.json", report)
@@ -95,7 +96,7 @@ def receive_public(destination, ledger):
         attempt = Path(mkdtemp(prefix="external-", dir=folder))
         try:
             exam = Path(__file__).resolve().parents[1] / "additional_holdout"
-            verify(report["url"], build, exam, attempt / "result.json", browser=True, archive=attempt)
+            verify(report["url"], build, exam, attempt / "result.json", browser=True, archive=attempt,api_origin=report.get("api_origin"))
         finally:
             if (attempt / "responses.jsonl").exists() or (attempt / "workbooks.jsonl").exists():
                 with closing(sqlite3.connect(ledger, timeout=90)) as db, db:

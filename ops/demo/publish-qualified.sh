@@ -19,9 +19,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import sys
 cfg=dict(s.split("=",1) for s in Path(sys.argv[1]).read_text().splitlines() if "=" in s)
-site=cfg.get("DEMO_SITE_URL","https://cwnu-cse-demo.vercel.app").strip().strip("'\x22").rstrip("/")
+site=cfg.get("DEMO_SITE_URL",cfg["DEMO_PUBLIC_URL"]).strip().strip("'\x22").rstrip("/")
 parts=urlsplit(site)
-if parts.scheme!="https" or not parts.hostname or parts.username or parts.password or parts.path or parts.query or parts.fragment:
+if parts.scheme!="https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
     raise ValueError("Unexpected configured public demo URL")
 print(site)
 PY
@@ -64,8 +64,10 @@ if [[ $recorded == 1 ]]; then
     systemctl --user start cwnu-demo-health.service
     exit 0
 fi
+declare -a public_api=()
+if [[ -f "$state/student-site/enabled" ]]; then public_api+=(--api-origin "$(cat "$state/student-site/api")"); fi
 "$python" -m evaluation.additional_holdout.verify_promotion "$site" "$sha" \
-    "$root/audit-split-paired/additional-1000" "$run/public-check.json" --browser --archive "$run/public"
+    "$root/audit-split-paired/additional-1000" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
 systemctl --user start cwnu-demo-health.service
 save_measurements
 trap - EXIT

@@ -196,4 +196,12 @@ class Journal:
 
 def create():
     from evaluation.rc12_app import app
-    return Journal(app, Ledger(os.environ["CWNU_TRAFFIC_DIR"], os.environ["CWNU_ENVIRONMENT"], os.environ["V3_BUILD_ID"]))
+    environment = os.environ["CWNU_ENVIRONMENT"]
+    served = Journal(app, Ledger(os.environ["CWNU_TRAFFIC_DIR"], environment, os.environ["V3_BUILD_ID"]))
+    origin = os.environ.get("CWNU_STUDENT_ORIGIN")
+    if environment == "public" and origin:
+        from starlette.middleware.cors import CORSMiddleware
+        return CORSMiddleware(served, allow_origins=[origin], allow_methods=["GET", "POST"],
+                              allow_headers=["Content-Type", "ngrok-skip-browser-warning"], max_age=86400,
+                              expose_headers=["x-cwnu-request-id", "x-cwnu-environment", "x-cwnu-build", "x-cwnu-slot"])
+    return served

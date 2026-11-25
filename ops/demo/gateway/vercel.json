@@ -3,20 +3,11 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
-  "routes": [
+  "redirects": [
     {
-      "src": "/(.*)",
-      "dest": "https://olive-finalize-bartender.ngrok-free.dev/$1",
-      "transforms": [
-        {
-          "type": "request.headers",
-          "op": "set",
-          "target": {
-            "key": "ngrok-skip-browser-warning"
-          },
-          "args": "cwnu-cse-demo"
-        }
-      ]
+      "source": "/",
+      "destination": "https://jeongiryang.github.io/cwnu-handbook-demo/",
+      "permanent": false
     }
   ]
 }
