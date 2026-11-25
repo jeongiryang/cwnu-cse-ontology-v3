@@ -226,6 +226,13 @@ def writer_input(question, payload, pages, interview=False):
         system=("대학 교육과정 조교다. 두 과목의 이론·실기시수와 학점을 구별해 질문한 값과 단위만 한두 문장으로 답한다. "
                 "0시수도 확정값이다. 합이나 제외 후의 값은 제공된 계산을 사용한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(needed,ensure_ascii=False)}]
+    if rules := evidence.get("원본 표에서 학과별로 조회한 규정"):
+        system = ("학생이 물은 학과와 항목마다 해당 행의 값으로 한국어 답변을 작성한다. "
+                  "학과별 졸업논문 대체와 외국어 졸업인증은 각각 다른 규정이다. "
+                  "빈 칸과 '해당사항 없음'은 원표 표기를 구분해서 설명한다. "
+                  "점수를 제시했다면 계산된 부족 점수를 사용한다.")
+        return [{"role": "system", "content": system},
+                {"role": "user", "content": question + "\n" + json.dumps(rules, ensure_ascii=False)}]
     if any(key in evidence for key in ("조회한 장","과정 개설 원표","과정 교육과정표의 과목별 행","교과목 개요","학과별 졸업논문 대체 요건","대화에서 학생이 지정한 순서의 과목")):
         system=("국립창원대 교육과정 조교다. 학생이 물은 각 항목의 결과와 필요한 조건만 자연스러운 한국어 한두 문장으로 답한다. "
                 "두 대상을 비교할 때도 수치와 결과부터 쓴다. 계산값이 있으면 그대로 사용한다. "

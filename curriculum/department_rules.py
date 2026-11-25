@@ -147,7 +147,15 @@ def packet(session, plan, revision):
                     "제시 점수": int(score), "최소 점수": int(cutoff[1]),
                     "부족 점수": max(0, int(cutoff[1]) - int(score))}
     evidence = [{"id": i, "page": records[i]["page"]} for i in plan["ids"]]
-    return {"원본 표에서 학과별로 조회한 규정": rows}, evidence
+    facts = {"원본 표에서 학과별로 조회한 규정": rows}
+    if all(records[i]["kind"] == "thesis" for i in plan["ids"]):
+        by_department = defaultdict(set)
+        for key, subjects in plan["rule_subjects"].items():
+            for name in subjects:
+                by_department[name].add(records[key]["value"])
+        if all(len(values) == 1 and "" not in values for values in by_department.values()):
+            facts["학과별 졸업논문 대체 요건"] = {name: next(iter(values)) for name, values in by_department.items()}
+    return facts, evidence
 
 
 if __name__ == "__main__":
