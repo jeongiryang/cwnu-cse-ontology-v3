@@ -42,19 +42,23 @@ def checklist_sources(university,question,department):
     breakdown=[r["id"] for r in local if r["kind"]=="표행" and r["page"]==track["page"]
                and "학점배분" in norm(r["caption"]) and "전공선택" in norm(r["text"])]
     recommendation=recommended_rows(university,department) if re.search("권장|추천",q) else []
-    ids=[track["id"],*(r["id"] for r in offerings),*breakdown,*recommendation,*university.general_rules]
+    ids=[track["id"],*(r["id"] for r in offerings),*breakdown,*recommendation,*university.general_rules,*university.foundation_offerings]
     return {"op":"degree_courses","subjects":[department],"track":track["track"],"assumed_track":not explicit,
             "ids":list(dict.fromkeys(ids))}
 
 
 def checklist_packet(plan,rows,track_values):
     required={};electives=set();general=defaultdict(dict);notes=[];recommended=[];breakdown={}
+    catalog=defaultdict(list)
     track=next(r for r in rows if r["kind"]=="학점구조")
     for r in rows:
         if r["kind"]=="본문":
             notes.append(r["text"])
             continue
         if r["kind"] not in ("교과목","표행"):continue
+        if r["chapter"]=="교양 교육과정" and r["kind"]=="교과목":
+            catalog[norm(r["area"])].append(r["name"])
+            continue
         if r["chapter"]=="전공 교육과정" and r["kind"]=="교과목":
             category=norm(r.get("category") or "")
             if category=="전공필수":
@@ -85,7 +89,8 @@ def checklist_packet(plan,rows,track_values):
         choose_one=any("택1" in norm(m) for m in methods)
         options=[m for m in methods if norm(m)!="택1"]
         foundation[area]={"이수학점":rule.get("학점"),
-                          "한 묶음에서 택1" if choose_one else "지정 과목":options}
+                          "한 묶음에서 택1" if choose_one else "지정 과목":options,
+                          "편성표 과목명":list(dict.fromkeys(catalog[norm(area)]))}
     balanced=general.get("균형교양",{})
     values=track_values(track)
     packet={"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정":plan["assumed_track"],

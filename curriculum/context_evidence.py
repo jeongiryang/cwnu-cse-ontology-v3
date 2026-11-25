@@ -73,8 +73,12 @@ def additional_courses(knowledge,question,history,scopes):
             RETURN DISTINCT n.id AS id,p.physical AS page""",ids=ids)]
         if {r["id"] for r in proof}!=set(ids):return None
         offers=[r["r"] for r in run(session,FETCH,ids=recommended_rows(uni,scopes[0]))]
-    choices=[{"과목":r["name"],"학점":r["credits"],"구분":r["category"]}
-             for r in offers if r.get("name") and r.get("credits") and "교양" in norm(r.get("category",""))]
+    choices=[]
+    for r in offers:
+        # On recommendation tables the printed column combines classification and area.
+        category=r.get("category") or next((v for k,v in json.loads(r["values"]) if "구분" in k),"")
+        if r.get("name") and r.get("credits") and "교양" in norm(category):
+            choices.append({"과목":r["name"],"학점":r["credits"],"구분":category})
     facts={"계산":plan.facts,"학과 권장 교양 예시":choices,"학생의 이수과목·영역 확인":False}
     sources=proof+[{"id":r["id"],"page":r["page"]} for r in offers]
     return {"현재 조회 학과":scopes,"추가 이수 선택 자료":facts},sorted({r["page"] for r in sources}),sources

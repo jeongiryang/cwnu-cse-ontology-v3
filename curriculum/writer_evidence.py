@@ -158,10 +158,23 @@ def writer_input(question, payload, pages, interview=False):
         system=("항목별 기준, 인정학점, 부족학점을 계산 결과 그대로 간단히 답한다. 학생에게 2~3문장으로 설명한다. "
                 "면제 자체와 다른 교양 과목을 실제로 취득해 인정받는 상황을 구분한다. 겹치는 부족학점을 더하지 않는다.")
     if "과목별 전공필수 전체" in evidence:
+        # A student asking for names needs the total elective obligation once.
+        # The component thresholds stay available for an explicit breakdown request.
+        if "학점배분표상 전공선택 합계" in evidence and not re.search("배분|최소전공|심화|구성|나눠|나누",question):
+            for key in ("전공선택 편성 과목 수","전공선택 최소학점","심화전공 학점"):
+                evidence.pop(key,None)
+        foundation={}
+        for area,rule in evidence["기초교양 영역별 이수법"].items():
+            if rule["편성표 과목명"]:
+                group="택1 과목명" if "한 묶음에서 택1" in rule else "고정 필수 과목명"
+                foundation[area]={"학점":rule["이수학점"],group:rule["편성표 과목명"]}
+            else:foundation[area]=rule
+        evidence["기초교양 영역별 이수법"]=foundation
         system=("학과와 이수유형을 밝혀 교육과정표를 요약한다. 짧은 한국어 3~4문단으로 직접 답한다. "
                 "필수 과목명은 쉼표로 한 줄에 모두 쓰고 0학점 과목만 표시한다. 과목별 줄바꿈·코드·개별 학점은 생략한다. "
-                "전공선택은 학점만 알려준다. 교양은 지정 과목, 각 택1 묶음, 균형 영역별 이수와 교양잔여를 짧게 설명한다. "
-                "공통 선택지와 계열별 선택지는 같은 택1 묶음이다. 교양잔여 선택학점을 확대교양 의무학점으로 옮기지 않는다. "
+                "전공선택은 합계 학점을 알려준다. 교양은 영역명만 나열하지 말고 지정 과목과 택1 후보의 실제 이름을 열거한다. "
+                "계열용 과목·외국인용 과목은 해당 대상의 선택지다. 균형 영역별 방식과 교양잔여를 짧게 설명한다. "
+                "교양잔여 선택학점을 확대교양 의무학점으로 옮기지 않는다. "
                 "학생이 묻지 않은 예외나 권장 목록은 덧붙이지 않는다.")
     if "전공필수 과목명" in evidence:
         system=("학과 전공필수 과목명을 하나도 생략하지 말고 쉼표로 나열한다. 학점 합계와 0학점 과목을 포함해 "

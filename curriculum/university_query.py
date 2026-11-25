@@ -84,6 +84,7 @@ class UniversityKnowledge:
         self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
         self.name_start=defaultdict(list)
         self.general_rules=[]
+        self.foundation_offerings=[]
         for k,r in self.units.items():
             if r["kind"]=="교과목":
                 self.by_code[r["code"]].append(k)
@@ -93,6 +94,8 @@ class UniversityKnowledge:
                 for name in {norm(r["name"]),course_title(title),norm(bare)}-{""}:
                     self.by_name[name].append(k)
             if general_rule_source(r):self.general_rules.append(k)
+            if r["kind"]=="교과목" and r["chapter"]=="교양 교육과정" and norm(r.get("category") or "")=="기초교양":
+                self.foundation_offerings.append(k)
             if r["department"]:self.by_dept[r["department"]].append(k)
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
