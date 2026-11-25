@@ -11,6 +11,7 @@ from evaluation.additional_holdout.report import spreadsheet_value
 from evaluation.audit_split.capture import records
 from evaluation.campus_breadth.campaign import immutable, matched_prefixes
 from evaluation.campus_breadth import paired_latency
+from evaluation.campus_breadth.isolated_timing import layout
 from evaluation.campus_breadth.publication import speed_findings
 from evaluation.campus_breadth.history_status import finding
 from evaluation.history_replay.replay import read
@@ -112,7 +113,25 @@ def compare(assets,left,right,history_only=False):
     else:
         closed=[paired_latency.collect([base/b/"breadth",base/b/"replacements"],b,None) for b in names]
     info["paired_latency"]=paired_latency.compare(*closed,left,right,out/"paired-latency.jsonl.gz")
-    slower=["latency/"+v for v in speed_findings(info["paired_latency"]["arms"],left,right)]
+    timing=info["paired_latency"]
+    if history_only and (assets/"isolation-boundary.json").exists():
+        replay=assets/("isolated-timing-"+left)
+        receipt=read(replay/"receipt.json")
+        if (receipt["build"]!=left or receipt["boundary_sha256"]!=sha256((assets/"isolation-boundary.json").read_bytes()).hexdigest()
+                or sum(lane["size"] for lane in receipt["lanes"].values())!=6207):
+            raise ValueError("Wrong frozen same-hardware reference")
+        hardware=[read(folder/name) for folder in (replay,base/right/"timing-hardware") for name in ("start.json","end.json")]
+        if any(layout(item)!=layout(hardware[0]) for item in hardware[1:]):
+            raise ValueError("Different GPU placement or CPU affinity between the timed releases")
+        reference_dirs=[assets.parent.parent/(prefix+"-"+left) for prefix in matched_prefixes("retest")]
+        for folder in reference_dirs:
+            if receipt["lanes"][folder.name]["responses_sha256"]!=sha256((folder/"responses.jsonl").read_bytes()).hexdigest():
+                raise ValueError("Closed reference timings changed")
+        reference=paired_latency.collect(reference_dirs,left,None,timing_only=True)
+        timing=paired_latency.compare(reference,closed[1],left,right,out/"isolated-paired-latency.jsonl.gz")
+        info["isolated_hardware_latency"]={**timing,"reference":"ungraded frozen replay","profile":layout(hardware[0]),
+                                            "original_pre_isolation_pairs":receipt["original_pre_isolation_pairs"]}
+    slower=["latency/"+v for v in speed_findings(timing["arms"],left,right)]
     if history_only:
         pending=list(read(base/right/"historical-matched-items.json"))
         for suite in ("primers","room-limit"):

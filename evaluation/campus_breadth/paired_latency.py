@@ -14,11 +14,13 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def collect(directories, build, scope_grades):
+def collect(directories, build, scope_grades, *, timing_only=False):
+    if timing_only and scope_grades:
+        raise ValueError("Timing replays cannot inherit grades from earlier answers")
     entries = {}
     replacements = read(scope_grades) if scope_grades else {}
     for directory in directories:
-        marks = read(directory / "judgments.json")
+        marks = {} if timing_only else read(directory / "judgments.json")
         sheets = {}
         book_log = directory / "workbooks.jsonl"
         if book_log.exists():
@@ -37,9 +39,9 @@ def collect(directories, build, scope_grades):
             for line in source:
                 row = json.loads(line)
                 key = row["key"]
-                mark = replacements.get(key, marks[key])
+                mark = {} if timing_only else replacements.get(key, marks[key])
                 digest = sha256((row.get("answer") or "").encode()).hexdigest()
-                if key in entries or row["build"] != build or mark["answer_sha256"] != digest:
+                if key in entries or row["build"] != build or (not timing_only and mark["answer_sha256"] != digest):
                     raise ValueError("Repeated question, different release or stale grade")
                 when = {}
                 for field in ("first_s", "done_s"):
@@ -53,7 +55,7 @@ def collect(directories, build, scope_grades):
                 trace = row.get("trace") or {}
                 entries[key] = {"id": row["id"], "question": row["question"], "primer": row.get("primer"),
                                 "prior_keys": row.get("prior_keys", []), "fixture": fixture,
-                                "workbook": sheets.get(fixture), "grade": mark["grade"],
+                                "workbook": sheets.get(fixture), "grade": mark.get("grade"),
                                 "answer_sha256": digest, "answer": row.get("answer"), "done": row.get("done"),
                                 "timings": row.get("timings") or {}, "writer": (row.get("writer") or {}).get("model"),
                                 "routes": row.get("routes") or trace.get("routes", []),
@@ -61,7 +63,7 @@ def collect(directories, build, scope_grades):
                                 "source_pages": row.get("source_pages"), "interview_refs": row.get("interview_refs"),
                                 "executed_cypher": trace.get("executed_cypher"), **when}
                 seen.add(key)
-        if seen != set(marks):
+        if not timing_only and seen != set(marks):
             raise ValueError("Not all captured answers have grades")
     if not replacements.keys() <= entries.keys():
         raise ValueError("Unrelated scope judgments")
@@ -88,7 +90,10 @@ def stages(row, field):
 
 
 def summary(arm):
-    return {"n": len(arm), "full": sum(r["grade"] == "P" for r in arm.values()),
+    grades = [r["grade"] for r in arm.values() if r["grade"] is not None]
+    if grades and len(grades) != len(arm):
+        raise ValueError("Cannot combine graded first attempts and ungraded timing replays")
+    return {"n": len(arm), "full": grades.count("P") if grades else None,
             **{f: distribution([r[f] for r in arm.values()]) for f in ("first_s", "done_s")}}
 
 

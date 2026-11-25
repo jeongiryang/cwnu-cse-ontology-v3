@@ -27,7 +27,7 @@ def verified_metrics(folder, build, receipt):
         raw = archive.extractfile("metrics.json").read()
         if hashlib.sha256(raw).hexdigest() != index["members"]["metrics.json"]["sha256"]:
             raise ValueError("Metrics checksum differs")
-    return json.loads(raw)["paired_latency"]["arms"]
+    return json.loads(raw)
 
 
 def speed_findings(arms, before, after):
@@ -50,6 +50,7 @@ def qualified(assets):
             or (assets / "reviewed-candidate").read_text().strip() != build):
         raise ValueError("The final resolution belongs to a different release")
     groups = {}
+    timings = {}
     for name, expected, independent in (("historical", 6207, False), ("independent", 400, True)):
         pending, evidence = review(assets, build, independent)
         if pending or evidence != decision[name]:
@@ -58,19 +59,28 @@ def qualified(assets):
         proof = read(folder / "delivery.json")
         if independent and proof != receipt:
             raise ValueError("Final delivery differs from independent review")
-        arms = verified_metrics(folder, build, proof)
+        metrics = verified_metrics(folder, build, proof)
+        arms = metrics["paired_latency"]["arms"]
         if len(arms) != 2 or build not in arms:
             raise ValueError("Missing matched baseline")
         baseline = next(b for b in arms if b != build)
         if any(arm["n"] != expected for arm in arms.values()):
             raise ValueError("Incomplete " + name + " comparison")
-        if any(arms[build][field]["n"] != expected for field in ("first_s", "done_s")):
+        isolated = metrics.get("isolated_hardware_latency")
+        if not independent and (assets / "isolation-boundary.json").is_file() and isolated is None:
+            raise ValueError("Missing timing replay on the isolated development hardware")
+        timed = isolated["arms"] if isolated is not None else arms
+        if set(timed) != set(arms) or any(a["n"] != expected or a[field]["n"] != expected
+                                         for a in timed.values() for field in ("first_s", "done_s")):
             raise ValueError("Missing single-user streaming times for " + name)
-        regressions = speed_findings(arms, baseline, build)
+        regressions = speed_findings(timed, baseline, build)
         if regressions:
             raise ValueError(name + " latency needs remediation: " + ", ".join(regressions))
         groups[name] = arms
-    return {"build": build, "evidence_sha256": receipt["sha256"], "first_attempts": groups}
+        timings[name] = {"reference": "isolated frozen replay" if isolated is not None else "matched first attempts",
+                         "arms": timed}
+    return {"build": build, "evidence_sha256": receipt["sha256"], "first_attempts": groups,
+            "same_hardware_latency": timings}
 
 
 if __name__ == "__main__":

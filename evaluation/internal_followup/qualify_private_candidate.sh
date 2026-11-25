@@ -16,6 +16,14 @@ state=$root/internal-candidates/$build/qualification
 results=$study/retest-internal-report-$build
 if [[ "$mode" == history || "$mode" == breadth ]]; then state=$root/internal-candidates/$build/qualification-supplement; fi
 python=$demo/runtime/web-venv/bin/python
+assets=$study/campus-breadth
+boundary=$assets/isolation-boundary.json
+frozen=a38889cbee4aa19a17962972451c120c8fde25df
+replay=$assets/isolated-timing-$frozen
+profile_dir=$assets/runs/$build/timing-hardware
+hardware_profile() {
+    (cd "$tools_release" && PYTHONPATH="$tools_release" "$python" -m evaluation.campus_breadth.isolated_timing profile "$1" "$boundary")
+}
 mkdir -p "$state"
 exec 9>"$state/run.lock"
 flock -n 9
@@ -23,7 +31,9 @@ if [[ "$mode" == matched && -s "$results/delivery.json" && -z "$tools_release" ]
 if [[ -n "$tools_release" ]]; then
     marker=history-complete
     if [[ $mode == breadth ]]; then marker=complete; fi
-    if [[ -f "$study/campus-breadth/runs/$build/$marker" ]]; then exit 0; fi
+    if [[ -f "$assets/runs/$build/$marker" ]]; then
+        if [[ ! -f "$boundary" || "$mode" != history || "$build" != "$frozen" || -s "$replay/receipt.json" ]]; then exit 0; fi
+    fi
 fi
 phase() { echo "$1" > "$state/phase.next"; mv "$state/phase.next" "$state/phase"; }
 phase waiting-for-first-report
@@ -108,12 +118,31 @@ for attempt in range(90):
     assert health["university_offering_rows"] == json.loads(Path(graph).read_bytes())["offering_rows"]
     break
 PY
+if [[ "$mode" == history && "$build" == "$frozen" && -f "$boundary" && -n "$tools_release" && ! -s "$replay/receipt.json" ]]; then
+    phase measuring-frozen-questions-on-isolated-hardware
+    hardware_profile "$replay/start.json"
+    (
+        cd "$driver"
+        export PYTHONPATH="$driver" EVALUATION_FIXTURE_ROOT="$driver"
+        extra=$study/additional-1000
+        followup=$study/internal-200
+        previous=7a07f95aba2c9fdf89a41816cced4a3e41231825
+        "$python" "$extra/retest.py" "$root" "$extra" "$driver" "$previous" "$frozen" "$frozen" "$url"
+        "$python" "$followup/capture.py" capture "$root" "$followup" "$extra" --fixed "$frozen" --url "$url"
+        "$python" "$followup/history.py" "$root" "$followup" "$driver" --fixed "$frozen" --url "$url"
+        "$python" "$extra/verify_intervals.py" "$root" "$frozen" --require-serial
+    )
+    hardware_profile "$replay/end.json"
+    (cd "$tools_release" && PYTHONPATH="$tools_release" "$python" -m evaluation.campus_breadth.isolated_timing seal "$root" "$assets" "$frozen")
+fi
 if [[ "$mode" == matched ]]; then
     phase running-matched-retest
+    if [[ -f "$boundary" && -n "$tools_release" ]]; then hardware_profile "$profile_dir/start.json"; fi
     if [[ ! -s "$results/delivery.json" ]]; then
         bash "$study/additional-1000/retest.sh" "$demo" "$driver" "$study/additional-1000" "$build" "$url" "$V3_NEO4J_CONFIG"
     fi
     test -s "$results/delivery.json"
+    if [[ -f "$boundary" && -n "$tools_release" ]]; then hardware_profile "$profile_dir/end.json"; fi
 fi
 if [[ -n "$tools_release" ]]; then
     stage=history

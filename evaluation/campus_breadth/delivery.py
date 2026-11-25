@@ -28,6 +28,15 @@ def pack(assets,left,right,history_only=False):
     if not history_only and (review_dir/"source-review.json").exists():
         files["source-review.json"]=review_dir/"source-review.json"
     if not {"metrics.json","item-evidence.jsonl.gz","paired-latency.jsonl.gz"}<=files.keys():raise ValueError("Incomplete comparative report")
+    if history_only and (assets/"isolation-boundary.json").exists():
+        replay=assets/("isolated-timing-"+left)
+        files["isolated-paired-latency.jsonl.gz"]=out/"isolated-paired-latency.jsonl.gz"
+        for name in ("isolation-boundary.json","isolation-boundary-keys.json.gz"):
+            files[name]=assets/name
+        for name in ("start.json","end.json","receipt.json","observations.sqlite3"):
+            files["timing-replay/"+name]=replay/name
+        for name in ("start.json","end.json"):
+            files["timing-corrected/"+name]=assets/"runs"/right/"timing-hardware"/name
     for build in (left,right):
         base=assets/"runs"/build
         files[build+"/supplement.sqlite3"]=base/"supplement.sqlite3"
@@ -132,6 +141,7 @@ def unpack_receipt(destination, ledger, proof, history_only=False):
                 if m.name!="index.json" and digest(path)!=index["members"][m.name]["sha256"]:raise ValueError("Different member hash")
         for build in index["builds"]:merge(stage/build/"supplement.sqlite3",ledger)
         merge(stage/"matched-retest.sqlite3",ledger)
+        if (stage/"timing-replay/observations.sqlite3").is_file():merge(stage/"timing-replay/observations.sqlite3",ledger)
         if not history_only:merge(stage/"deferred-unseen/earlier-results.sqlite3",ledger)
         (stage/"delivery.json").write_text(json.dumps(proof),encoding="utf8")
         stage.rename(final)

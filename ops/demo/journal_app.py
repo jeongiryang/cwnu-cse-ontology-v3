@@ -22,7 +22,8 @@ def without_tokens(value):
         return [without_tokens(item) for item in value]
     if isinstance(value, dict):
         hidden = {"conversation_id", "audit_id", "lease", "token"}
-        if any(part in hidden for part in value.get("loc", []) if isinstance(part, str)):
+        location = value.get("loc")
+        if isinstance(location, (list, tuple)) and any(part in hidden for part in location if isinstance(part, str)):
             hidden.add("input")
         return {key: without_tokens(item) for key, item in value.items() if key not in hidden}
     return value
@@ -64,8 +65,11 @@ class Ledger:
         except sqlite3.Error:
             logging.exception("Could not append to the traffic database")
             # Preserve the observation and keep the stream usable if SQLite is temporarily busy.
-            with (self.directory / (row["id"] + ".jsonl")).open("a", encoding="utf8") as log:
-                log.write(json.dumps(row, ensure_ascii=False) + "\n")
+            try:
+                with (self.directory / (row["id"] + ".jsonl")).open("a", encoding="utf8") as log:
+                    log.write(json.dumps(row, ensure_ascii=False) + "\n")
+            except OSError:
+                logging.exception("Traffic checkpoint could not be persisted for request %s", row["id"])
 
 
 class Journal:
@@ -123,7 +127,13 @@ class Journal:
             payload = b"\n".join(v[5:].lstrip() for v in lines if v.startswith(b"data:"))
             if not payload:
                 return
-            data = json.loads(payload)
+            try:
+                data = json.loads(payload)
+            except (ValueError, UnicodeError):
+                logging.warning("Unreadable streaming event for request %s", row["id"])
+                return
+            if not isinstance(data, dict):
+                return
             if kind == b"delta" and isinstance(data.get("text"), str):
                 answers.append(data["text"])
                 if first is None and data["text"].strip():

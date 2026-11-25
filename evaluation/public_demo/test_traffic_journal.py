@@ -19,8 +19,8 @@ class TrafficJournal(unittest.TestCase):
                 async def application(scope, receive, send):
                     await receive()
                     await send({"type":"http.response.start","status":200,"headers":[(b"content-type",b"text/event-stream")]})
-                    frames = [('conversation',{'id':'opaque-session-token'}),('delta',{'text':'130'}),
-                              ('delta',{'text':'학점'}),('done',{'trace':{'audit_id':'sensitive','routes':['lookup']}})]
+                    frames = [('conversation',{'id':'opaque-session-token'}),('progress',None),('delta',{'text':'130'}),
+                              ('delta',{'text':'학점'}),('done',{'trace':{'loc':None,'audit_id':'sensitive','routes':['lookup']}})]
                     data = "".join("event: "+k+"\ndata: "+json.dumps(v,ensure_ascii=False)+"\n\n" for k,v in frames).encode()
                     await send({"type":"http.response.body","body":data[:103],"more_body":True})
                     await send({"type":"http.response.body","body":data[103:],"more_body":False})

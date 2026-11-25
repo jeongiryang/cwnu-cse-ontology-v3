@@ -24,7 +24,7 @@ def save(path, value):
     path.write_text(json.dumps(value), encoding="utf8")
 
 
-def closed_study(root, *, timings_missing=False):
+def closed_study(root, *, timings_missing=False, replay=False, slow_reference_arm=False):
     (root / "reviewed-candidate").write_text(BUILD)
     for suite, prefix, n in (("historical", "history-comparison-", 6207), ("independent", "comparison-", 400)):
         folder = root / (prefix + BUILD)
@@ -34,7 +34,16 @@ def closed_study(root, *, timings_missing=False):
                     "done_s": {"median": 1.3, "p95": 2.8, "n": n}} for b in (BASE, BUILD)}
         if timings_missing:
             arms[BUILD]["first_s"]["n"] -= 1
-        metrics = json.dumps({"paired_latency": {"arms": arms}}).encode()
+        report = {"paired_latency": {"arms": arms}}
+        if replay and suite == "historical":
+            timed = json.loads(json.dumps(arms))
+            timed[BASE]["full"] = None
+            if slow_reference_arm:
+                timed[BUILD]["done_s"]["p95"] = 4
+            else:
+                arms[BASE]["done_s"]["p95"] = .8
+            report["isolated_hardware_latency"] = {"arms": timed}
+        metrics = json.dumps(report).encode()
         index = {"builds": [BASE, BUILD], "members": {"metrics.json": {"sha256": hashlib.sha256(metrics).hexdigest()}}}
         path = folder / "delivery.tgz"
         with tarfile.open(path, "w:gz") as archive:
@@ -77,6 +86,24 @@ class QualifiedPublication(unittest.TestCase):
             closed_study(root, timings_missing=True)
             with self.assertRaisesRegex(ValueError, "streaming times"):
                 qualified(root)
+
+    def test_hardware_change_keeps_original_grades_and_uses_the_replay_for_speed(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            save(root / "isolation-boundary.json", {})
+            closed_study(root, replay=True)
+            result = qualified(root)
+            self.assertEqual(result["first_attempts"]["historical"][BASE]["full"], 6207)
+            reference = result["same_hardware_latency"]["historical"]["arms"][BASE]
+            self.assertIsNone(reference["full"])
+            self.assertEqual(reference["done_s"]["p95"], 2.8)
+        for replay, reason in ((False, "Missing timing replay"), (True, "latency needs remediation")):
+            with self.subTest(replay=replay), TemporaryDirectory() as temp:
+                root = Path(temp)
+                save(root / "isolation-boundary.json", {})
+                closed_study(root, replay=replay, slow_reference_arm=True)
+                with self.assertRaisesRegex(ValueError, reason):
+                    qualified(root)
 
     def test_published_receipt_matches_both_actual_streams(self):
         with TemporaryDirectory() as temp:
