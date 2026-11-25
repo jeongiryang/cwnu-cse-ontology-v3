@@ -68,6 +68,9 @@ if [[ -n "$previous" && "$previous" != "$stage" ]]; then
     [[ "$socket" == "$XDG_RUNTIME_DIR/cwnu-public-blue.sock" || "$socket" == "$XDG_RUNTIME_DIR/cwnu-public-green.sock" ]]
     "$python" -m evaluation.additional_holdout.verify_promotion http://slot "$sha" "$exam" \
         "$run/staged-check.json" --socket "$socket" --archive "$run/staged"
+    if [[ -s "$assets/observed-course-source" ]]; then
+        "$python" -m evaluation.public_demo.workbook_answers "$(cat "$assets/observed-course-source")" "$sha" "$run/staged-check.json" "$run/staged"
+    fi
     cutover=1
     bash "$tools/ops/demo/activate-slot.sh" public "$sha" --activate-staged
 else
@@ -108,6 +111,7 @@ fi
 "$python" -m evaluation.additional_holdout.verify_promotion "$site" "$sha" \
     "$exam" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
 if [[ -s "$assets/observed-course-source" ]]; then
+    "$python" -m evaluation.public_demo.workbook_answers "$(cat "$assets/observed-course-source")" "$sha" "$run/public-check.json" "$run/public"
     "$python" -m evaluation.public_demo.observed_courses "$site" "$sha" "$(cat "$assets/observed-course-source")" "$run/public-courses"
 fi
 verified=1
