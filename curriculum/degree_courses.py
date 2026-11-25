@@ -111,17 +111,72 @@ def asks_collective_obligation(question):
     q=norm(question)
     years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
     return (all(y in ("26","2026") for y in years)
-            and bool(re.search("전공필수|전필",q) and re.search("모두|전부|전과목|빠짐없이",q)
+            and bool(re.search("(?<!부)전공필수|전필",q) and re.search("모두|전부|전과목|빠짐없이",q)
                      and re.search("이수해야|들어야|수강해야|반드시이수|빠짐없이이수",q))
-            and not re.search("성적표|내이력|내성적|이수목록|이수내역|이수했|미이수|선수|대체|면제|학번이전|경과|몇학년|학기에|교양|학점짜리",q))
+            and not re.search("부전공필수|부전공표시|부전공하는|부전공학생|성적표|내이력|내성적|이수목록|이수내역|이수했|미이수|선수|대체|면제|학번이전|경과|몇학년|학기에|교양|학점짜리",q))
+
+
+def catalogue_owners(university, subjects, codes):
+    if subjects or not codes:
+        return subjects
+    owners = [{university.units[k]["department"] for k in university.by_code.get(code,())
+               if university.units[k].get("department")} for code in codes]
+    return sorted(set.intersection(*owners))
+
+
+def minor_mark_plan(university, question, subjects, codes):
+    q=norm(question)
+    if ("부전공" not in q or not re.search("부전공필수|부전공표시|부전공(?:학생|하는)|※",q)
+            or any(y not in ("26","2026") for y in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q))
+            or re.search("단일전공|주전공|본전공|대체|면제|성적표|부전공능력|학년|학기|학점|시수|폐지|경과",re.sub(r"(?:20)?26학년도", "", q))):
+        return None
+    subjects=catalogue_owners(university,subjects,codes)
+    if len(subjects)!=1:return None
+    local=[university.units[k] for k in university.by_dept[subjects[0]]]
+    legends=[]
+    for row in local:
+        if row["kind"]!="본문":continue
+        for line in row["text"].splitlines():
+            if re.search(r"※표시(?:과목)?[은는]?부전공필수이수(?:교)?과목",norm(line)):
+                track=re.search(r"([^\s❚]+트랙)\s*※",line)
+                legends.append((row["page"],row["id"],track[1] if track else ""))
+    if not legends:return None
+    legends.sort()
+    selected={label for _,_,label in legends if label and norm(label) in q}
+    asked=set(codes)
+    if not asked:
+        asked.update(university.units[k]["code"] for k in university.course_evidence(question,subjects,include_common=False))
+    ids=[];track_for={}
+    for row in local:
+        if row["kind"]!="교과목" or row["chapter"]!="전공 교육과정" or not row.get("code"):continue
+        if "※" not in row["name"] and row["code"] not in asked:continue
+        header=next((entry for entry in reversed(legends) if entry[0]<=row["page"]),None)
+        if not header or selected and header[2] not in selected:continue
+        ids.extend((header[1],row["id"]))
+        track_for[row["id"]]=header[2]
+    if not ids or not asked.issubset(university.units[k].get("code") for k in track_for):return None
+    return {"op":"minor_mark","ids":list(dict.fromkeys(ids)),"subjects":subjects,"given_codes":sorted(asked),
+            "track_for":track_for}
+
+
+def minor_mark_packet(plan, rows):
+    entries={}
+    for row in rows:
+        if row["kind"]!="교과목":continue
+        group=plan["track_for"][row["id"]]
+        key=(group,row["code"])
+        marked="※" in row["name"]
+        if key not in entries or marked:
+            entry={"학수번호":row["code"],"과목명":row["name"].rstrip(" ※"),"부전공 필수 표시":marked}
+            if group:entry["트랙"]=group
+            entries[key]=entry
+    return {"부전공 편성표 표시 대조":{"학과":plan["subjects"][0],"범례":[r["text"] for r in rows if r["kind"]=="본문"],
+            "표시된 전체 과목":[e for e in entries.values() if e["부전공 필수 표시"]],
+            "질문에 지정된 과목":[e for e in entries.values() if e["학수번호"] in plan["given_codes"]]}}
 
 
 def collective_obligation_plan(university,question,subjects,codes):
-    if not subjects and codes:
-        owners = [{university.units[k]["department"] for k in university.by_code.get(code,())
-                   if university.units[k].get("department")} for code in codes]
-        if all(len(group)==1 for group in owners):
-            subjects=sorted(set.union(*owners))
+    subjects=catalogue_owners(university,subjects,codes)
     if len(subjects)!=1:
         return None
     local,explicit,tracks=department_track_rows(university,norm(question),subjects[0])

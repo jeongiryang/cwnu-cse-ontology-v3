@@ -764,6 +764,18 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual(group["제시된 번호 중 전공필수로 확인되지 않음"],["CDA0173"])
         self.assertFalse(group["제시된 번호와 전체 전공필수 집합 일치"])
 
+    def test_minor_courses_use_the_department_legend_instead_of_the_major_category(self):
+        plan=self.uni.select("컴퓨터공학 부전공 필수 표시 과목 CDA0008과 CDA0034를 모두 이수해야 하나요?")
+        group=self.uni.retrieve(plan)[0]["부전공 편성표 표시 대조"]
+        given={e["학수번호"]:e["부전공 필수 표시"] for e in group["질문에 지정된 과목"]}
+        self.assertEqual(given,{"CDA0008":True,"CDA0034":False})
+        self.assertEqual({e["학수번호"] for e in group["표시된 전체 과목"]},{"CDA0008","CDA0016","CDA0017"})
+        plan=self.uni.select("법학과 부전공 필수 과목을 모두 알려줘")
+        result,sources=self.uni.retrieve(plan)
+        names={e["과목명"] for e in result["부전공 편성표 표시 대조"]["표시된 전체 과목"]}
+        self.assertTrue({"민법총칙","헌법1","형법총론"}<=names)
+        self.assertTrue(any(r["kind"]=="본문" and "부전공" in r["text"] for r in sources))
+
 
 if __name__=="__main__":
     unittest.main()
