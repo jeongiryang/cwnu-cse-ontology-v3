@@ -56,6 +56,9 @@ if [[ -f "$stage/curriculum/roadmap_cells.py" && "$action" != --activate-staged 
     graph_config="$base/private/handbook-neo4j.json"
     if [[ "$role" == development ]]; then graph_config="$base/private/development-handbook-neo4j.json"; fi
     (cd "$stage" && V3_NEO4J_CONFIG="$graph_config" "$base/runtime/envs/$deps/bin/python" -m curriculum.roadmap_cells)
+    if [[ -f "$stage/curriculum/department_rules.py" ]]; then
+        (cd "$stage" && V3_NEO4J_CONFIG="$graph_config" "$base/runtime/envs/$deps/bin/python" -m curriculum.department_rules)
+    fi
 fi
 publish_student_site() {
     if [[ "$role" == public && -f "$state/student-site/enabled" && ! -f "$state/cloudflare/enabled" ]]; then
