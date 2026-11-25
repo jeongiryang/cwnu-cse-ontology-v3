@@ -7,7 +7,7 @@ import unicodedata
 
 from .university_graph import CODE, norm
 from .source_passages import SourcePassages
-from .certification_scores import score_column_question, score_comparison
+from .certification_scores import column_guidance, score_column_question, score_comparison
 
 
 MODULES = "다전공 및 모듈형 교육과정"
@@ -459,9 +459,8 @@ class HandbookSections:
             if comparison:
                 packet["외국어 인증 원표의 학과별 점수 판정"] = comparison
             elif "자학과" in norm(plan["question"]) and "타학과" in norm(plan["question"]):
-                clauses = [r["text"] for r in rows if r["id"] in self.language_score_sources and r["kind"] == "본문"]
-                if clauses:
-                    packet["외국어 전공과 인증 열 선택에 관한 단서"] = clauses
+                if rule:=column_guidance(rows,self.language_score_sources):
+                    packet["외국어 전공과 인증 열 선택에 관한 단서"] = rule
             if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
                 packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
                 q=norm(plan["question"])

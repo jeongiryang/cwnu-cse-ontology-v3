@@ -10,7 +10,7 @@ from .catalogue_writer import (competency_fields, cohort_sections, confirmed_led
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
-from .certification_scores import comparison_fields
+from .certification_scores import column_guidance_fields, comparison_fields
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 from .offering_scope import labelled_value, scoped_writer_values, student_scope_values
@@ -583,6 +583,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
+              or column_guidance_fields(evidence.get("외국어 전공과 인증 열 선택에 관한 단서"))
               or recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
               or recommendation_area_fields(question,evidence)
               or exam_grade_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))

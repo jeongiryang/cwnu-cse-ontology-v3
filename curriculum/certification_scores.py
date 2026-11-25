@@ -105,22 +105,49 @@ def score_comparison(question, rows, departments):
     return {}
 
 
+def column_guidance(rows, source_ids):
+    clauses=[r["text"] for r in rows if r["id"] in source_ids and r["kind"]=="본문"]
+    for row in rows:
+        if row["id"] not in source_ids or not row.get("values") or not clauses:
+            continue
+        cols={label[0]:label for label,_ in json.loads(row["values"])
+              if label.startswith(("타","자")) and "학과" in label and "인증" in label}
+        if set(cols)=={"자","타"}:
+            return {"원문 단서":clauses,"해당 언어를 전공하는 학과의 열":cols["자"],
+                    "해당 언어를 전공하지 않는 학과의 열":cols["타"],"원표":row["id"]}
+    return {}
+
+
+def column_guidance_fields(rule):
+    if not rule:
+        return []
+    return [("해당 외국어가 자신의 전공 언어일 때와 전공 밖 언어일 때 각각 어떤 열의 점수 기준을 충족해야 하는지 "
+             "한 문장으로 설명한다. 학생이 학과를 밝히지 않아도 조건별로 안내할 수 있다.",
+             rule,[("자학과","자(自)학과"),("타학과","타(他)학과"),"전공",("점수","기준")])]
+
+
 def comparison_fields(comparison):
     if not comparison:
         return []
     sections = []
-    for i, row in enumerate(comparison["점수 비교"]):
-        data = {"시험":comparison["시험"], **row}
+    # Explain the satisfied threshold first, so the first sentence can establish
+    # the common submitted score before a second sentence gives the shortfall.
+    outcomes=sorted(comparison["점수 비교"],key=lambda row:row.get("부족 점수",0))
+    for i, row in enumerate(outcomes):
+        data = {"시험":comparison["시험"], "학생이 현재 재학 중인 소속":row["적용 대상"],
+                "편람에서 이 재학생에게 적용되는 인증 열":row["원표의 열"]}
         data["최소 점수"] = f'{row["최소 점수"]}점'
         anchors = [row["적용 대상"], data["최소 점수"]]
         if not i:
             anchors.append(comparison["시험"])
         if "부족 점수" in row:
-            data["제시 점수"] = f'{comparison["제시 점수"]}점'
-            data["부족 점수"] = f'{row["부족 점수"]}점'
+            data["시험 점수 요건 충족 여부"]="충족" if row["기준 충족"] else "미달"
+            if not row["기준 충족"]:
+                data["부족 점수"] = f'{row["부족 점수"]}점'
             if not i:
+                data["제시 점수"] = f'{comparison["제시 점수"]}점'
                 anchors.append(data["제시 점수"])
             anchors.append(("충족", "충분", "기준을 넘", "기준에 도달", "기준에 해당") if row["기준 충족"] else data["부족 점수"])
-        sections.append(("이 학과의 외국어 공인점수 인증만 판정한다. 시험·점수와 학과별 기준, 충족 여부와 "
-                         "부족할 때의 차이를 한 문장에 설명한다.", data, anchors))
+        sections.append(("현재 이 학과에 재학 중인 학생이 자신의 졸업인증 서류에 해당 시험 성적을 냈다. "
+                         "재학생 소속, 공인점수 기준과 충족 여부를 말하고 부족할 때 차이를 덧붙인다.", data, anchors))
     return sections
