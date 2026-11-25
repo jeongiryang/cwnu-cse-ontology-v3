@@ -9,6 +9,10 @@ def normalized(value):
     return re.sub(r"[\s·._*()-]", "", unicodedata.normalize("NFKC",str(value)).casefold())
 
 
+def source_labels(anchors):
+    return [tuple(normalized(v) for v in (a if isinstance(a,tuple) else (a,)) if v) for a in anchors if a]
+
+
 def competency_fields(question, table):
     if table.get("표")!="핵심역량 연계성":
         return []
@@ -61,20 +65,24 @@ def ordered_fields(question, rows):
         return sections
     if "학년" in q and "학기" in q and not re.search("영문|이수구분|학점|시수",q):
         if not all(str(r.get(k,"")).isdecimal() for r in rows for k in ("학년","편성학기")):return []
+        dates=[{"학년":str(row["학년"])+"학년","학기":str(row["편성학기"])+"학기"} for row in rows]
+        if dates[0]==dates[1]:
+            return [("두 수업의 편성 시점이 같다는 점과 공통 학년·학기를 함께 말한다.",
+                     {"두 수업의 공통 편성":dates[0]},list(dates[0].values()))]
         sections=[]
-        for key,unit in (("학년","학년"),("편성학기","학기")):
-            data=[{"학수번호":r["학수번호"],"값":str(r[key])+unit} for r in rows]
-            same=data[0]["값"]==data[1]["값"]
-            anchors=[r["학수번호"] for r in rows]+list(dict.fromkeys(r["값"] for r in data))
-            sections.append(("이 두 과목의 "+unit+"만 비교한다. 같은 값이면 묶어 말하고 다른 값이면 각각 밝힌다.",
-                             {"비교 항목":unit,"편성표 값":data,"같은 값":same},anchors))
+        for i,(course,date) in enumerate(zip(rows,dates)):
+            facts={"과목명":course["과목명"],"학수번호":course["학수번호"],"편성 시점":date}
+            if i:facts["두 과목의 전체 편성 시점이 같음"]=False
+            instruction="과목명 또는 학수번호로 이 수업을 지칭하고 이 과목의 편성 학년과 학기를 함께 안내한다."
+            if i:instruction+=" 주어진 편성 시점 비교 결과도 간단히 설명한다."
+            sections.append((instruction,facts,[(course["과목명"],course["학수번호"]),*date.values()]))
         return sections
     return []
 
 
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
-    required=[normalized(a) for a in anchors]
+    required=source_labels(anchors)
     messages=[{"role":"system","content":instruction+" 학생에게 보여줄 자연스러운 한국어 한 문장만 출력한다. 요청 필드를 생략하지 않는다."},
               {"role":"user","content":json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
     pending=""
@@ -86,7 +94,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
             else:
                 pending+=part
                 text=normalized(pending)
-                if all(a in text for a in required):
+                if all(any(a in text for a in options) for options in required):
                     visible=True
                     info.setdefault("verified_sections",[]).append({"fields":len(required),"generations":1,"streamed":True})
                     yield pending
@@ -99,9 +107,9 @@ async def stream_source_fields(models, instruction, data, anchors, info):
 
 async def generated_section(models, instruction, data, anchors, info, *, budget=135, allow_years=True):
     """A paragraph stays private until its source labels have been covered."""
-    anchors=[normalized(anchor) for anchor in anchors if anchor]
+    anchors=source_labels(anchors)
     prompt=json.dumps(data,ensure_ascii=False,separators=(",",":"))
-    max_length=max(220 if budget>150 else 130,sum(map(len,anchors))+65)
+    max_length=max(220 if budget>150 else 130,sum(max(map(len,group)) for group in anchors)+65)
     schema={"type":"object","properties":{"문장":{"type":"string","minLength":5,"maxLength":max_length}},
             "required":["문장"],"additionalProperties":False}
     instruction+=" 학생에게 바로 보여줄 간결한 한국어 한 문장을 JSON으로 쓴다. 인사·머리말·목록·마크다운은 생략한다."
@@ -113,7 +121,7 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
         try:paragraph=json.loads("".join(pieces))["문장"].strip()
         except (ValueError,KeyError,TypeError,AttributeError):paragraph=""
         compact=normalized(paragraph)
-        missing=[anchor for anchor in anchors if anchor not in compact]
+        missing=[group for group in anchors if not any(anchor in compact for anchor in group)]
         inferred_year=not allow_years and re.search(r"\d{2,4}\s*(?:년|학번)",paragraph)
         if paragraph and not missing and not inferred_year:
             info.setdefault("verified_sections",[]).append({"fields":len(anchors),"generations":attempt+1})

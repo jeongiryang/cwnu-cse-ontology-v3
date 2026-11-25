@@ -41,7 +41,10 @@ class StatedCredits(unittest.TestCase):
         self.assertEqual(facts,{"영문명":"Beta","과목명":"나"})
         self.assertCountEqual(anchors,["Beta","나"])
         results=ordered_fields("두 수업이 같은 학년 같은 학기인가요?",rows)
-        self.assertEqual([s[1]["같은 값"] for s in results],[False,True])
+        self.assertEqual(results[0][2],[("가","AA11"),"1학년","1학기"])
+        self.assertFalse(results[1][1]["두 과목의 전체 편성 시점이 같음"])
+        both=ordered_fields("두 수업은 같은 학년 같은 학기인가요?",[rows[0],dict(rows[1],학년="1")])
+        self.assertEqual(both[0][2],["1학년","1학기"])
         parts=ordered_fields("뒤쪽을 전필이라고 썼는데 앞쪽 구분도 봐줘",rows)
         self.assertEqual(parts[0][2],["AA11","BB22","전공선택"])
 
