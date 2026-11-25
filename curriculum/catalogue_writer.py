@@ -9,11 +9,75 @@ def normalized(value):
     return re.sub(r"[\s·._*()-]", "", unicodedata.normalize("NFKC",str(value)).casefold())
 
 
+def ordered_fields(question, rows):
+    """Project only the requested properties from a pair whose order the student supplied."""
+    if len(rows)!=2 or any("편성표의 서로 다른 행" in r for r in rows):return []
+    q=normalized(question)
+    if re.search("영문|영어명|영어이름",q) and not re.search("학점|시수|이수구분|학년|학기",q):
+        if re.search("두번째|둘째|뒤쪽|나중에",q):row=rows[1]
+        elif re.search("첫번째|첫째|앞쪽|처음",q):row=rows[0]
+        else:return []
+        keys=["영문명"]
+        if re.search("국문|한글|한국어",q):keys.append("과목명")
+        if re.search("학수번호|코드|과목번호",q):keys.append("학수번호")
+        if any(not row.get(k) for k in keys):return []
+        data={key:row[key] for key in keys}
+        return [("학생이 지정한 수업에 대해 요청한 명칭과 코드를 편람 철자 그대로 소개한다. 영문명을 생략하지 않는다.",data,list(data.values()))]
+    if re.search("선수|선이수|후수|선행",q):return []
+    if re.search("이수구분|전필|전선|필수|선택|분류",q) and not re.search("영문|학년|학기|학점|시수",q):
+        if not all(r.get("이수구분") and r.get("학수번호") for r in rows):return []
+        together=normalized(rows[0]["이수구분"])==normalized(rows[1]["이수구분"])
+        groups=[rows] if together else [[r] for r in rows]
+        sections=[]
+        for group in groups:
+            data=[{k:r[k] for k in ("학수번호","과목명","이수구분")} for r in group]
+            anchors=[r["학수번호"] for r in group]+[group[0]["이수구분"]]
+            sections.append(("교과목 편성표의 분류를 학생에게 안내한다. 학수번호와 이수구분을 쓰고 선수관계는 추론하지 않는다.",data,anchors))
+        return sections
+    if "학년" in q and "학기" in q and not re.search("영문|이수구분|학점|시수",q):
+        if not all(str(r.get(k,"")).isdecimal() for r in rows for k in ("학년","편성학기")):return []
+        sections=[]
+        for key,unit in (("학년","학년"),("편성학기","학기")):
+            data=[{"학수번호":r["학수번호"],"값":str(r[key])+unit} for r in rows]
+            same=data[0]["값"]==data[1]["값"]
+            anchors=[r["학수번호"] for r in rows]+list(dict.fromkeys(r["값"] for r in data))
+            sections.append(("이 두 과목의 "+unit+"만 비교한다. 같은 값이면 묶어 말하고 다른 값이면 각각 밝힌다.",
+                             {"비교 항목":unit,"편성표 값":data,"같은 값":same},anchors))
+        return sections
+    return []
+
+
+async def stream_source_fields(models, instruction, data, anchors, info):
+    """Release the model's own text once all requested source fields have appeared."""
+    required=[normalized(a) for a in anchors]
+    messages=[{"role":"system","content":instruction+" 학생에게 보여줄 자연스러운 한국어 한 문장만 출력한다. 요청 필드를 생략하지 않는다."},
+              {"role":"user","content":json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
+    pending=""
+    visible=False
+    async with aclosing(models.stream(messages,budget=190)) as stream:
+        async for part in stream:
+            if visible:
+                yield part
+            else:
+                pending+=part
+                text=normalized(pending)
+                if all(a in text for a in required):
+                    visible=True
+                    info.setdefault("verified_sections",[]).append({"fields":len(required),"generations":1,"streamed":True})
+                    yield pending
+    if not visible:
+        # Nothing was exposed. Retry the same row with the bounded writer.
+        info.setdefault("field_stream_retries",0)
+        info["field_stream_retries"]+=1
+        yield await generated_section(models,instruction,data,anchors,info,budget=190)
+
+
 async def generated_section(models, instruction, data, anchors, info, *, budget=135, allow_years=True):
     """A paragraph stays private until its source labels have been covered."""
     anchors=[normalized(anchor) for anchor in anchors if anchor]
     prompt=json.dumps(data,ensure_ascii=False,separators=(",",":"))
-    schema={"type":"object","properties":{"문장":{"type":"string","minLength":5,"maxLength":220 if budget>150 else 130}},
+    max_length=max(220 if budget>150 else 130,sum(map(len,anchors))+65)
+    schema={"type":"object","properties":{"문장":{"type":"string","minLength":5,"maxLength":max_length}},
             "required":["문장"],"additionalProperties":False}
     instruction+=" 학생에게 바로 보여줄 간결한 한국어 한 문장을 JSON으로 쓴다. 인사·머리말·목록·마크다운은 생략한다."
     for attempt in range(2):

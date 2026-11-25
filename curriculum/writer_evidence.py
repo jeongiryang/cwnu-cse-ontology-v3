@@ -6,7 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import cohort_sections, degree_sections, generated_section, ledger_subtotal_sections, recommendation_sections
+from .catalogue_writer import cohort_sections, degree_sections, ledger_subtotal_sections, ordered_fields, recommendation_sections, stream_source_fields
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 
@@ -483,14 +483,25 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
+    sections=ordered_fields(question,pair)
+    if sections:
+        for i,(instruction,data,anchors) in enumerate(sections):
+            first=True
+            async with aclosing(stream_source_fields(models,instruction,data,anchors,info)) as stream:
+                async for piece in stream:
+                    yield (" " if i and first else "")+piece
+                    first=False
+        return
     certification=evidence.get("유학생 인증 판정 조항")
     if certification:
         anchors=["필수인증",str(certification["최소 등급"])+"급","학과","기준"]
         if "선택인증" in canonical(question):anchors.append("선택인증")
-        yield await generated_section(models,
+        async with aclosing(stream_source_fields(models,
             "학생의 질문에 맞춰 선택인증의 적용 여부, 공통 TOPIK 등급과 학과 자체 기준이 있을 때 따를 조건을 모두 설명한다. "
             "학과 기준 확인 전에는 개인의 최종 충족을 단정하지 않는다.",
-            {"질문":question,"조회한 조항":certification},anchors,info,budget=180)
+            {"질문":question,"조회한 조항":certification},anchors,info)) as stream:
+            async for piece in stream:yield piece
         return
     choice=evidence.get("추가 이수 선택 자료")
     if choice and choice.get("학과 권장 교양 예시") and not re.search("전부|전체|모두|목록|두과목|여러개",canonical(question)):

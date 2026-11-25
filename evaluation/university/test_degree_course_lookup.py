@@ -5,7 +5,7 @@ import unittest
 from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
-from curriculum.catalogue_writer import generated_section
+from curriculum.catalogue_writer import generated_section, ordered_fields, stream_source_fields
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
@@ -16,6 +16,26 @@ from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_writer_releases_the_bound_fields_before_the_model_finishes(self):
+        class Writer:
+            async def stream(self,*args,**kwargs):
+                for part in ("BB22의 영문명은 ", "Beta", "입니다", "."):
+                    yield part
+        async def collect():
+            return [p async for p in stream_source_fields(Writer(),"명칭을 알려준다.",{"과목":"Beta"},["BB22","Beta"],{})]
+        self.assertEqual(asyncio.run(collect()),["BB22의 영문명은 Beta","입니다","."])
+
+    def test_ordinal_writer_keeps_requested_translation_and_separates_year_and_term(self):
+        rows=[{"학수번호":"AA11","과목명":"가","영문명":"Alpha","학년":"1","편성학기":"1","이수구분":"전공선택"},
+              {"학수번호":"BB22","과목명":"나","영문명":"Beta","학년":"3","편성학기":"1","이수구분":"전공선택"}]
+        _,facts,anchors=ordered_fields("처음 과목 말고 두 번째의 국문명과 영문명은?",rows)[0]
+        self.assertEqual(facts,{"영문명":"Beta","과목명":"나"})
+        self.assertCountEqual(anchors,["Beta","나"])
+        results=ordered_fields("두 수업이 같은 학년 같은 학기인가요?",rows)
+        self.assertEqual([s[1]["같은 값"] for s in results],[False,True])
+        parts=ordered_fields("뒤쪽을 전필이라고 썼는데 앞쪽 구분도 봐줘",rows)
+        self.assertEqual(parts[0][2],["AA11","BB22","전공선택"])
+
     def test_list_without_a_department_and_course_eligibility_are_distinct(self):
         self.assertTrue(checklist_question("들어야 하는 과목 목록"))
         self.assertTrue(checklist_question("졸업하려고 들어야 하는 거"))
