@@ -676,7 +676,7 @@ class UniversityKnowledge:
             for name in plan["names"]:
                 entries=[row for row in actual if row["id"] in self.by_name[name]]
                 if not entries:continue
-                values=scope_columns(entries,{"편성학기":"term"},["term"],self.session_labels)
+                values=scope_columns(entries,{"편성학기":"term"},["term"],self.session_labels,example_limit=None)
                 courses.append({"과목":entries[0]["name"],**scoped_writer_values(values)})
             return {"질문한 과목별 편성학기 표기":courses},actual
         if op=="course_scope":

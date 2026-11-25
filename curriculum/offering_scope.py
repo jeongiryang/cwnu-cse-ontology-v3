@@ -76,7 +76,7 @@ def year_placement(rows,year):
     return {"학생이 말한 학년":year,"해당 연도 교육과정의 배치":conclusion}
 
 
-def scope_columns(rows, columns, fields, session_labels):
+def scope_columns(rows, columns, fields, session_labels, *, example_limit=3):
     values={}
     needs_scope=False
     for label,key in columns.items():
@@ -97,7 +97,7 @@ def scope_columns(rows, columns, fields, session_labels):
         needs_scope=True
         examples=[{"편성값":value,"개설 구분 예시":next(iter(schools))}
                   for value,schools in by_value.items()]
-        values[label]={"서로 다른 기재값 수":len(by_value),"기재값과 개설 구분 예시":examples[:3]}
+        values[label]={"서로 다른 기재값 수":len(by_value),"기재값과 개설 구분 예시":examples[:example_limit]}
         if missing:
             values[label]["미기재인 개설 구분 예시"]=missing[0]
     return {"질문한 항목":values,"학생의 개설 구분 확인 필요":needs_scope}

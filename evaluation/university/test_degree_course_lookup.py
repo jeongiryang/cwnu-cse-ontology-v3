@@ -452,6 +452,8 @@ class DegreeCourseLookup(unittest.TestCase):
         both=packet["질문한 과목별 편성학기 표기"]
         self.assertEqual([v["과목"] for v in both],["표준현장실습3","표준현장실습4"])
         self.assertGreater(len({r["department"] for r in rows}),2)
+        seasons=both[0]["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
+        self.assertTrue({"계절","하계·동계","하계","동계"}.issubset({r["편성학기"] for r in seasons}))
         terms=both[1]["편람의 개설 구분과 해당 열의 기재 예시"]["편성학기"]
         self.assertEqual({r["편성학기"] for r in terms},{"1학기·2학기","이 열은 공란"})
         plan=self.uni.catalog_lookup(question,["컴퓨터공학과"])
