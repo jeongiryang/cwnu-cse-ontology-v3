@@ -19,6 +19,8 @@ CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z
 
 
 def identity_numbers_match(data,text):
+    if isinstance(data,dict) and (count := data.get("제출한 파일에서 확인한 영역 수")):
+        return bool(re.search(r"(?<![\d.])"+re.escape(count[:-1])+r"\s*개",text))
     if isinstance(data,dict) and (recommended := data.get("조회한 원표의 학수번호")):
         codes = set(CATALOGUE_NUMBER.findall(text))
         named = re.search(re.escape(data["교과목명"])+r"(?=[^\w]|(?:은|는|이|가|을|를|의|와|과|에서|에)(?=\W))", text)
@@ -351,6 +353,9 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     name = data.get("교과목명") if isinstance(data,dict) and "조회한 원표의 학수번호" in data else None
     if name and not lead:
         lead = re.compile(r"^\s*"+re.escape(name)+r"(?=[\s(,.:]|(?:은|는|이|가|의|을|를)(?=\s))")
+    count = data.get("제출한 파일에서 확인한 영역 수") if isinstance(data,dict) else None
+    if count and not lead:
+        lead = re.compile(r"^\s*"+re.escape(count[:-1])+r"\s*개(?=입니다|이고|이며|의\s|[\s.,])")
     released=0
     async with aclosing(models.stream(messages,budget=190)) as stream:
         async for part in stream:
@@ -361,7 +366,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
                 if lead and not released and (prefix:=lead.match(pending)):
                     released=prefix.end()
                     if code:info["verified_first_code"]=code
-                    else:info["verified_first_course"]=name
+                    elif name:info["verified_first_course"]=name
+                    else:info["verified_first_area_count"]=count
                     yield pending[:released]
                 text=normalized(pending)
                 if all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
@@ -525,14 +531,15 @@ def confirmed_ledger_sections(question,facts):
         count=f'{summary["서로 다른 영역 수"]}개'
         absent=summary["파일에서 확인되지 않은 영역"]
         data={"제출한 파일에서 확인한 영역 수":count,"확인된 영역":summary["확인된 영역"],"파일에서 보이지 않는 영역":absent}
-        sections=[("이수내역에서 확인한 영역의 개수와 빠진 영역을 구분해 설명한다.",data,[count,*absent])]
+        sections=[("제출한 파일에서 확인되는 영역 수를 숫자와 개 단위로 맨 앞에 쓴다. "
+                   "확인된 영역과 파일에 보이지 않는 영역을 구분해 간결히 답한다.",data,[count,*absent])]
         if re.search("겹치|중복|같은영역|다른영역",q):
             by_area={}
             for name,area in summary.get("질문에 나온 이수 과목의 영역",{}).items():
                 by_area.setdefault(area,[]).append(name)
             for area,names in by_area.items():
                 if len(names)>1:
-                    sections.append(("원표에서 같은 영역에 속하는 이 과목들을 알려주고 이수영역 수에서 한 번 세는 이유를 답한다.",
+                    sections.append(("두 번 센 과목이 없도록, 함께 한 영역으로 세는 과목명과 해당 영역만 짧게 설명한다.",
                                      {"같은 균형교양 영역":area,"그 영역의 인정 과목":names},[area,*names]))
                 elif len(by_area)>1 and all(len(group)==1 for group in by_area.values()):
                     sections.append(("질문한 과목들이 서로 다른 영역일 때 이 과목과 그 영역을 짝지어 설명한다.",

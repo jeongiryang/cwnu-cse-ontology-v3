@@ -133,6 +133,18 @@ class StatedCredits(unittest.TestCase):
             return [p async for p in stream_source_fields(Writer(),"명칭을 알려준다.",{"과목":"Beta"},["BB22","Beta"],{})]
         self.assertEqual(asyncio.run(collect()),["BB22의 영문명은 Beta","입니다","."])
 
+    def test_exact_workbook_area_count_can_stream_before_missing_area_names(self):
+        data={"제출한 파일에서 확인한 영역 수":"2개"}
+        self.assertFalse(identity_numbers_match(data,"12개이고 다른 영역은 없습니다."))
+        class Writer:
+            async def stream(self,*args,**kwargs):
+                for part in ("2","개","입니다. ", "미확인 영역은 문예", " 및 과학", "입니다."):
+                    yield part
+        async def collect():
+            return [part async for part in stream_source_fields(Writer(),"영역을 알려준다.",data,
+                                                                ["2개","문예","과학"],{})]
+        self.assertEqual(asyncio.run(collect()),["2개","입니다. 미확인 영역은 문예 및 과학","입니다."])
+
     def test_ordinal_writer_keeps_requested_translation_and_separates_year_and_term(self):
         rows=[{"학수번호":"AA11","과목명":"가","영문명":"Alpha","학년":"1","편성학기":"1","이수구분":"전공선택"},
               {"학수번호":"BB22","과목명":"나","영문명":"Beta","학년":"3","편성학기":"1","이수구분":"전공선택"}]
