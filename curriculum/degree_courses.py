@@ -23,6 +23,13 @@ def general_rule_source(row):
                                     "이수면제" in text and "학점인정" in text)
 
 
+def college_fields(row):
+    """Read named college/field pairs from the handbook's division overview."""
+    if row["kind"]!="본문" or row["chapter"]!="자율전공학부":return []
+    return [(college,field) for field,college in re.findall(
+        r"([가-힣]+)계열\s*자율전공학부\s*/\s*([가-힣]+대학)",row["text"])]
+
+
 def recommended_rows(university,department):
     return [k for k in university.by_dept[department] if "권장교과목" in norm(university.units[k]["caption"])
             and university.units[k]["kind"] in ("교과목","표행") and "학수번호=" in university.units[k]["text"]]
@@ -43,8 +50,27 @@ def checklist_sources(university,question,department):
                and "학점배분" in norm(r["caption"]) and "전공선택" in norm(r["text"])]
     recommendation=recommended_rows(university,department) if re.search("권장|추천",q) else []
     ids=[track["id"],*(r["id"] for r in offerings),*breakdown,*recommendation,*university.general_rules,*university.foundation_offerings]
+    field,field_source=university.college_fields.get(track["college"],("",None))
+    if field_source:ids.append(field_source)
     return {"op":"degree_courses","subjects":[department],"track":track["track"],"assumed_track":not explicit,
-            "ids":list(dict.fromkeys(ids))}
+            "field":field,"ids":list(dict.fromkeys(ids))}
+
+
+def eligible_names(names,methods,field):
+    restrictions={}
+    for method in methods:
+        for scope,title in re.findall(r"\(([^()]*계열)\)\s*([^()]+)",method):
+            if norm(title) in {norm(n) for n in names}:restrictions[norm(title)]=scope
+    audience={"공학":"이공","이학":"이공","자연":"이공"}.get(field,field)
+    eligible=[];conditional={}
+    for name in names:
+        rule=restrictions.get(norm(name))
+        if rule:
+            if not audience:conditional[name]=rule
+            elif audience in norm(rule):eligible.append(name)
+        elif "외국인" in name:conditional[name]="외국인 유학생"
+        else:eligible.append(name)
+    return eligible,conditional
 
 
 def checklist_packet(plan,rows,track_values):
@@ -53,7 +79,7 @@ def checklist_packet(plan,rows,track_values):
     track=next(r for r in rows if r["kind"]=="학점구조")
     for r in rows:
         if r["kind"]=="본문":
-            notes.append(r["text"])
+            if r["chapter"]=="교양 교육과정":notes.append(r["text"])
             continue
         if r["kind"] not in ("교과목","표행"):continue
         if r["chapter"]=="교양 교육과정" and r["kind"]=="교과목":
@@ -88,9 +114,10 @@ def checklist_packet(plan,rows,track_values):
         methods=rule["방법"]
         choose_one=any("택1" in norm(m) for m in methods)
         options=[m for m in methods if norm(m)!="택1"]
+        names,conditional=eligible_names(list(dict.fromkeys(catalog[norm(area)])),methods,plan["field"])
         foundation[area]={"이수학점":rule.get("학점"),
                           "한 묶음에서 택1" if choose_one else "지정 과목":options,
-                          "편성표 과목명":list(dict.fromkeys(catalog[norm(area)]))}
+                          "편성표 과목명":names,"대상자만 선택 가능":conditional}
     balanced=general.get("균형교양",{})
     values=track_values(track)
     packet={"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정":plan["assumed_track"],
@@ -100,7 +127,7 @@ def checklist_packet(plan,rows,track_values):
             "교양 총학점":values.get("교양합계"),"기초교양 영역별 이수법":foundation,
             "균형교양":{"학점":values.get("균형교양"),"영역":list(balanced),"방법":list(dict.fromkeys(m for v in balanced.values() for m in v["방법"]))},
             "교양잔여 선택학점":values.get("교양잔여"),"확대교양 별도 필수학점":values.get("확대교양"),
-            "졸업 총학점":values.get("졸업총학점")}
+            "졸업 총학점":values.get("졸업총학점"),"졸업 잔여학점":values.get("졸업잔여학점")}
     if breakdown and track.get("advanced"):
         packet["학점배분표상 전공선택 합계"]=sum(breakdown.values())
     if recommended:packet["학과 권장 교과목"]=list(dict.fromkeys(recommended))

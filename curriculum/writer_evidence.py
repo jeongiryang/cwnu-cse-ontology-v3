@@ -163,11 +163,15 @@ def writer_input(question, payload, pages, interview=False):
         if "학점배분표상 전공선택 합계" in evidence and not re.search("배분|최소전공|심화|구성|나눠|나누",question):
             for key in ("전공선택 편성 과목 수","전공선택 최소학점","심화전공 학점"):
                 evidence.pop(key,None)
+        if not re.search("총학점|총몇학점|졸업학점|잔여학점|학점구조",canonical(question)):
+            evidence.pop("졸업 총학점",None)
+            evidence.pop("졸업 잔여학점",None)
         foundation={}
         for area,rule in evidence["기초교양 영역별 이수법"].items():
             if rule["편성표 과목명"]:
                 group="택1 과목명" if "한 묶음에서 택1" in rule else "고정 필수 과목명"
                 foundation[area]={"학점":rule["이수학점"],group:rule["편성표 과목명"]}
+                if rule["대상자만 선택 가능"]:foundation[area]["대상자만 선택 가능"]=rule["대상자만 선택 가능"]
             else:foundation[area]=rule
         evidence["기초교양 영역별 이수법"]=foundation
         system=("학과와 이수유형을 밝혀 교육과정표를 요약한다. 짧은 한국어 3~4문단으로 직접 답한다. "

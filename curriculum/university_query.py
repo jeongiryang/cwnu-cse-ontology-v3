@@ -5,7 +5,7 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
-from .degree_courses import checklist_question, checklist_sources, checklist_packet, general_rule_source
+from .degree_courses import checklist_question, checklist_sources, checklist_packet, college_fields, general_rule_source
 from .policy_calculations import general_credit_amount
 
 from .query_trace import run
@@ -85,6 +85,7 @@ class UniversityKnowledge:
         self.name_start=defaultdict(list)
         self.general_rules=[]
         self.foundation_offerings=[]
+        self.college_fields={}
         for k,r in self.units.items():
             if r["kind"]=="교과목":
                 self.by_code[r["code"]].append(k)
@@ -94,6 +95,7 @@ class UniversityKnowledge:
                 for name in {norm(r["name"]),course_title(title),norm(bare)}-{""}:
                     self.by_name[name].append(k)
             if general_rule_source(r):self.general_rules.append(k)
+            for college,field in college_fields(r):self.college_fields[college]=(field,k)
             if r["kind"]=="교과목" and r["chapter"]=="교양 교육과정" and norm(r.get("category") or "")=="기초교양":
                 self.foundation_offerings.append(k)
             if r["department"]:self.by_dept[r["department"]].append(k)

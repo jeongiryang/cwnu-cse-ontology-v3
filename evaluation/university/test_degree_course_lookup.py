@@ -39,11 +39,14 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertIn("대학생활의설계",areas["미래설계"]["지정 과목"])
         self.assertEqual(areas["AI융합기초"]["이수학점"],3)
         self.assertIn("한 묶음에서 택1",areas["AI융합기초"])
+        self.assertFalse(any("인문사회계열" in name for name in areas["AI융합기초"]["편성표 과목명"]))
+        self.assertTrue(any("자연공학계열" in name for name in areas["AI융합기초"]["편성표 과목명"]))
+        self.assertTrue(areas["열린사고와표현"]["대상자만 선택 가능"])
         self.assertIn("대학영어Ⅱ",areas["글로벌의사소통"]["편성표 과목명"])
         self.assertEqual(packet["교양잔여 선택학점"],13)
         self.assertFalse(packet["확대교양 별도 필수학점"])
         self.assertTrue(any("각 1과목" in v for v in packet["균형교양"]["방법"]))
-        self.assertEqual({33,34,261,262,263},{r["page"] for r in rows})
+        self.assertEqual({33,34,49,261,262,263},{r["page"] for r in rows})
 
     def test_new_named_course_is_resolved_in_a_fresh_and_an_existing_room(self):
         question="대학생활의설계 몇 학점이야?"
