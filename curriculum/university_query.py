@@ -324,7 +324,8 @@ class UniversityKnowledge:
         if re.search("빼면|제외하면|제외했|뺀다면",q):
             if re.search("앞(?:쪽|의)?과목|첫(?:째|번째)|처음(?:것|과목)",q):omit=0
             elif re.search("뒤(?:쪽|의)?과목|두번째|나중에말한",q):omit=1
-        return {"op":"ordered_courses","subjects":subjects,"ids":ids,"codes":prior,"omit":omit}
+        additional=[k for k in ("competency","related_department") if re.search(EXPLICIT_FIELDS[k],q)]
+        return {"op":"ordered_courses","subjects":subjects,"ids":ids,"codes":prior,"omit":omit,"additional_columns":additional}
 
     def policy_section(self,question):
         q=norm(question)
@@ -550,11 +551,13 @@ class UniversityKnowledge:
             return {"과목 취득학점과 교육과정 졸업 기준":facts},actual
         if op=="ordered_courses":
             ordered=[]
+            columns={label:k for label,k in COURSE_FIELDS.items()
+                     if k not in ("competency","related_department") or k in plan.get("additional_columns",())}
             for code in plan["codes"]:
                 options=[]
                 for row in actual:
                     if row.get("code")!=code:continue
-                    entry={label:row[k] for label,k in COURSE_FIELDS.items() if row.get(k) not in (None,"")}
+                    entry={label:row[k] for label,k in columns.items() if row.get(k) not in (None,"")}
                     entry["개설 구분"]=self.session_labels.get(row["id"],row["department"]) or "공통 교양"
                     if not any(entry.keys()==v.keys() and all(norm(entry[k])==norm(v[k]) for k in entry) for v in options):
                         options.append(entry)
