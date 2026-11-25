@@ -11,7 +11,9 @@ try {
   const page = await browser.newPage();
   const records = [];
   const posts = [];
+  const streams = [];
   page.on("request", r => { if (r.method() === "POST") posts.push(new URL(r.url()).origin); });
+  page.on("websocket", socket => streams.push(socket.url()));
   await page.goto(site, {waitUntil: "domcontentloaded"});
   await page.evaluate(() => {
     const format = window.renderCompletedAnswer;
@@ -22,6 +24,9 @@ try {
   });
   const seen = await page.locator('meta[name="cwnu-build"]').getAttribute("content");
   if (seen !== build) throw Error("Unexpected browser build");
+  const socketMode = await page.evaluate(() => JSON.parse(document.getElementById("student-site").textContent).transport === "websocket");
+  const streamUrl = new URL("/api/chat/ws", api);
+  streamUrl.protocol = "wss:";
   await page.locator("#auditPanel summary").first().click();
   for (const fixture of ["CSE-J001", "CSE-J002"]) {
     const spec = sheets[fixture], question = cases.find(q => q.fixture === fixture);
@@ -46,20 +51,28 @@ try {
         !shown.includes("학점·과목 이수요건 · " + spec.coursework_status) ||
         !shown.includes("졸업인증 · " + spec.certification_status)) throw Error("Workbook decision differs in the browser");
     await page.locator("#q").fill(question.question);
-    const reply = page.waitForResponse(r => r.url() === api + "/api/chat" && r.request().method() === "POST");
+    const reply = socketMode
+      ? page.waitForEvent("websocket", socket => socket.url() === streamUrl.href).then(async socket => {
+          const frame = await socket.waitForEvent("framereceived");
+          const head = JSON.parse(frame.payload.toString());
+          return {ok: head.status === 200, id: head.headers["x-cwnu-request-id"]};
+        })
+      : page.waitForResponse(r => r.url() === api + "/api/chat" && r.request().method() === "POST")
+          .then(async r => ({ok: r.ok(), id: await r.headerValue("x-cwnu-request-id")}));
     await page.locator("#send").click();
     const response = await reply;
     await page.locator("#cs").filter({hasText: "답변 완료"}).waitFor();
     const answer = await page.evaluate(() => window.observedStudentAnswer);
-    if (!response.ok() || !answer?.trim()) throw Error("The attached answer did not finish");
+    if (!response.ok || !response.id || !answer?.trim()) throw Error("The attached answer did not finish");
     records.push({id: question.id, question: question.question, fixture, workbook_sha256: spec.sha256,
       coursework: audit.coursework_status, certification: audit.graduation_certification.status,
-      audit_request: await result.headerValue("x-cwnu-request-id"), chat_request: await response.headerValue("x-cwnu-request-id"),
+      audit_request: await result.headerValue("x-cwnu-request-id"), chat_request: response.id,
       actual_answer: answer, posted_to: api});
     await page.locator("#newRoom").click();
   }
-  if (posts.length !== 4 || posts.some(host => host !== new URL(api).origin)) throw Error("Unexpected student data destination");
-  await fs.writeFile(output, JSON.stringify({site, api, build, records, posts}, null, 2) + "\n", {flag: "wx"});
+  if (posts.length !== (socketMode ? 2 : 4) || posts.some(host => host !== new URL(api).origin) ||
+      streams.length !== (socketMode ? 2 : 0) || streams.some(url => url !== streamUrl.href)) throw Error("Unexpected student data destination");
+  await fs.writeFile(output, JSON.stringify({site, api, build, records, posts, streams}, null, 2) + "\n", {flag: "wx"});
 } finally {
   await browser.close();
 }

@@ -19,6 +19,11 @@ mv -Tf "$state/tools.next" "$state/tools"
 for name in cwnu-demo-qualified-publish.path cwnu-demo-qualified-publish.service; do
     install -m 644 "$tools/ops/demo/$name" "$units/$name"
 done
+if [[ -f "$state/cloudflare/enabled" ]]; then
+    for name in cwnu-demo-cloudflare.service cwnu-demo-cloudflare-edge.socket cwnu-demo-cloudflare-edge.service; do
+        install -m 644 "$tools/ops/demo/$name" "$units/$name"
+    done
+fi
 cat > "$units/cwnu-demo-web.service.d/qualified.conf" <<'UNIT'
 [Unit]
 Wants=cwnu-demo-handbook-graph.service

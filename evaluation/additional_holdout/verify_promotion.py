@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 import httpx
 from evaluation.history_replay.replay import append, ask
+from evaluation.public_demo.cloudflare_transport import quick_origin, StudentTransport
 
 
 def verify(url, expected_build, exam, output, browser=False, archive=None, api_origin=None, socket=None):
@@ -30,7 +31,8 @@ def verify(url, expected_build, exam, output, browser=False, archive=None, api_o
         if not StudentPage(home.text).matches(expected_build,api_origin):
             raise ValueError("The public student screen points to a different API or product")
         headers={**headers,"ngrok-skip-browser-warning":"student-client","Origin":f"{address.scheme}://{address.netloc}"}
-    transport = httpx.HTTPTransport(uds=str(socket)) if socket else None
+    cloudflare = quick_origin(url) if browser and not api_origin else None
+    transport = httpx.HTTPTransport(uds=str(socket)) if socket else (StudentTransport(cloudflare) if cloudflare else None)
     with httpx.Client(base_url=api_origin or url,timeout=55,follow_redirects=True,trust_env=False,
                       headers=headers,transport=transport) as client:
         if api_origin:
@@ -43,6 +45,10 @@ def verify(url, expected_build, exam, output, browser=False, archive=None, api_o
             home=client.get("/").raise_for_status()
             if "text/html" not in home.headers.get("content-type","") or not re.search(r'''id=["']q["']''',home.text):
                 raise ValueError("Public URL did not return the student chat page")
+            if cloudflare:
+                from ops.demo.student_site import StudentPage
+                if not StudentPage(home.text).matches(expected_build,cloudflare) or '"transport":"websocket"' not in home.text:
+                    raise ValueError("Cloudflare did not serve the measured student interface")
         health=client.get("/api/health").raise_for_status().json()
         if health["build"]!=expected_build or health["source_pages"]!=615 or health["answer_mode"]!="grounded_llm_stream":
             raise ValueError("Public URL does not serve the qualified build")
@@ -87,6 +93,7 @@ def verify(url, expected_build, exam, output, browser=False, archive=None, api_o
         if end.get("build")!=expected_build:raise ValueError("Release changed during public smoke")
     result={"url":url,"build":expected_build,"checks":records}
     if api_origin:result["api_origin"]=api_origin
+    if cloudflare:result["chat_transport"]="websocket"
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 

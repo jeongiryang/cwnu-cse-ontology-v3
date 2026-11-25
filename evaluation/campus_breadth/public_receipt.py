@@ -15,6 +15,7 @@ from evaluation.campus_breadth.delivery import digest, merge, notice, receive_hi
 from evaluation.history_replay.graded_history import delivered
 from evaluation.internal_followup.receive import REMOTE, WATCH, WSL, receive
 from evaluation.qa_ledger import SCHEMA, current
+from ops.demo.student_site import quick_origin
 
 
 def read(path):
@@ -39,6 +40,7 @@ def store(state, run):
     report.update(url=smoke["url"], verified_utc=datetime.now(timezone.utc).isoformat(),
                   checks=smoke["checks"], attempt=run.name)
     if smoke.get("api_origin"):report["api_origin"]=smoke["api_origin"]
+    if smoke.get("chat_transport"):report["chat_transport"]=smoke["chat_transport"]
     folder = state / "published" / build
     folder.mkdir(parents=True, exist_ok=True)
     write(folder / "report.json", report)
@@ -93,10 +95,22 @@ def receive_public(destination, ledger):
         raise ValueError("Public report and receipt differ")
     merge(folder / "public-qa.sqlite3", ledger)
     if not (folder / "verified-from-workstation.json").is_file():
+        address = report["url"]
+        if quick_origin(address):
+            script = """from pathlib import Path
+import json,sys
+state=Path.home()/sys.argv[1]
+assert (state/'enabled').is_file()
+print(json.dumps((state/'url').read_text().strip()))
+"""
+            active = notice(script, REMOTE.removesuffix("audit-split-paired/") + "public-rollout/cloudflare")
+            address = quick_origin(active)
+            if not address:
+                raise ValueError("Missing verified Cloudflare hostname")
         attempt = Path(mkdtemp(prefix="external-", dir=folder))
         try:
             exam = Path(__file__).resolve().parents[1] / "additional_holdout"
-            verify(report["url"], build, exam, attempt / "result.json", browser=True, archive=attempt,api_origin=report.get("api_origin"))
+            verify(address, build, exam, attempt / "result.json", browser=True, archive=attempt,api_origin=report.get("api_origin"))
         finally:
             if (attempt / "responses.jsonl").exists() or (attempt / "workbooks.jsonl").exists():
                 with closing(sqlite3.connect(ledger, timeout=90)) as db, db:

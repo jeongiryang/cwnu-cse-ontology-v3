@@ -53,7 +53,7 @@ elif [[ -z "$active" ]]; then slot=$role-blue
 else echo 'Unexpected gateway target' >&2; exit 1; fi
 if [[ "$role" == public ]]; then gateway=cwnu-demo-web; port=19929; else gateway=cwnu-demo-development; port=19939; fi
 publish_student_site() {
-    if [[ "$role" == public && -f "$state/student-site/enabled" ]]; then
+    if [[ "$role" == public && -f "$state/student-site/enabled" && ! -f "$state/cloudflare/enabled" ]]; then
         bash "$state/tools/ops/demo/publish-student-site.sh" "${1:-$sha}"
     fi
 }

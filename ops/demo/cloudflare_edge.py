@@ -90,18 +90,31 @@ async def update_address(client):
                 write_address(STATE / "url", origin)
                 verified = origin
                 logging.info("Verified public Cloudflare URL %s", origin)
-            if verified and verified == announced() and (STATE / "enabled").exists():
-                receipt = STATE / "published-alias"
-                if not receipt.is_file() or receipt.read_text().strip() != verified:
-                    script = STATE.parent / "tools/ops/demo/publish-cloudflare-alias.sh"
-                    job = await asyncio.create_subprocess_exec("bash", str(script), verified)
-                    if await job.wait() != 0:
-                        raise RuntimeError("The stable student link has not updated yet")
-                    delay = 30
         except (OSError, httpx.HTTPError, ValueError, RuntimeError) as exc:
             logging.warning("Updating the public demo address: %s", type(exc).__name__)
             delay = 12
         await asyncio.sleep(delay)
+
+
+async def update_backup():
+    while True:
+        try:
+            backup_configured = (STATE.parent / "student-site/enabled").is_file()
+            if backup_configured and (STATE / "enabled").exists() and (STATE / "url").is_file():
+                origin = (STATE / "url").read_text().strip()
+                receipt = STATE / "published-alias"
+                scripts = STATE.parent / "tools/ops/demo"
+                if origin == announced() and (not receipt.is_file() or receipt.read_text().strip() != origin):
+                    job = await asyncio.create_subprocess_exec("bash", str(scripts / "publish-cloudflare-alias.sh"), origin)
+                    await job.wait()
+                build = (DEMO / "current").resolve().name
+                saved = STATE.parent / "student-site/published-build"
+                if not saved.is_file() or saved.read_text().split()[:1] != [build]:
+                    job = await asyncio.create_subprocess_exec("bash", str(scripts / "publish-student-site.sh"), build)
+                    await job.wait()
+        except OSError as exc:
+            logging.warning("Updating the backup student link: %s", type(exc).__name__)
+        await asyncio.sleep(30)
 
 
 def create():
@@ -111,13 +124,13 @@ def create():
     async def lifespan(app):
         async with httpx.AsyncClient(timeout=httpx.Timeout(48, connect=4), trust_env=False) as client:
             app.state.client = client
-            updater = asyncio.create_task(update_address(client))
+            tasks = [asyncio.create_task(update_address(client)), asyncio.create_task(update_backup())]
             try:
                 yield
             finally:
-                updater.cancel()
-                with suppress(asyncio.CancelledError):
-                    await updater
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
 
     async def home(request):
         return await asyncio.to_thread(screen.html, "source.html" if request.url.path == "/source.html" else "index.html")

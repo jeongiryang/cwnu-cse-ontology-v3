@@ -19,13 +19,27 @@ if [[ ! -d "$checkout/.git" ]]; then git clone -q --branch main "$repo" "$checko
 git -C "$checkout" pull -q --ff-only origin main
 cat > "$checkout/cloudflare.html" <<HTML
 <!doctype html><html lang="ko"><meta charset="utf-8"><title>창원캠퍼스 교육과정 챗봇</title>
-<meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=$origin/">
-<a href="$origin/">현재 공개 챗봇 열기</a></html>
+<meta name="referrer" content="no-referrer"><a id="current" href="$origin/">현재 공개 챗봇 열기</a>
+<script>
+(async () => {
+  const link = document.getElementById("current");
+  try {
+    const source = new URL("./cloudflare-url.json", location.href);
+    source.searchParams.set("t", Date.now());
+    const response = await fetch(source, {cache: "no-store"});
+    if (response.ok) {
+      const {url} = await response.json();
+      if (/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/$/.test(url)) link.href = url;
+    }
+  } finally { location.replace(link.href); }
+})();
+</script></html>
 HTML
-git -C "$checkout" add -- cloudflare.html
+printf '{"url":"%s/"}\n' "$origin" > "$checkout/cloudflare-url.json"
+git -C "$checkout" add -- cloudflare.html cloudflare-url.json
 if ! git -C "$checkout" diff --cached --quiet; then
     git -C "$checkout" -c user.name="CWNU demo deployment" -c user.email="noreply@users.noreply.github.com" \
-        commit -q -m "Update the current Cloudflare demo address" -- cloudflare.html
+        commit -q -m "Update the current Cloudflare demo address" -- cloudflare.html cloudflare-url.json
 fi
 git -C "$checkout" push -q origin HEAD:refs/heads/main
 "$demo/runtime/web-venv/bin/python" - "$(cat "$pages/site")" "$origin" <<'PY'
@@ -36,9 +50,11 @@ with httpx.Client(timeout=8,trust_env=False) as web:
     for _ in range(85):
         try:
             page=web.get(site.rstrip("/")+"/cloudflare.html",params={"check":time.time_ns()})
-            if page.is_success and f'content="0;url={origin}/"' in page.text:
+            current=web.get(site.rstrip("/")+"/cloudflare-url.json",params={"check":time.time_ns()})
+            if (page.is_success and "./cloudflare-url.json" in page.text and current.is_success
+                    and current.json()=={"url":origin+"/"}):
                 break
-        except httpx.HTTPError:
+        except (httpx.HTTPError,ValueError):
             pass
         time.sleep(4)
     else:

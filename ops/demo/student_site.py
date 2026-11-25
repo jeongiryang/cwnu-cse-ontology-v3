@@ -13,6 +13,14 @@ OFFICIAL_PDF = "https://www.changwon.ac.kr/common/nttPdfView.do?fileKey=fd6e24ce
 OFFICIAL_SHA = "0d800318dc367a89518f9be6be8f559092474bf00b3573e14bd37b6c44b54471"
 
 
+def quick_origin(value):
+    url = urlsplit(value)
+    if (url.scheme == "https" and re.fullmatch(r"[a-z0-9-]+\.trycloudflare\.com", url.netloc)
+            and url.path in ("", "/") and not url.query and not url.fragment):
+        return "https://" + url.netloc
+    return None
+
+
 def https_url(value, *, origin_only=False):
     url = urlsplit(value)
     if (url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment

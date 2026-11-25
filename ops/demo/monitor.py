@@ -13,6 +13,8 @@ config = dict(line.split("=", 1) for line in (base / "private/ingress.env").read
 site = config.get("DEMO_SITE_URL", config["DEMO_PUBLIC_URL"]).rstrip("/")
 origin_url = config["DEMO_PUBLIC_URL"].rstrip("/")
 static_site = base / "private/university-2026/public-rollout/student-site/enabled"
+cloudflare = static_site.parents[1] / "cloudflare"
+cloudflare_primary = (cloudflare / "enabled").is_file()
 expected = (base / "current").resolve().name
 def get_json(url):
     request=urllib.request.Request(url,headers={"ngrok-skip-browser-warning":"health"})
@@ -54,25 +56,41 @@ def graph_available():
     except (OSError,ValueError,KeyError,DriverError,Neo4jError):
         return False
 
-def page_available():
+def page_available(address, api):
     from student_site import StudentPage
     try:
-        request = urllib.request.Request(site + "/", headers={"User-Agent": "CWNU-public-page-monitor"})
+        request = urllib.request.Request(address + "/", headers={"User-Agent": "CWNU-public-page-monitor"})
         with urllib.request.urlopen(request,timeout=8) as response:
-            return StudentPage(response.read(150000).decode()).matches(expected, origin_url)
+            return StudentPage(response.read(150000).decode()).matches(expected, api)
     except (OSError, ValueError):
         return False
 
 local = reachable("http://127.0.0.1:19929")
 origin = reachable(origin_url) if local else None
-public = (page_available() if static_site.is_file() else (origin if site == origin_url else reachable(site))) if local else None
+public = (page_available(site, origin_url) if static_site.is_file() else (origin if site == origin_url else reachable(site))) if local else None
 checks=[("web",local),("ingress",origin),("gateway",public if origin else None)]
+backup = {"ingress", "gateway"} if cloudflare_primary else set()
+if cloudflare_primary:
+    edge = reachable("http://127.0.0.1:19949") if local else None
+    try:
+        ready = bool(get_json("http://127.0.0.1:19947/ready").get("readyConnections", 0))
+    except (OSError, ValueError):
+        ready = False
+    outside = None
+    if edge and ready:
+        from student_site import quick_origin
+        try:
+            address = quick_origin((cloudflare / "url").read_text().strip())
+            outside = bool(address and reachable(address) and page_available(address, address))
+        except OSError:
+            outside = False
+    checks.extend([("cloudflare-edge",edge),("cloudflare",ready),("cloudflare-public",outside)])
 if "--dependencies" in sys.argv:
     checks.extend([("handbook-graph",graph_available()),("live-writer",model_available("writer")),
                    ("live-planner",model_available("planner"))])
 if "--check-only" in sys.argv:
     print(json.dumps(dict(checks)))
-    raise SystemExit(0 if all(ok for _,ok in checks) else 1)
+    raise SystemExit(0 if all(ok for name,ok in checks if name not in backup) else 1)
 for unit, ok in checks:
     if ok is None:
         continue
@@ -85,7 +103,8 @@ for unit, ok in checks:
             if active in ("cwnu-public-blue.sock", "cwnu-public-green.sock"):
                 slot = active.removeprefix("cwnu-").removesuffix(".sock")
                 subprocess.run(["systemctl","--user","restart",f"cwnu-demo-slot@{slot}.service"], check=True)
-        subprocess.run(["systemctl","--user","restart","cwnu-demo-" + unit + ".service"], check=True)
+        service = "cloudflare" if unit == "cloudflare-public" else unit
+        subprocess.run(["systemctl","--user","restart","cwnu-demo-" + service + ".service"], check=True)
         last = int(time.time())
     if failures:
         print(f"{unit}: {failures} consecutive failed checks", flush=True)
@@ -93,5 +112,5 @@ for unit, ok in checks:
 temp = state_file.with_suffix(".new")
 temp.write_text(json.dumps(state))
 temp.replace(state_file)
-if any(v["failures"] for v in state.values()):
+if any(state[name]["failures"] for name,ok in checks if ok is not None and name not in backup):
     raise SystemExit(1)

@@ -26,6 +26,12 @@ if parts.scheme!="https" or not parts.hostname or parts.username or parts.passwo
 print(site)
 PY
 )
+cloudflare="$state/cloudflare"
+if [[ -f "$cloudflare/enabled" ]]; then
+    site=$(cat "$cloudflare/url")
+    [[ "$site" =~ ^https://[a-z0-9-]+\.trycloudflare\.com$ ]]
+    export PYTHONPATH="$demo/runtime/cloudflare-websockets-17.4${PYTHONPATH:+:$PYTHONPATH}"
+fi
 run=$(mktemp -d "$state/attempts/$sha.XXXXXXXX")
 export DEMO_CHECK_ARCHIVE="$run"
 previous=$(readlink -e "$demo/current" || true)
@@ -85,13 +91,20 @@ if [[ $recorded == 0 && ! -s "$run/staged-check.json" ]]; then
     "$python" -m evaluation.additional_holdout.verify_promotion http://127.0.0.1:19929 "$sha" \
         "$exam" "$run/origin-check.json" --archive "$run/origin"
 fi
-systemctl --user enable --now cwnu-demo-ingress.service cwnu-demo-health.timer
+if [[ -f "$cloudflare/enabled" ]]; then
+    systemctl --user enable --now cwnu-demo-cloudflare.service cwnu-demo-cloudflare-edge.socket cwnu-demo-cloudflare-edge.service
+else
+    systemctl --user enable --now cwnu-demo-ingress.service
+fi
+systemctl --user enable --now cwnu-demo-health.timer
 if [[ $recorded == 1 ]]; then
     systemctl --user start cwnu-demo-health.service
     exit 0
 fi
 declare -a public_api=()
-if [[ -f "$state/student-site/enabled" ]]; then public_api+=(--api-origin "$(cat "$state/student-site/api")"); fi
+if [[ ! -f "$cloudflare/enabled" && -f "$state/student-site/enabled" ]]; then
+    public_api+=(--api-origin "$(cat "$state/student-site/api")")
+fi
 "$python" -m evaluation.additional_holdout.verify_promotion "$site" "$sha" \
     "$exam" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
 verified=1
