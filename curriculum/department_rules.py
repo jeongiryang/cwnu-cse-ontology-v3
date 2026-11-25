@@ -15,7 +15,7 @@ from .university_graph import DEPARTMENTS, DOC, norm
 BUNDLE = ROOT / "data" / "university-department-rules.json.gz"
 FIELDS = {"certificate": "학과(전공) 지정 자격증", "thesis": "졸업 논문 대체 요건"}
 REVISION_QUERY = """MATCH (:UniversityDoc {id:$doc,sha256:$sha})-[:HAS_DEPARTMENT_RULES]->
-    (edition:UniversityRuleEdition {id:$revision}) RETURN edition.count AS count"""
+    (edition:UniversityRuleEdition:University2026 {id:$revision,edition:$sha}) RETURN edition.count AS count"""
 READ_RULES = """UNWIND $ids AS id
     MATCH (rule:UniversityDepartmentRule {revision:$revision,id:id})-[:GROUNDED_IN]->(row:UniversityEvidence)
     RETURN rule.id AS id,row.id AS source,rule.page AS page,rule.kind AS kind,rule.college AS college,
@@ -47,12 +47,12 @@ def install(session):
         stored = tx.run("""UNWIND $records AS data
             MATCH (:UniversityPage {physical:data.page})-[:HAS_EVIDENCE]->(source:UniversityEvidence {id:data.source})
             MERGE (r:UniversityDepartmentRule {revision:$revision,id:data.id})
-            SET r += data MERGE (r)-[:GROUNDED_IN]->(source)
-            RETURN count(r) AS count""", records=records, revision=revision).single(strict=True)
+            SET r += data, r:University2026, r.edition=$sha MERGE (r)-[:GROUNDED_IN]->(source)
+            RETURN count(r) AS count""", records=records, revision=revision, sha=ORIGINAL_SHA256).single(strict=True)
         if stored["count"] != len(records):
             raise ValueError("A printed department rule has no matching source row")
         tx.run("""MATCH (d:UniversityDoc {id:$doc,sha256:$sha})
-            MERGE (e:UniversityRuleEdition {id:$revision}) SET e.count=$count
+            MERGE (e:UniversityRuleEdition {id:$revision}) SET e:University2026,e.edition=$sha,e.count=$count
             MERGE (d)-[:HAS_DEPARTMENT_RULES]->(e) RETURN e.id""",
                count=len(records), **params).single(strict=True)
     session.execute_write(load)

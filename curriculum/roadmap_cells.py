@@ -128,7 +128,7 @@ def install(session):
     if len({r["id"] for r in records})!=len(records):
         raise ValueError("Duplicate roadmap cell and course")
     installed=session.run("""MATCH (:UniversityDoc {id:$doc,sha256:$sha})-[:HAS_ROADMAP_EDITION]->
-                      (e:UniversityRoadmapEdition {id:$revision}) RETURN e.count AS n""",
+                      (e:UniversityRoadmapEdition:University2026 {id:$revision,edition:$sha}) RETURN e.count AS n""",
                           doc=DOC,sha=ORIGINAL_SHA256,revision=digest).single()
     if installed and installed["n"]==len(records):
         return digest
@@ -141,15 +141,15 @@ def install(session):
                 WHERE o.id IN r.offering_ids
                 WITH r,u,course,collect(o) AS offerings
                 MERGE (p:UniversityRoadmapPlacement {id:r.id, revision:$revision})
-                SET p.page=r.page,p.department=r.department,p.name=r.name,p.code=r.code,
+                SET p:University2026,p.edition=$sha,p.page=r.page,p.department=r.department,p.name=r.name,p.code=r.code,
                     p.year=r.year,p.term=r.term,p.ability=r.ability,p.lines=r.lines,p.bounds=r.bounds
                 MERGE (p)-[:GROUNDED_IN]->(u)
                 FOREACH (offering IN offerings | MERGE (p)-[:PLACES_OFFERING]->(offering))
-                RETURN count(p) AS installed""",records=records[i:i+250],revision=digest).single(strict=True)
+                RETURN count(p) AS installed""",records=records[i:i+250],revision=digest,sha=ORIGINAL_SHA256).single(strict=True)
             if result["installed"]!=len(records[i:i+250]):
                 raise ValueError("Roadmap placement missing source row or offering")
         doc=tx.run("""MATCH (d:UniversityDoc {id:$doc,sha256:$sha})
-                      MERGE (e:UniversityRoadmapEdition {id:$revision}) SET e.count=$n
+                      MERGE (e:UniversityRoadmapEdition {id:$revision}) SET e:University2026,e.edition=$sha,e.count=$n
                       MERGE (d)-[:HAS_ROADMAP_EDITION]->(e) RETURN e.id AS revision""",
                    doc=DOC,sha=ORIGINAL_SHA256,revision=digest,n=len(records)).single(strict=True)
         return doc["revision"]
