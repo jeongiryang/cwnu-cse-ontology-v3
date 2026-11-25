@@ -135,4 +135,24 @@ def scoped_writer_values(summary):
     if grouped:values["편람의 개설 구분과 해당 열의 기재 예시"]=grouped
     if year:=summary.get("질문한 학년의 편성 여부"):
         values["학생이 제시한 학년의 편성 여부"]=year
+    if stated:=summary.get("학생이 적은 수치의 대조"):
+        values["학생이 적은 수치의 대조"]=stated
     return values
+
+
+def stated_duration(question, rows, session_labels):
+    if not re.search("적었|적어|써놨|썼|뒤집|바꿔|착각|맞나|맞아",question):
+        return None
+    match=re.search(r"(?<![\d.])([0-9]+(?:\.[0-9]+)?)\s*주(?!당|관)",question)
+    if not match:return None
+    entered=float(match[1])
+    matching=[];different=[]
+    for row in rows:
+        weeks=row.get("practical_weeks")
+        if not isinstance(weeks,(int,float)):continue
+        scope=session_labels.get(row["id"],row.get("department")) or "공통 교양"
+        target=matching if weeks==entered else different
+        if scope not in target:target.append(scope)
+    if not matching and not different:return None
+    return {"학생이 적은 실습기간":f"{entered:g}주","편람에서 일치하는 개설 구분 예시":matching[:2],
+            "다른 기간을 명시한 개설 구분 예시":different[:2]}

@@ -457,6 +457,10 @@ class DegreeCourseLookup(unittest.TestCase):
         plan=self.uni.catalog_lookup(question,["컴퓨터공학과"])
         both=self.uni.retrieve(plan)[0]["질문한 과목별 편성학기 표기"]
         self.assertEqual([r["모든 해당 행에 공통인 값"]["편성학기"] for r in both],["하계·동계","1학기·2학기"])
+        plan=self.uni.select("표준현장실습3을 6주짜리라고 적었는데 학점과 실습 주 수를 뒤집었나요?")
+        compared=self.uni.retrieve(plan)[0]["동명과목의 요청 열 대조"]["학생이 적은 수치의 대조"]
+        self.assertIn("인공지능화학공학과",compared["편람에서 일치하는 개설 구분 예시"])
+        self.assertIn("법학과",compared["다른 기간을 명시한 개설 구분 예시"])
 
     def test_homonymous_courses_can_answer_shared_columns(self):
         plan=self.uni.select("표준현장실습4는 몇 주이고 몇 학점인가요?")

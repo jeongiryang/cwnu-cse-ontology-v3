@@ -5,7 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
-from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, scoped_writer_values, student_year, year_placement
+from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, scoped_writer_values, stated_duration, student_year, year_placement
 from .roadmap_cells import offering_index, placement_packet, placement_request
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, repeated_credit_change
@@ -330,7 +330,7 @@ class UniversityKnowledge:
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
             if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
-                    "course_obligation":obligation,"student_year":current_year}
+                    "course_obligation":obligation,"student_year":current_year,"question":question}
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
               "bound_catalogue_field":len(fields)==1 and not obligation,"title_only":title_only,"verify_offering":verify_offering}
         if obligation:
@@ -454,7 +454,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","roadmap_cells") or lookup.get("title_only") or lookup.get("course_obligation")
+        if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","term_comparison","roadmap_cells") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
@@ -695,6 +695,8 @@ class UniversityKnowledge:
                                                          plan["fields"],self.session_labels)
                 if plan.get("student_year"):
                     packet["동명과목의 요청 열 대조"]["질문한 학년의 편성 여부"]=year_placement(offerings,plan["student_year"])
+                if "practical_weeks" in plan["fields"] and (stated:=stated_duration(plan.get("question",""),offerings,self.session_labels)):
+                    packet["동명과목의 요청 열 대조"]["학생이 적은 수치의 대조"]=stated
             if plan.get("verify_offering") or plan.get("course_obligation"):
                 groups={}
                 for item in choices:

@@ -184,6 +184,8 @@ def writer_input(question, payload, pages, interview=False):
             system+=" '관련학과'는 표에 적힌 문의처다. 개설 구분과 구별한다."
         if "실습기간(주)" in summary["질문한 항목"]:
             system+=" 실습기간은 총 주 수다. 주당 수업 시수와 구별한다."
+        if "학생이 적은 수치의 대조" in summary:
+            system+=" 학생이 적은 수치가 일부 학과에서는 맞으면 그 조건부터 알려준다."
         if "질문한 학년의 편성 여부" in summary:
             system+=" 제시된 학년의 편람상 편성 여부부터 답한다. 실제 접수 승인은 별도다."
         if summary["학생의 개설 구분 확인 필요"]:
@@ -550,7 +552,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         common=table.get("모든 해당 행에 공통인 값",{})
         fields=set(summary["질문한 항목"])
         if (not summary["학생의 개설 구분 확인 필요"] and len(common)==len(fields) and
-                0<len(fields)<=2 and "질문한 학년의 편성 여부" not in summary):
+                0<len(fields)<=2 and "질문한 학년의 편성 여부" not in summary and "학생이 적은 수치의 대조" not in summary):
             instruction="학생이 묻는 공통 편성값을 단위까지 적어 간결한 한 문장으로 답한다."
             async with aclosing(stream_source_fields(models,instruction,common,list(common.values()),info)) as stream:
                 async for part in stream:yield part
