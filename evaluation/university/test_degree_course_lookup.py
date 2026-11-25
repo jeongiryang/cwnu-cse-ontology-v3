@@ -5,7 +5,8 @@ import unittest
 from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
-from curriculum.catalogue_writer import competency_fields, generated_section, ordered_fields, stream_source_fields
+from curriculum.catalogue_writer import (competency_fields, course_threshold_fields, generated_section,
+                                        offering_scope_fields, ordered_fields, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
@@ -139,6 +140,10 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(roles["전공필수"]["해당 편성에서 이 과목 자체가 필수"])
         self.assertFalse(roles["전공필수"]["학점 합계만으로 이 과목 이수를 대체할 수 있음"])
         self.assertFalse(roles["전공선택"]["해당 편성에서 이 과목 자체가 필수"])
+        parts=offering_scope_fields(packet)
+        self.assertEqual([v[1]["이 편성에서 해당 과목을 반드시 이수해야 함"] for v in parts],[True,False])
+        self.assertTrue(all(v[1]["다른 전공필수 과목의 이수 여부"]=="미제출" for v in parts))
+        self.assertEqual(parts[-1][1]["확인할 학생 정보"],"소속 학과")
 
     def test_course_credit_does_not_require_a_department_to_explain_fixed_targets(self):
         question="대학영어Ⅰ이 2학점인 건 아는데 이것 때문에 졸업 총학점 목표 자체가 내려가진 않죠? 단일전공 26학번이에요."
@@ -148,6 +153,11 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(any("졸업학점" in rule for rule in data["적용 근거"]))
         self.assertIn(2,[r["편성학점"] for r in data["교과목"]])
         self.assertNotIn("질문에 명시한 학과의 기준",data)
+        _,facts,anchors=course_threshold_fields(data)[0]
+        self.assertEqual(facts["졸업 기준의 적용 시점"],"입학 시 교육과정")
+        self.assertFalse(facts["개별 수강이 졸업 기준을 변경함"])
+        self.assertIn("2학점",anchors)
+        self.assertFalse(course_threshold_fields({**data,"적용 근거":[]}))
 
     def test_required_language_score_and_degree_thesis_are_distinct_sources(self):
         plan=self.uni.select("졸업인증 서류에 영어 FLEX 629점을 적었어요. 컴공 학생과 영어영문학과의 점수 기준이 각각 얼마인가요?")

@@ -13,6 +13,53 @@ def source_labels(anchors):
     return [tuple(normalized(v) for v in (a if isinstance(a,tuple) else (a,)) if v) for a in anchors if a]
 
 
+def course_threshold_fields(facts):
+    courses=facts.get("교과목",[])
+    if len(courses)!=1 or facts.get("개별 과목 이수로 바뀌는 졸업 기준 학점")!=0:return []
+    policy=next((m[1] for rule in facts.get("적용 근거",[])
+                 if (m:=re.search(r"졸업학점[^.\n]*?(입학\s*시\s*교육과정)(?:을|를)\s*적용",rule))),None)
+    if not policy:return []
+    course=courses[0]
+    credits=f'{course["편성학점"]:g}학점'
+    fields={"과목":course["과목"],"이 과목을 이수해 얻는 학점":credits,"졸업 기준의 적용 시점":policy,
+            "개별 수강이 졸업 기준을 변경함":False}
+    anchors=[course["과목"],credits,"졸업"]
+    limits=facts.get("질문에 명시한 학과의 기준",[])
+    if len(limits)>1:return []
+    if limits:
+        fields["학생이 지정한 과정의 졸업 기준"]=limits[0]
+        anchors.append(f'{limits[0]["졸업총학점"]:g}학점')
+    return [("과목을 들어 얻는 학점과 입학 시 정해지는 졸업 기준을 연결해 설명한다. "
+             "기준을 낮추는지부터 답하고 과목 학점은 수치로 안내한다. 자료 구조나 건수는 언급하지 않는다.",fields,anchors)]
+
+
+def offering_scope_fields(evidence):
+    groups=evidence.get("개설 구분에 따른 편성값",[])
+    if not 1<len(groups)<=3 or not all(g.get("이수구분") and g.get("개설 구분 예시") for g in groups):return []
+    obligation=evidence.get("개별 이수 의무 비교")
+    if obligation and not all("해당 편성에서 이 과목 자체가 필수" in g for g in groups):return []
+    name=evidence["같은 이름의 편성 과목"][0]["과목"]
+    sections=[]
+    for row in sorted(groups,key=lambda g:not g.get("해당 편성에서 이 과목 자체가 필수",False)):
+        school=row["개설 구분 예시"][0]
+        data={"과목":name,"이 편성의 예시 학과":school,"이 학과에서의 이수구분":row["이수구분"]}
+        anchors=[school,row["이수구분"]]
+        if row.get("학점") is not None:
+            credits=f'{row["학점"]:g}학점'
+            data["이 학과의 편성학점"]=credits
+            anchors.append(credits)
+        instruction="예시 학과를 조건으로 명시한 뒤 이 과목의 이수구분과 주어진 학점을 말한다."
+        if obligation:
+            data["이 편성에서 해당 과목을 반드시 이수해야 함"]=row["해당 편성에서 이 과목 자체가 필수"]
+            data["다른 전공필수 과목의 이수 여부"]="미제출"
+            instruction+=" 이 과목 하나의 이수 의무만 판단한다. 학점 합계나 다른 필수과목을 모두 채웠다고 단정하지 않는다."
+        if len(sections)==len(groups)-1:
+            data["확인할 학생 정보"]="소속 학과"
+            instruction+=" 문장 끝에 학생의 학과를 묻는다."
+        sections.append((instruction,data,anchors))
+    return sections
+
+
 def competency_fields(question, table):
     if table.get("표")!="핵심역량 연계성":
         return []

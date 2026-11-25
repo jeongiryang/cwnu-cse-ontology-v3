@@ -6,7 +6,9 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import competency_fields, cohort_sections, degree_sections, ledger_subtotal_sections, ordered_fields, recommendation_sections, stream_source_fields
+from .catalogue_writer import (competency_fields, cohort_sections, course_threshold_fields, degree_sections,
+                               ledger_subtotal_sections, offering_scope_fields, ordered_fields,
+                               recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 
@@ -492,7 +494,8 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
+    sections=(ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
+              or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence))
     if sections:
         for i,(instruction,data,anchors) in enumerate(sections):
             first=True
