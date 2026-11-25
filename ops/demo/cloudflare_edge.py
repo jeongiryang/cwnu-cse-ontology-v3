@@ -15,13 +15,13 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Respon
 from starlette.routing import Route, WebSocketRoute
 from starlette.websockets import WebSocketDisconnect, WebSocketState
 
-from student_site import StudentPage, render
+from ops.demo.student_site import StudentPage, render
 
 
 DEMO = Path.home() / "projects/cwnu-cse-ontology-v3/demo"
 STATE = DEMO / "private/university-2026/public-rollout/cloudflare"
 ORIGIN = "http://127.0.0.1:19929"
-HEADERS = ("content-type", "cache-control", "x-cwnu-environment", "x-cwnu-build", "x-cwnu-request-id")
+HEADERS = ("content-type", "x-cwnu-environment", "x-cwnu-build", "x-cwnu-request-id", "x-cwnu-slot")
 BANNER = re.compile(rb"\|\s+(https://[a-z0-9-]+\.trycloudflare\.com)\s+\|")
 ASSET = re.compile(r"(?:student-client|student-socket|answer-view)-[0-9a-f]{16}\.js")
 
@@ -122,7 +122,10 @@ def create():
 
     @asynccontextmanager
     async def lifespan(app):
-        async with httpx.AsyncClient(timeout=httpx.Timeout(48, connect=4), trust_env=False) as client:
+        # The public gateway chooses a rollout slot at TCP accept. Each new question
+        # must reach the current slot while an earlier socket finishes its own stream.
+        limits = httpx.Limits(max_connections=100, max_keepalive_connections=0)
+        async with httpx.AsyncClient(timeout=httpx.Timeout(48, connect=4), limits=limits, trust_env=False) as client:
             app.state.client = client
             tasks = [asyncio.create_task(update_address(client)), asyncio.create_task(update_backup())]
             try:
@@ -156,6 +159,7 @@ def create():
         except (httpx.HTTPError, ClientDisconnect):
             return JSONResponse({"detail": "운영 서버에 연결하지 못했습니다."}, status_code=502)
         visible = {k: upstream.headers[k] for k in HEADERS if k in upstream.headers}
+        visible["cache-control"] = "no-store"
         return StreamingResponse(upstream.aiter_bytes(), status_code=upstream.status_code, headers=visible,
                                  background=BackgroundTask(upstream.aclose))
 
