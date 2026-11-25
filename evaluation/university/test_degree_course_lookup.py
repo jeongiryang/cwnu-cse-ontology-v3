@@ -212,6 +212,22 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual((fact["적용 대상"],fact["최소 점수"]),("컴퓨터공학과",80))
         self.assertNotIn("기준 충족",fact)
 
+    def test_followup_asks_for_a_new_column_of_the_graph_verified_course(self):
+        previous={"n":1,"q":"표준현장실습4의 학수번호는요?","resolved":"표준현장실습4의 학수번호는요?",
+                  "a":"표준현장실습4의 학수번호는 CDA0173입니다.","subjects":[]}
+        plan=asyncio.run(resolve(self.knowledge,None,"그건 실습기간이 몇 주인가요?",[previous]))
+        self.assertEqual(plan["action"],"lookup")
+        self.assertIn("CDA0173",plan["lookup"])
+        packet,rows=self.uni.retrieve(self.uni.catalog_lookup(plan["lookup"],plan["course_subjects"]))
+        self.assertTrue(any(r.get("code")=="CDA0173" for r in rows))
+        self.assertIn("실습기간",json.dumps(packet,ensure_ascii=False))
+        previous["a"]="학수번호는 XYZ1234입니다."
+        other=asyncio.run(resolve(self.knowledge,None,"그건 실습기간이 몇 주인가요?",[previous]))
+        self.assertNotIn("XYZ1234",other["lookup"])
+        first=asyncio.run(resolve(self.knowledge,None,"그걸 우리 학과에서 인정해 준대요? 이름을 써 주세요.",[]))
+        self.assertEqual(first["action"],"clarify")
+        self.assertEqual(len(first["missing_fields"]),2)
+
     def test_major_application_context_keeps_same_course_retake_policy(self):
         q="복수전공 신청 뒤 같은 과목을 다시 이수하면 2학점과 이번 2학점이 총 취득학점에 두 번 들어가나요?"
         plan=self.uni.select(q)

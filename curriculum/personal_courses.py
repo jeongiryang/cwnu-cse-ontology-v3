@@ -80,6 +80,8 @@ def forecast(knowledge, courses, result, question):
     scenario={"전체내역":ctx["complete"],"기존인정중복산입":False,"가정과목":[c["course_name"] for c in courses],
               "과목별처리":additions,"현재인정총학점":before["total"]["earned"],
               "예상인정총학점":after["total"]["earned"],"인정총학점변화":after["total"]["earned"]-before["total"]["earned"]}
+    if not ctx["complete"]:
+        scenario.update(부분목록=True,전체졸업확정가능=False)
     only_total=re.search("예상총학점|총학점.{0,8}(?:얼마|몇)",q) and not re.search(
             "판정|충족|부족|누락|졸업가능|학점차|영역|전필|전공필수|교양합계|졸업잔여",q)
     if not only_total:
@@ -99,7 +101,7 @@ def personal_course_answer(knowledge, question, result):
     # With an active upload, a displayed verdict or marked grade identifies the ledger.
     shown=bool(re.search(r"(?:수강중|철회|미취득|낙제|누락|미충족|확인필요).{0,10}(?:적혀|적힌|표시|나오|떴|뜨|찍혀|기재)|(?:판정결과|이전판정|방금판정)",q))
     personal=shown or bool(re.search("파일|성적표|첨부|올린|올려|올렸|제출|이수(?:과목)?목록|내역|[내제]이력|[내제]기록|내표|제표|이표로|엑셀",q))
-    if hypothetical and (personal or re.search("(?:내|제)(?:총|졸업|전필|기초|성적|교양|전공)",q)) and re.search("이수|인정|취득|수강|다시들|한번더",q):
+    if hypothetical and (personal or re.search("(?:내|제)(?:총|졸업|전필|기초|성적|교양|전공)",q)) and re.search("이수|인정|취득|수강|다시들|한번더|넣었|넣는|넣으면",q):
         courses=course_rows(knowledge,question)
         return forecast(knowledge,courses,result,question)
     if not personal or not re.search("이수|인정|잡혔|잡힌|잡히|들어갔|들어간|포함|반영|수강중|취득|확인됐|누락|빠졌",q):return None

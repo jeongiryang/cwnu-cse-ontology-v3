@@ -199,6 +199,10 @@ async def resolve(knowledge,models,question,prior,audit=None):
             return {"action":"lookup","lookup":question,"historical_year":plan["year"],
                     "historical_subject":plan["subjects"][0],"turns":[] if historical.plan(question) else [prior[-1]["n"]]}
     if not prior:
+        if (not audit and re.match(r"(?:그게|그건|그걸|그거)(?:우리|저희|제)(?:학과|전공|과)",q)
+                and not identifiers(question) and not departments(knowledge,question)
+                and not getattr(getattr(knowledge,"university",None),"named_courses",lambda text:[])(question)):
+            return {**clarify(question,"확인할 규정·항목"),"missing_fields":["소속 학과·전공","확인할 과목 또는 제도"]}
         if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
             return clarify(question,"비교 대상")
         if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and unbound_reference(knowledge,question,audit):
@@ -253,14 +257,26 @@ async def resolve(knowledge,models,question,prior,audit=None):
         return check_scope(knowledge,resumed,audit)
     # A named course supplies its own referent. Keep the prior department as a
     # search preference, without restricting common courses to department-owned rows.
-    if catalog_lookup and not audit and not pending and re.search("그(?:과목|수업|강좌|교과목)",q) and len(q)<=48 and not identifiers(question) and not university.named_courses(question) and not re.search("아까|처음|재수강|다른|아니|대신|비교|둘|같이|이어서",q):
+    course_reference = (re.search("그(?:과목|수업|강좌|교과목)",q)
+                        or re.match("그(?:건|게|거|건요)",q) and re.search("실습기간|몇주|시수|영문명|학수번호|편성학기|이수구분|몇학점",q))
+    if catalog_lookup and not audit and not pending and course_reference and len(q)<=48 and not identifiers(question) and not university.named_courses(question) and not re.search("아까|처음|재수강|다른|아니|대신|비교|둘|같이|이어서",q):
         scope=last.get("subjects") or departments(knowledge,last["resolved"])
         refs=last.get("catalogue_focus") or list(dict.fromkeys(university.units[k]["code"] for k in university.course_evidence(last["resolved"],scope)))
+        answer=last.get("a","")
+        if (len(refs)>1 and re.search("학수번호|과목코드|과목번호",norm(last["resolved"]))
+                and not re.search("예시|예를|예컨대|같은이름|학과마다|확인.{0,4}필요|여러",norm(answer))):
+            stated=identifiers(answer)
+            if len(stated)==1 and stated<=set(refs):
+                refs=list(stated)
         if len(refs)==1:
             resolved=refs[0]+" "+question
             if catalog_lookup(resolved,scope):return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
         if len(refs)>1:
             labels=[university.units[university.by_code[c][0]]["name"] for c in refs if c in university.by_code]
+            if labels and len(set(labels))==1 and re.search("실습기간|몇주|시수|학년|학기|이수구분|학점",q):
+                resolved=labels[0]+" "+question
+                if catalog_lookup(resolved,scope):
+                    return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
             return clarify(question,"교과목",list(dict.fromkeys(labels))[:6],turns=[last["n"]])
     if catalog_lookup and not pending and not audit and not re.search("아까|방금|앞서|그(?:과목|수업|중|둘)|같이|함께|말고|이전에|앞에서|다시",q):
         previous_scope=next((t for t in reversed(prior) if t.get("subjects")),None)

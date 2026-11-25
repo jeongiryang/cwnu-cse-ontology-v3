@@ -88,6 +88,29 @@ class AuditDecisions(unittest.TestCase):
         self.assertEqual(sections[0][2],["2개","사회","자연"])
         self.assertEqual(sections[1][2],["디지털","분석실습","정보활용"])
 
+    def test_partial_workbook_hypothesis_keeps_an_already_recognized_course(self):
+        result=audit(self.knowledge,(self.directory/"XLS-07.xlsx").read_bytes(),year=2026,track="단일전공",
+                     admission="일반",mode="list",complete=False,english_exempt=False,international=False)
+        q="일부 과목만 표시한 파일에 알고리즘을 넣었다고 가정하면 학교 졸업이 확정인가요?"
+        facts,_,_=personal_course_answer(self.knowledge,q,result)
+        self.assertFalse(facts["전체졸업확정가능"])
+        self.assertEqual(facts["예상인정총학점"],facts["현재인정총학점"])
+        self.assertTrue(facts["과목별처리"][0]["기존이수인정"])
+        self.assertFalse(facts["과목별처리"][0]["가정에서새로산입"])
+
+    def test_earned_general_course_and_unmet_foundation_area_keep_their_sources(self):
+        book=self.directory.parent/"student_field"/"sheets"/"S5-X015.xlsx"
+        result=audit(self.knowledge,book.read_bytes(),year=2026,track="단일전공",admission="일반",
+                     mode="transcript",complete=True,english_exempt=False,international=False)
+        q="제 성적표에서 컴공 기초교양 영역과 최종 판정을 알려 주세요."
+        claims,_,_=select_audit(q,result)
+        packet,sources=audit_packet(self.knowledge,claims,result,q)
+        table=packet["과목 이수와 기초교양 영역 충족 대조"]
+        self.assertEqual(table["파일 전체 졸업 인정 총학점"],130)
+        self.assertEqual(table["학점이 인정된 과목"][0]["학수번호"],"GEA8811")
+        self.assertTrue(any("이공계열" in m for m in table["충족되지 않은 영역의 원문 이수방법"]))
+        self.assertTrue(any(r.get("course_code")=="GEA8811" for r in sources))
+
     def test_confirmed_subtotal_stays_bound_to_pending_rows_and_secondary_course_lookup(self):
         question="제 표에 번호가 뒤바뀐 두 줄이 있어요. 확실한 다른 과목들 합만 계산하고 무엇을 대조할지 알려주세요."
         ledger={"recognized":[],"issues":[{"row":"이수내역!5"}],"rules":[{"key":"total","earned":9,"required":130}]}

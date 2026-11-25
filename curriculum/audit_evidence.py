@@ -32,6 +32,23 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     rules=facts.get("요건",[])
     missing={norm(name) for r in rules for name in r.get("missing_items",[])}
     rows=[r for r in knowledge.courses if norm(r["course_name"]) in missing and r.get("category")=="전공필수"]
+    foundation_sources=[]
+    unfilled={norm(area) for rule in rules if rule.get("key")=="foundation_areas" for area in rule.get("missing_items",[])}
+    taken=[r for r in ledger.get("recognized",[]) if r.get("category")=="기초교양" and norm(r.get("area","")) in unfilled]
+    if taken:
+        methods=[r for r in knowledge.rules if r.get("kind")=="Requirement" and r.get("category")=="기초교양"
+                 and norm(r.get("area","")) in unfilled and r.get("method")]
+        if methods:
+            foundation_sources.extend(methods)
+            codes={r.get("code") for r in taken}
+            foundation_sources.extend(c for c in knowledge.courses if c["course_code"] in codes)
+            facts["과목 이수와 기초교양 영역 충족 대조"]={
+                "학점이 인정된 과목":[{"과목":r["name"],"학수번호":r["code"],"편성 영역":r["area"]} for r in taken],
+                "충족되지 않은 영역의 원문 이수방법":list(dict.fromkeys(r["method"] for r in methods))}
+            if ledger.get("record_complete") and re.search("최종|전체.*판정",question):
+                total=next((r for r in ledger.get("rules",[]) if r["key"]=="total"),{})
+                if "earned" in total:
+                    facts["과목 이수와 기초교양 영역 충족 대조"]["파일 전체 졸업 인정 총학점"]=total["earned"]
     if rows:
         facts["미이수필수과목상세"]=[{"과목":r["course_name"],"학수번호":r["course_code"],
                                    "편성학점":r["credits"],"이수구분":r["category"]} for r in rows]
@@ -61,7 +78,7 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
         rows.extend(c for c in course_rows(knowledge,question) if c["course_name"] in course_status)
     if extra:
         facts["질문에서 지정한 항목"]=extra
-    return facts,list({r["id"]:r for r in [*rows,*offerings]}.values())
+    return facts,list({r["id"]:r for r in [*rows,*foundation_sources,*offerings]}.values())
 
 
 def compound_ledger_fields(knowledge,question,ledger):
