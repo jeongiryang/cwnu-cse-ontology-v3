@@ -23,18 +23,18 @@ def carry(source, target, name):
         temporary.replace(target/name)
 
 
-def run(root, extra, fixtures, previous, frozen, fixed, url):
+def run(root, extra, fixtures, previous, frozen, fixed, url, *, closed_inputs=False):
     # The same script also works when installed next to report.py outside the frozen application.
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from report import pairs, sealed
     if not re.fullmatch(r"[0-9a-f]{40}",fixed):
         raise ValueError("The exact deployed commit is required for the separate retest")
-    sealed(root,previous,frozen)
+    sealed(root,previous,frozen,include_internal=closed_inputs)
     with ExitStack() as stack:
         client=stack.enter_context(httpx.Client(base_url=url,trust_env=False,timeout=55))
         streams=[]
         for i,(label,(source,target),size) in enumerate(pairs(root,frozen,fixed,True)):
-            if len(read(source/"judgments.json"))!=size:
+            if not closed_inputs and len(read(source/"judgments.json"))!=size:
                 raise ValueError("Finish and review the frozen first attempts first")
             target.mkdir(parents=True,exist_ok=True)
             for name in ("cases.json","sheets.json"):carry(source,target,name)
@@ -62,12 +62,22 @@ def run(root, extra, fixtures, previous, frozen, fixed, url):
             if [r["key"] for r in records(arm.log)]!=[c["key"] for c in cases]:
                 raise ValueError("Incomplete post-fix retest")
             seal={"build":fixed,"rows":len(cases),"sheets":len(arm.files),
-                  "sha256":hashlib.sha256(arm.log.read_bytes()).hexdigest(),"completed_utc":utc(),"stage":"post_fix_retest"}
-            (arm.directory/"capture-seal.json").write_text(json.dumps(seal),encoding="utf8")
+                  "sha256":hashlib.sha256(arm.log.read_bytes()).hexdigest(),"stage":"post_fix_retest"}
+            receipt=arm.directory/"capture-seal.json"
+            if receipt.exists():
+                previous_seal=read(receipt)
+                if any(previous_seal.get(k)!=v for k,v in seal.items()):
+                    raise ValueError("An already sealed replay changed in "+arm.directory.name)
+            else:
+                pending=receipt.with_suffix(".pending")
+                pending.write_text(json.dumps({**seal,"completed_utc":utc()}),encoding="utf8")
+                pending.replace(receipt)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     for name in ("root","extra","fixtures"):parser.add_argument(name,type=Path)
     for name in ("previous","frozen","fixed","url"):parser.add_argument(name)
+    parser.add_argument("--closed-inputs",action="store_true",
+                        help="Capture after verifying every original answer seal while independent grading continues.")
     run(**vars(parser.parse_args()))
