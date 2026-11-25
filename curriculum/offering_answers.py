@@ -126,21 +126,33 @@ def offering_answer_fields(evidence, question=""):
     results = {}
     anchors = []
     empty = []
+    duration = columns.get("실기시수",{}).get("실기 칸에 기간 단위로 적힌 값")
     for col,f in columns.items():
         if f.get("이 항목을 명시한 편성행 수")==0:
-            empty.append(col)
+            if col!="실기시수" or not duration:
+                empty.append(col)
             continue
         group, required = column_result(col,f)
         if group is None:
             return []
+        if col=="실기시수" and duration:
+            if count := group.pop("공란인 개설 구분 수",None):
+                group["주당 시수가 기재되지 않은 개설 구분 수"]=count
+            if school := group.pop("공란인 편성",None):
+                group["주당 시수가 기재되지 않은 개설 구분"]=school
         results[col] = group
         anchors.extend(required)
     clarification = summary["학생의 개설 구분 확인 필요"]
-    instruction = ("기재된 열의 값과 단위를 원표대로 알려준다. 학점, 전체 실습 주 수, 주당 수업 시수는 "
-                   "각각 독립된 열이다. 같은 숫자라도 해당 단위를 모두 쓰고, 일부 행에만 적힌 값은 범위를 밝힌다.")
+    instruction = ("주어진 열의 값과 단위만 원표대로 알려준다. 숫자가 같아도 각 열의 단위를 모두 쓰고, "
+                   "일부 행에만 값이 있으면 그 범위를 밝힌다. 입력에 없는 열에는 어떤 설명도 덧붙이지 않는다.")
     if clarification:
         instruction += " 같은 이름의 과목은 어느 학과에서 수강할지 묻는다."
     sections = [(instruction,{**identity,"질문에 해당하는 원표 열":results},anchors)] if results else []
+    if duration:
+        sections.append(("실기 칸에 주 단위로 인쇄된 값은 전체 실습기간이며, 그 행에서 주당 실기시간은 "
+                         "별도 기재되지 않았다고 설명한다. 실제로 표기된 기간을 그대로 적는다.",
+                         {**identity,"실기 칸에 적힌 전체 실습기간":duration,"주당 실기시간으로 환산 가능":False},
+                         [*duration,"주당"]))
     if empty:
         hour_names = {"실기시수":("실기시수","실기 시간","실기 수업 시간"),"이론시수":("이론시수","이론 시간","이론 수업 시간")}
         sections.append(("원표의 열 이름을 적고 이 열의 값이 공란임을 짧게 말한다. "

@@ -13,7 +13,7 @@ from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
-from curriculum.offering_scope import scoped_writer_values, student_scope_values, year_placement
+from curriculum.offering_scope import scope_columns, scoped_writer_values, student_scope_values, year_placement
 from curriculum.offering_answers import offering_answer_fields
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
@@ -57,6 +57,12 @@ class StatedCredits(unittest.TestCase):
         values, blank = offering_answer_fields({"동명과목의 요청 열 대조":summary})
         self.assertCountEqual(values[2],["4학점","4주"])
         self.assertEqual(blank[1]["모든 해당 표에서 기재가 없는 열"],["실기시수"])
+        printed = scope_columns([{"id":"a","practical_weeks":4,"practical_hours":None}],
+                                {"실기시수":"practical_hours"},["practical_hours"],{})
+        self.assertEqual(printed["질문한 항목"]["실기시수"]["실기 칸에 기간 단위로 적힌 값"],["4주"])
+        section, = offering_answer_fields({"동명과목의 요청 열 대조":printed})
+        self.assertEqual(section[1]["실기 칸에 적힌 전체 실습기간"],["4주"])
+        self.assertFalse(section[1]["주당 실기시간으로 환산 가능"])
 
     def test_compares_all_reported_practicum_durations_in_season(self):
         def durations(weeks):

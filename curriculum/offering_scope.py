@@ -127,6 +127,12 @@ def scope_columns(rows, columns, fields, session_labels, *, example_limit=3):
         if missing:
             values[label]["미기재인 개설 구분 예시"]=missing[0]
             values[label]["미기재인 개설 구분 수"]=len(set(missing))
+    if "실기시수" in values:
+        # The practical-hours cell can contain a duration instead of weekly hours.
+        weeks = sorted({f'{r["practical_weeks"]:g}주' for r in rows
+                        if r.get("practical_hours") is None and isinstance(r.get("practical_weeks"),(float,int))})
+        if weeks:
+            values["실기시수"]["실기 칸에 기간 단위로 적힌 값"] = weeks
     return {"질문한 항목":values,"학생의 개설 구분 확인 필요":needs_scope,"조회한 개설 구분 수":len(scopes)}
 
 
@@ -156,7 +162,11 @@ def scoped_writer_values(summary):
                    for item in result.get("기재값과 개설 구분 예시",())]
         if result.get("미기재인 개설 구분 예시"):
             entries.append({"표의 개설 구분":result["미기재인 개설 구분 예시"],column:"이 열은 공란"})
-        grouped[column] = entries or "모든 해당 표에서 이 열은 공란"
+        if printed := result.get("실기 칸에 기간 단위로 적힌 값"):
+            grouped[column] = {"주당 시수가 적힌 예시":entries[:len(result.get("기재값과 개설 구분 예시",()))],
+                               "주당 시수 대신 실기 칸에 기재된 기간":printed}
+        else:
+            grouped[column] = entries or "모든 해당 표에서 이 열은 공란"
     values={}
     if common:values["모든 해당 행에 공통인 값"]=common
     if grouped:values["편람의 개설 구분과 해당 열의 기재 예시"]=grouped
@@ -184,8 +194,10 @@ def student_scope_values(summary):
     for column,field in summary["질문한 항목"].items():
         if "모든 해당 편성행의 값" in field:
             continue
+        printed_weeks = field.get("실기 칸에 기간 단위로 적힌 값")
         if not field.get("서로 다른 기재값 수"):
-            data[column]={"모든 해당 편성표에서 이 열은 공란":True}
+            data[column] = ({"주당 시수 기재가 있는 행 수":0,"실기 칸에 적힌 전체 기간":printed_weeks}
+                            if printed_weeks else {"모든 해당 편성표에서 이 열은 공란":True})
             continue
         groups=field["기재값과 개설 구분 예시"]
         total=field["서로 다른 기재값 수"]
@@ -195,9 +207,11 @@ def student_scope_values(summary):
         if len(groups)==total and all(g["해당 값의 개설 구분 수"]==1 for g in groups):
             detail["기재값별 해당 개설 구분"]={str(v):g["개설 구분 예시"] for v,g in zip(options,groups)}
         if missing:=field.get("미기재인 개설 구분 수"):
-            detail["빈 칸인 개설 구분 수"]=missing
+            detail["주당 시수를 명시하지 않은 개설 구분 수" if printed_weeks else "빈 칸인 개설 구분 수"]=missing
             if missing==1:
-                detail["빈 칸인 개설 구분"]=field["미기재인 개설 구분 예시"]
+                detail["주당 시수를 명시하지 않은 개설 구분" if printed_weeks else "빈 칸인 개설 구분"]=field["미기재인 개설 구분 예시"]
+        if printed_weeks:
+            detail["실기 칸에 주당 시수 대신 적힌 전체 기간"]=printed_weeks
         data[column]=detail
     return data
 
