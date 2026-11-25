@@ -54,7 +54,14 @@ else echo 'Unexpected gateway target' >&2; exit 1; fi
 if [[ "$role" == public ]]; then gateway=cwnu-demo-web; port=19929; else gateway=cwnu-demo-development; port=19939; fi
 publish_student_site() {
     if [[ "$role" == public && -f "$state/student-site/enabled" ]]; then
-        bash "$state/tools/ops/demo/publish-student-site.sh" "$sha"
+        bash "$state/tools/ops/demo/publish-student-site.sh" "${1:-$sha}"
+    fi
+}
+restore_student_site() {
+    if [[ -n "$old" && "$role" == public ]]; then
+        local prior
+        prior=$(readlink -f "$state/slots/$old.release")
+        publish_student_site "${prior##*/}"
     fi
 }
 if [[ -n "$old" && "$(readlink -f "$state/slots/$old.release")" == "$stage" && "$action" == activate ]]; then
@@ -76,9 +83,17 @@ fi
 socket="$XDG_RUNTIME_DIR/cwnu-$slot.sock"
 "$python" "$control/ops/demo/slot_health.py" "$slot"
 printf '%s %s\n' "$sha" "$control" > "$record"
-if [[ "$action" == --stage-only ]]; then echo "Staged $role $slot $sha"; exit 0; fi
-publish_student_site
+if [[ "$action" == --stage-only ]]; then
+    echo "Staged $role $slot $sha" >&2
+    printf '%s\n' "$socket"
+    exit 0
+fi
 systemctl --user enable "cwnu-demo-slot@$slot.service"
+if ! publish_student_site; then
+    systemctl --user disable --now "cwnu-demo-slot@$slot.service"
+    restore_student_site
+    exit 1
+fi
 switch_to() { ln -sfn "$1" "$routes/$role.next"; mv -Tf "$routes/$role.next" "$routes/$role.sock"; }
 switch_to "$socket"
 printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%S.%NZ')" "$role" "${old:-none}" "$slot" "$sha" >> "$state/slots/promotions.tsv"
@@ -88,6 +103,7 @@ if ! systemctl --user enable --now "$gateway.socket" "$gateway.service" || ! "$p
         printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%S.%NZ')" "$role" "$slot" "$old" rollback >> "$state/slots/promotions.tsv"
     fi
     systemctl --user disable --now "cwnu-demo-slot@$slot.service"
+    restore_student_site
     exit 1
 fi
 if [[ "$role" == public ]]; then

@@ -11,7 +11,9 @@ import httpx
 from evaluation.history_replay.replay import append, ask
 
 
-def verify(url, expected_build, exam, output, browser=False, archive=None, api_origin=None):
+def verify(url, expected_build, exam, output, browser=False, archive=None, api_origin=None, socket=None):
+    if socket and (browser or api_origin or url != "http://slot"):
+        raise ValueError("Standby socket checks must use the local slot")
     cases=json.loads((exam/"cases.json").read_bytes())
     files=json.loads((exam/"sheets.json").read_bytes())
     selected=[next(c for c in cases if c["fixture"]==fx) for fx in ("CSE-J001","CSE-J002")]
@@ -28,8 +30,9 @@ def verify(url, expected_build, exam, output, browser=False, archive=None, api_o
         if not StudentPage(home.text).matches(expected_build,api_origin):
             raise ValueError("The public student screen points to a different API or product")
         headers={**headers,"ngrok-skip-browser-warning":"student-client","Origin":f"{address.scheme}://{address.netloc}"}
+    transport = httpx.HTTPTransport(uds=str(socket)) if socket else None
     with httpx.Client(base_url=api_origin or url,timeout=55,follow_redirects=True,trust_env=False,
-                      headers=headers) as client:
+                      headers=headers,transport=transport) as client:
         if api_origin:
             for path in ("/api/chat","/api/audit"):
                 preflight=client.options(path,headers={"Access-Control-Request-Method":"POST",
@@ -94,4 +97,5 @@ if __name__=="__main__":
     parser.add_argument("--browser",action="store_true")
     parser.add_argument("--archive",type=Path)
     parser.add_argument("--api-origin")
+    parser.add_argument("--socket",type=Path,help="Run the two workbook checks on a standby Unix socket")
     verify(**vars(parser.parse_args()))

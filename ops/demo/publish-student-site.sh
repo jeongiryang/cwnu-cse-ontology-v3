@@ -16,7 +16,7 @@ python="$demo/runtime/web-venv/bin/python"
 [[ "$(git -C "$release" rev-parse HEAD)" == "$build" ]]
 exec 8>"$state/publish.lock"; flock 8
 receipt="$build $(git -C "$control" rev-parse HEAD)"
-if [[ -s "$state/published-build" && "$(cat "$state/published-build")" == "$receipt" ]]; then exit 0; fi
+if [[ ! -e "$state/publishing-build" && -s "$state/published-build" && "$(cat "$state/published-build")" == "$receipt" ]]; then exit 0; fi
 export GIT_SSH_COMMAND="ssh -i $state/deploy-key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$demo/private/github_hosts"
 checkout="$state/checkout"
 if [[ ! -d "$checkout/.git" ]]; then git clone -q --branch main "$repo" "$checkout"; fi
@@ -28,6 +28,8 @@ if ! git -C "$checkout" diff --cached --quiet; then
     git -C "$checkout" -c user.name="CWNU demo deployment" -c user.email="noreply@users.noreply.github.com" \
         commit -q -m "Publish student interface for ${build:0:12}"
 fi
+printf '%s\n' "$receipt" > "$state/publishing-build.next"
+mv -f "$state/publishing-build.next" "$state/publishing-build"
 git -C "$checkout" push -q origin HEAD:refs/heads/main
 cd "$control"
 "$python" - "$site" "$api" "$build" <<'PY'
@@ -49,3 +51,4 @@ with httpx.Client(timeout=9,trust_env=False,follow_redirects=True) as c:
 PY
 printf '%s\n' "$receipt" > "$state/published-build.next"
 mv -f "$state/published-build.next" "$state/published-build"
+unlink "$state/publishing-build"

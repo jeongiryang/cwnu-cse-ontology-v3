@@ -28,19 +28,45 @@ PY
 )
 run=$(mktemp -d "$state/attempts/$sha.XXXXXXXX")
 export DEMO_CHECK_ARCHIVE="$run"
+previous=$(readlink -e "$demo/current" || true)
+cutover=0
+verified=0
 save_measurements() {
     local part
     for part in staged active origin public; do
         if [[ -s "$run/$part/responses.jsonl" || -s "$run/$part/workbooks.jsonl" ]]; then
             "$python" -m evaluation.qa_ledger "$state/public-evaluation.sqlite3" \
-                --run "demo-$(basename "$run")-$part" "$run/$part"
+                --run "demo-$(basename "$run")-$part" "$run/$part" || return
         fi
     done
 }
-trap save_measurements EXIT
+finish() {
+    local status=$? saved
+    trap - EXIT
+    set +e
+    if (( status != 0 && cutover && ! verified )) && [[ "$(readlink -e "$demo/current")" == "$stage" ]]; then
+        bash "$tools/ops/demo/activate-slot.sh" public "${previous##*/}"
+    fi
+    save_measurements
+    saved=$?
+    if (( status == 0 )); then status=$saved; fi
+    exit "$status"
+}
+trap finish EXIT
 systemctl --user start cwnu-demo-live-writer.service cwnu-demo-live-planner.service
 "$python" "$tools/ops/demo/resident_writer.py" --origin http://127.0.0.1:19986
-bash "$tools/ops/demo/activate-slot.sh" public "$sha"
+exam="$root/audit-split-paired/additional-1000"
+if [[ -n "$previous" && "$previous" != "$stage" ]]; then
+    [[ "${previous%/*}" == "$demo/releases" && "${previous##*/}" =~ ^[0-9a-f]{40}$ ]]
+    socket=$(bash "$tools/ops/demo/activate-slot.sh" public "$sha" --stage-only)
+    [[ "$socket" == "$XDG_RUNTIME_DIR/cwnu-public-blue.sock" || "$socket" == "$XDG_RUNTIME_DIR/cwnu-public-green.sock" ]]
+    "$python" -m evaluation.additional_holdout.verify_promotion http://slot "$sha" "$exam" \
+        "$run/staged-check.json" --socket "$socket" --archive "$run/staged"
+    cutover=1
+    bash "$tools/ops/demo/activate-slot.sh" public "$sha" --activate-staged
+else
+    bash "$tools/ops/demo/activate-slot.sh" public "$sha"
+fi
 [[ "$(readlink -f "$demo/current")" == "$stage" ]]
 systemctl --user enable --now cwnu-demo-handbook-graph.service cwnu-demo-live-writer.service \
     cwnu-demo-live-planner.service cwnu-demo-web.socket cwnu-demo-web.service
@@ -55,9 +81,9 @@ q=json.loads(selected.read_bytes())
 print(int((r.get("build"),r.get("evidence_sha256"),r.get("url"))==(q["build"],q["evidence_sha256"],sys.argv[3])))
 PY
 )
-if [[ $recorded == 0 ]]; then
+if [[ $recorded == 0 && ! -s "$run/staged-check.json" ]]; then
     "$python" -m evaluation.additional_holdout.verify_promotion http://127.0.0.1:19929 "$sha" \
-        "$root/audit-split-paired/additional-1000" "$run/origin-check.json" --archive "$run/origin"
+        "$exam" "$run/origin-check.json" --archive "$run/origin"
 fi
 systemctl --user enable --now cwnu-demo-ingress.service cwnu-demo-health.timer
 if [[ $recorded == 1 ]]; then
@@ -67,7 +93,8 @@ fi
 declare -a public_api=()
 if [[ -f "$state/student-site/enabled" ]]; then public_api+=(--api-origin "$(cat "$state/student-site/api")"); fi
 "$python" -m evaluation.additional_holdout.verify_promotion "$site" "$sha" \
-    "$root/audit-split-paired/additional-1000" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
+    "$exam" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
+verified=1
 systemctl --user start cwnu-demo-health.service
 save_measurements
 trap - EXIT
