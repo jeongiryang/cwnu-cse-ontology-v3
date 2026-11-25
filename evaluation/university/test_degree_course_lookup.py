@@ -99,6 +99,26 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertIn("해당 학과 기준을 따름",facts["학과별 적용 조건"])
         self.assertIn(570,[r["page"] for r in rows])
 
+    def test_checking_a_students_stated_category_reads_the_named_course(self):
+        question="이수계획서에서 지구화시대의종교 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?"
+        context=asyncio.run(resolve(self.knowledge,None,question,[]))
+        self.assertNotEqual(context["action"],"clarify")
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        row=packet["요청 과목의 편성표 값"][0]
+        self.assertEqual((row["이수구분"].replace(" ",""),row["편성학점"]),("균형교양",3))
+        question="심층상담에 전공필수 / 0학점이라고 입력했습니다. 잘 옮겼나요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        groups=packet["개설 구분에 따른 편성값"]
+        self.assertEqual({r["이수구분"].replace(" ","") for r in groups},{"전공필수","전공선택"})
+
+    def test_known_department_unknown_track_can_show_the_credit_table(self):
+        q="2026 컴공 학생인데 이수유형을 모릅니다. 제 졸업 잔여학점은 얼마인가요?"
+        context=asyncio.run(resolve(self.knowledge,None,q,[]))
+        packet,rows=self.uni.retrieve(context["track_options_plan"])
+        by_track={r["이수유형"]:r["졸업잔여학점"] for r in packet["적용할 이수유형 확인"]["원표의 이수유형별 학점"]}
+        self.assertEqual((by_track["단일전공"],by_track["복수전공"]),(18,51))
+        self.assertTrue(all(row["page"]==261 for row in rows))
+
     def test_historic_table_compares_students_figures_with_official_cells(self):
         q="2023학번 건설시스템공학전공 학생인데 졸업잔여 칸에 22, 졸업학점에 130을 썼는데 어디를 고쳐야 하나요?"
         packet,rows=self.uni.retrieve(self.uni.select(q))

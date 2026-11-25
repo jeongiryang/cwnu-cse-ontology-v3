@@ -18,9 +18,13 @@ def asks_capabilities(question):
                 or re.search(r"(서비스|챗봇|여기).{0,14}(어떤질문|뭐.{0,3}물어|무슨질문|뭘물어)",q))
 
 
-def interpret(knowledge,question,previous="",audit=None):
+def clean_turn(question):
     expanded=re.sub(r"(?<![가-힣])(?:ㄱㅅ|ㄳ)(?![가-힣])"," 감사 ",question)
-    clean=" ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
+    return " ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
+
+
+def interpret(knowledge,question,previous="",audit=None):
+    clean=clean_turn(question)
     q=canonical(clean)
     if not q or re.fullmatch(r"(?:asdf|jkl|qwer|zxcv|qwerty|test)+",q):
         return {'처리': '질문 주제 확인', '범위': ['과목', '졸업요건']},clean

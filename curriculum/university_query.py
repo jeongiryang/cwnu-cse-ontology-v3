@@ -21,7 +21,8 @@ COURSE_FIELDS={"학수번호":"code","과목명":"name","이수구분":"category
 HOUR_FIELDS={"이론시수":"theory_hours","실기시수":"practical_hours","실습기간(주)":"practical_weeks"}
 COURSE_OBLIGATION=re.compile(
     r"(?:꼭|반드시|필히)(?:들|수강|이수|통과)|(?:이수|수강|통과)해야(?:하|해|되|돼|만)|들어야(?:하|해|되|돼|만)"
-    r"|(?:안들어|듣지않아|이수하지않아|수강하지않아|빼)도(?:되|돼)|필수(?:인가|예요|에요|죠|야|인지|맞)")
+    r"|(?:안들어|듣지않아|이수하지않아|수강하지않아|빼)도(?:되|돼)|필수(?:인가|예요|에요|죠|야|인지|맞)"
+    r"|(?:생략|누락)(?:해도|하면).{0,12}(?:되|돼|전필|이수|졸업)")
 TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
               "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
@@ -212,6 +213,9 @@ class UniversityKnowledge:
         if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        stated_category=bool(re.search("전공필수|전공선택|기초교양|균형교양|확대교양|전필|전선",rest))
+        verify_offering=bool(stated_category and re.search("옮|입력|기입|적었|적어|써주|썼|맞|구분",rest))
+        if verify_offering and "category" not in fields:fields.append("category")
         obligation=bool(COURSE_OBLIGATION.search(rest))
         if obligation and re.search(r"둘(?:을|다|모두)|두(?:과목|개)(?:을|를)?(?:다|모두)",rest):return None
         if obligation and "category" not in fields:fields.append("category")
@@ -227,7 +231,7 @@ class UniversityKnowledge:
         if codes:
             exact={a.upper()+b for a,b in codes}
             ids=[k for k in ids if self.units[k]["code"] in exact]
-        if "교양" in rest and "전공과교양" not in rest:
+        if "교양" in rest and "전공과교양" not in rest and not verify_offering:
             ids=[k for k in ids if self.units[k]["chapter"]=="교양 교육과정"]
         elif subjects:
             local=[k for k in ids if self.units[k]["department"] in subjects or self.session_labels.get(k) in subjects]
@@ -238,9 +242,10 @@ class UniversityKnowledge:
             offers=[self.units[k] for k in ids]
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
             if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
-            return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields}
+            return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
+                    "course_obligation":obligation}
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
-              "bound_catalogue_field":len(fields)==1 and not obligation,"title_only":title_only}
+              "bound_catalogue_field":len(fields)==1 and not obligation,"title_only":title_only,"verify_offering":verify_offering}
         if obligation:
             plan["course_obligation"]=True
             areas={norm(self.units[k].get("area") or "") for k in ids if self.units[k]["chapter"]=="교양 교육과정"} - {""}
@@ -248,6 +253,16 @@ class UniversityKnowledge:
                 plan["obligation_rules"]=[k for k in self.general_rules if self.units[k]["kind"]=="본문" or
                     (area:=re.search(r"(?:^|\|)\s*영역\s*=\s*(?:\d+\.)?\s*([^|]+)",self.units[k]["text"])) and norm(area[1]) in areas]
         return plan
+
+    def track_options(self, subjects, field, tracks):
+        if len(subjects)!=1 or field not in TRACK_FIELDS.values():return None
+        department=subjects[0]
+        parent=self.session_profiles.get(department,(department,None))[0]
+        ids=[key for key in self.by_dept.get(parent,()) if self.units[key]["kind"]=="학점구조"
+             and self.units[key].get("track") in tracks and
+             (department not in self.session_profiles or self.session_labels.get(key)==department)]
+        if not ids:return None
+        return {"op":"track_options","subjects":subjects,"ids":ids,"field":field}
 
     def ordered_course_plan(self,question,previous,subjects):
         q=norm(question)
@@ -331,7 +346,8 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and not chapter and (lookup["op"]=="course_scope" or lookup.get("title_only") or lookup.get("course_obligation") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
+        if lookup and not chapter and (lookup["op"]=="course_scope" or lookup.get("title_only") or lookup.get("course_obligation")
+                or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}
@@ -473,6 +489,10 @@ class UniversityKnowledge:
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual
         if op=="historical_credits":return historical_packet(plan,actual),actual
+        if op=="track_options":
+            label=next(k for k,v in TRACK_FIELDS.items() if v==plan["field"])
+            options=[{"이수유형":r["track"],label:track_values(r).get(label)} for r in actual]
+            return {"적용할 이수유형 확인":{"학과":plan["subjects"][0],"항목":label,"원표의 이수유형별 학점":options}},actual
         if op=="certification_limit":
             return certification_packet(plan,actual),actual
         if op=="recommendations":
@@ -480,9 +500,23 @@ class UniversityKnowledge:
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="cohort":return cohort_policy(actual),actual
         if op=="course_scope":
-            choices=[{"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
-                      "과목":r["name"],"학수번호":r["code"]} for r in actual]
-            return {"같은 이름의 편성 과목":choices},actual
+            choices=[]
+            for r in actual:
+                item={"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
+                      "과목":r["name"],"학수번호":r["code"]}
+                if plan.get("verify_offering") or plan.get("course_obligation"):
+                    item.update({label:r[key] for label,key in COURSE_FIELDS.items() if key in plan["fields"] and r.get(key) is not None})
+                if item not in choices:choices.append(item)
+            packet={"같은 이름의 편성 과목":choices}
+            if plan.get("verify_offering") or plan.get("course_obligation"):
+                groups={}
+                for item in choices:
+                    attributes=tuple((k,item[k]) for k in ("학점","이수구분") if k in item)
+                    if attributes:groups.setdefault(attributes,[]).append(item["개설 구분"])
+                if groups:
+                    packet["개설 구분에 따른 편성값"]=[{**dict(attrs),"개설 구분 예시":list(dict.fromkeys(depts))[:2]}
+                        for attrs,depts in groups.items()]
+            return packet,actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
                 and all(r.get("credits")==0 for r in actual)):
             earned=actual[0]["credits"]
@@ -508,7 +542,7 @@ class UniversityKnowledge:
             packet["교과목 개별 이수 의무"]={"과목 편성표":selected,
                 "교양 영역의 이수방법과 적용 예외":[r["text"] for r in rules]}
             return packet,[*actual,*rules]
-        if op=="courses" and fields and selected and (plan.get("title_only") or any(f in HOUR_FIELDS.values() for f in fields)):
+        if op=="courses" and fields and selected and (plan.get("title_only") or plan.get("verify_offering") or any(f in HOUR_FIELDS.values() for f in fields)):
             packet["요청 과목의 편성표 값"]=[{("편성학점" if k=="학점" else k):v for k,v in r.items() if v not in ("",None)}
                                          for r in selected]
             for course in packet["요청 과목의 편성표 값"]:

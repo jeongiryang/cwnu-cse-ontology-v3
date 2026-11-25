@@ -152,6 +152,15 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "적용할 이수유형 확인" in evidence:
+        system=("같은 학과의 이수유형별로 질문한 학점 기준을 안내한다. 숫자가 같은 유형은 묶어 짧게 설명하고 "
+                "마지막에 학생 본인의 이수유형을 묻는다. 원표의 빈칸은 0으로 단정하지 않는다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
+    if "개설 구분에 따른 편성값" in evidence:
+        data={"과목명":evidence["같은 이름의 편성 과목"][0]["과목"],"조회 결과":evidence["개설 구분에 따른 편성값"]}
+        system=("학생이 적은 학점과 이수구분을 편성표와 비교한다. 모든 후보에서 같은 값은 바로 알려 준다. "
+                "다른 값이 있으면 어느 학과의 어떤 값인지 예를 들고 어느 개설 구분을 뜻하는지 묻는다.")
+        return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "편성표에서 비교한 시수" in evidence:
         needed={"편성표 시수":evidence["편성표에서 비교한 시수"],
                 "과목": [{k:r[k] for k in ("과목","학수번호","학점") if k in r}

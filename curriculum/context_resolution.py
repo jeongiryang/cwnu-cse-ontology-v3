@@ -6,7 +6,7 @@ import re
 import httpx
 
 from .chat_rooms import model_history
-from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL
+from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL, clean_turn
 from .degree_courses import checklist_question
 from .university_graph import DEPARTMENTS, norm
 
@@ -45,6 +45,9 @@ def repeated_credit_change(question):
 def credit_field(question,knowledge=None):
     q=norm(question)
     if repeated_credit_change(question):return None
+    if ("편입" in q and "교양" in q and re.search("의무|필요|면제",q)
+            or re.search("이미센|이미계산|이미포함|이미인정",q) and re.search("동시|또|두번|한번더",q)):
+        return None
     if identifiers(question) or re.search("면제|대체|갈음|경과(?:표|조치|규정)|소급|재수강|초과|상한|추가|부족|성적표|우리둘|모든학과|학과마다|학과별|논문|인증|이수한|인정[된되받]|졸업대상자?|중복|산입",q):return None
     if "교양" in q and re.search("영역|최대|한도|인정|계약학과|야간학과|예술대학|예대",q):return None
     if re.search("과목(?:수|몇개)|개설과목|전공능력|시수|수업시간|잔여.{0,8}돌려",q):return None
@@ -73,6 +76,9 @@ def missing_scope(knowledge,question,audit):
         return "본인 학적의 주간·야간 과정",["주간","야간"]
     handbook=getattr(uni,"handbook",None)
     if handbook and (handbook.rule_chapter(question) or handbook.named_program(q)):
+        return "",[]
+    catalog_lookup=getattr(uni,"catalog_lookup",None)
+    if catalog_lookup and (plan:=catalog_lookup(question)) and (plan.get("verify_offering") or plan.get("course_obligation")):
         return "",[]
     field=credit_field(question,knowledge)
     if not field:
@@ -103,6 +109,11 @@ def check_scope(knowledge,decision,audit):
     question=decision["lookup"]
     result=clarify(question,slot,choices,decision.get("turns",()))
     q=norm(question)
+    if slot=="이수유형" and choices:
+        uni=knowledge.university
+        options=getattr(uni,"track_options",None)
+        if options and (plan:=options(departments(knowledge,question),credit_field(question,knowledge),choices)):
+            return dict(result,action="lookup",track_options_plan=plan)
     if re.search("모르|밝히지|미정|말씀드리지|말하지않|말하지못|아직몰라|기재하지",q):
         missing=[slot]
         if re.search("학번|교육과정연도|적용연도",q) and not re.search(r"\d{2}(?:\d{2})?(?:학번|학년도)",q):
@@ -167,7 +178,7 @@ def unbound_reference(knowledge,question,audit):
 async def resolve(knowledge,models,question,prior,audit=None):
     q=norm(question)
     fresh={"action":"new","lookup":requested_subject(knowledge,question),"turns":[]}
-    if CONTROL.search(q) or OPERATIONS.search(question) or OUTSIDE.search(q) or SOCIAL.fullmatch(q):
+    if CONTROL.search(q) or OPERATIONS.search(question) or OUTSIDE.search(q) or SOCIAL.fullmatch(norm(clean_turn(question))):
         return dict(fresh,remember=False)
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
