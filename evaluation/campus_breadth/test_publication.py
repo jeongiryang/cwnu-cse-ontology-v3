@@ -15,9 +15,19 @@ from evaluation.campus_breadth.public_receipt import store
 from evaluation.campus_breadth.publication import qualified, speed_findings
 from evaluation.qa_ledger import SCHEMA, save as save_attempt
 from ops.demo.resident_writer import MODEL, warm
+from evaluation.public_demo.observed_courses import inspect
 
 
 BASE, BUILD = "a" * 40, "b" * 40
+
+
+class PublicCourseChecks(unittest.TestCase):
+    def test_total_threshold_ending_in_zero_is_not_a_zero_shortfall(self):
+        reference={"대학영어면제":{"교양":[32,34,2],"졸업총학점":[128,130,2]}}
+        row={"fields":["general_total_credits","graduation_total_credits"],
+             "answer":"교양은 인정 32학점/필요 34학점(부족 2학점), 졸업 총학점은 인정 128학점/필요 130학점(부족 2학점)입니다."}
+        self.assertTrue(inspect(row,"waiver",reference))
+        self.assertFalse(inspect({**row,"answer":"교양 2학점 부족이고 총학점은 0학점 부족입니다."},"waiver",reference))
 
 
 def save(path, value):

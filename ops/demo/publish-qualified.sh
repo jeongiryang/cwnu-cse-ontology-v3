@@ -39,7 +39,7 @@ cutover=0
 verified=0
 save_measurements() {
     local part
-    for part in staged active origin public; do
+    for part in staged active origin public public-courses; do
         if [[ -s "$run/$part/responses.jsonl" || -s "$run/$part/workbooks.jsonl" ]]; then
             "$python" -m evaluation.qa_ledger "$state/public-evaluation.sqlite3" \
                 --run "demo-$(basename "$run")-$part" "$run/$part" || return
@@ -107,6 +107,9 @@ if [[ ! -f "$cloudflare/enabled" && -f "$state/student-site/enabled" ]]; then
 fi
 "$python" -m evaluation.additional_holdout.verify_promotion "$site" "$sha" \
     "$exam" "$run/public-check.json" --browser --archive "$run/public" "${public_api[@]}"
+if [[ -s "$assets/observed-course-source" ]]; then
+    "$python" -m evaluation.public_demo.observed_courses "$site" "$sha" "$(cat "$assets/observed-course-source")" "$run/public-courses"
+fi
 verified=1
 systemctl --user start cwnu-demo-health.service
 save_measurements

@@ -79,8 +79,37 @@ def qualified(assets):
         groups[name] = arms
         timings[name] = {"reference": "isolated frozen replay" if isolated is not None else "matched first attempts",
                          "arms": timed}
-    return {"build": build, "evidence_sha256": receipt["sha256"], "first_attempts": groups,
+    result={"build": build, "evidence_sha256": receipt["sha256"], "first_attempts": groups,
             "same_hardware_latency": timings}
+    if (assets/"paired-public-baseline").is_file():
+        baseline=(assets/"paired-public-baseline").read_text().strip()
+        if build==baseline:raise ValueError("The public build is the comparison baseline")
+        study=read(assets/("public-to-corrected-"+baseline[:12]+"-"+build[:12])/"summary.json")
+        arms=study["arms"]
+        if (set(arms)!={baseline,build} or any(a["n"]!=6207 for a in arms.values())
+                or speed_findings(arms,baseline,build)):
+            raise ValueError("The comparison with the previous public build needs remediation")
+        corrected=study["source_reviews"]
+        if corrected[build]["full_after_source_review"]<corrected[baseline]["full_after_source_review"]:
+            raise ValueError("Quality dropped from the previous public build")
+        result["previous_public_first_attempts"]=arms
+    if (assets/"observed-course-source").is_file():
+        from evaluation.campus_breadth.course_assessment import prepare, summarize
+        if not (assets/"paired-public-baseline").is_file():raise ValueError("Missing public course baseline")
+        source=Path((assets/"observed-course-source").read_text().strip())
+        clinic=read(source/("clinical-qualification-"+build+".json"))
+        if clinic["build"]!=build or not clinic["passed"]:
+            raise ValueError("Reported course or workbook failures remain unresolved")
+        for filename,digest in clinic["evidence"].items():
+            path=(source/filename).resolve()
+            if not path.is_relative_to(source.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                raise ValueError("Changed clinical evidence")
+        holdout=source/("holdout-"+baseline+"-"+build)
+        prepare(source/"heldout-course-inputs.json",holdout)
+        marks=summarize(holdout)
+        if marks[build]["unresolved"]:raise ValueError("The independent course bank has an unresolved finding")
+        result["observed_courses"]={"clinic":clinic["metrics"],"independent":marks}
+    return result
 
 
 if __name__ == "__main__":
