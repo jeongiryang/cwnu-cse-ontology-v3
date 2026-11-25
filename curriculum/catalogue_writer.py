@@ -4,6 +4,8 @@ import json
 import re
 import unicodedata
 
+from .offering_scope import labelled_value
+
 
 def normalized(value):
     return re.sub(r"[\s·._*()-]", "", unicodedata.normalize("NFKC",str(value)).casefold())
@@ -20,6 +22,42 @@ def identity_numbers_match(data,text):
     if not isinstance(data,dict) or "그 과목의 편람 학수번호" not in data:return True
     expected={data["그 과목의 편람 학수번호"],data["학생이 입력한 번호"]}
     return expected==set(CATALOGUE_NUMBER.findall(text))
+
+
+def recommendation_row_fields(question, table):
+    """Carry the graph row's identity and each requested column through generation."""
+    rows = table.get("조회한 행", [])
+    if (len(rows) != 1 or "이 학과의 권장표에서 찾지 못한 과목" in table
+            or "이 표의 이수 성격" in table):
+        return []
+    row = rows[0]
+    columns = set(row) - {"교과목명", "학수번호", "표의 학과"}
+    if not columns <= {"학점", "시수", "이수학기"} or not row.get("교과목명"):
+        return []
+    data = {"교과목명":row["교과목명"]}
+    anchors = [row["교과목명"]]
+    if code := row.get("학수번호"):
+        data["조회한 원표의 학수번호"] = code
+        if re.search("학수번호|과목코드|코드|수업번호", normalized(question)):
+            anchors.append(code)
+    for column in ("학점", "시수"):
+        if column in columns:
+            value = str(row[column]).strip()
+            if not value.isdecimal():
+                return []
+            data[column] = value + ("학점" if column == "학점" else "시간")
+            anchors.append((value + column, column + value, data[column]))
+    if "이수학기" in columns:
+        term = labelled_value("편성학기", row["이수학기"])
+        if not term:
+            return []
+        data["권장 이수 시기"] = term
+        anchors.append(term)
+    if len(anchors) == 1:
+        return []
+    instruction = ("권장 교과목 표에서 찾은 과목의 이름과 요청된 각 열의 값을 함께 안내한다. "
+                   "숫자가 같아도 학점과 시수의 단위를 각각 적는다.")
+    return [(instruction, data, anchors)]
 
 
 def course_threshold_fields(facts):

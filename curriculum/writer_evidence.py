@@ -8,10 +8,10 @@ from time import perf_counter
 from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections,
                                ledger_subtotal_sections, offering_scope_fields, ordered_fields,
-                               recommendation_sections, stream_source_fields)
+                               recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
-from .offering_scope import labelled_value, scoped_writer_values
+from .offering_scope import labelled_value, scoped_writer_values, student_scope_values
 
 
 KEYS = {
@@ -172,8 +172,9 @@ def writer_input(question, payload, pages, interview=False):
                 for row in table["조회한 행"]]}
         system=("학과 지정·권장 교과목 질문에 편람 표에서 조회한 값으로 짧게 답한다. "
                 "같은 값은 한 번만 말하고 학과별 값이 달라지면 소속과 연결한다. 학점과 시수를 구분한다. "
-                "이수학기의 학년-학기 표기와 학기만 적힌 표기를 각각 그대로 설명한다. "
-                "학생이 지정한 학과 권장표에서 찾지 못한 과목은 그 표에 기재되지 않은 것으로만 설명한다.")
+                "이수학기의 학년-학기 표기와 학기만 적힌 표기를 각각 그대로 설명한다.")
+        if "이 학과의 권장표에서 찾지 못한 과목" in table:
+            system+=" 찾지 못한 과목은 학생이 지정한 학과의 권장표에서 확인되지 않았다고 안내한다."
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(table,ensure_ascii=False)}]
     if "질문한 과목별 편성학기 표기" in evidence:
         system=("학생이 비교한 과목들의 편성 학기를 과목별로 짧게 적는다. 하계·동계, 계절 또는 "
@@ -181,9 +182,9 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "동명과목의 요청 열 대조" in evidence:
         summary=evidence["동명과목의 요청 열 대조"]
-        data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**scoped_writer_values(summary)}
+        data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**student_scope_values(summary)}
         system=("학생이 물은 값과 단위를 편람 그대로 두세 문장으로 답한다. "
-                "예시와 공란은 각각 해당 표의 해당 열에만 적용한다.")
+                "예시와 공란은 각각 해당 표의 해당 열에만 적용한다. 서로 다른 값의 개수와 학과 수를 구분한다.")
         if "관련학과" in summary["질문한 항목"]:
             system+=" '관련학과'는 표에 적힌 문의처다. 개설 구분과 구별한다."
         if "실습기간(주)" in summary["질문한 항목"]:
@@ -192,8 +193,8 @@ def writer_input(question, payload, pages, interview=False):
             system+=" 학생이 적은 수치가 일부 학과에서는 맞으면 그 조건부터 알려준다."
         if "질문한 학년의 편성 여부" in summary:
             system+=" 제시된 학년의 편람상 편성 여부부터 답한다. 실제 접수 승인은 별도다."
-        if summary["학생의 개설 구분 확인 필요"]:
-            system+=" 값이 다르면 표의 구분을 붙이고 필요한 소속만 짧게 되묻는다."
+        if "학생에게 확인할 범위" in data:
+            system+=" 학과마다 다른 값을 공통으로 단정하지 않는다. 마지막에 어느 학과의 수업인지 묻는다."
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "적용할 이수유형 확인" in evidence:
         system=("같은 학과의 이수유형별로 질문한 학점 기준을 안내한다. 숫자가 같은 유형은 묶어 짧게 설명하고 "
@@ -227,7 +228,8 @@ def writer_input(question, payload, pages, interview=False):
                 "0시수도 확정값이다. 합이나 제외 후의 값은 제공된 계산을 사용한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(needed,ensure_ascii=False)}]
     if rules := evidence.get("원본 표에서 학과별로 조회한 규정"):
-        system = ("학생이 물은 학과와 항목마다 해당 행의 값으로 한국어 답변을 작성한다. "
+        system = ("학생이 물은 학과와 항목마다 해당 행의 값으로 직접 답한다. 요청한 시험명·수치·학과를 "
+                  "짧은 문장으로 한 번씩만 말한다. 서론, 표 인용, 반복 요약은 생략한다. "
                   "학과별 졸업논문 대체와 외국어 졸업인증은 각각 다른 규정이다. "
                   "빈 칸과 '해당사항 없음'은 원표 표기를 구분해서 설명한다. "
                   "점수를 제시했다면 계산된 부족 점수를 사용한다.")
@@ -569,7 +571,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=(ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
+    sections=(recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
+              or ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
               or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question)
               or confirmed_ledger_sections(question,evidence.get("제출한 파일의 판정",{})))

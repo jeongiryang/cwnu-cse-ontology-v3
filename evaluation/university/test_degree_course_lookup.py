@@ -7,12 +7,12 @@ from curriculum.context_resolution import resolve
 from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
 from curriculum.catalogue_writer import (competency_fields, course_identity_fields, course_threshold_fields, generated_section,
-                                        offering_scope_fields, ordered_fields, stream_source_fields)
+                                        offering_scope_fields, ordered_fields, recommendation_row_fields, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
-from curriculum.offering_scope import scoped_writer_values
+from curriculum.offering_scope import scoped_writer_values, student_scope_values
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
 from curriculum.writer_evidence import verified_course_names, writer_input
@@ -426,6 +426,29 @@ class DegreeCourseLookup(unittest.TestCase):
         values=json.loads(writer_input(question,packet,[])[-1]["content"].split("\n",1)[1])
         self.assertEqual({r["이수학기"] for r in source},{"2-1","2학기"})
         self.assertEqual({r["이수학기"] for r in values["조회한 행"]},{"2학년 1학기","2학기"})
+
+    def test_recommendation_code_survives_projection_with_both_printed_columns(self):
+        question="원본 390쪽 학과권장교과목 표의 GEA7301를 옮겨 적는데, 학점 말고 시수까지 필요해요. 과목명과 두 값을 알려 주세요."
+        packet,source=self.uni.retrieve(self.uni.select(question))
+        table=packet["학과 권장 교과목에서 조회한 값"]
+        _,values,anchors=recommendation_row_fields(question,table)[0]
+        self.assertEqual(values,{"교과목명":"공업수학","조회한 원표의 학수번호":"GEA7301","학점":"3학점","시수":"3시간"})
+        self.assertTrue(any("3학점" in group for group in anchors))
+        self.assertTrue(any("3시간" in group for group in anchors))
+        self.assertEqual({r["page"] for r in source},{390})
+
+    def test_partial_department_examples_do_not_become_the_only_eligible_departments(self):
+        question="2학년이고 표준현장실습3을 신청하려 해요. 정규학기와 계절학기 중 언제 가능한가요?"
+        packet,source=self.uni.retrieve(self.uni.select(question))
+        result=student_scope_values(packet["동명과목의 요청 열 대조"])
+        self.assertGreater(result["검색한 개설 구분 전체의 수"],3)
+        self.assertIn("학생에게 확인할 범위",result)
+        self.assertIn("그 학년을 포함하는 행의 편성학기",result["학생이 제시한 학년의 편성 여부"])
+        self.assertNotIn("기재값별 해당 개설 구분",result["학년"])
+        question="1학년이 표준현장실습4 신청 대상 학년인가요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        result=student_scope_values(packet["동명과목의 요청 열 대조"])
+        self.assertEqual(set(result),{"전체 학과의 편성행 대조 결과"})
 
     def test_bare_required_and_major_required_share_the_individual_course_obligation(self):
         question="졸업논문은 왜 학점이 0인데도 들어야 해요?"

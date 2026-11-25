@@ -62,23 +62,32 @@ def student_year(question):
 
 def year_placement(rows,year):
     included=set()
+    matching_terms=set()
     for row in rows:
         value=field_value("year",row.get("year"))
         if value=="전 학년":
-            included.add(True)
+            applies=True
         elif value is not None and re.fullmatch(r"[1-6](?:, [1-6])*",str(value)):
-            included.add(str(year) in str(value).split(", "))
+            applies=str(year) in str(value).split(", ")
         else:
-            included.add(None)
+            applies=None
+        included.add(applies)
+        if applies:
+            term=field_value("term",row.get("term"))
+            matching_terms.add(labelled_value("편성학기",term) if term is not None else "학기 미기재")
     if included=={True}:conclusion="모든 편성행의 대상 학년에 포함"
     elif included=={False}:conclusion="모든 편성행의 대상 학년에 미포함"
     else:conclusion="개설 구분별로 다르거나 미기재"
-    return {"학생이 말한 학년":year,"해당 연도 교육과정의 배치":conclusion}
+    placement={"학생이 말한 학년":year,"해당 연도 교육과정의 배치":conclusion}
+    if matching_terms:
+        placement["그 학년을 포함하는 행의 편성학기"]=sorted(matching_terms)
+    return placement
 
 
 def scope_columns(rows, columns, fields, session_labels, *, example_limit=3):
     values={}
     needs_scope=False
+    scopes={session_labels.get(r["id"],r.get("department")) or "공통 교양" for r in rows}
     for label,key in columns.items():
         if key not in fields or key=="name":
             continue
@@ -95,12 +104,13 @@ def scope_columns(rows, columns, fields, session_labels, *, example_limit=3):
             values[label]={"이 항목을 명시한 편성행 수":0}
             continue
         needs_scope=True
-        examples=[{"편성값":value,"개설 구분 예시":next(iter(schools))}
+        examples=[{"편성값":value,"개설 구분 예시":schools[0],"해당 값의 개설 구분 수":len(set(schools))}
                   for value,schools in by_value.items()]
         values[label]={"서로 다른 기재값 수":len(by_value),"기재값과 개설 구분 예시":examples[:example_limit]}
         if missing:
             values[label]["미기재인 개설 구분 예시"]=missing[0]
-    return {"질문한 항목":values,"학생의 개설 구분 확인 필요":needs_scope}
+            values[label]["미기재인 개설 구분 수"]=len(set(missing))
+    return {"질문한 항목":values,"학생의 개설 구분 확인 필요":needs_scope,"조회한 개설 구분 수":len(scopes)}
 
 
 def labelled_value(column, value):
@@ -138,6 +148,41 @@ def scoped_writer_values(summary):
     if stated:=summary.get("학생이 적은 수치의 대조"):
         values["학생이 적은 수치의 대조"]=stated
     return values
+
+
+def student_scope_values(summary):
+    """When the student's school is unknown, separate exact sets from examples."""
+    data=scoped_writer_values(summary)
+    if not summary["학생의 개설 구분 확인 필요"]:
+        return data
+    if "조회한 개설 구분 수" not in summary:
+        data["학생에게 확인할 범위"]="소속 학과 또는 해당 과목의 개설 구분"
+        return data
+    placement=summary.get("질문한 학년의 편성 여부",{})
+    if placement.get("해당 연도 교육과정의 배치")=="모든 편성행의 대상 학년에 미포함" and set(summary["질문한 항목"])<={"학년","편성학기"}:
+        return {"전체 학과의 편성행 대조 결과":placement}
+    data.pop("편람의 개설 구분과 해당 열의 기재 예시",None)
+    data["검색한 개설 구분 전체의 수"]=summary["조회한 개설 구분 수"]
+    data["학생에게 확인할 범위"]="소속 학과 또는 해당 과목의 개설 구분"
+    for column,field in summary["질문한 항목"].items():
+        if "모든 해당 편성행의 값" in field:
+            continue
+        if not field.get("서로 다른 기재값 수"):
+            data[column]={"모든 해당 편성표에서 이 열은 공란":True}
+            continue
+        groups=field["기재값과 개설 구분 예시"]
+        total=field["서로 다른 기재값 수"]
+        options=[labelled_value(column,g["편성값"]) for g in groups]
+        detail={"서로 다른 값의 총수":total,"확인한 값 전체" if len(groups)==total else "확인한 값 중 일부":options}
+        # One row's school would misleadingly narrow a value shared by many departments.
+        if len(groups)==total and all(g["해당 값의 개설 구분 수"]==1 for g in groups):
+            detail["기재값별 해당 개설 구분"]={str(v):g["개설 구분 예시"] for v,g in zip(options,groups)}
+        if missing:=field.get("미기재인 개설 구분 수"):
+            detail["빈 칸인 개설 구분 수"]=missing
+            if missing==1:
+                detail["빈 칸인 개설 구분"]=field["미기재인 개설 구분 예시"]
+        data[column]=detail
+    return data
 
 
 def stated_duration(question, rows, session_labels):

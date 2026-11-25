@@ -155,6 +155,9 @@ def recommended_course_plan(university, question, subjects, *, page=None):
     if any(int(year) % 100 != edition_year for year in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?:학번|학년도)", q)):
         return None
     fields = [name for name, pattern in RECOMMENDATION_COLUMNS.items() if re.search(pattern, q)]
+    codes = re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())
+    if codes and "학수번호" not in fields:
+        fields.append("학수번호")
     if not fields and not re.search("과목명|교과목명|이름", q):
         return None
     if len(university.named_courses(question)) > 1 and re.search("서로다른|합계|합하면|중복", q):
@@ -164,7 +167,6 @@ def recommended_course_plan(university, question, subjects, *, page=None):
            (page is None or university.units[key]["page"] == page)]
     if not ids:
         names = university.named_courses(question)
-        codes = re.findall(r"(?<![A-Z0-9])[A-Z]{2,6}\d{3,5}(?![A-Z0-9])", question.upper())
         if not (names or codes) or not subjects:return None
         local = [key for dept in subjects for key in recommended_rows(university, dept)
                  if page is None or university.units[key]["page"] == page]
