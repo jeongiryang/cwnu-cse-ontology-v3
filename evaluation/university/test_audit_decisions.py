@@ -6,7 +6,7 @@ import unittest
 
 from curriculum.audit_context import select_audit
 from curriculum.audit_evidence import audit_packet, compound_ledger_fields
-from curriculum.catalogue_writer import confirmed_ledger_sections
+from curriculum.catalogue_writer import confirmed_ledger_sections, ledger_statement_matches
 from curriculum.ledger_query_values import submission_measures
 from curriculum.personal_courses import bind_ledger_courses, personal_course_answer
 from curriculum.transcript import audit, decision_facts
@@ -87,6 +87,10 @@ class AuditDecisions(unittest.TestCase):
         sections=confirmed_ledger_sections(q,{"질문에서 지정한 항목":values})
         self.assertEqual(sections[0][2],["2개","사회","자연"])
         self.assertEqual(sections[1][2],["디지털","분석실습","정보활용"])
+        evidence=sections[1][1]
+        self.assertTrue(ledger_statement_matches(evidence,"두 과목은 같은 디지털 영역에서 각각 이수한 과목입니다."))
+        self.assertFalse(ledger_statement_matches(evidence,"분석실습과 정보활용은 함께 이수해야 합니다."))
+        self.assertFalse(ledger_statement_matches(evidence,"디지털 영역에서는 두 과목 중 하나만 수강하여 인정됩니다."))
 
     def test_partial_workbook_hypothesis_keeps_an_already_recognized_course(self):
         result=audit(self.knowledge,(self.directory/"XLS-07.xlsx").read_bytes(),year=2026,track="단일전공",
@@ -112,6 +116,13 @@ class AuditDecisions(unittest.TestCase):
         applicable=table["해당 학생의 영역별 이수 대상 과목"]["AI융합기초"]
         self.assertNotIn("인문사회계열을위한인공지능입문",applicable)
         self.assertIn("자연공학계열을위한인공지능입문",applicable)
+        sections=confirmed_ledger_sections(q,packet)
+        self.assertIn("3학점",sections[0][2])
+        evidence=sections[-1][1]
+        self.assertEqual(evidence["판정 항목별 결과"],{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"})
+        self.assertTrue(ledger_statement_matches(evidence,"학점·과목 이수요건은 미충족이고 졸업인증은 확인이 필요합니다."))
+        self.assertFalse(ledger_statement_matches(evidence,"졸업인증은 미충족이고 학점·과목 이수요건은 확인 필요입니다."))
+        self.assertFalse(ledger_statement_matches(evidence,"졸업인증은 확인이 필요합니다."))
         self.assertTrue(any("이공계열" in m for m in table["충족되지 않은 영역의 원문 이수방법"]))
         self.assertTrue(any(r.get("course_code")=="GEA8811" for r in sources))
 

@@ -15,6 +15,37 @@ def source_labels(anchors):
     return [tuple(normalized(v) for v in (a if isinstance(a,tuple) else (a,)) if v) for a in anchors if a]
 
 
+def ledger_statement_matches(data, text):
+    """Validate the relationship between calculated results before showing the sentence."""
+    if not isinstance(data, dict):
+        return True
+    value = normalized(text)
+    if "같은 균형교양 영역" in data:
+        # Transcript membership establishes where a course was counted. It cannot establish an enrolment restriction.
+        restriction = (r"(?:수강|선택|이수|신청)(?:해|하여|하셔)야|(?:과목중하나만|"
+                       r"한과목만|하나만수강|택일|동시수강불가|중복수강불가)")
+        return re.search(restriction, value) is None
+    decisions = data.get("판정 항목별 결과")
+    if not decisions:
+        return True
+    labels = list(re.finditer(r"이수(?:요건|조건)|졸업인증", value))
+    if not any(m.group() == "졸업인증" for m in labels) or not any(m.group() != "졸업인증" for m in labels):
+        return False
+    for index, match in enumerate(labels):
+        part = value[match.end():labels[index + 1].start() if index + 1 < len(labels) else None]
+        status = decisions["졸업인증" if match.group() == "졸업인증" else "학점·과목 이수요건"]
+        observed = re.search(r"미충족|충족하지(?:못|않)|충족되지않|충족|확인(?:이)?필요|별도확인|확인해야", part)
+        if not observed:
+            return False
+        claim = observed.group()
+        actual = "확인 필요"
+        if "충족" in claim:
+            actual = "충족" if claim == "충족" else "미충족"
+        if status != actual:
+            return False
+    return True
+
+
 CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z0-9])")
 
 
@@ -342,6 +373,10 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
+    if isinstance(data,dict) and ("같은 균형교양 영역" in data or "판정 항목별 결과" in data):
+        # A qualification at the end of this short clause can reverse the meaning of the opening.
+        yield await generated_section(models,instruction,data,anchors,info,budget=190)
+        return
     messages=[{"role":"system","content":instruction+" 학생에게 보여줄 자연스러운 한국어 한 문장만 출력한다. 요청 필드를 생략하지 않는다."},
               {"role":"user","content":json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
     pending=""
@@ -405,13 +440,16 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
         compact=normalized(paragraph)
         missing=[group for group in anchors if not any(anchor in compact for anchor in group)]
         inferred_year=not allow_years and re.search(r"\d{2,4}\s*(?:년|학번)",paragraph)
-        if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" "):
+        ledger_match = ledger_statement_matches(data,paragraph)
+        if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" ") and ledger_match:
             info.setdefault("verified_sections",[]).append({"fields":len(anchors),"generations":attempt+1})
             return paragraph
         if missing:
             values=[printed[group[0]] for group in missing]
             info.setdefault("missing_source_fields",[]).append(values)
             instruction+=" 직전 문장에 빠진 원표 값도 다음 문장에 포함한다. "+json.dumps(values,ensure_ascii=False)
+        if not ledger_match:
+            instruction+=" 제출 자료가 확정한 관계만 설명한다. 각 항목의 대상과 결과를 짝지어 쓴다."
         if inferred_year:instruction+=" 근거에서 조회하지 않은 연도는 생략한다."
     raise ValueError("교육과정 안내 문단에서 조회한 적용 기준을 확인하지 못했습니다.")
 
@@ -514,9 +552,34 @@ def changed_ledger_totals(q,facts):
 
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
+    q=normalized(question)
+    area=facts.get("과목 이수와 기초교양 영역 충족 대조")
+    if (area and not requested and not any(facts.get(k) for k in ("가정과목","미이수필수과목상세","확인사항","제외"))
+            and re.search("최종|졸업판정|졸업여부",q) and not re.search("전부|전체목록|모든과목",q)
+            and all(facts.get(k) in ("충족","미충족","확인 필요") for k in ("학점·과목 이수요건","졸업인증"))):
+        sections=[]
+        for row in area.get("학점이 인정된 과목",[]):
+            field=row["편성 영역"]
+            courses=area.get("해당 학생의 영역별 이수 대상 과목",{}).get(field,[])
+            if row.get("이 학생의 해당 영역 필수 요건 충족") is not False or not courses:
+                return []
+            credits=f'{row["인정학점"]:g}학점'
+            data={"학생이 이수한 과목":row["과목"],"인정학점":credits,"해당 필수 영역":field,
+                  "이 학생의 영역 요건":"미충족","소속 계열에서 이수 가능한 과목 예시":courses[0]}
+            sections.append(("이수한 과목의 학점 인정과 소속 계열의 필수 영역 미충족을 구분하고 대안 한 과목을 안내한다.",
+                             data,[row["과목"],credits,field,"미충족",courses[0]]))
+        if not sections:
+            return []
+        earned={k:f"{v:g}학점" for k,v in (facts.get("현재인정학점") or {}).items()}
+        if earned:
+            sections.append(("학생이 함께 물어본 항목별 인정학점을 해당 숫자와 짝지어 설명한다.",
+                             earned,[*earned,*earned.values()]))
+        statuses={k:facts[k] for k in ("학점·과목 이수요건","졸업인증")}
+        sections.append(("두 판정 항목명을 그대로 사용하고 각각의 상태를 바로 뒤에 밝혀 한 문장으로 안내한다.",
+                         {"판정 항목별 결과":statuses},[("이수요건","이수조건"),"졸업인증"]))
+        return sections
     if not requested:
         return []
-    q=normalized(question)
     extra=requested.get("질문한 과목별 값",{})
     if any(set(values)-{"편성표 학수번호","편성표 이수구분"} for values in extra.values()):
         return []
@@ -539,8 +602,9 @@ def confirmed_ledger_sections(question,facts):
                 by_area.setdefault(area,[]).append(name)
             for area,names in by_area.items():
                 if len(names)>1:
-                    sections.append(("두 번 센 과목이 없도록, 함께 한 영역으로 세는 과목명과 해당 영역만 짧게 설명한다.",
-                                     {"같은 균형교양 영역":area,"그 영역의 인정 과목":names},[area,*names]))
+                    sections.append(("파일에서 각각 이수한 과목명과 이들이 속한 같은 영역을 짧게 설명한다. 이수 내역을 서술한다.",
+                                     {"같은 균형교양 영역":area,"파일에서 각각 인정된 과목":names,
+                                      "이 과목들이 차지한 서로 다른 영역 수":1},[area,*names]))
                 elif len(by_area)>1 and all(len(group)==1 for group in by_area.values()):
                     sections.append(("질문한 과목들이 서로 다른 영역일 때 이 과목과 그 영역을 짝지어 설명한다.",
                                      {"인정 과목":names[0],"균형교양 영역":area},[names[0],area]))
