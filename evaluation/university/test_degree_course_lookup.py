@@ -3,6 +3,8 @@ import os
 import unittest
 
 from curriculum.context_resolution import resolve
+from curriculum.audit_scope import personal_request
+from curriculum.degree_courses import catalogue_categories
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
@@ -11,6 +13,13 @@ from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_split_pdf_categories_join_only_adjacent_rows_of_one_offering(self):
+        def row(code,category):return {"kind":"교과목","chapter":"전공 교육과정","code":code,"category":category}
+        rows={"p1:t1:r3":row("ONE","전공"),"p1:t1:r4":row("ONE","선택"),
+              "p1:t1:r5":row("TWO","전공"),"p1:t1:r7":row("TWO","필수")}
+        self.assertEqual(set(catalogue_categories(rows)),{"p1:t1:r3","p1:t1:r4"})
+        self.assertFalse(personal_request("24학번 국어국문학과인데 26학번 졸업 필수과목 목록이 저한테도 그대로 적용되나요?"))
+
     def test_label_order_fraction_and_waived_course_value(self):
         self.assertEqual(stated_balances("총 이수학점은 129.5. 교양이 35학점이고 영어 2학점을 면제받았어요."),
                          {"graduation_total_credits":129.5,"general_total_credits":35})
@@ -72,6 +81,16 @@ class DegreeCourseLookup(unittest.TestCase):
             _,rows=self.uni.retrieve(plan)
             self.assertEqual([(r["code"],r["credits"],r["page"]) for r in rows],[("GEA8001",1,34)])
         self.assertEqual(context["action"],"lookup")
+
+    def test_cross_page_allocation_and_split_offerings(self):
+        plan=self.uni.select("경영학과 단일전공 졸업 때 꼭 들어야 하는 과목 이름이 궁금해요.")
+        data,rows=self.uni.retrieve(plan)
+        self.assertEqual((data["전공필수 이수학점"],data["전공선택 편성 과목 수"],data["학점배분표상 전공선택 합계"]),(15,30,60))
+        self.assertTrue({178,179,180,181}<={r["page"] for r in rows})
+        degree=self.uni.select("24학번 국어국문학과에 26학번 필수 수업이 그대로 적용되나요?")
+        packet,rows=self.uni.retrieve(degree)
+        self.assertIn("학번별 적용 원칙",packet)
+        self.assertTrue({13,81}<={r["page"] for r in rows})
 
     def test_waiver_leaves_each_threshold_intact(self):
         for general,total,expected in [(32,128,(2,2)),(35,129,(0,1)),(33,132,(1,0))]:

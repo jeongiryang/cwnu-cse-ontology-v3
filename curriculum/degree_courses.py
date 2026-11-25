@@ -6,6 +6,29 @@ import re
 from .university_graph import norm
 
 
+def catalogue_categories(units):
+    """Rejoin vertically printed categories split over two graph rows of the same offering."""
+    groups=defaultdict(list)
+    for key,row in units.items():
+        if row["kind"]!="교과목" or row["chapter"]!="전공 교육과정":continue
+        table,sep,number=key.rpartition(":r")
+        if sep and number.isdecimal():
+            groups[table,row["code"]].append((int(number),key,norm(row.get("category") or "")))
+    pairs={}
+    for fragments in groups.values():
+        fragments.sort()
+        for (n,left,a),(m,right,b) in zip(fragments,fragments[1:]):
+            if m==n+1 and a=="전공" and b in ("필수","선택","기초"):
+                pairs[left]=pairs[right]=(a+b,(left,right))
+    return pairs
+
+
+def cohort_comparison(question):
+    q=norm(question)
+    years={int(y)%100 for y in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)}
+    return len(years)>1 and bool(re.search("적용|그대로|따라|따르|따르나",q)) and not re.search("성적표|이수내역|부족|엑셀|취득",q)
+
+
 def checklist_question(question):
     q=norm(question)
     years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
@@ -48,7 +71,7 @@ def checklist_sources(university,question,department):
     offerings=[r for r in local if r["kind"]=="교과목" and r["chapter"]=="전공 교육과정"
                and norm(r.get("category") or "") in ("전공필수","전공선택")]
     if not offerings:return None
-    breakdown=[r["id"] for r in local if r["kind"]=="표행" and r["page"]==track["page"]
+    breakdown=[r["id"] for r in local if r["kind"]=="표행"
                and "학점배분" in norm(r["caption"]) and "전공선택" in norm(r["text"])]
     recommendation=recommended_rows(university,department) if re.search("권장|추천",q) else []
     ids=[track["id"],*(r["id"] for r in offerings),*breakdown,*recommendation,*university.general_rules,*university.foundation_offerings]
@@ -130,7 +153,10 @@ def checklist_packet(plan,rows,track_values):
             "균형교양":{"학점":values.get("균형교양"),"영역":list(balanced),"방법":list(dict.fromkeys(m for v in balanced.values() for m in v["방법"]))},
             "교양잔여 선택학점":values.get("교양잔여"),"확대교양 별도 필수학점":values.get("확대교양"),
             "졸업 총학점":values.get("졸업총학점"),"졸업 잔여학점":values.get("졸업잔여학점")}
-    if breakdown and track.get("advanced"):
+    # The allocation table can continue on the next page. Its two parts must
+    # agree with this student's track before using their sum.
+    if (len(breakdown)==2 and track.get("advanced") and track.get("major_elective") is not None and
+            sorted(breakdown.values())==sorted((track["major_elective"],track["advanced"]))):
         packet["학점배분표상 전공선택 합계"]=sum(breakdown.values())
     if recommended:packet["학과 권장 교과목"]=list(dict.fromkeys(recommended))
     if any("이수면제" in norm(note) and "학점인정이아니" in norm(note) for note in notes):

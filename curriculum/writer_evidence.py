@@ -151,13 +151,16 @@ SYSTEM = """창원대 컴퓨터공학과 교육과정 조교로서 학생이 물
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if "지정한 과목표 열" in evidence:
+        cell=evidence["지정한 과목표 열"]
+        system="교육과정 조교다. 조회가 끝난 한 과목의 요청 열과 값을 한국어 한 문장으로 알려준다. 과목명과 단위를 지킨다."
+        return [{"role":"system","content":system},{"role":"user","content":json.dumps(cell,ensure_ascii=False)}]
     if "항목별 이수·부족 학점" in evidence.get("계산·조회결과",{}):
         facts=evidence["계산·조회결과"]
         evidence={"학생의 인정학점과 계산 결과":facts,"판정 범위":"제시한 각 학점 기준만 판정",
                   "면제 규정":[r for r in payload.get("원문행",[]) if "면제로 학점 부여" in r]}
-        system=("항목별 기준, 인정학점, 부족학점을 계산 결과 그대로 간단히 답한다. 학생에게 2~3문장으로 설명한다. "
-                "면제 자체와 다른 교양 과목을 실제로 취득해 인정받는 상황을 구분한다. 겹치는 부족학점을 더하지 않는다. "
-                "교양 및 총학점 요건만 설명하고 전체 졸업 가능 여부를 판정하지 않는다.")
+        system=("각 항목의 인정학점/필요학점과 부족학점을 나란히 알려준다. 단위는 학점이다. "
+                "면제받은 과목의 학점 처리를 한 문장으로 설명하고 끝낸다. 다른 요건에 대한 정보는 없다.")
     if "과목별 전공필수 전체" in evidence:
         # A student asking for names needs the total elective obligation once.
         # The component thresholds stay available for an explicit breakdown request.
@@ -167,21 +170,26 @@ def writer_input(question, payload, pages, interview=False):
         if not re.search("총학점|총몇학점|졸업학점|잔여학점|학점구조",canonical(question)):
             evidence.pop("졸업 총학점",None)
             evidence.pop("졸업 잔여학점",None)
+        list_options=bool(re.search("교양.{0,12}(후보|선택지|과목명|이름|목록)|택1.{0,8}(전부|전체|이름)|후보.{0,10}전부",canonical(question)))
         foundation={}
         for area,rule in evidence["기초교양 영역별 이수법"].items():
             if rule["편성표 과목명"]:
                 group="택1 과목명" if "한 묶음에서 택1" in rule else "고정 필수 과목명"
-                foundation[area]={"학점":rule["이수학점"],group:rule["편성표 과목명"]}
-                if rule["대상자만 선택 가능"]:foundation[area]["대상자만 선택 가능"]=rule["대상자만 선택 가능"]
+                options=rule["편성표 과목명"]
+                if list_options or group=="고정 필수 과목명" or len(options)<=2:
+                    foundation[area]={"학점":rule["이수학점"],group:options}
+                    if rule["대상자만 선택 가능"]:foundation[area]["대상자만 선택 가능"]=rule["대상자만 선택 가능"]
+                else:foundation[area]={"학점":rule["이수학점"],"방식":"해당 계열·대상에 맞는 편성 과목 중 택1"}
             else:foundation[area]=rule
         evidence["기초교양 영역별 이수법"]=foundation
         for key in ("과목별 전공필수 전체","전공필수 이수학점","이수해야 하는 0학점 전공필수"):
             evidence.pop(key,None)
-        system=("전공필수 목록은 앞 문단으로 이미 전달됐다. 이어서 전공선택과 교양 이수방법만 2~3개 짧은 문단으로 답한다. "
-                "전공선택은 합계 학점을 알려준다. 교양은 영역명만 나열하지 말고 지정 과목과 택1 후보의 실제 이름을 열거한다. "
-                "계열용 과목·외국인용 과목은 해당 대상의 선택지다. 균형 영역별 방식과 교양잔여를 짧게 설명한다. "
-                "교양잔여 선택학점을 확대교양 의무학점으로 옮기지 않는다. "
-                "학생이 묻지 않은 예외나 권장 목록은 덧붙이지 않는다.")
+        system=("앞에서 전공필수는 안내했다. 전공선택 합계와 교양을 간결하게 이어 답한다. "
+                "고정 과목명과 영역별 택1을 구분한다. 대학영어는 면제 적용 시 이수 처리를 함께 밝힌다. "
+                "균형교양은 영역별 이수 방식, 교양잔여는 선택 가능한 학점을 적는다. 한 영역은 한 번만 쓴다.")
+    if "학번별 적용 원칙" in evidence:
+        system=("졸업학점·영역별 이수학점의 적용 연도와 이수교과목의 적용 연도를 구분해 질문에 답한다. "
+                "해당 학과의 경과조치가 있으면 해당 대상과 시행 시점만 간단히 덧붙인다.")
     if "전공필수 과목명" in evidence:
         system=("학과 전공필수 과목명을 하나도 생략하지 말고 쉼표로 나열한다. 학점 합계와 0학점 과목을 포함해 "
                 "짧은 한국어 두 문장으로 알려준다. 표, 번호 목록, 학수번호와 영문명은 필요하지 않다.")

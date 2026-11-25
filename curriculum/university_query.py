@@ -5,7 +5,7 @@ import json
 import re
 
 from .context_resolution import credit_field, departments, repeated_credit_change
-from .degree_courses import checklist_question, checklist_sources, checklist_packet, college_fields, general_rule_source
+from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, college_fields, general_rule_source
 from .policy_calculations import general_credit_amount
 
 from .query_trace import run
@@ -72,6 +72,8 @@ class UniversityKnowledge:
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
+        self.category_fragments=catalogue_categories(self.units)
+        for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
         self.postings=defaultdict(list);self.scope_alias=[]
         for s in self.scopes:
@@ -84,6 +86,7 @@ class UniversityKnowledge:
         self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
         self.name_start=defaultdict(list)
         self.general_rules=[]
+        self.cohort_rules=[]
         self.foundation_offerings=[]
         self.college_fields={}
         for k,r in self.units.items():
@@ -95,6 +98,8 @@ class UniversityKnowledge:
                 for name in {norm(r["name"]),course_title(title),norm(bare)}-{""}:
                     self.by_name[name].append(k)
             if general_rule_source(r):self.general_rules.append(k)
+            if r["kind"]=="본문" and r["chapter"]=="교육과정 개요" and re.search("입학년도를기준으로적용|졸업학점및영역별이수학점은입학시",norm(r["text"])):
+                self.cohort_rules.append(k)
             for college,field in college_fields(r):self.college_fields[college]=(field,k)
             if r["kind"]=="교과목" and r["chapter"]=="교양 교육과정" and norm(r.get("category") or "")=="기초교양":
                 self.foundation_offerings.append(k)
@@ -164,7 +169,7 @@ class UniversityKnowledge:
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
             if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields}
-        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
+        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields,"bound_catalogue_field":len(fields)==1}
 
     def policy_section(self,question):
         q=norm(question)
@@ -189,6 +194,11 @@ class UniversityKnowledge:
 
     def select(self,question,previous=""):
         q=norm(question)
+        if cohort_comparison(question) and self.cohort_rules:
+            subjects=departments(self.knowledge,question)
+            local=[k for d in subjects for k in self.by_dept[d] if self.units[k]["kind"]=="표행"
+                   and "경과조치=" in norm(self.units[k]["text"]) and any(word in norm(self.units[k]["text"]) for word in ("입학","적용연도","학번"))]
+            return {"op":"cohort","subjects":subjects,"ids":[*self.cohort_rules,*local]}
         if checklist_question(question):
             subjects=departments(self.knowledge,question)
             if len(subjects)==1:
@@ -298,12 +308,22 @@ class UniversityKnowledge:
             if op=="required":
                 rows=[r["id"] for r in run(s,"""MATCH (s:UniversityScope)-[:COVERS]->(:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'교과목'})
                     WHERE s.title IN $depts AND replace(u.category,' ','')='전공필수' RETURN DISTINCT u.id AS id ORDER BY id""",depts=[self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]])]
+                parent_depts={self.session_profiles.get(d,(d,None))[0] for d in plan["subjects"]}
+                rows.extend(k for k,(cat,_) in self.category_fragments.items() if cat=="전공필수" and self.units[k]["department"] in parent_depts)
                 if shifts:=set(plan["subjects"]) & self.session_profiles.keys():
                     rows=[k for k in rows if self.session_labels.get(k) in shifts or self.units[k]["department"] in plan["subjects"]]
             else:rows=plan.get("ids",[])
+            rows=list(dict.fromkeys(part for k in rows for part in self.category_fragments.get(k,(None,(k,)))[1]))
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
+        for k,row in result.items():
+            if k in self.category_fragments:
+                category,parts=self.category_fragments[k]
+                if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
+        if op=="cohort":
+            return {"학번별 적용 원칙":[r["text"] for r in actual if r["kind"]=="본문"],
+                    "학과 경과조치":[r["text"] for r in actual if r["kind"]=="표행"]},actual
         if op=="course_scope":
             choices=[{"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
                       "과목":r["name"],"학수번호":r["code"]} for r in actual]
@@ -328,6 +348,10 @@ class UniversityKnowledge:
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}
+        if plan.get("bound_catalogue_field") and len(selected)==1:
+            label=next((label for label,key in (COURSE_FIELDS|HOUR_FIELDS).items() if key==fields[0]),None)
+            if label in selected[0]:
+                packet["지정한 과목표 열"]={"과목":selected[0]["과목명"],"열":label,"값":selected[0][label]}
         if op=="policy":
             packet["조회규정"]=plan["section"]
             conditions=[]

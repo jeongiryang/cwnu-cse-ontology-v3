@@ -2,6 +2,7 @@
 import re
 
 from .context_resolution import TRACKS, departments
+from .degree_courses import cohort_comparison
 from .university_graph import norm
 
 CSE = "컴퓨터공학과"
@@ -70,6 +71,7 @@ def public_part(question):
 
 def personal_request(question, attached=False):
     q = norm(question)
+    if cohort_comparison(question):return False
     if not attached:
         own_record=re.search(r"(?:내|제|본인|제가올린|첨부한|올린|제출한)(?:성적표|이수내역|엑셀|파일|졸업여부|판정결과)",q)
         asks_for_degree=re.search(r"졸업.{0,6}(?:가능|할수|되는지|되나요|확정해|판정해)|내(?:졸업|판정)해",q)
