@@ -39,16 +39,19 @@ def placement_sections(placement, columns, question):
     grade = f'{placement["학생이 말한 학년"]}학년'
     totals = {"학생의 학년":grade}
     anchors = [grade]
+    specific=not question or bool(re.search(r"어느\s*학과|무슨\s*학과|어떤\s*학과|학과별|몇\s*(?:곳|개|학과)|목록|학과명",question))
     for label, group in (("이 학년을 편성",allowed),("다른 학년만 편성",excluded),
                          ("대상 학년 미기재",placement.get("학년 판정이 미확정인 개설 구분"))):
-        if group:
+        if group and specific:
             count = group["개설 구분 수"]
             totals[label] = {"학과·전공 수":count}
             if count==1:
                 totals[label]["해당 학과·전공"] = group["예시"]
                 anchors.append(group["예시"])
-    sections = [("학생이 말한 학년의 편성 여부가 학과마다 다르다는 결론부터 말하고 소속을 물어본다. "
-                 "한 곳인 경우에만 해당 학과 이름을 적는다. 편성과 실제 수강 승인은 구별한다.",totals,anchors)]
+    if not specific:
+        totals["편성표 대조"]="해당 학년을 포함한 개설 구분과 다른 학년만 편성한 개설 구분이 모두 있음"
+    sections = [("이 학생 학년의 편성이 학과에 따라 다르다는 점을 밝히고 어느 학과의 수업인지 묻는다. "
+                 "편성과 실제 수강 승인은 구별한다.",totals,anchors)]
     if re.search(r"가능한?학년|가능하다고적힌학년|학년[·ㆍ과]?학기범위",re.sub(r"\s+","",question)):
         ranges = columns["학년"].get("기재값과 개설 구분 예시",[])
         if ranges and len(ranges)==columns["학년"].get("서로 다른 기재값 수"):
@@ -56,6 +59,8 @@ def placement_sections(placement, columns, question):
             sections.append(("학생이 요청한 전체 대상 학년 범위를 편성별로 요약한다.",
                              {"서로 다른 편성 대상 학년":grades},grades))
     terms = placement.get("대상 학년의 학기별 편성", [])
+    if not specific:
+        terms=[{"해당 행의 편성학기":term["해당 행의 편성학기"]} for term in terms]
     if "편성학기" in columns and terms:
         anchors = []
         for term in terms:

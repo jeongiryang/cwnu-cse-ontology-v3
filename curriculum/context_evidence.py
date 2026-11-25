@@ -130,6 +130,7 @@ def contextual_packet(knowledge,question,history,audit):
     policy_ids=policy["ids"] if policy else []
     if policy_ids:track_ids=[]
     wanted=list(dict.fromkeys([*policy_ids,*track_ids,*[key for key in source_ids if key.startswith("cwnu:")]]))[:16]
+    wanted=uni.offering_source_ids(wanted)
     asked_competency="핵심역량" in norm(question)
     if asked_competency:
         wanted=list(dict.fromkeys(part for k in wanted for part in (k,*uni.competency_fragments.get(k,("",()))[1])))

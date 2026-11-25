@@ -21,6 +21,17 @@ from curriculum.writer_evidence import verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
+    def test_merged_code_cell_requires_a_single_consistent_schedule(self):
+        from curriculum.offering_scope import merged_offering_fields
+        def strip(ident,year,term,credits):
+            return {"kind":"교과목","code":"STA0147","id":ident,"credits":credits,
+                    "cells":json.dumps([["개설학년",year],["개설학기",term]])}
+        rows=[strip("a","3","",""),strip("b","3","1,2",0)]
+        filled=merged_offering_fields([{"code":"STA0147","strips":rows}])
+        self.assertEqual(filled["a"],{"term":("1,2","b"),"credits":(0,"b")})
+        rows.append(strip("c","4","2",3))
+        self.assertEqual(merged_offering_fields([{"code":"STA0147","strips":rows}]),{})
+
     def test_distributed_credits_keep_course_count_and_area_count_separate(self):
         from curriculum.distilled_rules import balanced_distribution
         result=balanced_distribution("3개영역에서각각1.5학점짜리과목을2과목씩이수",{"가","나","다","라"},11)
@@ -31,11 +42,14 @@ class StatedCredits(unittest.TestCase):
                 {"id":"b","department":"사회과","year":"4","term":"2"}]
         placement = year_placement(rows,1)
         summary = {"질문한 항목":{"학년":{},"편성학기":{}},"질문한 학년의 편성 여부":placement}
-        eligibility, terms = offering_answer_fields({"동명과목의 요청 열 대조":summary})
+        eligibility, terms = offering_answer_fields({"동명과목의 요청 열 대조":summary},"어느 학과에서 편성하나요?")
         self.assertCountEqual(eligibility[2], ["1학년","공과","사회과"])
         self.assertEqual(terms[1]["학기별 해당 편성"],
                          [{"해당 행의 편성학기":"1학기·2학기","개설 구분 수":1,"유일한 개설 구분":"공과"}])
         self.assertIn("1,2학기",terms[2][0])
+        unknown,when=offering_answer_fields({"동명과목의 요청 열 대조":summary},"몇 학기에 신청할 수 있나요?")
+        self.assertEqual(unknown[2],["1학년"])
+        self.assertEqual(when[1]["학기별 해당 편성"],[{"해당 행의 편성학기":"1학기·2학기"}])
         summary = {"질문한 항목":{"관련학과":{"서로 다른 기재값 수":1,
                    "기재값과 개설 구분 예시":[{"편성값":"체육","개설 구분 예시":"공통 교양","해당 값의 개설 구분 수":1}],
                    "미기재인 개설 구분 예시":"체육학과","미기재인 개설 구분 수":1}},"학생의 개설 구분 확인 필요":True}
@@ -780,6 +794,13 @@ class DegreeCourseLookup(unittest.TestCase):
         names={e["과목명"] for e in result["부전공 편성표 표시 대조"]["표시된 전체 과목"]}
         self.assertTrue({"민법총칙","헌법1","형법총론"}<=names)
         self.assertTrue(any(r["kind"]=="본문" and "부전공" in r["text"] for r in sources))
+
+    def test_semester_in_one_strip_of_a_merged_course_is_present_in_the_offering(self):
+        plan=self.uni.select("표준현장실습4는 3학년에 몇 학기에 신청할 수 있나요?")
+        packet,sources=self.uni.retrieve(plan)
+        cols=packet["동명과목의 요청 열 대조"]
+        self.assertEqual(cols["질문한 항목"]["편성학기"]["모든 해당 편성행의 값"],"1, 2")
+        self.assertTrue(any(r["page"]==380 and r.get("term")=="1,2" for r in sources))
 
 
 if __name__=="__main__":

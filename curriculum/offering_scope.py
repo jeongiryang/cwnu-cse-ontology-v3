@@ -12,7 +12,7 @@ WHERE c.r1>c.r0+1 AND c.text =~ '[A-Z]{2,6}[0-9]{3,5}'
 MATCH (t)-[:HAS_ROW]->(r:UniversityEvidence)
 WHERE r.row>=c.r0 AND r.row<c.r1
 WITH c, r ORDER BY r.row
-WITH c, collect({id:r.id, kind:r.kind, code:r.code, cells:r.values}) AS strips
+WITH c, collect(r{.id,.kind,.code,cells:r.values,.credits,.theory_hours,.practical_hours,.practical_weeks,.english,.area}) AS strips
 WHERE any(u IN strips WHERE u.kind='교과목' AND u.code=c.text)
 RETURN c.text AS code,strips"""
 
@@ -30,12 +30,34 @@ def joined_competencies(groups):
             if value:
                 fragments.append(("".join(value.split()),row["id"]))
         pieces=[value for value,_ in groupby(v for v,_ in fragments)]
-        if len(pieces)<2:
+        if not pieces or len(pieces)==1 and len(fragments)==len(strips):
             continue
         entry=("".join(pieces),tuple(key for _,key in fragments))
         for row in strips:
             if row["code"]==group["code"]:
                 joined[row["id"]]=entry
+    return joined
+
+
+def merged_offering_fields(groups):
+    """Recover a column only inside the physical bounds of a single printed code cell."""
+    joined={}
+    for group in groups:
+        strips=group["strips"]
+        if any(r["kind"]!="교과목" or r["code"]!=group["code"] for r in strips):continue
+        parsed={r["id"]:{**r,**printed_course_fields(json.loads(r["cells"]))} for r in strips}
+        # One code can legitimately describe different offerings across year/term rows.
+        if any(len({field_value(key,r.get(key)) for r in parsed.values()}-{None})>1 for key in ("year","term")):continue
+        for key in ("year","term","credits","theory_hours","practical_hours","practical_weeks","english","related_department","area"):
+            filled={field_value(key,r.get(key)):ident for ident,r in parsed.items() if field_value(key,r.get(key)) is not None}
+            if len(filled)!=1:continue
+            source=next(iter(filled.values()))
+            if key in ("practical_hours","practical_weeks"):
+                other="practical_weeks" if key=="practical_hours" else "practical_hours"
+                if any(r.get(other) is not None for r in parsed.values()):continue
+            for ident,r in parsed.items():
+                if field_value(key,r.get(key)) is None:
+                    joined.setdefault(ident,{})[key]=(parsed[source][key],source)
     return joined
 
 

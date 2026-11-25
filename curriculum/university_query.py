@@ -5,7 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
-from .offering_scope import MERGED_COURSE_CODES, joined_competencies, scope_columns, scoped_writer_values, stated_duration, student_year, year_placement
+from .offering_scope import MERGED_COURSE_CODES, joined_competencies, merged_offering_fields, scope_columns, scoped_writer_values, stated_duration, student_year, year_placement
 from .roadmap_cells import offering_index, placement_packet, placement_request
 from .department_rules import DepartmentRules, packet as department_rule_packet, rule_kind
 
@@ -131,7 +131,9 @@ class UniversityKnowledge:
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
-            self.competency_fragments=joined_competencies(session.run(MERGED_COURSE_CODES))
+            merged=list(session.run(MERGED_COURSE_CODES))
+            self.competency_fragments=joined_competencies(merged)
+            self.offering_fragments=merged_offering_fields(merged)
             self.roadmap_revision,self.roadmap_offerings=offering_index(session)
             self.department_rules = DepartmentRules(session, self.scopes)
             section_pages={r["page"]:norm(r["text"]) for r in session.run(
@@ -146,6 +148,8 @@ class UniversityKnowledge:
                 row.update(fields)
         for key,(value,_) in self.competency_fragments.items():
             self.units[key]["competency"]=value
+        for key,fields in self.offering_fragments.items():
+            self.units[key].update({name:value for name,(value,_) in fields.items()})
         self.category_fragments=catalogue_categories(self.units)
         for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
@@ -205,7 +209,12 @@ class UniversityKnowledge:
             indexed=self.units[row["id"]]
             row.update({k:indexed[k] for k in ("year","term","category","competency","related_department") if indexed.get(k)
                         and (k!="category" or row["id"] not in self.category_fragments)})
+            row.update({name:value for name,(value,_) in self.offering_fragments.get(row["id"],{}).items()})
         return row
+
+    def offering_source_ids(self, ids):
+        return list(dict.fromkeys(k for ident in ids for k in
+                    (ident,*(source for _,source in self.offering_fragments.get(ident,{}).values()))))
 
     def scopes_in(self,q):
         matches=[];spans=[]
@@ -607,6 +616,7 @@ class UniversityKnowledge:
                     rows=[k for k in rows if self.session_labels.get(k) in shifts or self.units[k]["department"] in plan["subjects"]]
             else:rows=plan.get("ids",[])
             rows=list(dict.fromkeys(part for k in rows for part in self.category_fragments.get(k,(None,(k,)))[1]))
+            rows=self.offering_source_ids(rows)
             if "competency" in plan.get("fields",()) or "competency" in plan.get("additional_columns",()):
                 rows=list(dict.fromkeys(part for k in rows for part in (k,*self.competency_fragments.get(k,("",()))[1])))
             rule_ids=plan.get("obligation_rules",[])
