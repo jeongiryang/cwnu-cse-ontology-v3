@@ -6,7 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import cohort_sections, degree_sections
+from .catalogue_writer import cohort_sections, degree_sections, ledger_subtotal_sections, recommendation_sections
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 
@@ -442,6 +442,26 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    choice=evidence.get("추가 이수 선택 자료")
+    if choice and choice.get("학과 권장 교양 예시") and not re.search("전부|전체|모두|목록|두과목|여러개",canonical(question)):
+        first=True
+        async with aclosing(recommendation_sections(models,choice,info)) as parts:
+            async for part in parts:
+                yield part if first else "\n"+part
+                first=False
+        return
+    personal=evidence.get("제출한 파일의 판정") or {}
+    requested=personal.get("질문에서 지정한 항목") or {}
+    if ("교양과 전공의 개별 인정학점 및 두 항목의 합" in requested
+            and set(requested)<={"교양과 전공의 개별 인정학점 및 두 항목의 합","미이수 전공필수 과목","파일 전체 졸업 인정 총학점","질문한 과목별 값"}
+            and len(requested.get("미이수 전공필수 과목",[]))<=3 and len(requested.get("질문한 과목별 값",{}))<=3
+            and not re.search("부족|필요학점|최소|잔여|가정|예상|영역|학점차|확인할",canonical(question))):
+        first=True
+        async with aclosing(ledger_subtotal_sections(models,personal,question,info)) as parts:
+            async for part in parts:
+                yield part if first else "\n"+part
+                first=False
+        return
     if isinstance(evidence.get("학번별 적용 원칙"),dict):
         async with aclosing(cohort_sections(models,evidence,info)) as parts:
             first=True

@@ -79,3 +79,43 @@ async def cohort_sections(models, facts, info):
         yield await generated_section(models,"학과 경과조치에 명시한 적용 대상과 시행 시점을 학생에게 짧게 알려준다. "
                                       "이 조치가 적용되는 과목 또는 요건 이름을 문장에 쓴다.",
                                       {"해당 요건":subjects,"원문":exceptions},subjects,info,budget=130)
+
+
+async def recommendation_sections(models, facts, info):
+    gaps={k:v["부족학점"] for k,v in facts["계산"]["항목별 이수·부족 학점"].items() if "부족학점" in v}
+    choices=facts["학과 권장 교양 예시"]
+    target=gaps["교양"]
+    course=min(choices,key=lambda c:(c["학점"]<target,abs(c["학점"]-target)))
+    credit=f'{course["학점"]:g}'
+    yield await generated_section(models,"이 학생의 부족분을 항목별로 간결하게 안내한다. 두 요건에 동시에 인정되는 "
+                                  "교양학점은 각 부족분에 함께 반영됨을 설명한다.",gaps,
+                                  ["교양",*(f"{v:g}" for v in gaps.values())],info,budget=110)
+    data={"선택 예시":{"교과목":course["과목"],"편성학점":credit+"학점"},
+          "이 예시가 적용되는 조건":"아직 이수하지 않았고 해당 영역에 인정되는 경우"}
+    yield await generated_section(models,"예시 과목명 바로 옆에 편성학점을 쓰고 아직 이수하지 않았고 해당 영역에 "
+                                  "인정되는 경우의 선택지로 안내한다. 예시 한 개만 짧게 답한다.",data,
+                                  [course["과목"],credit+"학점"],info,budget=116)
+
+
+async def ledger_subtotal_sections(models, facts, question, info):
+    requested=facts["질문에서 지정한 항목"]
+    subtotal=requested["교양과 전공의 개별 인정학점 및 두 항목의 합"]
+    data=dict(subtotal)
+    if total:=requested.get("파일 전체 졸업 인정 총학점"):
+        data["파일 전체 졸업 인정 총학점"]=total["인정학점"]
+    yield await generated_section(models,"교양 인정학점, 전공 인정학점, 두 항목의 합과 별도 졸업 총학점을 각각 "
+                                  "모두 포함하여 한 문장으로 답한다.",data,["교양","전공",*(str(x) for x in data.values())],info,budget=150)
+    facts_to_explain={}
+    if re.search("판정|졸업|충족",question):
+        for key in ("학점·과목 이수요건","졸업인증"):
+            if key in facts and (key!="졸업인증" or re.search("인증|졸업여부|최종졸업",normalized(question))):
+                facts_to_explain[key]=facts[key]
+        if "미이수 전공필수 과목" in requested:facts_to_explain["미이수 전공필수 과목"]=requested["미이수 전공필수 과목"]
+    fields=requested.get("질문한 과목별 값",{})
+    if fields:facts_to_explain["추가로 질문한 과목별 값"]=fields
+    if facts_to_explain:
+        anchors=[*fields,*(str(v) for vs in fields.values() for v in vs.values()),*facts_to_explain.get("미이수 전공필수 과목",[])]
+        for k in ("학점·과목 이수요건","졸업인증"):
+            if k in facts_to_explain:anchors.append(facts_to_explain[k])
+        yield await generated_section(models,"학점 수치는 앞 문장에서 안내했다. 조회된 판정 및 미충족 사유와 학생이 "
+                                      "추가로 물은 과목의 값을 빠짐없이 한국어로 안내한다.",facts_to_explain,anchors,info,budget=210)
