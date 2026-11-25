@@ -377,13 +377,60 @@ async def recommendation_sections(models, facts, info):
                                   [course["과목"],credit+"학점"],info,budget=116)
 
 
+def ledger_extra_fields(extra):
+    if not extra:
+        return []
+    anchors=[*extra,*(value for fields in extra.values() for value in fields.values())]
+    return [("추가로 질문한 편성표 값을 각 교과목과 연결해 짧게 답한다.",extra,anchors)]
+
+
+def changed_ledger_totals(q,facts):
+    """Read both already calculated states before describing a personal what-if."""
+    if (not facts.get("가정과목") or not all(x in q for x in ("교양","총"))
+            or re.search("전공필수|전공합계|부족|면제|영역|균형|기초교양",q)):
+        return []
+    sections=[]
+    for phase in ("현재","가정후"):
+        values={r["요건"]:r["인정학점"] for r in facts.get(phase,[]) if r.get("인정학점") is not None}
+        if not {"교양 인정학점","졸업 인정 총학점"}<=values.keys():
+            return []
+        data={k:f"{values[k]:g}학점" for k in ("교양 인정학점","졸업 인정 총학점")}
+        anchors=[*data.values(),"교양",("총","전체")]
+        data["적용 시점"]="현재" if phase=="현재" else "질문의 이수 변화를 적용한 후"
+        if phase=="가정후":
+            data["가정으로 변경한 과목"]=facts["가정과목"]
+            anchors.append(("가정","철회","취소","변경","제외","이수하면","이수한후","수강하면"))
+        sections.append(("시점을 먼저 밝히고 그때의 교양 인정학점과 전체 인정 총학점을 함께 안내한다.",data,anchors))
+    if "졸업인증" in q:
+        if not facts.get("졸업인증"):
+            return []
+        sections.append(("졸업인증의 현재 확인 상태를 학생에게 짧게 알려준다.",
+                         {"졸업인증의 공식 결과":facts["졸업인증"]},["졸업인증",facts["졸업인증"]]))
+    return sections
+
+
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
-    if not requested or re.search("졸업인증|졸업가능|최종졸업|부족|충족|면제|가정",normalized(question)):
+    if not requested:
         return []
+    q=normalized(question)
     extra=requested.get("질문한 과목별 값",{})
     if any(set(values)-{"편성표 학수번호","편성표 이수구분"} for values in extra.values()):
         return []
+    simple=set(requested)<={"파일 전체 졸업 인정 총학점","질문한 과목별 값"}
+    if simple and (changed:=changed_ledger_totals(q,facts)):
+        return changed+ledger_extra_fields(extra)
+    if re.search("졸업인증|졸업가능|최종졸업|부족|충족|면제|가정",q):
+        return []
+    if simple and all(x in q for x in ("잔여","전공","교양","총")):
+        amounts=facts.get("현재인정학점",{})
+        total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
+        labels=("졸업 잔여학점","전공 합계","교양 인정학점")
+        if total is not None and all(k in amounts for k in labels):
+            data={k:f"{amounts[k]:g}학점" for k in labels}
+            data["파일 전체 합계"]=f"{total:g}학점"
+            return [("졸업잔여·전공·교양 인정분을 각각 해당 수치와 짝지어 적고 전체 합계를 안내한다.",
+                     data,["잔여","전공","교양",*data.values()])]+ledger_extra_fields(extra)
     if "미확정 행을 제외한 인정학점 합계" in requested:
         if set(requested)-{"미확정 행을 제외한 인정학점 합계","파일 전체 졸업 인정 총학점","질문한 과목별 값"}:
             return []
@@ -393,11 +440,21 @@ def confirmed_ledger_sections(question,facts):
         amount=f'{requested["미확정 행을 제외한 인정학점 합계"]:g}학점'
         sections=[("미확정 행을 빼고 현재 확정할 수 있는 나머지 과목의 합계를 한 문장으로 안내한다.",
                    {"미확정 행을 제외한 나머지 과목의 인정학점 합계":amount},[amount])]
-        fields=[{"과목":row["과목"],"성적표행":row.get("성적표행"),"대조할 항목":row["미확정근거"]["확인항목"]} for row in issues]
-        data={"원본과 대조할 행과 항목":fields}
-        aliases={"과목코드":("과목코드","학수번호","과목번호"),"원래 과목명":("과목명","수업명","과목이름","교과목명")}
-        anchors=[row["과목"] for row in fields]
-        anchors.extend(aliases.get(label,label) for label in dict.fromkeys(k for row in fields for k in row["대조할 항목"]))
+        fields=[{"과목":row["과목"],**row["미확정근거"]} for row in issues]
+        if all(isinstance(row.get(k),(int,float)) for row in fields for k in ("성적표학점","편성학점")):
+            for row in fields:
+                data={"과목":row["과목"],"성적표에 적힌 학점":f'{row["성적표학점"]:g}학점',
+                      "편람 편성학점":f'{row["편성학점"]:g}학점',"최종 인정 상태":"확인 필요"}
+                anchors=[row["과목"],data["성적표에 적힌 학점"],data["편람 편성학점"],("확인","미확정","보류")]
+                sections.append(("제출한 성적표와 편람의 학점을 각각 수치로 대조하고 확정 전의 상태를 말한다.",data,anchors))
+        else:
+            aliases={"과목코드":("과목코드","학수번호","과목번호","코드"),"원래 과목명":("과목명","수업명","과목이름","교과목명")}
+            checks=list(dict.fromkeys(k for row in fields for k in row["확인항목"]))
+            data={"원본 대조 전이라 인정 보류인 과목":[r["과목"] for r in fields],"각 행에서 대조할 항목":checks}
+            anchors=[aliases.get(label,label) for label in checks]
+            anchors.append(("보류","미확정","제외","대조해야","대조가필요","확인해야","확인이필요","대조해","확인해"))
+            sections.append(("각 행에서 무엇을 원본과 대조해야 하는지와 확인 전 인정이 보류된다는 점을 설명한다.",data,anchors))
+        return sections+ledger_extra_fields(extra)
     elif {"파일 전체의 이수구분별 인정학점","파일에서 해당 편성학점으로 인정된 과목"}<=requested.keys():
         if set(requested)-{"파일 전체의 이수구분별 인정학점","파일에서 해당 편성학점으로 인정된 과목","질문한 과목별 값"}:
             return []

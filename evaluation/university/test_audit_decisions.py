@@ -82,9 +82,20 @@ class AuditDecisions(unittest.TestCase):
         facts={"질문에서 지정한 항목":values,"확인사항":[pending]}
         sections=confirmed_ledger_sections(question,facts)
         self.assertEqual(sections[0][2],["9학점"])
-        self.assertIn("GEA8643",sections[1][2])
-        self.assertIn("자료구조",sections[1][2])
+        self.assertIn("GEA8643",sections[-1][2])
+        self.assertIn("자료구조",sections[1][1]["원본 대조 전이라 인정 보류인 과목"])
         self.assertEqual(confirmed_ledger_sections(question+" 졸업인증도 확인해 주세요.",facts),[])
+
+    def test_unresolved_credits_keep_both_numbers_and_independent_catalogue_answer(self):
+        facts={"확인사항":[{"과목":"학점 불일치 과목","미확정근거":{
+            "확인항목":["최종 인정학점"],"성적표학점":2,"편성학점":3}}],
+            "질문에서 지정한 항목":{"미확정 행을 제외한 인정학점 합계":12,
+            "질문한 과목별 값":{"다른 과목":{"편성표 학수번호":"ABC1002"}}}}
+        sections=confirmed_ledger_sections("다른 행 합계와 양쪽 표기 숫자, 다른 과목의 번호는요?",facts)
+        self.assertEqual(sections[0][2],["12학점"])
+        self.assertEqual(sections[1][1]["성적표에 적힌 학점"],"2학점")
+        self.assertEqual(sections[1][1]["편람 편성학점"],"3학점")
+        self.assertIn("ABC1002",sections[-1][2])
 
     def test_course_title_containing_foundation_is_not_a_foundation_credit_request(self):
         course={"name":"생성형AI기초","code":"GEA8834","credits":1,"category":"균형교양","page":7}
