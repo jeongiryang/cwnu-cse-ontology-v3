@@ -449,6 +449,11 @@ class DegreeCourseLookup(unittest.TestCase):
         passages=packet["조회한 쪽의 본문 단락과 표 주석"]
         self.assertTrue(any(r["PDF면"]==53 and "2025학년도 입학정원" in r["원문"] for r in passages))
         self.assertTrue(any(r["PDF면"]==56 and "2026학년도 입학정원" in r["원문"] for r in passages))
+        question="비학점 창업 특강을 산학협력 인증의 창업교육 교과목으로 인정받을 수 있나요?"
+        packet,_=self.uni.retrieve(self.uni.select(question))
+        continuation=[v["원문"] for v in packet["조회한 쪽의 본문 단락과 표 주석"] if v["PDF면"]==575]
+        self.assertTrue(any("학점이 부여되는 정규 교육과정" in t for t in continuation))
+        self.assertFalse(any("교육과정 적용자 경과조치" in t for t in continuation))
 
     def test_partial_department_examples_do_not_become_the_only_eligible_departments(self):
         question="2학년이고 표준현장실습3을 신청하려 해요. 정규학기와 계절학기 중 언제 가능한가요?"

@@ -24,14 +24,23 @@ def features(text):
 
 
 class SourcePassages:
-    def __init__(self, pages):
+    def __init__(self, pages, scopes=()):
         self.lines = {}
         self.index = defaultdict(lambda: defaultdict(list))
         self.page_lines = {}
         self.counts = Counter()
+        self.before_heading = {}
+        headings=defaultdict(set)
+        for scope in scopes:
+            headings[(scope["chapter"],scope["start"])].add("".join(words(scope["title"])))
         for page,chapter,text in pages:
             lines = list(re.finditer(r"[^\n]+", text))
             self.page_lines[page] = [(m.start(),m.end()) for m in lines]
+            headings_here=headings.get((chapter,page),set())
+            starts=[n for n,m in enumerate(lines) if re.match(r"^\s*\d+[.)]\s*",m[0]) and
+                    "".join(words(re.sub(r"^\s*\d+[.)]\s*","",m[0]))) in headings_here]
+            if starts and min(starts)>2:
+                self.before_heading[(chapter,page)]=min(starts)
             for n,line in enumerate(lines):
                 body = line[0].strip()
                 if len(body)<3 or "․․" in body or len(body)>750:
@@ -47,6 +56,8 @@ class SourcePassages:
         scores = Counter()
         terms = features(question)
         quoted = [m.group(1) for m in re.finditer(r"[‘'『「“]([^’'』」”]{2,30})[’'』」”]",question)]
+        continued={b+1:self.before_heading[chapter,b+1] for a,b in ranges
+                   if (chapter,b+1) in self.before_heading and not any(x<=b+1<=y for x,y in ranges)}
         covered = features(known)
         for term in sorted(terms):
             keys = index.get(term,())
@@ -55,7 +66,7 @@ class SourcePassages:
                 if term in covered:
                     weight *= .25
                 for key in keys:
-                    if not ranges or any(a<=key[0]<=b for a,b in ranges):
+                    if not ranges or any(a<=key[0]<=b for a,b in ranges) or key[1]<continued.get(key[0],0):
                         scores[key] += weight
         for key in scores:
             if any(word in self.lines[key] for word in quoted):
@@ -84,7 +95,7 @@ class SourcePassages:
         for rank,(page,line) in enumerate(hits):
             positions = self.page_lines[page]
             start = positions[max(0,line-1)][0]
-            end = positions[min(len(positions)-1,line+3)][1]
+            end = positions[min(continued.get(page,len(positions))-1,line+3)][1]
             windows.append({"page":page,"start":start,"end":end,"rank":rank})
         return windows
 

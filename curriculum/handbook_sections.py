@@ -150,7 +150,7 @@ class HandbookSections:
             page_rows = [(r["page"],r["chapter"],r["text"]) for r in session.run(
                 "MATCH (p:UniversityPage) WHERE p.chapter IN $chapters RETURN p.physical AS page,p.chapter AS chapter,p.text AS text",
                 chapters=list(TOPIC))]
-            self.passages = SourcePassages(page_rows)
+            self.passages = SourcePassages(page_rows,scopes)
             pages = {page:text for page,chapter,text in page_rows if chapter in (MODULES,TEACHING,OPEN)}
             boundaries = {p: self.boundaries(body) for p, body in pages.items()}
             tables = defaultdict(list)
