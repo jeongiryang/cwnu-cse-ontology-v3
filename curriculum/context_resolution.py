@@ -180,6 +180,19 @@ async def resolve(knowledge,models,question,prior,audit=None):
     last=prior[-1]
     pending=last.get("pending")
     named=departments(knowledge,question)
+    university=getattr(knowledge,"university",None)
+    catalog_lookup=getattr(university,"catalog_lookup",None)
+    if pending=="동명 교과목의 개설 구분" and catalog_lookup and len(q)<60:
+        offered=last["resolved"]+" / "+question
+        previous_names=set(university.named_courses(last["resolved"]))
+        if not (set(university.named_courses(question))-previous_names) and (named or identifiers(question) or "교양" in q):
+            plan=catalog_lookup(offered,named)
+            if plan and plan["op"]=="courses":
+                return {"action":"lookup","lookup":offered,"course_subjects":named,"turns":[last["n"]]}
+    if pending=="교과목" and catalog_lookup and len(q)<60 and (identifiers(question) or university.named_courses(question)):
+        resolved=question+" / "+last["resolved"]
+        scope=named or last.get("subjects",[])
+        if catalog_lookup(resolved,scope):return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
     if pending=="학과·전공" and "건축" in last["resolved"] and re.fullmatch(r"[45]년제(?:요|입니다|예요|에요)?[.!?]?",q):
         duration=q[:3]
         named=[s["title"] for s in knowledge.university.scopes if s["title"].startswith("건축학부 ") and duration in s["title"]]
@@ -192,7 +205,15 @@ async def resolve(knowledge,models,question,prior,audit=None):
         return check_scope(knowledge,resumed,audit)
     # A named course supplies its own referent. Keep the prior department as a
     # search preference, without restricting common courses to department-owned rows.
-    catalog_lookup=getattr(knowledge.university,"catalog_lookup",None)
+    if catalog_lookup and not audit and not pending and re.search("그(?:과목|수업|강좌|교과목)",q) and len(q)<=48 and not identifiers(question) and not university.named_courses(question) and not re.search("아까|처음|재수강|다른|아니|대신|비교|둘|같이|이어서",q):
+        scope=last.get("subjects") or departments(knowledge,last["resolved"])
+        refs=last.get("catalogue_focus") or list(dict.fromkeys(university.units[k]["code"] for k in university.course_evidence(last["resolved"],scope)))
+        if len(refs)==1:
+            resolved=refs[0]+" "+question
+            if catalog_lookup(resolved,scope):return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
+        if len(refs)>1:
+            labels=[university.units[university.by_code[c][0]]["name"] for c in refs if c in university.by_code]
+            return clarify(question,"교과목",list(dict.fromkeys(labels))[:6],turns=[last["n"]])
     if catalog_lookup and not pending and not audit and not re.search("아까|방금|앞서|그(?:과목|수업|중|둘)|같이|함께|말고|이전에|앞에서|다시",q):
         previous_scope=next((t for t in reversed(prior) if t.get("subjects")),None)
         subjects=named or (previous_scope["subjects"] if previous_scope else [])

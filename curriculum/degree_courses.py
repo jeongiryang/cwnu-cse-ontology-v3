@@ -8,6 +8,8 @@ from .university_graph import norm
 
 def checklist_question(question):
     q=norm(question)
+    years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
+    if any(year not in ("26","2026") for year in years):return False
     if "졸업" not in q or not re.search("과목|수업|뭘|뭐뭐",q):return False
     if re.search("성적표|이수내역|대체|수강제한|편입|경과조치|재수강|이수했|남은과목|내가들은|학번이전",q):return False
     asks_for_names=re.search("이름|명단|목록|과목명|전부|모두|어떤과목|무슨과목|뭐뭐|뭘들|무슨수업",q)

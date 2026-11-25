@@ -122,6 +122,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
                              document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],
                              followup_anchor=question)
+                if plan["op"]=="course_scope":trace["conversation"]["missing"]="동명 교과목의 개설 구분"
+                if plan["op"]=="courses":
+                    trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))
                 timings.update(cypher_ms=0,db_ms=span(t))
                 yield "sources",{"pages":pages,"document":"university-2026"}
                 stage="한국어 답변"

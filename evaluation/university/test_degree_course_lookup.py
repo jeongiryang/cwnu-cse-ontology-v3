@@ -7,6 +7,7 @@ from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
+from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
@@ -15,6 +16,20 @@ class StatedCredits(unittest.TestCase):
                          {"graduation_total_credits":129.5,"general_total_credits":35})
         self.assertEqual(stated_balances("교양 총취득학점 31. 총학점은 몇 점 더 필요해요?"),
                          {"general_total_credits":31})
+
+
+class CourseListVerification(unittest.IsolatedAsyncioTestCase):
+    async def test_missing_shorter_title_is_not_rendered_as_complete(self):
+        class Writer:
+            attempts=0
+            async def stream(self,messages,budget):
+                self.attempts+=1
+                if self.attempts==1:yield "심화실습 하나만 있습니다."
+                else:yield "심화실습과 실습을 이수합니다."
+        info={}
+        output="".join([s async for s in verified_course_names(Writer(),["실습","심화실습"],[],[],4,info)])
+        self.assertEqual(output,"심화실습과 실습을 이수합니다.")
+        self.assertEqual(info["catalogue_list_generations"],2)
 
 
 @unittest.skipUnless(os.getenv("V3_NEO4J_CONFIG") and os.getenv("V3_UNIVERSITY_GRAPH")=="1",
@@ -65,6 +80,18 @@ class DegreeCourseLookup(unittest.TestCase):
             values=answer.facts["항목별 이수·부족 학점"]
             self.assertEqual((values["교양"]["부족학점"],values["졸업 총학점"]["부족학점"]),expected)
             self.assertIn("graduation_total_credits",answer.fields)
+
+    def test_course_with_different_department_credits_requires_a_scope(self):
+        plan=self.uni.select("운동재활트레이닝이 몇 학점이에요?")
+        self.assertEqual(plan["op"],"course_scope")
+        packet,_=self.uni.retrieve(plan)
+        self.assertEqual({v["개설 구분"] for v in packet["같은 이름의 편성 과목"]},{"체육학과","스마트헬스케어학과"})
+        prior=[{"n":1,"q":"운동재활트레이닝이 몇 학점이에요?","resolved":"운동재활트레이닝이 몇 학점이에요?",
+                "a":"어느 학과인가요?","pending":"동명 교과목의 개설 구분","subjects":[]}]
+        context=asyncio.run(resolve(self.knowledge,None,"체육학과 과목이에요.",prior))
+        selected=self.uni.catalog_lookup(context["lookup"],context["course_subjects"])
+        _,rows=self.uni.retrieve(selected)
+        self.assertEqual([(r["code"],r["credits"]) for r in rows],[("PEA0181",2)])
 
 
 if __name__=="__main__":

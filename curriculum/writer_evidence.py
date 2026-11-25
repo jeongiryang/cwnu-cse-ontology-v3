@@ -153,10 +153,11 @@ def writer_input(question, payload, pages, interview=False):
     system=SYSTEM
     if "항목별 이수·부족 학점" in evidence.get("계산·조회결과",{}):
         facts=evidence["계산·조회결과"]
-        evidence={"학생의 인정학점과 계산 결과":facts,
+        evidence={"학생의 인정학점과 계산 결과":facts,"판정 범위":"제시한 각 학점 기준만 판정",
                   "면제 규정":[r for r in payload.get("원문행",[]) if "면제로 학점 부여" in r]}
         system=("항목별 기준, 인정학점, 부족학점을 계산 결과 그대로 간단히 답한다. 학생에게 2~3문장으로 설명한다. "
-                "면제 자체와 다른 교양 과목을 실제로 취득해 인정받는 상황을 구분한다. 겹치는 부족학점을 더하지 않는다.")
+                "면제 자체와 다른 교양 과목을 실제로 취득해 인정받는 상황을 구분한다. 겹치는 부족학점을 더하지 않는다. "
+                "교양 및 총학점 요건만 설명하고 전체 졸업 가능 여부를 판정하지 않는다.")
     if "과목별 전공필수 전체" in evidence:
         # A student asking for names needs the total elective obligation once.
         # The component thresholds stay available for an explicit breakdown request.
@@ -174,8 +175,9 @@ def writer_input(question, payload, pages, interview=False):
                 if rule["대상자만 선택 가능"]:foundation[area]["대상자만 선택 가능"]=rule["대상자만 선택 가능"]
             else:foundation[area]=rule
         evidence["기초교양 영역별 이수법"]=foundation
-        system=("학과와 이수유형을 밝혀 교육과정표를 요약한다. 짧은 한국어 3~4문단으로 직접 답한다. "
-                "필수 과목명은 쉼표로 한 줄에 모두 쓰고 0학점 과목만 표시한다. 과목별 줄바꿈·코드·개별 학점은 생략한다. "
+        for key in ("과목별 전공필수 전체","전공필수 이수학점","이수해야 하는 0학점 전공필수"):
+            evidence.pop(key,None)
+        system=("전공필수 목록은 앞 문단으로 이미 전달됐다. 이어서 전공선택과 교양 이수방법만 2~3개 짧은 문단으로 답한다. "
                 "전공선택은 합계 학점을 알려준다. 교양은 영역명만 나열하지 말고 지정 과목과 택1 후보의 실제 이름을 열거한다. "
                 "계열용 과목·외국인용 과목은 해당 대상의 선택지다. 균형 영역별 방식과 교양잔여를 짧게 설명한다. "
                 "교양잔여 선택학점을 확대교양 의무학점으로 옮기지 않는다. "
@@ -183,6 +185,9 @@ def writer_input(question, payload, pages, interview=False):
     if "전공필수 과목명" in evidence:
         system=("학과 전공필수 과목명을 하나도 생략하지 말고 쉼표로 나열한다. 학점 합계와 0학점 과목을 포함해 "
                 "짧은 한국어 두 문장으로 알려준다. 표, 번호 목록, 학수번호와 영문명은 필요하지 않다.")
+    if "같은 이름의 편성 과목" in evidence:
+        system=("같은 과목명이 여러 개설 구분에 등록되어 있다. 조회된 후보 학과 또는 공통 교양을 제시하고 "
+                "학생이 어느 과목을 뜻했는지 한국어 한 문장으로 물어본다. 하나를 임의로 선택하지 않는다.")
     if "추가 이수 선택 자료" in evidence:
         system=("이전 질문에서 계산한 부족분에 맞춰 학생이 들을 수 있는 교양 과목을 설명한다. "
                 "근거에 있는 학과 권장 교양 한두 과목을 미이수이고 해당 영역에 인정될 경우의 선택 예시로만 제시한다. "
@@ -355,7 +360,45 @@ def contains_lookup_value(literal,text,finished=False):
     return SPACE.sub("",literal).casefold() in SPACE.sub("",text).casefold()
 
 
+async def verified_course_names(models,names,scope,zero,credits,info):
+    """Stream a model-written list after checking the requested names against its source rows."""
+    normalize=lambda s:re.sub(r"[\s*·._-]+","",s).casefold()
+    required={normalize(n) for n in names}
+    # Matching the longer title must not satisfy a distinct, shorter course entry.
+    title_pattern=re.compile("|".join(map(re.escape,sorted(required,key=len,reverse=True))))
+    system=("학생에게 조회한 전공필수 과목을 안내한다. 누락 없이 전부 쉼표로 나열하고 학점 합계와 "
+            "0학점 필수 과목을 두 문장 안에 넣는다. 과목명은 표 그대로 쓴다. 학과·이수유형은 주어진 범위만 밝힌다.")
+    facts={"조회 범위":scope,"반드시 나열할 과목":names,"과목 수":len(names),"학점 합계":credits,"0학점 필수":zero}
+    for attempt in range(2):
+        messages=[{"role":"system","content":system},{"role":"user","content":json.dumps(facts,ensure_ascii=False)}]
+        pending="";visible=False
+        async with aclosing(models.stream(messages,budget=min(880,100+sum(len(n) for n in names)*2))) as parts:
+            async for part in parts:
+                if visible:
+                    yield part
+                    continue
+                pending+=part
+                if set(title_pattern.findall(normalize(pending)))==required:
+                    visible=True
+                    info["verified_required_course_count"]=len(names)
+                    info["catalogue_list_generations"]=attempt+1
+                    yield pending
+        if visible:return
+        system+=" 직전 생성에서 원표의 일부 이름이 누락됐다. 각 과목명을 한 번씩 먼저 쓰고 나서 학점을 설명한다."
+    raise ValueError("전공필수 목록의 모든 원문 과목명을 확인하지 못했습니다.")
+
+
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    broad="과목별 전공필수 전체" in evidence
+    names=evidence.get("과목별 전공필수 전체") if broad else evidence.get("전공필수 과목명")
+    if names:
+        scope=[evidence["조회 학과"],evidence["적용 이수유형"]] if broad else evidence["학과"]
+        zero=evidence["이수해야 하는 0학점 전공필수"] if broad else evidence["0학점 전공필수"]
+        credits=evidence["전공필수 이수학점"] if broad else evidence["필수학점합계"]
+        async with aclosing(verified_course_names(models,names,scope,zero,credits,info)) as parts:
+            async for part in parts:yield part
+        if not broad:return
+        yield "\n\n"
     lookup=None
     if "lookup_answer" in models.roles:
         lookup=lookup_value(evidence,trace) or calculated_value(question,evidence,trace) or selected_value(question,evidence,trace)

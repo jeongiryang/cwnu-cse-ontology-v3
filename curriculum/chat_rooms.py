@@ -109,6 +109,7 @@ class ChatRooms:
         entry["document"]=trace.get("document","excerpt")
         entry["subjects"]=context.get("subjects") or (trace.get("intent") or {}).get("subjects",[])
         if context.get("missing"):entry["pending"]=context["missing"]
+        if trace.get("catalogue_focus"):entry["catalogue_focus"]=trace["catalogue_focus"][:12]
         if context.get("audit_scope"):entry["audit_scope"]=context["audit_scope"]
         turns=list(ticket.turns)
         if context.get("reset"):turns=[]

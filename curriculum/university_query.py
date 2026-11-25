@@ -148,9 +148,22 @@ class UniversityKnowledge:
         subjects=explicit or list(subjects)
         own_offerings=bool(explicit and re.search("개설|편성한|학과의|전공과목",rest))
         ids=self.course_evidence(question,subjects,include_common=not own_offerings)
+        if not ids and subjects and not explicit:ids=self.course_evidence(question,())
+        if codes:
+            exact={a.upper()+b for a,b in codes}
+            ids=[k for k in ids if self.units[k]["code"] in exact]
+        if "교양" in rest and "전공과교양" not in rest:
+            ids=[k for k in ids if self.units[k]["chapter"]=="교양 교육과정"]
+        elif subjects:
+            local=[k for k in ids if self.units[k]["department"] in subjects or self.session_labels.get(k) in subjects]
+            if local:ids=local
         if not ids:return None
-        # Only take the short path for one unambiguous catalogue entry.
-        if len({self.units[k]["code"] for k in ids})!=1:return None
+        if len({self.units[k]["code"] for k in ids})!=1:
+            if len(names)!=1 or codes or re.search("학과별|비교|각각|모두|차이|전부",rest):return None
+            offers=[self.units[k] for k in ids]
+            if len({r["department"] or "공통 교양" for r in offers})<2:return None
+            if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
+            return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields}
         return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
 
     def policy_section(self,question):
@@ -187,7 +200,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"]):
+        if lookup and (lookup["op"]=="course_scope" or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}
@@ -291,6 +304,10 @@ class UniversityKnowledge:
             result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=rows)}
         actual=[result[k] for k in rows if k in result]
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
+        if op=="course_scope":
+            choices=[{"개설 구분":self.session_labels.get(r["id"],r["department"]) or "공통 교양",
+                      "과목":r["name"],"학수번호":r["code"]} for r in actual]
+            return {"같은 이름의 편성 과목":choices},actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
                 and all(r.get("credits")==0 for r in actual)):
             earned=actual[0]["credits"]
