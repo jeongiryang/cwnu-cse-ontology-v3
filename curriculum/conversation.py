@@ -11,6 +11,13 @@ OUTSIDE=re.compile(r"아스키|ascii|유니코드|진수|곱하기|구구단|환
 OPERATIONS=re.compile(r"(?:\d|[A-Za-z])\s*[-+*/×÷]\s*\d")
 
 
+def asks_capabilities(question):
+    q=canonical(question)
+    return bool(re.fullmatch(r"(?:여기서|너는|넌|챗봇은|지금)?(?:뭐|무엇을|뭘)(?:함|해|하니|하나요|할수있어|도와줘)(?:요)?",q)
+                or re.fullmatch(r"(?:그럼)?(?:어떤|무슨|뭐|뭘)?질문(?:을)?(?:뭐|무엇을|뭘)?(?:해볼까|해도돼|할수있어|하면돼|물어볼까)(?:요)?",q)
+                or re.search(r"(서비스|챗봇|여기).{0,14}(어떤질문|뭐.{0,3}물어|무슨질문|뭘물어)",q))
+
+
 def interpret(knowledge,question,previous="",audit=None):
     expanded=re.sub(r"(?<![가-힣])(?:ㄱㅅ|ㄳ)(?![가-힣])"," 감사 ",question)
     clean=" ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
@@ -21,7 +28,7 @@ def interpret(knowledge,question,previous="",audit=None):
         return {'처리': '질문 주제 확인', '범위': ['과목', '졸업요건']},clean
     if not audit and re.search("내개인졸업|내졸업여부|제졸업여부",q) and re.search("안했|모르|찍어|그냥예상",q):
         return {'처리': '개인 졸업판정 입력 부족', '필요': ['적용 교육과정', '이수유형', '본인 이수내역']},clean
-    if re.search(r'(서비스|챗봇|여기).{0,14}(어떤질문|뭐.{0,3}물어|무슨질문|뭘물어)',q):
+    if asks_capabilities(clean):
         return {'처리':'교육과정 범위 안내','지원':['교육과정과 교과목 조회','본인 성적표의 졸업요건 판정']},clean
     if SOCIAL.fullmatch(q):return ({'처리':'감사 인사에 짧게 응답' if re.search('감사|고마|고맙|땡큐|thank',q) else '인사에 짧게 응답'}),clean
     if re.search("생각이안|뭘물으려|뭐물으려|까먹|기억이안나는데잠깐",q) and not re.search(FIELD,q):

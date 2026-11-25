@@ -47,10 +47,14 @@ def checklist_question(question):
     q=norm(question)
     years=re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q)
     if any(year not in ("26","2026") for year in years):return False
-    if "졸업" not in q or not re.search("과목|수업|뭘|뭐뭐",q):return False
-    if re.search("성적표|이수내역|대체|수강제한|편입|경과조치|재수강|이수했|남은과목|내가들은|학번이전",q):return False
+    obligation=re.search("들어야|이수해야|수강해야|필수|필요한|꼭들|반드시",q)
+    if not obligation:return False
+    if re.search("성적표|이수내역|대체|수강제한|선수|편입|경과조치|재수강|이수했|남은과목|내가들은|학번이전",q):return False
+    implicit=re.search(r"졸업.{0,8}(?:들어야|수강해야|이수해야)(?:하|되)는?(?:거|것|건|게|뭐|뭘)",q)
+    if not implicit and not re.search("과목|수업|뭘|뭐뭐",q):return False
+    if "졸업" not in q and (re.search("전공필수|전공선택|전필|전선|교양|더|추가|추천|권장|개설|다음학기|이번학기|신청|계획",q) or not re.search("목록|과목명|과목이름|수업이름|명단",q)):return False
     asks_for_names=re.search("이름|명단|목록|과목명|전부|모두|어떤과목|무슨과목|뭐뭐|뭘들|무슨수업",q)
-    return bool(asks_for_names and re.search("들어야|이수해야|수강해야|필수|필요한|꼭들|반드시",q)
+    return bool((asks_for_names or implicit)
                 and not re.search("전공필수만|전공선택만|교양만|교양과목만|전필만",q))
 
 

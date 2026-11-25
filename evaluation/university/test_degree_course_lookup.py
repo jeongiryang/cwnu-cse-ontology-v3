@@ -4,7 +4,9 @@ import unittest
 
 from curriculum.context_resolution import resolve
 from curriculum.audit_scope import personal_request
-from curriculum.degree_courses import catalogue_categories
+from curriculum.catalogue_writer import generated_section
+from curriculum.conversation import asks_capabilities
+from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
@@ -13,6 +15,13 @@ from curriculum.writer_evidence import verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_list_without_a_department_and_course_eligibility_are_distinct(self):
+        self.assertTrue(checklist_question("들어야 하는 과목 목록"))
+        self.assertTrue(checklist_question("졸업하려고 들어야 하는 거"))
+        self.assertFalse(checklist_question("교양 2학점을 더 채우려면 어떤 과목 들어야 해요?"))
+        self.assertFalse(checklist_question("경영학과 전공필수 과목명 목록"))
+        self.assertTrue(asks_capabilities("질문 뭐 해볼까요?"))
+        self.assertFalse(asks_capabilities("이 과목은 실습 때 뭐 해요?"))
     def test_split_pdf_categories_join_only_adjacent_rows_of_one_offering(self):
         def row(code,category):return {"kind":"교과목","chapter":"전공 교육과정","code":code,"category":category}
         rows={"p1:t1:r3":row("ONE","전공"),"p1:t1:r4":row("ONE","선택"),
@@ -28,6 +37,16 @@ class StatedCredits(unittest.TestCase):
 
 
 class CourseListVerification(unittest.IsolatedAsyncioTestCase):
+    async def test_wrong_inferred_year_is_removed_before_display(self):
+        class Writer:
+            attempts=0
+            async def stream(self,messages,budget):
+                self.attempts+=1
+                yield "2024년에 개편된 교육과정이에요." if self.attempts==1 else "개편된 교육과정이 적용됩니다."
+        info={}
+        result=await generated_section(Writer(),"",{},["개편된 교육과정"],info,allow_years=False)
+        self.assertEqual(result,"개편된 교육과정이 적용됩니다.")
+        self.assertEqual(info["verified_sections"][0]["generations"],2)
     async def test_missing_shorter_title_is_not_rendered_as_complete(self):
         class Writer:
             attempts=0

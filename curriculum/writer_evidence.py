@@ -6,6 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
+from .catalogue_writer import cohort_sections, degree_sections
 from .distilled import COLUMNS, canonical
 from .distilled_rules import LABEL
 
@@ -400,6 +401,13 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    if isinstance(evidence.get("학번별 적용 원칙"),dict):
+        async with aclosing(cohort_sections(models,evidence,info)) as parts:
+            first=True
+            async for part in parts:
+                yield part if first else "\n"+part
+                first=False
+        return
     broad="과목별 전공필수 전체" in evidence
     names=evidence.get("과목별 전공필수 전체") if broad else evidence.get("전공필수 과목명")
     if names:
@@ -410,6 +418,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             async for part in parts:yield part
         if not broad:return
         yield "\n\n"
+        if ("학점배분표상 전공선택 합계" in evidence and evidence["기초교양 영역별 이수법"]
+                and evidence["균형교양"]["학점"] and evidence.get("교양잔여 선택학점") is not None
+                and not evidence.get("학과 권장 교과목") and not evidence.get("교양 적용 예외 원문")
+                and not re.search("배분|심화|총학점|졸업학점|잔여학점|구성",canonical(question))):
+            first=True
+            async with aclosing(degree_sections(models,question,evidence,info)) as parts:
+                async for part in parts:
+                    yield part if first else "\n"+part
+                    first=False
+            return
     lookup=None
     if "lookup_answer" in models.roles:
         lookup=lookup_value(evidence,trace) or calculated_value(question,evidence,trace) or selected_value(question,evidence,trace)

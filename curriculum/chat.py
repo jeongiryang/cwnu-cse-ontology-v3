@@ -18,7 +18,7 @@ from .course_planning import plan_courses
 from .department_courses import department_courses
 from .degree_courses import language_waiver_topic
 from .policy_calculations import joined_policies, policy_math
-from .conversation import interpret
+from .conversation import asks_capabilities, interpret
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
@@ -66,6 +66,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             history=[{**turn,"a":""} for turn in history]
         if not service:
             service=record_service(question) or scope_decision(knowledge,question,audit,history)
+        if not service and asks_capabilities(question):service,question=interpret(knowledge,question)
         uploaded_track=(audit or {}).get("track","")
         if blocked:audit=None
         if service and service.get("처리")==SCOPE:

@@ -148,6 +148,8 @@ class UniversityKnowledge:
         rest=norm(question)
         for name in names:rest=rest.replace(name," ")
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        title_only=bool(names and not codes and re.fullmatch(r"\s*(?:요|이요|이요\?|[?!.,。])*\s*",rest))
+        if title_only:fields=["category","credits"]
         if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|관련학과|주관|성적|부전공",rest):return None
         explicit=departments(self.knowledge,question)
         subjects=explicit or list(subjects)
@@ -169,7 +171,8 @@ class UniversityKnowledge:
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
             if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields}
-        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields,"bound_catalogue_field":len(fields)==1}
+        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
+                "bound_catalogue_field":len(fields)==1,"title_only":title_only}
 
     def policy_section(self,question):
         q=norm(question)
@@ -210,7 +213,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
-        if lookup and (lookup["op"]=="course_scope" or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
+        if lookup and (lookup["op"]=="course_scope" or lookup.get("title_only") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
             return {"op":"page","page":1}

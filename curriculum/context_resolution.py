@@ -70,7 +70,8 @@ def missing_scope(knowledge,question,audit):
     if not uni or audit:return "",[]
     field=credit_field(question,knowledge)
     if not field:
-        if checklist_question(question) and not departments(knowledge,question):return "학과·전공",[]
+        names_only=re.search(r"(?:전공필수|전필).{0,10}(?:목록|과목명|명단|전부|어떤과목)",norm(question))
+        if (checklist_question(question) or names_only) and not departments(knowledge,question):return "학과·전공",[]
         return "",[]
     scope=departments(knowledge,question)
     q=norm(question)
@@ -181,6 +182,8 @@ async def resolve(knowledge,models,question,prior,audit=None):
     pending=last.get("pending")
     named=departments(knowledge,question)
     university=getattr(knowledge,"university",None)
+    if checklist_question(question) and not named and not audit and not any(t.get("subjects") for t in prior):
+        return clarify(question,"학과·전공")
     catalog_lookup=getattr(university,"catalog_lookup",None)
     if pending=="동명 교과목의 개설 구분" and catalog_lookup and len(q)<60:
         offered=last["resolved"]+" / "+question
