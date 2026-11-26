@@ -310,6 +310,13 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_conjoined_course_name_does_not_select_a_department(self):
+        from curriculum.context_resolution import departments
+        first="이산수학과 자료구조 두 과목의 영문명은?"
+        self.assertEqual(departments(self.knowledge,first),[])
+        self.assertEqual(departments(self.knowledge,first+" 수학과 기준"),["수학과"])
+        self.assertEqual(set(self.uni.named_courses(first)),{"이산수학","자료구조"})
+
     def test_profile_fields_include_label_value_tables_and_only_the_named_paragraph(self):
         for q,label,page,terms in [
             ("대학 인재상 세 가지를 장학금 지원서에 쓰고 싶은데 편람 표현이 어떻게 되나요?",

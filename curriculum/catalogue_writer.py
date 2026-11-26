@@ -507,6 +507,9 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     count = data.get("제출한 파일에서 확인한 영역 수") if isinstance(data,dict) else None
     if count and not lead:
         lead = re.compile(r"^\s*"+re.escape(count[:-1])+r"\s*개(?=입니다|이고|이며|의\s|[\s.,])")
+    file_total=data.get("부분 내역에서 확인된 총 인정학점") if isinstance(data,dict) else None
+    if file_total and not lead:
+        lead=re.compile(r"^\s*"+re.escape(file_total[:-2])+r"\s*학점(?=입니다|이며|이고|으로|[\s.,])")
     released=0
     async with aclosing(models.stream(messages,budget=190)) as stream:
         async for part in stream:
@@ -519,7 +522,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
                     if code:info["verified_first_code"]=code
                     elif comparison:info["verified_first_column"]=name
                     elif name:info["verified_first_course"]=name
-                    else:info["verified_first_area_count"]=count
+                    elif count:info["verified_first_area_count"]=count
+                    else:info["verified_first_file_credits"]=file_total
                     yield pending[:released]
                 text=normalized(pending)
                 if not comparison and all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
@@ -675,6 +679,46 @@ def ledger_extra_fields(extra):
     return [("추가로 질문한 편성표 값을 각 교과목과 연결해 짧게 답한다.",extra,anchors)]
 
 
+def partial_file_sections(requested):
+    scope=requested.get("제출 범위와 전체 이수 판정",{})
+    excluded=requested.get("함께 물은 제외 과목의 처리",{})
+    total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
+    supported={"제출 범위와 전체 이수 판정","함께 물은 제외 과목의 처리","파일 전체 졸업 인정 총학점",
+               "제출 내역에서 확인을 요청한 과목","지정한 과목만의 인정학점 소계","질문한 과목별 값"}
+    if (not excluded or total is None or set(requested)-supported or scope.get("자료 범위")!="부분 이수내역"
+            or any(scope.get(k)!="확인 필요" for k in ("학점·과목 이수요건","졸업인증"))):
+        return []
+    rows={}
+    for name,record in requested.get("제출 내역에서 확인을 요청한 과목",{}).items():
+        if record.get("인정") is not True or record.get("인정학점") is None:return []
+        rows[name]={"제출 파일 인정학점":f'{record["인정학점"]:g}학점'}
+    for name,fields in requested.get("질문한 과목별 값",{}).items():
+        for label,value in fields.items():
+            if not isinstance(value,(int,float,str)) or isinstance(value,bool):return []
+            if isinstance(value,(int,float)) and "학점" in label:value=f"{value:g}학점"
+            rows.setdefault(name,{})[label]=value
+    sums=requested.get("지정한 과목만의 인정학점 소계",[])
+    if any(r.get("미확정 행 존재") or r.get("합계") is None or not r.get("과목별 인정학점") for r in sums):
+        return []
+    if any(r.get("인정학점")!=0 or not r.get("파일의 이수 상태") for r in excluded.values()):return []
+    amount=f"{total:g}학점"
+    states={name:r["파일의 이수 상태"] for name,r in excluded.items()}
+    header={"부분 내역에서 확인된 총 인정학점":amount,"제외 과목별 이수 상태":states,"각 제외 과목의 인정학점":"0학점",
+            "부분 자료의 학점·과목 이수요건":"확인 필요","졸업인증":"확인 필요"}
+    sections=[("전체 인정학점 숫자와 학점 단위로 문장을 시작한다. 어느 과목이 어떤 상태로 제외됐는지와 부분 자료의 판정 범위를 짧게 설명한다.",
+               header,[amount,*states,*states.values(),"0학점",("부분","일부"),"졸업인증",("확인","확정할수없","판정할수없","판정이어렵")])]
+    extra={"교과목별로 확인한 값":rows} if rows else {}
+    anchors=[*rows,*(value for fields in rows.values() for value in fields.values())]
+    for subtotal in sums:
+        names=list(subtotal["과목별 인정학점"])
+        value=f'{subtotal["합계"]:g}학점'
+        extra.setdefault("학생이 별도로 물은 소계",[]).append({"과목":names,"합계":value})
+        anchors.extend([*names,value])
+    if extra:
+        sections.append(("교과목명과 해당 과목에서 질문한 값을 각각 짝지어 짧게 적는다. 따로 물은 소계가 있으면 같이 밝힌다.",extra,anchors))
+    return sections
+
+
 def changed_ledger_totals(q,facts):
     """Read both already calculated states before describing a personal what-if."""
     if (not facts.get("가정과목") or not all(x in q for x in ("교양","총"))
@@ -770,6 +814,8 @@ def confirmed_ledger_sections(question,facts):
         return sections
     if not requested:
         return []
+    if partial:=partial_file_sections(requested):
+        return partial
     if duplicate_sections:=duplicate_ledger_sections(requested, facts.get("확인사항",[]), q):
         return duplicate_sections
     extra=requested.get("질문한 과목별 값",{})

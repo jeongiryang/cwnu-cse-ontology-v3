@@ -246,6 +246,14 @@ async def resolve(knowledge,models,question,prior,audit=None):
     named=departments(knowledge,question)
     university=getattr(knowledge,"university",None)
     prior_subjects=departments(knowledge,last.get("resolved") or last["q"])
+    if (not pending and not audit and getattr(university,"named_courses",None) and
+            re.fullmatch(r"(?:그거|그것|그중(?:에서)?|이중(?:에서)?|그과목|그수업)(?:딱)?(?:하나|한과목)만(?:다시)?(?:요|알려줘|알려주세요|말해줘)?[.!?？]*",q)):
+        names=list(university.named_courses(last["q"]))
+        for code in identifiers(last["q"]):
+            for key in university.by_code.get(code,()):
+                names.append(norm(university.units[key]["name"]).rstrip("※*†‡"))
+        names=list(dict.fromkeys(names))
+        if len(names)>1:return clarify(question,"교과목",names,turns=[last["n"]])
     paired=getattr(university,"ordered_course_plan",None)
     if paired and not audit and not pending and (not named or not prior_subjects or named==prior_subjects):
         pair=paired(question,last["q"],named or prior_subjects)

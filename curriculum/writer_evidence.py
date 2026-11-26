@@ -604,6 +604,8 @@ def writer_input(question, payload, pages, interview=False):
     action=service.get("처리","")
     if action=="질문 주제 확인" or action=="지칭하는 과목 확인":
         system="교육과정 상담 조교다. 학생에게 확인할 내용을 자연스러운 한국어 질문 한 문장으로 물어본다. 후보가 있으면 후보를 써 준다. 학생의 소속을 짐작하지 않는다."
+        if service.get("확인할 항목")=="교과목" and service.get("후보"):
+            system+=" 후보 중 어느 과목의 정보를 다시 보고 싶은지 묻는다."
         question=""
     elif action=="개인 판정 지원 학과":
         evidence={**{k:v for k,v in payload.items() if k!="서비스 범위"},"서비스 범위":service}

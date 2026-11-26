@@ -42,6 +42,17 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(130,next(r for r in projected["가정후"] if r["key"]=="total")["earned"])
         self.assertEqual("알고리즘",personal_course_answer(self.k,question,self.ledger("XLS-10"))[0]["확인할과목"])
 
+    def test_previously_withdrawn_course_can_earn_credit_in_a_future_projection(self):
+        ledger=self.ledger("XLS-13")
+        question="제 성적표에서 철회했던 운영체제를 정상 이수해 다시 인정받는다면 전필이 충족돼요?"
+        result=personal_course_answer(self.k,question,ledger)[0]
+        self.assertEqual((127,130),(result["현재인정총학점"],result["예상인정총학점"]))
+        self.assertTrue(result["과목별처리"][0]["가정에서새로산입"])
+        after={row["key"]:row for row in result["가정후"]}
+        self.assertEqual(0,after["major_required"]["missing"])
+        remove=personal_course_answer(self.k,"제 파일에 있는 알고리즘의 이수를 철회한다고 가정하면?",ledger)[0]
+        self.assertEqual(3,remove["과목별처리"][0]["철회 가정에서 제외한 인정학점"])
+
     def test_nonmatching_code_does_not_merge_courses(self):
         question="운영체제가 CDA0027이라고 적었는데 번호가 맞아?"
         reply=check_identifier(self.k,question,canonical(question))

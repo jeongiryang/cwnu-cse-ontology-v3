@@ -78,6 +78,15 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
         self.knowledge=SimpleNamespace(university=uni)
         self.model=SimpleNamespace(generate=AsyncMock())
 
+    async def test_singular_request_after_a_pair_asks_which_course(self):
+        q="운영체제와 자료구조 각각 학수번호가 뭐야?"
+        self.knowledge.university.named_courses=lambda text:["운영체제","자료구조"] if text==q else []
+        prior=[{"n":1,"q":q,"a":"운영체제와 자료구조의 학수번호는 각각 CDA0017, CDA0008입니다.","resolved":q}]
+        result=await resolve(self.knowledge,self.model,"그거 하나만 다시",prior)
+        self.assertEqual((result["action"],result["missing"]),("clarify","교과목"))
+        self.assertCountEqual(result["candidates"],["운영체제","자료구조"])
+        self.model.generate.assert_not_awaited()
+
     async def test_ask_for_only_missing_scope_then_resume(self):
         q="26학번인데 졸업 총학점은 몇 학점이에요?"
         plan=await resolve(self.knowledge,self.model,q,[])

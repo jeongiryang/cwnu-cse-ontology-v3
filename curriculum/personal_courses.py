@@ -8,6 +8,9 @@ from .transcript import evaluate_ledger, rule_values
 
 CLAUSES=re.compile(r"(?:[!?？。\n]|(?<!\d)\.|\.(?!\d))+|(?:덧붙여|아울러|상담\s*전에)")
 WITHDRAW=re.compile(r"철회|수강취소|이수취소|포기|뺀다면|빼면|이수하지않|안들으면|낙제하면")
+PAST_WITHDRAW=re.compile(r"(?:철회|수강취소|이수취소|포기)(?:했었던|하였던|했던|되었던|됐던|했어요|했습니다|했지만|했는데|[한된](?!다|뒤|다음|후)|상태였던|상태인)")
+EARN_AGAIN=re.compile(r"(?:(?:새로|다시|정상|재차)(?:으로|적으로)?(?:이수|인정|취득|듣|들으|수강)|재수강|재이수)"
+                      r"(?:(?!철회|취소|포기|제외|빼).){0,16}(?:다면|으면|하면|경우|때|가정|다고치)")
 
 
 def bind_ledger_courses(knowledge,question):
@@ -32,11 +35,16 @@ def forecast(knowledge, courses, result, question):
     if not ctx or not result["rules"]:
         return dict(추가확인='적용 과정과 학적'),result["pages"],["profile"]
     q=canonical(question)
-    changes=[clause for clause in CLAUSES.split(question) if WITHDRAW.search(canonical(clause))]
+    earn_again=EARN_AGAIN.search(q)
+    changes=[]
+    for clause in CLAUSES.split(question):
+        action=canonical(clause)
+        if earn_again:action=PAST_WITHDRAW.sub("",action)
+        if WITHDRAW.search(action):changes.append(clause)
     removing=bool(changes)
     if removing:
         courses=course_rows(knowledge," / ".join(changes))
-    if re.search("빼고|대체|바꾼다면|못들으면|f라면|f받으면",q) or (removing and re.search("대신|교체|추가이수",q)):
+    if re.search("빼고|대체|바꾼다면|못들으면|f라면|f받으면",q) or (removing and (earn_again or re.search("대신|교체|추가이수",q))):
         return (dict(추가확인='추가할 과목과 제외할 과목 구분'),
                 result["pages"],["scenario_scope"])
     # A student can mention multiple missing requirements while proposing to take just one.

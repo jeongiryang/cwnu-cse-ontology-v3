@@ -206,7 +206,14 @@ class UniversityKnowledge:
             k for k,r in self.units.items() if r["chapter"]=="졸업" and (
                 r["page"] in certification_tables and ("구분별최대" in norm(r["text"]) or r["kind"]=="표행" and "인정방법=" in r["text"])
                 or r["kind"]=="표행" and "산학협력인증=교과목" in norm(r["text"]))]
+        scope_names={alias for alias,_ in self.scope_alias}
+        self.course_conjunctions=defaultdict(list)
         for name in self.by_name:
+            # A course followed by the Korean conjunction 과 can end in an unrelated department name.
+            joined=name+"과"
+            for i in range(1,len(name)-1):
+                if joined[i:] in scope_names:
+                    self.course_conjunctions[joined[i:]].append(joined)
             if len(name)>=3:self.name_start[name[:2]].append(name)
         short=[re.escape(name) for name in sorted(self.by_name) if len(name)==2]
         self.short_titles=re.compile(r"(?<![가-힣\w])("+"|".join(short)+r")(?=(?:은|는|이|가|을|를|랑|와|과|의|도)?(?:[^가-힣\w]|$))")
@@ -229,6 +236,9 @@ class UniversityKnowledge:
         matches=[];spans=[]
         for v,s in self.scope_alias:
             start=q.find(v)
+            collisions=self.course_conjunctions.get(v)
+            while start>=0 and collisions and any(q.endswith(title,0,start+len(v)) for title in collisions):
+                start=q.find(v,start+len(v))
             if start<0 or any(a<=start and start+len(v)<=b for a,b in spans):continue
             matches.append(s);spans.append((start,start+len(v)))
         shift=study_session(q)
