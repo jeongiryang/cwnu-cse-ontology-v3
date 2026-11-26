@@ -169,14 +169,47 @@ def eligibility_fields(question, evidence):
         # A student without a department needs one qualified example and a clarification.
         # Do not require the writer to recite every alias or every department.
         examples=[min(examples,key=lambda note:(len(note["학과"]),note["학과"]))]
-    data={"학생 질문":question,"학과별 원문 신청조건 예시":examples,"학생의 소속 학과 확인 필요":ask_department}
-    instruction="예시 학과 이름을 밝혀 조회된 신청 가능 학년·학기 중 학생이 묻는 내용을 답한다. 확인이 필요한 경우 학생의 학과를 함께 물어본다."
-    return instruction,data,list(dict.fromkeys(r["학과"] for r in examples))
+    schools=list(dict.fromkeys(r["학과"] for r in examples))
+    data={"안내할 학과":schools,"학과별 원문 신청조건 예시":examples,"학생의 소속 학과 확인 필요":ask_department}
+    instruction="편람에서 조회한 학과 이름으로 시작하여 그 학과의 신청 대상 학년과 신청 가능 학기를 모두 밝힌다."
+    anchors=list(schools)
+    titles={r["과목"] for r in evidence.get("같은 이름의 편성 과목",[]) if r.get("과목")}
+    if len(titles)==1:data["교과목"]=titles.pop()
+    if len(examples)==1:
+        placement=re.search(r"(전\s*학년|[1-6](?:\s*[,·]\s*[1-6])*\s*학년)\s*[-–]\s*([^\n]+?)\s*신청\s*가능",examples[0]["원문"])
+        if placement:
+            years,term=(v.replace(" ","") for v in placement.groups())
+            data.update({"신청 대상 학년":years,"신청 가능 학기":term})
+            numbers=re.findall(r"[1-6]",years)
+            if years=="전학년":anchors.append(("전학년","모든학년","학년에관계없이","학년과관계없이","학년제한없이"))
+            elif len(numbers)>1 and list(map(int,numbers))==list(range(int(numbers[0]),int(numbers[-1])+1)):
+                start,end=numbers[0],numbers[-1]
+                anchors.append((years,"·".join(numbers)+"학년",start+"~"+end+"학년",start+"-"+end+"학년",start+"학년부터"+end+"학년"))
+            else:anchors.append(years)
+            anchors.append((term,"1학기와2학기","1학기및2학기","정규학기","양학기") if term=="1,2학기" else term)
+        else:data["학생 질문"]=question
+    if match:=re.search(r"(?<!\d)([1-6])\s*학년",question):
+        data["질문한 학생의 학년"]=match[0]
+    elif re.search("새내기|신입생",question):data["질문한 학생의 학년"]="1학년"
+    if "신청 대상 학년" in data and "질문한 학생의 학년" in data:
+        year=re.search(r"[1-6]",data["질문한 학생의 학년"])[0]
+        eligible=data["신청 대상 학년"]=="전학년" or year in re.findall(r"[1-6]",data["신청 대상 학년"])
+        data["질문한 학년이 이 학과의 신청 대상에 포함됨"]=eligible
+        instruction+=" 학생이 밝힌 학년의 신청 가능 여부를 명시한다."
+        if not eligible:
+            anchors.append(("신청할수없","신청이불가","신청불가","신청이불가능","신청하기어렵","대상이아","대상에해당하지않","대상에포함되지않","대상에서제외"))
+    return instruction,data,anchors
 
 
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if provisions:=evidence.get("횟수와 이수 결과를 명시한 조항"):
+        instruction=("편람 조항을 학생이 밝힌 학번·학과와 확인된 결과에 적용해 자연스러운 한국어 존댓말 한두 문장으로 답한다. "
+                     "두 사람을 비교하면 각각 해당 활동의 필요 횟수와 현재 이수 여부를 밝힌다. 재학 중 등의 적용 조건을 유지한다.")
+        if any(re.search("적격|통과|합격",row["원문"]) for row in provisions):
+            instruction+=" 단순 응시와 적격 통과를 구분한다. 미확인인 회차의 결과 및 남은 횟수를 단정하지 않는다."
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(provisions,ensure_ascii=False)}]
     if live:=evidence.get("학기별 강의정보 확인"):
         system=("학생이 요청한 편성표 값은 단위와 함께 밝힌다. 실시간 확인이 필요한 각 항목은 편람으로 확정할 수 없음을 "
                 "그 항목의 이름과 확인처로 안내한다. 두 문장 이내로 답하고 내부 데이터 형식은 언급하지 않는다.")
@@ -769,6 +802,48 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    result=evidence.get("계산·조회결과",{})
+    if omitted:=result.get("기록에서 빠지는 전공필수 과목"):
+        delta=result["취득학점변화"]
+        data={"제출 기록에서 빠지는 전공필수":omitted,"누락되는 이수 기록 수":f'{result["누락되는 필수과목 수"]}과목',
+              "취득학점의 증감":"변화 없음" if not delta else f"{delta:g}학점","파일 전체의 기존 취득학점":"값 미제공"}
+        instruction=("합격한 과목의 행을 제출 내역에서 뺀다는 가정이다. 학점 총량의 변화와 이름·개수로 확인한 "
+                     "필수과목 기록 누락을 함께 말한다. 개인 총 취득학점이나 실제로 미이수했다는 결론은 낼 수 없다.")
+        change=("변화없","변화가없","변화하지않","그대로","변동없","변동이없","달라지지않","변하지않","변함없","변함이없") if not delta else data["취득학점의 증감"]
+        async with aclosing(stream_source_fields(models,instruction,data,[*omitted,data["누락되는 이수 기록 수"],change],info)) as stream:
+            async for part in stream:yield part
+        return
+    if comparison:=evidence.get("대상별 이수 횟수 계산"):
+        for i,row in enumerate(comparison):
+            data={"대상":row["대상"],"편람 최소 횟수":f'{row["최소 이수 횟수"]}회',
+                  "질문의 이수 횟수":f'{row["질문에서 밝힌 이수 횟수"]}회',"남은 이수 횟수":f'{row["앞으로 필요한 횟수"]}회'}
+            data["이 활동의 이수 기준"]="미충족" if row["앞으로 필요한 횟수"] else "충족"
+            anchors=[data["대상"],data["편람 최소 횟수"],data["질문의 이수 횟수"]]
+            if row["앞으로 필요한 횟수"]:
+                anchors.append(("부족","미충족","더이수","더필요","추가","남았","미달","더받","더들","채우지못"))
+            else:anchors.append(("충족","채웠","채운","완료","필요없","필요하지않","필요가없"))
+            instruction="학생 본인을 지칭하는 대명사를 생략하고 대상 명칭을 사용한다. 그 대상의 최소 횟수와 현재 충족 여부를 자연스러운 한국어로 답한다."
+            first=True
+            async with aclosing(stream_source_fields(models,instruction,data,anchors,info)) as stream:
+                async for part in stream:
+                    yield (" " if first and i else "")+part
+                    first=False
+        return
+    if choice:=evidence.get("후보 과목의 열 대조"):
+        instruction="질문의 후보 중 해당하는 과목명을 제시하고, 그 과목의 편성표 열에 어떤 값이 기재됐는지 짧게 답한다."
+        anchors=[*choice["해당 과목명"],choice["일치한 표기"]]
+        async with aclosing(stream_source_fields(models,instruction,choice,anchors,info)) as stream:
+            async for part in stream:yield part
+        return
+    if attendance:=evidence.get("응시·결과 확인 상태와 총 횟수"):
+        instruction=("누구에게 언제 적용되는지와 총 실시 횟수, 적격 판정을 함께 알려 준다. 이미 응시한 회차의 결과는 미확인이다. "
+                     "추가로 응시해야 할 횟수를 단정하지 않는다.")
+        anchors=[attendance["총 실시 횟수"],attendance["요구한 결과"],("확인","미정","미확정")]
+        if period:=attendance.get("이수 시기"):anchors.append(period)
+        if attendance.get("질문에서 밝힌 적용 대상"):anchors.append("복학")
+        async with aclosing(stream_source_fields(models,instruction,attendance,anchors,info)) as stream:
+            async for part in stream:yield part
+        return
     if comparison:=evidence.get("편성 총량과 이수 기준의 대조"):
         printed={"표에 적힌 학과":comparison["해당 학과"],"표의 이수유형":comparison["이수유형"],
                  "편성 과목 수":f'{comparison["전체 편성과목 수"]:g}과목',
@@ -781,8 +856,15 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             async for part in stream:yield part
         return
     if eligibility:=eligibility_fields(question,evidence):
-        async with aclosing(stream_source_fields(models,*eligibility,info)) as stream:
+        instruction,data,anchors=eligibility
+        ask_department=data.pop("학생의 소속 학과 확인 필요")
+        async with aclosing(stream_source_fields(models,instruction,data,anchors,info)) as stream:
             async for part in stream:yield part
+        if ask_department:
+            yield " "
+            async with aclosing(stream_source_fields(models,"학생이 문의하는 수업의 소속 학과를 간단히 묻는다.",
+                    {"확인할 항목":"문의하는 수업의 소속 학과"},[("학과","학부","전공")],info)) as stream:
+                async for part in stream:yield part
         return
     if summary:=evidence.get("동명과목의 요청 열 대조"):
         table=scoped_writer_values(summary)

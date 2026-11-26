@@ -419,6 +419,30 @@ class UniversityKnowledge:
                     (area:=re.search(r"(?:^|\|)\s*영역\s*=\s*(?:\d+\.)?\s*([^|]+)",self.units[k]["text"])) and norm(area[1]) in areas]
         return plan
 
+    def catalogue_value_choice(self, question):
+        q=norm(question)
+        if not re.search("골라|고르|고를|어느쪽|어떤쪽|해당하는수업|해당하는과목",q):
+            return None
+        fields=[k for k in ("related_department","competency") if re.search(EXPLICIT_FIELDS[k],q)]
+        if len(fields)!=1:return None
+        names=self.named_courses(question)
+        if len(names)<2:return None
+        focus=q
+        for title in sorted(names,key=len,reverse=True):focus=focus.replace(title," ")
+        if any(re.search(pat,focus) for k,pat in EXPLICIT_FIELDS.items() if k not in (fields[0],"name")):
+            return None
+        field=fields[0]
+        candidates=list(dict.fromkeys(k for title in names for k in self.by_name[title]))
+        targets={norm(self.units[k][field]) for k in candidates if self.units[k].get(field) and norm(self.units[k][field]) in focus}
+        if len(targets)!=1:return None
+        target=targets.pop()
+        subjects=departments(self.knowledge,focus.replace(target," "))
+        if subjects:
+            candidates=[k for k in candidates if (self.session_labels.get(k,self.units[k]["department"]) in subjects or
+                        self.units[k]["chapter"]=="교양 교육과정")]
+        if not all(any(k in self.by_name[name] for k in candidates) for name in names):return None
+        return {"op":"catalogue_value_choice","subjects":subjects,"ids":candidates,"fields":[field],"target":target}
+
     def catalogue_size_and_requirement(self,question):
         q=norm(question)
         if not re.search("능력별|전공능력",q) or not re.search("전공합계|주전공계|전공이수학점",q):return None
@@ -519,6 +543,7 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if choice:=self.catalogue_value_choice(question):return choice
         if comparison:=self.catalogue_size_and_requirement(question):return comparison
         if live:=self.current_offering(question):return live
         if example:=illustrative_shortfall(question):
@@ -820,6 +845,16 @@ class UniversityKnowledge:
                         row["printed_category"]=row["category"]
                     row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="catalogue_value_choice":
+            field,=plan["fields"]
+            label=next(label for label,column in COURSE_FIELDS.items() if column==field)
+            matched=[r for r in actual if r["id"] in plan["ids"] and r.get(field) and norm(r[field])==plan["target"]]
+            if not matched:return {"자료범위":"선택 조건을 충족하는 편성 행 미확인"},[]
+            selected=list(dict.fromkeys(r["name"] for r in matched))
+            support=set(self.offering_source_ids([r["id"] for r in matched]))
+            if field=="competency":
+                support.update(k for r in matched for k in self.competency_fragments.get(r["id"],("",()))[1])
+            return {"후보 과목의 열 대조":{"편성표 열":label,"일치한 표기":matched[0][field],"해당 과목명":selected}},[r for r in actual if r["id"] in support]
         if op=="registration":
             return registration.packet(plan,actual)
         if op=="course_identity":

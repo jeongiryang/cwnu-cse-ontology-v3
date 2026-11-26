@@ -331,7 +331,10 @@ def joined_policies(knowledge,question):
             other=[r for r in zero if r not in named]
             return cited(knowledge,["required_substitution"],zero,facts=dict(남은영학점필수=[r['course_name'] for r in other]))
         if named and re.search("지워|삭제|뺐",q):
-            return planned(dict(미이수필수과목=[r['course_name'] for r in named],취득학점변화=0),named,'credits','category')
+            omitted={r["course_code"]:r for r in named}
+            facts={"기록에서 빠지는 전공필수 과목":[r["course_name"] for r in omitted.values()],
+                   "누락되는 필수과목 수":len(omitted),"취득학점변화":-sum(r["credits"] for r in omitted.values())}
+            return planned(facts,named,'credits','category')
     if "대체" in q and "다른대학" in q:
         return cited(knowledge,["separate","required_substitution"],facts={})
     return None

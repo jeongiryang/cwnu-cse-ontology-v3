@@ -46,7 +46,9 @@ class StatedCredits(unittest.TestCase):
                {"학과":"나전공학과","원문":"‘(표준)현장실습4’는 2,3,4학년-1,2학기 신청 가능"}]
         _,data,anchors=eligibility_fields("3학년인데 표준현장실습4는 언제 신청해?",
             {"과목별 신청 가능 학년·학기 주석":notes,"학생의 소속 학과 확인 필요":True})
-        self.assertEqual(anchors,["가학과"])
+        self.assertEqual(anchors[0],"가학과")
+        self.assertIn("2,3,4학년",anchors[1])
+        self.assertIn("1,2학기",anchors[2])
         self.assertEqual(data["학과별 원문 신청조건 예시"],notes[:1])
         self.assertTrue(data["학생의 소속 학과 확인 필요"])
 
@@ -485,6 +487,32 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertFalse(facts["개별 수강이 졸업 기준을 변경함"])
         self.assertIn("2학점",anchors)
         self.assertFalse(course_threshold_fields({**data,"적용 근거":[]}))
+
+    def test_course_column_value_can_contain_a_campus_program_name(self):
+        q="『응용수학』, 『현대사회와마음건강』 중에서 교과목표에 관련학과가 ‘교양교육원 (사림아너스)’로 적힌 수업을 골라야 해요. 어느 쪽이에요?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        self.assertEqual(packet["후보 과목의 열 대조"],{"편성표 열":"관련학과","일치한 표기":"교양교육원 (사림아너스)","해당 과목명":["현대사회와마음건강"]})
+        self.assertTrue(any(r.get("name")=="현대사회와마음건강" for r in rows))
+
+    def test_counted_teaching_rule_preserves_its_own_exceptions(self):
+        cases=[
+            ("교직 적성·인성검사 횟수만 비교하고 싶어요. 2011학번과 2026학번이 모두 한 번 적격 통과했다면 누가 더 받아야 해요?",
+             ("2012 이전 입학자는 1회","적격통과 필수","2회 실시")),
+            ("유아교육과 친구와 일반 교직 학생인 저는 26학번이고 성인지 교육을 각각 두 번 들었어요. 횟수 기준을 누가 채웠나요?",
+             ("2021 입학자부터","교직 및 교육대학원 2회","유아교육과 특수교육과 4회"))]
+        for question,clauses in cases:
+            with self.subTest(question=question):
+                plan=self.uni.select(question)
+                packet,rows=self.uni.retrieve(plan)
+                provision,=packet["횟수와 이수 결과를 명시한 조항"]
+                self.assertEqual([row["page"] for row in rows],[550])
+                for clause in clauses:self.assertIn(clause,provision["원문"])
+        q="26학번 복학생이 교직 적성·인성검사에 한 번 응시했는데 ‘응시’만 확인됐어요. 졸업 전 확인할 결과와 횟수는요?"
+        actual,_=self.uni.retrieve(self.uni.select(q))
+        status=actual["응시·결과 확인 상태와 총 횟수"]
+        self.assertEqual(status["총 실시 횟수"],"2회")
+        self.assertTrue(source_statement_matches(status,"재학 중 총 2회 실시하며, 기존 회차의 적격통과 결과를 확인해야 합니다."))
+        self.assertFalse(source_statement_matches(status,"응시 기록만 있어 추가로 2회 적격통과를 받아야 합니다."))
 
     def test_required_language_score_and_degree_thesis_are_distinct_sources(self):
         plan=self.uni.select("졸업인증 서류에 영어 FLEX 629점을 적었어요. 컴공 학생과 영어영문학과의 점수 기준이 각각 얼마인가요?")

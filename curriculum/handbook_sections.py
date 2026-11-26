@@ -45,6 +45,45 @@ CHAPTER_CUES = {
     LIBERAL: r"교양(?:교육과정)?(?:교육목적|교육목표|의목적)|교양교육.{0,12}인재",
 }
 TOPIC = {chapter: re.compile(pattern) for chapter, pattern in CHAPTER_CUES.items()}
+
+
+def attendance_without_result(question, provisions):
+    if len(provisions)!=1 or not re.search(r"응시.{0,4}만.{0,5}확인|응시.{0,9}결과.{0,4}(?:미확인|모르)",norm(question)):
+        return None
+    cohorts=re.findall(r"(?<!\d)(\d{4}|\d{2})\s*학번",question)
+    source=provisions[0]["원문"]
+    counts=re.search(r"(\d+)\s*회\s*실시\s*\((\d{4})\s*(?:년\s*)?이전\s*입학자는\s*(\d+)\s*회",source)
+    outcome=re.search(r"(적격\s*통과|합격)\s*필수",source)
+    if len(cohorts)!=1 or not counts or not outcome:return None
+    year=int(cohorts[0])+(2000 if len(cohorts[0])==2 else 0)
+    if year==int(counts[2]):return None
+    number=counts[3] if year<int(counts[2]) else counts[1]
+    facts={"학생의 입학년도":year,"총 실시 횟수":number+"회","요구한 결과":outcome[1],
+           "응시한 회차의 결과":"미확인","추가로 필요한 횟수":"결과 확인 전 미확정","해당 조항":source}
+    if re.search(r"재학\s*중",source):facts["이수 시기"]="재학 중"
+    if "복학" in question and "복학자" in source:facts["질문에서 밝힌 적용 대상"]="복학자"
+    return facts
+
+
+def compare_completed_training(question, provisions):
+    if len(provisions)!=1 or not re.search(r"각각|모두|둘\s*다|각자",question):return []
+    counts=re.findall(r"(?<![\d가-힣])(\d+|한|두|세|네)\s*(?:번|회)",question)
+    if len(counts)!=1:return []
+    amount=int(counts[0]) if counts[0].isdecimal() else {"한":1,"두":2,"세":3,"네":4}[counts[0]]
+    source=provisions[0]["원문"]
+    since=re.search(r"(\d{4})\s*(?:년)?\s*입학자부터",source)
+    if since:
+        years=re.findall(r"(?<!\d)(\d{2}|\d{4})\s*학번",question)
+        if len(years)!=1 or int(years[0])+(2000 if len(years[0])==2 else 0)<int(since[1]):return []
+    checked=[]
+    for group,minimum in re.findall(r"(?m)^\s*[∙•▪]\s*(.+?)\s+(\d+)\s*회\s*이상\s*이수\s*$",source):
+        labels=[w for w in re.split(r"\s+및\s+|\s+|[,·]",group) if len(w)>1 and w in question]
+        for label in labels:
+            checked.append({"대상":label,"최소 이수 횟수":int(minimum),"질문에서 밝힌 이수 횟수":amount,
+                            "앞으로 필요한 횟수":max(0,int(minimum)-amount)})
+    return checked if len(checked)>1 else []
+
+
 COURSE_COLUMNS = {"과목명": "과목", "교과목명": "과목", "학수번호": "학수번호",
                   "개설학과": "개설학과", "이수구분": "이수구분", "학점": "편성학점",
                   "표시과목":"표시과목","관련학과또는학부":"관련학과 또는 학부",
@@ -130,6 +169,7 @@ class HandbookSections:
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
         self.education_fields = defaultdict(lambda: defaultdict(list))
+        self.counted_teaching_rules = defaultdict(list)
         self.thesis_transition={}
         self.language_score_sources=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
@@ -137,6 +177,13 @@ class HandbookSections:
         self.sizes = Counter()
         for key, row in units.items():
             chapter = row["chapter"]
+            if chapter == TEACHING and row["kind"] == "본문":
+                heading, _, body = row["text"].partition("\n")
+                title = re.match(r"^[가-힣][.]\s*([^（(]+)", heading)
+                if title and re.search(r"\d+\s*회", body):
+                    name = norm(re.sub(r"\s+(?:실시|시행|이수)$", "", title[1].strip()))
+                    if len(name) >= 3:
+                        self.counted_teaching_rules[name].append(key)
             if chapter in (GENERAL, LIBERAL):
                 for label, _ in education_statements(row):
                     self.education_fields[chapter][label].append(key)
@@ -334,8 +381,20 @@ class HandbookSections:
         return {"op":"program_descriptions","subjects":[department],"descriptions":overview,
                 "offerings":offerings,"ids":list(dict.fromkeys([k for k,_,_ in overview]+[k for k,_ in offerings]))}
 
+    def counted_teaching_ids(self, question):
+        q = norm(question)
+        if not re.search(r"횟수|몇회|몇번|응시|통과|적격|이수했|채웠|더받아", q):
+            return []
+        if re.search(r"학점|학수번호|과목명|성적표|전체요건|다른요건|그밖|외에", q):
+            return []
+        return list(dict.fromkeys(key for title, ids in self.counted_teaching_rules.items()
+                                  if title in q or title.startswith("교직") and title[2:] in q
+                                  for key in ids))
+
     def rule_chapter(self, question):
         q = norm(question)
+        if self.counted_teaching_ids(question):
+            return TEACHING
         if any(label in q for label in EDUCATION_LABELS):
             if "교양" in q:
                 return LIBERAL
@@ -351,6 +410,9 @@ class HandbookSections:
 
     def rules(self, question, chapter):
         q = norm(question)
+        if chapter == TEACHING and (ids := self.counted_teaching_ids(question)):
+            return {"op":"chapter_rule", "subjects":[], "chapter":chapter, "question":question,
+                    "ids":ids, "counted_teaching_rules":True}
         requested = [label for label in EDUCATION_LABELS if label in q]
         if requested and "목적및목표" in q and "교육목표" not in requested:
             requested.append("교육목표")
@@ -515,6 +577,14 @@ class HandbookSections:
             if plan["sum"] and len(records) == len(plan["codes"]) and len(records)>1 and all(r.get("편성학점", "").isdecimal() for r in records):
                 data["편성학점 합계"] = sum(int(r["편성학점"]) for r in records)
             return data
+        if plan.get("counted_teaching_rules") and rows:
+            provisions=[{"원문":r["text"],"원본PDF면":r["page"]} for r in rows]
+            packet={"횟수와 이수 결과를 명시한 조항":provisions}
+            if facts:=attendance_without_result(plan["question"],provisions):
+                packet["응시·결과 확인 상태와 총 횟수"]=facts
+            if comparison:=compare_completed_training(plan["question"],provisions):
+                packet["대상별 이수 횟수 계산"]=comparison
+            return packet
         if requested := plan.get("education_labels"):
             return {"조회한 장":plan["chapter"],"질문한 교육 항목":[
                 {"항목":label,"원문":value,"PDF면":r["page"]} for r in rows

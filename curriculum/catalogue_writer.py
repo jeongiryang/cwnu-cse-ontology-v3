@@ -56,6 +56,16 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if isinstance(data,dict) and data.get("파일 전체의 기존 취득학점")=="값 미제공":
+        return not re.search(r"(?:총량|총학점|총취득학점|학점총량|전체학점)(?:은|는|이|가|도)(?:여전히|총|현재)?\d+학점",normalized(text))
+    if isinstance(data,dict) and "이 활동의 이수 기준" in data:
+        if any(chars not in str(data) for chars in re.findall(r"[\u3400-\u9fff]+",text)):return False
+        if data["이 활동의 이수 기준"]=="충족":
+            return not re.search(r"미충족|미달|충족하지(?:는)?(?:못|않)|채우지못",normalized(text))
+        return True
+    if isinstance(data,dict) and data.get("응시한 회차의 결과")=="미확인":
+        claimed=r"(?:추가로?|앞으로|남은|남아있는).{0,10}\d+회|\d+회(?:의|를|가)?(?:더|추가|남)"
+        return not re.search(claimed,normalized(text))
     if isinstance(data,dict) and "면제까지 추가로 필요한 점수" in data:
         gap=data["면제까지 추가로 필요한 점수"]
         value=normalized(text)
@@ -475,7 +485,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
-                                                       "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태")):
+                                                       "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
+                                                       "파일 전체의 기존 취득학점","이 활동의 이수 기준")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -694,6 +705,33 @@ def changed_ledger_totals(q,facts):
     return sections
 
 
+def duplicate_ledger_sections(requested, issues, question):
+    permitted={"지정한 과목만의 인정학점 소계","파일 전체 졸업 인정 총학점","제출 내역에서 확인을 요청한 과목","질문한 과목별 값"}
+    if not issues or set(requested)-permitted or re.search("부족|충족|인증|가정|잔여|이수구분|학수번호|영역",question):
+        return []
+    if not all(i.get("과목") and (i.get("미확정근거") or {}).get("두행동시산입") is False for i in issues):
+        return []
+    total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
+    subtotals=requested.get("지정한 과목만의 인정학점 소계",[])
+    if not isinstance(total,(int,float)) or len(subtotals)!=1 or subtotals[0].get("미확정 행 존재"):
+        return []
+    subtotal=subtotals[0]
+    courses=subtotal.get("과목별 인정학점") or {}
+    if not courses or not all(isinstance(v,(float,int)) for v in courses.values()) or sum(courses.values())!=subtotal.get("합계"):
+        return []
+    if (set(requested.get("제출 내역에서 확인을 요청한 과목",{}))-courses.keys() or
+            any(name not in courses or set(fields)-{"제출 파일 인정학점"} for name,fields in requested.get("질문한 과목별 값",{}).items())):
+        return []
+    selected={name:f"{amount:g}학점" for name,amount in courses.items()}
+    data={"지정한 과목별 확정 학점":selected,"지정한 과목 소계":f'{subtotal["합계"]:g}학점',
+          "제출 내역에서 현재 확정된 전체 학점":f"{total:g}학점"}
+    unresolved={"최종 인정 행이 미확정인 과목":list(dict.fromkeys(i["과목"] for i in issues)),"두 행 동시 산입":False}
+    return [("지정한 과목들의 학점 합과 현재 파일에서 확정된 전체 학점을 짧게 구분해 밝힌다.",data,
+             [*selected,data["지정한 과목 소계"],data["제출 내역에서 현재 확정된 전체 학점"]]),
+            ("같은 과목의 중복 기록 중 최종 인정 행을 확인해야 하며 한꺼번에 산입할 수 없다고 설명한다.",
+             unresolved,[*unresolved["최종 인정 행이 미확정인 과목"],("최종","어느행","어떤행")])]
+
+
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
@@ -732,6 +770,8 @@ def confirmed_ledger_sections(question,facts):
         return sections
     if not requested:
         return []
+    if duplicate_sections:=duplicate_ledger_sections(requested, facts.get("확인사항",[]), q):
+        return duplicate_sections
     extra=requested.get("질문한 과목별 값",{})
     if any(set(values)-{"편성표 학수번호","편성표 이수구분"} for values in extra.values()):
         return []
