@@ -739,12 +739,18 @@ class UniversityKnowledge:
         if op=="course_duration_compare":
             facts={}
             ranges={}
+            witnesses={}
             for name in plan["names"]:
                 entries=[result[k] for k in plan["ids"] if k in result and k in self.by_name[name]]
                 season=plan["season"]
                 specified=[row for row in entries if not season or re.search("동계|겨울" if season=="동계" else "하계|여름",str(row.get("term","")))]
                 values=scope_columns(specified or entries,HOUR_FIELDS,["practical_weeks"],self.session_labels)
                 if season:values["요청한 계절이 명시된 행 존재"]=bool(specified)
+                for row in specified or entries:
+                    key=(name,row.get("term") if not season else season,row.get("practical_weeks"))
+                    # Keep the graph row for each distinct duration, including source fragments of a merged cell.
+                    if key not in witnesses:
+                        witnesses[key]=[result[k] for k in self.offering_source_ids([row["id"]]) if k in result]
                 display=entries[0]["name"].strip().rstrip("※*†‡").rstrip() if entries else name
                 facts[display]=values
                 weeks=[r["practical_weeks"] for r in (specified or entries) if isinstance(r.get("practical_weeks"),(int,float))]
@@ -758,7 +764,8 @@ class UniversityKnowledge:
                         packet["비교 결과 과목"]=name
                         packet["비교 기준"]="가장 짧은 실습기간" if plan["shortest"] else "가장 긴 실습기간"
                         packet["비교에 사용한 범위"]="각 과목의 전체 실습 주수가 기재된 편성행"
-            return packet,actual
+            used={r["id"]:r for group in witnesses.values() for r in group}
+            return packet,list(used.values())
         if op=="term_comparison":
             courses=[]
             for name in plan["names"]:
