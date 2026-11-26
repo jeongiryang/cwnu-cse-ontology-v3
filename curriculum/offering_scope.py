@@ -256,6 +256,8 @@ def student_scope_values(summary):
             detail["기재값별 해당 개설 구분"]={str(v):g["해당 개설 구분"] for v,g in zip(options,groups)}
         elif len(groups)==total and all(g["해당 값의 개설 구분 수"]==1 for g in groups):
             detail["기재값별 해당 개설 구분"]={str(v):g["개설 구분 예시"] for v,g in zip(options,groups)}
+        if column=="학수번호" and len(groups)<total:
+            detail["일부 학수번호의 개설 구분 예시"]={str(v):g["개설 구분 예시"] for v,g in zip(options,groups)}
         if missing:=field.get("미기재인 개설 구분 수"):
             detail["주당 시수를 명시하지 않은 개설 구분 수" if printed_weeks else "빈 칸인 개설 구분 수"]=missing
             if missing==1:

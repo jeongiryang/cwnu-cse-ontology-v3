@@ -56,6 +56,14 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if isinstance(data,dict) and "면제까지 추가로 필요한 점수" in data:
+        gap=data["면제까지 추가로 필요한 점수"]
+        value=normalized(text)
+        if not re.search(r"(?<![\d.])"+re.escape(gap),value):return False
+        explicit=re.findall(r"(?:추가로필요한점수|부족(?:한)?점수|남(?:은|는)점수)(?:은|는|가)?(\d+(?:\.\d+)?점)",value)
+        return all(stated==gap for stated in explicit)
+    if isinstance(data,dict) and data.get("제출한 전체 내역의 이수 상태")=="미이수":
+        return not re.search(r"자동(?:으로)?이수(?:로|가|된것으로)?(?:봅니다|볼수있|인정됩니다|됩니다|처리됩니다)",normalized(text))
     if isinstance(data, dict) and "전공능력별 연계성" in data:
         return competency_statement_matches(data["전공능력별 연계성"], text)
     if isinstance(data, dict) and "유학생 언어 인증" in data:
@@ -133,6 +141,21 @@ def exam_grade_fields(question, rules):
     return [("원표 시험명과 약칭으로 각 시험의 인정 조건과 최소 등급을 비교해 짧게 답한다. "
              "학생의 표현과 다른 정식 명칭은 원표를 따른다.",
              {"학과": row["적용학과"], "질문한 시험": fields}, anchors)]
+
+
+def projected_score_fields(question, facts):
+    keys=("예상점수","기준점수","부족점수")
+    if not all(isinstance(facts.get(k),(float,int)) for k in keys):return []
+    expected,minimum,gap=(facts[k] for k in keys)
+    if gap!=max(0,minimum-expected):return []
+    remaining=f"{gap:g}점"
+    data={"면제까지 추가로 필요한 점수":remaining}
+    anchors=[remaining]
+    if not re.search(r"점수만|부족분만|몇점만",normalized(question)):
+        data.update({"시험":facts.get("시험",""),"예상 성적":f"{expected:g}점","면제 기준":f"{minimum:g}점"})
+        anchors.extend([data["예상 성적"],data["면제 기준"]])
+    return [("예상 성적에서 면제 기준에 도달하기까지 추가로 필요한 점수를 밝힌다. 계산된 각 값을 해당 의미대로 설명한다.",
+             data,anchors)]
 
 
 def exam_score_fields(question, rules):
@@ -451,7 +474,8 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증")):
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
+                                                       "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -673,6 +697,14 @@ def changed_ledger_totals(q,facts):
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
+    if not requested and "자동" in q and re.search("이수|인정|통과",q) and not re.search("총학점|전체|몇학점|각각|전부|인증",q):
+        absent=[r for r in facts.get("미이수필수과목상세",[]) if r.get("편성학점")==0 and
+                r.get("과목") and normalized(r["과목"]) in q and r.get("이수구분")=="전공필수"]
+        if len(absent)==1 and facts.get("전체내역") is True:
+            row=absent[0]
+            data={"과목":row["과목"],"편성학점":"0학점","이수구분":row["이수구분"],"제출한 전체 내역의 이수 상태":"미이수"}
+            return [("0학점 전공필수의 개별 이수 여부를 제출 내역대로 안내한다. 과목에 배정된 학점과 이수 사실을 구분한다.",
+                     data,[row["과목"],data["편성학점"],("미이수","미충족","이수하지않","이수되지않","이수한것이아")])]
     area=facts.get("과목 이수와 기초교양 영역 충족 대조")
     if (area and not requested and not any(facts.get(k) for k in ("가정과목","미이수필수과목상세","확인사항","제외"))
             and re.search("최종|졸업판정|졸업여부",q) and not re.search("전부|전체목록|모든과목",q)

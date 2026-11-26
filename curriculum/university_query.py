@@ -12,7 +12,7 @@ from .department_rules import DepartmentRules, packet as department_rule_packet,
 
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, illustrative_shortfall, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
-from .department_tables import DepartmentTables, table_packet
+from .department_tables import DepartmentTables, catalogue_size, table_packet
 from .degree_courses import RECOMMENDATION, recommendation_row, recommended_course_plan, recommended_course_values, recommended_rows
 from .degree_courses import asks_collective_obligation, collective_obligation_plan, collective_obligation_packet, minor_mark_plan, minor_mark_packet
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
@@ -419,6 +419,27 @@ class UniversityKnowledge:
                     (area:=re.search(r"(?:^|\|)\s*영역\s*=\s*(?:\d+\.)?\s*([^|]+)",self.units[k]["text"])) and norm(area[1]) in areas]
         return plan
 
+    def catalogue_size_and_requirement(self,question):
+        q=norm(question)
+        if not re.search("능력별|전공능력",q) or not re.search("전공합계|주전공계|전공이수학점",q):return None
+        count=re.search(r"(\d+)\s*(?:개\s*)?과목\D{0,9}(\d+(?:\.\d+)?)\s*학점",question)
+        tracks=[track for track in TRACKS if track in q]
+        if not count or len(tracks)!=1:return None
+        stated=(int(count[1]),float(count[2]))
+        scopes=departments(self.knowledge,question)
+        matches=[]
+        for department,entries in self.department_tables.rows.items():
+            for key,kind,_,_,session,_ in entries:
+                offering=session or department
+                if kind!="전공능력별 편성 규모" or scopes and offering not in scopes:continue
+                if catalogue_size(self.units[key])==stated:matches.append((key,offering))
+        if len(matches)!=1:return None
+        key,school=matches[0]
+        plan=self.track_options([school],"major",tracks)
+        if not plan or len(plan["ids"])!=1:return None
+        return {**plan,"op":"catalogue_size_and_requirement","table_id":key,
+                "ids":[key,*plan["ids"]],"scope_from_printed_totals":not scopes}
+
     def track_options(self, subjects, field, tracks):
         if len(subjects)!=1 or field not in TRACK_FIELDS.values():return None
         department=subjects[0]
@@ -498,6 +519,7 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if comparison:=self.catalogue_size_and_requirement(question):return comparison
         if live:=self.current_offering(question):return live
         if example:=illustrative_shortfall(question):
             track,field,amount=example
@@ -733,6 +755,15 @@ class UniversityKnowledge:
             return {"학기별 강의정보 확인":{"실시간 확인이 필요한 항목":plan["current"],"확인처":office,
                     "함께 요청한 편람 편성 항목":checked.get("2026창원캠퍼스편람",[])}},rows
         with self.knowledge.session() as s:
+            if op=="catalogue_size_and_requirement":
+                rows=[entry["r"] for entry in run(s,FETCH,ids=plan["ids"])]
+                table=next((r for r in rows if r["id"]==plan["table_id"]),{})
+                track=next((r for r in rows if r["kind"]=="학점구조"),{})
+                sizes=catalogue_size(table)
+                if not sizes or track.get("major") is None:return {"자료범위":"두 표의 대응 값 미확인"},[]
+                return {"편성 총량과 이수 기준의 대조":{"해당 학과":plan["subjects"][0],"이수유형":track["track"],
+                        "전체 편성과목 수":sizes[0],"편성학점 합계":sizes[1],"학생의 전공 이수 기준":track["major"],
+                        "제시한 두 수치로 확인한 학과":plan["scope_from_printed_totals"]}},rows
             if op == "department_rules":
                 return department_rule_packet(s, plan, self.department_rules.revision)
             if op=="roadmap_cells":
@@ -920,8 +951,12 @@ class UniversityKnowledge:
                 if notes:
                     packet.update({"과목별 신청 가능 학년·학기 주석":notes,"학생의 소속 학과 확인 필요":plan["confirm_department"]})
                     actual=[*actual,*matched]
-            if (not plan.get("verify_offering") and not plan.get("course_obligation") and
-                    set(plan["fields"])-{"name","code"} and offerings):
+            code_only=set(plan["fields"])-{"name"}=={"code"}
+            all_codes=code_only and re.search("전부|전체|모든|모두|학과별로|각학과",norm(plan.get("question","")))
+            if all_codes and not plan.get("verify_offering") and not plan.get("course_obligation"):
+                packet["요청한 학과별 학수번호 전체"]=choices
+            if (not plan.get("verify_offering") and not plan.get("course_obligation") and not all_codes and
+                    set(plan["fields"])-{"name"} and offerings):
                 packet["동명과목의 요청 열 대조"]=scope_columns(offerings,COURSE_FIELDS|HOUR_FIELDS,
                                                          plan["fields"],self.session_labels)
                 if plan.get("student_year"):

@@ -50,7 +50,9 @@ def course_threshold_question(question):
 
 
 def credit_field(question,knowledge=None):
+    from .policies import residual_overlap_question
     q=norm(question)
+    if residual_overlap_question(q):return None
     if repeated_credit_change(question):return None
     if course_threshold_question(question):
         names=getattr(getattr(knowledge,"university",None),"named_courses",None)
@@ -113,6 +115,7 @@ def missing_scope(knowledge,question,audit):
     catalog_lookup=getattr(uni,"catalog_lookup",None)
     if catalog_lookup and (plan:=catalog_lookup(question)) and (plan.get("verify_offering") or plan.get("course_obligation")):
         return "",[]
+    if (comparison:=getattr(uni,"catalogue_size_and_requirement",None)) and comparison(question):return "",[]
     field=credit_field(question,knowledge)
     if not field:
         names_only=re.search(r"(?:전공필수|전필).{0,10}(?:목록|과목명|명단|전부|어떤과목)",norm(question))

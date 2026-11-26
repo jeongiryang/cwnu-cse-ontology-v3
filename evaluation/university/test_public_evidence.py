@@ -81,6 +81,31 @@ class PublicEvidence(unittest.TestCase):
         detail=student_scope_values(scope)["편성학기"]["기재값별 해당 개설 구분"]
         self.assertEqual(detail,{"2학기":["컴퓨터공학과"],"1학기":["정보통신공학과","수학과"]})
 
+    def test_anonymous_course_term_comparison_cites_one_actual_row_per_claim(self):
+        from curriculum.citations import catalogue_claim_sources
+        rows=[{"id":code,"citation_values":[("term",term)],"citation_scope":[school,code]}
+              for code,term,school in (("a","2학기","컴퓨터공학과"),("b","1학기","정보통신공학과"),
+                                       ("c","1학기","수학과"))]
+        answer="이산수학은 1학기와 2학기에 개설됩니다. 어느 학과의 수업인가요?"
+        self.assertEqual([r["id"] for r in catalogue_claim_sources(answer,rows)],["a","b"])
+        self.assertEqual([r["id"] for r in catalogue_claim_sources("수학과 수업은 1학기입니다.",rows)],["c"])
+        self.assertEqual(catalogue_claim_sources("어느 학과인지 알려주세요.",rows),[])
+
+    def test_english_citations_distinguish_printed_spacing(self):
+        from curriculum.citations import catalogue_claim_sources
+        rows=[{"id":value,"citation_values":[("english",value)],"citation_scope":[]}
+              for value in ("Co-op4","Co-op 4","Industrial Internship 4")]
+        selected=catalogue_claim_sources("영문명은 Co-op4와 Co-op 4로 다르게 적혔습니다.",rows)
+        self.assertEqual([r["id"] for r in selected],["Co-op4","Co-op 4"])
+
+    def test_projected_exam_gap_is_a_separate_quantity(self):
+        from curriculum.catalogue_writer import projected_score_fields,source_statement_matches
+        facts={"예상점수":490,"기준점수":494,"부족점수":4,"시험":"구 TEPS"}
+        _,data,anchors=projected_score_fields("목표를 달성한 뒤 면제선까지 남는 점수는요?",facts)[0]
+        self.assertFalse(source_statement_matches(data,"예상 490점, 면제선은 494점입니다."))
+        self.assertTrue(source_statement_matches(data,"예상 490점으로 면제 기준 494점까지 4점이 남습니다."))
+        self.assertIn("4점",anchors)
+
     def test_only_the_relevant_property_is_evidence(self):
         unit = {"kind":"본문", "department":"", "text":"원격수업은 정규학기에 9학점까지 수강신청 할 수 있다."}
         calendar = {**unit, "text":"수강신청 기간은 3월 2일부터 3월 5일까지이다."}

@@ -6,7 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields, exam_score_fields,
+from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields, exam_score_fields, projected_score_fields,
                                general_credit_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
@@ -204,6 +204,10 @@ def writer_input(question, payload, pages, interview=False):
         capabilities={"제공하는 기능":service["지원"],"제공하지 않는 기능":"학습 개념 강의 및 문제 풀이"}
         return [{"role":"system","content":"교육과정 조교로서 문의받은 기능의 지원 여부를 한 문장으로 안내한다. 제공하지 않는 기능은 지원 범위 밖이라고 명시하고, 제공하는 기능만 제안한다."},
                 {"role":"user","content":json.dumps(capabilities,ensure_ascii=False)}]
+    if service.get("처리")=="질문 주제 확인" and service.get("확인할 항목"):
+        data={k:service[k] for k in ("처리","확인할 항목","후보") if service.get(k)}
+        return [{"role":"system","content":"교육과정 조교다. 학생이 알려줄 내용을 자연스러운 질문 한 문장으로 묻는다."},
+                {"role":"user","content":"\n근거·계산값\n"+json.dumps({"서비스 범위":data},ensure_ascii=False)}]
     if service.get("처리") in ("교육과정 범위 안내","질문 주제 확인"):
         instruction=("학생에게 짧고 자연스럽게 답한다. 범위 안내는 제공된 지원 목록만 사용한다. 학기별 일정이나 실시간 행정 서비스를 덧붙이지 않는다. "
                      "질문 주제 확인은 필요한 대상을 한 번 되묻는다. 학습 개념 설명 요청에는 이 서비스에서 확인 가능한 교과목 편성 정보의 범위만 밝힌다.")
@@ -245,11 +249,20 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if eligibility:=eligibility_fields(question,evidence):
         return [{"role":"system","content":eligibility[0]},{"role":"user","content":json.dumps(eligibility[1],ensure_ascii=False)}]
+    if codes:=evidence.get("요청한 학과별 학수번호 전체"):
+        return [{"role":"system","content":"학생이 이 과목의 모든 학과별 학수번호를 요청했다. 표의 학과와 코드를 빠짐없이 짝지어 간결하게 답한다."},
+                {"role":"user","content":json.dumps(codes,ensure_ascii=False)}]
     if "동명과목의 요청 열 대조" in evidence:
         summary=evidence["동명과목의 요청 열 대조"]
         data={"과목":evidence["같은 이름의 편성 과목"][0]["과목"],**student_scope_values(summary)}
         system=("학생이 물은 값과 단위를 편람 그대로 두세 문장으로 답한다. "
                 "예시와 공란은 각각 해당 표의 해당 열에만 적용한다. 서로 다른 값의 개수와 학과 수를 구분한다.")
+        if set(summary["질문한 항목"])=={"학수번호"}:
+            codes=summary["질문한 항목"]["학수번호"]
+            if codes.get("서로 다른 기재값 수",0)>len(codes.get("기재값과 개설 구분 예시",())):
+                system+=" 각 예시의 개설 구분과 학수번호를 짝지어 안내한다."
+            else:
+                system+=" 확인한 학수번호 전체와 해당 개설 구분을 짝지어 답한다."
         if "관련학과" in summary["질문한 항목"]:
             system+=" '관련학과'는 표에 적힌 문의처다. 개설 구분과 구별한다."
         if "실습기간(주)" in summary["질문한 항목"]:
@@ -574,6 +587,10 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
+    if "잔여학점 배분의 적용 학과" in results:
+        data={k:v for k,v in results.items() if k!="조교 규정"}
+        instruction="해당 학과의 두 산입 규정을 적용한다. 학생이 제시한 수업의 교양 잔여 인정 여부와 졸업 잔여 중복 인정 여부를 두 문장 이내로 각각 한 번씩만 밝힌다."
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if results.get("개인기준확정가능") is False and results.get("확인필요"):
         data={"학생이 알려줄 항목":results["확인필요"]}
         tracks=results.get("이수유형별졸업잔여학점") or evidence.get("유형별졸업잔여학점")
@@ -752,6 +769,17 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    if comparison:=evidence.get("편성 총량과 이수 기준의 대조"):
+        printed={"표에 적힌 학과":comparison["해당 학과"],"표의 이수유형":comparison["이수유형"],
+                 "편성 과목 수":f'{comparison["전체 편성과목 수"]:g}과목',
+                 "편성한 과목의 학점 합계":f'{comparison["편성학점 합계"]:g}학점',
+                 "이수유형별 개인 전공 이수 기준":f'{comparison["학생의 전공 이수 기준"]:g}학점'}
+        instruction="편람의 학과와 이수유형을 밝히고, 편성된 과목 전체의 규모와 개인이 이수해야 하는 학점을 각각 단위와 함께 설명한다."
+        if comparison.get("제시한 두 수치로 확인한 학과"):
+            instruction+=" 표에서 확인된 학과를 학생의 실제 소속으로 단정하지 않는다."
+        async with aclosing(stream_source_fields(models,instruction,printed,list(printed.values()),info)) as stream:
+            async for part in stream:yield part
+        return
     if eligibility:=eligibility_fields(question,evidence):
         async with aclosing(stream_source_fields(models,*eligibility,info)) as stream:
             async for part in stream:yield part
@@ -772,6 +800,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=(general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
+              or projected_score_fields(question,evidence.get("계산·조회결과",{}))
               or comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
               or column_guidance_fields(evidence.get("외국어 전공과 인증 열 선택에 관한 단서"))
               or recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))

@@ -28,15 +28,32 @@ def course_frequency_policy(knowledge, question):
     return cited(knowledge, ["counseling"], rows, fields=["course_name","course_code","credits","category"])
 
 
+def residual_overlap_question(q):
+    """Whether a normalized request asks to allocate the same credits to both balances."""
+    return ("교양잔여" in q and "졸업잔여" in q and
+            bool(re.search("같은학점|동일학점|또표시|중복|두번|동시에|이미센",q)))
+
+
+def residual_overlap_policy(knowledge,question):
+    from .audit_scope import CSE
+    from .context_resolution import departments
+    scope=departments(knowledge,question)
+    if scope and scope!=[CSE]:return None
+    keys=["general_residual","graduation_residual"]
+    rules=[knowledge.interview_policies[key]["text"] for key in keys]
+    return cited(knowledge,keys,facts={"잔여학점 배분의 적용 학과":CSE,
+                 "교양 잔여로 쓰려는 수업의 영역 규정":rules[0],"이미 산입한 학점을 졸업 잔여로 쓰는 규정":rules[1]})
+
+
 def general_residual_rule_requested(question):
     q=canonical(question)
-    return bool(re.search("교양잔여|남은교양",q) and re.search(
+    return residual_overlap_question(q) or bool(re.search("교양잔여|남은교양",q) and re.search(
         "확대|균형|기초교양|어느영역|어떤영역|어느교양|영역제한",q))
 
 
 def residual_rule_requested(question):
     q=canonical(question)
-    return bool(re.search("졸업잔여|졸업.*남은학점",q) and re.search(
+    return residual_overlap_question(q) or bool(re.search("졸업잔여|졸업.*남은학점",q) and re.search(
         "자유선택|(?:어떤|어느|무슨)영역|중복|두번|무슨과목|이미센.*동시|동시에잡",q))
 
 
@@ -60,6 +77,7 @@ def with_record_policy(knowledge,question,result):
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
+    if residual_overlap_question(q):return residual_overlap_policy(knowledge,question)
     if (re.search("대학영어|공인영어|글로벌의사소통",q) and "면제" in q
             and re.search("그과목학점|학점(?:도|이|을)?(?:자동|인정|취득|받|얻|생기)|면제자체.{0,8}학점",q)
             and not re.search(r"몇점|토익|toeic|toefl|teps|flex|점수기준|\d+점|총학점|최소|부족|편입|모자|다른교양",q)):

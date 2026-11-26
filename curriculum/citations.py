@@ -1,6 +1,7 @@
 """Attribute claims in a streamed answer when a search returned competing evidence."""
 from collections import Counter
 import re
+import unicodedata
 
 from .retrieval import norm
 
@@ -54,8 +55,40 @@ def answer_sources(text, rows):
     return [r for r in rows if r["id"] in support]
 
 
+def catalogue_claim_sources(answer, rows):
+    """Match the visible offering values to graph cells, including their units."""
+    clauses=[part for part in re.split(r"[\n!?]+|(?<=다)\.\s*",answer)
+             if part and not _MISSING.search(norm(part)) and not _NONCLAIM.search(norm(part))]
+    claims=" ".join(norm(part) for part in clauses)
+    def english(text):
+        return re.sub(r"[‐‑–—]","-"," ".join(unicodedata.normalize("NFKC",text).casefold().split()))
+    original=english(" ".join(clauses))
+    by_value={}
+    for row in rows:
+        for field,value in row.get("citation_values",()):
+            if field=="english":
+                value=english(value)
+                found=re.search(r"(?<![a-z0-9])"+re.escape(value)+r"(?![a-z0-9])",original)
+            else:
+                pattern=(r"(?<!\d)" if value[:1].isdigit() else "")+re.escape(value)
+                if value[-1:].isdigit():pattern+=r"(?!\d)"
+                found=re.search(pattern,claims)
+            if found:by_value.setdefault((field,value),[]).append(row)
+    used=set()
+    for candidates in sorted(by_value.values(),key=len):
+        named=[r for r in candidates if any(name and name in claims for name in r["citation_scope"])]
+        if named:used.update(r["id"] for r in named)
+        elif not any(r["id"] in used for r in candidates):used.add(candidates[0]["id"])
+    return [r for r in rows if r["id"] in used]
+
+
 def cited_evidence(trace, rows, answer):
-    selected=answer_sources(answer,rows)
+    if any("citation_values" in row for row in rows):
+        selected=catalogue_claim_sources(answer,rows)
+        notes=[r for r in rows if "citation_values" not in r]
+        if notes:selected+=answer_sources(answer,notes)
+    else:
+        selected=answer_sources(answer,rows)
     trace["retrieved_evidence"]=trace.get("evidence",[])
     trace["evidence"]=[{"id":r["id"],"page":r["page"]} for r in selected]
     return sorted({r["page"] for r in selected})
@@ -83,5 +116,29 @@ def course_scope_sources(university,plan,packet,rows,trace):
                 trace["retrieved_evidence"]=trace["evidence"]
                 trace["evidence"]=[r for r in trace["evidence"] if r["id"] in supporting]
                 return sorted({r["page"] for r in trace["evidence"]}),None
-    annotated=[{**r,"text":" ".join(str(r.get(k) or "") for k in ("department","code","name","text"))} for r in rows]
+    from .offering_scope import field_value,labelled_value
+    from .university_query import COURSE_FIELDS,HOUR_FIELDS
+
+    annotated=[]
+    columns=summary.get("질문한 항목",{}) if summary else {}
+    # An empty cell or an eligibility note is explained in prose. Keep its full source context.
+    typed=bool(columns) and not plan.get("student_year") and not plan.get("eligibility_title") and all(
+        not field.get("미기재인 개설 구분 수") and
+        ("모든 해당 편성행의 값" in field or "서로 다른 기재값 수" in field) for field in columns.values())
+    fields=set(plan.get("fields",()))|{"code"}
+    for row in rows:
+        copy={**row,"text":" ".join(str(row.get(k) or "") for k in ("department","code","name","text"))}
+        if typed and row.get("kind")=="교과목":
+            values=[]
+            for label,key in (COURSE_FIELDS|HOUR_FIELDS).items():
+                if key not in fields or key=="name":continue
+                value=field_value(key,row.get(key))
+                if value is None:continue
+                printed=str(labelled_value(label,value))
+                if key!="english":printed=norm(printed)
+                if printed:values.append((key,printed))
+            copy["citation_values"]=values
+            school=university.session_labels.get(row["id"],row.get("department")) or "공통 교양"
+            copy["citation_scope"]=[norm(school),norm(row.get("code"))]
+        annotated.append(copy)
     return sorted({r["page"] for r in rows}),annotated

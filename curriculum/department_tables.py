@@ -32,6 +32,15 @@ def table_kind(row, page_legend):
     return None
 
 
+def catalogue_size(row):
+    """Read the printed number of courses and their credit sum from the total column."""
+    pairs=json.loads(row.get("table_cells") or row.get("values") or "[]")
+    for heading,value in pairs[1:]:
+        if label(heading) in TOTAL and (pair:=COUNT_CREDIT.fullmatch(value.strip())):
+            return int(pair[1]),float(pair[2])
+    return None
+
+
 def term_columns(question, headings):
     # The combined-semester column is distinct from each single semester.
     text = re.sub(r"\s+", "", question)

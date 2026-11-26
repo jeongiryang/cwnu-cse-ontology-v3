@@ -181,7 +181,7 @@ def score_answer(knowledge,q,question=None):
     if candidates and num and which[0]!="OPIc":
         score=int(candidates[0]);threshold=int(num[0]);diff=threshold-score
         if future:
-            return Answer(dict(예상점수=score,기준점수=threshold,부족점수=max(0,diff)),[r],["score_literal","projected_score"])
+            return Answer(dict(시험=name,예상점수=score,기준점수=threshold,부족점수=max(0,diff)),[r],["score_literal","projected_score"])
         return Answer(dict(시험=name,성적=score,기준=threshold,충족=diff<=0,부족점수=max(0,diff)),[r],["score_literal"])
     if re.search("되나|충족|가능|넘었|되나요",q) and which[0]=="OPIc":return None
     return Answer(dict(시험=name,기준=literal),[r],["score_literal"])

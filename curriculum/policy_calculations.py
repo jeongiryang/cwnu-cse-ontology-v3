@@ -5,7 +5,7 @@ import unicodedata
 from .course_planning import planned
 from .distilled import canonical, course_rows
 from .distilled_rules import matches, score_answer, score_forecast
-from .policies import cited
+from .policies import cited, residual_overlap_policy, residual_overlap_question
 from .program_guidance import guidance
 from .vocabulary import linked_rules
 
@@ -280,8 +280,7 @@ def joined_policies(knowledge,question):
     program=guidance(knowledge,question,q)
     if program:return program
     exceptions=matches(knowledge.rules,"RequirementException")
-    if "교양잔여" in q and "졸업잔여" in q and re.search("같은학점|또표시|중복|두번",q):
-        return cited(knowledge,["general_residual","graduation_residual"])
+    if residual_overlap_question(q):return residual_overlap_policy(knowledge,question)
     if "균형교양" in q and re.search("네영역|4개영역|4영역",q) and re.search("각각하나|한과목씩|각각한과목",q) and re.search("총|합계",q) and not re.search("편입|소급|예외",q):
         taken=re.search(r"(?:총|합계)(?:가|는)?(\d{1,2})학점",q)
         group=next((r for r in knowledge.rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required" and "균형교양" in r.get("categories",[])),None)
