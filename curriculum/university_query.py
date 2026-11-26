@@ -600,7 +600,9 @@ class UniversityKnowledge:
         if plan["op"]!="courses" or not plan.get("fields"):
             return packet,rows,None
         columns={**{value:label for label,value in COURSE_FIELDS.items()},**{value:label for label,value in HOUR_FIELDS.items()}}
-        requested=set(plan["fields"]) & columns.keys()
+        asked=norm(question)
+        requested={field for field in plan["fields"] if field in columns and
+                   (re.search(EXPLICIT_FIELDS[field],asked) or field in HOUR_FIELDS.values() and field.endswith("_hours") and "시수" in asked)}
         def missing(records):
             return sorted(k for k in requested if not any(r["kind"]=="교과목" and r.get(k) not in (None,"") for r in records))
         absent=missing(rows)
