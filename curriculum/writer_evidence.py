@@ -7,7 +7,7 @@ from time import perf_counter
 
 from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields, exam_score_fields,
-                               ledger_subtotal_sections, offering_scope_fields, ordered_fields,
+                               general_credit_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
@@ -607,7 +607,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=(comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
+    sections=(general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
+              or comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
               or column_guidance_fields(evidence.get("외국어 전공과 인증 열 선택에 관한 단서"))
               or recommendation_row_fields(question,evidence.get("학과 권장 교과목에서 조회한 값",{}))
               or recommendation_area_fields(question,evidence)

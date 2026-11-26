@@ -94,6 +94,35 @@ def marginal_general_course(q):
                 and re.search("졸업학점|상한|졸업소요학점",q))
 
 
+def campus_general_credit_bounds(knowledge, q):
+    """Keep the common table's qualifications attached to the requested credit bounds."""
+    q = q.replace("교양교과목", "교양").replace("교양과목", "교양")
+    if ("교양" not in q or re.search("기초|균형|확대|영역|전공|과목|면제|부족|잔여|성적|취득했|이수했|수강했|차이|몇점더", q)
+            or re.search("초과|넘[는은긴쳤]|기록|표시|합산|추가|대체|재수강|총취득|졸업총학점|계산|소급|경과", q)):
+        return None
+    minimum_requested = bool(re.search("최소|최저|하한", q))
+    maximum_requested = bool(re.search("최대|상한|한도|어디까지인정", q))
+    if not (minimum_requested or maximum_requested):
+        return None
+    university = getattr(knowledge, "university", None)
+    if ((university and any(s.get("college") or s.get("kind") == "단과대학" for s in university.scopes_in(q)))
+            or re.search("컴공|컴퓨터공학|예대|예술대|사범|간호|야간|재직|성인학습|계약학과|편입", q)):
+        return None
+    minimum = next((r for r in matches(knowledge.rules, "CreditThreshold")
+                    if r.get("metric") == "general_total_credits" and r.get("exceptions")), None)
+    cap = next(iter(matches(knowledge.rules, "CreditRecognitionCap")), None)
+    if (minimum_requested and minimum is None) or (maximum_requested and (cap is None or cap.get("arts_credits") is None)):
+        return None
+    bounds, rows = {}, []
+    if minimum_requested:
+        bounds["최소 이수학점"] = {"일반": minimum["credits"], "대상별 예외 원문": minimum["exceptions"]}
+        rows.append(minimum)
+    if maximum_requested:
+        bounds["졸업에 인정되는 교양학점 상한"] = {"일반": cap["credits"], "예술대학": cap["arts_credits"]}
+        rows.append(cap)
+    return planned({"교양 학점 기준과 적용 대상": bounds}, rows, "credits", "arts_credits", "exceptions")
+
+
 def policy_math(knowledge, question):
     q=canonical(question)
     if score_forecast(question):
@@ -153,6 +182,10 @@ def policy_math(knowledge, question):
         cap=matches(knowledge.rules,"CreditRecognitionCap")[0]
         arts="예술대" in q;limit=cap["arts_credits"] if arts else cap["credits"]
         earned=general_credit_amount(question)
+        if earned is None and gen is None and not amounts:
+            common = campus_general_credit_bounds(knowledge, q)
+            if common:
+                return common
         if earned is not None:
             uni=getattr(knowledge,"university",None)
             colleges={s["college"] for s in uni.scopes_in(q) if s.get("college")} if uni else set()

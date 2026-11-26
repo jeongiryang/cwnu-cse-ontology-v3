@@ -471,6 +471,31 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
     raise ValueError("교육과정 안내 문단에서 조회한 적용 기준을 확인하지 못했습니다.")
 
 
+def general_credit_fields(bounds):
+    if not bounds:
+        return []
+    minimum = bounds.get("최소 이수학점", {})
+    caps = bounds.get("졸업에 인정되는 교양학점 상한", {})
+    ordinary = {}
+    if minimum:
+        ordinary["일반 최소 이수학점"] = f"{minimum['일반']}학점"
+    for group, value in caps.items():
+        ordinary[group + " 졸업 인정 상한"] = f"{value}학점"
+    anchors = list(ordinary.values())
+    if len(caps) > 1:
+        anchors.extend(group for group in caps if group != "일반")
+    parts = [("일반 학생의 기준과 단과대학별 인정 상한을 각각의 대상에 연결해 설명한다.", ordinary, anchors)]
+    for note in minimum.get("대상별 예외 원문", []):
+        # Keep an area exemption distinct from a waiver of all general-education requirements.
+        conditions = note.lstrip("* ").strip()
+        anchors = re.findall(r"\d+\s*학점", conditions)
+        anchors.extend(label for label in ("사범", "간호", "야간", "재직", "성인학습", "계약", "편입", "영역별")
+                       if label in conditions)
+        parts.append(("원문 각주의 학생 유형과 그 유형에만 해당하는 이수 조건을 간결하게 안내한다.",
+                      {"교양 최소학점 각주": conditions}, anchors))
+    return parts
+
+
 async def degree_sections(models, question, facts, info):
     foundation=facts["기초교양 영역별 이수법"]
     fixed=[];choices={}

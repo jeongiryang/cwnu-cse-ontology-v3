@@ -11,7 +11,7 @@ from curriculum.catalogue_writer import (competency_fields, course_identity_fiel
                                         recommendation_row_fields, source_statement_matches, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
-from curriculum.policy_calculations import policy_math, stated_balances
+from curriculum.policy_calculations import campus_general_credit_bounds, policy_math, stated_balances
 from curriculum.retrieval import Knowledge
 from curriculum.offering_scope import scope_columns, scoped_writer_values, student_scope_values, year_placement
 from curriculum.offering_answers import offering_answer_fields
@@ -561,6 +561,20 @@ class DegreeCourseLookup(unittest.TestCase):
             values=answer.facts["항목별 이수·부족 학점"]
             self.assertEqual((values["교양"]["부족학점"],values["졸업 총학점"]["부족학점"]),expected)
             self.assertIn("graduation_total_credits",answer.fields)
+
+    def test_campus_general_credit_bounds_include_the_applicable_footnotes(self):
+        answer = policy_math(self.knowledge, "교양은 최소 몇 학점이고 졸업학점에는 최대 몇 학점까지 인정되나요?")
+        bounds = answer.facts["교양 학점 기준과 적용 대상"]
+        self.assertEqual(bounds["최소 이수학점"]["일반"], 34)
+        self.assertEqual(bounds["졸업에 인정되는 교양학점 상한"], {"일반": 42, "예술대학": 50})
+        notes = bounds["최소 이수학점"]["대상별 예외 원문"]
+        self.assertTrue(any("26학점" in note and "간호학과" in note for note in notes))
+        self.assertTrue(any("편입생" in note for note in notes))
+        self.assertEqual({row["kind"] for row in answer.rows}, {"CreditThreshold", "CreditRecognitionCap"})
+        cap = campus_general_credit_bounds(self.knowledge, "교양과목인정상한은")
+        self.assertEqual(set(cap.facts["교양 학점 기준과 적용 대상"]), {"졸업에 인정되는 교양학점 상한"})
+        self.assertIsNone(campus_general_credit_bounds(self.knowledge, "컴공교양최소와상한"))
+        self.assertIsNone(campus_general_credit_bounds(self.knowledge, "교양상한초과학점도성적표에남나요"))
 
     def test_course_with_different_department_credits_requires_a_scope(self):
         plan=self.uni.select("운동재활트레이닝이 몇 학점이에요?")
