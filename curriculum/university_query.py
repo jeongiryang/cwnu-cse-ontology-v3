@@ -13,7 +13,7 @@ from .department_rules import DepartmentRules, packet as department_rule_packet,
 from .context_resolution import TRACKS, course_threshold_question, credit_field, departments, illustrative_shortfall, repeated_credit_change
 from .degree_courses import catalogue_categories, checklist_question, checklist_sources, checklist_packet, cohort_comparison, cohort_policy, college_fields, general_rule_source, required_credit_condition, credit_filtered_required
 from .department_tables import DepartmentTables, table_packet
-from .degree_courses import RECOMMENDATION, recommended_course_plan, recommended_course_values, recommended_rows
+from .degree_courses import RECOMMENDATION, recommendation_row, recommended_course_plan, recommended_course_values, recommended_rows
 from .degree_courses import asks_collective_obligation, collective_obligation_plan, collective_obligation_packet, minor_mark_plan, minor_mark_packet
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
@@ -957,8 +957,12 @@ class UniversityKnowledge:
         packet={"2026창원캠퍼스편람":selected}
         if plan.get("course_obligation") and selected:
             rules=[result[k] for k in rule_ids if k in result]
-            packet["교과목 개별 이수 의무"]={"과목 편성표":selected,
-                "교양 영역의 이수방법과 적용 예외":[r["text"] for r in rules]}
+            obligation={"과목 편성표":selected,"교양 영역의 이수방법과 적용 예외":[r["text"] for r in rules]}
+            recommendations=[r for r in actual if recommendation_row(r)]
+            if recommendations:
+                obligation["확인한 학과 권장표의 등재 행"]=recommended_course_values(
+                    recommendations,["학수번호","교과목명"])["조회한 행"]
+            packet["교과목 개별 이수 의무"]=obligation
             return packet,[*actual,*rules]
         if (op=="courses" and "bound_catalogue_field" in plan and len(selected)==1 and len(fields)>1
                 and set(fields).intersection(("year","term")) and not plan.get("verify_offering")):

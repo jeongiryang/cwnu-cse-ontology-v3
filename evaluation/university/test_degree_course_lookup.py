@@ -610,6 +610,12 @@ class DegreeCourseLookup(unittest.TestCase):
             packet,rows=self.uni.retrieve(self.uni.select(name+" 과목을 꼭 들어야 해요?"))
             evidence=packet["교과목 개별 이수 의무"]["교양 영역의 이수방법과 적용 예외"]
             self.assertTrue(any("이수방법="+method in rule.replace(" ","") for rule in evidence))
+        question="GEA7260 컴퓨터개론은 졸업을 위해 반드시 이수해야 하나요?"
+        packet,rows,_=self.uni.retrieve_checked(self.uni.select(question),question)
+        _,user=writer_input(question,packet,[])
+        recommendations=json.loads(user["content"].split("\n",1)[1])["확인한 학과 권장표의 등재 행"]
+        self.assertEqual([(r["학수번호"],r["표의 학과"]) for r in recommendations],[("GEA7260",["컴퓨터공학과"])])
+        self.assertIn(261,[r["page"] for r in rows])
 
     def test_new_named_course_is_resolved_in_a_fresh_and_an_existing_room(self):
         question="대학생활의설계 몇 학점이야?"
