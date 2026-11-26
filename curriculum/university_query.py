@@ -603,6 +603,9 @@ class UniversityKnowledge:
         asked=norm(question)
         requested={field for field in plan["fields"] if field in columns and
                    (re.search(EXPLICIT_FIELDS[field],asked) or field in HOUR_FIELDS.values() and field.endswith("_hours") and "시수" in asked)}
+        # The lookup also fetches weeks for an hours question to distinguish different table
+        # layouts. That auxiliary column is a requested answer only when the student asks for duration.
+        if not re.search(r"기간|몇주|주수|주차|몇쥬",asked):requested.discard("practical_weeks")
         def missing(records):
             return sorted(k for k in requested if not any(r["kind"]=="교과목" and r.get(k) not in (None,"") for r in records))
         absent=missing(rows)

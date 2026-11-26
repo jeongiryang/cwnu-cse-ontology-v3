@@ -7,6 +7,17 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_hours_do_not_require_a_practicum_duration(self):
+        from curriculum.university_query import UniversityKnowledge
+        row={"id":"a", "kind":"교과목", "code":"ABC1234", "department":"학과", "chapter":"전공 교육과정",
+             "practical_hours":0, "credits":2, "practical_weeks":None}
+        graph=SimpleNamespace(retrieve=lambda plan:({},[row]), units={"a":row}, by_code={row["code"]:["a"]},session_labels={})
+        plan={"op":"courses", "fields":["practical_hours","practical_weeks","credits"], "ids":["a"]}
+        packet,_,check=UniversityKnowledge.retrieve_checked(graph,plan,"이 과목의 실기 시수와 학점은?")
+        self.assertIsNone(check)
+        packet,_,check=UniversityKnowledge.retrieve_checked(graph,plan,"몇 학점이고 실습기간은 몇 주예요?")
+        self.assertEqual(check["missing_after"],["practical_weeks"])
+
     def test_only_the_relevant_property_is_evidence(self):
         unit = {"kind":"본문", "department":"", "text":"원격수업은 정규학기에 9학점까지 수강신청 할 수 있다."}
         calendar = {**unit, "text":"수강신청 기간은 3월 2일부터 3월 5일까지이다."}
