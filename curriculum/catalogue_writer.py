@@ -54,7 +54,7 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
-    if isinstance(data, dict) and "공란이 확인된 편성" in data:
+    if isinstance(data, dict) and "공란인 열" in data and "개설 구분" in data:
         exclusive = r"(?:에서만|만이?|유일하게)(?:이?과목을?)?(?:개설|편성)"
         return re.search(exclusive, normalized(text)) is None
     return ledger_statement_matches(data, text)
@@ -387,7 +387,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란이 확인된 편성")):
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return

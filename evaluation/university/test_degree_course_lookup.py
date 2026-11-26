@@ -97,7 +97,7 @@ class StatedCredits(unittest.TestCase):
         self.assertEqual(offering_answer_fields({**facts,"비교 결과 과목":None}),[])
 
     def test_blank_contact_cell_does_not_make_a_department_the_only_provider(self):
-        data={"공란이 확인된 편성":"음악학과","공란인 열":"관련학과"}
+        data={"개설 구분":"음악학과","공란인 열":"관련학과"}
         self.assertFalse(source_statement_matches(data,"음악학과에서만 개설되며 관련학과 칸은 공란입니다."))
         self.assertTrue(source_statement_matches(data,"음악학과 편성에서만 관련학과 칸이 공란입니다."))
 

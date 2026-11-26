@@ -131,7 +131,7 @@ def offering_answer_fields(evidence, question=""):
                      {**identity,"개설 구분":school,"관련학과 칸의 인쇄값":contact},[school,contact]),
                     ("지정한 편성의 관련학과 칸이 공란이라고만 설명한다. 이는 관련학과 열의 상태이며 "
                      "개설 학과의 수나 다른 학과의 개설 여부에 관한 판단을 덧붙이지 않는다.",
-                     {**identity,"공란이 확인된 편성":blank,"공란인 열":"관련학과"},[blank,"관련학과",BLANK])]
+                     {**identity,"개설 구분":blank,"공란인 열":"관련학과"},[blank,"관련학과",BLANK])]
     results = {}
     anchors = []
     empty = []
