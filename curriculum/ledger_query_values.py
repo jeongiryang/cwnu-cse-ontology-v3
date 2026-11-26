@@ -2,6 +2,7 @@
 import re
 
 from .distilled import canonical
+from .transcript import rule_values
 
 
 GRADE=re.compile(r"(?<![A-Za-z0-9])([ABCDF][+0-]?|NP|PASS|P)(?=\s*(?:로|등급|성적|받은))", re.I)
@@ -10,6 +11,9 @@ FILE_SCOPE=re.compile(r"파일|성적표|내역|[제내]표|이수(?:과목)?목
 CONFIRMED_SUM=re.compile(r"다른성적.{0,12}총합|(?:확실한|확정된|확인된)다른.{0,25}(?:합|계산)|다른행만.{0,12}합계")
 FILE_EARNED=re.compile(r"(?:파일|성적표|이수내역|제출목록|제출자료)(?:에서|로|상)(?:현재|지금|전체|모두)?"
                        r"(?:확인(?:되는|된|할수있는)|인정(?:되는|된|받은)|취득한)(?:전체|총|인정|취득)?학점")
+RAW_GENERAL=re.compile(r"(?:실제|원래|실이수|상한(?:을)?(?:적용(?:하기)?)?전).{0,8}교양"
+                       r"|교양.{0,8}(?:실제(?:이수|취득|합계)|상한(?:을)?(?:적용(?:하기)?)?전)"
+                       r"|(?:이수한교양|취득한교양|교양(?:이수|취득)학점).{0,16}(?:졸업|인정)")
 ROW_NUMBERS={word:i for i,word in enumerate(("한","두","세","네","다섯","여섯","일곱","여덟","아홉","열"),1)}
 ROW_SUM=re.compile(r"(?P<n>\d+|"+'|'.join(ROW_NUMBERS)+r")(?:줄|행)(?:의|에서)?(?:확인|인정|취득)?(?:한|된)?학점(?:의)?(?:합계|합산|총합|합)")
 EARNED_AT=re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점\s*(?:으로|을|를)\s*(?:이수|인정|취득)(?:했|한|된|받은)\s*(?:교과목|과목|수업)")
@@ -38,6 +42,14 @@ def submission_measures(knowledge,question,ledger):
         rule=rules.get(key,{})
         pages.update(rule.get("pages",[]))
         return rule
+    if "general" in rules and RAW_GENERAL.search(q):
+        general=include_rule("general")
+        original=rule_values(general,ledger).get("판정근거",{}).get("원래이수교양학점")
+        if original is not None:
+            amounts={"상한 적용 전 실제 교양 이수학점":original}
+            if general.get("earned") is not None and re.search("졸업|인정|상한",q):
+                amounts["졸업에 인정되는 교양학점"]=general["earned"]
+            data["성적표의 실제 교양 이수와 졸업 인정"]=amounts
     file_sum=FILE_EARNED.search(q)
     row_sum=ROW_SUM.search(q)
     all_rows=False

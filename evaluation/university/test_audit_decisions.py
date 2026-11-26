@@ -10,9 +10,24 @@ from curriculum.catalogue_writer import confirmed_ledger_sections, ledger_statem
 from curriculum.ledger_query_values import submission_measures
 from curriculum.personal_courses import bind_ledger_courses, personal_course_answer
 from curriculum.transcript import audit, decision_facts
+from curriculum.writer_evidence import writer_input
 
 
 class AuditDecisions(unittest.TestCase):
+    def test_raw_and_capped_general_credits_reach_the_writer_with_course_details(self):
+        general={"key":"general","earned":42,"details":"이수 43학점, 졸업 인정 상한 42학점","pages":[1,16]}
+        q="제 표의 실제 교양합계, 졸업에 들어가는 교양, 인정 총학점을 구분해서 알려 주세요."
+        for ledger in ({"rules":[general]}, {"rules":[general],"_rule_facts":{"general":{"원래이수교양학점":43}}}):
+            result,_,pages=submission_measures(self.knowledge,q,ledger)
+            self.assertEqual(result["성적표의 실제 교양 이수와 졸업 인정"],{
+                "상한 적용 전 실제 교양 이수학점":43,"졸업에 인정되는 교양학점":42})
+            self.assertEqual(set(pages),{1,16})
+            requested={**result,"파일 전체 졸업 인정 총학점":{"인정학점":138},
+                       "질문한 과목별 값":{"과목 A":{"편성표 이수구분":"기초교양"}}}
+            messages=writer_input(q,{"제출한 파일의 판정":{"질문에서 지정한 항목":requested}},pages)
+            sent=json.loads(messages[-1]["content"].split("근거·계산값\n",1)[1])
+            self.assertEqual(sent["제출한 파일의 판정"]["질문에서 지정한 항목"],requested)
+
     def test_partial_file_total_is_independent_of_the_named_course_subtotal(self):
         ledger={"record_complete":False,"status":"확인 필요","coursework_status":"확인 필요",
                 "rules":[{"key":"total","earned":14,"required":130,"missing":116}],

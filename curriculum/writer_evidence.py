@@ -516,6 +516,8 @@ def writer_input(question, payload, pages, interview=False):
                     "학생이 함께 물은 인정학점과 최종 판정은 계산된 각 항목을 읽어서 답한다. 한국어로 짧게 쓴다.")
             return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
         requested=personal.get("질문에서 지정한 항목",{})
+        if requested.get("함께 물은 제외 과목의 처리"):
+            system+=" 파일 합계를 설명하는 한 문장에 학생이 반영 여부를 물은 제외 과목의 상태와 인정학점을 함께 적는다."
         if (personal.get("미이수필수과목상세") and re.search("0학점|영학점|상담",question)
                 and "파일에서 해당 학점으로 이수 인정된 과목" not in requested):
             system+=" 미이수 목록은 학생이 아직 이수하지 않은 과목이다. 편성학점이 0인 항목의 과목명을 직접 답한다."
