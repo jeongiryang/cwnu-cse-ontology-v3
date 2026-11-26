@@ -347,7 +347,6 @@ class UniversityKnowledge:
             if len(names)!=1 or codes or re.search("학과별|비교|각각|모두|차이|전부",rest):return None
             offers=[self.units[k] for k in ids]
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
-            if fields==["credits"] and len({r.get("credits") for r in offers})==1:return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
                     "course_obligation":obligation,"student_year":current_year,"question":question}
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,

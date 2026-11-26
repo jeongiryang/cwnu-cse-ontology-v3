@@ -171,8 +171,9 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(registration,ensure_ascii=False)}]
     service=evidence.get("서비스 범위") or {}
     if service.get("처리")=="교과목의 학습 개념 설명":
-        return [{"role":"system","content":"학습 개념에 대한 질문을 받은 교육과정 조교다. 안내 가능한 범위를 한 문장으로 답한다."},
-                {"role":"user","content":json.dumps(service,ensure_ascii=False)}]
+        capabilities={"제공하는 기능":service["지원"],"제공하지 않는 기능":"학습 개념 강의 및 문제 풀이"}
+        return [{"role":"system","content":"교육과정 조교로서 문의받은 기능의 지원 여부를 한 문장으로 안내한다. 제공하지 않는 기능은 지원 범위 밖이라고 명시하고, 제공하는 기능만 제안한다."},
+                {"role":"user","content":json.dumps(capabilities,ensure_ascii=False)}]
     if service.get("처리") in ("교육과정 범위 안내","질문 주제 확인"):
         instruction=("학생에게 짧고 자연스럽게 답한다. 범위 안내는 제공된 지원 목록만 사용한다. 학기별 일정이나 실시간 행정 서비스를 덧붙이지 않는다. "
                      "질문 주제 확인은 필요한 대상을 한 번 되묻는다. 학습 개념 설명 요청에는 이 서비스에서 확인 가능한 교과목 편성 정보의 범위만 밝힌다.")
