@@ -84,11 +84,11 @@ def placement_sections(placement, columns, question):
 def offering_answer_fields(evidence, question=""):
     if comparisons := evidence.get("과목별 실습 기간 비교"):
         winner = evidence.get("비교 결과 과목")
-        if not winner:
+        if winner not in comparisons:
             return []
-        results = {}
-        anchors = []
-        for name, summary in comparisons.items():
+        sections = []
+        for name in sorted(comparisons, key=lambda course: course != winner):
+            summary = comparisons[name]
             field = summary["질문한 항목"]["실습기간(주)"]
             group, _ = column_result("실습기간(주)", field)
             if not group:
@@ -96,12 +96,15 @@ def offering_answer_fields(evidence, question=""):
             values = group.get("원표에 기재된 모든 값") or [group.get("공통값")]
             if None in values:
                 return []
-            results[name] = values
-            anchors.extend([name, *values])
-        return [("해당 계절에 기간이 적힌 편성끼리 비교한다. 비교 결과와 각 과목의 주 수를 모두 쓰고, "
-                 "학과별로 기간이 다르면 기재된 가능성을 구분한다.",
-                 {"편성 계절":evidence.get("지정한 계절"), "과목별 전체 실습기간":results,
-                  "비교 결과 과목":winner}, anchors)]
+            data = {"과목명": name, "해당 편성에 기재된 전체 실습기간": values}
+            if season := evidence.get("지정한 계절"):
+                data["편성 계절"] = season
+            if name == winner:
+                data["이 과목이 해당하는 비교 결과"] = evidence.get("비교 기준", "학생이 물은 비교의 결과")
+            instruction = ("이 과목의 이름과 해당 편성의 전체 실습기간을 설명한다. 비교 결과가 주어지면 먼저 밝힌다. "
+                           "기간이 여러 가지면 학과별 가능성으로 구분하고 각 숫자에 주 단위를 붙인다.")
+            sections.append((instruction, data, [name, *values]))
+        return sections
 
     summary = evidence.get("동명과목의 요청 열 대조", {})
     columns = summary.get("질문한 항목", {})
@@ -126,8 +129,9 @@ def offering_answer_fields(evidence, question=""):
             return [("해당 과목이 어느 편성에 속하고 관련학과 칸에 무엇이 적혔는지 말한다. "
                      "관련학과 값을 과목명이나 개설 주체로 바꾸지 않는다.",
                      {**identity,"개설 구분":school,"관련학과 칸의 인쇄값":contact},[school,contact]),
-                    ("다른 편성에서는 관련학과 칸만 비어 있다고 설명한다.",
-                     {**identity,"개설 구분":blank,"공란인 열":"관련학과"},[blank,"관련학과",BLANK])]
+                    ("지정한 편성의 관련학과 칸이 공란이라고만 설명한다. 이는 관련학과 열의 상태이며 "
+                     "개설 학과의 수나 다른 학과의 개설 여부에 관한 판단을 덧붙이지 않는다.",
+                     {**identity,"공란이 확인된 편성":blank,"공란인 열":"관련학과"},[blank,"관련학과",BLANK])]
     results = {}
     anchors = []
     empty = []

@@ -134,9 +134,8 @@ def comparison_fields(comparison):
     # the common submitted score before a second sentence gives the shortfall.
     outcomes=sorted(comparison["점수 비교"],key=lambda row:row.get("부족 점수",0))
     for i, row in enumerate(outcomes):
-        data = {"시험":comparison["시험"], "학생이 현재 재학 중인 소속":row["적용 대상"],
-                "적용 범위":"글로벌의사소통인증 중 해당 외국어 공인시험 점수 기준",
-                "이 재학생의 시험 점수 기준 열":row["원표의 열"]}
+        data = {"비교하는 학과":row["적용 대상"], "공인시험명":comparison["시험"],
+                "점수 기준 열":row["원표의 열"]}
         data["최소 점수"] = f'{row["최소 점수"]}점'
         anchors = [row["적용 대상"], data["최소 점수"]]
         if not i:
@@ -149,6 +148,6 @@ def comparison_fields(comparison):
                 data["제시 점수"] = f'{comparison["제시 점수"]}점'
                 anchors.append(data["제시 점수"])
             anchors.append(("충족", "충분", "기준을 넘", "기준에 도달", "기준에 해당") if row["기준 충족"] else data["부족 점수"])
-        sections.append(("해당 학과 재학생에게 적용되는 시험 점수 기준을 설명한다. 시험 최저점과 제시 점수를 대조하고 "
-                         "점수 조건의 충족 여부와 부족분을 짧게 답한다. 전체 졸업인증 판정은 하지 않는다.", data, anchors))
+        sections.append(("비교하는 학과의 이름을 주어로 쓰고 원표의 시험명을 그대로 명시한다. 학생 본인의 소속은 가정하지 않는다. "
+                         "그 학과의 시험 점수 기준과 제시된 성적의 충족 여부·부족분만 한 문장으로 설명한다.", data, anchors))
     return sections

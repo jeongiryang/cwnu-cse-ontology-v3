@@ -723,6 +723,7 @@ class UniversityKnowledge:
                     other=[bounds for label,bounds in ranges.items() if label!=name]
                     if other and (high<min(lo for lo,_ in other) if plan["shortest"] else low>max(hi for _,hi in other)):
                         packet["비교 결과 과목"]=name
+                        packet["비교 기준"]="가장 짧은 실습기간" if plan["shortest"] else "가장 긴 실습기간"
                         packet["비교에 사용한 범위"]="각 과목의 전체 실습 주수가 기재된 편성행"
             return packet,actual
         if op=="term_comparison":

@@ -8,7 +8,7 @@ from curriculum.context_evidence import contextual_packet
 from curriculum.audit_scope import personal_request
 from curriculum.catalogue_writer import (competency_fields, course_identity_fields, course_threshold_fields, generated_section,
                                         identity_numbers_match, offering_scope_fields, ordered_fields, recommendation_area_fields,
-                                        recommendation_row_fields, stream_source_fields)
+                                        recommendation_row_fields, source_statement_matches, stream_source_fields)
 from curriculum.conversation import asks_capabilities
 from curriculum.degree_courses import catalogue_categories, checklist_question
 from curriculum.policy_calculations import policy_math, stated_balances
@@ -88,9 +88,18 @@ class StatedCredits(unittest.TestCase):
             values = [{"편성값":v,"개설 구분 예시":str(i),"해당 값의 개설 구분 수":1} for i,v in enumerate(weeks)]
             return {"질문한 항목":{"실습기간(주)":{"서로 다른 기재값 수":len(weeks),"기재값과 개설 구분 예시":values}}}
         facts = {"과목별 실습 기간 비교":{"교과A":durations([4]),"교과B":durations([6,8])},"비교 결과 과목":"교과B",
-                 "지정한 계절":"동계"}
-        section, = offering_answer_fields(facts)
-        self.assertCountEqual(section[2],["교과A","4주","교과B","6주","8주"])
+                 "지정한 계절":"동계","비교 기준":"가장 긴 실습기간"}
+        winner, other = offering_answer_fields(facts)
+        self.assertEqual(winner[2],["교과B","6주","8주"])
+        self.assertEqual(winner[1]["이 과목이 해당하는 비교 결과"], "가장 긴 실습기간")
+        self.assertEqual(other[2],["교과A","4주"])
+        self.assertNotIn("이 과목이 해당하는 비교 결과",other[1])
+        self.assertEqual(offering_answer_fields({**facts,"비교 결과 과목":None}),[])
+
+    def test_blank_contact_cell_does_not_make_a_department_the_only_provider(self):
+        data={"공란이 확인된 편성":"음악학과","공란인 열":"관련학과"}
+        self.assertFalse(source_statement_matches(data,"음악학과에서만 개설되며 관련학과 칸은 공란입니다."))
+        self.assertTrue(source_statement_matches(data,"음악학과 편성에서만 관련학과 칸이 공란입니다."))
 
     def test_recommendation_keeps_individual_terms_and_validates_named_course(self):
         facts = {"원문행":[{"과목명":"물리학","영역":"4영역"},{"과목명":"공업수학","영역":"4영역"}],

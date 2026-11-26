@@ -53,6 +53,13 @@ def ledger_statement_matches(data, text):
     return True
 
 
+def source_statement_matches(data, text):
+    if isinstance(data, dict) and "공란이 확인된 편성" in data:
+        exclusive = r"(?:에서만|만이?|유일하게)(?:이?과목을?)?(?:개설|편성)"
+        return re.search(exclusive, normalized(text)) is None
+    return ledger_statement_matches(data, text)
+
+
 CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z0-9])")
 
 
@@ -380,7 +387,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과")):
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란이 확인된 편성")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -447,15 +454,18 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
         compact=normalized(paragraph)
         missing=[group for group in anchors if not any(anchor in compact for anchor in group)]
         inferred_year=not allow_years and re.search(r"\d{2,4}\s*(?:년|학번)",paragraph)
-        ledger_match = ledger_statement_matches(data,paragraph)
-        if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" ") and ledger_match:
+        matches = source_statement_matches(data,paragraph)
+        if paragraph and not missing and not inferred_year and identity_numbers_match(data,paragraph+" ") and matches:
             info.setdefault("verified_sections",[]).append({"fields":len(anchors),"generations":attempt+1})
             return paragraph
         if missing:
             values=[printed[group[0]] for group in missing]
             info.setdefault("missing_source_fields",[]).append(values)
             instruction+=" 직전 문장에 빠진 원표 값도 다음 문장에 포함한다. "+json.dumps(values,ensure_ascii=False)
-        if not ledger_match:
+            if isinstance(data,dict) and "비교하는 학과" in data:
+                instruction+=" 학과와 시험을 대명사로 대신하지 않는다. 포함할 원표 값은 "+json.dumps(
+                    [printed[group[0]] for group in anchors],ensure_ascii=False)
+        if not matches:
             instruction+=" 제출 자료가 확정한 관계만 설명한다. 각 항목의 대상과 결과를 짝지어 쓴다."
         if inferred_year:instruction+=" 근거에서 조회하지 않은 연도는 생략한다."
     raise ValueError("교육과정 안내 문단에서 조회한 적용 기준을 확인하지 못했습니다.")
@@ -546,8 +556,13 @@ def changed_ledger_totals(q,facts):
         anchors=[*data.values(),"교양",("총","전체")]
         data["적용 시점"]="현재" if phase=="현재" else "질문의 이수 변화를 적용한 후"
         if phase=="가정후":
-            data["가정으로 변경한 과목"]=facts["가정과목"]
-            anchors.append(("가정","철회","취소","변경","제외","이수하면","이수한후","수강하면"))
+            changes = facts.get("과목별처리") or []
+            if changes and all("철회 가정에서 제외한 인정학점" in change for change in changes):
+                data["이수 철회를 가정한 과목"]=facts["가정과목"]
+                anchors.append(("철회","취소","제외","빠지","빼면"))
+            else:
+                data["이수 변화를 가정한 과목"]=facts["가정과목"]
+                anchors.append(("가정","변경","이수하면","이수한후","수강하면"))
         sections.append(("시점을 먼저 밝히고 그때의 교양 인정학점과 전체 인정 총학점을 함께 안내한다.",data,anchors))
     if "졸업인증" in q:
         if not facts.get("졸업인증"):
@@ -671,8 +686,9 @@ async def ledger_subtotal_sections(models, facts, question, info):
     data=dict(subtotal)
     if total:=requested.get("파일 전체 졸업 인정 총학점"):
         data["파일 전체 졸업 인정 총학점"]=total["인정학점"]
+    data={name:f"{value:g}학점" if isinstance(value,(int,float)) else str(value) for name,value in data.items()}
     yield await generated_section(models,"교양 인정학점, 전공 인정학점, 두 항목의 합과 별도 졸업 총학점을 각각 "
-                                  "모두 포함하여 한 문장으로 답한다.",data,["교양","전공",*(str(x) for x in data.values())],info,budget=150)
+                                  "학점 단위로 밝혀 한 문장으로 답한다.",data,["교양","전공",*data.values()],info,budget=150)
     facts_to_explain={}
     if re.search("판정|졸업|충족",question):
         for key in ("학점·과목 이수요건","졸업인증"):
