@@ -127,6 +127,11 @@ for unit, ok in checks:
             target = f"cwnu-rehearsal-{name}.service"
         else:
             target = f"cwnu-demo-{service}.service"
+        if unit == "web" and demo:
+            active = (Path.home() / ".local/state/cwnu-demo/demonstration.sock").resolve().name
+            if active in ("cwnu-demonstration-blue.sock", "cwnu-demonstration-green.sock"):
+                slot = active.removeprefix("cwnu-demonstration-").removesuffix(".sock")
+                subprocess.run(["systemctl", "--user", "restart", f"cwnu-rehearsal-origin@{slot}.service"], check=True)
         if unit == "web" and not demo:
             active = (Path.home()/".local/state/cwnu-demo/public.sock").resolve().name
             if active in ("cwnu-public-blue.sock", "cwnu-public-green.sock"):

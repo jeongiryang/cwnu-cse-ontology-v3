@@ -100,7 +100,13 @@ else
     systemctl --user enable --now cwnu-demo-ingress.service
 fi
 systemctl --user enable --now cwnu-demo-health.timer
+sync_demonstration() {
+    if [[ -x "$state/active-demonstration/slots/ensure-origin.sh" ]]; then
+        bash "$tools/ops/demo/activate-demonstration.sh" "$sha"
+    fi
+}
 if [[ $recorded == 1 ]]; then
+    sync_demonstration
     systemctl --user start cwnu-demo-health.service
     exit 0
 fi
@@ -115,6 +121,7 @@ if [[ -s "$assets/observed-course-source" ]]; then
     "$python" -m evaluation.public_demo.observed_courses "$site" "$sha" "$(cat "$assets/observed-course-source")" "$run/public-courses"
 fi
 verified=1
+sync_demonstration
 systemctl --user start cwnu-demo-health.service
 save_measurements
 trap - EXIT
