@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import asynccontextmanager, suppress
 import logging
+import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -18,9 +19,10 @@ from starlette.websockets import WebSocketDisconnect, WebSocketState
 from ops.demo.student_site import StudentPage, render
 
 
-DEMO = Path.home() / "projects/cwnu-cse-ontology-v3/demo"
+DEMO = Path(os.environ.get("CWNU_EDGE_ROOT", Path.home() / "projects/cwnu-cse-ontology-v3/demo"))
 STATE = DEMO / "private/university-2026/public-rollout/cloudflare"
-ORIGIN = "http://127.0.0.1:19929"
+ORIGIN = f"http://127.0.0.1:{int(os.getenv('CWNU_EDGE_BACKEND_PORT', '19929'))}"
+TUNNEL_READY = f"http://127.0.0.1:{int(os.getenv('CWNU_EDGE_METRICS_PORT', '19947'))}/ready"
 HEADERS = ("content-type", "x-cwnu-environment", "x-cwnu-build", "x-cwnu-request-id", "x-cwnu-slot")
 BANNER = re.compile(rb"\|\s+(https://[a-z0-9-]+\.trycloudflare\.com)\s+\|")
 ASSET = re.compile(r"(?:student-client|student-socket|answer-view)-[0-9a-f]{16}\.js")
@@ -77,7 +79,7 @@ async def update_address(client):
         try:
             origin = announced()
             if origin and origin != verified:
-                ready = await client.get("http://127.0.0.1:19947/ready", timeout=4)
+                ready = await client.get(TUNNEL_READY, timeout=4)
                 ready.raise_for_status()
                 health, home = await asyncio.gather(client.get(origin + "/api/health", timeout=8),
                                                     client.get(origin + "/", timeout=8))
