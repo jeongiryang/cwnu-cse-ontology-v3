@@ -11,7 +11,7 @@ STEPS = re.compile(r"절차|방법|어디서|어디에서|사이트|어떻게신
 RULE_TOPICS = {
     "원격수업": r"원격|온라인|사이버수업|비대면수업",
     "동일과목": r"동일과목|중복|같은과목|재수강",
-    "대체과목": r"대체",
+    "대체과목": r"대체(?:과목|교과|수강)|(?:과목|교과목)대체",
     "졸업논문": r"졸업논문|최종학기|수업연한초과",
 }
 GENERAL = re.compile(r"(?:수강(?:신청|정정|변경|취소))(?:은|이|에대해|관련|규정|알려|가르쳐|줘|주세요|요|뭐야|어때|[?!.,])*")
@@ -83,5 +83,12 @@ def plan(university, question, field, departments):
 
 
 def packet(plan, rows):
+    if plan["field"]=="편람의 수강 규정" and rows:
+        topics=[]
+        for row in rows:
+            title=row["text"].splitlines()[0]
+            title=re.sub(r"^(?:[가-힣]\.|※|•)\s*","",title)
+            topics.append({"원본PDF면":row["page"],"편람 소제목":title})
+        return {"수강 규정 조회":{"요청 항목":plan["field"], "확인한 주제":topics}},rows
     return {"수강 규정 조회":{"요청 항목":plan["field"],
             "확인한 규정":[{"원본PDF면":r["page"], "규정":r["text"]} for r in rows]}}, rows

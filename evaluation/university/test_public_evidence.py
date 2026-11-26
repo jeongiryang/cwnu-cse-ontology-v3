@@ -23,6 +23,7 @@ class PublicEvidence(unittest.TestCase):
         self.assertIsNotNone(ungrounded_turn(None,"ㅅㅂ",[{"q":"과목","evidence":["course"]}]))
         self.assertIsNone(ungrounded_turn(None,"ㄱㅅ",[]))
         self.assertIsNone(ungrounded_turn(None,"과목이름 알려줘",[{"q":"CDA0027 학점은?"}]))
+        self.assertIsNone(ungrounded_turn(None,"열린사고와표현의 계열통합글쓰기(외국인)는 누구를 대상으로 하나요?",[]))
 
     def test_cite_positive_claims_only_and_preserve_multiple_pages(self):
         rows=[{"id":"a","text":"알고리즘 CDA0027 전공필수 3학점","page":262},

@@ -38,7 +38,9 @@ def ungrounded_turn(knowledge, question, history):
         return None
     if (re.search(r"(?:[a-z]+언어|파이썬|자바|프로그래밍|코딩).{0,25}(?:포인터|코드|문법|구현|사용법|예제)"
                   r"|(?:포인터|프로그래밍문법|알고리즘)(?:의)?(?:개념|원리|구현|사용법|예제)",q)
-            or (re.search(r"[가-힣a-z]{2,}의\s*[가-힣a-z]+",question,re.I)
+            or (re.search(r"(?:가르쳐|알려|설명|뭐야|뭔지)",q)
+                and not re.search("대상|자격|요건|이수|외국인|인정|면제|누구",q)
+                and re.search(r"[가-힣a-z]{2,}의\s*[가-힣a-z]+",question,re.I)
                 and (university:=getattr(knowledge,"university",None))
                 and any(re.search(r"[가-힣a-z]{2,}의"+re.escape(canonical(name)),q) for name in university.named_courses(question))
                 and not university.scopes_in(q))):

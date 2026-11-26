@@ -21,7 +21,7 @@ from .degree_courses import waiver_context
 from .policy_calculations import joined_policies, policy_math
 from .conversation import asks_capabilities, interpret, ungrounded_turn
 from . import registration
-from .citations import cited_evidence, relevant_candidates
+from .citations import cited_evidence, course_scope_sources, relevant_candidates
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
@@ -162,7 +162,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))
                 timings.update(cypher_ms=0,db_ms=span(t))
                 stage="한국어 답변"
-                evidence_text=rows if plan["op"] in ("registration","search","course_scope") else None
+                evidence_text=rows if plan["op"] in ("registration","search") else None
+                if plan["op"]=="course_scope":pages,evidence_text=course_scope_sources(university,plan,packet,rows,trace)
                 async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):
                     yield event
                 timings["total_ms"]=elapsed()

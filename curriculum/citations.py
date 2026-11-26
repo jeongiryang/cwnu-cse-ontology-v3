@@ -66,3 +66,22 @@ def relevant_candidates(question, facts, verified_ids):
     clues=terms(question)-{"알려줘","알려주세요","가르쳐줘","뭐야","무엇","어떻게","얼마","되는지","있나요"}
     if not clues:return facts
     return [r for r in facts if r["id"] in verified_ids or any(word in norm(r["text"]) for word in clues)]
+
+
+def course_scope_sources(university,plan,packet,rows,trace):
+    """Cite the printed cells used for a common value or the named examples of an ambiguity."""
+    from .offering_scope import scoped_writer_values
+
+    summary=packet.get("동명과목의 요청 열 대조")
+    if summary and not summary["학생의 개설 구분 확인 필요"] and not plan.get("student_year"):
+        common=scoped_writer_values(summary).get("모든 해당 행에 공통인 값",{})
+        if common and set(common)==set(summary["질문한 항목"]):
+            sample=next((r for r in rows if r.get("kind")=="교과목" and
+                         all(r.get(field) not in (None,"") for field in plan["fields"])),None)
+            if sample:
+                supporting=set(university.offering_source_ids([sample["id"]]))
+                trace["retrieved_evidence"]=trace["evidence"]
+                trace["evidence"]=[r for r in trace["evidence"] if r["id"] in supporting]
+                return sorted({r["page"] for r in trace["evidence"]}),None
+    annotated=[{**r,"text":" ".join(str(r.get(k) or "") for k in ("department","code","name","text"))} for r in rows]
+    return sorted({r["page"] for r in rows}),annotated
