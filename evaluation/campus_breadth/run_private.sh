@@ -49,6 +49,9 @@ await_review() {
         sleep 30
     done
 }
+compare_public_pair() {
+    (cd "$coordinator" && "$python" -m evaluation.campus_breadth.compare_successors "$root" "$assets" "$(cat "$assets/paired-public-baseline")" "$fixed")
+}
 while true; do
     [[ "$fixed" =~ ^[0-9a-f]{40}$ && -f "$root/releases/$fixed/curriculum/audit_scope.py" ]]
     printf '%s\n' "$fixed" > "$assets/active.pending"; mv "$assets/active.pending" "$assets/active-historical-candidate"
@@ -73,10 +76,13 @@ while true; do
         continue
     fi
     phase resolving-historical-findings-before-unseen
+    if [[ -s "$assets/paired-public-baseline" ]]; then
+        compare_public_pair
+    fi
     await_review
     if [[ $recheck == 1 ]]; then continue; fi
-    if [[ -s "$assets/paired-public-baseline" ]]; then
-        (cd "$coordinator" && "$python" -m evaluation.campus_breadth.compare_successors "$root" "$assets" "$(cat "$assets/paired-public-baseline")" "$fixed")
+    if [[ -s "$assets/paired-public-baseline" && -s "$assets/history-comparison-$fixed/source-review.json" ]]; then
+        compare_public_pair
     fi
     if [[ ! -s "$assets/first-independent-candidate" ]]; then
         printf '%s\n' "$fixed" > "$assets/first-independent.pending"
