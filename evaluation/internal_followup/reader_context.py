@@ -13,15 +13,18 @@ def prepare(directory):
     for line in original.splitlines():
         row=json.loads(line)
         dialogue=[]
-        for key in row.get("prior_keys",[]):
+        keys=row.get("prior_keys",[])
+        for index,key in enumerate(keys):
             earlier=previous[key]
-            if earlier["scenario"]!=row["scenario"] or earlier["fixture"]!=row["fixture"]:
+            if (any(earlier.get(k)!=row.get(k) for k in ("scenario","fixture","build"))
+                    or earlier.get("prior_keys",[])!=keys[:index]):
                 raise ValueError("Reader context crosses rooms or files")
             dialogue.append({"질문":earlier["question"],"실제 답변":earlier["answer"]})
         if not dialogue and row.get("prior"):
             dialogue.append({"질문":row["primer"],"실제 답변":row["prior"]["answer"]})
         packet={**row,"primer":dialogue if dialogue else row["primer"]}
         prepared.append(json.dumps(packet,ensure_ascii=False,separators=(",",":")))
+        if row["key"] in previous:raise ValueError("Duplicate conversation turn")
         previous[row["key"]]=row
     if len(prepared)!=seal["rows"]:raise ValueError("Reader packet count mismatch")
     result=("\n".join(prepared)+"\n").encode()

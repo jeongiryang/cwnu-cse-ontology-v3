@@ -1,0 +1,11391 @@
+[
+  {
+    "key": "primer-efa855431f49eb3eef5a",
+    "question": "스마트오션모빌리티공학과 편람에서 SBA0160랑 SBA0144 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f0fddf94a815154028b6"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      25
+    ],
+    "id": "FIRST-H26-0025",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SBA0160 오션모빌리티추진, SBA0144 스마트CAD.",
+    "pages": [
+      231,
+      232
+    ],
+    "cells": [
+      [
+        232,
+        0,
+        42,
+        3
+      ],
+      [
+        232,
+        0,
+        42,
+        4
+      ],
+      [
+        231,
+        0,
+        54,
+        3
+      ],
+      [
+        231,
+        0,
+        54,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-58211bec167f12c441b9",
+    "question": "사학과 편람에서 MHA0083랑 MHA0094 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0c51465788970404c622"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      29
+    ],
+    "id": "FIRST-H26-0029",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MHA0083 동아시아생활사, MHA0094 동아시아역사서술의전통.",
+    "pages": [
+      103,
+      104
+    ],
+    "cells": [
+      [
+        104,
+        0,
+        14,
+        3
+      ],
+      [
+        104,
+        0,
+        14,
+        4
+      ],
+      [
+        103,
+        0,
+        2,
+        3
+      ],
+      [
+        103,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-84a7cce52ad63532b308",
+    "question": "우주항공공학부 편람에서 APA1032랑 APA1033 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "65366f9313c1102f5f80"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      45
+    ],
+    "id": "FIRST-H26-0045",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 APA1032 우주항공종합설계1, APA1033 우주항공종합설계2.",
+    "pages": [
+      399
+    ],
+    "cells": [
+      [
+        399,
+        0,
+        10,
+        3
+      ],
+      [
+        399,
+        0,
+        10,
+        4
+      ],
+      [
+        399,
+        0,
+        12,
+        3
+      ],
+      [
+        399,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-b7f3a65680ce689feabd",
+    "question": "모빌리티기계공학과 편람에서 EOA0017랑 EOA0025 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "97e6fef355d81f897015"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      48
+    ],
+    "id": "FIRST-H26-0048",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EOA0017 기계공학실험1, EOA0025 로봇공학.",
+    "pages": [
+      410
+    ],
+    "cells": [
+      [
+        410,
+        0,
+        8,
+        3
+      ],
+      [
+        410,
+        0,
+        8,
+        4
+      ],
+      [
+        410,
+        0,
+        19,
+        3
+      ],
+      [
+        410,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3c0345b261966878573b",
+    "question": "건축학부 건축학전공(5년제) 편람에서 ARA0127랑 ARA0119 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5dcb658d13a1cbdb8f1a"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      49
+    ],
+    "id": "FIRST-H26-0049",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ARA0127 건축설계스튜디오3 (캡스톤디자인), ARA0119 구조역학및시스템.",
+    "pages": [
+      256,
+      257
+    ],
+    "cells": [
+      [
+        257,
+        0,
+        7,
+        3
+      ],
+      [
+        257,
+        0,
+        7,
+        4
+      ],
+      [
+        256,
+        2,
+        7,
+        3
+      ],
+      [
+        256,
+        2,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-56e826f94d684e6d7536",
+    "question": "수학과 편람에서 AMA0016랑 AMA0004 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d46951a4a5245531990b"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      51
+    ],
+    "id": "FIRST-H26-0051",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AMA0016 미분방정식2, AMA0004 위상수학1.",
+    "pages": [
+      442
+    ],
+    "cells": [
+      [
+        442,
+        0,
+        12,
+        3
+      ],
+      [
+        442,
+        0,
+        12,
+        4
+      ],
+      [
+        442,
+        0,
+        15,
+        3
+      ],
+      [
+        442,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-82fe788cc918f972409e",
+    "question": "유아교육과 편람에서 EDA0089랑 EDA0001 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "990f90e6162c1cb98c52"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      56
+    ],
+    "id": "FIRST-H26-0056",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EDA0089 유아동작교육(어드벤처디자인), EDA0001 유아교육론.",
+    "pages": [
+      119
+    ],
+    "cells": [
+      [
+        119,
+        0,
+        12,
+        4
+      ],
+      [
+        119,
+        0,
+        12,
+        5
+      ],
+      [
+        119,
+        0,
+        10,
+        4
+      ],
+      [
+        119,
+        0,
+        10,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-1441ef83899d85655dba",
+    "question": "간호학과 편람에서 NSA0011랑 NSA0111 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "27b7d43368a72d55aef6"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      61
+    ],
+    "id": "FIRST-H26-0061",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NSA0011 기본간호학실습1, NSA0111 근거기반간호.",
+    "pages": [
+      216,
+      217
+    ],
+    "cells": [
+      [
+        216,
+        1,
+        9,
+        3
+      ],
+      [
+        216,
+        1,
+        9,
+        4
+      ],
+      [
+        217,
+        0,
+        19,
+        3
+      ],
+      [
+        217,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1ab6f1fcac91359bb70a",
+    "question": "국제무역학과(주간) 편람에서 ITA0196랑 ITA0156 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "38c3d38b0ef85ef2cba3"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      77
+    ],
+    "id": "FIRST-H26-0077",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ITA0196 무역통계분석론, ITA0156 국제서비스경영론.",
+    "pages": [
+      174,
+      175
+    ],
+    "cells": [
+      [
+        174,
+        2,
+        3,
+        3
+      ],
+      [
+        174,
+        2,
+        3,
+        4
+      ],
+      [
+        175,
+        0,
+        11,
+        3
+      ],
+      [
+        175,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e29a96556677d0a38e4a",
+    "question": "체육학과 편람에서 PEA0182랑 PEA0209 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4f6ddd1cf1ee0997ff28"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      78
+    ],
+    "id": "FIRST-H26-0078",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PEA0182 탁구2, PEA0209 기능해부학.",
+    "pages": [
+      211
+    ],
+    "cells": [
+      [
+        211,
+        0,
+        21,
+        3
+      ],
+      [
+        211,
+        0,
+        21,
+        4
+      ],
+      [
+        211,
+        0,
+        18,
+        3
+      ],
+      [
+        211,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-bdc81815caee971115ed",
+    "question": "회계학과 편람에서 ACA0051랑 ACA0011 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "81e11ee418e6786aa36f"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      80
+    ],
+    "id": "FIRST-H26-0080",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ACA0051 재무제표분석, ACA0011 회계이론.",
+    "pages": [
+      185
+    ],
+    "cells": [
+      [
+        185,
+        0,
+        19,
+        3
+      ],
+      [
+        185,
+        0,
+        19,
+        4
+      ],
+      [
+        185,
+        0,
+        23,
+        3
+      ],
+      [
+        185,
+        0,
+        23,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8da64a8204b7a5d50df3",
+    "question": "세무학과 편람에서 TXA0049랑 TXA0002 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fdd88c87e25a82ecd3cf"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      90
+    ],
+    "id": "FIRST-H26-0090",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 TXA0049 소득세, TXA0002 경영학원론.",
+    "pages": [
+      189
+    ],
+    "cells": [
+      [
+        189,
+        1,
+        9,
+        3
+      ],
+      [
+        189,
+        1,
+        9,
+        4
+      ],
+      [
+        189,
+        1,
+        2,
+        3
+      ],
+      [
+        189,
+        1,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cfd911d17a9ea4a8a294",
+    "question": "세무학과 편람에서 TXA0059랑 TXA0069 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "641d6934cdeebc974964"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      92
+    ],
+    "id": "FIRST-H26-0092",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 TXA0059 세법특강, TXA0069 부가가치세회계.",
+    "pages": [
+      190
+    ],
+    "cells": [
+      [
+        190,
+        0,
+        18,
+        3
+      ],
+      [
+        190,
+        0,
+        18,
+        4
+      ],
+      [
+        190,
+        0,
+        11,
+        3
+      ],
+      [
+        190,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-ec2ece7b3976761e1a31",
+    "question": "메카융합공학과(야) 편람에서 MVA0054랑 MVA0046 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "483a986e278a3ddf0350"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      95
+    ],
+    "id": "FIRST-H26-0095",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MVA0054 현장역량강화교육1, MVA0046 신뢰성공학.",
+    "pages": [
+      289
+    ],
+    "cells": [
+      [
+        289,
+        0,
+        5,
+        3
+      ],
+      [
+        289,
+        0,
+        5,
+        4
+      ],
+      [
+        289,
+        0,
+        23,
+        3
+      ],
+      [
+        289,
+        0,
+        23,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3628648d33443b4e68a4",
+    "question": "신소재공학부 편람에서 MSA0014랑 MSA0066 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ea10d83d7c8c2ba38e08"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      101
+    ],
+    "id": "FIRST-H26-0101",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MSA0014 재료공정, MSA0066 첨단구조재료공학특론.",
+    "pages": [
+      437,
+      438
+    ],
+    "cells": [
+      [
+        437,
+        0,
+        22,
+        3
+      ],
+      [
+        437,
+        0,
+        22,
+        4
+      ],
+      [
+        438,
+        0,
+        12,
+        3
+      ],
+      [
+        438,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8c1f0899edafd03f180c",
+    "question": "건축학부 건축공학전공(4년제) 편람에서 AEA0097랑 AEA0073 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b75d52c5027de33b63c7"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      103
+    ],
+    "id": "FIRST-H26-0103",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AEA0097 건축환경공학2, AEA0073 건축환경설계.",
+    "pages": [
+      251,
+      252
+    ],
+    "cells": [
+      [
+        251,
+        1,
+        9,
+        3
+      ],
+      [
+        251,
+        1,
+        9,
+        4
+      ],
+      [
+        252,
+        0,
+        15,
+        3
+      ],
+      [
+        252,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a96e3b3223286f8b4e5d",
+    "question": "통계학과 편람에서 STA0072랑 STA0016 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "15cd7b5e8f6dc1585adc"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      106
+    ],
+    "id": "FIRST-H26-0106",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 STA0072 다변량자료분석, STA0016 통계자료분석.",
+    "pages": [
+      195,
+      196
+    ],
+    "cells": [
+      [
+        196,
+        0,
+        4,
+        3
+      ],
+      [
+        196,
+        0,
+        4,
+        4
+      ],
+      [
+        195,
+        0,
+        17,
+        3
+      ],
+      [
+        195,
+        0,
+        17,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-bdc15bef00645d614bcb",
+    "question": "일어일문학과 편람에서 JPA0049랑 JPA0009 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "646d1841a87d66107aa9"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      113
+    ],
+    "id": "FIRST-H26-0113",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 JPA0049 시사일어2, JPA0009 일본사정1.",
+    "pages": [
+      98,
+      99
+    ],
+    "cells": [
+      [
+        99,
+        0,
+        18,
+        3
+      ],
+      [
+        99,
+        0,
+        18,
+        4
+      ],
+      [
+        98,
+        1,
+        9,
+        3
+      ],
+      [
+        98,
+        1,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-492ebdc306343bbe67df",
+    "question": "법학과 편람에서 LAA0094랑 LAA0100 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b4c9f9e7c440c1b72a23"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      117
+    ],
+    "id": "FIRST-H26-0117",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 LAA0094 노동법판례, LAA0100 형법총론2.",
+    "pages": [
+      125,
+      126
+    ],
+    "cells": [
+      [
+        126,
+        0,
+        8,
+        3
+      ],
+      [
+        126,
+        0,
+        8,
+        4
+      ],
+      [
+        125,
+        0,
+        10,
+        3
+      ],
+      [
+        125,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-09f80441ec99c25c2da5",
+    "question": "반도체물리학과 편람에서 PSA0003랑 PSA0002 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "74546d48007e13490078"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      129
+    ],
+    "id": "FIRST-H26-0129",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PSA0003 전자기학1, PSA0002 수리물리학1.",
+    "pages": [
+      446
+    ],
+    "cells": [
+      [
+        446,
+        0,
+        8,
+        3
+      ],
+      [
+        446,
+        0,
+        8,
+        4
+      ],
+      [
+        446,
+        0,
+        2,
+        3
+      ],
+      [
+        446,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7e14900a564c05ea5c38",
+    "question": "특수교육과 편람에서 SEA0255랑 SEA0247 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e04a192eeff3da05aae1"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      130
+    ],
+    "id": "FIRST-H26-0130",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SEA0255 특수아심리, SEA0247 청각장애학생교육 (Adventure Design).",
+    "pages": [
+      113,
+      114
+    ],
+    "cells": [
+      [
+        114,
+        0,
+        13,
+        4
+      ],
+      [
+        114,
+        0,
+        13,
+        5
+      ],
+      [
+        113,
+        1,
+        2,
+        4
+      ],
+      [
+        113,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-d969c80b94352ce5ddde",
+    "question": "건축학부 건축공학전공(4년제) 편람에서 AEA0188랑 AEA0177 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c492933d05e02c210f8a"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      131
+    ],
+    "id": "FIRST-H26-0131",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AEA0188 건축공학캡스톤디자인, AEA0177 건축시공2.",
+    "pages": [
+      252
+    ],
+    "cells": [
+      [
+        252,
+        0,
+        14,
+        3
+      ],
+      [
+        252,
+        0,
+        14,
+        4
+      ],
+      [
+        252,
+        0,
+        13,
+        3
+      ],
+      [
+        252,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f0006578611e80b9f5e8",
+    "question": "독어독문학과 편람에서 GMA0131랑 GMA0130 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7ecbaa31314f73417294"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      139
+    ],
+    "id": "FIRST-H26-0139",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GMA0131 미디어와유럽대중문화, GMA0130 유럽문학과영상콘텐츠.",
+    "pages": [
+      89
+    ],
+    "cells": [
+      [
+        89,
+        0,
+        8,
+        3
+      ],
+      [
+        89,
+        0,
+        8,
+        4
+      ],
+      [
+        89,
+        0,
+        14,
+        3
+      ],
+      [
+        89,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7765d52380566cb71507",
+    "question": "의류학과 편람에서 CTA0206랑 CTA0195 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c016371ba773aec8d970"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      142
+    ],
+    "id": "FIRST-H26-0142",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CTA0206 디자인발상과표현 (어드벤처디자인), CTA0195 테일러링(캡스톤디자인).",
+    "pages": [
+      200,
+      201
+    ],
+    "cells": [
+      [
+        200,
+        0,
+        6,
+        3
+      ],
+      [
+        200,
+        0,
+        6,
+        4
+      ],
+      [
+        201,
+        0,
+        6,
+        3
+      ],
+      [
+        201,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d3b6a3b05e67e7980c49",
+    "question": "간호학과 편람에서 NSA0130랑 NSA0024 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "524422937eb9157192fc"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      157
+    ],
+    "id": "FIRST-H26-0157",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NSA0130 EBN과직업건강간호실습 (캡스톤디자인), NSA0024 아동간호학2.",
+    "pages": [
+      217,
+      218
+    ],
+    "cells": [
+      [
+        218,
+        0,
+        6,
+        3
+      ],
+      [
+        218,
+        0,
+        6,
+        4
+      ],
+      [
+        217,
+        0,
+        10,
+        3
+      ],
+      [
+        217,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2ba098813152b5aa4edd",
+    "question": "사회학과 편람에서 SOA0046랑 SOA0096 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6b868ff3f783cc4ce154"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      158
+    ],
+    "id": "FIRST-H26-0158",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SOA0046 사회조사방법론, SOA0096 문학사회학.",
+    "pages": [
+      146,
+      147
+    ],
+    "cells": [
+      [
+        146,
+        2,
+        5,
+        3
+      ],
+      [
+        146,
+        2,
+        5,
+        4
+      ],
+      [
+        147,
+        0,
+        26,
+        3
+      ],
+      [
+        147,
+        0,
+        26,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7add8356cba8dbab68f6",
+    "question": "빅데이터창업비즈니스학과 편람에서 BSA3022랑 BSA3019 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "af382039e5c82702de73"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      159
+    ],
+    "id": "FIRST-H26-0159",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BSA3022 창업프로젝트관리, BSA3019 고객만족서비스경영.",
+    "pages": [
+      423
+    ],
+    "cells": [
+      [
+        423,
+        0,
+        17,
+        3
+      ],
+      [
+        423,
+        0,
+        17,
+        4
+      ],
+      [
+        423,
+        0,
+        11,
+        3
+      ],
+      [
+        423,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2d40d822750da6b313c0",
+    "question": "반도체물리학과 편람에서 PSA0093랑 PSA0095 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2550c375911309dc5db2"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      173
+    ],
+    "id": "FIRST-H26-0173",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PSA0093 반도체공정및실습, PSA0095 양자물질입문.",
+    "pages": [
+      447
+    ],
+    "cells": [
+      [
+        447,
+        0,
+        3,
+        3
+      ],
+      [
+        447,
+        0,
+        3,
+        4
+      ],
+      [
+        447,
+        0,
+        8,
+        3
+      ],
+      [
+        447,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-fa9dbd8e28d2c4b78c77",
+    "question": "음악과 편람에서 MUA0716랑 MUA0017 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0a87770eddef4d711e30"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      176
+    ],
+    "id": "FIRST-H26-0176",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MUA0716 국악개론, MUA0017 전공실기2(피아노).",
+    "pages": [
+      294,
+      295
+    ],
+    "cells": [
+      [
+        295,
+        0,
+        14,
+        3
+      ],
+      [
+        295,
+        0,
+        14,
+        4
+      ],
+      [
+        294,
+        0,
+        13,
+        3
+      ],
+      [
+        294,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-0797257d1dcf581c89fb",
+    "question": "반도체물리학과 편람에서 PSA0058랑 PSA0001 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b47700c93413d49f2a20"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      183
+    ],
+    "id": "FIRST-H26-0183",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PSA0058 방사선물리학, PSA0001 역학1.",
+    "pages": [
+      446,
+      447
+    ],
+    "cells": [
+      [
+        447,
+        0,
+        4,
+        3
+      ],
+      [
+        447,
+        0,
+        4,
+        4
+      ],
+      [
+        446,
+        0,
+        4,
+        3
+      ],
+      [
+        446,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3f31a5760c138ecc4197",
+    "question": "무용학과 편람에서 DAA0082랑 DAA0067 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "024c26bd869360b2aea5"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      187
+    ],
+    "id": "FIRST-H26-0187",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DAA0082 무용원리, DAA0067 무용워크샵.",
+    "pages": [
+      317
+    ],
+    "cells": [
+      [
+        317,
+        0,
+        3,
+        3
+      ],
+      [
+        317,
+        0,
+        3,
+        4
+      ],
+      [
+        317,
+        0,
+        2,
+        3
+      ],
+      [
+        317,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f38b4c1f843fc5002dca",
+    "question": "체육학과 편람에서 PEA0017랑 PEA0162 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8184c66336a8af556946"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      190
+    ],
+    "id": "FIRST-H26-0190",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PEA0017 체육강독, PEA0162 여가와레크레이션.",
+    "pages": [
+      211
+    ],
+    "cells": [
+      [
+        211,
+        0,
+        2,
+        3
+      ],
+      [
+        211,
+        0,
+        2,
+        4
+      ],
+      [
+        211,
+        0,
+        5,
+        3
+      ],
+      [
+        211,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6164f0092e5a44d85008",
+    "question": "음악과 편람에서 MUA0668랑 MUA0726 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1d03c6bb5c50d818e66c"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      200
+    ],
+    "id": "FIRST-H26-0200",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MUA0668 무대와연출, MUA0726 공연기획의이해.",
+    "pages": [
+      294,
+      297
+    ],
+    "cells": [
+      [
+        297,
+        0,
+        9,
+        3
+      ],
+      [
+        297,
+        0,
+        9,
+        4
+      ],
+      [
+        294,
+        0,
+        12,
+        3
+      ],
+      [
+        294,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-edf23c359a0669ce5442",
+    "question": "신소재공학부 편람에서 MSA0067랑 MSA0004 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2fe888ad6eac99571008"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      203
+    ],
+    "id": "FIRST-H26-0203",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MSA0067 재료열처리설계, MSA0004 재료열역학1.",
+    "pages": [
+      437,
+      438
+    ],
+    "cells": [
+      [
+        438,
+        0,
+        18,
+        3
+      ],
+      [
+        438,
+        0,
+        18,
+        4
+      ],
+      [
+        437,
+        0,
+        7,
+        3
+      ],
+      [
+        437,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6e4210e14722606c86c1",
+    "question": "스마트그린공학부 건설시스템공학전공 편람에서 CEA0168랑 CEA0166 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d7a65a9d246e4ede8074"
+    ],
+    "first_saved_location": [
+      "audit-fresh-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      209
+    ],
+    "id": "FIRST-H26-0209",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CEA0168 건설시스템설계 및 유지관리, CEA0166 건설공학실무 (종합설계).",
+    "pages": [
+      245
+    ],
+    "cells": [
+      [
+        245,
+        0,
+        9,
+        3
+      ],
+      [
+        245,
+        0,
+        9,
+        4
+      ],
+      [
+        245,
+        0,
+        10,
+        3
+      ],
+      [
+        245,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-09d642cd293a97416200",
+    "question": "체육학과 편람에서 PEA0121랑 PEA0107 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ea066b34cc8879b20143"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0222",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PEA0121 트레이닝방법론, PEA0107 탁구1.",
+    "pages": [
+      211,
+      212
+    ],
+    "cells": [
+      [
+        212,
+        0,
+        4,
+        3
+      ],
+      [
+        212,
+        0,
+        4,
+        4
+      ],
+      [
+        211,
+        0,
+        11,
+        3
+      ],
+      [
+        211,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2f235c7fd6a7759b22b5",
+    "question": "AI전기공학과 편람에서 ESA1157랑 ESA1111 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d6277568e29f2e03f233"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0224",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ESA1157 AI-MBSE, ESA1111 전기기기1.",
+    "pages": [
+      366,
+      367
+    ],
+    "cells": [
+      [
+        367,
+        0,
+        14,
+        3
+      ],
+      [
+        367,
+        0,
+        14,
+        4
+      ],
+      [
+        366,
+        0,
+        10,
+        3
+      ],
+      [
+        366,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cfc90eae17e892d42baa",
+    "question": "산업디자인학과 편람에서 DEA0019랑 DEA0268 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ad42e6999722ce477af9"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0226",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DEA0019 졸업작품(시각), DEA0268 무빙이미지디자인1.",
+    "pages": [
+      311,
+      312
+    ],
+    "cells": [
+      [
+        312,
+        0,
+        17,
+        3
+      ],
+      [
+        312,
+        0,
+        17,
+        4
+      ],
+      [
+        311,
+        0,
+        24,
+        3
+      ],
+      [
+        311,
+        0,
+        24,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-531a6ea1944ef2eae32f",
+    "question": "에너지기계공학과 편람에서 EHA0015랑 EHA0005 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "9f75dbfb645d58199933"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0231",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EHA0015 기계공학실험1, EHA0005 고체역학1.",
+    "pages": [
+      403,
+      404
+    ],
+    "cells": [
+      [
+        404,
+        0,
+        10,
+        3
+      ],
+      [
+        404,
+        0,
+        10,
+        4
+      ],
+      [
+        403,
+        2,
+        6,
+        3
+      ],
+      [
+        403,
+        2,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7295e3838e8df978fa54",
+    "question": "빅데이터창업비즈니스학과 편람에서 BSA3018랑 BSA2058 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "279ce7904f54a857fbd4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0237",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BSA3018 ceo독서경영리더쉽, BSA2058 창업경영실무론.",
+    "pages": [
+      422,
+      423
+    ],
+    "cells": [
+      [
+        422,
+        1,
+        5,
+        3
+      ],
+      [
+        422,
+        1,
+        5,
+        4
+      ],
+      [
+        423,
+        0,
+        15,
+        3
+      ],
+      [
+        423,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cfb4c3e0ad690d60d288",
+    "question": "식품영양학과 편람에서 FNA0115랑 FNA0106 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "97415ba36b5d142f5f48"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0240",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 FNA0115 식생활관리학 (어드벤처디자인), FNA0106 식품가공및저장학 (캡스톤디자인).",
+    "pages": [
+      205,
+      206
+    ],
+    "cells": [
+      [
+        205,
+        1,
+        8,
+        3
+      ],
+      [
+        205,
+        1,
+        8,
+        4
+      ],
+      [
+        206,
+        0,
+        10,
+        3
+      ],
+      [
+        206,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2278a22f7ce0dbc489e1",
+    "question": "산업디자인학과 편람에서 DEA0318랑 DEA349 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4ff93a528414a9588f8d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0243",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DEA0318 가구디자인워크샵2 (캡스톤디자인), DEA349 디자인사고와AI활용표현기 법.",
+    "pages": [
+      309,
+      311
+    ],
+    "cells": [
+      [
+        311,
+        0,
+        16,
+        3
+      ],
+      [
+        311,
+        0,
+        16,
+        4
+      ],
+      [
+        309,
+        1,
+        4,
+        3
+      ],
+      [
+        309,
+        1,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f51527c0762566398197",
+    "question": "식품영양학과 편람에서 FNA0003랑 FNA0114 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1f0c29c640ad58c46b0c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0250",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 FNA0003 기초영양학, FNA0114 임상영양학(캡스톤디자인).",
+    "pages": [
+      205,
+      206
+    ],
+    "cells": [
+      [
+        205,
+        1,
+        3,
+        3
+      ],
+      [
+        205,
+        1,
+        3,
+        4
+      ],
+      [
+        206,
+        0,
+        25,
+        3
+      ],
+      [
+        206,
+        0,
+        25,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f825464b6ed9e758cbe4",
+    "question": "중국학과 편람에서 CNA0144랑 CNA0031 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e74722d6499e9e806597"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0257",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CNA0144 중국콘텐츠나들이, CNA0031 중국문화특강.",
+    "pages": [
+      143
+    ],
+    "cells": [
+      [
+        143,
+        0,
+        9,
+        3
+      ],
+      [
+        143,
+        0,
+        9,
+        4
+      ],
+      [
+        143,
+        0,
+        3,
+        3
+      ],
+      [
+        143,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-81517e294b75af54cfd5",
+    "question": "특수교육과 편람에서 SEA0268랑 SEA0242 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8f0805c32eff49980144"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0261",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SEA0268 초등실과교육, SEA0242 중등특수교육논리및논술.",
+    "pages": [
+      114,
+      115
+    ],
+    "cells": [
+      [
+        115,
+        0,
+        6,
+        4
+      ],
+      [
+        115,
+        0,
+        6,
+        5
+      ],
+      [
+        114,
+        0,
+        9,
+        4
+      ],
+      [
+        114,
+        0,
+        9,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-4215a3e1cdd6bfd1b502",
+    "question": "글로벌비즈니스학부 편람에서 GBA1034랑 GBA1022 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "28872ba268cf26338c00"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0263",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GBA1034 기초거시경제학, GBA1022 산업조직론.",
+    "pages": [
+      169
+    ],
+    "cells": [
+      [
+        169,
+        0,
+        3,
+        3
+      ],
+      [
+        169,
+        0,
+        3,
+        4
+      ],
+      [
+        169,
+        0,
+        22,
+        3
+      ],
+      [
+        169,
+        0,
+        22,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-70b286b8b7dc8a544622",
+    "question": "무용학과 편람에서 DAA0006랑 DAA0083 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fe973396be3ef651060b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0265",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DAA0006 현대무용2, DAA0083 발레레퍼토리.",
+    "pages": [
+      316
+    ],
+    "cells": [
+      [
+        316,
+        0,
+        5,
+        3
+      ],
+      [
+        316,
+        0,
+        5,
+        4
+      ],
+      [
+        316,
+        0,
+        8,
+        3
+      ],
+      [
+        316,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-978b5687ec4dff504a15",
+    "question": "모빌리티기계공학과 편람에서 EOA0042랑 EOA0010 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "32e4f2d7b03738182c77"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0266",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EOA0042 첨단재료, EOA0010 재료와가공.",
+    "pages": [
+      409,
+      411
+    ],
+    "cells": [
+      [
+        411,
+        0,
+        6,
+        3
+      ],
+      [
+        411,
+        0,
+        6,
+        4
+      ],
+      [
+        409,
+        2,
+        9,
+        3
+      ],
+      [
+        409,
+        2,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d4b2a19756d53cb54acc",
+    "question": "글로벌비즈니스학부 편람에서 GBA1025랑 GBA2019 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7587b5e1eaf265b96e95"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0271",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GBA1025 행동경제학, GBA2019 채권투자분석.",
+    "pages": [
+      170,
+      171
+    ],
+    "cells": [
+      [
+        170,
+        0,
+        3,
+        3
+      ],
+      [
+        170,
+        0,
+        3,
+        4
+      ],
+      [
+        171,
+        0,
+        6,
+        3
+      ],
+      [
+        171,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-eae67b601b77365b0f2d",
+    "question": "법학과 편람에서 LAA0026랑 LAA0025 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2673ac65db042d034746"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0275",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 LAA0026 지적재산권법, LAA0025 사회보장법.",
+    "pages": [
+      125
+    ],
+    "cells": [
+      [
+        125,
+        0,
+        18,
+        3
+      ],
+      [
+        125,
+        0,
+        18,
+        4
+      ],
+      [
+        125,
+        0,
+        3,
+        3
+      ],
+      [
+        125,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5138f2a9614062273d55",
+    "question": "기술경영공학과 편람에서 IMA0005랑 IMA0006 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6b162fcb8b3f8892a421"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0287",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IMA0005 기술경영개론, IMA0006 기술경영연구방법론.",
+    "pages": [
+      353
+    ],
+    "cells": [
+      [
+        353,
+        0,
+        4,
+        3
+      ],
+      [
+        353,
+        0,
+        4,
+        4
+      ],
+      [
+        353,
+        0,
+        5,
+        3
+      ],
+      [
+        353,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-29a9601b55d413da49fc",
+    "question": "산업시스템공학과 편람에서 IEA0141랑 IEA0147 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "aeb27180822f68664630"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0289",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IEA0141 생산관리, IEA0147 제조공학실습.",
+    "pages": [
+      224
+    ],
+    "cells": [
+      [
+        224,
+        0,
+        3,
+        3
+      ],
+      [
+        224,
+        0,
+        3,
+        4
+      ],
+      [
+        224,
+        0,
+        6,
+        3
+      ],
+      [
+        224,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e7007ce793ed7bddb281",
+    "question": "기계공학부 기계공학전공 편람에서 MNA0040랑 MNA0011 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "49c0cb9842e288c7b54d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0295",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MNA0040 산업소음공학, MNA0011 기계설계1.",
+    "pages": [
+      461,
+      462
+    ],
+    "cells": [
+      [
+        462,
+        0,
+        7,
+        3
+      ],
+      [
+        462,
+        0,
+        7,
+        4
+      ],
+      [
+        461,
+        0,
+        17,
+        3
+      ],
+      [
+        461,
+        0,
+        17,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8655ab47b7f13ba58fc5",
+    "question": "사회복지학과 편람에서 CFA0054랑 CFA0133 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cd900a0cf8bb5c32e383"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0297",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CFA0054 가족복지론, CFA0133 사회복지현장실습.",
+    "pages": [
+      159
+    ],
+    "cells": [
+      [
+        159,
+        0,
+        24,
+        3
+      ],
+      [
+        159,
+        0,
+        24,
+        4
+      ],
+      [
+        159,
+        0,
+        20,
+        3
+      ],
+      [
+        159,
+        0,
+        20,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-fc8ed4ebe5d703f38808",
+    "question": "건축학부 건축학전공(5년제) 편람에서 ARA0129랑 ARA0044 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7bc0dfa63b7875e40afa"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0300",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ARA0129 건축설계스튜디오5 (캡스톤디자인), ARA0044 건조환경과행태.",
+    "pages": [
+      257
+    ],
+    "cells": [
+      [
+        257,
+        0,
+        19,
+        3
+      ],
+      [
+        257,
+        0,
+        19,
+        4
+      ],
+      [
+        257,
+        0,
+        12,
+        3
+      ],
+      [
+        257,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2356b3b9c61494b10391",
+    "question": "사회학과 편람에서 SOA0019랑 SOA0026 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "15740c98506b33476cfc"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0312",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SOA0019 산업사회학, SOA0026 정치사회학.",
+    "pages": [
+      147
+    ],
+    "cells": [
+      [
+        147,
+        0,
+        14,
+        3
+      ],
+      [
+        147,
+        0,
+        14,
+        4
+      ],
+      [
+        147,
+        0,
+        21,
+        3
+      ],
+      [
+        147,
+        0,
+        21,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-262c6a79d35ef2be8364",
+    "question": "우주항공공학부 편람에서 APA1014랑 APA1036 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "19e183dfc0c86abb7f22"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0321",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 APA1014 우주항공구조해석, APA1036 전기전자공학개론.",
+    "pages": [
+      398
+    ],
+    "cells": [
+      [
+        398,
+        0,
+        11,
+        3
+      ],
+      [
+        398,
+        0,
+        11,
+        4
+      ],
+      [
+        398,
+        0,
+        8,
+        3
+      ],
+      [
+        398,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7fa53be68c895885add4",
+    "question": "스마트그린공학부 환경에너지공학전공 편람에서 EEA0141랑 EEA0139 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d726d7b31ba2d80f70bf"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0332",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EEA0141 환경안전보건관리실무, EEA0139 폐기물에너지공학 (캡스톤디자인).",
+    "pages": [
+      237
+    ],
+    "cells": [
+      [
+        237,
+        0,
+        23,
+        3
+      ],
+      [
+        237,
+        0,
+        23,
+        4
+      ],
+      [
+        237,
+        0,
+        14,
+        3
+      ],
+      [
+        237,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-650de15f709ff1d7ceed",
+    "question": "철학과 편람에서 PHA0069랑 PHA0082 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d9278ec8147b751c75fc"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0338",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PHA0069 정치와경제의도덕철학, PHA0082 철학적인간학.",
+    "pages": [
+      108,
+      109
+    ],
+    "cells": [
+      [
+        109,
+        0,
+        11,
+        3
+      ],
+      [
+        109,
+        0,
+        11,
+        4
+      ],
+      [
+        108,
+        0,
+        16,
+        3
+      ],
+      [
+        108,
+        0,
+        16,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a6f4cf5e90a61a8decba",
+    "question": "신산업융합경영학과(야) 편람에서 NBA0060랑 NBA0032 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a2844c45c0db7de4fa23"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0349",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NBA0060 리더십본질의이해, NBA0032 현장역량강화학습6.",
+    "pages": [
+      470,
+      471
+    ],
+    "cells": [
+      [
+        470,
+        0,
+        3,
+        3
+      ],
+      [
+        470,
+        0,
+        3,
+        4
+      ],
+      [
+        471,
+        0,
+        4,
+        3
+      ],
+      [
+        471,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-9e56c335c1637ad633e0",
+    "question": "회계학과 편람에서 ACA0007랑 ACA0060 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4e3aa2a3d7b3e13a5dfe"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0350",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ACA0007 중급재무회계2, ACA0060 세무회계연습.",
+    "pages": [
+      185
+    ],
+    "cells": [
+      [
+        185,
+        0,
+        4,
+        3
+      ],
+      [
+        185,
+        0,
+        4,
+        4
+      ],
+      [
+        185,
+        0,
+        25,
+        3
+      ],
+      [
+        185,
+        0,
+        25,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f0b2fc05ce3712b9cb2c",
+    "question": "생명보건학부 편람에서 BHA7001랑 BHA1001 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "72544387e93d032ce9ea"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0372",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BHA7001 세균학, BHA1001 미생물생리학.",
+    "pages": [
+      455
+    ],
+    "cells": [
+      [
+        455,
+        0,
+        8,
+        3
+      ],
+      [
+        455,
+        0,
+        8,
+        4
+      ],
+      [
+        455,
+        0,
+        11,
+        3
+      ],
+      [
+        455,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e47e56952308f8e86dfa",
+    "question": "음악과 편람에서 MUA0714랑 MUA0699 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e5aa1b75d84935869dee"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0378",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MUA0714 연주6, MUA0699 실용화성학1.",
+    "pages": [
+      296,
+      297
+    ],
+    "cells": [
+      [
+        297,
+        0,
+        6,
+        3
+      ],
+      [
+        297,
+        0,
+        6,
+        4
+      ],
+      [
+        296,
+        0,
+        14,
+        3
+      ],
+      [
+        296,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-558f0df3a3d89d144853",
+    "question": "건축학부 건축공학전공(4년제) 편람에서 AEA0116랑 AEA0182 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "afdaf5fc02e4c7a79f69"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0384",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AEA0116 건축철골구조설계, AEA0182 취・창업사전탐색.",
+    "pages": [
+      252
+    ],
+    "cells": [
+      [
+        252,
+        0,
+        11,
+        3
+      ],
+      [
+        252,
+        0,
+        11,
+        4
+      ],
+      [
+        252,
+        0,
+        2,
+        3
+      ],
+      [
+        252,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-25bf97ffce757eaead9c",
+    "question": "신소재공학부 편람에서 MSA0011랑 MSA0052 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e76ebc955c7dee626bc3"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0391",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MSA0011 결정구조학, MSA0052 재료공학영어2.",
+    "pages": [
+      437
+    ],
+    "cells": [
+      [
+        437,
+        0,
+        20,
+        3
+      ],
+      [
+        437,
+        0,
+        20,
+        4
+      ],
+      [
+        437,
+        0,
+        4,
+        3
+      ],
+      [
+        437,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-864de9446062a04dea7a",
+    "question": "산업시스템공학과 편람에서 IEA0157랑 IEA0162 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "234e762e9069306d04c1"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0397",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IEA0157 신뢰성공학, IEA0162 품질공학.",
+    "pages": [
+      224
+    ],
+    "cells": [
+      [
+        224,
+        0,
+        16,
+        3
+      ],
+      [
+        224,
+        0,
+        16,
+        4
+      ],
+      [
+        224,
+        0,
+        21,
+        3
+      ],
+      [
+        224,
+        0,
+        21,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-48dd2c95574ed31b2e59",
+    "question": "특수교육과 편람에서 SEA0136랑 SEA0134 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6a02bf1973c0817e4db9"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0408",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SEA0136 특수교육세미나3, SEA0134 특수교육세미나1.",
+    "pages": [
+      114
+    ],
+    "cells": [
+      [
+        114,
+        0,
+        17,
+        4
+      ],
+      [
+        114,
+        0,
+        17,
+        5
+      ],
+      [
+        114,
+        0,
+        12,
+        4
+      ],
+      [
+        114,
+        0,
+        12,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-7b310009a7505c457445",
+    "question": "회계학과 편람에서 ACA0015랑 ACA0076 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e75eee6182d0c377d904"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0427",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ACA0015 재무회계연습, ACA0076 전산회계.",
+    "pages": [
+      185
+    ],
+    "cells": [
+      [
+        185,
+        0,
+        14,
+        3
+      ],
+      [
+        185,
+        0,
+        14,
+        4
+      ],
+      [
+        185,
+        0,
+        8,
+        3
+      ],
+      [
+        185,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-aa17c2b7b7fac4e1d519",
+    "question": "독어독문학과 편람에서 GMA0126랑 GMA0118 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d0a607cd93bc6b4de70c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0428",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GMA0126 유럽공연예술의이해, GMA0118 독일고전읽기.",
+    "pages": [
+      89
+    ],
+    "cells": [
+      [
+        89,
+        0,
+        23,
+        3
+      ],
+      [
+        89,
+        0,
+        23,
+        4
+      ],
+      [
+        89,
+        0,
+        7,
+        3
+      ],
+      [
+        89,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a49514be210248710595",
+    "question": "글로벌비즈니스학부 편람에서 GBA2014랑 GBA2024 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d634e8cc5911cb0ffe0c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0435",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GBA2014 손해사정론, GBA2024 선물및옵션시장론.",
+    "pages": [
+      170,
+      171
+    ],
+    "cells": [
+      [
+        170,
+        2,
+        13,
+        3
+      ],
+      [
+        170,
+        2,
+        13,
+        4
+      ],
+      [
+        171,
+        0,
+        10,
+        3
+      ],
+      [
+        171,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d949ee7a202d755790cb",
+    "question": "미디어커뮤니케이션학과 편람에서 MCA0126랑 MCA0120 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "89c3d90c5b7ca582c498"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0440",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MCA0126 커뮤니케이션과사회문제, MCA0120 디지털콘텐츠의이해.",
+    "pages": [
+      151,
+      152
+    ],
+    "cells": [
+      [
+        152,
+        0,
+        15,
+        3
+      ],
+      [
+        152,
+        0,
+        15,
+        4
+      ],
+      [
+        151,
+        1,
+        8,
+        3
+      ],
+      [
+        151,
+        1,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3d508cead3380ce4cceb",
+    "question": "독어독문학과 편람에서 GMA0113랑 GMA0121 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1c04347d812ef11fc5bb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0442",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 GMA0113 관광독일어, GMA0121 실용독일어.",
+    "pages": [
+      89
+    ],
+    "cells": [
+      [
+        89,
+        0,
+        6,
+        3
+      ],
+      [
+        89,
+        0,
+        6,
+        4
+      ],
+      [
+        89,
+        0,
+        18,
+        3
+      ],
+      [
+        89,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3210b90e61bff916ca9a",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 편람에서 NCA3006랑 NCA3003 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bf172797e88f1ad605be"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0447",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NCA3006 메타버스스튜디오, NCA3003 게임엔진응용.",
+    "pages": [
+      348
+    ],
+    "cells": [
+      [
+        348,
+        0,
+        80,
+        3
+      ],
+      [
+        348,
+        0,
+        80,
+        4
+      ],
+      [
+        348,
+        0,
+        54,
+        3
+      ],
+      [
+        348,
+        0,
+        54,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8c3c145b872f9d5e6e90",
+    "question": "스마트헬스케어학과 편람에서 AHA0139랑 AHA0113 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cc513451dbf9287b762a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0453",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AHA0139 건강교육론, AHA0113 스포츠마케팅.",
+    "pages": [
+      433,
+      434
+    ],
+    "cells": [
+      [
+        434,
+        0,
+        5,
+        3
+      ],
+      [
+        434,
+        0,
+        5,
+        4
+      ],
+      [
+        433,
+        0,
+        11,
+        3
+      ],
+      [
+        433,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-42e5ec8994db5716409a",
+    "question": "AI전기공학과 편람에서 ESA1147랑 ESA1120 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5b6d93a743a9b59a48af"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0457",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ESA1147 반도체공학, ESA1120 전기기기실험(종합설계).",
+    "pages": [
+      366
+    ],
+    "cells": [
+      [
+        366,
+        0,
+        15,
+        3
+      ],
+      [
+        366,
+        0,
+        15,
+        4
+      ],
+      [
+        366,
+        0,
+        19,
+        3
+      ],
+      [
+        366,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5af69a738edec5a8e071",
+    "question": "정보통신공학과 편람에서 ICA0142랑 ICA0128 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "74a943611cb15211cf54"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0475",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ICA0142 기초프로그래밍, ICA0128 확률론.",
+    "pages": [
+      268
+    ],
+    "cells": [
+      [
+        268,
+        0,
+        3,
+        3
+      ],
+      [
+        268,
+        0,
+        3,
+        4
+      ],
+      [
+        268,
+        0,
+        16,
+        3
+      ],
+      [
+        268,
+        0,
+        16,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d041c12743b897f02bc2",
+    "question": "법학과 편람에서 LAA0074랑 LAA0010 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fc77cb3899a88719de74"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0476",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 LAA0074 보험해상법(캡스톤디자인), LAA0010 행정법각론.",
+    "pages": [
+      125,
+      126
+    ],
+    "cells": [
+      [
+        126,
+        0,
+        6,
+        3
+      ],
+      [
+        126,
+        0,
+        6,
+        4
+      ],
+      [
+        125,
+        0,
+        12,
+        3
+      ],
+      [
+        125,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cd7ea2982e883e47f15f",
+    "question": "유아교육과 편람에서 EDA0104랑 EDA0090 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "df89bdff3315b89d09bb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0477",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EDA0104 아동권리와복지(캡스톤디자인), EDA0090 유아과학교육(어드벤처디자인).",
+    "pages": [
+      119
+    ],
+    "cells": [
+      [
+        119,
+        0,
+        23,
+        4
+      ],
+      [
+        119,
+        0,
+        23,
+        5
+      ],
+      [
+        119,
+        0,
+        15,
+        4
+      ],
+      [
+        119,
+        0,
+        15,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-485b00d8bdc5e6ac4848",
+    "question": "생명보건학부 편람에서 BHA2001랑 BHA2029 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "559f7e7f047d81613515"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0489",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BHA2001 병원미생물학, BHA2029 보건관계법규.",
+    "pages": [
+      455,
+      456
+    ],
+    "cells": [
+      [
+        455,
+        0,
+        12,
+        3
+      ],
+      [
+        455,
+        0,
+        12,
+        4
+      ],
+      [
+        456,
+        0,
+        22,
+        3
+      ],
+      [
+        456,
+        0,
+        22,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1ea9aac8bb7363718072",
+    "question": "유아교육과 편람에서 EDA0011랑 EDA0120 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ae25dae708f4735f9603"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0495",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EDA0011 유아음악교육(어드벤처디자인), EDA0120 아동상담(캡스톤디자인).",
+    "pages": [
+      119,
+      120
+    ],
+    "cells": [
+      [
+        119,
+        0,
+        2,
+        4
+      ],
+      [
+        119,
+        0,
+        2,
+        5
+      ],
+      [
+        120,
+        0,
+        3,
+        4
+      ],
+      [
+        120,
+        0,
+        3,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-a0e9b1cef3abdafd534d",
+    "question": "통계학과 편람에서 STA0070랑 STA0067 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "399a61b9def77872106e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0510",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 STA0070 빅데이터분석, STA0067 회귀분석2.",
+    "pages": [
+      195
+    ],
+    "cells": [
+      [
+        195,
+        0,
+        25,
+        3
+      ],
+      [
+        195,
+        0,
+        25,
+        4
+      ],
+      [
+        195,
+        0,
+        15,
+        3
+      ],
+      [
+        195,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5c42d599fed85a2299fe",
+    "question": "메카융합공학과(야) 편람에서 MVA0063랑 MVA0077 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fdc795e256a61f780bc8"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0531",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MVA0063 창의공학설계, MVA0077 산업물리.",
+    "pages": [
+      288
+    ],
+    "cells": [
+      [
+        288,
+        3,
+        3,
+        3
+      ],
+      [
+        288,
+        3,
+        3,
+        4
+      ],
+      [
+        288,
+        3,
+        4,
+        3
+      ],
+      [
+        288,
+        3,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-bc6b134bbf7de203a935",
+    "question": "체육학과 편람에서 PEA0003랑 PEA0043 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0d7b65dc53bd6c37541c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0535",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PEA0003 수영1, PEA0043 운동제어및학습.",
+    "pages": [
+      210,
+      212
+    ],
+    "cells": [
+      [
+        210,
+        2,
+        2,
+        3
+      ],
+      [
+        210,
+        2,
+        2,
+        4
+      ],
+      [
+        212,
+        0,
+        12,
+        3
+      ],
+      [
+        212,
+        0,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e407cb846f6218195a5a",
+    "question": "사학과 편람에서 MHA0078랑 MHA0087 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "95d579d389dd4bf4ce1d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0541",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MHA0078 한국의역사학과역사가, MHA0087 동아시아교류사.",
+    "pages": [
+      104
+    ],
+    "cells": [
+      [
+        104,
+        0,
+        13,
+        3
+      ],
+      [
+        104,
+        0,
+        13,
+        4
+      ],
+      [
+        104,
+        0,
+        10,
+        3
+      ],
+      [
+        104,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-b8cad4d4c3f61d9a8120",
+    "question": "메카융합공학과(야) 편람에서 MVA0074랑 MVA0050 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "3e8d44a9c61dc5c11ad4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0552",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MVA0074 전기응용, MVA0050 데이터분석및시험.",
+    "pages": [
+      289,
+      290
+    ],
+    "cells": [
+      [
+        290,
+        0,
+        9,
+        3
+      ],
+      [
+        290,
+        0,
+        9,
+        4
+      ],
+      [
+        289,
+        0,
+        10,
+        3
+      ],
+      [
+        289,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f9c89a2ef481b22a3b4d",
+    "question": "사회복지학과 편람에서 CFA0114랑 CFA0058 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ff0f3884c069487055ff"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0584",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CFA0114 프로그램개발과평가, CFA0058 사회복지실천기술론.",
+    "pages": [
+      159
+    ],
+    "cells": [
+      [
+        159,
+        0,
+        14,
+        3
+      ],
+      [
+        159,
+        0,
+        14,
+        4
+      ],
+      [
+        159,
+        0,
+        3,
+        3
+      ],
+      [
+        159,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-ead7902ed2e046005a2e",
+    "question": "에너지융합공학과(계약학과) 편람에서 DHA0028랑 DHA0057 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5a3b833b5fa516b8ffb5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0586",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DHA0028 산업공학개론, DHA0057 현장역량강화학습1.",
+    "pages": [
+      426,
+      427
+    ],
+    "cells": [
+      [
+        427,
+        0,
+        10,
+        3
+      ],
+      [
+        427,
+        0,
+        10,
+        4
+      ],
+      [
+        426,
+        2,
+        5,
+        3
+      ],
+      [
+        426,
+        2,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-01a740c771302a14099d",
+    "question": "사회복지학과 편람에서 CFA0085랑 CFA0098 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ffbe70f7fb00dc62020e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0587",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CFA0085 상담이론, CFA0098 사회복지개론.",
+    "pages": [
+      158,
+      159
+    ],
+    "cells": [
+      [
+        159,
+        0,
+        7,
+        3
+      ],
+      [
+        159,
+        0,
+        7,
+        4
+      ],
+      [
+        158,
+        2,
+        3,
+        3
+      ],
+      [
+        158,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1713b62bee27fd218dbd",
+    "question": "AI생명과학과 편람에서 BOA2046랑 BOA2028 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cb9c682dbff2d72d7b23"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0595",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BOA2046 인공지능과약용식물및 조직배양, BOA2028 인공지능생명과학 및 실험2.",
+    "pages": [
+      384,
+      386
+    ],
+    "cells": [
+      [
+        386,
+        0,
+        8,
+        3
+      ],
+      [
+        386,
+        0,
+        8,
+        4
+      ],
+      [
+        384,
+        3,
+        3,
+        3
+      ],
+      [
+        384,
+        3,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-95b0a141ef6314edad63",
+    "question": "일어일문학과 편람에서 JPA0093랑 JPA0017 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d56859d971bd2bdf03c7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0597",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 JPA0093 일본어와문화1, JPA0017 일현대문법.",
+    "pages": [
+      98
+    ],
+    "cells": [
+      [
+        98,
+        1,
+        4,
+        3
+      ],
+      [
+        98,
+        1,
+        4,
+        4
+      ],
+      [
+        98,
+        1,
+        8,
+        3
+      ],
+      [
+        98,
+        1,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-9025fc7591cb1ab97846",
+    "question": "자산경영빅데이터학과 편람에서 BMA3008랑 BMA3021 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cdb757317c72a9a4424a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0603",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BMA3008 경영·경제현상의이해, BMA3021 인공지능과자산투자.",
+    "pages": [
+      417,
+      418
+    ],
+    "cells": [
+      [
+        417,
+        0,
+        18,
+        3
+      ],
+      [
+        417,
+        0,
+        18,
+        4
+      ],
+      [
+        418,
+        0,
+        7,
+        3
+      ],
+      [
+        418,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-b2f87bec2fdd99dcf444",
+    "question": "반도체물리학과 편람에서 PSA0060랑 PSA0010 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "890e0f8def5c977743d4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0611",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 PSA0060 나노물리학, PSA0010 역학2.",
+    "pages": [
+      446,
+      447
+    ],
+    "cells": [
+      [
+        447,
+        0,
+        5,
+        3
+      ],
+      [
+        447,
+        0,
+        5,
+        4
+      ],
+      [
+        446,
+        0,
+        9,
+        3
+      ],
+      [
+        446,
+        0,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-c6e670abe887614c8694",
+    "question": "영어영문학과 편람에서 ENA0129랑 ENA0137 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "db9f5dd3285134f36c1c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0612",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ENA0129 영어의사소통Ⅰ(듣기·말하기), ENA0137 디지털영어영문학.",
+    "pages": [
+      84,
+      85
+    ],
+    "cells": [
+      [
+        84,
+        1,
+        2,
+        3
+      ],
+      [
+        84,
+        1,
+        2,
+        4
+      ],
+      [
+        85,
+        0,
+        21,
+        3
+      ],
+      [
+        85,
+        0,
+        21,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f797047671eb0830efce",
+    "question": "스마트그린공학부 환경에너지공학전공 편람에서 EEA0174랑 EEA0140 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "825794da63d6b5bfe546"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0629",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EEA0174 하폐수처리공학, EEA0140 산업대기오염제어및설계.",
+    "pages": [
+      237
+    ],
+    "cells": [
+      [
+        237,
+        0,
+        19,
+        3
+      ],
+      [
+        237,
+        0,
+        19,
+        4
+      ],
+      [
+        237,
+        0,
+        22,
+        3
+      ],
+      [
+        237,
+        0,
+        22,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-c092f08efbb62fd7f0a3",
+    "question": "스마트오션모빌리티공학과 편람에서 SBA0130랑 SBA0149 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c3bfc8a17b6ddfe09c3a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0633",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SBA0130 스마트코딩입문, SBA0149 오션모빌리티기본설계( 캡스톤디자인).",
+    "pages": [
+      230,
+      231
+    ],
+    "cells": [
+      [
+        230,
+        2,
+        22,
+        3
+      ],
+      [
+        230,
+        2,
+        22,
+        4
+      ],
+      [
+        231,
+        0,
+        114,
+        3
+      ],
+      [
+        231,
+        0,
+        114,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-af4728b2d7388f367da0",
+    "question": "경영학과 편람에서 BAA0017랑 BAA0076 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8c64be2b1d3b3ca2aa5e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0634",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BAA0017 노사관계론, BAA0076 광고론.",
+    "pages": [
+      180,
+      181
+    ],
+    "cells": [
+      [
+        180,
+        0,
+        24,
+        3
+      ],
+      [
+        180,
+        0,
+        24,
+        4
+      ],
+      [
+        181,
+        0,
+        6,
+        3
+      ],
+      [
+        181,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1eae338b7693f99ba2cd",
+    "question": "산업시스템공학과 편람에서 IEA0163랑 IEA0159 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "11c42ec769d269388cbb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0639",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IEA0163 시뮬레이션, IEA0159 CAD.",
+    "pages": [
+      224
+    ],
+    "cells": [
+      [
+        224,
+        0,
+        23,
+        3
+      ],
+      [
+        224,
+        0,
+        23,
+        4
+      ],
+      [
+        224,
+        0,
+        18,
+        3
+      ],
+      [
+        224,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-82824a9d8fde4dc1885f",
+    "question": "모빌리티기계공학과 편람에서 EOA0040랑 EOA0024 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bec853ca638ca30d0015"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0643",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EOA0040 무인기자율제어, EOA0024 제조공정의이해.",
+    "pages": [
+      410,
+      411
+    ],
+    "cells": [
+      [
+        411,
+        0,
+        4,
+        3
+      ],
+      [
+        411,
+        0,
+        4,
+        4
+      ],
+      [
+        410,
+        0,
+        18,
+        3
+      ],
+      [
+        410,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-30794e5ca0e60fa1069b",
+    "question": "정보통신공학과 편람에서 ICA0118랑 ICA0058 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "887730988ea948bc4d06"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0659",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ICA0118 멀티미디어방송및통신 (캡스톤디자인), ICA0058 데이터통신.",
+    "pages": [
+      268,
+      269
+    ],
+    "cells": [
+      [
+        269,
+        0,
+        10,
+        3
+      ],
+      [
+        269,
+        0,
+        10,
+        4
+      ],
+      [
+        268,
+        0,
+        19,
+        3
+      ],
+      [
+        268,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d0ba1c07f3f6cc8e57bf",
+    "question": "자산경영빅데이터학과 편람에서 BMA3016랑 BMA3019 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "03dc18e9bc4675f528ad"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0670",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BMA3016 부동산과생활경제, BMA3019 빅데이터기술과정보보안.",
+    "pages": [
+      417
+    ],
+    "cells": [
+      [
+        417,
+        0,
+        2,
+        3
+      ],
+      [
+        417,
+        0,
+        2,
+        4
+      ],
+      [
+        417,
+        0,
+        15,
+        3
+      ],
+      [
+        417,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1935f7b0e38c3ae3a38e",
+    "question": "영어영문학과 편람에서 ENA0141랑 ENA0128 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cd8cac445cf42d86084d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0686",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ENA0141 영문학과디지털리터러시 (캡스톤디자인), ENA0128 연극의이해(어드벤처디자인).",
+    "pages": [
+      85
+    ],
+    "cells": [
+      [
+        85,
+        0,
+        18,
+        3
+      ],
+      [
+        85,
+        0,
+        18,
+        4
+      ],
+      [
+        85,
+        0,
+        5,
+        3
+      ],
+      [
+        85,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a32ef2284b5e25019714",
+    "question": "에너지융합공학과(계약학과) 편람에서 DHA1047랑 DHA1053 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f9e7ddb7485249519a6e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0691",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DHA1047 디자인씽킹, DHA1053 글로벌경영.",
+    "pages": [
+      427,
+      428
+    ],
+    "cells": [
+      [
+        427,
+        0,
+        19,
+        3
+      ],
+      [
+        427,
+        0,
+        19,
+        4
+      ],
+      [
+        428,
+        0,
+        5,
+        3
+      ],
+      [
+        428,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8e2eaefaaeea4be0cf6e",
+    "question": "기계공학부 기계공학전공 편람에서 MNA0046랑 MNA0071 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "dc3e8df85ed054d66d1c"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0704",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MNA0046 자동차공학, MNA0071 재료와가공.",
+    "pages": [
+      461,
+      462
+    ],
+    "cells": [
+      [
+        462,
+        0,
+        20,
+        3
+      ],
+      [
+        462,
+        0,
+        20,
+        4
+      ],
+      [
+        461,
+        0,
+        9,
+        3
+      ],
+      [
+        461,
+        0,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-50eb92a2a131fcc1c534",
+    "question": "법학과 편람에서 LAA0007랑 LAA0032 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b1d5d46b10d2c1c2b0e5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0708",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 LAA0007 상법총칙, LAA0032 형사소송법2.",
+    "pages": [
+      125
+    ],
+    "cells": [
+      [
+        125,
+        0,
+        6,
+        3
+      ],
+      [
+        125,
+        0,
+        6,
+        4
+      ],
+      [
+        125,
+        0,
+        24,
+        3
+      ],
+      [
+        125,
+        0,
+        24,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4119bc89c3874409d9eb",
+    "question": "기술경영공학과 편람에서 IMA0021랑 IMA0004 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6ba916200343ddee9ce4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0715",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IMA0021 첨단기술인적자원관리론, IMA0004 과학기술의역사.",
+    "pages": [
+      353
+    ],
+    "cells": [
+      [
+        353,
+        0,
+        21,
+        3
+      ],
+      [
+        353,
+        0,
+        21,
+        4
+      ],
+      [
+        353,
+        0,
+        3,
+        3
+      ],
+      [
+        353,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-0dcc9f09fbe5d9acaa7b",
+    "question": "중국학과 편람에서 CNA0148랑 CNA0127 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6d5ed0f22ec0e5918f79"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0719",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CNA0148 중국시사분석, CNA0127 중국어텍스트분석 (어드벤쳐디자인).",
+    "pages": [
+      142,
+      143
+    ],
+    "cells": [
+      [
+        143,
+        0,
+        6,
+        3
+      ],
+      [
+        143,
+        0,
+        6,
+        4
+      ],
+      [
+        142,
+        0,
+        9,
+        3
+      ],
+      [
+        142,
+        0,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cd7cdc1ac1c550fb649e",
+    "question": "국제무역학과(주간) 편람에서 ITA0158랑 ITA0176 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bbf37b413d83f0d54986"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0736",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ITA0158 국제무역계약론, ITA0176 국제협상론.",
+    "pages": [
+      175
+    ],
+    "cells": [
+      [
+        175,
+        0,
+        5,
+        3
+      ],
+      [
+        175,
+        0,
+        5,
+        4
+      ],
+      [
+        175,
+        0,
+        26,
+        3
+      ],
+      [
+        175,
+        0,
+        26,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5cd941fcf5e2c871d831",
+    "question": "식품영양학과 편람에서 FNA0006랑 FNA0118 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6c0112dff3de852c8af6"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0746",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 FNA0006 인체생리학, FNA0118 식사요법실험(캡스톤디자인).",
+    "pages": [
+      205,
+      206
+    ],
+    "cells": [
+      [
+        205,
+        1,
+        5,
+        3
+      ],
+      [
+        205,
+        1,
+        5,
+        4
+      ],
+      [
+        206,
+        0,
+        17,
+        3
+      ],
+      [
+        206,
+        0,
+        17,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4bbf3d1d2ae1f3480e2d",
+    "question": "무용학과 편람에서 DAA0084랑 DAA0031 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cd2b9870eba5125350b7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0752",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DAA0084 무대연출, DAA0031 한국무용5.",
+    "pages": [
+      316,
+      317
+    ],
+    "cells": [
+      [
+        316,
+        0,
+        2,
+        3
+      ],
+      [
+        316,
+        0,
+        2,
+        4
+      ],
+      [
+        317,
+        0,
+        4,
+        3
+      ],
+      [
+        317,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5845703fde9f5af8c558",
+    "question": "스마트헬스케어학과 편람에서 AHA0112랑 AHA0142 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a229fb0ef97149016f48"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0766",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AHA0112 스포츠심리학, AHA0142 요가와명상.",
+    "pages": [
+      433
+    ],
+    "cells": [
+      [
+        433,
+        0,
+        5,
+        3
+      ],
+      [
+        433,
+        0,
+        5,
+        4
+      ],
+      [
+        433,
+        0,
+        17,
+        3
+      ],
+      [
+        433,
+        0,
+        17,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d77016cb4987e4b601ed",
+    "question": "건축학부 건축학전공(5년제) 편람에서 ARA0021랑 ARA0089 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c684db7976da71dde20d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0768",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ARA0021 건축설계스튜디오1, ARA0089 건축환경공학.",
+    "pages": [
+      256,
+      257
+    ],
+    "cells": [
+      [
+        256,
+        2,
+        6,
+        3
+      ],
+      [
+        256,
+        2,
+        6,
+        4
+      ],
+      [
+        257,
+        0,
+        3,
+        3
+      ],
+      [
+        257,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1cfc1af035d2bccc716e",
+    "question": "일어일문학과 편람에서 JPA0078랑 JPA0097 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c65efd33ce815b3faf12"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0779",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 JPA0078 일본어회화4, JPA0097 일본어강독과작문2.",
+    "pages": [
+      99
+    ],
+    "cells": [
+      [
+        99,
+        0,
+        20,
+        3
+      ],
+      [
+        99,
+        0,
+        20,
+        4
+      ],
+      [
+        99,
+        0,
+        5,
+        3
+      ],
+      [
+        99,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8855405d8a6de6e23e7e",
+    "question": "영어영문학과 편람에서 ENA0101랑 ENA0004 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0f5722d96ec99fedea45"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0780",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ENA0101 영어프리젠테이션, ENA0004 영문학배경.",
+    "pages": [
+      84,
+      85
+    ],
+    "cells": [
+      [
+        85,
+        0,
+        14,
+        3
+      ],
+      [
+        85,
+        0,
+        14,
+        4
+      ],
+      [
+        84,
+        1,
+        6,
+        3
+      ],
+      [
+        84,
+        1,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-59239873f17bb8b47a4f",
+    "question": "정보통신공학과 편람에서 ICA0176랑 ICA0181 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1d89f1033c6bf2f901ca"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0801",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ICA0176 데이터분석과기계학습 (캡스톤디자인), ICA0181 정보보호학.",
+    "pages": [
+      268,
+      269
+    ],
+    "cells": [
+      [
+        268,
+        0,
+        21,
+        3
+      ],
+      [
+        268,
+        0,
+        21,
+        4
+      ],
+      [
+        269,
+        0,
+        5,
+        3
+      ],
+      [
+        269,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-af50f1becfe9760ba17a",
+    "question": "국제관계학과 편람에서 IRA0206랑 IRA0050 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c4e6e5f04369a6232947"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0829",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IRA0206 공공외교의이해 (캡스톤디자인), IRA0050 국제정치사상.",
+    "pages": [
+      137,
+      138
+    ],
+    "cells": [
+      [
+        138,
+        0,
+        4,
+        3
+      ],
+      [
+        138,
+        0,
+        4,
+        4
+      ],
+      [
+        137,
+        0,
+        9,
+        3
+      ],
+      [
+        137,
+        0,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-661567962d226ed4dcdf",
+    "question": "의류학과 편람에서 CTA0163랑 CTA0223 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c302a82fb976d350a188"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0833",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CTA0163 의류소재의이해, CTA0223 퍼포먼스텍스타일 (어드벤처디자인).",
+    "pages": [
+      199,
+      200
+    ],
+    "cells": [
+      [
+        199,
+        3,
+        3,
+        3
+      ],
+      [
+        199,
+        3,
+        3,
+        4
+      ],
+      [
+        200,
+        0,
+        13,
+        3
+      ],
+      [
+        200,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-63361a2e01ec630dbc37",
+    "question": "국어국문학과 편람에서 KLA0024랑 KLA0016 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "be37b35725dbc0137a1d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0837",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 KLA0024 국어사, KLA0016 국어문법론.",
+    "pages": [
+      80,
+      81
+    ],
+    "cells": [
+      [
+        81,
+        0,
+        12,
+        3
+      ],
+      [
+        81,
+        0,
+        12,
+        4
+      ],
+      [
+        80,
+        2,
+        7,
+        3
+      ],
+      [
+        80,
+        2,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-c27ca005374c53b299c2",
+    "question": "세무학과 편람에서 TXA0056랑 TXA0057 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "40a697ffa30078628891"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0839",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 TXA0056 조세와국민경제, TXA0057 지방재정론.",
+    "pages": [
+      189,
+      190
+    ],
+    "cells": [
+      [
+        189,
+        1,
+        10,
+        3
+      ],
+      [
+        189,
+        1,
+        10,
+        4
+      ],
+      [
+        190,
+        0,
+        17,
+        3
+      ],
+      [
+        190,
+        0,
+        17,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e6a8ab8bd3d5d7c29505",
+    "question": "생명보건학부 편람에서 BHA1003랑 BHA1013 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "886d893716d7f60c2b3a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0849",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BHA1003 미생물유전학, BHA1013 항생물질학.",
+    "pages": [
+      455,
+      456
+    ],
+    "cells": [
+      [
+        455,
+        0,
+        17,
+        3
+      ],
+      [
+        455,
+        0,
+        17,
+        4
+      ],
+      [
+        456,
+        0,
+        16,
+        3
+      ],
+      [
+        456,
+        0,
+        16,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e1889e4462a34963f80e",
+    "question": "국제무역학과(주간) 편람에서 ITA0182랑 ITA0161 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ef40e50345427e1a80e0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0856",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ITA0182 무역창업과경영, ITA0161 외환론.",
+    "pages": [
+      175,
+      176
+    ],
+    "cells": [
+      [
+        176,
+        0,
+        2,
+        3
+      ],
+      [
+        176,
+        0,
+        2,
+        4
+      ],
+      [
+        175,
+        0,
+        2,
+        3
+      ],
+      [
+        175,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5a93be8258e5c040bc19",
+    "question": "국제관계학과 편람에서 IRA0119랑 IRA0055 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "90d18b262fdfa895b911"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0865",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IRA0119 20세기외교론, IRA0055 동남아지역연구.",
+    "pages": [
+      137
+    ],
+    "cells": [
+      [
+        137,
+        0,
+        12,
+        3
+      ],
+      [
+        137,
+        0,
+        12,
+        4
+      ],
+      [
+        137,
+        0,
+        24,
+        3
+      ],
+      [
+        137,
+        0,
+        24,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8f501fd53d63830f2970",
+    "question": "스마트그린공학부 건설시스템공학전공 편람에서 CEA0131랑 CEA0158 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "df63fac1a42682e14854"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0867",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CEA0131 유체역학, CEA0158 해안및항만공학.",
+    "pages": [
+      243,
+      244
+    ],
+    "cells": [
+      [
+        243,
+        2,
+        7,
+        3
+      ],
+      [
+        243,
+        2,
+        7,
+        4
+      ],
+      [
+        244,
+        0,
+        18,
+        3
+      ],
+      [
+        244,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-835de39d9b9be1b197e0",
+    "question": "무용학과 편람에서 DAA0038랑 DAA0004 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b8fcc981eccb116bc889"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0874",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DAA0038 발레6, DAA0004 한국무용2.",
+    "pages": [
+      316,
+      317
+    ],
+    "cells": [
+      [
+        317,
+        0,
+        13,
+        3
+      ],
+      [
+        317,
+        0,
+        13,
+        4
+      ],
+      [
+        316,
+        0,
+        3,
+        3
+      ],
+      [
+        316,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3c0f96e62a9dc1f30f4d",
+    "question": "사회학과 편람에서 SOA0084랑 SOA0088 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e5aed3ce963f26ff5136"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0877",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SOA0084 집합행동과사회운동 (캡스톤디자인), SOA0088 젠더사회학 (캡스톤디자인).",
+    "pages": [
+      147
+    ],
+    "cells": [
+      [
+        147,
+        0,
+        10,
+        3
+      ],
+      [
+        147,
+        0,
+        10,
+        4
+      ],
+      [
+        147,
+        0,
+        11,
+        3
+      ],
+      [
+        147,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-593a5bea66110fb685f9",
+    "question": "세무학과 편람에서 TXA0029랑 TXA0028 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a005f64ec0c3fa5814ee"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0881",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 TXA0029 세무학세미나, TXA0028 국제조세법.",
+    "pages": [
+      190
+    ],
+    "cells": [
+      [
+        190,
+        0,
+        16,
+        3
+      ],
+      [
+        190,
+        0,
+        16,
+        4
+      ],
+      [
+        190,
+        0,
+        5,
+        3
+      ],
+      [
+        190,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4523e9d9a5ed44e8d8fc",
+    "question": "우주항공공학부 편람에서 APA1037랑 APA1003 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8547a8318637a21f6304"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0882",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 APA1037 열전달, APA1003 우주항공시스템개론.",
+    "pages": [
+      398
+    ],
+    "cells": [
+      [
+        398,
+        0,
+        13,
+        3
+      ],
+      [
+        398,
+        0,
+        13,
+        4
+      ],
+      [
+        398,
+        0,
+        3,
+        3
+      ],
+      [
+        398,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-df9a0f536a4fee5e1ef5",
+    "question": "스마트오션모빌리티공학과 편람에서 SBA0164랑 SBA0141 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5e392452f25f62041f3b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0889",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SBA0164 공학수학2, SBA0141 오션모빌리티XR(캡스 톤디자인).",
+    "pages": [
+      231,
+      232
+    ],
+    "cells": [
+      [
+        231,
+        0,
+        68,
+        3
+      ],
+      [
+        231,
+        0,
+        68,
+        4
+      ],
+      [
+        232,
+        0,
+        63,
+        3
+      ],
+      [
+        232,
+        0,
+        63,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-398961c528775973c869",
+    "question": "통계학과 편람에서 STA0017랑 STA0054 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8c62c8a6ad38c2e43306"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0891",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 STA0017 통계조사실습 (캡스톤디자인), STA0054 신뢰성이론.",
+    "pages": [
+      195
+    ],
+    "cells": [
+      [
+        195,
+        0,
+        13,
+        3
+      ],
+      [
+        195,
+        0,
+        13,
+        4
+      ],
+      [
+        195,
+        0,
+        24,
+        3
+      ],
+      [
+        195,
+        0,
+        24,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-ad5bca4a9402aa1838dd",
+    "question": "기술경영공학과 편람에서 IMA0026랑 IMA0027 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "86e20d38b02493b9b887"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0893",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 IMA0026 기술창업론, IMA0027 정보기술경영.",
+    "pages": [
+      353,
+      354
+    ],
+    "cells": [
+      [
+        353,
+        0,
+        26,
+        3
+      ],
+      [
+        353,
+        0,
+        26,
+        4
+      ],
+      [
+        354,
+        0,
+        2,
+        3
+      ],
+      [
+        354,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6b23b10fbfaecceecbbb",
+    "question": "음악과 편람에서 MUA0189랑 MUA0734 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5d43173d3bc227312dc5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0900",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MUA0189 실내악4, MUA0734 악기론.",
+    "pages": [
+      295,
+      296
+    ],
+    "cells": [
+      [
+        295,
+        0,
+        17,
+        3
+      ],
+      [
+        295,
+        0,
+        17,
+        4
+      ],
+      [
+        296,
+        0,
+        20,
+        3
+      ],
+      [
+        296,
+        0,
+        20,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-b4fc69859cfb68ceb5c2",
+    "question": "의류학과 편람에서 CTA0201랑 CTA0224 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bc8e84488a681b138575"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0904",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 CTA0201 디지털패션콘텐츠 (캡스톤디자인), CTA0224 패션텍스타일플래닝 (캡스톤디자인).",
+    "pages": [
+      200,
+      201
+    ],
+    "cells": [
+      [
+        200,
+        0,
+        21,
+        3
+      ],
+      [
+        200,
+        0,
+        21,
+        4
+      ],
+      [
+        201,
+        0,
+        2,
+        3
+      ],
+      [
+        201,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-cf2ea6554f4664ea1930",
+    "question": "미디어커뮤니케이션학과 편람에서 MCA0035랑 MCA0119 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b650d3eaa7424096e1c1"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0905",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MCA0035 스피치커뮤니케이션, MCA0119 국제뉴스분석실습.",
+    "pages": [
+      153
+    ],
+    "cells": [
+      [
+        153,
+        0,
+        5,
+        3
+      ],
+      [
+        153,
+        0,
+        5,
+        4
+      ],
+      [
+        153,
+        0,
+        2,
+        3
+      ],
+      [
+        153,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-daa3e40bc732a8d052f8",
+    "question": "미디어커뮤니케이션학과 편람에서 MCA0087랑 MCA0125 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c150094798980a245914"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0906",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MCA0087 미디어와문화, MCA0125 미디어발달사.",
+    "pages": [
+      151,
+      152
+    ],
+    "cells": [
+      [
+        152,
+        0,
+        2,
+        3
+      ],
+      [
+        152,
+        0,
+        2,
+        4
+      ],
+      [
+        151,
+        1,
+        4,
+        3
+      ],
+      [
+        151,
+        1,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-86115785f795a0eb7a63",
+    "question": "에너지융합공학과(계약학과) 편람에서 DHA0077랑 DHA0082 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2ded742bc082176f2c96"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0907",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 DHA0077 진동소음공학, DHA0082 에너지재료공학.",
+    "pages": [
+      427,
+      428
+    ],
+    "cells": [
+      [
+        428,
+        0,
+        3,
+        3
+      ],
+      [
+        428,
+        0,
+        3,
+        4
+      ],
+      [
+        427,
+        0,
+        14,
+        3
+      ],
+      [
+        427,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-45bd16d54f4ca246bf96",
+    "question": "기계공학부 기계공학전공 편람에서 MNA0099랑 MNA0072 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "20a261f8070b12e8aaea"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0908",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MNA0099 첨단재료, MNA0072 스마트제조실습.",
+    "pages": [
+      461,
+      463
+    ],
+    "cells": [
+      [
+        463,
+        0,
+        3,
+        3
+      ],
+      [
+        463,
+        0,
+        3,
+        4
+      ],
+      [
+        461,
+        0,
+        6,
+        3
+      ],
+      [
+        461,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-261e2debedd3333e12ff",
+    "question": "모빌리티기계공학과 편람에서 EOA0005랑 EOA0041 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "097fb879c869064f5635"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0912",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EOA0005 고체역학1, EOA0041 동역학2.",
+    "pages": [
+      409,
+      411
+    ],
+    "cells": [
+      [
+        409,
+        2,
+        6,
+        3
+      ],
+      [
+        409,
+        2,
+        6,
+        4
+      ],
+      [
+        411,
+        0,
+        5,
+        3
+      ],
+      [
+        411,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-d22c0d9b6b52dff4bdc5",
+    "question": "스마트그린공학부 환경에너지공학전공 편람에서 EEA0138랑 EEA0171 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2fe85704090513686ff0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0923",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 EEA0138 환경영향평가와GIS (캡스톤디자인), EEA0171 신재생에너지공학개론 (캡스톤디자인).",
+    "pages": [
+      237
+    ],
+    "cells": [
+      [
+        237,
+        0,
+        21,
+        3
+      ],
+      [
+        237,
+        0,
+        21,
+        4
+      ],
+      [
+        237,
+        0,
+        8,
+        3
+      ],
+      [
+        237,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-30de611260140bebbfb2",
+    "question": "AI전기공학과 편람에서 ESA1121랑 ESA1112 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7e430a06bc3f501d3ec7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0929",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 ESA1121 전력공학2, ESA1112 전력공학1.",
+    "pages": [
+      366,
+      367
+    ],
+    "cells": [
+      [
+        367,
+        0,
+        2,
+        3
+      ],
+      [
+        367,
+        0,
+        2,
+        4
+      ],
+      [
+        366,
+        0,
+        11,
+        3
+      ],
+      [
+        366,
+        0,
+        11,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-642ef723eacb885a8e2e",
+    "question": "신산업융합경영학과(야) 편람에서 NBA0010랑 NBA0072 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6bb8402a6069a2a21f93"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0931",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NBA0010 창업과마케팅, NBA0072 경영학원리콘서트.",
+    "pages": [
+      470
+    ],
+    "cells": [
+      [
+        470,
+        0,
+        12,
+        3
+      ],
+      [
+        470,
+        0,
+        12,
+        4
+      ],
+      [
+        470,
+        0,
+        4,
+        3
+      ],
+      [
+        470,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-33d8830674ade876d9e5",
+    "question": "사학과 편람에서 MHA0088랑 MHA0020 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2967c74d94509fe0a480"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0933",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MHA0088 서양도시의역사와문화, MHA0020 동양근대사.",
+    "pages": [
+      103
+    ],
+    "cells": [
+      [
+        103,
+        0,
+        10,
+        3
+      ],
+      [
+        103,
+        0,
+        10,
+        4
+      ],
+      [
+        103,
+        0,
+        19,
+        3
+      ],
+      [
+        103,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-43297eb8deae940672ff",
+    "question": "간호학과 편람에서 NSA0078랑 NSA0066 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2d4b2f283b11bbf372ae"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0938",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NSA0078 지역사회간호학1, NSA0066 성인간호학4.",
+    "pages": [
+      217,
+      218
+    ],
+    "cells": [
+      [
+        217,
+        0,
+        12,
+        3
+      ],
+      [
+        217,
+        0,
+        12,
+        4
+      ],
+      [
+        218,
+        0,
+        2,
+        3
+      ],
+      [
+        218,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4d0f1a1b82739ef6fd43",
+    "question": "빅데이터창업비즈니스학과 편람에서 BSA0017랑 BSA2041 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "40b1b323b30e69919be9"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0945",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BSA0017 SNS와온라인창업, BSA2041 창업아이템과비즈니스 모델.",
+    "pages": [
+      423
+    ],
+    "cells": [
+      [
+        423,
+        0,
+        3,
+        3
+      ],
+      [
+        423,
+        0,
+        3,
+        4
+      ],
+      [
+        423,
+        0,
+        4,
+        3
+      ],
+      [
+        423,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6d43b010ee4d6b48ed32",
+    "question": "수학과 편람에서 AMA0023랑 AMA0080 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a316538d9fc6b0dac684"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0948",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 AMA0023 위상수학2, AMA0080 현대기하위상.",
+    "pages": [
+      442,
+      443
+    ],
+    "cells": [
+      [
+        442,
+        0,
+        22,
+        3
+      ],
+      [
+        442,
+        0,
+        22,
+        4
+      ],
+      [
+        443,
+        0,
+        13,
+        3
+      ],
+      [
+        443,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2b0d45b1aa44372544fc",
+    "question": "간호학과 편람에서 NSA0129랑 NSA0014 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c35f374dd59b58081ee8"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0950",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NSA0129 지역사회간호학실습 (캡스톤디자인), NSA0014 기본간호학2.",
+    "pages": [
+      217
+    ],
+    "cells": [
+      [
+        217,
+        0,
+        22,
+        3
+      ],
+      [
+        217,
+        0,
+        22,
+        4
+      ],
+      [
+        217,
+        0,
+        2,
+        3
+      ],
+      [
+        217,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6c7513bd6a9c59d7d0d9",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공 편람에서 NCA1005랑 NCA3001 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bc33325d35c329f50033"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0954",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 NCA1005 졸업세미나, NCA3001 피지컬컴퓨팅스튜디오.",
+    "pages": [
+      348,
+      349
+    ],
+    "cells": [
+      [
+        349,
+        0,
+        54,
+        3
+      ],
+      [
+        349,
+        0,
+        54,
+        4
+      ],
+      [
+        348,
+        0,
+        34,
+        3
+      ],
+      [
+        348,
+        0,
+        34,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3f26f7eba7ff1e328fd1",
+    "question": "AI생명과학과 편람에서 BOA2043랑 BOA2031 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "878df58964059f59d996"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0957",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BOA2043 인공지능과생명공학의 이해, BOA2031 미생물학및인공지능 분석.",
+    "pages": [
+      385
+    ],
+    "cells": [
+      [
+        385,
+        0,
+        5,
+        3
+      ],
+      [
+        385,
+        0,
+        5,
+        4
+      ],
+      [
+        385,
+        0,
+        4,
+        3
+      ],
+      [
+        385,
+        0,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-6ad4f338765b8fee110e",
+    "question": "신소재공학부 편람에서 MSA0015랑 MSA0051 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "dbc060e7f04e302822ee"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0972",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 MSA0015 상변태론, MSA0051 재료공학영어1.",
+    "pages": [
+      437
+    ],
+    "cells": [
+      [
+        437,
+        0,
+        24,
+        3
+      ],
+      [
+        437,
+        0,
+        24,
+        4
+      ],
+      [
+        437,
+        0,
+        2,
+        3
+      ],
+      [
+        437,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-5051a12d92cd8ff29b9c",
+    "question": "경영학과 편람에서 BAA0082랑 BAA0011 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "dcafcab1f50dba8a7b06"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0978",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BAA0082 비즈니스컴퓨팅, BAA0011 임금관리.",
+    "pages": [
+      179,
+      180
+    ],
+    "cells": [
+      [
+        179,
+        2,
+        4,
+        3
+      ],
+      [
+        179,
+        2,
+        4,
+        4
+      ],
+      [
+        180,
+        0,
+        33,
+        3
+      ],
+      [
+        180,
+        0,
+        33,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-202a847df633979dc2f1",
+    "question": "생명보건학부 편람에서 BHA1014랑 BHA2008 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "31b50f3d2a7bc92d75b0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0988",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 BHA1014 응용면역학, BHA2008 피부과학.",
+    "pages": [
+      455,
+      456
+    ],
+    "cells": [
+      [
+        456,
+        0,
+        17,
+        3
+      ],
+      [
+        456,
+        0,
+        17,
+        4
+      ],
+      [
+        455,
+        0,
+        21,
+        3
+      ],
+      [
+        455,
+        0,
+        21,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8544b531d96a43c666f6",
+    "question": "특수교육과 편람에서 SEA0264랑 SEA0257 두 과목명을 순서대로 찾아 줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2b5d6ffbe0e872f66b26"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-H26-0999",
+    "suite": "audit_split",
+    "expected": "질문의 학수번호 순서대로 SEA0264 초등국어교육(Capstonedesign), SEA0257 특수교육교육과정론 (어드벤처디자인).",
+    "pages": [
+      114,
+      115
+    ],
+    "cells": [
+      [
+        115,
+        0,
+        2,
+        4
+      ],
+      [
+        115,
+        0,
+        2,
+        5
+      ],
+      [
+        114,
+        0,
+        7,
+        4
+      ],
+      [
+        114,
+        0,
+        7,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-5a24273cc53d7e23c7ca",
+    "question": "사학과에서 실습 과목을 찾는 중이에요. MHA0090가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5efaa107892068a6c153"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      10
+    ],
+    "id": "FIRST-J26-0010",
+    "suite": "additional_holdout",
+    "expected": "MHA0090의 정식 과목명은 서양의인물과사상.",
+    "pages": [
+      104
+    ],
+    "cells": [
+      [
+        104,
+        0,
+        15,
+        3
+      ],
+      [
+        104,
+        0,
+        15,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4712486676a5c932bc28",
+    "question": "인공지능화학공학과에서 실습 과목을 찾는 중이에요. CCA1024가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "44c99c156c05398ea396"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      14
+    ],
+    "id": "FIRST-J26-0014",
+    "suite": "additional_holdout",
+    "expected": "CCA1024의 정식 과목명은 고분자화학.",
+    "pages": [
+      379
+    ],
+    "cells": [
+      [
+        379,
+        0,
+        60,
+        3
+      ],
+      [
+        379,
+        0,
+        60,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a1969985b1f78055ad25",
+    "question": "인공지능화학공학과에서 실습 과목을 찾는 중이에요. CCA1017가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4fb8ace373840a52e6ff"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      20
+    ],
+    "id": "FIRST-J26-0020",
+    "suite": "additional_holdout",
+    "expected": "CCA1017의 정식 과목명은 고체화학.",
+    "pages": [
+      379
+    ],
+    "cells": [
+      [
+        379,
+        0,
+        30,
+        3
+      ],
+      [
+        379,
+        0,
+        30,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-87154056876e3474653c",
+    "question": "교환학점 양식 작성 중인데 문화테크노학과의 문화경영브랜드창업연구 (캡스톤디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ddc7ec44f7975be931ab"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      41
+    ],
+    "id": "FIRST-J26-0041",
+    "suite": "additional_holdout",
+    "expected": "문화경영브랜드창업연구\n(캡스톤디자인) 편성 3학점.",
+    "pages": [
+      467
+    ],
+    "cells": [
+      [
+        467,
+        0,
+        3,
+        3
+      ],
+      [
+        467,
+        0,
+        3,
+        4
+      ],
+      [
+        467,
+        0,
+        3,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-e48079e34f29791b20fd",
+    "question": "저 신소재공학부예요. 이번 상담에서 세라믹개론(MSA0009)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "edad612be7c2f4bd3e1d"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      43
+    ],
+    "id": "FIRST-J26-0043",
+    "suite": "additional_holdout",
+    "expected": "세라믹개론 이론 3시수.",
+    "pages": [
+      437
+    ],
+    "cells": [
+      [
+        437,
+        0,
+        15,
+        3
+      ],
+      [
+        437,
+        0,
+        15,
+        4
+      ],
+      [
+        437,
+        0,
+        15,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-7a5336744b5947998f5f",
+    "question": "저 자산경영빅데이터학과예요. 이번 상담에서 금융기관과자산경영(BMA3025)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f88abdd8eeba077edae6"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      48
+    ],
+    "id": "FIRST-J26-0048",
+    "suite": "additional_holdout",
+    "expected": "금융기관과자산경영 이론 3시수.",
+    "pages": [
+      417
+    ],
+    "cells": [
+      [
+        417,
+        0,
+        3,
+        3
+      ],
+      [
+        417,
+        0,
+        3,
+        4
+      ],
+      [
+        417,
+        0,
+        3,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-fa0a86fcda4f9d31a0fb",
+    "question": "교환학점 양식 작성 중인데 AI전기공학과의 마이크로프로세서 응용실험부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ad3d017e5c8be8da0196"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      60
+    ],
+    "id": "FIRST-J26-0060",
+    "suite": "additional_holdout",
+    "expected": "마이크로프로세서\n응용실험 편성 1학점.",
+    "pages": [
+      367
+    ],
+    "cells": [
+      [
+        367,
+        0,
+        8,
+        3
+      ],
+      [
+        367,
+        0,
+        8,
+        4
+      ],
+      [
+        367,
+        0,
+        8,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-f8823a5f50c52a1b0015",
+    "question": "에너지융합공학과(계약학과)에서 실습 과목을 찾는 중이에요. DHA1046가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1fc9e8be7093e30f2de0"
+    ],
+    "first_saved_location": [
+      "audit-extra-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      63
+    ],
+    "id": "FIRST-J26-0063",
+    "suite": "additional_holdout",
+    "expected": "DHA1046의 정식 과목명은 로봇공학.",
+    "pages": [
+      427
+    ],
+    "cells": [
+      [
+        427,
+        0,
+        7,
+        3
+      ],
+      [
+        427,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-10712c615a09f870e17b",
+    "question": "철학과에서 실습 과목을 찾는 중이에요. PHA0028가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e382eef93bf5890c3fec"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0095",
+    "suite": "additional_holdout",
+    "expected": "PHA0028의 정식 과목명은 환경철학.",
+    "pages": [
+      109
+    ],
+    "cells": [
+      [
+        109,
+        0,
+        7,
+        3
+      ],
+      [
+        109,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-ee8b6fa4772d8cb43b4e",
+    "question": "음악과에서 실습 과목을 찾는 중이에요. MUA0533가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c3bc9dc552086276ce77"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0097",
+    "suite": "additional_holdout",
+    "expected": "MUA0533의 정식 과목명은 오케스트라1.",
+    "pages": [
+      294
+    ],
+    "cells": [
+      [
+        294,
+        0,
+        8,
+        3
+      ],
+      [
+        294,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-fc5d122f907e7c2da8a9",
+    "question": "기초과학부 수리과학전공에서 실습 과목을 찾는 중이에요. MAA2031가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7895cc902231b8bd3375"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0101",
+    "suite": "additional_holdout",
+    "expected": "MAA2031의 정식 과목명은 현대기하위상.",
+    "pages": [
+      324
+    ],
+    "cells": [
+      [
+        324,
+        0,
+        15,
+        4
+      ],
+      [
+        324,
+        0,
+        15,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-b58e969c732a4dba9acc",
+    "question": "교환학점 양식 작성 중인데 스마트그린공학부 건설시스템공학전공의 공학모델링부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4156fdf1dcbb8bb57fa1"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0105",
+    "suite": "additional_holdout",
+    "expected": "공학모델링 편성 3학점.",
+    "pages": [
+      243
+    ],
+    "cells": [
+      [
+        243,
+        2,
+        3,
+        3
+      ],
+      [
+        243,
+        2,
+        3,
+        4
+      ],
+      [
+        243,
+        2,
+        3,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-e334f6645cf7c22eb628",
+    "question": "저 사회복지학과예요. 이번 상담에서 사회복지윤리와철학(CFA0124)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2c5c22d7969dfe44c03a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0110",
+    "suite": "additional_holdout",
+    "expected": "사회복지윤리와철학 이론 3시수.",
+    "pages": [
+      159
+    ],
+    "cells": [
+      [
+        159,
+        0,
+        11,
+        3
+      ],
+      [
+        159,
+        0,
+        11,
+        4
+      ],
+      [
+        159,
+        0,
+        11,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-d9abcd7ebb835d088a6e",
+    "question": "저 유아교육과예요. 이번 상담에서 부모교육(캡스톤디자인)(EDA0119)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "840c155aa1b7cbdde9e5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0111",
+    "suite": "additional_holdout",
+    "expected": "부모교육(캡스톤디자인) 이론 3시수.",
+    "pages": [
+      119
+    ],
+    "cells": [
+      [
+        119,
+        0,
+        21,
+        4
+      ],
+      [
+        119,
+        0,
+        21,
+        5
+      ],
+      [
+        119,
+        0,
+        21,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-be0609ad009a4564f501",
+    "question": "법학과에서 실습 과목을 찾는 중이에요. LAA0093가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8c6124b4916dc4c71039"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0117",
+    "suite": "additional_holdout",
+    "expected": "LAA0093의 정식 과목명은 상법판례(캡스톤디자인).",
+    "pages": [
+      126
+    ],
+    "cells": [
+      [
+        126,
+        0,
+        13,
+        3
+      ],
+      [
+        126,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e143ee251402aa838434",
+    "question": "생명보건학부에서 실습 과목을 찾는 중이에요. BHA2031가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "08a845b5d1648528d469"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0129",
+    "suite": "additional_holdout",
+    "expected": "BHA2031의 정식 과목명은 인체생리학Ⅱ.",
+    "pages": [
+      456
+    ],
+    "cells": [
+      [
+        456,
+        0,
+        10,
+        3
+      ],
+      [
+        456,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-7ada3642850acd643db8",
+    "question": "교환학점 양식 작성 중인데 정보통신공학과의 임베디드시스템설계및실습부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "72ab087407d913e324ba"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0139",
+    "suite": "additional_holdout",
+    "expected": "임베디드시스템설계및실습 편성 3학점.",
+    "pages": [
+      268
+    ],
+    "cells": [
+      [
+        268,
+        0,
+        12,
+        3
+      ],
+      [
+        268,
+        0,
+        12,
+        4
+      ],
+      [
+        268,
+        0,
+        12,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-c99f41a1649325ca3470",
+    "question": "간호학과에서 실습 과목을 찾는 중이에요. NSA0007가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "54ae2ac2e1ec411051da"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0140",
+    "suite": "additional_holdout",
+    "expected": "NSA0007의 정식 과목명은 병리학.",
+    "pages": [
+      216
+    ],
+    "cells": [
+      [
+        216,
+        1,
+        6,
+        3
+      ],
+      [
+        216,
+        1,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8dcbc7c620e693fb329e",
+    "question": "저 철학과예요. 이번 상담에서 중국철학의세계(PHA0081)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b995896d68dd53c615fd"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0149",
+    "suite": "additional_holdout",
+    "expected": "중국철학의세계 이론 3시수.",
+    "pages": [
+      108
+    ],
+    "cells": [
+      [
+        108,
+        0,
+        15,
+        3
+      ],
+      [
+        108,
+        0,
+        15,
+        4
+      ],
+      [
+        108,
+        0,
+        15,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-9f6f3f776992261c6dc4",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공에서 실습 과목을 찾는 중이에요. NCA3004가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "eaf20cab32086aa0064a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0161",
+    "suite": "additional_holdout",
+    "expected": "NCA3004의 정식 과목명은 모바일게임스튜디오.",
+    "pages": [
+      348
+    ],
+    "cells": [
+      [
+        348,
+        0,
+        44,
+        3
+      ],
+      [
+        348,
+        0,
+        44,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-2dc36d990ba86c80db5c",
+    "question": "교환학점 양식 작성 중인데 신소재공학부의 탄소중립소재공학부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bc5c1aa62e70000756d2"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0162",
+    "suite": "additional_holdout",
+    "expected": "탄소중립소재공학 편성 3학점.",
+    "pages": [
+      438
+    ],
+    "cells": [
+      [
+        438,
+        0,
+        13,
+        3
+      ],
+      [
+        438,
+        0,
+        13,
+        4
+      ],
+      [
+        438,
+        0,
+        13,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-576edf84b5f30f616a74",
+    "question": "생명보건학부에서 실습 과목을 찾는 중이에요. BHA7003가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a5d548f9569777a77248"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0190",
+    "suite": "additional_holdout",
+    "expected": "BHA7003의 정식 과목명은 산업위생학.",
+    "pages": [
+      455
+    ],
+    "cells": [
+      [
+        455,
+        0,
+        10,
+        3
+      ],
+      [
+        455,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-321f1bf99a7359bfe1dc",
+    "question": "저 스마트헬스케어학과예요. 이번 상담에서 여가와골프(AHA0114)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "cf373dc759549877c11d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0202",
+    "suite": "additional_holdout",
+    "expected": "여가와골프 이론 3시수.",
+    "pages": [
+      433
+    ],
+    "cells": [
+      [
+        433,
+        0,
+        12,
+        3
+      ],
+      [
+        433,
+        0,
+        12,
+        4
+      ],
+      [
+        433,
+        0,
+        12,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-8f210f6cd8ec4fab00d3",
+    "question": "AI생명과학과에서 실습 과목을 찾는 중이에요. BOA2044가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c73d7ec89be5c6328acb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0203",
+    "suite": "additional_holdout",
+    "expected": "BOA2044의 정식 과목명은 인공지능환경생태학.",
+    "pages": [
+      386
+    ],
+    "cells": [
+      [
+        386,
+        0,
+        3,
+        3
+      ],
+      [
+        386,
+        0,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-b74eee149653133fb872",
+    "question": "교환학점 양식 작성 중인데 기계공학부 스마트제조융합전공의 생체신호분석을위한 인공지능응용부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8877412180f3885d6d3d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0217",
+    "suite": "additional_holdout",
+    "expected": "생체신호분석을위한\n인공지능응용 편성 3학점.",
+    "pages": [
+      393
+    ],
+    "cells": [
+      [
+        393,
+        0,
+        17,
+        3
+      ],
+      [
+        393,
+        0,
+        17,
+        4
+      ],
+      [
+        393,
+        0,
+        17,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-b7a76fbd8e5ffd833e41",
+    "question": "교환학점 양식 작성 중인데 자산경영빅데이터학과의 자산시장론부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a744108fb3fb17bd2fb7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0219",
+    "suite": "additional_holdout",
+    "expected": "자산시장론 편성 3학점.",
+    "pages": [
+      417
+    ],
+    "cells": [
+      [
+        417,
+        0,
+        8,
+        3
+      ],
+      [
+        417,
+        0,
+        8,
+        4
+      ],
+      [
+        417,
+        0,
+        8,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-3d3ca48d65dd23886691",
+    "question": "교환학점 양식 작성 중인데 미디어커뮤니케이션학과의 방송의이해부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4cce41c657efc89a820f"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0239",
+    "suite": "additional_holdout",
+    "expected": "방송의이해 편성 3학점.",
+    "pages": [
+      151
+    ],
+    "cells": [
+      [
+        151,
+        1,
+        6,
+        3
+      ],
+      [
+        151,
+        1,
+        6,
+        4
+      ],
+      [
+        151,
+        1,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-1eedc32597b50dc5b4fd",
+    "question": "저 의류학과예요. 이번 상담에서 패션머천다이징 (캡스톤디자인)(CTA0143)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2764fd3d60a1473f4d6e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0240",
+    "suite": "additional_holdout",
+    "expected": "패션머천다이징\n(캡스톤디자인) 이론 2시수.",
+    "pages": [
+      201
+    ],
+    "cells": [
+      [
+        201,
+        0,
+        4,
+        3
+      ],
+      [
+        201,
+        0,
+        4,
+        4
+      ],
+      [
+        201,
+        0,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-cee94431062fc9f0acf0",
+    "question": "첨단바이오학부 생명보건학전공에서 실습 과목을 찾는 중이에요. LHA4010가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c3183ad260d21f9e3a6b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0241",
+    "suite": "additional_holdout",
+    "expected": "LHA4010의 정식 과목명은 생명보건통계학.",
+    "pages": [
+      342
+    ],
+    "cells": [
+      [
+        342,
+        0,
+        22,
+        4
+      ],
+      [
+        342,
+        0,
+        22,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-79bdee00fedaadfaf5f9",
+    "question": "교환학점 양식 작성 중인데 산업시스템공학과의 제조감성공학부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c684e5a5ebcf33d2c16a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0244",
+    "suite": "additional_holdout",
+    "expected": "제조감성공학 편성 3학점.",
+    "pages": [
+      224
+    ],
+    "cells": [
+      [
+        224,
+        0,
+        24,
+        3
+      ],
+      [
+        224,
+        0,
+        24,
+        4
+      ],
+      [
+        224,
+        0,
+        24,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-6834ee81e067a09af2ae",
+    "question": "법학과에서 실습 과목을 찾는 중이에요. LAA0103가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "3af7c29d1faae9c801a5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0255",
+    "suite": "additional_holdout",
+    "expected": "LAA0103의 정식 과목명은 4차산업혁명과법.",
+    "pages": [
+      125
+    ],
+    "cells": [
+      [
+        125,
+        0,
+        5,
+        3
+      ],
+      [
+        125,
+        0,
+        5,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-858d6e0972516dee4ec1",
+    "question": "유아교육과에서 실습 과목을 찾는 중이에요. EDA0101가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7a376c486c9b0da5aed0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0279",
+    "suite": "additional_holdout",
+    "expected": "EDA0101의 정식 과목명은 지역사회교육지원의이해.",
+    "pages": [
+      120
+    ],
+    "cells": [
+      [
+        120,
+        0,
+        5,
+        4
+      ],
+      [
+        120,
+        0,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-88d405925d5033401b09",
+    "question": "교환학점 양식 작성 중인데 통계학과의 데이터과학입문부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "58b31d2b990e0c6a6fb6"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0284",
+    "suite": "additional_holdout",
+    "expected": "데이터과학입문 편성 3학점.",
+    "pages": [
+      195
+    ],
+    "cells": [
+      [
+        195,
+        0,
+        21,
+        3
+      ],
+      [
+        195,
+        0,
+        21,
+        4
+      ],
+      [
+        195,
+        0,
+        21,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-ac08100443947dd91e34",
+    "question": "독어독문학과에서 실습 과목을 찾는 중이에요. GMA0128가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7ef3d1db5c506ba8042b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0285",
+    "suite": "additional_holdout",
+    "expected": "GMA0128의 정식 과목명은 문화콘텐츠로읽는유럽의다문화.",
+    "pages": [
+      90
+    ],
+    "cells": [
+      [
+        90,
+        0,
+        2,
+        3
+      ],
+      [
+        90,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-c00db02713b5103b8182",
+    "question": "저 신산업융합경영학과(야)예요. 이번 상담에서 아담스미스의이해(NBA0083)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "eea31db1c58bc89131fb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0302",
+    "suite": "additional_holdout",
+    "expected": "아담스미스의이해 이론 3시수.",
+    "pages": [
+      470
+    ],
+    "cells": [
+      [
+        470,
+        0,
+        6,
+        3
+      ],
+      [
+        470,
+        0,
+        6,
+        4
+      ],
+      [
+        470,
+        0,
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-6b7b676d9ae2a49937de",
+    "question": "저 경영학과예요. 이번 상담에서 AI비즈니스(BAA0094)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0b52ad28d85dd0e867b7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0304",
+    "suite": "additional_holdout",
+    "expected": "AI비즈니스 이론 3시수.",
+    "pages": [
+      180
+    ],
+    "cells": [
+      [
+        180,
+        0,
+        21,
+        3
+      ],
+      [
+        180,
+        0,
+        21,
+        4
+      ],
+      [
+        180,
+        0,
+        21,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-34860db0d9aa650ab4ce",
+    "question": "기계공학부 스마트제조융합전공에서 실습 과목을 찾는 중이에요. SMA0024가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "506fbc6fb43ab73896fb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0308",
+    "suite": "additional_holdout",
+    "expected": "SMA0024의 정식 과목명은 진동학.",
+    "pages": [
+      393
+    ],
+    "cells": [
+      [
+        393,
+        0,
+        6,
+        3
+      ],
+      [
+        393,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-24e8433531c5cc804ad3",
+    "question": "저 음악과예요. 이번 상담에서 오페라클래스2(MUA0685)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "063b3776cebd5dab4ebd"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0313",
+    "suite": "additional_holdout",
+    "expected": "오페라클래스2 이론 1시수.",
+    "pages": [
+      297
+    ],
+    "cells": [
+      [
+        297,
+        0,
+        2,
+        3
+      ],
+      [
+        297,
+        0,
+        2,
+        4
+      ],
+      [
+        297,
+        0,
+        2,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-e445756c870b7cf0b636",
+    "question": "중국학과에서 실습 과목을 찾는 중이에요. CNA0088가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2908fc95bc0f6df96c48"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0336",
+    "suite": "additional_holdout",
+    "expected": "CNA0088의 정식 과목명은 무역중국어.",
+    "pages": [
+      142
+    ],
+    "cells": [
+      [
+        142,
+        0,
+        23,
+        3
+      ],
+      [
+        142,
+        0,
+        23,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-0f2d1a4d0b58207bcd6a",
+    "question": "교환학점 양식 작성 중인데 식품영양학과의 식사요법(캡스톤디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c08fd25d7621de846428"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0342",
+    "suite": "additional_holdout",
+    "expected": "식사요법(캡스톤디자인) ※ 편성 3학점.",
+    "pages": [
+      206
+    ],
+    "cells": [
+      [
+        206,
+        0,
+        13,
+        3
+      ],
+      [
+        206,
+        0,
+        13,
+        4
+      ],
+      [
+        206,
+        0,
+        13,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-121c833e836acd759822",
+    "question": "메카융합공학과(야)에서 실습 과목을 찾는 중이에요. MVA0020가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b2dc25651a8bdadde8df"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0350",
+    "suite": "additional_holdout",
+    "expected": "MVA0020의 정식 과목명은 산업과재료.",
+    "pages": [
+      289
+    ],
+    "cells": [
+      [
+        289,
+        0,
+        14,
+        3
+      ],
+      [
+        289,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-16f44cd89c9312ac241b",
+    "question": "교환학점 양식 작성 중인데 첨단소재융합공학과의 하이브리드재료부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "41a186b25d68236fbc4a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0354",
+    "suite": "additional_holdout",
+    "expected": "하이브리드재료 편성 3학점.",
+    "pages": [
+      285
+    ],
+    "cells": [
+      [
+        285,
+        0,
+        39,
+        3
+      ],
+      [
+        285,
+        0,
+        39,
+        4
+      ],
+      [
+        285,
+        0,
+        39,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-ce9aebf486816de33c64",
+    "question": "교환학점 양식 작성 중인데 사회복지학과의 사회복지발달사부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d2b1cc6acf18ad8c25e2"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0369",
+    "suite": "additional_holdout",
+    "expected": "사회복지발달사 편성 3학점.",
+    "pages": [
+      158
+    ],
+    "cells": [
+      [
+        158,
+        2,
+        6,
+        3
+      ],
+      [
+        158,
+        2,
+        6,
+        4
+      ],
+      [
+        158,
+        2,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-b30c07174513a3021db6",
+    "question": "무용학과에서 실습 과목을 찾는 중이에요. DAA0086가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "949830d9e572b5ef02aa"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0370",
+    "suite": "additional_holdout",
+    "expected": "DAA0086의 정식 과목명은 무용필라테스기능과역할.",
+    "pages": [
+      317
+    ],
+    "cells": [
+      [
+        317,
+        0,
+        10,
+        3
+      ],
+      [
+        317,
+        0,
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-8b622b3d8a228e9aced7",
+    "question": "저 첨단바이오학부 미생물생명공학전공예요. 이번 상담에서 미생물생태학(MRA3005)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "9f32064c7d4ab185839a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0377",
+    "suite": "additional_holdout",
+    "expected": "미생물생태학 이론 3시수.",
+    "pages": [
+      337
+    ],
+    "cells": [
+      [
+        337,
+        0,
+        12,
+        4
+      ],
+      [
+        337,
+        0,
+        12,
+        5
+      ],
+      [
+        337,
+        0,
+        12,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-222f63278fb50f8fd94b",
+    "question": "교환학점 양식 작성 중인데 기계공학부 기계공학전공의 자동화시스템설계부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4c56497bbc1ded03ea60"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0378",
+    "suite": "additional_holdout",
+    "expected": "자동화시스템설계 편성 3학점.",
+    "pages": [
+      462
+    ],
+    "cells": [
+      [
+        462,
+        0,
+        21,
+        3
+      ],
+      [
+        462,
+        0,
+        21,
+        4
+      ],
+      [
+        462,
+        0,
+        21,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-92bc16e0fdb5b82b455e",
+    "question": "교환학점 양식 작성 중인데 건축학부 건축공학전공(4년제)의 건축설비1부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c2166ffcc9f311b2a24b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0380",
+    "suite": "additional_holdout",
+    "expected": "건축설비1 편성 3학점.",
+    "pages": [
+      252
+    ],
+    "cells": [
+      [
+        252,
+        0,
+        3,
+        3
+      ],
+      [
+        252,
+        0,
+        3,
+        4
+      ],
+      [
+        252,
+        0,
+        3,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-87d18ca6f7bf7705dc14",
+    "question": "특수교육과에서 실습 과목을 찾는 중이에요. SEA0244가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "29f82eea97c6b17cfee5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0381",
+    "suite": "additional_holdout",
+    "expected": "SEA0244의 정식 과목명은 학습장애학생교육.",
+    "pages": [
+      113
+    ],
+    "cells": [
+      [
+        113,
+        1,
+        7,
+        4
+      ],
+      [
+        113,
+        1,
+        7,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-c4ed3a9c329377cf0364",
+    "question": "교환학점 양식 작성 중인데 특수교육과의 특수교육론부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "9dd85d92f9149ee572c2"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0387",
+    "suite": "additional_holdout",
+    "expected": "특수교육론 편성 3학점.",
+    "pages": [
+      114
+    ],
+    "cells": [
+      [
+        114,
+        0,
+        8,
+        4
+      ],
+      [
+        114,
+        0,
+        8,
+        5
+      ],
+      [
+        114,
+        0,
+        8,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-c5a6add2d77eb0252743",
+    "question": "교환학점 양식 작성 중인데 미술학과의 기초한국화1부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "041da24ecb8f2b7a7c56"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0398",
+    "suite": "additional_holdout",
+    "expected": "기초한국화1 편성 3학점.",
+    "pages": [
+      302
+    ],
+    "cells": [
+      [
+        302,
+        1,
+        15,
+        3
+      ],
+      [
+        302,
+        1,
+        15,
+        4
+      ],
+      [
+        302,
+        1,
+        15,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-c33d62d298da052d6393",
+    "question": "저 특수교육과예요. 이번 상담에서 졸업시험(SEA0260)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c97ec4a3960860ff235e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0406",
+    "suite": "additional_holdout",
+    "expected": "졸업시험 이론 0시수.",
+    "pages": [
+      114
+    ],
+    "cells": [
+      [
+        114,
+        0,
+        6,
+        4
+      ],
+      [
+        114,
+        0,
+        6,
+        5
+      ],
+      [
+        114,
+        0,
+        6,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-8a4808ef2dc207c39cbf",
+    "question": "스마트오션모빌리티공학과에서 실습 과목을 찾는 중이에요. SBA0156가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2fdc6d721b1db0413534"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0429",
+    "suite": "additional_holdout",
+    "expected": "SBA0156의 정식 과목명은 오션모빌리티의장.",
+    "pages": [
+      232
+    ],
+    "cells": [
+      [
+        232,
+        0,
+        54,
+        3
+      ],
+      [
+        232,
+        0,
+        54,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-f8bb4b5030605cf1d5ef",
+    "question": "교환학점 양식 작성 중인데 영어영문학과의 AI영어커뮤니케이션부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "70211551a298cf51dc50"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0430",
+    "suite": "additional_holdout",
+    "expected": "AI영어커뮤니케이션 편성 3학점.",
+    "pages": [
+      84
+    ],
+    "cells": [
+      [
+        84,
+        1,
+        11,
+        3
+      ],
+      [
+        84,
+        1,
+        11,
+        4
+      ],
+      [
+        84,
+        1,
+        11,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-827e096dd850ec06752c",
+    "question": "교환학점 양식 작성 중인데 산업시스템공학과의 기술경영특수논제부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d6c6804e0f024c54a435"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0436",
+    "suite": "additional_holdout",
+    "expected": "기술경영특수논제 편성 3학점.",
+    "pages": [
+      225
+    ],
+    "cells": [
+      [
+        225,
+        0,
+        6,
+        3
+      ],
+      [
+        225,
+        0,
+        6,
+        4
+      ],
+      [
+        225,
+        0,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-521bcc4c871d5757d15a",
+    "question": "건축학부 건축학전공(5년제)에서 실습 과목을 찾는 중이에요. ARA0116가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e0c9df13bcc2a1370673"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0439",
+    "suite": "additional_holdout",
+    "expected": "ARA0116의 정식 과목명은 건축개론.",
+    "pages": [
+      256
+    ],
+    "cells": [
+      [
+        256,
+        2,
+        2,
+        3
+      ],
+      [
+        256,
+        2,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-ecd016a1fe6ea0969908",
+    "question": "미술학과에서 실습 과목을 찾는 중이에요. FAA0157가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1ca81408513dab81193b"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0449",
+    "suite": "additional_holdout",
+    "expected": "FAA0157의 정식 과목명은 회화실기2.",
+    "pages": [
+      303
+    ],
+    "cells": [
+      [
+        303,
+        0,
+        55,
+        3
+      ],
+      [
+        303,
+        0,
+        55,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-4dfa3a3f89f06a0e968a",
+    "question": "기초과학부 반도체물리학전공에서 실습 과목을 찾는 중이에요. SPA3013가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "26f1eec628baab258028"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0461",
+    "suite": "additional_holdout",
+    "expected": "SPA3013의 정식 과목명은 수리물리학2.",
+    "pages": [
+      328
+    ],
+    "cells": [
+      [
+        328,
+        0,
+        14,
+        4
+      ],
+      [
+        328,
+        0,
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-c02e51950bb491444166",
+    "question": "교환학점 양식 작성 중인데 반도체물리학과의 전자기학2부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "903e2524b8dd72f00c9d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0470",
+    "suite": "additional_holdout",
+    "expected": "전자기학2 편성 3학점.",
+    "pages": [
+      446
+    ],
+    "cells": [
+      [
+        446,
+        0,
+        12,
+        3
+      ],
+      [
+        446,
+        0,
+        12,
+        4
+      ],
+      [
+        446,
+        0,
+        12,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-35982066bd9127c32162",
+    "question": "교환학점 양식 작성 중인데 생물학화학융합학부의 식물다양성및분류부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "9f618eac71d6e6d64e5f"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0475",
+    "suite": "additional_holdout",
+    "expected": "식물다양성및분류 ※ 편성 3학점.",
+    "pages": [
+      451
+    ],
+    "cells": [
+      [
+        451,
+        0,
+        6,
+        3
+      ],
+      [
+        451,
+        0,
+        6,
+        4
+      ],
+      [
+        451,
+        0,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-c1c82cb6e9ad2c045cfb",
+    "question": "저 기초과학부 수리과학전공예요. 이번 상담에서 위상수학1(MAA2017)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1c34fc14421c7e0a6daa"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0476",
+    "suite": "additional_holdout",
+    "expected": "위상수학1 이론 3시수.",
+    "pages": [
+      323
+    ],
+    "cells": [
+      [
+        323,
+        0,
+        22,
+        4
+      ],
+      [
+        323,
+        0,
+        22,
+        5
+      ],
+      [
+        323,
+        0,
+        22,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-e2e02d80c30c9521074f",
+    "question": "저 일어일문학과예요. 이번 상담에서 일문학사2(캡스톤디자인)(JPA0100)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ef555cd5e4fc36f3e1e2"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0480",
+    "suite": "additional_holdout",
+    "expected": "일문학사2(캡스톤디자인) 이론 3시수.",
+    "pages": [
+      99
+    ],
+    "cells": [
+      [
+        99,
+        0,
+        22,
+        3
+      ],
+      [
+        99,
+        0,
+        22,
+        4
+      ],
+      [
+        99,
+        0,
+        22,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-a41b10e612bad74ba0d8",
+    "question": "경영학과에서 실습 과목을 찾는 중이에요. BAA0021가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "472a8f97408ae3fec653"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0483",
+    "suite": "additional_holdout",
+    "expected": "BAA0021의 정식 과목명은 조직심리학.",
+    "pages": [
+      180
+    ],
+    "cells": [
+      [
+        180,
+        0,
+        13,
+        3
+      ],
+      [
+        180,
+        0,
+        13,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-326782d656a64f3179ac",
+    "question": "교환학점 양식 작성 중인데 무용학과의 발레8부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0adb5f15bf04e9111e25"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0490",
+    "suite": "additional_holdout",
+    "expected": "발레8 편성 2학점.",
+    "pages": [
+      318
+    ],
+    "cells": [
+      [
+        318,
+        0,
+        4,
+        3
+      ],
+      [
+        318,
+        0,
+        4,
+        4
+      ],
+      [
+        318,
+        0,
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-18faf46fdb31d9bf73db",
+    "question": "저 철학과예요. 이번 상담에서 서양철학의흐름(PHA0001)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b9dea0250c15849e3351"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0501",
+    "suite": "additional_holdout",
+    "expected": "서양철학의흐름 이론 3시수.",
+    "pages": [
+      108
+    ],
+    "cells": [
+      [
+        108,
+        0,
+        2,
+        3
+      ],
+      [
+        108,
+        0,
+        2,
+        4
+      ],
+      [
+        108,
+        0,
+        2,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-09924274ed260960eccc",
+    "question": "교환학점 양식 작성 중인데 체육학과의 체육진로설계1 (어드벤처디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "31bf2016d091f384d037"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0514",
+    "suite": "additional_holdout",
+    "expected": "체육진로설계1\n(어드벤처디자인) 편성 2학점.",
+    "pages": [
+      210
+    ],
+    "cells": [
+      [
+        210,
+        2,
+        6,
+        3
+      ],
+      [
+        210,
+        2,
+        6,
+        4
+      ],
+      [
+        210,
+        2,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-df7b2bedadada9fd5334",
+    "question": "교환학점 양식 작성 중인데 AI전기공학과의 피지컬AI응용부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c0912c33f6ad3ef65579"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0528",
+    "suite": "additional_holdout",
+    "expected": "피지컬AI응용 편성 3학점.",
+    "pages": [
+      367
+    ],
+    "cells": [
+      [
+        367,
+        0,
+        13,
+        3
+      ],
+      [
+        367,
+        0,
+        13,
+        4
+      ],
+      [
+        367,
+        0,
+        13,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-cfcc35fd08d91fef688a",
+    "question": "무용학과에서 실습 과목을 찾는 중이에요. DAA0053가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "161468033d3fcd7726c9"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0576",
+    "suite": "additional_holdout",
+    "expected": "DAA0053의 정식 과목명은 무용비평.",
+    "pages": [
+      318
+    ],
+    "cells": [
+      [
+        318,
+        0,
+        2,
+        3
+      ],
+      [
+        318,
+        0,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-a18a8e0b3f5bc963a2fb",
+    "question": "교환학점 양식 작성 중인데 첨단바이오학부 생명보건학전공의 생기기분석학부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "90757b79f0a97c85d64a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0577",
+    "suite": "additional_holdout",
+    "expected": "생기기분석학 편성 3학점.",
+    "pages": [
+      343
+    ],
+    "cells": [
+      [
+        343,
+        0,
+        4,
+        4
+      ],
+      [
+        343,
+        0,
+        4,
+        5
+      ],
+      [
+        343,
+        0,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-4daa001f70fba34a4704",
+    "question": "저 건축학부 건축공학전공(4년제)예요. 이번 상담에서 건축ICT응용(AEA0174)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "77a673745964156d0e36"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0599",
+    "suite": "additional_holdout",
+    "expected": "건축ICT응용 이론 2시수.",
+    "pages": [
+      251
+    ],
+    "cells": [
+      [
+        251,
+        1,
+        12,
+        3
+      ],
+      [
+        251,
+        1,
+        12,
+        4
+      ],
+      [
+        251,
+        1,
+        12,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-08c3529bf8baf00c3ed7",
+    "question": "교환학점 양식 작성 중인데 신산업융합경영학과(야)의 현장역량강화학습2부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2a86c7332538db0cf2bf"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0608",
+    "suite": "additional_holdout",
+    "expected": "현장역량강화학습2 편성 3학점.",
+    "pages": [
+      470
+    ],
+    "cells": [
+      [
+        470,
+        0,
+        11,
+        3
+      ],
+      [
+        470,
+        0,
+        11,
+        4
+      ],
+      [
+        470,
+        0,
+        11,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-0ff2bda1374f2535af57",
+    "question": "저 국제관계학과예요. 이번 상담에서 국제금융의이해(IRA0108)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "198f64d951ce0e753618"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0610",
+    "suite": "additional_holdout",
+    "expected": "국제금융의이해 이론 3시수.",
+    "pages": [
+      137
+    ],
+    "cells": [
+      [
+        137,
+        0,
+        16,
+        3
+      ],
+      [
+        137,
+        0,
+        16,
+        4
+      ],
+      [
+        137,
+        0,
+        16,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-c042b41d08ac7688d8aa",
+    "question": "저 독어독문학과예요. 이번 상담에서 초급독일어II(GMA0110)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a71d069c8fcbc793074f"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0620",
+    "suite": "additional_holdout",
+    "expected": "초급독일어II 이론 3시수.",
+    "pages": [
+      88
+    ],
+    "cells": [
+      [
+        88,
+        2,
+        4,
+        3
+      ],
+      [
+        88,
+        2,
+        4,
+        4
+      ],
+      [
+        88,
+        2,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-1962598518756de37234",
+    "question": "교환학점 양식 작성 중인데 식품영양학과의 식품미생물학실험 (어드벤처디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "58f69fecc25473e3769a"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0622",
+    "suite": "additional_holdout",
+    "expected": "식품미생물학실험\n(어드벤처디자인) 편성 2학점.",
+    "pages": [
+      206
+    ],
+    "cells": [
+      [
+        206,
+        0,
+        5,
+        3
+      ],
+      [
+        206,
+        0,
+        5,
+        4
+      ],
+      [
+        206,
+        0,
+        5,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-7651e0db518ac0771b00",
+    "question": "스마트오션모빌리티공학과에서 실습 과목을 찾는 중이에요. SBA0145가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "67b181ed33e8468e0130"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0634",
+    "suite": "additional_holdout",
+    "expected": "SBA0145의 정식 과목명은 오션모빌리티복원성.",
+    "pages": [
+      231
+    ],
+    "cells": [
+      [
+        231,
+        0,
+        48,
+        3
+      ],
+      [
+        231,
+        0,
+        48,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-3beb643451163a3c73c8",
+    "question": "생물학화학융합학부에서 실습 과목을 찾는 중이에요. CBA4733가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "872aab15a848aa0ad261"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0646",
+    "suite": "additional_holdout",
+    "expected": "CBA4733의 정식 과목명은 유기화학2 ※.",
+    "pages": [
+      451
+    ],
+    "cells": [
+      [
+        451,
+        0,
+        18,
+        3
+      ],
+      [
+        451,
+        0,
+        18,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-18f9ddd83a02fbe19028",
+    "question": "저 글로벌비즈니스학부예요. 이번 상담에서 노동경제학(GBA1011)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fbdde8a632b3da81035e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0647",
+    "suite": "additional_holdout",
+    "expected": "노동경제학 이론 3시수.",
+    "pages": [
+      169
+    ],
+    "cells": [
+      [
+        169,
+        0,
+        12,
+        3
+      ],
+      [
+        169,
+        0,
+        12,
+        4
+      ],
+      [
+        169,
+        0,
+        12,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-a716032ccbd1fb0c511a",
+    "question": "의류학과에서 실습 과목을 찾는 중이에요. CTA0211가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0c2a14f969664a205e46"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0648",
+    "suite": "additional_holdout",
+    "expected": "CTA0211의 정식 과목명은 의류소재구성및염색\n(어드벤처디자인).",
+    "pages": [
+      200
+    ],
+    "cells": [
+      [
+        200,
+        0,
+        7,
+        3
+      ],
+      [
+        200,
+        0,
+        7,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-c377d9f0b4e7c8e45814",
+    "question": "교환학점 양식 작성 중인데 문화테크노학과의 졸업기획프로젝트1부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1a8d45f713d052fbef0d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0655",
+    "suite": "additional_holdout",
+    "expected": "졸업기획프로젝트1 편성 1학점.",
+    "pages": [
+      467
+    ],
+    "cells": [
+      [
+        467,
+        0,
+        8,
+        3
+      ],
+      [
+        467,
+        0,
+        8,
+        4
+      ],
+      [
+        467,
+        0,
+        8,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-4c4327296f116d99cc55",
+    "question": "교환학점 양식 작성 중인데 기술경영공학과의 공급사슬전략론부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c3f899192a16d3448f95"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0660",
+    "suite": "additional_holdout",
+    "expected": "공급사슬전략론 편성 3학점.",
+    "pages": [
+      353
+    ],
+    "cells": [
+      [
+        353,
+        0,
+        12,
+        3
+      ],
+      [
+        353,
+        0,
+        12,
+        4
+      ],
+      [
+        353,
+        0,
+        12,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-51e3cf61c25d6baf47d1",
+    "question": "저 기계공학부 기계공학전공예요. 이번 상담에서 열유체장치설계(캡스톤디자 인)(MNA0098)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "3ccbb153fe827f6ebdd4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0668",
+    "suite": "additional_holdout",
+    "expected": "열유체장치설계(캡스톤디자\n인) 이론 3시수.",
+    "pages": [
+      463
+    ],
+    "cells": [
+      [
+        463,
+        0,
+        9,
+        3
+      ],
+      [
+        463,
+        0,
+        9,
+        4
+      ],
+      [
+        463,
+        0,
+        9,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-f36486c9c6a69fc35892",
+    "question": "교환학점 양식 작성 중인데 스마트그린공학부 건설시스템공학전공의 토질역학2부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7f19713bfdd94f89677d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0672",
+    "suite": "additional_holdout",
+    "expected": "토질역학2 편성 3학점.",
+    "pages": [
+      244
+    ],
+    "cells": [
+      [
+        244,
+        0,
+        10,
+        3
+      ],
+      [
+        244,
+        0,
+        10,
+        4
+      ],
+      [
+        244,
+        0,
+        10,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-69a0ea7db9b18a62a713",
+    "question": "저 산업디자인학과예요. 이번 상담에서 환경공예디자인2(DEA0276)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "54dfdf4dbe42613f8558"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0682",
+    "suite": "additional_holdout",
+    "expected": "환경공예디자인2 이론 0시수.",
+    "pages": [
+      312
+    ],
+    "cells": [
+      [
+        312,
+        0,
+        12,
+        3
+      ],
+      [
+        312,
+        0,
+        12,
+        4
+      ],
+      [
+        312,
+        0,
+        12,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-238e390ef8e896f21b1d",
+    "question": "저 국어국문학과예요. 이번 상담에서 국문학강독(KLA0006)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7d8e7a15ab7f02302226"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0688",
+    "suite": "additional_holdout",
+    "expected": "국문학강독 이론 3시수.",
+    "pages": [
+      81
+    ],
+    "cells": [
+      [
+        81,
+        0,
+        10,
+        3
+      ],
+      [
+        81,
+        0,
+        10,
+        4
+      ],
+      [
+        81,
+        0,
+        10,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-78692d0f6af9a92d1d90",
+    "question": "저 영어영문학과예요. 이번 상담에서 영어학특강(ENA0138)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c9d8b1bfde5840b38494"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0691",
+    "suite": "additional_holdout",
+    "expected": "영어학특강 이론 3시수.",
+    "pages": [
+      85
+    ],
+    "cells": [
+      [
+        85,
+        0,
+        22,
+        3
+      ],
+      [
+        85,
+        0,
+        22,
+        4
+      ],
+      [
+        85,
+        0,
+        22,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-5ece788a16e807ee44d1",
+    "question": "교환학점 양식 작성 중인데 빅데이터창업비즈니스학과의 창업자금조달론1부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "35439310017dd5619736"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0693",
+    "suite": "additional_holdout",
+    "expected": "창업자금조달론1 편성 3학점.",
+    "pages": [
+      423
+    ],
+    "cells": [
+      [
+        423,
+        0,
+        2,
+        3
+      ],
+      [
+        423,
+        0,
+        2,
+        4
+      ],
+      [
+        423,
+        0,
+        2,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-5a3557743a828b78308d",
+    "question": "첨단소재융합공학과에서 실습 과목을 찾는 중이에요. LMA0031가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "135e9f7e7f98c9b74949"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0697",
+    "suite": "additional_holdout",
+    "expected": "LMA0031의 정식 과목명은 재료공학세미나.",
+    "pages": [
+      285
+    ],
+    "cells": [
+      [
+        285,
+        0,
+        42,
+        3
+      ],
+      [
+        285,
+        0,
+        42,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-187620886d7bcd64b81c",
+    "question": "저 식품영양학과예요. 이번 상담에서 영양판정및실습(FNA0077)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "4d7cf24d3f3776522819"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0699",
+    "suite": "additional_holdout",
+    "expected": "영양판정및실습 이론 2시수.",
+    "pages": [
+      206
+    ],
+    "cells": [
+      [
+        206,
+        0,
+        19,
+        3
+      ],
+      [
+        206,
+        0,
+        19,
+        4
+      ],
+      [
+        206,
+        0,
+        19,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-9b9f1b8726e065e97393",
+    "question": "저 산업디자인학과예요. 이번 상담에서 가구디자인워크샵1 (캡스톤디자인)(DEA0317)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a91e254bec43489c03a7"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0721",
+    "suite": "additional_holdout",
+    "expected": "가구디자인워크샵1\n(캡스톤디자인) 이론 0시수.",
+    "pages": [
+      311
+    ],
+    "cells": [
+      [
+        311,
+        0,
+        6,
+        3
+      ],
+      [
+        311,
+        0,
+        6,
+        4
+      ],
+      [
+        311,
+        0,
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-e956cf7d573218ec95ff",
+    "question": "교환학점 양식 작성 중인데 우주항공공학부의 가스터빈부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "88499ce83af0d97e38e5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0724",
+    "suite": "additional_holdout",
+    "expected": "가스터빈 편성 3학점.",
+    "pages": [
+      399
+    ],
+    "cells": [
+      [
+        399,
+        0,
+        5,
+        3
+      ],
+      [
+        399,
+        0,
+        5,
+        4
+      ],
+      [
+        399,
+        0,
+        5,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-9d84d688129292b97487",
+    "question": "국제관계학과에서 실습 과목을 찾는 중이에요. IRA0086가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "66871039e3dd633ce46d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0736",
+    "suite": "additional_holdout",
+    "expected": "IRA0086의 정식 과목명은 미국지역연구.",
+    "pages": [
+      137
+    ],
+    "cells": [
+      [
+        137,
+        0,
+        19,
+        3
+      ],
+      [
+        137,
+        0,
+        19,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-839da8536c019d96d258",
+    "question": "저 사회학과예요. 이번 상담에서 범죄사회학(SOA0089)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5bd146f061ef41778eef"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0738",
+    "suite": "additional_holdout",
+    "expected": "범죄사회학 이론 3시수.",
+    "pages": [
+      147
+    ],
+    "cells": [
+      [
+        147,
+        0,
+        12,
+        3
+      ],
+      [
+        147,
+        0,
+        12,
+        4
+      ],
+      [
+        147,
+        0,
+        12,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-3efeb3498985ef31bee1",
+    "question": "교환학점 양식 작성 중인데 첨단바이오학부 미생물생명공학전공의 일반미생물학2부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "098aa53e0fad9feb7372"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0758",
+    "suite": "additional_holdout",
+    "expected": "일반미생물학2 편성 3학점.",
+    "pages": [
+      337
+    ],
+    "cells": [
+      [
+        337,
+        0,
+        8,
+        4
+      ],
+      [
+        337,
+        0,
+        8,
+        5
+      ],
+      [
+        337,
+        0,
+        8,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-c4e6f065619aa22a412a",
+    "question": "글로벌비즈니스학부에서 실습 과목을 찾는 중이에요. GBA2003가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6d706f3bd36399085733"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0759",
+    "suite": "additional_holdout",
+    "expected": "GBA2003의 정식 과목명은 생명보험론.",
+    "pages": [
+      170
+    ],
+    "cells": [
+      [
+        170,
+        2,
+        8,
+        3
+      ],
+      [
+        170,
+        2,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-79d9f0bae52318915b1e",
+    "question": "저 통계학과예요. 이번 상담에서 빅데이터프로그래밍2(STA0065)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "b9e475e0c5cec2d148ee"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0764",
+    "suite": "additional_holdout",
+    "expected": "빅데이터프로그래밍2 이론 3시수.",
+    "pages": [
+      195
+    ],
+    "cells": [
+      [
+        195,
+        0,
+        10,
+        3
+      ],
+      [
+        195,
+        0,
+        10,
+        4
+      ],
+      [
+        195,
+        0,
+        10,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-b6040321bb559b5f1fde",
+    "question": "메타융합콘텐츠학부 메타융합콘텐츠전공에서 실습 과목을 찾는 중이에요. NCA2018가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fba5a4dd1046762d7f60"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0780",
+    "suite": "additional_holdout",
+    "expected": "NCA2018의 정식 과목명은 AI기반인터랙티브\n콘텐츠개발.",
+    "pages": [
+      349
+    ],
+    "cells": [
+      [
+        349,
+        0,
+        8,
+        3
+      ],
+      [
+        349,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-e17832c29aa09f04d07e",
+    "question": "저 간호학과예요. 이번 상담에서 간호와창업(NSA0142)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f17f75327a9772cc4eb5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0794",
+    "suite": "additional_holdout",
+    "expected": "간호와창업 이론 1시수.",
+    "pages": [
+      216
+    ],
+    "cells": [
+      [
+        216,
+        1,
+        8,
+        3
+      ],
+      [
+        216,
+        1,
+        8,
+        4
+      ],
+      [
+        216,
+        1,
+        8,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-2b16baee15bfee234e80",
+    "question": "저 의류학과예요. 이번 상담에서 3D패션크리에이션 (어드벤처디자인)(CTA0192)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a23c4044db3e9fe731eb"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0795",
+    "suite": "additional_holdout",
+    "expected": "3D패션크리에이션\n(어드벤처디자인) 이론 2시수.",
+    "pages": [
+      200
+    ],
+    "cells": [
+      [
+        200,
+        0,
+        10,
+        3
+      ],
+      [
+        200,
+        0,
+        10,
+        4
+      ],
+      [
+        200,
+        0,
+        10,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-24d2524159b6de989c49",
+    "question": "저 건축학부 건축학전공(5년제)예요. 이번 상담에서 건축철근콘크리트 및 철골구조(ARA0111)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "1b75a62d5aa1a9728e24"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0798",
+    "suite": "additional_holdout",
+    "expected": "건축철근콘크리트 및\n철골구조 이론 3시수.",
+    "pages": [
+      257
+    ],
+    "cells": [
+      [
+        257,
+        0,
+        15,
+        3
+      ],
+      [
+        257,
+        0,
+        15,
+        4
+      ],
+      [
+        257,
+        0,
+        15,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-ec5b813ad73163baeb07",
+    "question": "교환학점 양식 작성 중인데 에너지융합공학과(계약학과)의 경영전략과혁신부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c24b9ee01856575bed8d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0826",
+    "suite": "additional_holdout",
+    "expected": "경영전략과혁신 편성 3학점.",
+    "pages": [
+      427
+    ],
+    "cells": [
+      [
+        427,
+        0,
+        20,
+        3
+      ],
+      [
+        427,
+        0,
+        20,
+        4
+      ],
+      [
+        427,
+        0,
+        20,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-4934d3951c1959d978d9",
+    "question": "저 기초과학부 수리과학전공예요. 이번 상담에서 위상수학2(MAA2022)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "38168606bf61fa31cce5"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0848",
+    "suite": "additional_holdout",
+    "expected": "위상수학2 이론 3시수.",
+    "pages": [
+      324
+    ],
+    "cells": [
+      [
+        324,
+        0,
+        6,
+        4
+      ],
+      [
+        324,
+        0,
+        6,
+        5
+      ],
+      [
+        324,
+        0,
+        6,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-9567e0e8c4f161c0e2b4",
+    "question": "저 산업디자인학과예요. 이번 상담에서 인더스트리얼디자인 스튜디오2(캡스톤디자인)(DEA0304)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "509e8a6ee9b13ecaed87"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0856",
+    "suite": "additional_holdout",
+    "expected": "인더스트리얼디자인\n스튜디오2(캡스톤디자인) 이론 0시수.",
+    "pages": [
+      311
+    ],
+    "cells": [
+      [
+        311,
+        0,
+        10,
+        3
+      ],
+      [
+        311,
+        0,
+        10,
+        4
+      ],
+      [
+        311,
+        0,
+        10,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-e385d97ec78d9cb9c4ce",
+    "question": "첨단소재융합공학과에서 실습 과목을 찾는 중이에요. LMA0001가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "965040dc4af47c1adae6"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0860",
+    "suite": "additional_holdout",
+    "expected": "LMA0001의 정식 과목명은 첨단소재공학개론1.",
+    "pages": [
+      284
+    ],
+    "cells": [
+      [
+        284,
+        1,
+        3,
+        3
+      ],
+      [
+        284,
+        1,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-54713de99e32cba8cd49",
+    "question": "기초과학부 에너지화학전공에서 실습 과목을 찾는 중이에요. CMA4013가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f1169f8caddbc75a635e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0866",
+    "suite": "additional_holdout",
+    "expected": "CMA4013의 정식 과목명은 유기정성분석.",
+    "pages": [
+      333
+    ],
+    "cells": [
+      [
+        333,
+        0,
+        8,
+        4
+      ],
+      [
+        333,
+        0,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "key": "primer-0474d24ab005d5aeda67",
+    "question": "교환학점 양식 작성 중인데 문화테크노학과의 공간조명계획연구(캡스톤디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "8d692c63b2c1fd86b9ae"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0868",
+    "suite": "additional_holdout",
+    "expected": "공간조명계획연구(캡스톤디자인) 편성 3학점.",
+    "pages": [
+      467
+    ],
+    "cells": [
+      [
+        467,
+        0,
+        2,
+        3
+      ],
+      [
+        467,
+        0,
+        2,
+        4
+      ],
+      [
+        467,
+        0,
+        2,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-4240f726412e69b386c2",
+    "question": "저 스마트그린공학부 환경에너지공학전공예요. 이번 상담에서 환경유체역학(EEA0170)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0f523d46e463f6cbfca0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0883",
+    "suite": "additional_holdout",
+    "expected": "환경유체역학 이론 3시수.",
+    "pages": [
+      237
+    ],
+    "cells": [
+      [
+        237,
+        0,
+        6,
+        3
+      ],
+      [
+        237,
+        0,
+        6,
+        4
+      ],
+      [
+        237,
+        0,
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-d4d496202657e79cfe72",
+    "question": "저 국어국문학과예요. 이번 상담에서 화법과표현(KLA0047)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "e24f1523c5eb3d8e5ff8"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0892",
+    "suite": "additional_holdout",
+    "expected": "화법과표현 이론 3시수.",
+    "pages": [
+      81
+    ],
+    "cells": [
+      [
+        81,
+        0,
+        21,
+        3
+      ],
+      [
+        81,
+        0,
+        21,
+        4
+      ],
+      [
+        81,
+        0,
+        21,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-7694e20a872aa0b8c290",
+    "question": "자산경영빅데이터학과에서 실습 과목을 찾는 중이에요. BMA3006가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "23da8fb709bcb63d0a35"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0901",
+    "suite": "additional_holdout",
+    "expected": "BMA3006의 정식 과목명은 주식거래의이해.",
+    "pages": [
+      417
+    ],
+    "cells": [
+      [
+        417,
+        0,
+        14,
+        3
+      ],
+      [
+        417,
+        0,
+        14,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-1c7d9acc8756ba9ffb7c",
+    "question": "저 기초과학부 에너지화학전공예요. 이번 상담에서 화학기기분석1(CMA4016)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "eb7bd27bb311057d475d"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0909",
+    "suite": "additional_holdout",
+    "expected": "화학기기분석1 이론 3시수.",
+    "pages": [
+      333
+    ],
+    "cells": [
+      [
+        333,
+        0,
+        11,
+        4
+      ],
+      [
+        333,
+        0,
+        11,
+        5
+      ],
+      [
+        333,
+        0,
+        11,
+        8
+      ]
+    ]
+  },
+  {
+    "key": "primer-9cc6b0e732018c8bdfcc",
+    "question": "저 스마트그린공학부 환경에너지공학전공예요. 이번 상담에서 환경빅데이터분석(EEA0155)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6b6c4ecec6e7bfa71768"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0920",
+    "suite": "additional_holdout",
+    "expected": "환경빅데이터분석 이론 3시수.",
+    "pages": [
+      237
+    ],
+    "cells": [
+      [
+        237,
+        0,
+        17,
+        3
+      ],
+      [
+        237,
+        0,
+        17,
+        4
+      ],
+      [
+        237,
+        0,
+        17,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-5f0fdf2bcda788637cae",
+    "question": "미디어커뮤니케이션학과에서 실습 과목을 찾는 중이에요. MCA0097가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f5e5bd1a82f50c740423"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0941",
+    "suite": "additional_holdout",
+    "expected": "MCA0097의 정식 과목명은 졸업논문(작품).",
+    "pages": [
+      153
+    ],
+    "cells": [
+      [
+        153,
+        0,
+        8,
+        3
+      ],
+      [
+        153,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-050b4d1ba802301b5275",
+    "question": "저 회계학과예요. 이번 상담에서 회계정보시스템(ACA0006)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "88f17ca2f4d990229cb4"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0943",
+    "suite": "additional_holdout",
+    "expected": "회계정보시스템 이론 3시수.",
+    "pages": [
+      185
+    ],
+    "cells": [
+      [
+        185,
+        0,
+        13,
+        3
+      ],
+      [
+        185,
+        0,
+        13,
+        4
+      ],
+      [
+        185,
+        0,
+        13,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-e602ef7a5304f6a3a2d0",
+    "question": "교환학점 양식 작성 중인데 법학과의 노동법1(캡스톤디자인)부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "177fb71901544977ccf6"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0953",
+    "suite": "additional_holdout",
+    "expected": "노동법1(캡스톤디자인) 편성 3학점.",
+    "pages": [
+      125
+    ],
+    "cells": [
+      [
+        125,
+        0,
+        16,
+        3
+      ],
+      [
+        125,
+        0,
+        16,
+        4
+      ],
+      [
+        125,
+        0,
+        16,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-b6b57d310a2292da0b09",
+    "question": "교환학점 양식 작성 중인데 사학과의 한자로보는동아시아사부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "665e61013459eea3f393"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0964",
+    "suite": "additional_holdout",
+    "expected": "한자로보는동아시아사 편성 3학점.",
+    "pages": [
+      103
+    ],
+    "cells": [
+      [
+        103,
+        0,
+        4,
+        3
+      ],
+      [
+        103,
+        0,
+        4,
+        4
+      ],
+      [
+        103,
+        0,
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-7ad3949913cb3468a555",
+    "question": "저 국제무역학과(주간)예요. 이번 상담에서 항공항만물류론(ITA0198)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "27fdb5768ecd7b7c0056"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0966",
+    "suite": "additional_holdout",
+    "expected": "항공항만물류론 이론 3시수.",
+    "pages": [
+      175
+    ],
+    "cells": [
+      [
+        175,
+        0,
+        21,
+        3
+      ],
+      [
+        175,
+        0,
+        21,
+        4
+      ],
+      [
+        175,
+        0,
+        21,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-59d16b2de7580751dc61",
+    "question": "교환학점 양식 작성 중인데 신산업융합경영학과(야)의 기업경영입지론부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "fe451c97550ef7d69bdf"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0971",
+    "suite": "additional_holdout",
+    "expected": "기업경영입지론 편성 3학점.",
+    "pages": [
+      470
+    ],
+    "cells": [
+      [
+        470,
+        0,
+        14,
+        3
+      ],
+      [
+        470,
+        0,
+        14,
+        4
+      ],
+      [
+        470,
+        0,
+        14,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-31eb84bcc569a93163fe",
+    "question": "저 사회학과예요. 이번 상담에서 사회발전론(SOA0027)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "750dd410b5fc7c4e430e"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0972",
+    "suite": "additional_holdout",
+    "expected": "사회발전론 이론 3시수.",
+    "pages": [
+      147
+    ],
+    "cells": [
+      [
+        147,
+        0,
+        25,
+        3
+      ],
+      [
+        147,
+        0,
+        25,
+        4
+      ],
+      [
+        147,
+        0,
+        25,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-f58eb6cc17336db0b153",
+    "question": "교환학점 양식 작성 중인데 중국학과의 중국과중국어부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "098d0ef4ca7f45d8bacd"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0974",
+    "suite": "additional_holdout",
+    "expected": "중국과중국어 편성 3학점.",
+    "pages": [
+      142
+    ],
+    "cells": [
+      [
+        142,
+        0,
+        6,
+        3
+      ],
+      [
+        142,
+        0,
+        6,
+        4
+      ],
+      [
+        142,
+        0,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-55a8047dbee3a0484400",
+    "question": "메카융합공학과(야)에서 실습 과목을 찾는 중이에요. MVA0087가 무슨 과목인지 먼저 확인해 줘요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ba38bc3fd127ce83a533"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0985",
+    "suite": "additional_holdout",
+    "expected": "MVA0087의 정식 과목명은 데이터사이언스개론.",
+    "pages": [
+      289
+    ],
+    "cells": [
+      [
+        289,
+        0,
+        8,
+        3
+      ],
+      [
+        289,
+        0,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "key": "primer-17b8864065234cfb7f8d",
+    "question": "저 체육학과예요. 이번 상담에서 배드민턴2(PEA0050)을 기준 과목으로 삼을게요. 이론 시수를 먼저 알려 주세요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "3733e93dd26d3da54306"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-0988",
+    "suite": "additional_holdout",
+    "expected": "배드민턴2 이론 0시수.",
+    "pages": [
+      211
+    ],
+    "cells": [
+      [
+        211,
+        0,
+        4,
+        3
+      ],
+      [
+        211,
+        0,
+        4,
+        4
+      ],
+      [
+        211,
+        0,
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "key": "primer-6ac20c6956a60881a085",
+    "question": "교환학점 양식 작성 중인데 에너지융합공학과(계약학과)의 공학법제부터 찾아 주세요. 편성 학점이 얼마예요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "2d383086d8a658ef42d0"
+    ],
+    "first_saved_location": null,
+    "id": "FIRST-J26-1000",
+    "suite": "additional_holdout",
+    "expected": "공학법제 편성 3학점.",
+    "pages": [
+      428
+    ],
+    "cells": [
+      [
+        428,
+        2,
+        9,
+        3
+      ],
+      [
+        428,
+        2,
+        9,
+        4
+      ],
+      [
+        428,
+        2,
+        9,
+        6
+      ]
+    ]
+  },
+  {
+    "key": "primer-9e3eb3b66b922a30f91e",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2024학번 사회복지의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "6eab3c326a426a8f5b74"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      8
+    ],
+    "id": "FIRST-INT26-008",
+    "suite": "internal_followup",
+    "expected": "2024학번 사회복지 졸업학점 130학점.",
+    "pages": [
+      599
+    ],
+    "cells": [
+      [
+        599,
+        0,
+        5,
+        0
+      ],
+      [
+        599,
+        0,
+        6,
+        1
+      ],
+      [
+        599,
+        0,
+        6,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-c59b2d66fb02fac3d7c3",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2020학번 생명보건학부의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "18ff8a91545b9772cf1e"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      11
+    ],
+    "id": "FIRST-INT26-011",
+    "suite": "internal_followup",
+    "expected": "2020학번 생명보건학부 졸업학점 133학점.",
+    "pages": [
+      600
+    ],
+    "cells": [
+      [
+        600,
+        0,
+        17,
+        0
+      ],
+      [
+        600,
+        0,
+        17,
+        1
+      ],
+      [
+        600,
+        0,
+        17,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-2da4df1ef59e8f1b675e",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2024학번 영어영문학의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f97b9318217fb37cf706"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      33
+    ],
+    "id": "FIRST-INT26-033",
+    "suite": "internal_followup",
+    "expected": "2024학번 영어영문학 졸업학점 130학점.",
+    "pages": [
+      597
+    ],
+    "cells": [
+      [
+        597,
+        0,
+        7,
+        0
+      ],
+      [
+        597,
+        0,
+        11,
+        1
+      ],
+      [
+        597,
+        0,
+        11,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-65ef22b502dbecc460bf",
+    "question": "경제데이터분석 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7d8ce1c2238ac3bf8747"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      65
+    ],
+    "id": "FIRST-INT26-065",
+    "suite": "internal_followup",
+    "expected": "경제데이터분석 마이크로디그리 이수학점 12학점.",
+    "pages": [
+      508
+    ],
+    "cells": [
+      [
+        508,
+        1,
+        3,
+        1
+      ],
+      [
+        508,
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-f1a018230e8154f97dc6",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2020학번 문화테크노의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "04a3c0ea449a51de2fe9"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      68
+    ],
+    "id": "FIRST-INT26-068",
+    "suite": "internal_followup",
+    "expected": "2020학번 문화테크노 졸업학점 130학점.",
+    "pages": [
+      604
+    ],
+    "cells": [
+      [
+        604,
+        0,
+        3,
+        0
+      ],
+      [
+        604,
+        0,
+        3,
+        1
+      ],
+      [
+        604,
+        0,
+        3,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-552eaf8788940ca484d7",
+    "question": "로봇시스템모델링 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "bca9a8a85c287c03303d"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      74
+    ],
+    "id": "FIRST-INT26-074",
+    "suite": "internal_followup",
+    "expected": "로봇시스템모델링 마이크로디그리 이수학점 12학점.",
+    "pages": [
+      509
+    ],
+    "cells": [
+      [
+        509,
+        0,
+        7,
+        1
+      ],
+      [
+        509,
+        0,
+        7,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-09137306eedc481b5402",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2021학번 가족복지의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "80f89f7a7c0a63312eb1"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      95
+    ],
+    "id": "FIRST-INT26-095",
+    "suite": "internal_followup",
+    "expected": "2021학번 가족복지 졸업학점 130학점.",
+    "pages": [
+      599
+    ],
+    "cells": [
+      [
+        599,
+        0,
+        2,
+        0
+      ],
+      [
+        599,
+        0,
+        3,
+        1
+      ],
+      [
+        599,
+        0,
+        3,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-b1742bc252058b82e258",
+    "question": "산업AI 및 자동화 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "5f7f8a0ed6fb5822d0a7"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      103
+    ],
+    "id": "FIRST-INT26-103",
+    "suite": "internal_followup",
+    "expected": "산업AI 및 자동화 마이크로디그리 이수학점 9학점.",
+    "pages": [
+      509
+    ],
+    "cells": [
+      [
+        509,
+        0,
+        6,
+        1
+      ],
+      [
+        509,
+        0,
+        6,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-aa8dbd12c4dd14721f6e",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2021학번 국제무역의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "db684211212cffd1f4cc"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      109
+    ],
+    "id": "FIRST-INT26-109",
+    "suite": "internal_followup",
+    "expected": "2021학번 국제무역 졸업학점 130학점.",
+    "pages": [
+      599
+    ],
+    "cells": [
+      [
+        599,
+        0,
+        12,
+        0
+      ],
+      [
+        599,
+        0,
+        13,
+        1
+      ],
+      [
+        599,
+        0,
+        13,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-89f4abe99c3ace6fed4e",
+    "question": "식품 데이터 분석 및 예측을 위한 실전 AI 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "3c46d7bde140bd3e94ff"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      133
+    ],
+    "id": "FIRST-INT26-133",
+    "suite": "internal_followup",
+    "expected": "식품 데이터 분석 및 예측을 위한 실전 AI 마이크로디그리 이수학점 9학점.",
+    "pages": [
+      508
+    ],
+    "cells": [
+      [
+        508,
+        1,
+        19,
+        1
+      ],
+      [
+        508,
+        1,
+        19,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-2deb3e1e2db6638602ad",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2022학번 전기공학전공의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "65adb25b028e5af948b5"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      135
+    ],
+    "id": "FIRST-INT26-135",
+    "suite": "internal_followup",
+    "expected": "2022학번 전기공학전공 졸업학점 133학점.",
+    "pages": [
+      602
+    ],
+    "cells": [
+      [
+        602,
+        0,
+        22,
+        1
+      ],
+      [
+        602,
+        0,
+        23,
+        2
+      ],
+      [
+        602,
+        0,
+        23,
+        13
+      ]
+    ]
+  },
+  {
+    "key": "primer-0bf7dba452d2dd4fa339",
+    "question": "AI응용실무(AI-Core MD) 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "f38fd42bfead4b315f37"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      137
+    ],
+    "id": "FIRST-INT26-137",
+    "suite": "internal_followup",
+    "expected": "AI응용실무(AI-Core MD) 마이크로디그리 이수학점 9학점.",
+    "pages": [
+      510
+    ],
+    "cells": [
+      [
+        510,
+        0,
+        3,
+        1
+      ],
+      [
+        510,
+        0,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-3870debf6600d02ed3cf",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2024학번 미디어커뮤니케이션의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a17f1e40060fcb3fdd8b"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      139
+    ],
+    "id": "FIRST-INT26-139",
+    "suite": "internal_followup",
+    "expected": "2024학번 미디어커뮤니케이션 졸업학점 130학점.",
+    "pages": [
+      598
+    ],
+    "cells": [
+      [
+        598,
+        0,
+        41,
+        0
+      ],
+      [
+        598,
+        0,
+        41,
+        1
+      ],
+      [
+        598,
+        0,
+        41,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-8b29d560c63cd09687f8",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2022학번 생물학화학융합학부의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "a13dd2ea2deacacf1ec7"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      140
+    ],
+    "id": "FIRST-INT26-140",
+    "suite": "internal_followup",
+    "expected": "2022학번 생물학화학융합학부 졸업학점 133학점.",
+    "pages": [
+      600
+    ],
+    "cells": [
+      [
+        600,
+        0,
+        7,
+        0
+      ],
+      [
+        600,
+        0,
+        9,
+        1
+      ],
+      [
+        600,
+        0,
+        9,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-4443a5610c4ca0439de5",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2022학번 항노화헬스케어의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "096e755a0aca50b231c2"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      147
+    ],
+    "id": "FIRST-INT26-147",
+    "suite": "internal_followup",
+    "expected": "2022학번 항노화헬스케어 졸업학점 120학점.",
+    "pages": [
+      603
+    ],
+    "cells": [
+      [
+        603,
+        0,
+        38,
+        0
+      ],
+      [
+        603,
+        0,
+        40,
+        1
+      ],
+      [
+        603,
+        0,
+        40,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-75407c2aba35d0ffb069",
+    "question": "실감미디어SW 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "7692128abaceb6591d65"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      158
+    ],
+    "id": "FIRST-INT26-158",
+    "suite": "internal_followup",
+    "expected": "실감미디어SW 마이크로디그리 이수학점 9학점.",
+    "pages": [
+      509
+    ],
+    "cells": [
+      [
+        509,
+        0,
+        28,
+        1
+      ],
+      [
+        509,
+        0,
+        28,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-7ca4ea7936fb4c32a4b4",
+    "question": "컴퓨터프로그래밍 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "c5300359731c3e49857f"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      162
+    ],
+    "id": "FIRST-INT26-162",
+    "suite": "internal_followup",
+    "expected": "컴퓨터프로그래밍 마이크로디그리 이수학점 12학점.",
+    "pages": [
+      508
+    ],
+    "cells": [
+      [
+        508,
+        1,
+        10,
+        1
+      ],
+      [
+        508,
+        1,
+        10,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-ce8be1423657553ed075",
+    "question": "기업 맞춤형 표준현장 실습 실무 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "0ad2f9e56e9380a7fbe5"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      164
+    ],
+    "id": "FIRST-INT26-164",
+    "suite": "internal_followup",
+    "expected": "기업 맞춤형 표준현장 실습 실무 마이크로디그리 이수학점 10학점.",
+    "pages": [
+      508
+    ],
+    "cells": [
+      [
+        508,
+        1,
+        15,
+        1
+      ],
+      [
+        508,
+        1,
+        15,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-0174f74fd085bbddbcc3",
+    "question": "바이오 기능물질 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "28cc1310228fa582846b"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      167
+    ],
+    "id": "FIRST-INT26-167",
+    "suite": "internal_followup",
+    "expected": "바이오 기능물질 마이크로디그리 이수학점 12학점.",
+    "pages": [
+      509
+    ],
+    "cells": [
+      [
+        509,
+        0,
+        31,
+        1
+      ],
+      [
+        509,
+        0,
+        31,
+        2
+      ]
+    ]
+  },
+  {
+    "key": "primer-84827c68e1c162a8b00f",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2020학번 체육의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "ec2401477b1648fda476"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      179
+    ],
+    "id": "FIRST-INT26-179",
+    "suite": "internal_followup",
+    "expected": "2020학번 체육 졸업학점 130학점.",
+    "pages": [
+      600
+    ],
+    "cells": [
+      [
+        600,
+        0,
+        32,
+        0
+      ],
+      [
+        600,
+        0,
+        32,
+        1
+      ],
+      [
+        600,
+        0,
+        32,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-2149a389c95f956ffc0d",
+    "question": "예전 입학생 기준도 볼 수 있어요? 2022학번 중국의 졸업학점이 궁금해요.",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "d7440a8fad093446c647"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      182
+    ],
+    "id": "FIRST-INT26-182",
+    "suite": "internal_followup",
+    "expected": "2022학번 중국 졸업학점 130학점.",
+    "pages": [
+      598
+    ],
+    "cells": [
+      [
+        598,
+        0,
+        27,
+        0
+      ],
+      [
+        598,
+        0,
+        29,
+        1
+      ],
+      [
+        598,
+        0,
+        29,
+        12
+      ]
+    ]
+  },
+  {
+    "key": "primer-90d124cb622a03838154",
+    "question": "글로벌 도시 로컬리티와 문화 콘텐츠 마이크로디그리가 몇 학점짜리인지 과정표에서 찾아줄래요?",
+    "fixture": null,
+    "primer": "",
+    "hosts": [
+      "23005a25360c25516203"
+    ],
+    "first_saved_location": [
+      "internal-7a07f95aba2c9fdf89a41816cced4a3e41231825/primer",
+      196
+    ],
+    "id": "FIRST-INT26-196",
+    "suite": "internal_followup",
+    "expected": "글로벌 도시 로컬리티와 문화 콘텐츠 마이크로디그리 이수학점 9학점.",
+    "pages": [
+      508
+    ],
+    "cells": [
+      [
+        508,
+        1,
+        18,
+        1
+      ],
+      [
+        508,
+        1,
+        18,
+        2
+      ]
+    ]
+  }
+]

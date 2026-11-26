@@ -15,7 +15,8 @@ try {
       if (await enter.count()) { await enter.click();warning=true; }
     }
     await page.locator('#q').waitFor({timeout:20000});
-    const build=await page.evaluate(async ()=>(await (await fetch('/api/health')).json()).build);
+    const build=await page.evaluate(async ()=>(await (await (typeof studentApi === 'function'
+      ? studentApi('/api/health') : fetch('/api/health'))).json()).build);
     for(const q of cases) {
       await page.reload({waitUntil:'domcontentloaded'});
       await page.locator('#q').fill(q.question);

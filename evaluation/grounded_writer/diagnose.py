@@ -14,7 +14,7 @@ SCHEMA={"type":"object","properties":{"stage":{"type":"string","enum":STAGES},"w
 
 
 async def run(a):
-    refs=({c["key"]:{"references":[c["expected"]],"after":{"current":c["expected"]}}
+    refs=({c["key"]:{"references":c.get("references",[c["expected"]]),"after":{"current":c["expected"]}}
            for c in json.loads(a.cases.read_bytes())} if getattr(a,"cases",None) else references())
     rows={r["key"]:r for r in read_jsonl(a.responses)}
     evidence={r["key"]:r for r in read_jsonl(a.evidence)};judgments=json.loads(a.judgments.read_bytes())
@@ -33,6 +33,8 @@ async def run(a):
                         packet=ev.get("packet") or ev.get("recorded_source_rows")
                         user={"질문":r["question"],"검증답":refs[key]["after"]["current"],"채점기준":refs[key]["references"],
                               "실제답변":r["answer"],"불일치":g["reason"],"근거":packet}
+                        if isinstance(r.get("primer"),list):
+                            user["실제 선행 문답"]=r["primer"]
                         messages=[{"role":"system","content":INSTRUCTION},{"role":"user","content":json.dumps(user,ensure_ascii=False)}]
                         payload={"model":a.model,"messages":messages,"temperature":0,"max_tokens":180,
                                  "response_format":{"type":"json_schema","json_schema":{"name":"cause","schema":SCHEMA}},

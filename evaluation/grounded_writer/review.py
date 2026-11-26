@@ -89,12 +89,19 @@ async def classify(http, row, ref, args):
             return value
         except (httpx.HTTPError,ValueError,KeyError,IndexError) as exc:
             last=exc
-            if length_limited and isinstance(exc, json.JSONDecodeError):
+            if isinstance(exc, json.JSONDecodeError) and (length_limited or exc.msg.startswith("Unterminated string")):
                 budget *= 2
+                # A reader can repeat its explanation indefinitely inside a JSON string.
+                # Constrain the response format on retry while keeping the blind grading criteria.
+                short_schema={**SCHEMA,"properties":{**SCHEMA["properties"],"reason":{"type":"string","maxLength":140}}}
+                if "60자" not in messages[0]["content"]:
+                    messages[0]["content"]+=" JSON의 reason에는 본문을 반복하지 말고 60자 이내 한 문장으로 차이만 쓴다."
                 if args.protocol == "ollama":
                     body["options"]["num_predict"] = budget
+                    body["format"]=short_schema
                 else:
                     body["max_tokens"] = budget
+                    body["response_format"]["json_schema"]["schema"]=short_schema
             await asyncio.sleep(1+attempt)
     raise RuntimeError(f"judging failed for {row['id']}: {last}")
 

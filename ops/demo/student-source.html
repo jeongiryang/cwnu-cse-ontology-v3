@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육과정 원문</title><!-- student configuration --></head>
+<body><p role="status">원문 PDF를 여는 중입니다.</p><script>
+(async () => {
+  const full = new URLSearchParams(location.search).get("document") === "full";
+  const result = await studentApi(full ? "/university-source.pdf" : "/source.pdf");
+  if (!result.ok || !result.headers.get("content-type")?.includes("application/pdf")) throw Error();
+  const fragment = /^#page=[1-9]\d*$/.test(location.hash) ? location.hash : "";
+  location.replace(URL.createObjectURL(await result.blob()) + fragment);
+})().catch(() => { document.querySelector("[role=status]").textContent = "원문을 열지 못했습니다. 잠시 후 다시 시도해 주세요."; });
+</script></body></html>

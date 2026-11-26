@@ -53,7 +53,8 @@ def clean(text):
 
 
 def publish(run,out,legacy=False):
-    cases=read(run/"grading-cases.json") if (run/"grading-cases.json").exists() else read(run/"cases.json")
+    case_file = next(path for path in (run/"source-checked-cases.json", run/"grading-cases.json", run/"cases.json") if path.is_file())
+    cases = read(case_file)
     gold=references() if legacy else {}
     source=read_jsonl(run/"responses.jsonl")
     by_key={r["key"]:r for r in source}

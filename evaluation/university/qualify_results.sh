@@ -26,22 +26,36 @@ if [[ "$old" != --independent ]];then
 fi
 for run in "${runs[@]}";do
     extra=();explicit=();mode=()
-    if [[ "$old" == --independent ]];then extra=(--cases "$run/cases.json")
+    if [[ "$old" == --independent ]];then
+        reference=$("$python" -m evaluation.audit_split.thesis_references "$run")
+        extra=(--cases "$reference")
     elif [[ "$run" == "$new" ]];then
         "$python" -m evaluation.university.reference_errata "$run"
         extra=(--cases "$run/grading-cases.json")
         if [[ -n "${PRIOR_INDEPENDENT:-}" ]];then "$python" -m evaluation.grounded_writer.reuse "$run" "$PRIOR_INDEPENDENT" "${extra[@]}";fi
     else explicit=(--explicit "$run/explicit.json");mode=(--legacy);fi
-    "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader4.jsonl" \
+    reader_input="$run/responses.jsonl"
+    if [[ ${EVALUATION_ROOM_CONTEXT:-0} == 1 ]];then
+        reader_input=$("$python" -m evaluation.internal_followup.reader_context "$run")
+    fi
+    "$python" -u -m evaluation.grounded_writer.review "$reader_input" "$run/reader4.jsonl" \
         --protocol vllm --url "${REVIEW4_URL:-http://127.0.0.1:19631}" --model Qwen/Qwen3.5-4B --workers 12 "${extra[@]}" &
     small=$!
-    "$python" -u -m evaluation.grounded_writer.review "$run/responses.jsonl" "$run/reader27.jsonl" \
+    "$python" -u -m evaluation.grounded_writer.review "$reader_input" "$run/reader27.jsonl" \
         --protocol ollama --url "${REVIEW27_URL:-http://127.0.0.1:18986}" --model qwen3.8:27b-q4_K_M --workers 1 "${extra[@]}"
     wait "$small"
     if [[ "$run" == "$old" ]];then "$python" -m evaluation.grounded_writer.explicit_checks "$run" "$run/explicit.json";fi
     "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/preliminary.json" "${explicit[@]}" --nonpass-keys "$run/nonpass.json"
-    (cd "$evidence_release"; "$python" -u -m evaluation.grounded_writer.evidence "$run" "${EVALUATION_FIXTURE_ROOT:-$evidence_release}" "$run/evidence.jsonl" --only "$run/nonpass.json")
-    "$python" -m evaluation.grounded_writer.diagnose "$run/responses.jsonl" "$run/preliminary.json" "$run/evidence.jsonl" "$run/diagnoses.jsonl" \
+    if [[ ${EVALUATION_ROOM_CONTEXT:-0} == 1 ]];then
+        "$python" "$runner/evaluation/campus_breadth/room_evidence.py" --release "$evidence_release" \
+            --fixtures "${EVALUATION_FIXTURE_ROOT:-$evidence_release}" --build "${V3_BUILD_ID:?Missing capture build}" \
+            --also-keys "$run/nonpass.json" --output "$run/room-evidence.jsonl.gz" "$run"
+        gzip -dc "$run/room-evidence.jsonl.gz" > "$run/evidence.pending"
+        mv "$run/evidence.pending" "$run/evidence.jsonl"
+    else
+        (cd "$evidence_release"; "$python" -u -m evaluation.grounded_writer.evidence "$run" "${EVALUATION_FIXTURE_ROOT:-$evidence_release}" "$run/evidence.jsonl" --only "$run/nonpass.json")
+    fi
+    "$python" -m evaluation.grounded_writer.diagnose "$reader_input" "$run/preliminary.json" "$run/evidence.jsonl" "$run/diagnoses.jsonl" \
         --url "${REVIEW4_URL:-http://127.0.0.1:19631}" "${extra[@]}"
     "$python" -m evaluation.grounded_writer.adjudicate "$run" "$run/judgments.json" "${explicit[@]}" --stages "$run/diagnoses.jsonl"
     "$python" -m evaluation.university.report "$run" "$run/report" "${mode[@]}"

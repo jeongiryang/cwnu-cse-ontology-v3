@@ -1,0 +1,10 @@
+[Unit]
+Description=Loopback listener for the CWNU Cloudflare student interface
+
+[Socket]
+ListenStream=127.0.0.1:19949
+NoDelay=true
+Accept=no
+
+[Install]
+WantedBy=sockets.target

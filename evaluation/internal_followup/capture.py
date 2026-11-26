@@ -108,10 +108,15 @@ def close_arm(arm,cases):
     temporary=seal.with_suffix(".pending");temporary.write_text(json.dumps(result),encoding="utf8");temporary.replace(seal)
 
 
-def capture(root,assets,fixtures,fixed=None,url=None):
+def capture(root,assets,fixtures,fixed=None,url=None,*,closed_inputs=False):
     import fcntl
     cases=sealed_inputs(assets,fixtures)
     state=root/"audit-split-paired"
+    if closed_inputs:
+        if not fixed:
+            raise ValueError("Closed-input capture requires a separate fixed release.")
+        from evaluation.additional_holdout.report import sealed
+        sealed(root,PREVIOUS,FROZEN,include_internal=True)
     runs=[(fixed,url)] if fixed else [(PREVIOUS,"http://127.0.0.1:19865"),(FROZEN,"http://127.0.0.1:19866")]
     with ExitStack() as stack:
         lock=stack.enter_context((assets/("retest-worker.lock" if fixed else "worker.lock")).open("a"))
@@ -121,7 +126,7 @@ def capture(root,assets,fixtures,fixed=None,url=None):
             client=stack.enter_context(httpx.Client(base_url=endpoint,trust_env=False,timeout=55))
             arms.append(make_arm(root,assets,fixtures,cases,client,build,"retest-internal" if fixed else "internal"))
         if fixed:
-            if not (state/"extended-report/comparison.json").is_file():raise ValueError("Review the frozen examination first")
+            if not closed_inputs and not (state/"extended-report/comparison.json").is_file():raise ValueError("Review the frozen examination first")
             for i,case in enumerate(cases):
                 if i%50==0:arms[0].health()
                 arms[0].measure(case)
@@ -157,8 +162,9 @@ if __name__=="__main__":
     run=sub.add_parser("capture")
     for key in ("root","assets","fixtures"):run.add_argument(key,type=Path)
     run.add_argument("--fixed");run.add_argument("--url")
+    run.add_argument("--closed-inputs",action="store_true")
     args=parser.parse_args()
     if args.action=="release":release(args.assets)
     else:
         if bool(args.fixed)!=bool(args.url):parser.error("--fixed and --url are a pair")
-        capture(args.root,args.assets,args.fixtures,args.fixed,args.url)
+        capture(args.root,args.assets,args.fixtures,args.fixed,args.url,closed_inputs=args.closed_inputs)
