@@ -574,9 +574,24 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
-    if evidence.get("조회한 전공 경과규정의 학과"):
+    if department:=evidence.get("조회한 전공 경과규정의 학과"):
         system+=" 해당 경과규정이 어느 학과에 적용되는지 밝혀라."
+        q=canonical(question.rsplit(" / ",1)[-1])
+        if (set(results)=={"조교 규정"} and "소급" in q and re.search("기존학번|이전학번|모든학번|예전학번|일괄",q)
+                and re.search("가능|할수|되나|하나|되는지|돼요|되죠|해도",q)
+                and not re.search(r"몇|얼마|어떻게|언제|별로|내역|차이|비교|각각|근거|최소|예외|\d+(?:\.\d+)?학점",q)):
+            clauses=[r for r in results["조교 규정"] if "소급" in r]
+            if clauses:
+                system="해당 학과와 기존 학번에 대한 소급 적용 여부를 규정의 적용 범위에 맞게 한두 문장으로 답한다."
+                data={"학과":department,"질문한 소급 적용 규정":clauses}
+                return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     rows=evidence.get("원문행") or []
+    chosen=results.get("선택과목")
+    if (isinstance(chosen,list) and len(chosen)>1 and set(results)=={"선택과목","조건"}
+            and set(chosen)<={r.get("과목") for r in rows} and selection_names_only(question)):
+        data={"조회 조건":results["조건"],"해당 과목":chosen}
+        system="학생이 지정한 조건에 맞는 과목명을 원문 표기대로 모두 알려준다. 확인한 조건과 결과를 한 문장으로 답한다."
+        return [{"role":"system","content":system},{"role":"user","content":json.dumps(data,ensure_ascii=False)}]
     has_term="공통학기" in results or any("편성학기" in r for r in rows)
     has_year=any("학년" in r or "편성학년" in r for r in rows)
     if has_term and not has_year:
@@ -653,6 +668,13 @@ def calculated_value(question,evidence,trace):
     return system,literal,{"요청한계산":label,"계산결과":literal,"계산내역":facts,"조회행":evidence.get('원문행',[])},"계산한 단일 학점"
 
 
+def selection_names_only(question):
+    q=canonical(question)
+    return (question.count("?")+question.count("？")<=1
+            and re.search("골라|추려|어느과목|선택|해당.{0,4}과목|과목만|과목이름",q)
+            and not re.search("이유|왜|설명|각각|함께|근거|학점도|시수도|코드도|번호도|이름과|계산식|차이|몇개|학수번호|과목코드|영문명|구분도",q))
+
+
 def selected_value(question,evidence,trace):
     facts=evidence.get("계산·조회결과") or {}
     chosen=facts.get("선택과목")
@@ -661,10 +683,7 @@ def selected_value(question,evidence,trace):
     name=chosen[0]
     matched=next((r for r in evidence.get("원문행",[]) if r.get("과목")==name),None)
     if not matched:return None
-    q=canonical(question)
-    if (not re.search("골라|추려|어느과목|선택|해당.{0,4}과목|과목만|과목이름",q) or
-            re.search("이유|왜|설명|각각|함께|근거|학점도|시수도|코드도|번호도|이름과|계산식|차이|몇개",q) or
-            question.count("?")+question.count("？")>1):return None
+    if not selection_names_only(question):return None
     values={KEYS[k]:matched[KEYS[k]] for k in trace.get("fields",[]) if k in COLUMNS and
             k not in ("course_name","course_code") and KEYS[k] in matched}
     data={"요청":"조건에 해당하는 과목명","선택결과":name,"선택한과목의표값":values}

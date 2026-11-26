@@ -21,6 +21,19 @@ from curriculum.writer_evidence import eligibility_fields, verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_simple_selection_and_applicability_send_only_the_queried_result(self):
+        q="화법과토론 / 행정학의이해 / 정보보안 중 봄에 못 들으면 가을로 옮겨도 되는 과목만 표에서 추려주세요. 양 학기 편성 기준이에요."
+        selection={"선택과목":["화법과토론","행정학의이해"],"조건":"1·2학기 모두 편성"}
+        packet={"원문행":[{"과목":n} for n in [*selection["선택과목"],"정보보안"]],"계산·조회결과":selection}
+        self.assertEqual(json.loads(writer_input(q,packet,[])[1]["content"]),
+                         {"조회 조건":selection["조건"],"해당 과목":selection["선택과목"]})
+        q="[연도별 경과조치] 기존 학번의 교양·전공 학점을 2026 기준으로 소급할 수 있는가?"
+        rule="이전 학번의 요건을 새 기준으로 일괄 소급하지 않습니다."
+        packet={"조회한 전공 경과규정의 학과":"컴퓨터공학과","원문행":[{"학점":26}],
+                "계산·조회결과":{"조교 규정":[rule]}}
+        self.assertEqual(json.loads(writer_input(q,packet,[])[1]["content"].split("\n",1)[1]),
+                         {"학과":"컴퓨터공학과","질문한 소급 적용 규정":[rule]})
+
     def test_absent_thesis_alternative_is_a_status_not_an_exam_name(self):
         facts={"원본 표에서 학과별로 조회한 규정":[{"졸업 논문 대체 요건":"해당사항 없음"}],
                "학과별 졸업논문 대체 요건":{"가학과":"해당사항 없음","나학과":"학과 시험"}}
