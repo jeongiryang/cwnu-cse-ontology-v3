@@ -1,0 +1,13 @@
+[Unit]
+Description=Verify the public CWNU demonstration through its Cloudflare tunnel
+After=network-online.target
+ConditionPathExists=%h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/active-demonstration/site/private/university-2026/public-rollout/cloudflare/enabled
+
+[Service]
+Type=oneshot
+UMask=0077
+TimeoutStartSec=3min
+ExecStart=%h/projects/cwnu-cse-ontology-v3/demo/runtime/web-venv/bin/python %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/active-demonstration/health/ops/demo/monitor.py --demonstration %h/projects/cwnu-cse-ontology-v3/demo/private/university-2026/public-rollout/active-demonstration --dependencies
+
+[Install]
+WantedBy=cwnu-demo-health.service
