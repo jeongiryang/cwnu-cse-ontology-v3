@@ -46,6 +46,19 @@ fi
 socket="$XDG_RUNTIME_DIR/cwnu-demonstration-$next.sock"
 service="cwnu-rehearsal-origin@$next.service"
 if [[ "$(readlink -e "$site/slots/$next.release")" != "$stage" ]] || ! healthy "$sha" --unix-socket "$socket" http://localhost/api/health 2>/dev/null; then
+    if systemctl --user is-active --quiet "$service"; then
+        retiring=$(basename "$(readlink -e "$site/slots/$next.release")")
+        "$base/runtime/web-venv/bin/python" - "$site/traffic/traffic.sqlite3" "$retiring" <<'PY'
+from pathlib import Path
+import sqlite3, sys, time
+with sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+"?mode=ro",uri=True,timeout=3) as db:
+    deadline=time.monotonic()+75
+    while db.execute("""SELECT 1 FROM requests WHERE build=? AND finished_utc IS NULL
+            AND julianday(received_utc)>=julianday('now','-70 seconds') LIMIT 1""",sys.argv[2:]).fetchone():
+        if time.monotonic()>=deadline:raise SystemExit("A student is still using the previous release")
+        time.sleep(0.25)
+PY
+    fi
     switch_link "$stage" "$site/slots/$next.release"
     systemctl --user restart "$service"
 fi

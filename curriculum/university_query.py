@@ -347,6 +347,10 @@ class UniversityKnowledge:
             if len(names)!=1 or codes or re.search("학과별|비교|각각|모두|차이|전부",rest):return None
             offers=[self.units[k] for k in ids]
             if len({r["department"] or "공통 교양" for r in offers})<2:return None
+            if fields==["credits"] and len({r.get("credits") for r in offers})==1:
+                # A referenced course's printed credit is distinct from the effect of taking it again.
+                refers_to_course=re.search(r"(?:그|해당|이)(?:교과목|과목|수업)|표에적힌",rest)
+                if not refers_to_course or repeated_credit_change(question):return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
                     "course_obligation":obligation,"student_year":current_year,"question":question}
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
