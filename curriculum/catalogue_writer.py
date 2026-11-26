@@ -38,15 +38,17 @@ def ledger_statement_matches(data, text):
     for index, match in enumerate(labels):
         part = value[match.end():labels[index + 1].start() if index + 1 < len(labels) else None]
         status = decisions[label_key(match)]
-        if re.search(r"확인(?:이)?필요(?:하지않|없)|확인할필요(?:가)?없",part):
+        if re.search(r"확인(?:이)?필요(?:하지않|없)|확인할필요(?:가)?없|(?:미충족|미달)(?:은|이)?아니",part):
             return False
-        observed = re.search(r"미충족|충족하지(?:못|않)|충족되지않|충족|확인(?:이)?필요|"
-                             r"별도(?:로)?확인|확인(?:해|하셔|하여)야|확인할필요",part)
+        part=re.sub(r"충족(?:여부|했는지|하는지|되는지|인지)", "", part)
+        observed = re.search(r"미충족|미달|불충족|(?:충족|만족)(?:하지|되지)(?:는)?(?:못|않)|"
+                             r"(?:충족|만족)할수없|충족못|채우지(?:는)?못|충족|확인(?:이)?필요|"
+                             r"별도(?:로)?확인|확인(?:해|하셔|하여)야|확인할필요|확인되지않",part)
         if not observed:
             return False
         claim = observed.group()
         actual = "확인 필요"
-        if "충족" in claim:
+        if "확인" not in claim:
             actual = "충족" if claim == "충족" else "미충족"
         if status != actual:
             return False
@@ -54,6 +56,25 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if isinstance(data, dict) and "전공능력별 연계성" in data:
+        return competency_statement_matches(data["전공능력별 연계성"], text)
+    if isinstance(data, dict) and "유학생 언어 인증" in data:
+        rule = data["유학생 언어 인증"]
+        value = normalized(text)
+        threshold = str(rule["최소 등급"])+"급"
+        limit=re.escape(threshold)
+        minimum=(limit+r"(?:이상|부터|또는그이상)|(?:최소|최저|하한)(?:등급|기준|요건)?"
+                 r"(?:인|은|이|으로|에해당하는)?(?:topik)?"+limit)
+        if not re.search(minimum, value):
+            return False
+        if data["대체 여부 질문"] and rule.get("다른 인증으로 대체 가능") is False:
+            blocked = (r"(?:대체|보충|갈음|대신)(?:이수)?(?:가|는|로|을|은|를|할|가될|할수|되지|할수는|할순|요건|조건|방법|가되지)?"
+                       r"(?:없|불가|안|못|않)|(?:대체|보충|갈음|대신).{0,8}(?:불가능|할수없|할수는없|되지않|하지못)")
+            disallowed=re.search(blocked,value)
+            still_below=re.search(r"(?:선택|다른)(?:인증|영역).{0,30}(?:해도|하더라도|해도|했어도|만으로는?).{0,20}"
+                                  r"(?:미달|충족(?:할수없|되지않|하지못|하지않))", value)
+            return bool(disallowed or still_below)
+        return True
     if isinstance(data, dict) and "공란인 열" in data and "개설 구분" in data:
         exclusive = r"(?:에서만|만이?|유일하게)(?:이?과목을?)?(?:개설|편성)"
         return re.search(exclusive, normalized(text)) is None
@@ -317,29 +338,72 @@ def offering_scope_fields(evidence,question=""):
     return sections
 
 
+def competency_statement_matches(cells, text):
+    """Bind each named column to the grade that follows it, including shared grades."""
+    value = normalized(text)
+    names = {normalized(name): grade for name, grade in cells.items()}
+    name_pattern = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    grades = {"높": "높음", "강":"높음", "적": "적음", "낮": "적음", "약":"적음", "없": "없음"}
+    token = re.compile(
+        rf"(?P<name>{name_pattern})|(?P<grade>[높적낮없](?:음|습|으|고|아|어|지|다|은)|"
+        r"[강약](?:함|하(?:게|고|며|지|다)|합|한)|"
+        r"(?:연계|연결)(?:되(?:지|지는)않|이?없))"
+    )
+    waiting = set()
+    matched = set()
+    for hit in token.finditer(value):
+        name = hit["name"]
+        if name:
+            waiting.add(name)
+            continue
+        phrase = hit["grade"]
+        if value[:hit.start()].endswith(("더","가장")):
+            continue
+        if phrase.startswith(("연계", "연결")):
+            grade = "없음"
+        else:
+            grade = grades[phrase[0]]
+            if phrase.endswith("지") or re.match(r"(?:이|은|는)?(?:아니|아닙|아닌)",value[hit.end():]):
+                return False
+        if waiting:
+            if any(names[n] != grade for n in waiting):
+                return False
+            matched.update(waiting)
+            waiting.clear()
+    if any(grade != "없음" for grade in names.values()) and re.search(r"가장강.{0,15}(?:항목|능력)(?:은|는|이|가)?없",value):
+        return False
+    rank=("높음","적음","없음")
+    top=min(rank.index(g) for g in names.values())
+    for name,grade in names.items():
+        if rank.index(grade)==top:continue
+        title=re.escape(name)
+        if re.search(title+r"(?:이|가|은|는)(?:가장|더)(?:강|높)|(?:가장|더)강.{0,12}(?:항목|능력)(?:은|는|이|가)"+title,value):
+            return False
+    return matched == set(names)
+
+
 def competency_fields(question, table):
     if table.get("표")!="핵심역량 연계성":
         return []
-    groups={}
+    cells={}
     for name,cell in table.get("해당 열",{}).items():
         level=cell.get("연계성")
         if level not in ("높음","적음","없음"):
             return []
-        groups.setdefault(level,[]).append(name)
-    compare=bool(re.search(r"더\s*강|강하게|강도|어느\s*쪽",question))
-    sections=[]
-    for level in ("높음","적음","없음"):
-        names=groups.get(level,[])
-        if not names:continue
-        data={"해당 전공능력":names,"표의 연계성":level}
-        if compare and len(groups)>1:
-            data["질문한 항목 중 가장 강하게 연결"]=not sections
-        elif compare and len(names)>1:
-            data["비교한 항목의 연계성이 같음"]=True
-        instruction=("열에 적힌 전공능력 이름과 표의 연계성 등급을 그대로 써서 안내한다. "
-                     "비교 결과가 있으면 함께 설명한다. 다른 역량명이나 등급을 붙이지 않는다.")
-        sections.append((instruction,data,[*names,level]))
-    return sections
+        cells[name]=level
+    if not cells:
+        return []
+    rank=("높음","적음","없음")
+    ordered=dict(sorted(cells.items(),key=lambda item:rank.index(item[1])))
+    data={"전공능력별 연계성":ordered}
+    if len(ordered) > 1 and re.search(r"더\s*강|강하게|강도|어느\s*쪽", question):
+        highest = next(iter(ordered.values()))
+        strongest = [name for name, grade in ordered.items() if grade == highest]
+        data["비교 결과"] = {"동률인 항목": strongest} if len(strongest) == len(ordered) else {"가장 강한 항목": strongest}
+    instruction=("첫 번째 능력명으로 시작한다. 표에서 조회한 능력명 바로 뒤에 그 등급을 써서 "
+                 "한 문장에 모두 안내한다. 강한 순으로 설명하고 같은 수준이면 동률이라고 한다. "
+                 "범례의 ‘없음’은 연계성이 없다는 뜻이다.")
+    return [(instruction,data,list(ordered))]
 
 
 def ordered_fields(question, rows):
@@ -387,7 +451,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열")):
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -399,7 +463,10 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     # Only expose the exact source identifier or course name at the beginning of
     # the model's own sentence. Longer identifiers and titles stay buffered.
     lead=re.compile(r"^\s*"+re.escape(code)+r"(?=[^A-Za-z0-9])") if code else None
+    comparison = data.get("전공능력별 연계성") if isinstance(data, dict) else None
     name = data.get("교과목명") if isinstance(data,dict) and "조회한 원표의 학수번호" in data else None
+    if comparison:
+        name = next(iter(comparison))
     if name and not lead:
         lead = re.compile(r"^\s*"+re.escape(name)+r"(?=[\s(,.:]|(?:은|는|이|가|의|을|를)(?=\s))")
     count = data.get("제출한 파일에서 확인한 영역 수") if isinstance(data,dict) else None
@@ -415,14 +482,20 @@ async def stream_source_fields(models, instruction, data, anchors, info):
                 if lead and not released and (prefix:=lead.match(pending)):
                     released=prefix.end()
                     if code:info["verified_first_code"]=code
+                    elif comparison:info["verified_first_column"]=name
                     elif name:info["verified_first_course"]=name
                     else:info["verified_first_area_count"]=count
                     yield pending[:released]
                 text=normalized(pending)
-                if all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
+                if not comparison and all(any(a in text for a in options) for options in required) and identity_numbers_match(data,pending):
                     visible=True
                     info.setdefault("verified_sections",[]).append({"fields":len(required),"generations":1,"streamed":True})
                     if len(pending)>released:yield pending[released:]
+    if comparison and source_statement_matches(data, pending):
+        info.setdefault("verified_sections", []).append({"fields":len(comparison),"generations":1,"streamed":True})
+        if len(pending) > released:
+            yield pending[released:]
+        return
     if not visible:
         # Any already visible number came directly from the source row.
         info.setdefault("field_stream_retries",0)
@@ -584,7 +657,7 @@ def changed_ledger_totals(q,facts):
             changes = facts.get("과목별처리") or []
             if changes and all("철회 가정에서 제외한 인정학점" in change for change in changes):
                 data["이수 철회를 가정한 과목"]=facts["가정과목"]
-                anchors.append(("철회","취소","제외","빠지","빼면"))
+                anchors.append(("철회","취소","제외","빠지","빼면","가정후","가정한후","가정하면","가정한경우","변경후"))
             else:
                 data["이수 변화를 가정한 과목"]=facts["가정과목"]
                 anchors.append(("가정","변경","이수하면","이수한후","수강하면"))
@@ -632,12 +705,20 @@ def confirmed_ledger_sections(question,facts):
         return []
     simple=set(requested)<={"파일 전체 졸업 인정 총학점","질문한 과목별 값"}
     if simple and (changed:=changed_ledger_totals(q,facts)):
+        if len(extra)==1 and "졸업인증의 공식 결과" in changed[-1][1]:
+            _,data,anchors=changed[-1]
+            _,additional,fields=ledger_extra_fields(extra)[0]
+            changed[-1]=("현재 졸업인증 상태와 질문한 과목의 편성표 값을 각각 한 절로 짧게 답한다.",
+                         {**data,"추가로 확인한 편성 값":additional},[*anchors,*fields])
+            return changed
         return changed+ledger_extra_fields(extra)
     if re.search("졸업인증|졸업가능|최종졸업|부족|충족|면제|가정",q):
         return []
     area_field="파일에서 확인되는 균형교양 영역"
     if area_field in requested and set(requested)<={area_field,"질문한 과목별 값"}:
         summary=requested[area_field]
+        if "영역별 이수요건 판정" in summary:
+            return []
         count=f'{summary["서로 다른 영역 수"]}개'
         absent=summary["파일에서 확인되지 않은 영역"]
         data={"제출한 파일에서 확인한 영역 수":count,"확인된 영역":summary["확인된 영역"],"파일에서 보이지 않는 영역":absent}
@@ -683,7 +764,7 @@ def confirmed_ledger_sections(question,facts):
                 sections.append(("제출한 성적표와 편람의 학점을 각각 수치로 대조하고 확정 전의 상태를 말한다.",data,anchors))
         else:
             aliases={"과목코드":("과목코드","학수번호","과목번호","코드"),"원래 과목명":("과목명","수업명","과목이름","교과목명")}
-            checks=list(dict.fromkeys(k for row in fields for k in row["확인항목"]))
+            checks=facts.get("확인할항목") or list(dict.fromkeys(k for row in fields for k in row["확인항목"]))
             data={"원본 대조 전이라 인정 보류인 과목":[r["과목"] for r in fields],"각 행에서 대조할 항목":checks}
             anchors=[aliases.get(label,label) for label in checks]
             anchors.append(("보류","미확정","제외","대조해야","대조가필요","확인해야","확인이필요","대조해","확인해"))
@@ -724,7 +805,9 @@ async def ledger_subtotal_sections(models, facts, question, info):
     if fields:facts_to_explain["추가로 질문한 과목별 값"]=fields
     if facts_to_explain:
         anchors=[*fields,*(str(v) for vs in fields.values() for v in vs.values()),*facts_to_explain.get("미이수 전공필수 과목",[])]
-        for k in ("학점·과목 이수요건","졸업인증"):
-            if k in facts_to_explain:anchors.append(facts_to_explain[k])
-        yield await generated_section(models,"학점 수치는 앞 문장에서 안내했다. 조회된 판정 및 미충족 사유와 학생이 "
+        decisions = {k: facts_to_explain.pop(k) for k in ("학점·과목 이수요건", "졸업인증") if k in facts_to_explain}
+        if decisions:
+            facts_to_explain["판정 항목별 결과"] = decisions
+        yield await generated_section(models,"학점 수치는 앞 문장에서 안내했다. 이수요건·졸업인증 중 조회된 각 항목명을 먼저 쓰고 "
+                                      "그 판정을 바로 이어서 설명한다. 미충족 사유와 학생이 "
                                       "추가로 물은 과목의 값을 빠짐없이 한국어로 안내한다.",facts_to_explain,anchors,info,budget=210)

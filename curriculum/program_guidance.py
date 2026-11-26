@@ -7,7 +7,7 @@ def guidance(knowledge, question, q):
     rules=knowledge.rules
     def answer(facts, rows, *fields):
         return Answer(facts,rows,list(fields),route="scoped_table")
-    if "교양" in q and "운영" in q and re.search("주관|교양교육원|관련학과",q):
+    if "교양" in q and "운영" in q and re.search("주관|교양교육원|관련학과|(?:어느|어떤)기관|기관이맡",q):
         row=next((x for x in rules if x["kind"]=="SourceStatement" and "교양교과목 운영" in x["text"] and "주관" in x["text"]),None)
         if row:return answer({},[row],"text")
     if "창업" in q and re.search("공공|공무원|공직",q) and re.search("진로|예시|진출",q):

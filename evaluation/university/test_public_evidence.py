@@ -1,5 +1,6 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from curriculum.citations import answer_sources
 from curriculum.conversation import asks_capabilities, ungrounded_turn
@@ -7,6 +8,15 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_each_eligibility_note_binds_only_its_printed_titles(self):
+        from curriculum.offering_scope import registration_notes
+        body="안내=∙ ‘상담’은 전학년-1,2학기 신청 가능 ∙ ‘실습1,3’, ‘연구실습1,3’은 2,3,4학년-계절학기 신청 가능"
+        notes=registration_notes(body+" | 다른 열="+body)
+        self.assertEqual(set(notes),{"상담","실습1","실습3","연구실습1","연구실습3"})
+        self.assertEqual(len(notes["상담"]),1)
+        self.assertNotIn("계절",notes["상담"][0])
+        self.assertIn("계절학기",notes["실습3"][0])
+
     def test_hours_do_not_require_a_practicum_duration(self):
         from curriculum.university_query import UniversityKnowledge
         row={"id":"a", "kind":"교과목", "code":"ABC1234", "department":"학과", "chapter":"전공 교육과정",
@@ -17,6 +27,39 @@ class PublicEvidence(unittest.TestCase):
         self.assertIsNone(check)
         packet,_,check=UniversityKnowledge.retrieve_checked(graph,plan,"몇 학점이고 실습기간은 몇 주예요?")
         self.assertEqual(check["missing_after"],["practical_weeks"])
+
+    def test_another_courses_populated_column_does_not_cover_a_missing_value(self):
+        from curriculum.university_query import UniversityKnowledge
+        base={"kind":"교과목","department":"가학과","chapter":"전공 교육과정","credits":2}
+        a={**base,"id":"a","code":"AAAA0001","practical_hours":0}
+        b={**base,"id":"b","code":"BBBB0002","practical_hours":None}
+        b2={**b,"id":"b2","practical_hours":2}
+        units={v["id"]:v for v in (a,b,b2)}
+        graph=SimpleNamespace(retrieve=lambda plan:({},[units[k] for k in plan["ids"]]),
+                              units=units,by_code={a["code"]:["a"],b["code"]:["b","b2"]},session_labels={})
+        plan={"op":"courses","ids":["a","b"],"fields":["practical_hours"]}
+        _,rows,check=UniversityKnowledge.retrieve_checked(graph,plan,"각 과목의 실기 시수는?")
+        self.assertEqual(check["missing_after"],[])
+        self.assertIn(b2,rows)
+
+    def test_hypothetical_column_is_distinct_from_a_personal_verdict(self):
+        from curriculum.context_resolution import illustrative_shortfall
+        from curriculum.audit_scope import personal_request
+        q="교양 합계가 12.5학점인 복수전공 학생의 부족 학점은?"
+        self.assertEqual(illustrative_shortfall(q),("복수전공","general",12.5))
+        self.assertFalse(personal_request(q))
+        self.assertIsNone(illustrative_shortfall("제가 올린 성적표로 복수전공 학생의 부족 학점을 판정해줘"))
+
+    def test_current_teacher_is_not_the_scheduled_semester(self):
+        from curriculum.university_query import UniversityKnowledge
+        graph=SimpleNamespace(named_courses=lambda _:["예시과목"],knowledge=None,
+                              course_evidence=lambda *_:["row"])
+        with patch("curriculum.university_query.departments",return_value=[]):
+            only=UniversityKnowledge.current_offering(graph,"예시과목의 이번 학기 담당 교수는?")
+            both=UniversityKnowledge.current_offering(graph,"예시과목의 편성 학기와 이번 학기 담당 교수는?")
+        self.assertEqual(only["fields"],[])
+        self.assertEqual(both["fields"],["term"])
+        self.assertEqual(both["ids"],["row"])
 
     def test_only_the_relevant_property_is_evidence(self):
         unit = {"kind":"본문", "department":"", "text":"원격수업은 정규학기에 9학점까지 수강신청 할 수 있다."}

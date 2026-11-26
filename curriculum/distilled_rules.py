@@ -261,8 +261,12 @@ def general_conditions(knowledge,q):
             if "graduation_total_credits" in track_fields(q):
                 fields.append("graduation_total_credits")
             facts={"교양기준":minimum}
+            exemptions=matches(rules,"ExemptionCondition")
+            if any("학점인정이아니" in norm(r["text"]) and "다른교양" in norm(r["text"]) for r in exemptions):
+                facts["과목 이수면제와 교양학점"]={"면제 자체로 취득하는 학점":0,
+                                             "면제 후 교양 최소학점":minimum,"면제된 학점만큼 다른 교양 이수":True}
             if len(amounts)==1:facts.update(취득학점=amounts[0],부족학점=max(0,minimum-amounts[0]))
-            return Answer(facts,matches(rules,"ExemptionCondition")+[track],fields)
+            return Answer(facts,exemptions+[track],fields)
     return None
 
 def rules_answer(knowledge,question,plan):

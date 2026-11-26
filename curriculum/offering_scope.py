@@ -4,7 +4,7 @@ from itertools import groupby
 from collections import defaultdict
 import json
 
-from .university_graph import printed_course_fields
+from .university_graph import norm, printed_course_fields
 
 
 MERGED_COURSE_CODES="""MATCH (t:UniversityTable)-[:HAS_ROW]->(start:UniversityEvidence)-[:STARTS_CELL]->(c:UniversityCell)
@@ -15,6 +15,20 @@ WITH c, r ORDER BY r.row
 WITH c, collect(r{.id,.kind,.code,cells:r.values,.credits,.theory_hours,.practical_hours,.practical_weeks,.english,.area}) AS strips
 WHERE any(u IN strips WHERE u.kind='교과목' AND u.code=c.text)
 RETURN c.text AS code,strips"""
+
+
+def registration_notes(text):
+    """Read the quoted course names and the eligibility note printed beside them."""
+    found={}
+    for part in re.split(r"[∙•▪|\n]",text):
+        clause=part.rsplit("=",1)[-1].strip()
+        if not re.search(r"(?:신청|수강)\s*가능",clause) or not re.search("학년|학기",clause):
+            continue
+        for title in re.findall(r"[‘“「『]([^’”」』]+)[’”」』]",clause):
+            numbers=re.fullmatch(r"(.+?)(\d+(?:\s*[,·]\s*\d+)+)",title)
+            names=[numbers[1]+n for n in re.findall(r"\d+",numbers[2])] if numbers else [title]
+            for name in names:found.setdefault(norm(name),[]).append(clause)
+    return {name:list(dict.fromkeys(clauses)) for name,clauses in found.items()}
 
 
 def joined_competencies(groups):
@@ -79,7 +93,7 @@ def field_value(key, value):
             return ", ".join(dict.fromkeys(re.findall(r"[1-9]",text)))
         if key=="year" and text in ("전","전학년"):
             return "전 학년"
-        if key=="competency" or (key=="term" and re.fullmatch(r"[가-힣]+",text)):
+        if key in ("competency","category") or (key=="term" and re.fullmatch(r"[가-힣]+",text)):
             return text
     return " ".join(value.split()) if isinstance(value,str) else value
 

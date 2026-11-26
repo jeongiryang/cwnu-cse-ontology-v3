@@ -13,6 +13,18 @@ from curriculum.transcript import audit, decision_facts
 
 
 class AuditDecisions(unittest.TestCase):
+    def test_partial_file_total_is_independent_of_the_named_course_subtotal(self):
+        ledger={"record_complete":False,"status":"확인 필요","coursework_status":"확인 필요",
+                "rules":[{"key":"total","earned":14,"required":130,"missing":116}],
+                "excluded":[{"course":"신호처리","outcome":"수강중"}]}
+        q="신호처리를 포함하면 현재 파일에서 확인된 학점은 얼마이고 전체 이수를 확정할 수 있나요? 두 과목 소계도 알려주세요."
+        values,_,_=submission_measures(self.knowledge,q,ledger)
+        self.assertEqual(values["파일 전체 졸업 인정 총학점"]["earned"],14)
+        self.assertEqual(values["함께 물은 제외 과목의 처리"]["신호처리"]["인정학점"],0)
+        self.assertEqual(values["제출 범위와 전체 이수 판정"]["학점·과목 이수요건"],"확인 필요")
+        subset,_,_=submission_measures(self.knowledge,"파일에서 신호처리로 인정된 학점만 알려주세요.",ledger)
+        self.assertNotIn("파일 전체 졸업 인정 총학점",subset)
+
     @classmethod
     def setUpClass(cls):
         root = Path(__file__).resolve().parents[2]
@@ -57,6 +69,30 @@ class AuditDecisions(unittest.TestCase):
         del ledger["_submitted_grades"]
         values,_,_=submission_measures(self.knowledge,question,ledger)
         self.assertIn("확인할 자료",values["성적등급별 인정학점"])
+
+    def test_counted_file_rows_and_passed_zero_credit_rows(self):
+        ledger={"recognized":[{"name":"실습","credits":2},{"name":"상담","credits":0}],
+                "excluded":[{"course":"심사","outcome":"NP"}],"rules":[{"key":"total","earned":2}]}
+        q="제 파일 세 줄의 확인 학점 합계와 0학점으로 이수한 과목을 알려주세요."
+        values,_,_=submission_measures(self.knowledge,q,ledger)
+        self.assertEqual(values["파일 전체 졸업 인정 총학점"]["earned"],2)
+        self.assertEqual(values["파일에서 해당 학점으로 이수 인정된 과목"]["인정 과목"],["상담"])
+        other,_,_=submission_measures(self.knowledge,q.replace("세 줄","두 줄"),ledger)
+        self.assertNotIn("파일 전체 졸업 인정 총학점",other)
+        ledger["issues"]=[{"row":"표!6", "reason":"최종 성적 미확정"}]
+        pending,_,_=submission_measures(self.knowledge,q,ledger)
+        self.assertNotIn("파일 전체 졸업 인정 총학점",pending)
+
+    def test_missing_area_effect_preserves_ledger_scope_and_separate_credit_status(self):
+        ledger={"recognized":[],"record_complete":True,"rules":[
+            {"key":"balanced_areas","missing_items":["예술"],"status":"미충족"},
+            {"key":"balanced","earned":12,"required":12,"status":"충족"}]}
+        q="제 파일에 균형교양에서 빠진 영역이 있고 이수요건에 영향이 있나요?"
+        values,_,_=submission_measures(self.knowledge,q,ledger)
+        area=values["파일에서 확인되는 균형교양 영역"]
+        self.assertEqual(area["영역별 이수요건 판정"],"미충족")
+        self.assertEqual(area["균형교양 학점 요건"]["status"],"충족")
+        self.assertEqual(area["제출한 이수내역의 범위"],"전체")
 
     def test_offering_credits_filter_searches_all_confirmed_rows(self):
         course=next(c for c in self.knowledge.courses if c["credits"]==6)

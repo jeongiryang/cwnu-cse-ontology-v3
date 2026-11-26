@@ -28,7 +28,7 @@ from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import bind_ledger_courses, personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
-from .policies import applicability, specific_policy, with_record_policy
+from .policies import applicability, course_frequency_policy, residual_rule_requested, specific_policy, with_record_policy
 from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
@@ -60,6 +60,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         service,question=pasted_request(question)
         university=getattr(knowledge,"university",None)
         clarification=False
+        offering_policy=None
         history=room_history if room_history is not None else []
         if room_history is None and previous_question:
             history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
@@ -137,6 +138,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
                 plan=university.historical_credits.plan(question,reference)
             if not plan:plan=university.select(question,previous_question)
+            if plan and plan["op"] in ("courses","course_scope") and plan.get("ids"):
+                if all(university.units[key].get("department")==CSE for key in plan["ids"]):
+                    offering_policy=course_frequency_policy(knowledge,question)
+                    if offering_policy:plan=None
             if plan and plan["op"]=="search" and not plan.get("ids"):
                 recovered=university.handbook.recover(question)
                 if recovered:
@@ -148,6 +153,12 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 stage="근거 조회"
                 packet,rows,coverage=await asyncio.to_thread(university.retrieve_checked,plan,question)
                 if coverage:trace["field_coverage"]=coverage
+                if (plan["op"]=="tracks" and plan.get("subjects")==[CSE] and residual_rule_requested(question)
+                        and "graduation_residual" in knowledge.interview_policies):
+                    policies=await asyncio.to_thread(knowledge.fetch_interviews,["graduation_residual"])
+                    packet["조교 인터뷰의 졸업잔여학점 인정 규정"]=[r["text"] for r in policies]
+                    trace.update(interview_refs=list(dict.fromkeys(ref for p in policies for ref in p["references"])),
+                                 interview_policy_ids=[p["id"] for p in policies])
                 pages=sorted({r["page"] for r in rows})
                 trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
                              document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],
@@ -184,7 +195,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if not (explicit_comparison or quoted_cap):service=service_answer(question,knowledge)
         else:local=None
         plan={}
-        typed=curriculum_fields_with_scope(knowledge,question,service) if service and not clarification and service.get("처리")!=SCOPE else None
+        typed=offering_policy or (curriculum_fields_with_scope(knowledge,question,service) if service and not clarification and service.get("처리")!=SCOPE else None)
         if typed:service=None
         if not (local or service or typed):
             typed=specific_policy(knowledge,question) or department_courses(knowledge,question) or plan_courses(knowledge,question) or policy_math(knowledge,question) or joined_policies(knowledge,question)
@@ -385,7 +396,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
 async def stream_with_sources(models,question,packet,pages,trace,timings,elapsed,rows=None):
     document=trace.get("document","excerpt")
     if rows is None:
-        yield "sources",{"pages":pages,"document":document}
+        yield "sources",{"pages":pages,"document":document,**({"interview_refs":trace["interview_refs"]} if trace.get("interview_refs") else {})}
     body=[]
     async for event,data in generate_body(models,question,packet,pages,trace,timings,elapsed):
         if rows is not None and event=="delta":body.append(data["text"])

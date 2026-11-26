@@ -8,7 +8,7 @@ from .university_graph import DOC, norm
 
 
 def catalogue_categories(units):
-    """Rejoin vertically printed categories split over two graph rows of the same offering."""
+    """Read major-catalogue categories with their printed table scope."""
     groups=defaultdict(list)
     for key,row in units.items():
         if row["kind"]!="교과목" or row["chapter"]!="전공 교육과정":continue
@@ -21,6 +21,14 @@ def catalogue_categories(units):
         for (n,left,a),(m,right,b) in zip(fragments,fragments[1:]):
             if m==n+1 and a=="전공" and b in ("필수","선택","기초"):
                 pairs[left]=pairs[right]=(a+b,(left,right))
+        for _,key,value in fragments:
+            row=units[key]
+            # Some department catalogues print the short category in a complete
+            # cell. Its chapter and heading qualify the value; keep the original
+            # graph row as the witness and never apply this to general education.
+            if (key not in pairs and value in ("필수","선택") and row.get("department")
+                    and re.search(r"(?:^|\|)이수구분="+value+r"(?:\||$)",norm(row.get("text","")))):
+                pairs[key]=("전공"+value,(key,))
     return pairs
 
 
@@ -78,17 +86,18 @@ def credit_filtered_required(plan,rows):
     compare={"같음":operator.eq,"이상":operator.ge,"이하":operator.le,"초과":operator.gt,"미만":operator.lt}[relation]
     groups=defaultdict(list)
     for row in rows:groups[row["code"]].append(row)
-    hits=[];unknown=[]
+    hits=[];unknown=[];unresolved_rows=[]
     for offerings in groups.values():
         values={r["credits"] for r in offerings if r.get("credits") is not None}
         if len(values)!=1:
             unknown.append(offerings[0]["name"])
+            unresolved_rows.extend(offerings)
         elif compare(next(iter(values)),limit):
             hits.append(next(r for r in offerings if r.get("credits") is not None))
     data={"학과":plan["subjects"],"이수구분":"전공필수","과목별 학점 조건":{relation:limit},
           "해당 과목":[{"과목":r["name"],"학점":r["credits"]} for r in hits],"해당 과목 수":len(hits)}
     if unknown:data["편성학점 미확인 과목"]=unknown
-    return {"조건으로 조회한 전공필수":data},rows
+    return {"조건으로 조회한 전공필수":data},hits+unresolved_rows if hits else rows
 
 
 def checklist_question(question):

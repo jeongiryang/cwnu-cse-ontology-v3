@@ -5,10 +5,34 @@ from types import SimpleNamespace
 
 from curriculum.deadlines import bounded_stream
 from curriculum.model_queue import ModelSlots
+from curriculum.models import IncompleteModelStream, Models
 from curriculum.pasted_input import pasted_request
 
 
 class DeadlineTests(unittest.IsolatedAsyncioTestCase):
+    async def test_interrupted_model_stream_never_repeats_or_splices_the_visible_prefix(self):
+        class Reconnect(Models):
+            def __init__(self,second):
+                self.calls=0
+                self.second=second
+
+            async def _stream_once(self,*args):
+                self.calls+=1
+                if self.calls==1:
+                    yield "편성"
+                    yield " 학점"
+                    raise IncompleteModelStream("EOF")
+                for part in self.second:yield part
+
+        model=Reconnect(["편","성 학","점은 3학점입니다."])
+        self.assertEqual("".join([p async for p in model.stream([])]),"편성 학점은 3학점입니다.")
+        self.assertEqual(model.calls,2)
+        model=Reconnect(["전공필수입니다."])
+        visible=[]
+        with self.assertRaises(IncompleteModelStream):
+            async for part in model.stream([]):visible.append(part)
+        self.assertEqual("".join(visible),"편성 학점")
+
     async def test_first_body_deadline_closes_generator(self):
         closed=asyncio.Event()
         async def waiting():

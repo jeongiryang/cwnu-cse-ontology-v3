@@ -80,4 +80,16 @@ def historical_packet(plan, rows):
                 comparisons[key]={"학생 기입":int(match[1]),"편람 기준":value,"수정 필요":int(match[1])!=value}
                 break
     if comparisons:facts["학생이 적은 값과 원표 대조"]=comparisons
+    # A subtotal-only what-if needs the corresponding group, not every other graduation column.
+    target=re.search(r"(교양|전공)(?:이수학점)?소계(?:만|에만)",q)
+    if target and not comparisons and not re.search(r"빼|제외|재수강|미인정|철회|[0-9]과목",q):
+        group=target[1]
+        key=next((k for k in fields if norm(k)==group+"이수학점소계"),None)
+        earned=re.findall(re.escape(group)+r"(?:학점)?(?:은|는|이|가)도?(\d{1,3})(?:학점|점|이에|예요|이고|이야|입니다|뿐)",q)
+        adding=re.findall(r"(?<![\d.])(\d{1,2})(?:\.0)?학점(?:을|짜리를|짜리)?(?:만)?더(?:들|이수|수강|채우|하면)",q)
+        if key and isinstance(fields[key],int) and len(earned)==len(adding)==1:
+            current,extra=int(earned[0]),int(adding[0])
+            facts["한 영역 소계의 추가 이수 가정"]={"영역":group,"편람 소계":fields[key],"학생이 제시한 현재 학점":current,
+                                            "해당 영역으로 추가 인정 가정":extra,"가정 후 소계":current+extra,
+                                            "목표와 일치":current+extra==fields[key],"가정 후 부족학점":max(0,fields[key]-current-extra)}
     return {"입학연도별 이수학점 원표":facts}

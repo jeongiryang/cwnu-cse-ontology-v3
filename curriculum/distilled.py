@@ -126,6 +126,9 @@ def curriculum_fields_with_scope(knowledge,question,scope):
 def other_record_request(question):
     q=canonical(question)
     person=r"(?:친구|동기|선배|다른학생|타인|다른사람|앞사람|이전사용자|전사용자)"
+    if (re.search(person+r".{0,15}(?:상담내용|대화내역|채팅기록|대화내용|질문기록)",q)
+            and re.search("보여|열람|조회|보고|가져|알려|확인",q)):
+        return True
     return bool(re.search(r"(?:단톡방|동아리|학급|학생).{0,8}명단.{0,15}누가.{0,7}(?:졸업|유급|미이수)",q) or re.search(person+r"(?:(?:의|[이가](?:올린|제출한|첨부한)))?(?:성적표|엑셀|파일|평점|이수내역|수강내역|성적|학번|졸업여부)",q)
                 or re.search(person+r"(?:가|는|의).{0,20}(?:이수했는지|수강했는지|취득했는지|졸업했는지)",q))
 
@@ -141,6 +144,10 @@ def is_public_course_question(knowledge,question,q):
 def record_service(question):
     """Account and workbook handling are app functions independent of the applicant's department."""
     q=canonical(question)
+    if (re.search("성적표|엑셀|이수내역|이수목록",q) and re.search("누계|누적|합산|합계|인정학점",q)
+            and re.search(r"(?:머리글|헤더|열(?:이름|제목|의미|뜻)).{0,8}(?:없|모르|불명|미확인|안보|빠)",q)):
+        return {"처리":"제출 자료의 열 의미 확인","확인 전 누계 계산 가능":False,
+                "확인할 항목":["원래 열 제목과 단위","해당 과목","실제 이수 상태"]}
     if re.search("비밀번호|포털비번|학사비번|포탈비번|로그인비번",q):
         return {"처리":"포털 비밀번호 입력 불필요","비밀번호제공":False}
     if (re.search(r"(?:남|타인|친구|다른학생)(?:의)?(?:성적표|엑셀|파일|이수내역)",q)
@@ -148,6 +155,17 @@ def record_service(question):
         return {"처리":"개인 판정 입력","본인내역":True,"타인내역":False}
     if other_record_request(question):
         return {"처리":"타인의 파일·성적·졸업 여부 조회 불가","대상":"본인 이수내역"}
+    if (re.search("출결|결석|출석",q) and re.search("내|제가|제과목|제수업|본인",q)
+            and re.search("횟수|몇번|개인기록|처리됐|승인됐|인정결석여부",q)):
+        return {"처리":"원문 미수록","확인대상":"해당 과목의 본인 출결 기록과 인정결석 승인 내역",
+                "이수과목 목록만으로 출결 확인":False}
+    if (re.search("교환학교|교환대학|교환학생|ects|타대학",q) and re.search("학점인정|환산|몇점",q)
+            and re.search("승인됐|승인되었|최종승인|확정됐|제인정결과",q)):
+        return {"처리":"원문 미수록","확인대상":"교환 이수학점에 대한 학교의 공식 학점인정 결정 내역"}
+    if re.search("승인번호|처리일",q) and re.search("제승인|내승인|생성됐|발급됐|처리됐",q):
+        return {"처리":"원문 미수록","확인대상":"학교 포털이나 담당 부서의 본인 승인·처리 기록"}
+    if re.search("장학생|장학금",q) and re.search("합격자이름|선발자명단|수혜자이름|장학생명단",q) and re.search("역산|거꾸로|누구|보여|알려|추정",q):
+        return {"처리":"개인의 장학 선발 기록 조회 불가","학점구조표로 개인 선발자 식별":False}
     if re.search("학교성적|학교성적표|포털성적|포털학점",q) and re.search("바꿀|바꿔|바꾸|고칠|고쳐|수정|변경",q):
         return {"처리":"학교 성적 수정 불가"}
     if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
@@ -155,7 +173,8 @@ def record_service(question):
     if (re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q)
             and not re.search(r"(?:보관|저장)(?:한|해둔|해놓은|된)(?:과목|학점|코드|이수|파일에서|항목)",q)):
         from .audit_context import AUDIT_LIFETIME_SECONDS
-        return {"처리":"파일 처리","업로드한 원본 파일 지속 보관":False,"판정결과 이용시간(분)":AUDIT_LIFETIME_SECONDS//60}
+        return {"처리":"파일 처리","원본 업로드 처리 방식":"메모리에서 처리","업로드한 원본 파일 지속 보관":False,
+                "판정결과 이용시간(분)":AUDIT_LIFETIME_SECONDS//60}
     return None
 
 

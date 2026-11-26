@@ -1,7 +1,9 @@
 """Local Ollama and vLLM transports, including incremental response delivery."""
 from __future__ import annotations
+from contextlib import aclosing
 from dataclasses import dataclass
 import json
+import logging
 import os
 from pathlib import Path
 from time import monotonic
@@ -9,6 +11,10 @@ from time import monotonic
 import httpx
 
 RC12_TAG = "qwen3.8:27b-q4_K_M"
+
+
+class IncompleteModelStream(RuntimeError):
+    """The model finished its HTTP body without the protocol's completion event."""
 
 
 @dataclass(frozen=True)
@@ -80,6 +86,33 @@ class Models:
         return data["choices"][0]["message"]["content"]
 
     async def stream(self,messages,budget=520,role="answer",schema=None):
+        sent=[]
+        try:
+            async with aclosing(self._stream_once(messages,budget,role,schema)) as stream:
+                async for part in stream:
+                    sent.append(part)
+                    yield part
+            return
+        except (IncompleteModelStream, httpx.RemoteProtocolError, httpx.ReadError, httpx.ConnectError):
+            if role not in ("answer","lookup_answer"):raise
+        # The client may already have displayed part of the reply. A retry may
+        # supply its suffix only if it reproduces every character already sent.
+        prefix="".join(sent)
+        offset=0
+        logging.getLogger(__name__).warning("Reopening an interrupted model stream after %d characters",len(prefix))
+        async with aclosing(self._stream_once(messages,budget,role,schema)) as stream:
+            async for part in stream:
+                if offset<len(prefix):
+                    n=min(len(part),len(prefix)-offset)
+                    if part[:n]!=prefix[offset:offset+n]:
+                        raise IncompleteModelStream("재연결한 본문이 이미 전송된 내용과 다릅니다.")
+                    offset+=n
+                    part=part[n:]
+                if part:yield part
+        if offset<len(prefix):
+            raise IncompleteModelStream("재연결한 본문이 이미 전송된 내용보다 짧습니다.")
+
+    async def _stream_once(self,messages,budget,role,schema):
         url,body=self.payload(role,messages,budget,True,schema)
         ollama=self.roles[role].protocol=="ollama"
         async with self.http.stream("POST",url,json=body) as reply:
@@ -104,4 +137,4 @@ class Models:
                     part=choices[0].get("delta",{}).get("content") if choices else ""
                     if choices and choices[0].get("finish_reason"): complete=True
                 if part: yield part
-            if not complete: raise RuntimeError("응답 완료 전 스트림 종료")
+            if not complete: raise IncompleteModelStream("응답 완료 전 스트림 종료")

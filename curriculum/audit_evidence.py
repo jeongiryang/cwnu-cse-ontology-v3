@@ -71,7 +71,12 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     if re.search("인정|배정|잡힌|잡혀|쌓인|누적",q) and rules:
         facts["현재인정학점"]={r["label"]:r["earned"] for r in rules if "earned" in r}
     if facts.get("확인사항"):
-        facts["확인할항목"]=[v for x in facts["확인사항"] for v in (x.get("미확정근거") or {}).get("확인항목",[])]
+        outside = re.search("외부|타대학|타교|교류|다른(?:학교|대학)|밖에서", q)
+        keys = ("확인항목","외부이수시확인항목") if outside else ("확인항목",)
+        facts["확인할항목"]=list(dict.fromkeys(
+            value for issue in facts["확인사항"] for field in keys
+            for value in (issue.get("미확정근거") or {}).get(field, [])
+        ))
     extra,offerings=compound_ledger_fields(knowledge,question,ledger)
     filtered,filtered_rows,_=file_lookup if file_lookup is not None else submission_measures(knowledge,question,ledger)
     if "성적등급별 인정학점" in filtered and claims.keys()=={"인정과목","인정학점합계"}:

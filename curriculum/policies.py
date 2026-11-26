@@ -3,6 +3,7 @@ import re
 
 from .distilled import Answer, canonical, course_rows
 from .distilled_rules import balanced_distribution
+from .course_planning import area_plan
 
 
 def cited(knowledge, keys, rows=(), facts=None, fields=()):
@@ -10,6 +11,27 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
     evidence={"조교 규정":[r["text"] for r in selected], **(facts or {})}
     refs=tuple(dict.fromkeys(ref for row in selected for ref in row["references"]))
     return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs, policy_keys=tuple(keys))
+
+
+def course_frequency_policy(knowledge, question):
+    ask = canonical(question.rsplit(" / ",1)[-1])
+    if not re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.{0,12}번|회이상", ask):
+        return None
+    if re.search(r"경과|소급|과거|20(?:0\d|1\d|2[0-4])", ask):
+        return None
+    policy = knowledge.interview_policies.get("counseling")
+    if not policy:
+        return None
+    rows = course_rows(knowledge,question)
+    if not rows or any(r["course_name"] not in policy["text"] for r in rows):
+        return None
+    return cited(knowledge, ["counseling"], rows, fields=["course_name","course_code","credits","category"])
+
+
+def residual_rule_requested(question):
+    q=canonical(question)
+    return bool(re.search("졸업잔여|졸업.*남은학점",q) and re.search(
+        "자유선택|(?:어떤|어느|무슨)영역|중복|두번|무슨과목|이미센.*동시|동시에잡",q))
 
 
 def with_record_policy(knowledge,question,result):
@@ -32,6 +54,15 @@ def with_record_policy(knowledge,question,result):
 def specific_policy(knowledge,question):
     q=canonical(question)
     rules=knowledge.rules
+    if (re.search("대학영어|공인영어|글로벌의사소통",q) and "면제" in q
+            and re.search("그과목학점|학점(?:도|이|을)?(?:자동|인정|취득|받|얻|생기)|면제자체.{0,8}학점",q)
+            and not re.search(r"몇점|토익|toeic|toefl|teps|flex|점수기준|\d+점|총학점|최소|부족|편입|모자|다른교양",q)):
+        waivers=[r for r in rules if r["kind"]=="ExemptionCondition" and "학점인정이아니" in canonical(r["text"])]
+        if waivers:
+            return Answer({},waivers,["text"],route="policy")
+    if re.search("균형교양|균교", q) and re.search("편입|야간|재직|성인학습|계약학과|간호|사범", q):
+        # The area table describes ordinary entrants. Resolve the named exception first.
+        return applicability(knowledge, question)
     if (re.search("균형교양|균교",q) and re.search("최소|이수량|몇학점|학점기준",q)
             and not re.search(r"경과|편입|야간|재직|면제|들었|이수했|부족|남았|과목|각각|영역|대체|기초교양|확대교양|교양합계|상한|인정|졸업|전공|학기|잔여|\d+(?:학점|점)",q)):
         group=next((r for r in rules if r["kind"]=="RequirementCreditGroup" and r.get("credit_role")=="required"
@@ -40,6 +71,14 @@ def specific_policy(knowledge,question):
             exceptions=[r for r in rules if r["kind"]=="RequirementException" and "영역별" in r["text"]]
             return cited(knowledge,["balanced"],[group,*exceptions],{"일반 균형교양 최소학점":group["credits"]},["areas","credits"])
     if re.search("균형교양|균교",q) and "영역" in q:
+        if re.search("몇영역|몇개영역|몇개의영역|영역수|몇개나남",q):
+            courses=course_rows(knowledge,question)
+            titles={canonical(r["course_name"]) for r in courses}
+            quoted={canonical(title) for title in re.findall(r"[『「‘“]([^』」’”]+)[』」’”]",question)}
+            if (courses and quoted<=titles and all(r.get("category")=="균형교양" and r.get("area") for r in courses)
+                    and not re.search("면제|특례|학점합계|학수번호|시수",q)):
+                coverage=area_plan(knowledge,courses,q)
+                if coverage:return coverage
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         absent=[]
         for row in areas:
@@ -102,6 +141,8 @@ def applicability(knowledge, question):
         if "전공필수" in q:return cited(knowledge,["replacements","required_substitution"])
         if not course_rows(knowledge,explicit) and re.search("확인|조회|찾아|어떻게",ask):
             return cited(knowledge,["replacements"])
+    if frequency := course_frequency_policy(knowledge, question):
+        return frequency
     if "상담" in q and re.search("횟수|몇번|매학기",q) and re.search(r"(?:2026|26학번)|현재",q) and not re.search(r"20(?:0\d|1\d|2[0-4])",q):
         return cited(knowledge,["counseling"])
     if "직장" in q and re.search("일반컴공|컴공일반|일반컴퓨터공학",q) and "교양" in q and not re.search(r"20(?:0\d|1\d|2[0-5])",q):
@@ -162,17 +203,14 @@ def applicability(knowledge, question):
             rows = course_rows(knowledge,question)
 
             return cited(knowledge,["required_substitution"], rows, dict(원문상과목간대체승인근거=False))
-    if ("심층상담" in q or "cda0088" in q) and re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.*번|회이상",ask) and not re.search(r"20(?:0\d|1\d|20)|경과|소급",ask):
-        rows=[c for c in knowledge.courses if c["course_name"]=="심층상담"]
-        return cited(knowledge,["counseling"],rows,{})
     if re.search("교양잔여|남은교양", q) and re.search("확대|균형|기초교양|어느영역|어떤영역|어느교양|영역제한",ask):
         return cited(knowledge,["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
-    if re.search("졸업잔여|졸업.*남은학점", q) and re.search("자유선택|어떤영역|중복|두번|무슨과목|이미센.*동시|동시에잡",ask):
+    if residual_rule_requested(question):
         return cited(knowledge,["graduation_residual"])
     groups=[term for term,pattern in (("사범","사범계열|사범대학"),("간호","간호학과"),("야간","야간학과"),
             ("성인학습자","성인학습자(?:관련)?학과"),("재직자","재직자(?:관련)?학과"),("계약학과","계약학과"))
             if re.search(pattern,ask)]
-    if (groups and re.search("교양|영역.{0,3}최소",q) and re.search("최소|면제|제외|의무|영역",ask)
+    if (groups and "편입" not in ask and re.search("교양|균교|영역.{0,3}최소",q) and re.search("최소|면제|제외|의무|영역",ask)
             and not re.search("상한|20(?:0\\d|1\\d|2[0-5])|과거교육과정",ask)):
         minimum=next(r for r in rules if r["kind"]=="RequirementException" and re.search(r"최소\s*\d+학점",r["text"]))
         credits=int(re.search(r"최소\s*(\d+)학점",minimum["text"])[1])
@@ -182,13 +220,15 @@ def applicability(knowledge, question):
             exempt=any(group in clause["text"].split("적용 제외")[0] for clause in exceptions)
             scope[group]={"교양최소학점":credits,"영역별최소적용제외":exempt}
         if scope:return Answer({"학과별적용":scope},[minimum]+exceptions,["minimum","area_exception"],route="policy")
-    if "편입" in q and re.search("교양|네영역|4영역|네개영역",q) and re.search("면제|예외|제외|의무|안들|적용|채워",ask):
+    if ("편입" in q and re.search("교양|균교|네영역|4영역|네개영역",q)
+            and re.search("면제|예외|제외|의무|필수|안들|적용|채워|이수해야|들어야|다듣",ask)
+            and (transfer_rules := [r for r in exceptions if re.search(r"편입생은\s*교양\s*이수\s*의무\s*없",r["text"])])):
         regular = re.search("일반(?:학생|신입생|입학생)|신입생|신입학|일반입학|정상입학", ask)
         if regular and "균형" in ask:
             areas = [r for r in rules if r["kind"] == "Requirement" and r.get("category") == "균형교양"]
 
             return Answer(dict(편입생교양의무=False,일반신입생필요영역수=len(areas)),
-                          exceptions + areas, ["area", "method"], route="policy",
+                          transfer_rules + areas, ["area", "method"], route="policy",
                           interview_ids=tuple(dict.fromkeys(knowledge.interview_policies["exceptions"]["references"] + knowledge.interview_policies["balanced"]["references"])),
                           policy_keys=("exceptions","balanced"))
         facts={"편입생교양이수의무":False}
@@ -196,7 +236,7 @@ def applicability(knowledge, question):
             policy=knowledge.interview_policies["exceptions"]["text"]
             facts["예외대상범위"]="재직자·성인학습자 관련 학과"
             if "컴퓨터공학과에는 해당하지 않습니다" in policy:facts["컴퓨터공학과의재직개인자동면제"]=False
-        return cited(knowledge,["exceptions"],exceptions,facts)
+        return cited(knowledge,["exceptions"],transfer_rules,facts)
     if re.search("겹쳐|겹치|중복|동시|양쪽|둘다|두영역",ask):
         areas=[r for r in rules if r["kind"]=="Requirement" and r.get("category")=="균형교양"]
         mentioned=[r for r in areas if canonical(r["area"]) in ask]

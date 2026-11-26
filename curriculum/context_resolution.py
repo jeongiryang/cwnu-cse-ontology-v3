@@ -78,12 +78,35 @@ def credit_field(question,knowledge=None):
     return None
 
 
+def illustrative_shortfall(question):
+    """Bind a single named credit column in a hypothetical handbook question."""
+    q=norm(question)
+    if (not re.search("부족|모자|얼마남|몇학점.{0,6}더필요",q)
+            or not re.search("학생이|학생의|학생은|학생이라면|학생을예로",q)
+            or re.search("내가|제가|나는|저는|성적표|파일|이수내역|졸업가능|졸업여부|졸업판정|면제|재이수|편입|경과",q)):
+        return None
+    tracks=[t for t in TRACKS if t in q]
+    amounts=re.findall(r"(?<![\d.])(\d{1,3}(?:\.\d+)?)학점",re.sub(r"\s+","",question))
+    columns={"졸업총학점":"total","전공합계":"major","교양합계":"general","졸업잔여":"remaining",
+             "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
+    fields={field for label,field in columns.items() if label in q}
+    if len(tracks)==len(amounts)==len(fields)==1:
+        return tracks[0],fields.pop(),float(amounts[0])
+    return None
+
+
 def missing_scope(knowledge,question,audit):
     uni=getattr(knowledge,"university",None)
     if not uni or audit:return "",[]
     q=norm(question)
+    if illustrative_shortfall(question) and not departments(knowledge,question):
+        return "학과·전공",[]
     if "주간" in q and "야간" in q and re.search("모르|몰라|불명|확실하지|미확인",q) and re.search("학적|소속|내과정",q):
         return "본인 학적의 주간·야간 과정",["주간","야간"]
+    if (re.search("학과|학부|전공",q) and re.search("줄여|줄임|약칭|약자",q)
+            and re.search("두학과|두전공|두학부|예전.*새|이전.*현재|개편전.*개편후",q)
+            and re.search("동일|같|비교|차이",q) and len(departments(knowledge,question))<2):
+        return "비교할 두 학과·전공의 정식 명칭과 적용 교육과정 연도",[]
     handbook=getattr(uni,"handbook",None)
     if handbook and (handbook.rule_chapter(question) or handbook.named_program(q)):
         return "",[]

@@ -27,7 +27,18 @@ def clean_turn(question):
 def ungrounded_turn(knowledge, question, history):
     """Resolve a missing subject or a tutoring request before reading old curriculum evidence."""
     q=canonical(question)
+    if (getattr(knowledge,"university",None) and "캠퍼스" in q and
+            re.search("과목번호|학수번호|교과목코드|과목코드|편성표|시간표",q)
+            and re.search("보장|그대로|동일|같(?:나요|아요|다고|을까)|똑같",q)
+            and not re.search("각각|따로|정확한.{0,6}번호|창원.{0,8}몇번",q)):
+        other = re.search(r"(?:다른|타|별개|서로다른)캠퍼스|캠퍼스가(?:서로)?다른", q)
+        if other:
+            from .audit_scope import PUBLIC
+            return {"처리":"캠퍼스별 편람 범위 안내","조회할 수 있는 편람":PUBLIC,
+                    "다른 캠퍼스까지 편성 또는 번호 동일 보장":False,"확인 자료":"해당 캠퍼스의 적용 편람"}
     if not q and not SOCIAL.fullmatch(canonical(clean_turn(question))):
+        return {"처리":"질문 주제 확인"}
+    if re.search(r"(?:뭘|뭐를|뭐|무엇을)?(?:묻|물어보|물으|질문하)려(?:고)?(?:했|던)",q) and re.search(r"뭘|뭐|무엇|기억.{0,2}안",q) and not re.search(ACADEMIC,q):
         return {"처리":"질문 주제 확인"}
     if re.fullmatch(r"(?:음|어|그래)?(?:알려줘봐|알려줘|말해줘봐|말해줘)",q) and not (history and history[-1].get("evidence")):
         return {"처리":"질문 주제 확인"}

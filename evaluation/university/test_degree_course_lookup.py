@@ -146,11 +146,33 @@ class StatedCredits(unittest.TestCase):
     def test_competency_writer_can_only_attribute_a_level_to_its_printed_columns(self):
         table={"표":"핵심역량 연계성","행":"의사소통 역량","해당 열":{
             "전기/전자분야의 문제해결능력":{"연계성":"적음"},"전문기술 역량 향상 능력":{"연계성":"높음"}}}
-        high,low=competency_fields("둘 중 더 강하게 연결된 쪽은?",table)
-        self.assertEqual(high[2],["전문기술 역량 향상 능력","높음"])
-        self.assertEqual(low[2],["전기/전자분야의 문제해결능력","적음"])
-        self.assertTrue(high[1]["질문한 항목 중 가장 강하게 연결"])
-        self.assertFalse(low[1]["질문한 항목 중 가장 강하게 연결"])
+        [(_,data,anchors)]=competency_fields("둘 중 더 강하게 연결된 쪽은?",table)
+        high,low=anchors
+        self.assertEqual(data["비교 결과"],{"가장 강한 항목":["전문기술 역량 향상 능력"]})
+        self.assertTrue(source_statement_matches(data,f"{high}은 연계성이 높고 {low}은 낮습니다."))
+        self.assertFalse(source_statement_matches(data,f"{high}은 낮고 {low}은 높습니다."))
+        self.assertFalse(source_statement_matches(data,f"{high}은 높고 {low}은 낮습니다. 가장 강한 항목은 없습니다."))
+        self.assertFalse(source_statement_matches(data,f"{high}은 높고 {low}은 낮습니다. {low}가 더 강합니다."))
+
+    def test_empty_competency_cell_allows_inflected_absence_and_rejects_negation(self):
+        data={"전공능력별 연계성":{"사료해석":"높음","자료비평":"없음"}}
+        self.assertTrue(source_statement_matches(data,"사료해석은 연계성이 높으며 자료비평은 연결되지 않습니다."))
+        self.assertTrue(source_statement_matches(data,"사료해석은 높고 자료비평은 연계성이 없습니다."))
+        self.assertFalse(source_statement_matches(data,"사료해석은 높지 않으며 자료비평은 없습니다."))
+        self.assertFalse(source_statement_matches(data,"자료비평은 높고 사료해석은 없습니다."))
+
+    def test_empty_language_substitution_is_checked_with_the_threshold(self):
+        data={"유학생 언어 인증":{"최소 등급":5,"다른 인증으로 대체 가능":False},"대체 여부 질문":True}
+        self.assertTrue(source_statement_matches(data,"TOPIK 5급 이상이 필요하며 선택인증으로 대체할 수 없습니다."))
+        self.assertTrue(source_statement_matches(data,"TOPIK 3급은 공통 최소 기준인 5급에 미달하며 다른 인증으로 보충할 수 없습니다."))
+        self.assertFalse(source_statement_matches(data,"TOPIK 5급 이상이 필요하지만 선택인증으로 대체할 수 있습니다."))
+        self.assertFalse(source_statement_matches(data,"TOPIK 4급 이상이 필요하며 대체할 수 없습니다."))
+
+    def test_workbook_verdict_binds_each_label_to_a_result_in_natural_korean(self):
+        data={"판정 항목별 결과":{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"}}
+        self.assertTrue(source_statement_matches(data,"이수요건은 충족하지 못했으며 졸업인증 충족 여부는 별도로 확인해야 합니다."))
+        self.assertFalse(source_statement_matches(data,"이수요건은 충족했고 졸업인증은 확인이 필요합니다."))
+        self.assertFalse(source_statement_matches(data,"이수요건은 미충족이 아니며 졸업인증은 확인이 필요합니다."))
 
     def test_writer_releases_the_bound_fields_before_the_model_finishes(self):
         class Writer:
@@ -199,6 +221,9 @@ class StatedCredits(unittest.TestCase):
         rows={"p1:t1:r3":row("ONE","전공"),"p1:t1:r4":row("ONE","선택"),
               "p1:t1:r5":row("TWO","전공"),"p1:t1:r7":row("TWO","필수")}
         self.assertEqual(set(catalogue_categories(rows)),{"p1:t1:r3","p1:t1:r4"})
+        short={**row("THS1","필수"),"department":"예시학과","text":"이수 구분=필수 | 학수번호=THS1"}
+        examples={"t9:r1":short,"t2:r6":{**short,"chapter":"교양 교육과정"}}
+        self.assertEqual(catalogue_categories(examples),{"t9:r1":("전공필수",("t9:r1",))})
         self.assertFalse(personal_request("24학번 국어국문학과인데 26학번 졸업 필수과목 목록이 저한테도 그대로 적용되나요?"))
 
     def test_label_order_fraction_and_waived_course_value(self):
@@ -422,6 +447,14 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertEqual(facts["최소 등급"],4)
         self.assertIn("해당 학과 기준을 따름",facts["학과별 적용 조건"])
         self.assertIn(570,[r["page"] for r in rows])
+
+    def test_foreign_only_question_projects_the_matching_rule(self):
+        question="외국인 학생이 TOPIK 3급인데 다른 선택인증으로 대체할 수 있나요?"
+        packet,rows=self.uni.retrieve(self.uni.select(question))
+        criteria=packet["유학생 인증 판정 조항"]
+        self.assertFalse(criteria["다른 인증으로 대체 가능"])
+        self.assertFalse(criteria["제시한 등급의 공통 최소 기준 충족"])
+        self.assertEqual({570},{r["page"] for r in rows})
 
     def test_checking_a_students_stated_category_reads_the_named_course(self):
         question="이수계획서에서 지구화시대의종교 옆에 전공필수, 4학점이라고 적었어요. 표에 있는 이수구분과 학점으로 바로 써주실래요?"

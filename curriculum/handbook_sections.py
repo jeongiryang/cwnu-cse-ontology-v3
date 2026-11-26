@@ -112,6 +112,7 @@ class HandbookSections:
         self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
+        self.thesis_transition={}
         self.language_score_sources=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
         self.postings = defaultdict(lambda: defaultdict(list))
@@ -123,6 +124,8 @@ class HandbookSections:
             self.sizes[chapter] += 1
             if chapter == DEGREE:
                 text = norm(row["text"])
+                period=re.search(r"입학년도의?졸업논문대체요건기준부터(20\d{2})학년도졸업논문대체요건기준중어느하나만충족",text)
+                if period:self.thesis_transition[key]=int(period[1])
                 if ("학과학생인증기준" in text and "해당외국어공인점수" in text
                         or "학과학생인증기준" in text and "toeic" in text and "비고" in text):
                     self.language_score_sources.append(key)
@@ -322,6 +325,13 @@ class HandbookSections:
 
     def rules(self, question, chapter):
         q = norm(question)
+        foreign_language = (chapter == DEGREE and "외국인" in q
+                            and re.search("topik|한국어능력|한국어인증|선택인증", q))
+        if (foreign_language and self.foreign_requirements
+                and not re.search("학번|학년도|편입|이전|이후|내국인|국내학생|논문|토익|toeic|토플|toefl|장학|비교과인증", q)
+                and not any(name in q for name in self.entities)):
+            return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                    "ids":list(self.foreign_requirements),"foreign_language_only":True}
         if chapter==DEGREE and "논문" in q and "대체" in q:
             named=[]
             for name in self.theses:
@@ -330,6 +340,10 @@ class HandbookSections:
             if named and all(len(self.theses[n])==1 for n in named):
                 return {"op":"thesis_rules","subjects":named,
                         "ids":list(dict.fromkeys(self.theses[n][0][0] for n in named))}
+            if (not named and self.thesis_transition and re.search("입학|변경|바뀌|바뀐|경과|개정",q)
+                    and re.search("둘다|모두|하나|어느.{0,6}기준|적용.{0,6}(?:연도|기준)",q)):
+                return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                        "ids":list(self.thesis_transition),"thesis_transition":True}
         scopes = [s for s in self.scopes if s["chapter"] == chapter and s["kind"] in ("주제", "자율전공학부") and s["title"]!=chapter
                   and norm(s["title"]) in q]
         if chapter == DEGREE and (score_column_question(question) or re.search("인증|마일리지|한국어능력|글로벌의사소통|delf|jlpt|jpt",q)):
@@ -343,6 +357,22 @@ class HandbookSections:
             scopes = [s for s in scopes if len(norm(s["title"])) == longest]
         scores = Counter()
         index = self.postings[chapter]
+        # A choice between two admission curricula needs the provision that names
+        # the student's status and the original curriculum in the same clause.
+        if (chapter==GENERAL and "교육과정" in q and re.search("첫입학|최초입학|입학당시|원래입학",q)
+                and not re.search("교양|선수|학점|졸업인증|논문",q)):
+            roles=[role for role in ("재입학","편입","복학","전과") if role in q]
+            if len(roles)==1:
+                clauses=[]
+                for key in index.get(roles[0],()):
+                    row=self.units[key]
+                    body=norm(row["text"])
+                    if (row["kind"]=="본문" and roles[0] in body and "교육과정" in body
+                            and re.search("최초입학|입학당시|원래입학",body)):
+                        clauses.append(key)
+                if len(clauses)==1:
+                    return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                            "ids":clauses,"curriculum_choice_clause":True}
         for word in sorted(tokens(question)):
             matches = index.get(word, ())
             if not matches:
@@ -359,7 +389,7 @@ class HandbookSections:
         ids=list(dict.fromkeys([*evidence,*(key for key,_ in scores.most_common(6))]))[:7]
         if chapter == DEGREE and score_column_question(question) and "논문" not in q:
             ids = list(dict.fromkeys([*ids, *self.language_score_sources]))
-        if chapter==DEGREE and "외국인" in q and re.search("topik|한국어능력|선택인증",q):
+        if foreign_language:
             ids=list(dict.fromkeys([*self.foreign_requirements,*ids]))
         if ids:
             return {"op": "chapter_rule", "subjects": [], "chapter": chapter, "ids": ids,"question":question,
@@ -450,9 +480,16 @@ class HandbookSections:
             if plan["sum"] and len(records) == len(plan["codes"]) and len(records)>1 and all(r.get("편성학점", "").isdecimal() for r in records):
                 data["편성학점 합계"] = sum(int(r["편성학점"]) for r in records)
             return data
+        if plan.get("curriculum_choice_clause") and rows:
+            return {"해당 학적의 교육과정 적용 조항":[{"PDF면":r["page"],"원문":r["text"]} for r in rows]}
         packet={"조회한 장": plan["chapter"], "해당 장의 원문과 규정 표": [
             {"PDF면": r["page"], "표제": r.get("caption", ""), "근거": r["text"]} for r in rows]}
         if plan["chapter"]==DEGREE and "question" in plan:
+            if plan.get("thesis_transition"):
+                years={self.thesis_transition[r["id"]] for r in rows if r["id"] in self.thesis_transition}
+                if len(years)==1:
+                    packet["졸업논문 대체기준의 적용 기간"]={"시작":"학생의 입학년도","마지막 학년도":years.pop(),
+                                                      "기간 중 필요한 기준":"그 사이 어느 하나의 대체기준 충족"}
             exam=exam_thresholds(plan["question"],rows)
             if exam:packet["조회한 공인시험의 적용 기준"]=exam
             comparison = score_comparison(plan["question"], rows, departments)
@@ -464,15 +501,23 @@ class HandbookSections:
             if "외국인" in plan["question"] and (conditions:=[r["text"] for r in rows if r["id"] in self.foreign_requirements]):
                 packet["외국인 유학생의 필수인증 및 학과 자체 기준"]=conditions
                 q=norm(plan["question"])
-                if (re.search("topik|한국어능력",q) and re.search("선택인증|필수인증|인증요건",q)
+                if ((plan.get("foreign_language_only") or re.search("topik|한국어능력",q) and re.search("선택인증|필수인증|인증요건",q))
                         and not re.search("학번|학년도|비교|편입|이전|이후",q)):
                     text=" ".join(" ".join(v.split()) for v in conditions)
                     applies=re.search(r"외국인\s*유학생은\s*필수인증\s*\([^)]+\)\s*만\s*적용",text)
                     exam=re.search(r"한국어능력시험\s*\(TOPIK\)\s*(\d+)\s*급\s*이상",text,re.I)
                     local=re.search(r"학과\s*자체\s*기준[^.]{0,125}?경우\s*해당\s*학과\s*기준을\s*따름",text)
                     if applies and exam and local:
-                        packet["유학생 인증 판정 조항"]={"적용 인증":applies[0],"공통 시험 기준":exam[0],
-                            "최소 등급":int(exam[1]),"학과별 적용 조건":local[0]}
+                        criteria={"적용 인증":applies[0],"공통 시험 기준":exam[0],
+                                  "최소 등급":int(exam[1]),"학과별 적용 조건":local[0]}
+                        if re.search(r"대체\s*이수\s*요건\s*없",text):
+                            criteria["다른 인증으로 대체 가능"]=False
+                        levels={int(v) for v in re.findall(r"(?:topik|한국어능력시험)(?:성적|등급)?(?:은|는|이|가)?(\d+)급",q)}
+                        if len(levels)==1:
+                            stated=levels.pop()
+                            criteria["학생이 제시한 TOPIK 등급"]=stated
+                            criteria["제시한 등급의 공통 최소 기준 충족"]=stated>=criteria["최소 등급"]
+                        packet["유학생 인증 판정 조항"]=criteria
         return packet
 
 

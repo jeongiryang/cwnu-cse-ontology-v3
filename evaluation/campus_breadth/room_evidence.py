@@ -81,11 +81,25 @@ async def observe(row, history, audit, knowledge):
     writer = row.get("writer") or raw.get("writer") or {}
     signature = writer.get("evidence_sha256")
     result = {"recorded_sha256": signature, "match": False}
-    if not row.get("done") or not signature:
-        return {**result, "reason": "No completed writer input signature"}
+    interrupted = not row.get("done") and (row.get("error") or {}).get("stage") == "한국어 답변"
+    if not signature or not (row.get("done") or interrupted):
+        return {**result, "reason": "No verifiable writer input signature"}
+    if interrupted:
+        result["stream_completed"] = False
+    retrieved=raw.get("retrieved_evidence") or []
+    retrieved_pages=sorted({r["page"] for r in retrieved if r.get("page")})
+
+    def pages_match(pages):
+        # A failed writer may precede the SSE sources event. The original input
+        # signature still commits to its pages even when none were displayed.
+        return (pages == row.get("source_pages") or retrieved and pages == retrieved_pages
+                or interrupted and not row.get("source_pages"))
     context = raw.get("conversation") or {}
     routes = row.get("routes", raw.get("routes", []))
     ids = [r["id"] for r in raw.get("evidence", [])] if "evidence_ids" not in row else row["evidence_ids"]
+    orders=[ids]
+    if retrieved and (original_ids := [r["id"] for r in retrieved]) != ids:
+        orders.append(original_ids)
     fields = row.get("fields", raw.get("fields", []))
     anchor = (row.get("prior") or {}).get("followup_anchor", "") if history is None else ""
     if history is not None and not set(context.get("turns") or []) <= {t["n"] for t in history}:
@@ -98,6 +112,7 @@ async def observe(row, history, audit, knowledge):
         digest = writer_evidence.evidence_signature(question, packet, pages, refs)
         result.update(observed_sha256=digest, match=digest == signature and same_trace)
         if result["match"]:
+            result.pop("reason",None)
             result.update(packet=packet, writer_question=question, pages=pages)
         else:
             result["reason"] = "Writer input signature or recorded source selection differs"
@@ -107,11 +122,13 @@ async def observe(row, history, audit, knowledge):
         _, question = interpret(knowledge, question, anchor, audit)
         focus = academic_focus(knowledge, question)
         intent = row.get("intent_route") or (raw.get("intent") or {}).get("route")
-        facts = knowledge.fetch(ids)
-        packet, visible = writer_evidence.passage_packet(facts, intent == "document", focus.writing_sources)
-        pages = sorted({r["page"] for r in visible if r["page"]})
-        verify(question, packet, pages, raw.get("interview_refs", row.get("interview_refs")),
-               ids == [r["id"] for r in visible] and pages == row.get("source_pages"))
+        for order in orders:
+            facts = knowledge.fetch(order)
+            packet, visible = writer_evidence.passage_packet(facts, intent == "document", focus.writing_sources)
+            pages = sorted({r["page"] for r in visible if r["page"]})
+            verify(question, packet, pages, raw.get("interview_refs", row.get("interview_refs")),
+                   order == [r["id"] for r in visible] and pages_match(pages))
+            if result["match"]:break
         result["lookup_basis"] = "recorded_selected_ids"
         return result
 
@@ -121,17 +138,17 @@ async def observe(row, history, audit, knowledge):
     async def intercept(models, question, packet, pages, trace, timings, elapsed):
         actual_ids = [r["id"] for r in trace.get("evidence", [])]
         same_metadata = (fields == trace.get("fields", []) and routes == trace.get("routes")
-                         and pages == row.get("source_pages"))
-        verify(question, packet, pages, trace.get("interview_refs"), same_metadata and actual_ids == ids)
+                         and pages_match(pages))
+        verify(question, packet, pages, trace.get("interview_refs"), same_metadata and actual_ids in orders)
         if not result["match"]:
             result["observed_source_ids"] = actual_ids
+        order=next((o for o in orders if len(o)==len(actual_ids)==len(set(o)) and set(o)==set(actual_ids)),None)
         if (not result["match"] and same_metadata and routes == ["conversation_evidence"]
-                and actual_ids != ids and len(actual_ids) == len(ids) == len(set(ids))
-                and set(actual_ids) == set(ids) and len(packet.get("대화에 연결한 근거", [])) == len(ids)):
+                and order and actual_ids != order and len(packet.get("대화에 연결한 근거", [])) == len(order)):
             # Two identical editions can return index rows in a different order. Only
             # the recorded ordering is admissible and the complete input must still hash identically.
             by_id = dict(zip(actual_ids, packet["대화에 연결한 근거"], strict=True))
-            ordered = {**packet, "대화에 연결한 근거": [by_id[k] for k in ids]}
+            ordered = {**packet, "대화에 연결한 근거": [by_id[k] for k in order]}
             first_digest = result["observed_sha256"]
             verify(question, ordered, pages, trace.get("interview_refs"), True)
             result["release_order_sha256"] = first_digest
@@ -202,7 +219,7 @@ async def verify_directory(directory, build, fixtures, knowledge, include_keys=N
             try:
                 turns = conversation(row, previous)
                 record["prior_messages"] = [{"key": p.get("key"), "question": p["question"], "answer_sha256": answer_hash(p)} for p in turns]
-                if row.get("done"):
+                if row.get("done") or (row.get("error") or {}).get("stage")=="한국어 답변" and trace.get("writer",{}).get("evidence_sha256"):
                     history = room_history(row, turns) if row.get("room_state") is not None or row.get("prior_keys") else None
                     fixture = row.get("fixture")
                     if fixture and fixture not in ledgers:
