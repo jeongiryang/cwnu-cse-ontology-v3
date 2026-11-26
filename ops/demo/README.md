@@ -12,7 +12,7 @@ Cloudflare Quick Tunnel은 프로세스를 새로 시작하면 이름이 바뀐�
 
 공개 채팅 기록은 `private/university-2026/public-rollout/active-demonstration/traffic/traffic.sqlite3`에 쌓인다. 환경, 커밋, 시각, 질문, 답변, 실행한 Cypher와 응답 시간을 함께 보관한다. 이전 공개·개발 DB와 동결된 전수검사 최초 응답은 원래 위치에 보존한다.
 
-실제 채팅은 서버의 `private/university-2026/public-rollout/traffic/{public,development}/traffic.sqlite3`에 보관한다. `requests`에는 환경, 제품 커밋, 요청 ID, UTC 접수 시각, 원질문, 전송한 답변, 첫 글자·완료 시간 및 조회 기록이 담긴다. 스트리밍 오류나 중단은 별도 상태로 남고, 대화와 첨부의 식별자는 환경별 키로 가명 처리한다. 성적표는 계산 결과를 기록한다. 두 환경의 질문을 시점별로 대조할 수 있는 비공개 사본은 `python ops/demo/export-traffic.py <traffic 디렉터리> <새 SQLite 파일>`로 만든다.
+과거 환경의 질문·응답 스냅샷은 `python ops/demo/export-traffic.py <traffic 디렉터리> <새 SQLite 파일>`로 보관할 수 있다.
 
 앱과 HTTPS 터널은 종료 시 자동 재시작한다. 10분마다 내부·공개 주소, Neo4j 편람과 모델 식별자를 확인한다. 연속 두 번 실패하면 해당 연구실 서비스를 재시작하고, 반복 복구 사이에는 최소 30분의 간격을 둔다. 게이트웨이 단독 장애는 별도 기록한다. 서버 부팅 때는 systemd linger로 웹·그래프·모델·터널이 로그인 없이 기동한다.
 
