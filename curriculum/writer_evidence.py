@@ -305,10 +305,11 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(needed,ensure_ascii=False)}]
     thesis_rules = evidence.get("학과별 졸업논문 대체 요건") or {}
     if thesis_rules and any(canonical(value) == "해당사항없음" for value in thesis_rules.values()):
-        by_major = {major: (None if canonical(value) == "해당사항없음" else value)
-                    for major,value in thesis_rules.items()}
-        return [{"role":"system","content":"학과별 편람 표를 설명한다. 대체 요건이 null인 학과에는 지정된 대체시험 또는 요건이 없다고 답한다. 이를 시험 이름으로 쓰거나 논문 면제로 해석하지 않는다. 지정된 학과는 실제 요건을 답한다."},
-                {"role":"user","content":question+"\n"+json.dumps({"학과별 대체 요건":by_major},ensure_ascii=False)}]
+        values={"별도 대체 요건을 지정하지 않은 학과":[major for major,value in thesis_rules.items() if canonical(value)=="해당사항없음"]}
+        if specified:={major:value for major,value in thesis_rules.items() if canonical(value)!="해당사항없음"}:
+            values["별도 대체 요건을 지정한 학과와 요건"]=specified
+        return [{"role":"system","content":"같은 상태인 학과는 묶어 지정된 대체시험 또는 요건의 유무부터 한 문장으로 답한다. 지정한 학과가 있으면 그 요건도 구분해 알려 준다."},
+                {"role":"user","content":question+"\n"+json.dumps(values,ensure_ascii=False)}]
     if rules := evidence.get("원본 표에서 학과별로 조회한 규정"):
         system = ("학생이 물은 학과와 항목마다 해당 행의 값으로 직접 답한다. 요청한 시험명·수치·학과를 "
                   "짧은 문장으로 한 번씩만 말한다. 서론, 표 인용, 반복 요약은 생략한다. "

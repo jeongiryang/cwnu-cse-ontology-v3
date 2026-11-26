@@ -21,6 +21,13 @@ from curriculum.writer_evidence import eligibility_fields, verified_course_names
 
 
 class StatedCredits(unittest.TestCase):
+    def test_absent_thesis_alternative_is_a_status_not_an_exam_name(self):
+        facts={"원본 표에서 학과별로 조회한 규정":[{"졸업 논문 대체 요건":"해당사항 없음"}],
+               "학과별 졸업논문 대체 요건":{"가학과":"해당사항 없음","나학과":"학과 시험"}}
+        data=json.loads(writer_input("졸업논문 대체시험 이름을 알려주세요",facts,[])[1]["content"].split("\n",1)[1])
+        self.assertEqual(data,{"별도 대체 요건을 지정하지 않은 학과":["가학과"],
+                              "별도 대체 요건을 지정한 학과와 요건":{"나학과":"학과 시험"}})
+
     def test_aliases_in_registration_notes_do_not_duplicate_the_same_condition(self):
         notes=[{"학과":"가학과","원문":"‘현장실습4’, ‘표준현장실습4’는 2,3,4학년-1,2학기 신청 가능"},
                {"학과":"나전공학과","원문":"‘(표준)현장실습4’는 2,3,4학년-1,2학기 신청 가능"}]
