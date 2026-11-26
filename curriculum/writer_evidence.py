@@ -157,15 +157,19 @@ SYSTEM = """국립창원대학교 창원캠퍼스 교육과정 조교로서 학�
 def eligibility_fields(question, evidence):
     notes=evidence.get("과목별 신청 가능 학년·학기 주석")
     if not notes:return None
-    summary=evidence.get("동명과목의 요청 열 대조") or {}
-    if summary and "전체 학과의 편성행 대조 결과" in student_scope_values(summary):
-        return None
     groups={}
     for note in notes:
-        groups.setdefault(note["원문"],[]).append(note["학과"])
-    # One explicitly qualified example per distinct printed condition is enough.
-    examples=[{"학과":min(depts,key=lambda v:(len(v),v)),"원문":clause} for clause,depts in groups.items()]
-    data={"학생 질문":question,"학과별 원문 신청조건 예시":examples,"학생의 소속 학과 확인 필요":evidence["학생의 소속 학과 확인 필요"]}
+        # A table may list several aliases before exactly the same eligibility condition.
+        tail = re.split(r"[’”」』]",note["원문"])[-1].strip()
+        condition = canonical(re.sub(r"^(?:은|는|이|가|의)\s*","",tail)) or canonical(note["원문"])
+        groups.setdefault(condition,[]).append(note)
+    examples=[min(group,key=lambda note:(len(note["학과"]),note["학과"])) for group in groups.values()]
+    ask_department=evidence["학생의 소속 학과 확인 필요"] or (len(groups)>1 and len({r["학과"] for r in notes})>1)
+    if ask_department and len(groups)>1:
+        # A student without a department needs one qualified example and a clarification.
+        # Do not require the writer to recite every alias or every department.
+        examples=[min(examples,key=lambda note:(len(note["학과"]),note["학과"]))]
+    data={"학생 질문":question,"학과별 원문 신청조건 예시":examples,"학생의 소속 학과 확인 필요":ask_department}
     instruction="예시 학과 이름을 밝혀 조회된 신청 가능 학년·학기 중 학생이 묻는 내용을 답한다. 확인이 필요한 경우 학생의 학과를 함께 물어본다."
     return instruction,data,list(dict.fromkeys(r["학과"] for r in examples))
 
@@ -299,6 +303,12 @@ def writer_input(question, payload, pages, interview=False):
         system=("대학 교육과정 조교다. 두 과목의 이론·실기시수와 학점을 구별해 질문한 값과 단위만 한두 문장으로 답한다. "
                 "0시수도 확정값이다. 합이나 제외 후의 값은 제공된 계산을 사용한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(needed,ensure_ascii=False)}]
+    thesis_rules = evidence.get("학과별 졸업논문 대체 요건") or {}
+    if thesis_rules and any(canonical(value) == "해당사항없음" for value in thesis_rules.values()):
+        by_major = {major: (None if canonical(value) == "해당사항없음" else value)
+                    for major,value in thesis_rules.items()}
+        return [{"role":"system","content":"학과별 편람 표를 설명한다. 대체 요건이 null인 학과에는 지정된 대체시험 또는 요건이 없다고 답한다. 이를 시험 이름으로 쓰거나 논문 면제로 해석하지 않는다. 지정된 학과는 실제 요건을 답한다."},
+                {"role":"user","content":question+"\n"+json.dumps({"학과별 대체 요건":by_major},ensure_ascii=False)}]
     if rules := evidence.get("원본 표에서 학과별로 조회한 규정"):
         system = ("학생이 물은 학과와 항목마다 해당 행의 값으로 직접 답한다. 요청한 시험명·수치·학과를 "
                   "짧은 문장으로 한 번씩만 말한다. 서론, 표 인용, 반복 요약은 생략한다. "
@@ -317,6 +327,13 @@ def writer_input(question, payload, pages, interview=False):
             pairs=[{"학수번호":r["학수번호"],"개설학과":r["개설학과"]} for r in program]
             return [{"role":"system","content":"각 학수번호와 그 개설학과를 한 쌍씩 짧게 알려주고 같은 학과인지 답한다."},
                     {"role":"user","content":question+"\n"+json.dumps(pairs,ensure_ascii=False)}]
+    if statements:=evidence.get("질문한 교육 항목"):
+        fields=[{"항목":r["항목"],"내용":re.split(r"(?<=갖추어) |(?<=하며) |(?<=바탕으로) |(?<=기반으로) |\s+-\s+",r["원문"])}
+                for r in statements]
+        system=("교육과정 조교다. 조회한 각 항목의 내용을 모두 묶어 한두 문장으로 작성한다. 교육목적을 묻는다면 "
+                "각 절이 말하는 자질과 능력, 행동, 지향하는 인물상을 한 문장으로 연결한다. 명칭의 목록이면 원문 표기를 모두 적는다.")
+        return [{"role":"system","content":system},
+                {"role":"user","content":json.dumps({"학생이 질문한 내용":question,"답에 반영할 원문 내용":fields},ensure_ascii=False)}]
     if any(key in evidence for key in ("조회한 장","과정 개설 원표","과정 교육과정표의 과목별 행","교과목 개요","학과별 졸업논문 대체 요건","대화에서 학생이 지정한 순서의 과목")):
         system=("국립창원대 교육과정 조교다. 학생이 물은 각 항목의 결과와 필요한 조건만 자연스러운 한국어 한두 문장으로 답한다. "
                 "두 대상을 비교할 때도 수치와 결과부터 쓴다. 계산값이 있으면 그대로 사용한다. "
@@ -533,7 +550,7 @@ def writer_input(question, payload, pages, interview=False):
     elif action=="개인 판정 지원 학과":
         evidence={**{k:v for k,v in payload.items() if k!="서비스 범위"},"서비스 범위":service}
         system=("교육과정 조교다. 지원 학과는 개인 성적표·이수내역 판정에만 적용된다. 학교 전체의 일반 질문은 가능하다. "
-                "주전공을 확인해야 하면 어느 학과인지 묻고, 지원 학과 학생의 판정에 추가로 필요한 정보도 짧게 안내한다. 소속이 확인된 경우 이미 제공한 정보를 되묻지 않는다. "
+                "학생의 소속은 학생이 제공한 정보의 학과로만 확인한다. 지원 대상 학과와 학생의 실제 소속을 구별한다. 학생의 학과가 없으면 어느 학과인지 한 문장으로 묻는다. 소속이 확인된 경우 이미 제공한 정보를 되묻지 않는다. "
                 "개인의 인정·부족 학점이나 졸업 여부는 추측하거나 계산하지 않는다. 함께 물은 편람의 학과 기준이나 과목 정보는 근거에서 확인한 값만 구분해 답한다.")
     elif action=="개인 졸업판정 입력 부족" and "추가로 필요한 정보" in service:
         system="학생의 개인 졸업판정에 추가로 필요한 정보만 간단히 안내한다. 이미 제공한 사항을 다시 묻지 않는다. 제공하지 않은 성적을 추측하지 않는다."

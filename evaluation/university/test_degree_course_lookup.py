@@ -17,10 +17,19 @@ from curriculum.offering_scope import scope_columns, scoped_writer_values, stude
 from curriculum.offering_answers import offering_answer_fields
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
-from curriculum.writer_evidence import verified_course_names, writer_input
+from curriculum.writer_evidence import eligibility_fields, verified_course_names, writer_input
 
 
 class StatedCredits(unittest.TestCase):
+    def test_aliases_in_registration_notes_do_not_duplicate_the_same_condition(self):
+        notes=[{"학과":"가학과","원문":"‘현장실습4’, ‘표준현장실습4’는 2,3,4학년-1,2학기 신청 가능"},
+               {"학과":"나전공학과","원문":"‘(표준)현장실습4’는 2,3,4학년-1,2학기 신청 가능"}]
+        _,data,anchors=eligibility_fields("3학년인데 표준현장실습4는 언제 신청해?",
+            {"과목별 신청 가능 학년·학기 주석":notes,"학생의 소속 학과 확인 필요":True})
+        self.assertEqual(anchors,["가학과"])
+        self.assertEqual(data["학과별 원문 신청조건 예시"],notes[:1])
+        self.assertTrue(data["학생의 소속 학과 확인 필요"])
+
     def test_merged_code_cell_requires_a_single_consistent_schedule(self):
         from curriculum.offering_scope import merged_offering_fields
         def strip(ident,year,term,credits):
@@ -278,6 +287,19 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.addClassCleanup(driver.close)
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
+
+    def test_profile_fields_include_label_value_tables_and_only_the_named_paragraph(self):
+        for q,label,page,terms in [
+            ("대학 인재상 세 가지를 장학금 지원서에 쓰고 싶은데 편람 표현이 어떻게 되나요?",
+             "인재상",11,("주체적 창조인","실용적 전문인","소통적 감성인")),
+            ("전체 편람의 교양 교육목적에서 어떤 인재를 양성한다고 적었나요?",
+             "교육목적",31,("보편적인 지식","창의적인 사고","공동체","미래지향적 인재"))]:
+            with self.subTest(question=q):
+                packet,rows=self.uni.retrieve(self.uni.select(q))
+                fact,=packet["질문한 교육 항목"]
+                self.assertEqual((fact["항목"],{r["page"] for r in rows}),(label,{page}))
+                for term in terms:self.assertIn(term,fact["원문"])
+                self.assertNotIn("▪ 교육목표",fact["원문"])
 
     def test_certificate_reads_paired_score_cells_and_resolves_the_test_scale(self):
         for named,points,limits in [("구 TEPS",471,[370,494]), ("New TEPS",211,[195,264]),

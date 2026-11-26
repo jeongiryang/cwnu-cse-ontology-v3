@@ -337,7 +337,7 @@ class UniversityKnowledge:
                 and re.search("학년|학기|새내기|방학",rest) and not re.search("기간|대기|취소|교환|선수|전부|모든학과",rest)):
             scope=departments(self.knowledge,question) or list(subjects)
             notes=[k for k in self.eligibility_notes[names[0]] if not scope or self.units[k]["department"] in scope]
-            if notes:
+            if notes and len(scope)<=1:
                 covered={self.units[k]["department"] for k in notes}
                 offered={self.units[k]["department"] for k in self.by_name[names[0]] if self.units[k]["department"]}
                 return {"op":"course_scope","subjects":scope,"ids":self.course_evidence(question,scope),

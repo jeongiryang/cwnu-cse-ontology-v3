@@ -17,6 +17,23 @@ GENERAL = "교육과정 개요"
 LIBERAL = "교양 교육과정"
 OPEN = "자율전공학부"
 OPTIONS = "선택 이수 과정"
+EDUCATION_LABELS = ("교육목적", "교육목표", "인재상")
+DEFINITION_HEADING = re.compile(r"(?m)^[ \t]*[▪◦•][ \t]*(교육\s*목적|교육\s*목표|인\s*재\s*상)[ \t]*[:：]?[ \t]*$")
+
+
+def education_statements(row):
+    """Read printed field/value pairs and labelled paragraphs without swallowing the next topic."""
+    text = row["text"]
+    if row["kind"] == "표머리":
+        cells = text.split(" | ")
+        if len(cells) == 2 and norm(cells[0]) in EDUCATION_LABELS and len(cells[1].split()) > 2:
+            yield norm(cells[0]), cells[1].strip()
+    elif row["kind"] == "본문":
+        for heading in DEFINITION_HEADING.finditer(text):
+            after = text[heading.end():].strip()
+            paragraph = re.split(r"\n[ \t]*(?:[▪◦•]|\d+(?:[-.]\d+)*[.)][ \t]+)", after, maxsplit=1)[0]
+            if paragraph:
+                yield norm(heading[1]), " ".join(paragraph.split())
 
 CHAPTER_CUES = {
     DEGREE: r"졸업(?:자격)?인증|필수인증|선택인증|실용인증|비교과.{0,25}(?:인증|마일리지|대회형|교육형|참여시간)|글로벌의사소통인증|논문.{0,10}대체|(?:논문|학점)외에.{0,10}통과|졸업(?:최종|마지막)학기.{0,12}논문|한국어능력.{0,16}졸업|(?:delf|jlpt|jpt).{0,45}(?:기준|대체|미달)|대학정보공시.{0,12}교과목|개편.{0,28}영역별졸업|주전공최소.{0,15}심화전공",
@@ -112,6 +129,7 @@ class HandbookSections:
         self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
+        self.education_fields = defaultdict(lambda: defaultdict(list))
         self.thesis_transition={}
         self.language_score_sources=[]
         self.entities = {norm(s["title"]) for s in scopes if s["kind"] in ("학과","단과대학","자율전공학부")}
@@ -119,6 +137,9 @@ class HandbookSections:
         self.sizes = Counter()
         for key, row in units.items():
             chapter = row["chapter"]
+            if chapter in (GENERAL, LIBERAL):
+                for label, _ in education_statements(row):
+                    self.education_fields[chapter][label].append(key)
             if chapter not in TOPIC or row["kind"] == "표머리":
                 continue
             self.sizes[chapter] += 1
@@ -315,6 +336,11 @@ class HandbookSections:
 
     def rule_chapter(self, question):
         q = norm(question)
+        if any(label in q for label in EDUCATION_LABELS):
+            if "교양" in q:
+                return LIBERAL
+            if re.search("대학(?:의|전체의?|차원의?)?(?:교육목적|교육목표|인재상)|(?:학교|본교)(?:의|전체의?)?(?:교육목적|교육목표|인재상)", q):
+                return GENERAL
         if score_column_question(question) and "논문" not in q and "면제" not in q:
             return DEGREE
         if ("산학협력인증" in q or "비교과" in q and "마일리지" in q or "교육형활동" in q and "환산" in q
@@ -325,6 +351,15 @@ class HandbookSections:
 
     def rules(self, question, chapter):
         q = norm(question)
+        requested = [label for label in EDUCATION_LABELS if label in q]
+        if requested and "목적및목표" in q and "교육목표" not in requested:
+            requested.append("교육목표")
+        if (requested and chapter in (GENERAL, LIBERAL) and not any(n in q for n in self.entities)
+                and not re.search("핵심역량|이수학점|학수번호|편성학기|균형교양|기초교양|확대교양", q)):
+            fields = self.education_fields[chapter]
+            if all(len(fields[label]) == 1 for label in requested):
+                return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                        "education_labels":requested,"ids":list(dict.fromkeys(fields[label][0] for label in requested))}
         foreign_language = (chapter == DEGREE and "외국인" in q
                             and re.search("topik|한국어능력|한국어인증|선택인증", q))
         if (foreign_language and self.foreign_requirements
@@ -480,6 +515,10 @@ class HandbookSections:
             if plan["sum"] and len(records) == len(plan["codes"]) and len(records)>1 and all(r.get("편성학점", "").isdecimal() for r in records):
                 data["편성학점 합계"] = sum(int(r["편성학점"]) for r in records)
             return data
+        if requested := plan.get("education_labels"):
+            return {"조회한 장":plan["chapter"],"질문한 교육 항목":[
+                {"항목":label,"원문":value,"PDF면":r["page"]} for r in rows
+                for label,value in education_statements(r) if label in requested]}
         if plan.get("curriculum_choice_clause") and rows:
             return {"해당 학적의 교육과정 적용 조항":[{"PDF면":r["page"],"원문":r["text"]} for r in rows]}
         packet={"조회한 장": plan["chapter"], "해당 장의 원문과 규정 표": [

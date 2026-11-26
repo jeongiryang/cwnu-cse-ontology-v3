@@ -82,7 +82,7 @@ def illustrative_shortfall(question):
     """Bind a single named credit column in a hypothetical handbook question."""
     q=norm(question)
     if (not re.search("부족|모자|얼마남|몇학점.{0,6}더필요",q)
-            or not re.search("학생이|학생의|학생은|학생이라면|학생을예로",q)
+            or not re.search("학생이|학생의|학생은|학생이라면|학생을예로|(?:취득|이수)(?:했을때|했다고가정)|채웠(?:다고가정|다면)",q)
             or re.search("내가|제가|나는|저는|성적표|파일|이수내역|졸업가능|졸업여부|졸업판정|면제|재이수|편입|경과",q)):
         return None
     tracks=[t for t in TRACKS if t in q]
