@@ -302,7 +302,9 @@ async def resolve(knowledge,models,question,prior,audit=None):
     # against verified conversation evidence unless the new topic is self-contained.
     linked=any(t.get("evidence") or t.get("subjects") or t.get("pages") for t in prior)
     relational=bool(re.search("비교|각각|어느쪽|앞쪽|뒤쪽|이게|이수업|이과목|저둘|두개|같이|합쳐|합하면|다시",q))
-    if not requires and not relational and (not linked or named or identifiers(question)):
+    # Old evidence alone does not make an independent, explicitly named subject a follow-up.
+    independent_subject=bool(university and university.named_courses(question) and re.search("알려|궁금|설명|무엇",q))
+    if not requires and not relational and (not linked or named or identifiers(question) or independent_subject):
         return check_scope(knowledge,fresh,audit)
     quick=direct_followup(knowledge,question,last) if not pending else None
     if quick and quick["action"]=="restate" and (linked or audit):quick=None

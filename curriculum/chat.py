@@ -19,7 +19,9 @@ from .course_planning import plan_courses
 from .department_courses import department_courses
 from .degree_courses import waiver_context
 from .policy_calculations import joined_policies, policy_math
-from .conversation import asks_capabilities, interpret
+from .conversation import asks_capabilities, interpret, ungrounded_turn
+from . import registration
+from .citations import cited_evidence, relevant_candidates
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
@@ -68,6 +70,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if not service:
             service=record_service(question) or scope_decision(knowledge,question,audit,history)
         if not service and asks_capabilities(question):service,question=interpret(knowledge,question)
+        if not service:service=ungrounded_turn(knowledge,question,history)
+        binding=registration.lookup(question,history) if university and not service and not audit else None
         uploaded_track=(audit or {}).get("track","")
         if blocked:audit=None
         if service and service.get("처리")==SCOPE:
@@ -82,7 +86,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if university and not service and not other_record_request(question):
             context_start=perf_counter()
             if audit:question=bind_ledger_courses(knowledge,question)
-            context=await resolve_context(knowledge,models,question,history,audit)
+            if binding:
+                context={"action":"lookup","lookup":binding[0],"turns":[history[-1]["n"]] if history and binding[0]!=question else []}
+            else:
+                context=await resolve_context(knowledge,models,question,history,audit)
             if context["action"]=="restate":context["presentation_request"]=question
             context["subjects"]=context.get("course_subjects") or conversation_departments(knowledge,context["lookup"])
             trace["conversation"]=context
@@ -96,9 +103,14 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 trace.update(routes=["conversation_evidence"],document="university-2026",evidence=records,
                              fields=["verified_history_sources"],followup_anchor=question)
                 timings.update(db_ms=span(start_db),cypher_ms=0)
-                yield "sources",{"pages":pages,"document":"university-2026"}
                 stage="한국어 답변"
-                async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):yield event
+                excerpts=packet.get("대화에 연결한 근거",[])
+                broad=bool(excerpts and len(excerpts)==len(records))
+                # Preserve deterministic comparisons whose result may not occur verbatim in either input.
+                computed=packet.keys()-{"최근문답","대화에 연결한 근거","현재 조회 학과","직전답변의원본PDF면"}
+                evidence_text=[{**r,"text":" ".join(str(v) for k,v in e.items() if k!="원본PDF면")}
+                               for r,e in zip(records,excerpts)] if broad and not computed else None
+                async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):yield event
                 timings["total_ms"]=elapsed()
                 yield "done",{"timings":timings,"trace":trace}
                 return
@@ -118,7 +130,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             if record and record.get("처리")=="개인 졸업판정 입력 부족":service=record
         if university and not service and not audit and not other_record_request(question):
             room_scope=trace.get("conversation",{})
-            plan=room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan")
+            plan=(registration.plan(university,question,binding[1],room_scope["subjects"]) if binding else
+                  room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
             if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
@@ -133,7 +146,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 timings["intent_ms"]=span(t)
                 t=perf_counter()
                 stage="근거 조회"
-                packet,rows=await asyncio.to_thread(university.retrieve,plan)
+                packet,rows,coverage=await asyncio.to_thread(university.retrieve_checked,plan,question)
+                if coverage:trace["field_coverage"]=coverage
                 pages=sorted({r["page"] for r in rows})
                 trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
                              document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],
@@ -147,9 +161,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if plan["op"]=="courses":
                     trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))
                 timings.update(cypher_ms=0,db_ms=span(t))
-                yield "sources",{"pages":pages,"document":"university-2026"}
                 stage="한국어 답변"
-                async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
+                evidence_text=rows if plan["op"] in ("registration","search") else None
+                async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):
                     yield event
                 timings["total_ms"]=elapsed()
                 yield "done",{"timings":timings,"trace":trace}
@@ -335,9 +349,12 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         trace["routes"].append("parameterized")
         # The facts list retains all result rows for explicit lists. Source pages
         # requested directly can use their complete text in the wider context.
+        if university and intent["route"]!="document" and not focus.writing_sources:
+            trace["candidate_ids"]=[r["id"] for r in facts]
+            facts=relevant_candidates(question,facts,set(focus.ids+direct+ids))
         packet,visible=passage_packet(facts,intent["route"]=="document",focus.writing_sources)
         sources=sorted({x["page"] for x in visible if x["page"]})
-        if university and not audit and not direct and not focus.writing_sources and intent["route"] in ("summary","complex"):
+        if university and not audit and not direct and not focus.writing_sources and intent["route"] in ("summary","complex","course","outside"):
             recovery=university.handbook.recover(question,visible)
             if recovery:
                 new_packet,new_rows=await asyncio.to_thread(university.retrieve,recovery)
@@ -349,14 +366,26 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     sources=sorted({x["page"] for x in visible})
                     timings["db_ms"]=round(span(t)+timings.get("generated_db_ms",0),1)
         trace["evidence"]=[{"id":x["id"],"page":x["page"]} for x in visible]
-        yield "sources",{"pages":sources,"document":trace.get("document","excerpt")}
         if len(ids)>12 and not trace.get("lookup_recovery"):
             yield "rows",{"rows":[{"page":f["page"],"text":f["text"]} for f in facts if f["id"] in set(ids)]}
         stage="한국어 답변"
-        async for event in generate_body(models,question,packet,sources,trace,timings,elapsed):
+        broad=intent["route"]!="document" and not focus.writing_sources and not (ids or trace.get("lookup_recovery"))
+        async for event in stream_with_sources(models,question,packet,sources,trace,timings,elapsed,visible if broad else None):
             yield event
         timings["total_ms"]=elapsed()
         yield "done",{"timings":timings,"trace":trace}
     except Exception as exc:
         timings["total_ms"]=elapsed()
         yield "error",{"stage":stage,"type":type(exc).__name__,"detail":str(exc).split("\n")[0][:230],"timings":timings,"trace":trace}
+
+
+async def stream_with_sources(models,question,packet,pages,trace,timings,elapsed,rows=None):
+    document=trace.get("document","excerpt")
+    if rows is None:
+        yield "sources",{"pages":pages,"document":document}
+    body=[]
+    async for event,data in generate_body(models,question,packet,pages,trace,timings,elapsed):
+        if rows is not None and event=="delta":body.append(data["text"])
+        yield event,data
+    if rows is not None:
+        yield "sources",{"pages":cited_evidence(trace,rows,"".join(body)),"document":document}

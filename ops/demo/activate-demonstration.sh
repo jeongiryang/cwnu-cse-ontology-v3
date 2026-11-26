@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-# Promote the already-qualified release on the separate public demonstration listener.
+# Warm and promote a release behind the public listener without disconnecting students.
 set -euo pipefail
 umask 077
 sha=$1
+action=${2:-activate}
+[[ "$action" == activate || "$action" == --stage-only ]]
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
 base="$HOME/projects/cwnu-cse-ontology-v3/demo"
 site="$base/private/university-2026/public-rollout/active-demonstration"
 stage="$base/releases/$sha"
-[[ "$(git -C "$stage" rev-parse HEAD)" == "$sha" ]]
 listener="$HOME/.local/state/cwnu-demo/demonstration.sock"
 exec 9>"$site/slots/promotion.lock"; flock 9
+if [[ ! -d "$stage" ]]; then
+    export GIT_SSH_COMMAND="ssh -i $base/private/deploy_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$base/private/github_hosts"
+    git -C "$base/repository.git" fetch -q --no-tags origin "$sha"
+    git -C "$base/repository.git" worktree add -q --detach "$stage" "$sha"
+fi
+[[ "$(git -C "$stage" rev-parse HEAD)" == "$sha" ]]
+git -C "$stage" diff --quiet HEAD --
 old_socket=$(readlink "$listener")
 case "$old_socket" in
     "$XDG_RUNTIME_DIR/cwnu-demonstration-blue.sock") old=blue; next=green ;;
@@ -37,14 +45,17 @@ if [[ "$previous" == "$stage" ]]; then
 fi
 socket="$XDG_RUNTIME_DIR/cwnu-demonstration-$next.sock"
 service="cwnu-rehearsal-origin@$next.service"
-switch_link "$stage" "$site/slots/$next.release"
-systemctl --user restart "$service"
+if [[ "$(readlink -e "$site/slots/$next.release")" != "$stage" ]] || ! healthy "$sha" --unix-socket "$socket" http://localhost/api/health 2>/dev/null; then
+    switch_link "$stage" "$site/slots/$next.release"
+    systemctl --user restart "$service"
+fi
 ready=0
 for attempt in {1..65}; do
     if healthy "$sha" --unix-socket "$socket" http://localhost/api/health 2>/dev/null; then ready=1; break; fi
     sleep 1
 done
 if (( ! ready )); then echo "Staged demonstration origin failed readiness" >&2; exit 1; fi
+if [[ "$action" == --stage-only ]]; then printf '%s\n' "$socket"; exit 0; fi
 systemctl --user enable "$service"
 # New connections move together. The old process continues serving open streams.
 restore() {

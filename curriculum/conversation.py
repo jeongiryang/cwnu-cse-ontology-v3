@@ -13,7 +13,8 @@ OPERATIONS=re.compile(r"(?:\d|[A-Za-z])\s*[-+*/×÷]\s*\d")
 
 def asks_capabilities(question):
     q=canonical(question)
-    return bool(re.fullmatch(r"(?:여기서|너는|넌|챗봇은|지금)?(?:뭐|무엇을|뭘)(?:함|해|하니|하나요|할수있어|도와줘)(?:요)?",q)
+    return bool(re.fullmatch(r"(?:여기서|너는|넌|너가|네가|챗봇은|지금)?(?:뭐|무엇을|뭘)(?:함|해|하니|하나요|할수(?:있|잇)(?:니|어|나요|냐|는지)|도와줘)(?:요)?",q)
+                or re.fullmatch(r"(?:네가|너가|너는|여기서)?(?:할수|도와줄수)(?:있|잇)는(?:거|것|일)(?:는|을|이|중)?(?:아무거나|뭐야|뭐니)?(?:알려줘|말해줘)?",q)
                 or re.fullmatch(r"(?:그럼)?(?:어떤|무슨|뭐|뭘)?질문(?:을)?(?:뭐|무엇을|뭘)?(?:해볼까|해도돼|할수있어|하면돼|물어볼까)(?:요)?",q)
                 or re.search(r"(서비스|챗봇|여기).{0,14}(어떤질문|뭐.{0,3}물어|무슨질문|뭘물어)",q))
 
@@ -21,6 +22,28 @@ def asks_capabilities(question):
 def clean_turn(question):
     expanded=re.sub(r"(?<![가-힣])(?:ㄱㅅ|ㄳ)(?![가-힣])"," 감사 ",question)
     return " ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
+
+
+def ungrounded_turn(knowledge, question, history):
+    """Resolve a missing subject or a tutoring request before reading old curriculum evidence."""
+    q=canonical(question)
+    if not q and not SOCIAL.fullmatch(canonical(clean_turn(question))):
+        return {"처리":"질문 주제 확인"}
+    if re.fullmatch(r"(?:음|어|그래)?(?:알려줘봐|알려줘|말해줘봐|말해줘)",q) and not (history and history[-1].get("evidence")):
+        return {"처리":"질문 주제 확인"}
+    if re.fullmatch(r"(?:교과목|과목)(?:이름|명)(?:을|은|이|만)?(?:뭐야|알려줘|알려주세요)?",q):
+        if not history or not (history[-1].get("catalogue_focus") or re.search(r"[a-z]{2,6}\d{3,5}",canonical(history[-1]["q"]))):
+            return {"처리":"질문 주제 확인","확인할 항목":"조회할 과목의 학수번호 또는 학과와 이수구분"}
+    if re.search(r"학점|학수번호|영문명|교과|교양|과목|수업|전공|학기|개설|배우|편성|교육과정|강의계획|[a-z]{2,6}\d{3,5}",q):
+        return None
+    if (re.search(r"(?:[a-z]+언어|파이썬|자바|프로그래밍|코딩).{0,25}(?:포인터|코드|문법|구현|사용법|예제)"
+                  r"|(?:포인터|프로그래밍문법|알고리즘)(?:의)?(?:개념|원리|구현|사용법|예제)",q)
+            or (re.search(r"[가-힣a-z]{2,}의\s*[가-힣a-z]+",question,re.I)
+                and (university:=getattr(knowledge,"university",None))
+                and any(re.search(r"[가-힣a-z]{2,}의"+re.escape(canonical(name)),q) for name in university.named_courses(question))
+                and not university.scopes_in(q))):
+        return {"처리":"교과목의 학습 개념 설명","지원":"교육과정 편람의 과목 편성 정보"}
+    return None
 
 
 def interpret(knowledge,question,previous="",audit=None):

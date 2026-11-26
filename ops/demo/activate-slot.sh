@@ -9,6 +9,17 @@ action=${3:-activate}
 [[ "$sha" =~ ^[0-9a-f]{40}$ || ( "$sha" == --current && "$action" == activate ) ]]
 base="$HOME/projects/cwnu-cse-ontology-v3/demo"
 state="$base/private/university-2026/public-rollout"
+if [[ -f "$state/public-main.enabled" ]]; then
+    if [[ "$role" == development ]]; then
+        echo 'The independent development listener is suspended.' >&2
+        exit 2
+    fi
+    if [[ "$sha" == --current ]]; then sha=$(basename "$(readlink -e "$state/active-demonstration/site/current")"); fi
+    case "$action" in
+        --stage-only) exec bash "$state/active-demonstration/site/current/ops/demo/activate-demonstration.sh" "$sha" --stage-only ;;
+        *) exec bash "$state/active-demonstration/site/current/ops/demo/activate-demonstration.sh" "$sha" ;;
+    esac
+fi
 routes="$HOME/.local/state/cwnu-demo"
 repo="$base/repository.git"
 python="$base/runtime/web-venv/bin/python"

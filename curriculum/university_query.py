@@ -17,6 +17,7 @@ from .degree_courses import asks_collective_obligation, collective_obligation_pl
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
+from . import registration
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
 from .handbook_sections import HandbookSections
@@ -131,6 +132,7 @@ class UniversityKnowledge:
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
+            self.registration_ids=registration.source_ids(self.units)
             merged=list(session.run(MERGED_COURSE_CODES))
             self.competency_fragments=joined_competencies(merged)
             self.offering_fragments=merged_offering_fields(merged)
@@ -581,6 +583,35 @@ class UniversityKnowledge:
                 score[k]+=weight
         return dict(result,ids=[k for k,_ in score.most_common(9)])
 
+    def retrieve_checked(self,plan,question):
+        """On a weak or incomplete read, retry once using the student's named source and columns."""
+        from .citations import relevant_candidates
+
+        packet,rows=self.retrieve(plan)
+        if plan["op"]=="search" and not relevant_candidates(question,rows,set()):
+            alternative=self.catalog_lookup(question,plan.get("subjects",())) or self.handbook.recover(question)
+            if alternative and alternative.get("ids"):
+                recovered,verified=self.retrieve(alternative)
+                if verified:return recovered,verified,{"from":"search","op":alternative["op"],"basis":"question_subject"}
+            return {"자료범위":"질문 대상에 일치하는 편람 근거 미확인"},[],{"from":"search","basis":"no_subject_match"}
+        if plan["op"]!="courses" or not plan.get("fields"):
+            return packet,rows,None
+        columns={**{value:label for label,value in COURSE_FIELDS.items()},**{value:label for label,value in HOUR_FIELDS.items()}}
+        requested=set(plan["fields"]) & columns.keys()
+        def missing(records):
+            return sorted(k for k in requested if not any(r["kind"]=="교과목" and r.get(k) not in (None,"") for r in records))
+        absent=missing(rows)
+        if not absent:return packet,rows,None
+        original=[self.units[key] for key in plan.get("ids",[]) if key in self.units and self.units[key]["kind"]=="교과목"]
+        scope={(r["code"],self.session_labels.get(r["id"],r["department"]),r["chapter"]) for r in original}
+        alternatives=[k for code in {r["code"] for r in original} for k in self.by_code[code] if k not in plan["ids"]
+                      and (code,self.session_labels.get(k,self.units[k]["department"]),self.units[k]["chapter"]) in scope]
+        if alternatives:
+            packet,rows=self.retrieve(dict(plan,ids=[*plan["ids"],*alternatives]))
+        remaining=missing(rows)
+        if remaining:packet["조회한 과목에서 확인되지 않은 열"]=[columns[k] for k in remaining]
+        return packet,rows,{"from":"courses","basis":"same_code_and_offering","missing_before":absent,"missing_after":remaining}
+
     def retrieve(self,plan):
         op=plan["op"]
         with self.knowledge.session() as s:
@@ -637,6 +668,8 @@ class UniversityKnowledge:
                 category,parts=self.category_fragments[k]
                 if all(part in result for part in parts):row["category"]=category
         actual=[result[k] for k in rows if k in result]
+        if op=="registration":
+            return registration.packet(plan,actual)
         if op=="course_identity":
             def offerings(ids):
                 found=[]
