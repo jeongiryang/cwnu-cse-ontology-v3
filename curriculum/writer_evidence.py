@@ -366,11 +366,17 @@ def writer_input(question, payload, pages, interview=False):
                 "개설 학과는 교과목의 구분을 바꾸지 않는다. 학생이 제출하지 않은 과목을 사례에 추가하지 않는다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if "요청 과목의 편성표 값" in evidence:
-        data={"과목별 편성값":evidence["요청 과목의 편성표 값"]}
+        rows=evidence["요청 과목의 편성표 값"]
+        data={"과목별 편성값":rows}
         if "서로다른과목의학점합계" in evidence:data["학점 합계"]=evidence["서로다른과목의학점합계"]
-        system=("교육과정 조교다. 요청한 과목의 표 값과 단위를 한두 문장으로 알려준다. 0도 표에 기록된 확정값이다. "
-                "편성학점은 이 과목의 학점이며 시수는 수업 시간이다. 이름만 들어오면 확인된 학수번호·구분·학점을 간단히 소개한다. "
-                "조회 열에 없는 내용이나 미확인 사항, 시간표 상담은 덧붙이지 않는다.")
+        if gaps:=evidence.get("개설 구분별로 확인되지 않은 열"):
+            data["학생이 요청했으나 해당 편성에서 확인되지 않은 칸"]=gaps
+        system=("학생이 물은 과목과 칸의 값만 한두 문장으로 답한다. 0도 표에 기록된 확정값이다. "
+                "미기재를 언급할 때는 학생이 요청했으나 확인되지 않은 칸에 한한다.")
+        if any("편성학점" in r for r in rows):
+            system+=" 편성학점의 단위는 학점이다. 과목명만 물으면 조회된 편성값을 간단히 소개한다."
+        if any("실기시수" in r or "이론시수" in r or "실습기간(주)" in r for r in rows):
+            system+=" 시수는 주당 수업 시간이고 실습기간의 단위는 주다."
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "조회한 학과 통계표" in evidence:
         data=evidence["조회한 학과 통계표"]

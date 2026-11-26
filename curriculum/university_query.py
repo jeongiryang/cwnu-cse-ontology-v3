@@ -5,6 +5,7 @@ import json
 import re
 
 from .retrieval import explicit_title_spans
+from .distilled import COLUMNS
 from .offering_scope import MERGED_COURSE_CODES, field_value, joined_competencies, labelled_value, merged_offering_fields, registration_notes, scope_columns, scoped_writer_values, stated_duration, student_year, year_placement
 from .roadmap_cells import offering_index, placement_packet, placement_request
 from .department_rules import DepartmentRules, packet as department_rule_packet, rule_kind
@@ -35,7 +36,7 @@ COURSE_OBLIGATION=re.compile(
 TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
               "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
-EXPLICIT_FIELDS={"code":r"학수번호|코드|과목번호|수강신청(?:용)?번호|수업번호","name":r"과목명|무슨과목|어떤과목|과목이름|정식명칭|한글제목",
+EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드","name":COLUMNS["course_name"][1],
                  "category":r"이수구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
                  "english":r"영문|영어이름|영어명","credits":r"학점|몇점","year":r"학년",
                  "term":r"학기|언제개설","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:시간|시수)",
@@ -345,7 +346,7 @@ class UniversityKnowledge:
                         "eligibility_ids":notes,"eligibility_title":names[0],
                         "confirm_department":not scope and bool(offered-covered)}
         if (len(names)==len(codes)==1 and set(fields)<={"name","code"}
-                and re.search(r"학수번호|코드|수업번호|과목번호|수강신청(?:용)?번호",rest)
+                and re.search(EXPLICIT_FIELDS["code"],rest)
                 and re.search(r"맞|확인|검토|옮|일치|메모|틀|번호인지|코드인지",rest)):
             explicit=departments(self.knowledge,question)
             scope=explicit or list(subjects)

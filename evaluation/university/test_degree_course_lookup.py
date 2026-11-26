@@ -308,6 +308,22 @@ class DegreeCourseLookup(unittest.TestCase):
                 for term in terms:self.assertIn(term,fact["원문"])
                 self.assertNotIn("▪ 교육목표",fact["원문"])
 
+    def test_course_label_aliases_keep_both_requested_columns(self):
+        for q,fields in [
+            ("한국의문화유산 관련해서 수강 신청에 입력할 번호하고 교양영역만 한 줄로 부탁해.",{"code","area"}),
+            ("편성표 기준으로 GEA8821은(는) 몇 학기에 열리는지하고 어떤 수업인지가 어떻게 나오나요?",{"term","name"})]:
+            with self.subTest(question=q):
+                plan=self.uni.select(q)
+                self.assertTrue(fields.issubset(plan["fields"]))
+                self.assertTrue(plan["ids"])
+        question="편성표 기준으로 GEA8661은(는) 실기 시간하고 어떤 수업인지가 어떻게 나오나요?"
+        packet,_,_=self.uni.retrieve_checked(self.uni.select(question),question)
+        system,user=writer_input(question,packet,[])
+        self.assertNotIn("학점",system["content"])
+        row=json.loads(user["content"].split("\n",1)[1])["과목별 편성값"][0]
+        self.assertEqual(row["실기시수"],0)
+        self.assertIn("창의적공학설계",row["과목명"])
+
     def test_certificate_reads_paired_score_cells_and_resolves_the_test_scale(self):
         for named,points,limits in [("구 TEPS",471,[370,494]), ("New TEPS",211,[195,264]),
                                     ("TOEFL iBT",60,[56,79]), ("G-TELP Level 3",58,[55,85])]:
