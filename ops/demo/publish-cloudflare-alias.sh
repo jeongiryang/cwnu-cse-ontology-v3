@@ -8,6 +8,14 @@ demo="$HOME/projects/cwnu-cse-ontology-v3/demo"
 rollout="$demo/private/university-2026/public-rollout"
 cf="$rollout/cloudflare"
 pages="$rollout/student-site"
+bookmark=cloudflare
+if [[ ${2:-} == --demonstration ]]; then
+    [[ $# == 2 ]]
+    cf="${CWNU_EDGE_ROOT:?}/private/university-2026/public-rollout/cloudflare"
+    bookmark=demonstration
+else
+    [[ $# == 1 ]]
+fi
 [[ -f "$cf/enabled" && "$(cat "$cf/url")" == "$origin" ]]
 exec 8>"$pages/publish.lock"; flock 8
 repo=$(cat "$pages/repository")
@@ -17,14 +25,14 @@ export GIT_SSH_COMMAND="ssh -i $pages/deploy-key -o IdentitiesOnly=yes -o BatchM
 if [[ ! -d "$checkout/.git" ]]; then git clone -q --branch main "$repo" "$checkout"; fi
 [[ "$(git -C "$checkout" remote get-url origin)" == "$repo" ]]
 git -C "$checkout" pull -q --ff-only origin main
-cat > "$checkout/cloudflare.html" <<HTML
+cat > "$checkout/$bookmark.html" <<HTML
 <!doctype html><html lang="ko"><meta charset="utf-8"><title>창원캠퍼스 교육과정 챗봇</title>
 <meta name="referrer" content="no-referrer"><a id="current" href="$origin/">현재 공개 챗봇 열기</a>
 <script>
 (async () => {
   const link = document.getElementById("current");
   try {
-    const source = new URL("./cloudflare-url.json", location.href);
+    const source = new URL("./$bookmark-url.json", location.href);
     source.searchParams.set("t", Date.now());
     const response = await fetch(source, {cache: "no-store"});
     if (response.ok) {
@@ -35,23 +43,23 @@ cat > "$checkout/cloudflare.html" <<HTML
 })();
 </script></html>
 HTML
-printf '{"url":"%s/"}\n' "$origin" > "$checkout/cloudflare-url.json"
-git -C "$checkout" add -- cloudflare.html cloudflare-url.json
-if ! git -C "$checkout" diff --cached --quiet; then
+printf '{"url":"%s/"}\n' "$origin" > "$checkout/$bookmark-url.json"
+git -C "$checkout" add -- "$bookmark.html" "$bookmark-url.json"
+if ! git -C "$checkout" diff --cached --quiet -- "$bookmark.html" "$bookmark-url.json"; then
     git -C "$checkout" -c user.name="CWNU demo deployment" -c user.email="noreply@users.noreply.github.com" \
-        commit -q -m "Update the current Cloudflare demo address" -- cloudflare.html cloudflare-url.json
+        commit -q -m "Update the current Cloudflare demo address" -- "$bookmark.html" "$bookmark-url.json"
 fi
 git -C "$checkout" push -q origin HEAD:refs/heads/main
-"$demo/runtime/web-venv/bin/python" - "$(cat "$pages/site")" "$origin" <<'PY'
+"$demo/runtime/web-venv/bin/python" - "$(cat "$pages/site")" "$origin" "$bookmark" <<'PY'
 import sys,time
 import httpx
-site,origin=sys.argv[1:]
+site,origin,bookmark=sys.argv[1:]
 with httpx.Client(timeout=8,trust_env=False) as web:
     for _ in range(85):
         try:
-            page=web.get(site.rstrip("/")+"/cloudflare.html",params={"check":time.time_ns()})
-            current=web.get(site.rstrip("/")+"/cloudflare-url.json",params={"check":time.time_ns()})
-            if (page.is_success and "./cloudflare-url.json" in page.text and current.is_success
+            page=web.get(f"{site.rstrip('/')}/{bookmark}.html",params={"check":time.time_ns()})
+            current=web.get(f"{site.rstrip('/')}/{bookmark}-url.json",params={"check":time.time_ns()})
+            if (page.is_success and f"./{bookmark}-url.json" in page.text and current.is_success
                     and current.json()=={"url":origin+"/"}):
                 break
         except (httpx.HTTPError,ValueError):
