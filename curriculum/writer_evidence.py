@@ -170,7 +170,7 @@ def writer_input(question, payload, pages, interview=False):
     if service.get("처리") in ("교육과정 범위 안내","질문 주제 확인","교과목의 학습 개념 설명"):
         instruction=("학생에게 짧고 자연스럽게 답한다. 범위 안내는 제공된 지원 목록만 사용한다. 학기별 일정이나 실시간 행정 서비스를 덧붙이지 않는다. "
                      "질문 주제 확인은 필요한 대상을 한 번 되묻는다. 학습 개념 설명 요청에는 이 서비스에서 확인 가능한 교과목 편성 정보의 범위만 밝힌다.")
-        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(service,ensure_ascii=False)}]
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n근거·계산값\n"+json.dumps(evidence,ensure_ascii=False)}]
     if clause:=evidence.get("외국어 전공과 인증 열 선택에 관한 단서"):
         system=("학생이 학과를 밝히지 않아도 원문의 두 경우를 조건별로 간단히 안내한다. "
                 "전공 외의 외국어 점수를 제출하는 경우와 전공 외국어로 자학과 기준을 적용하는 경우를 설명한다.")

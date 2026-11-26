@@ -162,7 +162,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     trace["catalogue_focus"]=list(dict.fromkeys(r["code"] for r in rows if r.get("code")))
                 timings.update(cypher_ms=0,db_ms=span(t))
                 stage="한국어 답변"
-                evidence_text=rows if plan["op"] in ("registration","search") else None
+                evidence_text=rows if plan["op"] in ("registration","search","course_scope") else None
                 async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):
                     yield event
                 timings["total_ms"]=elapsed()
