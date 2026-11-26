@@ -7,7 +7,7 @@ from time import perf_counter
 
 from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields, exam_score_fields, projected_score_fields,
-                               general_credit_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
+                               foundation_waiver_fields, general_credit_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
@@ -883,7 +883,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=(general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
+    sections=(foundation_waiver_fields(question,evidence.get("기초교양 과목 및 공인영어 면제 조건"))
+              or general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
               or projected_score_fields(question,evidence.get("계산·조회결과",{}))
               or comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
               or column_guidance_fields(evidence.get("외국어 전공과 인증 열 선택에 관한 단서"))
@@ -899,9 +900,10 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     if sections:
         for i,(instruction,data,anchors) in enumerate(sections):
             first=True
+            boundary="\n\n" if isinstance(data,dict) and ("선택 가능한 시험별 면제 기준" in data or "면제 효과 원문" in data) else " "
             async with aclosing(stream_source_fields(models,instruction,data,anchors,info)) as stream:
                 async for piece in stream:
-                    yield (" " if i and first else "")+piece
+                    yield (boundary if i and first else "")+piece
                     first=False
         return
     certification=evidence.get("유학생 인증 판정 조항")

@@ -15,6 +15,7 @@ from .degree_courses import catalogue_categories, checklist_question, checklist_
 from .department_tables import DepartmentTables, catalogue_size, table_packet
 from .degree_courses import RECOMMENDATION, recommendation_row, recommended_course_plan, recommended_course_values, recommended_rows
 from .degree_courses import asks_collective_obligation, collective_obligation_plan, collective_obligation_packet, minor_mark_plan, minor_mark_packet
+from .degree_courses import department_track_rows, foundation_and_waiver, foundation_waiver_packet
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
@@ -197,6 +198,12 @@ class UniversityKnowledge:
             if r["department"]:self.by_dept[r["department"]].append(k)
             if r["kind"]!="표머리":
                 for g in grams(r["text"][:1500]+" "+(r["caption"] or "")):self.postings[g].append(k)
+        self.foundation_rule_ids=[k for k in self.general_rules if self.units[k]["kind"]=="본문" or
+                                  "구분=기초교양" in norm(self.units[k]["text"])]
+        waiver_pages={self.units[k]["page"] for k in self.foundation_rule_ids
+                      if self.units[k]["kind"]=="본문" and "이수면제" in norm(self.units[k]["text"])}
+        self.waiver_score_ids=[k for k,r in self.units.items() if r["page"] in waiver_pages and r["kind"]=="표행"
+                              and "구분=영어" in norm(r["text"]) and "성적점수=" in norm(r["text"])]
         self.session_profiles,self.session_labels=index_sessions(self.units,self.by_dept)
         self.department_tables=DepartmentTables(self.units,self.session_labels,section_pages)
         self.historical_credits=HistoricalCredits(self.units)
@@ -309,8 +316,26 @@ class UniversityKnowledge:
         return {"op":"current_offering","subjects":scope,"ids":ids,"fields":fields,"current":live,
                 "question":question}
 
+    def foundation_waiver_plan(self,question,subjects=()):
+        if not foundation_and_waiver(question) or not self.waiver_score_ids or PAGE.search(question):return None
+        scope=departments(self.knowledge,question) or list(subjects)
+        if len(scope)>1:return None
+        ids=[*self.foundation_rule_ids,*self.foundation_offerings,*self.waiver_score_ids]
+        field=""
+        if scope:
+            _,_,selected=department_track_rows(self,norm(question),scope[0])
+            if len(selected)==1:
+                track,=selected
+                ids.append(track["id"])
+                field,source=self.college_fields.get(track["college"],("",None))
+                if source:ids.append(source)
+        return {"op":"foundation_waiver","subjects":scope,"ids":list(dict.fromkeys(ids)),
+                "details":bool(re.search("전체|전부|모두|목록|과목명|이름",norm(question))),
+                "field":field,"score_ids":self.waiver_score_ids}
+
     def catalog_lookup(self,question,subjects=()):
         """Bind a named course before reusing a previous turn's subject or evidence."""
+        if plan:=self.foundation_waiver_plan(question,subjects):return plan
         if live:=self.current_offering(question,subjects):return live
         if RECOMMENDATION.search(norm(question)):
             if PAGE.search(question):return None
@@ -553,6 +578,7 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if plan:=self.foundation_waiver_plan(question):return plan
         if choice:=self.catalogue_value_choice(question):return choice
         if comparison:=self.catalogue_size_and_requirement(question):return comparison
         if live:=self.current_offering(question):return live
@@ -938,6 +964,7 @@ class UniversityKnowledge:
                 return {"학과 권장 교과목에서 조회한 값":values},actual
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
+        if op=="foundation_waiver":return foundation_waiver_packet(plan,actual)
         if op=="cohort":return cohort_policy(actual),actual
         if op=="course_duration_compare":
             facts={}

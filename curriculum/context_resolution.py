@@ -7,7 +7,7 @@ import httpx
 
 from .chat_rooms import model_history
 from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL, clean_turn
-from .degree_courses import checklist_question
+from .degree_courses import checklist_question, foundation_and_waiver
 from .university_graph import DEPARTMENTS, norm
 
 DEPENDENT=re.compile(r"방금|아까|앞서|앞에서|이전|처음말|그(?:럼|중|건|거|것|쪽|때|학과|전공|과목|수업|항목|숫자|부분|조건|예외|수치|둘)|거기|같은(?:항목|과목|기준)|두번째|첫번째|둘째|전자|후자|정정|잘못말|말고|다시|이어서|왜그|표로|한문장|한줄|요약|더자세|쉽게설명|근거.{0,4}(면|쪽)|(?:은|는|도)요[?.!？]?$")
@@ -218,6 +218,14 @@ async def resolve(knowledge,models,question,prior,audit=None):
         return dict(fresh,remember=False)
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
+    university=getattr(knowledge,"university",None)
+    if not audit and foundation_and_waiver(question) and hasattr(university,"foundation_waiver_plan"):
+        named=departments(knowledge,question)
+        visible={turn["n"] for turn in model_history(prior)} if not named else set()
+        previous=next((turn for turn in reversed(prior) if turn["n"] in visible and turn.get("subjects")),None)
+        scope=named or (previous["subjects"] if previous else [])
+        if university.foundation_waiver_plan(question,scope):
+            return {"action":"lookup","lookup":question,"course_subjects":scope,"turns":[previous["n"]] if previous else []}
     historical=getattr(getattr(knowledge,"university",None),"historical_credits",None)
     if historical and not audit:
         previous=(prior[-1].get("resolved") or prior[-1]["q"]) if prior else ""

@@ -52,6 +52,14 @@ def language_waiver_topic(text):
     return bool(re.search("대학영어|대영|글로벌의사소통",q) and re.search("면[제재]",q))
 
 
+def foundation_and_waiver(question):
+    q=norm(question)
+    return bool("기초교양" in q and language_waiver_topic(q) and re.search("조건|요건|기준",q)
+                and re.search("들어야|이수할|이수해야|필수|과목|영역|수강할",q)
+                and not re.search(r"성적표|엑셀|부족|편입|야간|계약학과|재직|성인학습|전공필수|균형교양|졸업인증|경과|소급|학수번호|영문명|\d\s*점",q)
+                and all(y in ("26","2026") for y in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?:학년도|학번)",q)))
+
+
 def waiver_context(questions):
     """A question about eligibility alone does not establish an approved exemption."""
     mentioned=False
@@ -345,18 +353,72 @@ def eligible_names(names,methods,field):
     return eligible,conditional
 
 
+def general_course_requirements(rows,field):
+    general=defaultdict(dict);catalog=defaultdict(list)
+    for r in rows:
+        if r.get("chapter")!="교양 교육과정":continue
+        if r["kind"]=="교과목":
+            catalog[norm(r["area"])].append(r["name"])
+        elif r["kind"]=="표행":
+            columns=defaultdict(list)
+            for k,v in json.loads(r["values"]):
+                if v:columns[norm(k)].append(v)
+            if columns["구분"] and columns["영역"] and columns["이수방법"]:
+                area=re.sub(r"^\s*\d+\s*[.]\s*","",columns["영역"][0])
+                category=norm(columns["구분"][0])
+                rule=general[category].setdefault(area,{"방법":[]})
+                rule["방법"]=list(dict.fromkeys([*rule["방법"],*columns["이수방법"]]))
+                amounts=next((v for k,v in columns.items() if k.startswith("최소이수학점")),[])
+                if category=="기초교양" and amounts and amounts[0].isdecimal():rule["학점"]=int(amounts[0])
+    foundation={}
+    for area,rule in general.get("기초교양",{}).items():
+        methods=rule["방법"]
+        choose_one=any("택1" in norm(m) for m in methods)
+        options=[m for m in methods if norm(m)!="택1"]
+        names,conditional=eligible_names(list(dict.fromkeys(catalog[norm(area)])),methods,field)
+        foundation[area]={"이수학점":rule.get("학점"),
+                          "한 묶음에서 택1" if choose_one else "지정 과목":options,
+                          "편성표 과목명":names,"대상자만 선택 가능":conditional}
+    return foundation,general.get("균형교양",{})
+
+
+def foundation_waiver_packet(plan,rows):
+    rows=sorted(rows,key=lambda r:(r["page"],int(r["id"].rsplit(":r",1)[-1]) if ":r" in r["id"] else 0,r["id"]))
+    areas,_=general_course_requirements(rows,plan["field"])
+    notes=[r["text"] for r in rows if r.get("chapter")=="교양 교육과정" and r["kind"]=="본문"]
+    waiver=next((note for note in notes if "이수면제" in norm(note) and "학점인정이아니" in norm(note)),"")
+    scores=defaultdict(list)
+    for row in rows:
+        if row["id"] not in plan["score_ids"]:continue
+        pairs=json.loads(row["values"])
+        test=next((v for k,v in reversed(pairs) if norm(k)=="구분" and v),"")
+        score=next((v for k,v in pairs if norm(k)=="성적점수" and v),"")
+        if test and score:scores[test].append(score)
+    amounts=[group["이수학점"] for group in areas.values()]
+    if not (waiver and scores and amounts and all(isinstance(v,int) for v in amounts)):
+        return {"자료범위":"기초교양 영역표와 영어 면제 조건의 연결 근거 미확인"},[]
+    scope=plan["subjects"];track=next((r for r in rows if r["kind"]=="학점구조"),{})
+    applied=bool(scope and track.get("foundation")==sum(amounts))
+    info={"적용 범위":scope[0] if applied else "기초교양 영역별 이수 의무가 적용되는 일반 신입생",
+          "기초교양 합계":sum(amounts),"영역별 이수법":areas,"면제 시험별 원표 기준":dict(scores),"면제 효과 원문":waiver}
+    english=next((rule for name,rule in areas.items() if name in waiver and "대학영어" in "".join(rule["편성표 과목명"])),None)
+    if english:info["다른 교양으로 이수할 학점"]=english["이수학점"]
+    if scope and not applied:
+        info["학과 이수 기준 확인 필요"]=scope[0]
+    elif not scope:
+        info["학과·입학구분에 따른 적용 예외 원문"]=[note for note in notes if "편입생" in note]
+    if not plan.get("details"):
+        rows=[r for r in rows if r["chapter"]!="자율전공학부"]
+    return {"기초교양 과목 및 공인영어 면제 조건":info},rows
+
+
 def checklist_packet(plan,rows,track_values):
-    required={};electives=set();general=defaultdict(dict);notes=[];recommended=[];breakdown={}
-    catalog=defaultdict(list)
+    required={};electives=set();notes=[];recommended=[];breakdown={}
+    foundation,balanced=general_course_requirements(rows,plan["field"])
     track=next(r for r in rows if r["kind"]=="학점구조")
     for r in rows:
-        if r["kind"]=="본문":
-            if r["chapter"]=="교양 교육과정":notes.append(r["text"])
-            continue
-        if r["kind"] not in ("교과목","표행"):continue
-        if r["chapter"]=="교양 교육과정" and r["kind"]=="교과목":
-            catalog[norm(r["area"])].append(r["name"])
-            continue
+        if r["kind"]=="본문" and r["chapter"]=="교양 교육과정":notes.append(r["text"])
+        if r["kind"] not in ("교과목","표행") or (r["chapter"]=="교양 교육과정" and r["kind"]=="교과목"):continue
         if r["chapter"]=="전공 교육과정" and r["kind"]=="교과목":
             category=norm(r.get("category") or "")
             if category=="전공필수":
@@ -366,31 +428,10 @@ def checklist_packet(plan,rows,track_values):
         if "권장교과목" in norm(r["caption"]):
             title=next((v for k,v in pairs if norm(k) in ("과목명","교과목명") and v),"")
             if title:recommended.append(title)
-        if r["chapter"]=="교양 교육과정":
-            columns=defaultdict(list)
-            for k,v in pairs:
-                if v:columns[norm(k)].append(v)
-            if columns["구분"] and columns["영역"] and columns["이수방법"]:
-                area=re.sub(r"^\s*\d+\s*[.]\s*","",columns["영역"][0])
-                category=norm(columns["구분"][0])
-                rule=general[category].setdefault(area,{"방법":[]})
-                rule["방법"]=list(dict.fromkeys([*rule["방법"],*columns["이수방법"]]))
-                amounts=next((v for k,v in columns.items() if k.startswith("최소이수학점")),[])
-                if category=="기초교양" and amounts and amounts[0].isdecimal():rule["학점"]=int(amounts[0])
         if "학점배분" in norm(r["caption"]):
             labels=[norm(v) for k,v in pairs if norm(k)=="구분"]
             total=next((int(v) for k,v in pairs if norm(k)=="총계" and v.isdecimal()),None)
             if len(labels)>1 and total is not None:breakdown[" · ".join(dict.fromkeys(labels))]=total
-    foundation={}
-    for area,rule in general.get("기초교양",{}).items():
-        methods=rule["방법"]
-        choose_one=any("택1" in norm(m) for m in methods)
-        options=[m for m in methods if norm(m)!="택1"]
-        names,conditional=eligible_names(list(dict.fromkeys(catalog[norm(area)])),methods,plan["field"])
-        foundation[area]={"이수학점":rule.get("학점"),
-                          "한 묶음에서 택1" if choose_one else "지정 과목":options,
-                          "편성표 과목명":names,"대상자만 선택 가능":conditional}
-    balanced=general.get("균형교양",{})
     values=track_values(track)
     packet={"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정":plan["assumed_track"],
             "과목별 전공필수 전체":[r["이름"] for r in required.values()],"전공필수 이수학점":values.get("전공필수"),

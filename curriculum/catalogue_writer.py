@@ -56,6 +56,34 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if isinstance(data,dict) and (exams:=data.get("선택 가능한 시험별 면제 기준")):
+        value=normalized(text)
+        alternatives=sorted((normalized(name) for name in exams),key=len,reverse=True)
+        labels=list(re.finditer("|".join(map(re.escape,alternatives)),value))
+        parts={}
+        for i,m in enumerate(labels):
+            parts[m[0]]=parts.get(m[0],"")+" "+value[m.end():labels[i+1].start() if i+1<len(labels) else None]
+        for name,thresholds in exams.items():
+            segment=parts.get(normalized(name),"")
+            for threshold in thresholds:
+                values=re.findall(r"im\d+|\d+",normalized(threshold))
+                if not values or not re.search(r"\D*".join(map(re.escape,values))+r"(?!\d)",segment):return False
+        return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
+                    and re.search("이상|충족|만족|넘으면|넘는",value)
+                    and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and (areas:=data.get("영역별 최소학점")):
+        value=normalized(text)
+        labels=list(re.finditer("|".join(re.escape(normalized(area)) for area in sorted(areas,key=len,reverse=True)),value))
+        given={};group=[]
+        for i,m in enumerate(labels):
+            group.append(m[0])
+            segment=value[m.end():labels[i+1].start() if i+1<len(labels) else None]
+            credit=re.search(r"(\d+)학점",segment)
+            if credit:
+                for name in group:given.setdefault(name,credit[1])
+                group=[]
+            elif not re.fullmatch(r"[와과및,/、·]*",segment):group=[]
+        return all(given.get(normalized(area))==normalized(amount).removesuffix("학점") for area,amount in areas.items())
     if isinstance(data,dict) and data.get("파일 전체의 기존 취득학점")=="값 미제공":
         return not re.search(r"(?:총량|총학점|총취득학점|학점총량|전체학점)(?:은|는|이|가|도)(?:여전히|총|현재)?\d+학점",normalized(text))
     if isinstance(data,dict) and "이 활동의 이수 기준" in data:
@@ -486,7 +514,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     required=source_labels(anchors)
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
-                                                       "파일 전체의 기존 취득학점","이 활동의 이수 기준")):
+                                                       "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -498,6 +526,10 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     # Only expose the exact source identifier or course name at the beginning of
     # the model's own sentence. Longer identifiers and titles stay buffered.
     lead=re.compile(r"^\s*"+re.escape(code)+r"(?=[^A-Za-z0-9])") if code else None
+    foundation=bool(isinstance(data,dict) and data.get("기초교양 이수 합계"))
+    if foundation:
+        prefixes=["기초교양","일반 신입생",data["적용 범위"]]
+        lead=re.compile(r"^\s*(?:"+"|".join(re.escape(t) for t in sorted(prefixes,key=len,reverse=True))+r")(?=[\s,·]|은|는|의|을|이|에)")
     comparison = data.get("전공능력별 연계성") if isinstance(data, dict) else None
     name = data.get("교과목명") if isinstance(data,dict) and "조회한 원표의 학수번호" in data else None
     if comparison:
@@ -523,6 +555,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
                     elif comparison:info["verified_first_column"]=name
                     elif name:info["verified_first_course"]=name
                     elif count:info["verified_first_area_count"]=count
+                    elif foundation:info["verified_first_scope"]=prefix[0].strip()
                     else:info["verified_first_file_credits"]=file_total
                     yield pending[:released]
                 text=normalized(pending)
@@ -581,6 +614,44 @@ async def generated_section(models, instruction, data, anchors, info, *, budget=
             instruction+=" 제출 자료가 확정한 관계만 설명한다. 각 항목의 대상과 결과를 짝지어 쓴다."
         if inferred_year:instruction+=" 근거에서 조회하지 않은 연도는 생략한다."
     raise ValueError("교육과정 안내 문단에서 조회한 적용 기준을 확인하지 못했습니다.")
+
+
+def foundation_waiver_fields(question,facts):
+    if not facts:return []
+    rules=facts["영역별 이수법"]
+    amounts={area:rule["이수학점"] for area,rule in rules.items()}
+    fixed={area:rule["지정 과목"] for area,rule in rules.items() if "지정 과목" in rule}
+    choices={area:rule["한 묶음에서 택1"] for area,rule in rules.items() if "한 묶음에서 택1" in rule}
+    intro={"적용 범위":facts["적용 범위"],"기초교양 이수 합계":str(facts["기초교양 합계"])+"학점",
+           "반드시 이수할 지정 과목":{area:{"과목명":names,"학점":amounts[area]} for area,names in fixed.items()}}
+    groups={"영역별 최소학점":{area:str(amounts[area])+"학점" for area in choices},"이수방법":"각 영역 안에서 한 과목씩 선택"}
+    english=next((area for area,rule in rules.items() if any("대학영어" in n for n in rule["편성표 과목명"])),None)
+    if english:groups["영어 면제를 받지 않았을 때 둘 중 택1"]=rules[english]["편성표 과목명"]
+    fixed_names=[name for names in fixed.values() for name in names]
+    scope_label=("일반신입생","일반입학생","일반학생","일반적인신입생") if "일반 신입생" in facts["적용 범위"] else facts["적용 범위"]
+    sections=[("적용 대상(학과명 또는 일반 신입생)을 밝히고 기초교양 합계와 반드시 이수하는 지정 과목의 영역·과목명·학점을 안내한다.",
+               intro,[scope_label,intro["기초교양 이수 합계"],*fixed,*fixed_names,*(str(amounts[area])+"학점" for area in fixed)]),
+              ("각 영역명 바로 뒤에 학점을 쓰고 영역마다 한 과목씩 골라 이수한다고 학생에게 안내한다. "
+               "영어 면제를 받지 않은 경우 선택할 수 있는 두 과목을 '또는'으로 연결한다.",
+               groups,[*choices,("선택","택1","하나씩","한과목씩","한과목","한강좌")])]
+    detailed=bool(re.search("전체|전부|모두|목록|과목명|이름",normalized(question)))
+    if detailed:
+        for area in choices:
+            rule=rules[area]
+            names=rule["편성표 과목명"]
+            sections.append(("이 영역에서 선택할 수 있는 모든 과목명을 적고, 별도 대상 조건이 있는 과목은 그 조건을 명시한다.",
+                             {"영역":area,"선택 가능한 과목":names,"조건부 선택":rule["대상자만 선택 가능"]},
+                             [area,*names,*rule["대상자만 선택 가능"],*rule["대상자만 선택 가능"].values()]))
+    exams=facts["면제 시험별 원표 기준"]
+    sections.append(("아래 시험 중 하나만 해당 기준 이상이면 대학영어 이수가 면제된다고 쓴다. 시험명은 표의 영문명을 유지하고 "
+                     "바로 뒤에 해당 점수·등급을 빠짐없이 적는다. 신·구 시험 점수와 급수별 기준을 구분한다.",
+                     {"선택 가능한 시험별 면제 기준":exams},list(exams)))
+    if (credits:=facts.get("다른 교양으로 이수할 학점")) is not None:
+        sections.append(("이수 면제의 효과를 설명한다. 면제 자체로 학점이 부여되지 않아 다른 교양 과목으로 해당 학점을 "
+                         "추가 이수해야 한다고 안내한다. 학과별 교양 총학점 기준은 이 문장에서 생략한다.",
+                         {"면제 효과 원문":facts["면제 효과 원문"],"다른 교양으로 이수할 학점":credits},
+                         [str(credits)+"학점","교양",("인정되지","인정되는","부여되지","인정받","학점인정","부여되는","취득되는","인정하지")]))
+    return sections
 
 
 def general_credit_fields(bounds):

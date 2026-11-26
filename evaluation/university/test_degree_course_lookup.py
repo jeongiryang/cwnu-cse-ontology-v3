@@ -310,6 +310,35 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_compound_general_rules_retrieve_fresh_rows_after_a_major_course(self):
+        q="졸업하려면 들어야하는 기초교양이랑 대학영어 면제 조건 알려줘."
+        prior=[{"n":1,"q":"컴공과 졸업하려면 들어야하는 과목 이름 알려줘","a":"전공필수 안내","subjects":["컴퓨터공학과"]},
+               {"n":2,"q":"컴퓨터구조 학점은?","a":"3학점입니다.","subjects":["컴퓨터공학과"]}]
+        for history,expected in (([],[]),(prior,["컴퓨터공학과"])):
+            decision=asyncio.run(resolve(self.knowledge,None,q,history))
+            self.assertEqual((decision["action"],decision["course_subjects"]),("lookup",expected))
+            self.assertEqual(decision["turns"],[2] if history else [])
+            p=self.uni.catalog_lookup(q,decision["course_subjects"])
+            self.assertEqual(p["op"],"foundation_waiver")
+            packet,rows=self.uni.retrieve(p)
+            facts=packet["기초교양 과목 및 공인영어 면제 조건"]
+            self.assertEqual(sorted(v["이수학점"] for v in facts["영역별 이수법"].values()),[1,2,3,3])
+            self.assertEqual((facts["기초교양 합계"],facts["다른 교양으로 이수할 학점"]),(9,2))
+            self.assertEqual(facts["면제 시험별 원표 기준"]["TOEIC"],["700점"])
+            self.assertEqual(len(facts["면제 시험별 원표 기준"]),7)
+            self.assertEqual(len(set(p["score_ids"]) & {r["id"] for r in rows}),8)
+            if expected:self.assertEqual(facts["적용 범위"],expected[0])
+        self.assertIsNone(self.uni.foundation_waiver_plan("편입생인데 "+q))
+
+    def test_exam_thresholds_are_attached_to_the_correct_test(self):
+        data={"선택 가능한 시험별 면제 기준":{"TOEIC":["700점"],"TOEIC Speaking":["Level 130점"],
+                  "TEPS":["494(New TEPS: 264)"],"G-TELP":["Level 2: 65","Level 3: 85"]}}
+        correct="TOEIC 700, TOEIC Speaking 130, TEPS 494(New TEPS 264), G-TELP Level 2 65 또는 Level 3 85 중 하나의 기준 이상입니다."
+        self.assertTrue(source_statement_matches(data,correct))
+        self.assertFalse(source_statement_matches(data,correct.replace("700","130",1)))
+        self.assertFalse(source_statement_matches(data,correct.replace("2 65","2 85")))
+        self.assertFalse(source_statement_matches(data,correct.replace("중 하나","모두")))
+
     def test_conjoined_course_name_does_not_select_a_department(self):
         from curriculum.context_resolution import departments
         first="이산수학과 자료구조 두 과목의 영문명은?"
