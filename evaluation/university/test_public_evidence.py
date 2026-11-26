@@ -61,6 +61,26 @@ class PublicEvidence(unittest.TestCase):
         self.assertEqual(both["fields"],["term"])
         self.assertEqual(both["ids"],["row"])
 
+    def test_closure_and_practice_hours_use_their_own_sources(self):
+        from curriculum.university_query import UniversityKnowledge
+        graph=SimpleNamespace(named_courses=lambda _q:[],knowledge=None,course_evidence=lambda *_:["course"])
+        with patch("curriculum.university_query.departments",return_value=[]):
+            mixed=UniversityKnowledge.current_offering(graph,"합창7(종합설계)(MUA0739)에서 실기가 몇 시수인지요. 이 수업이 이번 주 폐강 확정인지도 봐 주세요.")
+            current=UniversityKnowledge.current_offering(graph,"폐강 문자를 지웠어요. 바로 오늘 폐강이 결정된 분반 목록을 보내 주세요.")
+            refund=UniversityKnowledge.current_offering(graph,"계절학기에 돈을 냈는데 폐강되면 환불이 며칠 걸려요?")
+        self.assertEqual((mixed["current"],mixed["fields"],mixed["ids"]),(["폐강 확정 여부"],["practical_hours"],["course"]))
+        self.assertEqual((current["current"],current["ids"]),(["폐강 확정 여부"],[]))
+        self.assertIsNone(refund)
+
+    def test_distinct_course_terms_retain_the_actual_offering_groups(self):
+        from curriculum.offering_scope import scope_columns,student_scope_values
+        rows=[{"id":code,"department":dept,"term":term} for code,dept,term in
+              (("CDA0157","컴퓨터공학과","2"),("ICA0040","정보통신공학과","1"),
+               ("AMA0010","수학과","1"))]
+        scope=scope_columns(rows,{"편성학기":"term"},["term"],{})
+        detail=student_scope_values(scope)["편성학기"]["기재값별 해당 개설 구분"]
+        self.assertEqual(detail,{"2학기":["컴퓨터공학과"],"1학기":["정보통신공학과","수학과"]})
+
     def test_only_the_relevant_property_is_evidence(self):
         unit = {"kind":"본문", "department":"", "text":"원격수업은 정규학기에 9학점까지 수강신청 할 수 있다."}
         calendar = {**unit, "text":"수강신청 기간은 3월 2일부터 3월 5일까지이다."}

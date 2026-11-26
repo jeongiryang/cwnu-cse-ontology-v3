@@ -178,8 +178,8 @@ def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
     if live:=evidence.get("학기별 강의정보 확인"):
-        system=("학생이 따로 요청한 편성표 값이 있으면 그 값도 함께 밝힌다. 담당 교수나 시험·강의실 같은 "
-                "학기별 실제 운영 정보는 해당 학기 강의계획서나 학과에서 확인하도록 두 문장 이내로 안내한다. 내부 데이터 형식은 언급하지 않는다.")
+        system=("학생이 요청한 편성표 값은 단위와 함께 밝힌다. 실시간 확인이 필요한 각 항목은 편람으로 확정할 수 없음을 "
+                "그 항목의 이름과 확인처로 안내한다. 두 문장 이내로 답하고 내부 데이터 형식은 언급하지 않는다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(live,ensure_ascii=False)}]
     if cells:=evidence.get("학년·학기 단위를 구분한 편성값"):
         return [{"role":"system","content":"교과목과 학생이 요청한 표의 열을 한 문장으로 알려 준다. 각 값을 적힌 단위 그대로 쓴다. 1학기와 2학기는 학기 구분이다."},
@@ -259,7 +259,7 @@ def writer_input(question, payload, pages, interview=False):
         if "질문한 학년의 편성 여부" in summary:
             system+=" 제시된 학년의 편람상 편성 여부부터 답한다. 실제 접수 승인은 별도다."
         if "학생에게 확인할 범위" in data:
-            system+=" 학과마다 다른 값을 공통으로 단정하지 않는다. 마지막에 어느 학과의 수업인지 묻는다."
+            system+=" 학과마다 다른 값은 기재값별 해당 개설 구분이 있으면 학과와 값을 짝지어 안내한다. 마지막에 어느 학과의 수업인지 묻는다."
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "적용할 이수유형 확인" in evidence:
         system=("같은 학과의 이수유형별로 질문한 학점 기준을 안내한다. 숫자가 같은 유형은 묶어 짧게 설명하고 "
@@ -455,10 +455,10 @@ def writer_input(question, payload, pages, interview=False):
         system=("이전 질문에서 계산한 부족분에 맞춰 학생이 들을 수 있는 교양 과목을 설명한다. "
                 "근거에 있는 학과 권장 교양 한두 과목을 미이수이고 해당 영역에 인정될 경우의 선택 예시로만 제시한다. "
                 "두 요건에 함께 반영되는 학점을 설명한다. 개별 필수 미이수 과목을 단정하지 않는다. 짧은 두세 문장으로 답한다.")
-    if policy:=evidence.get("조교 인터뷰의 졸업잔여학점 인정 규정"):
-        rows=[{k:r[k] for k in ("학과","이수유형","졸업잔여학점") if k in r}
-              for r in evidence.get("2026창원캠퍼스편람",[])]
-        data={"편람의 학점구조 행":rows,"이수 영역과 중복 산입 규정":policy}
+    if policy:=evidence.get("조교 인터뷰로 확인한 잔여학점 규정"):
+        columns=("학과","이수유형","교양잔여","졸업잔여학점")
+        rows=[{k:r[k] for k in columns if k in r} for r in evidence.get("2026창원캠퍼스편람",[])]
+        data={"편람의 학점구조 행":rows,"해당 잔여학점에 적용되는 이수 영역·인정 규정":policy}
         return [{"role":"system","content":"질문에 해당하는 영역과 중복 산입 조건을 근거로 답한다. 이수유형의 잔여학점과 적용 규정을 두 문장 이내로 설명하고 출처는 화면에 맡긴다."},
                 {"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "2026창원캠퍼스편람" in evidence or "편람원문" in evidence:
@@ -574,6 +574,23 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
+    if results.get("개인기준확정가능") is False and results.get("확인필요"):
+        data={"학생이 알려줄 항목":results["확인필요"]}
+        tracks=results.get("이수유형별졸업잔여학점") or evidence.get("유형별졸업잔여학점")
+        if tracks:
+            groups={}
+            for track,amount in tracks.items():groups.setdefault(f"{amount}학점",[]).append(track)
+            data["졸업잔여학점에 해당하는 이수유형"]=groups
+            instruction="학점별 이수유형과 졸업잔여학점을 먼저 말하고, 학생에게 해당 유형을 묻는다."
+        else:
+            instruction="교육과정 조교로서 학생이 알려줄 항목들을 한 문장으로 묻는다."
+        return [{"role":"system","content":instruction},{"role":"user","content":json.dumps(data,ensure_ascii=False)}]
+    if "별도문서존재여부" in results and results.get("조교 규정"):
+        data={"별도 문서의 존재 또는 부존재를 판단할 근거":results["별도문서존재여부"],"확인 절차":results["조교 규정"]}
+        return [{"role":"system","content":"교육과정 조교다. 존재 근거가 부족하면 문서의 유무를 단정하지 않는다. 확인 근거의 한계와 학생이 확인하는 절차를 짧게 설명한다."},
+                {"role":"user","content":json.dumps(data,ensure_ascii=False)}]
+    if evidence.get("요청한항목")=="해당 정의에 들어 있는 동작과 대상":
+        system+=" 정의 행에 열거된 동작과 대상을 하나도 빼지 않고 간결하게 답한다. '및'으로 연결된 항목은 모두 포함한다."
     if department:=evidence.get("조회한 전공 경과규정의 학과"):
         system+=" 해당 경과규정이 어느 학과에 적용되는지 밝혀라."
         q=canonical(question.rsplit(" / ",1)[-1])

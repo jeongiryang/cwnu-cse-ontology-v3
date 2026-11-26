@@ -168,6 +168,9 @@ def scope_columns(rows, columns, fields, session_labels, *, example_limit=3):
         needs_scope=True
         examples=[{"편성값":value,"개설 구분 예시":schools[0],"해당 값의 개설 구분 수":len(set(schools))}
                   for value,schools in by_value.items()]
+        if len(scopes)<=4:
+            for example,schools in zip(examples,by_value.values()):
+                example["해당 개설 구분"]=list(dict.fromkeys(schools))
         values[label]={"서로 다른 기재값 수":len(by_value),"기재값과 개설 구분 예시":examples[:example_limit]}
         if missing:
             values[label]["미기재인 개설 구분 예시"]=missing[0]
@@ -249,7 +252,9 @@ def student_scope_values(summary):
         options=[labelled_value(column,g["편성값"]) for g in groups]
         detail={"서로 다른 값의 총수":total,"확인한 값 전체" if len(groups)==total else "확인한 값 중 일부":options}
         # One row's school would misleadingly narrow a value shared by many departments.
-        if len(groups)==total and all(g["해당 값의 개설 구분 수"]==1 for g in groups):
+        if len(groups)==total and groups and all(g.get("해당 개설 구분") for g in groups):
+            detail["기재값별 해당 개설 구분"]={str(v):g["해당 개설 구분"] for v,g in zip(options,groups)}
+        elif len(groups)==total and all(g["해당 값의 개설 구분 수"]==1 for g in groups):
             detail["기재값별 해당 개설 구분"]={str(v):g["개설 구분 예시"] for v,g in zip(options,groups)}
         if missing:=field.get("미기재인 개설 구분 수"):
             detail["주당 시수를 명시하지 않은 개설 구분 수" if printed_weeks else "빈 칸인 개설 구분 수"]=missing

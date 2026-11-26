@@ -42,6 +42,7 @@ EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드","name":COLUMNS["cou
                  "term":r"학기|언제개설","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:시간|시수)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
+LIVE_REGISTRATION={"폐강 확정 여부","분반의 현재 수강 가능 인원"}
 TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
         "다전공 및 모듈형 교육과정":r"모듈형|소단위전공|마이크로디그리|usg|복수전공신청|융합부전공",
         "선택 이수 과정":r"평생교육사|사회복지사|문화예술교육사|군사학|국제처교과|취업전략센터|drive부트",
@@ -276,20 +277,27 @@ class UniversityKnowledge:
         live=[name for name,pattern in (
             ("담당 교수",r"(?:담당|맡는|어떤)교수|교수님?.{0,5}맡|누가(?:강의|수업)(?:하|해|을맡)"),
             ("강의실 배정",r"강의실.{0,6}(?:위치|호수|번호|배정|어디)"),
-            ("시험 평가 방식",r"(?:중간|기말)(?:고사|시험).{0,8}(?:비율|퍼센트|반영|날짜|일정|대면|방식)|평가비율"))
+            ("시험 평가 방식",r"(?:중간|기말)(?:고사|시험).{0,8}(?:비율|퍼센트|반영|날짜|일정|대면|방식)|평가비율"),
+            ("폐강 확정 여부",r"폐강(?:이|으로)?(?:확정|결정|됐|되었|인가요)|(?:이번주|오늘|이번학기|현재).{0,12}폐강(?:여부|인지|된분반)"),
+            ("분반의 현재 수강 가능 인원",r"(?:이번학기|현재|지금|실시간).{0,12}(?:분반정원|잔여석|남은자리|빈자리)"))
               if re.search(pattern,q)]
         if not live or re.search("책임교수|주임교수|지도교수|원본.{0,5}쪽",q):return None
         names=self.named_courses(question)
         codes=CODE_FIND.findall(question)
-        if not names and not codes:return None
+        availability=bool(LIVE_REGISTRATION.intersection(live))
+        if availability and re.search(r"폐강(?:의|이되는)?(?:기준|조건|절차)|환불|대체과목",q):return None
+        if not names and not codes and not availability:return None
         rest=q
         for name in names:rest=rest.replace(name," ")
-        # A date qualifying "담당 교수" does not request the catalogue's semester.
-        rest=re.sub(r"(?:이번|지난|다음|해당|현재|올|다가오는)(?:정규)?학기","",rest)
+        # The date of an administrative event is not the course placement or practice period.
+        rest=re.sub(r"(?:이번|지난|다음|해당|현재|올|다가오는)(?:정규)?(?:학기|주)","",rest)
         fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        if "practical_weeks" in fields and not re.search(r"실습기간|몇주|주수|주차",rest):
+            fields.remove("practical_weeks")
         scope=departments(self.knowledge,question) or list(subjects)
-        ids=self.course_evidence(question,scope) if fields else []
-        return {"op":"current_offering","subjects":scope,"ids":ids,"fields":fields,"current":live}
+        ids=self.course_evidence(question,scope) if fields and (names or codes) else []
+        return {"op":"current_offering","subjects":scope,"ids":ids,"fields":fields,"current":live,
+                "question":question}
 
     def catalog_lookup(self,question,subjects=()):
         """Bind a named course before reusing a previous turn's subject or evidence."""
@@ -718,9 +726,11 @@ class UniversityKnowledge:
         op=plan["op"]
         if op=="current_offering":
             checked,rows=({},[])
-            if plan["fields"]:
-                checked,rows=self.retrieve({**plan,"op":"courses"})
-            return {"학기별 강의정보 확인":{"해당 학기 강의계획서 또는 학과에 확인할 항목":plan["current"],
+            if plan["fields"] and plan["ids"]:
+                checked,rows,_=self.retrieve_checked({**plan,"op":"courses"},plan["question"])
+            availability=bool(LIVE_REGISTRATION.intersection(plan["current"]))
+            office="해당 학기 수강신청 시스템 또는 학과 공지" if availability else "해당 학기 강의계획서 또는 학과"
+            return {"학기별 강의정보 확인":{"실시간 확인이 필요한 항목":plan["current"],"확인처":office,
                     "함께 요청한 편람 편성 항목":checked.get("2026창원캠퍼스편람",[])}},rows
         with self.knowledge.session() as s:
             if op == "department_rules":

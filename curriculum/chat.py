@@ -28,7 +28,7 @@ from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import bind_ledger_courses, personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
-from .policies import applicability, course_frequency_policy, residual_rule_requested, specific_policy, with_record_policy
+from .policies import applicability, course_frequency_policy, general_residual_rule_requested, residual_rule_requested, specific_policy, with_record_policy
 from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
@@ -153,12 +153,15 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 stage="근거 조회"
                 packet,rows,coverage=await asyncio.to_thread(university.retrieve_checked,plan,question)
                 if coverage:trace["field_coverage"]=coverage
-                if (plan["op"]=="tracks" and plan.get("subjects")==[CSE] and residual_rule_requested(question)
-                        and "graduation_residual" in knowledge.interview_policies):
-                    policies=await asyncio.to_thread(knowledge.fetch_interviews,["graduation_residual"])
-                    packet["조교 인터뷰의 졸업잔여학점 인정 규정"]=[r["text"] for r in policies]
-                    trace.update(interview_refs=list(dict.fromkeys(ref for p in policies for ref in p["references"])),
-                                 interview_policy_ids=[p["id"] for p in policies])
+                if plan["op"]=="tracks" and plan.get("subjects")==[CSE]:
+                    requested=[key for key,check in (("general_residual",general_residual_rule_requested),
+                               ("graduation_residual",residual_rule_requested))
+                               if key in knowledge.interview_policies and check(question)]
+                    if requested:
+                        policies=await asyncio.to_thread(knowledge.fetch_interviews,requested)
+                        packet["조교 인터뷰로 확인한 잔여학점 규정"]=[r["text"] for r in policies]
+                        trace.update(interview_refs=list(dict.fromkeys(ref for p in policies for ref in p["references"])),
+                                     interview_policy_ids=[p["id"] for p in policies])
                 pages=sorted({r["page"] for r in rows})
                 trace.update(routes=["university_"+plan["op"]],intent={k:v for k,v in plan.items() if k!="ids"},
                              document="university-2026",evidence=[{"id":r["id"],"page":r["page"]} for r in rows],

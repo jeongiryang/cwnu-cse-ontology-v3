@@ -63,8 +63,12 @@ def track_answer(knowledge, q, question=None):
     unknown = re.search("모르|모름|몰라|모릅|안말|안적|말씀드리지|알려주지|말하지않",q)
     if unknown and re.search("학번|이수유형|전공유형|단일인지",q):
         year_known=bool(re.search(r"(?:20\d{2}|(?<!\d)\d{2}(?:학번|컴공|년도))",q))
-        facts={"개인기준확정가능":False,"확인필요":["이수유형"] if year_known else ["적용 교육과정 연도","이수유형"]}
-        if re.search("졸업잔여|잔여학점",q):
+        missing=["이수유형"] if year_known else ["적용 교육과정 연도","이수유형"]
+        if getattr(knowledge,"university",None):
+            from .context_resolution import departments
+            if not departments(knowledge,question or q):missing.insert(0,"소속 학과")
+        facts={"개인기준확정가능":False,"확인필요":missing}
+        if "잔여" in q and "교양잔여" not in q:
             listed=selected or tracks
             facts["이수유형별졸업잔여학점"]={row["degree_track"]:row["graduation_remaining_credits"] for row in listed}
             return table_answer(facts,listed,["graduation_remaining_credits"])
