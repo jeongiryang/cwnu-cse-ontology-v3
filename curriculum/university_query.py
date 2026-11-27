@@ -139,6 +139,16 @@ def named_page_rows(question, rows):
     return matches
 
 
+def certification_categories(groups, clause):
+    selected = {}
+    for group in groups:
+        labels = group.split()
+        aliases = [re.sub(r"(디자인|교육)$", "", name) for name in labels]
+        if any(norm(name) in clause for name in labels+aliases if len(name) >= 2):
+            selected[group] = max((name for name in labels if norm(name) in clause), key=len, default=group)
+    return selected
+
+
 def certification_packet(plan,rows):
     q=norm(plan["question"])
     data={};groups={}
@@ -154,23 +164,17 @@ def certification_packet(plan,rows):
         if minimum:=fields.get("산학협력인증"):data["영역 전체 인증 이수기준"]=minimum
         if name:=fields.get("교과목"):
             groups[name]={k:fields[k] for k in ("인정방법","인증기준") if fields.get(k)}
-    def category_mentions(clause):
-        selected={}
-        for group in groups:
-            labels=group.split()
-            # Keep the student's actual term, or its printed category if it was abbreviated.
-            aliases=[re.sub(r"(디자인|교육)$","",v) for v in labels]
-            if any(norm(v) in clause for v in labels+aliases if len(v)>=2):
-                selected[group]=max((v for v in labels if norm(v) in clause),key=len,default=group)
-        return selected
-    asked=category_mentions(q)
+    if plan.get("disclosure"):
+        clauses = [name+" · "+columns["인증기준"] for name,columns in groups.items() if columns.get("인증기준")]
+        return {"질문의 대상과 일치한 편람 조항":{"질문한 규정":"산학협력인증 공시 인정 기준","편람에서 확인한 조항":clauses}}
+    asked=certification_categories(groups,q)
     if asked:
         data["학생이 제시한 교과목 구분"]={k:groups[k] for k in asked}
         data["서로 다른 제시 구분 수"]=len(asked)
         minimum=re.search(r"교과목\s*(\d+)\s*(?:개|과목)\s*이상",data.get("영역 전체 인증 이수기준",""))
         cap=data.get("같은 교과목 구분에서 인정 가능한 최대 과목 수")
         parts=re.split(r"것과|경우와|경우랑|안과|(?:대안|조합)(?:과|이랑)(?=.+조합)|vs",q)
-        if minimum and cap==1 and len(parts)==2 and all(groups_:=list(map(category_mentions,parts))):
+        if minimum and cap==1 and len(parts)==2 and all(groups_:=[certification_categories(groups,part) for part in parts]):
             data["제시한 조합별 인정 결과"]=[{"학생이 고른 과목의 구분":list(m.values()),"인정 가능한 과목 수":len(m),
                    "최소 필요 과목 수":int(minimum[1]),"같은 구분의 상한":f"{cap}개","제시 조합의 과목수 요건 충족":len(m)>=int(minimum[1])} for m in groups_]
         elif (minimum and cap==1 and re.search("조합|충족|채우|채웠|둘|두종류|두실습|중복|같이|한과목씩",q)
@@ -285,6 +289,13 @@ class UniversityKnowledge:
             k for k,r in self.units.items() if r["chapter"]=="졸업" and (
                 r["page"] in certification_tables and ("구분별최대" in norm(r["text"]) or r["kind"]=="표행" and "인정방법=" in r["text"])
                 or r["kind"]=="표행" and "산학협력인증=교과목" in norm(r["text"]))]
+        self.disclosed_certification = {}
+        for key in self.certification_limits:
+            row = self.units[key]
+            if row["kind"] != "표행":continue
+            fields = dict(item.split("=",1) for item in row["text"].split(" | ") if "=" in item)
+            if "대학정보공시" in norm(fields.get("인증기준","")) and (name:=fields.get("교과목")):
+                self.disclosed_certification.setdefault(name,[]).append(key)
         scope_names={alias for alias,_ in self.scope_alias}
         self.course_conjunctions=defaultdict(list)
         for name in self.by_name:
@@ -717,6 +728,11 @@ class UniversityKnowledge:
             if comparison:return {**comparison,"op":"illustrative_shortfall","stated":amount}
         if not page and RECOMMENDATION.search(q):
             if rec:=recommended_course_plan(self,question,departments(self.knowledge,question)):return rec
+        if "공시" in q and "산학협력인증" in q and not re.search("조합|중복|합산|과목수|몇과목|학점",q):
+            names = certification_categories(self.disclosed_certification,q)
+            if names:
+                ids = [key for name in names for key in self.disclosed_certification[name]]
+                return {"op":"certification_limit","subjects":[],"ids":ids,"question":question,"disclosure":True}
         if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩|두종류|조합|두실습",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):
@@ -1213,6 +1229,14 @@ class UniversityKnowledge:
                 return {"학과 권장 교과목에서 조회한 값":table},actual
             if "fields" in plan:
                 values=recommended_course_values(actual,plan["fields"],asks_obligation=plan["asks_obligation"])
+                groups=values["조회한 행"]
+                if (not plan["subjects"] and not plan["asks_obligation"] and set(plan["fields"])=={"교과목명","이수학기"}
+                        and len(groups)>1 and len({g["교과목명"] for g in groups})==1
+                        and not re.search(r"학과별|각학과|모든|전부|전학과|모두|비교|목록",norm(plan.get("question","")))):
+                    examples = [{**g,"표의 학과":g["표의 학과"][:1]} for g in groups[:2]]
+                    values = {"표제":values["표제"],"학과별 권장시기 예시":examples,"확인할 항목":"학생이 질문한 학과"}
+                    departments_used = {g["표의 학과"][0] for g in examples}
+                    actual = [r for r in actual if r["department"] in departments_used]
                 return {"학과 권장 교과목에서 조회한 값":values},actual
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual

@@ -172,6 +172,10 @@ def source_statement_matches(data, text):
         return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
                     and re.search("이상|충족|만족|넘으면|넘는",value)
                     and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and "목표까지 추가할 학점" in data:
+        amounts = re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점", text)
+        gap = float(data["목표까지 추가할 학점"][:-2])
+        return bool(amounts) and all(float(amount) == gap for amount in amounts)
     if isinstance(data,dict) and (quantities:=data.get("능력별로 요청한 값")):
         return column_quantities_match(quantities, text)
     if isinstance(data,dict) and (counts:=data.get("열별 인원수")):
@@ -376,6 +380,11 @@ def exam_score_fields(question, rules):
 
 def recommendation_row_fields(question, table):
     """Carry the graph row's identity and each requested column through generation."""
+    if examples := table.get("학과별 권장시기 예시"):
+        terms = {r["표의 학과"][0]:labelled_value("편성학기",r["이수학기"]) for r in examples}
+        return [("학과별 권장 시기가 다르다고 안내하고 예시의 두 학과와 시기를 각각 연결해 밝힌다. 마지막에 학생이 어느 학과를 뜻하는지 묻는다.",
+                 {"교과목":examples[0]["교과목명"],"학과별 권장시기 예시":terms,"확인할 항목":table["확인할 항목"]},
+                 [*terms,*terms.values(),("어느학과","어떤학과","학과를알려","소속학과","학과인가요")])]
     rows = table.get("조회한 행", [])
     if "이 학과의 권장표에서 찾지 못한 과목" in table or "이 표의 이수 성격" in table:return []
     if len(rows)>1 and all(set(row)=={"표의 학과","교과목명","이수학기"} for row in rows):
@@ -761,7 +770,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","능력별로 요청한 값","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)

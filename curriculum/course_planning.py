@@ -232,17 +232,24 @@ def target_gap(knowledge,rows,q):
 
 def credit_plan(rows, question,q):
     val=[r['credits'] for r in rows]
-    amounts=[int(x) for x in re.findall(r"(?<!\d)(\d{1,3})\s*학점",question)]
+    credit = r"(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*학점"
+    amounts = [float(x) if "." in x else int(x) for x in re.findall(credit, question)]
 
     if '재수강' in q and re.search("순증|처음.*통과|처음.*이수",q) and len(rows)==2 and re.search("대체|이미통과|이미이수",q):
         return planned(dict(신규인정과목=rows[-1]['course_name'],순증학점=val[-1]),rows,'credits')
     if len(amounts)>=2 and re.search("목표|한도|상한|예산",q):
         current,limit=amounts[:2]
+        target = re.search(r"(?:목표|한도|상한|예산)(?:\s*학점)?\s*(?:은|는|이|가|를|을|[:：])?\s*" + credit, question)
+        if target and len(amounts) == 2:
+            limit = float(target[1])
+            current = next((amount for amount in amounts if amount != limit), limit)
         if re.search("넘기|초과|넘어",q):
             total=current+val[0]
             return planned(dict(추가과목=rows[0]["course_name"],기존학점=current,총학점=total,한도=limit,초과학점=max(0,total-limit)),rows[:1],'credits')
         if re.search("맞게|정확|한과목|부족분",q):
-            return selection(rows,[r for r in rows if current+r['credits']==limit],'credits')
+            matched = [r["course_name"] for r in rows if current + r["credits"] == limit]
+            return planned({"선택과목": matched, "신청 계획": current, "신청 목표": limit,
+                            "목표까지 추가할 학점": max(0, limit-current)}, rows, "credits")
     if amounts and re.search("부족분이0|한과목만.*채우|한과목만끝내",q):
         return selection(rows,[r for r in rows if r['credits']>=amounts[0]],'credits')
     if amounts and re.search("정확히|딱.*채",q) and re.search("두과목|세과목",q) and '조합' in q:

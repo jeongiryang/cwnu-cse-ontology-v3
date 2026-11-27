@@ -26,6 +26,18 @@ class PublicEvidence(unittest.TestCase):
         self.assertFalse(column_quantities_match(source, "실무 설계는 15학점이고 자료 분석은 4과목입니다."))
         self.assertFalse(column_quantities_match(source, "실무 설계는 4학점이고 자료 분석은 15과목입니다."))
 
+    def test_course_choice_carries_the_computed_difference_in_either_number_order(self):
+        from curriculum.course_planning import credit_plan
+        from curriculum.catalogue_writer import source_statement_matches
+        rows = [{"course_name":"교과 A","credits":1.5}, {"course_name":"교과 B","credits":3}]
+        for ask in ("현재 11학점, 목표는 12.5학점일 때 딱 맞게 한 과목", "목표가 12.5학점이고 현재 11학점일 때 한 과목"):
+            result = credit_plan(rows, ask, ask.replace(" ",""))
+            self.assertEqual(result.facts["선택과목"], ["교과 A"])
+            self.assertEqual(result.facts["목표까지 추가할 학점"], 1.5)
+        data = {"목표까지 추가할 학점":"1.5학점"}
+        self.assertTrue(source_statement_matches(data, "교과 A의 1.5학점을 더하면 돼요."))
+        self.assertFalse(source_statement_matches(data, "1학점이 부족하므로 교과 A의 1.5학점을 선택해요."))
+
     def test_personal_decisions_and_general_rules_about_certification_are_distinct(self):
         from curriculum.distilled import record_service
         self.assertIsNotNone(record_service("동기의 졸업인증 승인일을 조회할 수 있나요?"))

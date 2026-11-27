@@ -300,7 +300,7 @@ def recommended_course_plan(university, question, subjects, *, page=None):
                  if page is None or university.units[key]["page"] == page]
         if not local:return None
         return {"op":"recommendations", "subjects":list(subjects), "ids":local, "not_listed":[*names,*codes]}
-    return {"op":"recommendations", "subjects":list(subjects), "ids":ids, "fields":["교과목명", *fields],
+    return {"op":"recommendations", "subjects":list(subjects), "ids":ids, "fields":["교과목명", *fields], "question":question,
             "asks_obligation":bool(re.search("꼭|반드시|해야|생략|건너뛰", q))}
 
 

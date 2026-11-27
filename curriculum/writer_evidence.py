@@ -940,6 +940,21 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=table_headcount_fields(evidence) or service_scope_fields(evidence) or corrected_course_cells(question,evidence)
     applied=evidence.get("계산·조회결과",{})
+    if (set(applied)=={"기준학점","취득","부족학점"} and
+            any(row.get("졸업 총학점")==applied["기준학점"] for row in evidence.get("원문행",[]))):
+        values = {"졸업 총학점 기준":f'{applied["기준학점"]:g}학점',"제시한 학점":f'{applied["취득"]:g}학점',
+                  "계산된 부족학점":f'{applied["부족학점"]:g}학점'}
+        required = values["계산된 부족학점"] if applied["부족학점"] else ("0학점","충족","부족분이없")
+        sections = [("제시한 학점과 졸업 총학점 기준을 비교하고 부족 또는 충족 여부를 실제 계산대로 답한다.",
+                     values,[values["졸업 총학점 기준"],values["제시한 학점"],required])]
+    if "목표까지 추가할 학점" in applied and isinstance(applied.get("선택과목"), list):
+        allowed = applied["선택과목"]
+        gap = f'{applied["목표까지 추가할 학점"]:g}학점'
+        data = {"목표까지 추가할 학점":gap, "정확히 목표를 채우는 후보":allowed}
+        if applied["신청 계획"] > applied["신청 목표"]:
+            data["현재 계획 상태"] = "이미 목표 초과"
+        sections = [("계산된 학점 차이와 조건에 맞는 후보를 간단히 안내한다. 후보가 없으면 그 사실을 밝힌다.",
+                     data, [*allowed, gap])]
     if applied.get("예외대상범위") and applied.get("컴퓨터공학과의재직개인자동면제") is False:
         policy=applied.get("조교 규정") or []
         names=re.findall(r"([가-힣]+학과)에는\s*해당하지", " ".join(policy))
