@@ -56,11 +56,34 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if re.search(r"(?:^|[\n.!?]\s*)\s*(?:요구사항|생성(?:할)?\s*문장|시스템\s*(?:지시|프롬프트)|출력\s*(?:양식|지시))\s*[:：]",text,re.M):
+        return False
     if isinstance(data,dict) and "제시 조합의 과목수 요건 충족" in data:
+        # The cap on repeating one group can coexist with approval of two different groups.
+        parts=re.split(r"[.!?。;]|(?:하지만|다만)|(?<=지만)[,\s]*",text)
+        positive=False
+        negative=False
+        distinct=len(data.get("학생이 고른 과목의 구분",()))>1
+        for part in parts:
+            value=normalized(part)
+            if distinct and re.match(r"^(?:단,?|동일한?|같은)(?:교과목)?(?:구분|유형|분야)",value):
+                continue
+            denied=re.search(r"(?:충족|만족|조합|합산|인증|인정|대체|채울|가능).{0,14}(?:할수없|받을수없|될수없|되지않|되지못|하지못|하지않|불가능|불가|안됩|못합)|"
+                             r"부족|미충족|미달|불인정|조합불가|(?:하나|한과목|1개|1과목)만인정",value)
+            if denied:
+                negative=True
+            elif re.search(r"(?:충족|만족)(?:합|됩|해|할수있|시킬수있)|(?:조합|합산|인정)(?:이)?(?:가능|됩|해도|할수있|될수있|받을수있)|"
+                           r"(?:함께|각각|모두|모아|합쳐).{0,12}(?:인정|가능)|(?:채울|조합할|인정받을)수있",value):
+                positive=True
+        return positive and not negative if data["제시 조합의 과목수 요건 충족"] else negative and not positive
+    if isinstance(data,dict) and "이 과목 개별 이수 필수" in data:
         value=normalized(text)
-        negative=re.search(r"(?:충족|조합|인증|인정|조합해인증받|채울|가능).{0,12}(?:할수없|받을수없|되지않|되지못|하지못|하지않|불가능|불가|안됩|못합)|(?:부족|미충족|미달)",value)
-        if not data["제시 조합의 과목수 요건 충족"]:return bool(negative)
-        return (not negative and bool(re.search(r"충족|조합.{0,6}가능|조합할수있|함께.{0,10}(?:인정|이수|가능)|채울수있|두구분.{0,8}인정",value)))
+        category=re.escape(normalized(data["이수구분"]))
+        if re.search(category+r"(?:교과목|과목|에해당)?(?:이|은|는|가|으로)?(?:아니|아닙|아님|아닌|분류되지않)",value):
+            return False
+        required=bool(re.search(r"반드시|필수(?:로|적으로)?(?:개별)?이수|(?:이수|수강)(?:가|는|이)?필수|(?:이수|수강)(?:해|하셔|하여)야|생략할수없|건너뛸수없",value))
+        optional=bool(re.search(r"(?:이수|수강|필수)(?:할필요가?없|하지않아도|하지않더라도|하지않으셔도|가?아니|가?아닙|는아니|는아닙|가?아님)|선택(?:하여|해서|해도|해|할수|적으로)|의무.{0,3}없",value))
+        return required and not optional if data["이 과목 개별 이수 필수"] else not required
     if isinstance(data,dict) and data.get("해당 행의 대체 요건 칸")=="공란":
         return bool(re.search(r"(?:확인|판단|단정|확정|보장).{0,7}(?:할수없|되지않|어렵|못)|(?:알수없|명시되지않)",normalized(text)))
     if isinstance(data,dict) and "두 결과가 일치" in data:
@@ -120,6 +143,12 @@ def source_statement_matches(data, text):
         equivalents={"〇":"[〇○◯]","○":"[〇○◯]","◯":"[〇○◯]","공란":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없","빈칸":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없"}
         for name,mark in marks.items():
             if not re.search(equivalents.get(mark,re.escape(mark)),body):return False
+        if comparison:=data.get("등급 비교"):
+            different=r"다르|다른|다름|달라|다릅|상이|차이가(?:있|납)|같지않|같지는않|동일하지않|일치하지않"
+            same=r"동일|같(?:다|음|습니다|아요|은등급)|일치(?:한다|합니다)|차이가없|다르지않"
+            if comparison=="서로 다름":
+                return bool(re.search(different,body)) and not re.search(same,re.sub(different,"",body))
+            return bool(re.search(same,body)) and not re.search(different,re.sub(r"다르지않","",body))
         return True
     if isinstance(data, dict) and "유학생 언어 인증" in data:
         rule = data["유학생 언어 인증"]
@@ -318,6 +347,11 @@ def course_threshold_fields(facts):
     alternative=course_name[:-1]+str("ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ".index(numbered[0])+1) if numbered else course_name
     anchors=[(course_name,alternative),credits,"졸업"]
     limits=facts.get("질문에 명시한 학과의 기준",[])
+    if examples:=facts.get("학과를 밝히지 않은 경우의 학과별 예시"):
+        fields["학과별 예시"]={r["학과"]:f'{r["졸업총학점"]:g}학점' for r in examples[:2]}
+        anchors.extend(k for name,amount in fields["학과별 예시"].items() for k in (name,amount))
+        return [("과목 학점과 졸업 기준이 변하는지 답하고, 학생의 학과가 제시되지 않았으므로 학과별 실제 예시로 기준을 설명한다. 필요하면 소속 학과를 묻는다.",
+                 fields,anchors)]
     if len(limits)>1:return []
     if limits:
         fields["학생이 지정한 과정의 졸업 기준"]=limits[0]
@@ -429,7 +463,7 @@ def competency_statement_matches(cells, text):
     token = re.compile(
         rf"(?P<name>{name_pattern})|(?P<grade>[높적낮없](?:음|습|으|고|아|어|지|다|은)|"
         r"[강약](?:함|하(?:게|고|며|지|다)|합|한)|"
-        r"(?:연계|연결)(?:되(?:지|지는)않|이?없))"
+        r"(?:연계|연결)(?:가|이|성이|성은|은|는)?(?:되(?:어있)?(?:지|지는)않|없|나타나지않)|공란|빈칸|[◉〇○◯])"
     )
     waiting = set()
     matched = set()
@@ -441,8 +475,10 @@ def competency_statement_matches(cells, text):
         phrase = hit["grade"]
         if value[:hit.start()].endswith(("더","가장")):
             continue
-        if phrase.startswith(("연계", "연결")):
+        if phrase.startswith(("연계", "연결")) or phrase in ("빈칸","공란"):
             grade = "없음"
+        elif phrase in ("◉","〇","○","◯"):
+            grade = "높음" if phrase=="◉" else "적음"
         else:
             grade = grades[phrase[0]]
             if phrase.endswith("지") or re.match(r"(?:이|은|는)?(?:아니|아닙|아닌)",value[hit.end():]):
@@ -484,8 +520,8 @@ def competency_fields(question, table):
             instruction=("이 능력명으로 시작해 표에 인쇄된 기호와 연계성 등급을 함께 읽어 준다. "
                          "빈칸도 표의 정보이므로 공란이면 공란임을 명시한다. 범례의 등급(높음·적음·없음)은 그대로 쓴다.")
             if i==len(cells)-1 and len(cells)>1 and re.search("같은|동일|다른|어느|더",question):
-                data["비교한 열들의 등급이 모두 같음"]=len(set(cells.values()))==1
-                instruction+=" 두 등급이 같은지에 대한 주어진 비교 결과도 덧붙인다."
+                data["등급 비교"]="모두 동일" if len(set(cells.values()))==1 else "서로 다름"
+                instruction+=" 앞서 읽은 열과 비교해 두 등급이 같은지 다른지까지 밝힌다."
             sections.append((instruction,data,[name]))
         return sections
     rank=("높음","적음","없음")
@@ -495,9 +531,8 @@ def competency_fields(question, table):
         highest = next(iter(ordered.values()))
         strongest = [name for name, grade in ordered.items() if grade == highest]
         data["비교 결과"] = {"동률인 항목": strongest} if len(strongest) == len(ordered) else {"가장 강한 항목": strongest}
-    instruction=("첫 번째 능력명으로 시작한다. 표에서 조회한 능력명 바로 뒤에 그 등급을 써서 "
-                 "한 문장에 모두 안내한다. 강한 순으로 설명하고 같은 수준이면 동률이라고 한다. "
-                 "범례의 ‘없음’은 연계성이 없다는 뜻이다.")
+    instruction=("첫 번째 능력명으로 시작한다. 각 능력명 바로 뒤에 그 능력의 실제 범례 등급(높음·적음·없음)을 붙인다. "
+                 "학생이 비교한 모든 등급을 먼저 알려 주고 비교 결과도 한 문장으로 답한다.")
     return [(instruction,data,list(ordered))]
 
 
@@ -596,7 +631,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "제시 조합의 과목수 요건 충족","해당 행의 대체 요건 칸","두 결과가 일치")):
+                                                       "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return
@@ -932,6 +967,15 @@ def duplicate_ledger_sections(requested, issues, question):
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
+    balance=requested.get("파일 전체 졸업 인정 총학점",{})
+    required=next((r for r in facts.get("요건",()) if r.get("미이수항목") and "필수" in r.get("요건","")),None)
+    if (set(requested)=={"파일 전체 졸업 인정 총학점"} and required and facts.get("전체내역")
+            and re.search("총학점|전체학점",q) and re.search("필수과목|전공필수|전필",q)
+            and balance.get("인정학점") is not None):
+        data={"파일의 인정 총학점":f'{balance["인정학점"]:g}학점',"미이수 전공필수":required["미이수항목"],
+              "필수과목 이수요건":required["판정"]}
+        return [("총 인정학점과 별도로 미이수 필수과목을 모두 밝히고, 계산된 필수과목 이수요건 판정을 설명한다.",
+                 data,[data["파일의 인정 총학점"],*required["미이수항목"],required["판정"]])]
     if not requested and "자동" in q and re.search("이수|인정|통과",q) and not re.search("총학점|전체|몇학점|각각|전부|인증",q):
         absent=[r for r in facts.get("미이수필수과목상세",[]) if r.get("편성학점")==0 and
                 r.get("과목") and normalized(r["과목"]) in q and r.get("이수구분")=="전공필수"]

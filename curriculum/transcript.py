@@ -34,8 +34,14 @@ def decision_facts(result):
         rules = [r for r in result["rules"] if r["key"] != "graduation_certification"]
         status = coursework_verdict(rules, result)
     certification = result.get("graduation_certification") or {"status": REVIEW}
-    return {"학점·과목 이수요건": status or result["status"], "졸업인증": certification["status"],
-            "인증자료": "과목의 성적·이수내역만 제출됨"}
+    facts = {"학점·과목 이수요건": status or result["status"], "졸업인증": certification["status"],
+             "인증자료": "제출한 엑셀에는 과목의 성적·이수내역만 있음"}
+    if facts["학점·과목 이수요건"] == REVIEW and not result.get("rules"):
+        reasons=list(dict.fromkeys(i["reason"] for i in result.get("issues",()) if i.get("reason")))
+        if reasons:
+            facts["이수요건 확인이 필요한 이유"]=reasons
+            if result.get("profile"):facts["적용할 교육과정과 학적"]=result["profile"]
+    return facts
 
 
 def coursework_verdict(rules, result):

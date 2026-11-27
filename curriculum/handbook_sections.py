@@ -1,12 +1,15 @@
 """Resolve handbook programmes and institution-wide rules in their own source tables."""
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from math import log1p
 import json
 import re
 import unicodedata
 
-from .university_graph import CODE, norm
+from .university_graph import CODE, course_title, norm
 from .source_passages import SourcePassages
+from .table_lookup import matched_goal_attributes
+from .handbook_provisions import HandbookProvisions
 from .certification_scores import column_guidance, score_column_question, score_comparison
 
 
@@ -133,7 +136,7 @@ def values(row):
     return {norm(k): v for k, v in json.loads(row)}
 
 
-def offerings(headers, cells, first_header, second_header):
+def offerings(headers, cells, first_header, second_header, page_text=""):
     """Preserve line position within vertically merged cells, including zero-credit rows."""
     columns = {}
     layers=zip(json.loads(headers),json.loads(first_header),json.loads(second_header or first_header),strict=True)
@@ -144,8 +147,21 @@ def offerings(headers, cells, first_header, second_header):
     codes = columns.get("학수번호", [])
     if not codes or not all(CODE.fullmatch(code) for code in codes):
         return
+    titles=columns.get("과목",[])
+    # One wrapped title shifts all subsequent offsets in a vertically merged cell.
+    # Recover the printed pair only when the same contiguous title belongs to this cell.
+    recover={}
+    if page_text and titles and len(titles)!=len(codes):
+        candidates={course_title("".join(titles[start:end])) for start in range(len(titles))
+                    for end in range(start+1,min(start+4,len(titles))+1)}
+        for line in page_text.splitlines():
+            pair=re.search(r"(?<![A-Za-z0-9])("+CODE.pattern+r")\s+(.+?)\s+(?=\d+(?:\.\d+)?(?:\s|$))",line)
+            if pair and pair[1] in codes and course_title(pair[2]) in candidates:
+                recover.setdefault(pair[1],set()).add(pair[2].strip())
     for i, code in enumerate(codes):
         facts = {k: vs[i] for k, vs in columns.items() if len(vs) == len(codes) and vs[i]}
+        if len(recover.get(code,()))==1:
+            facts["과목"]=next(iter(recover[code]))
         for shared in ("이수구분", "개설학과"):
             vs = columns.get(shared, [])
             if len(vs) == 1 and vs[0]:
@@ -161,14 +177,22 @@ class HandbookSections:
     def __init__(self, knowledge, units, scopes):
         self.units = units
         self.scopes = scopes
+        self.provisions = HandbookProvisions(units)
         self.guides = defaultdict(dict)
         self.catalog = defaultdict(dict)
+        self.course_rows = defaultdict(list)
+        self.course_titles_by_code = defaultdict(set)
+        self.course_program_labels = {}
+        self.course_titles_start = defaultdict(list)
         self.aliases = {}
         self.overlap_rules = []
         self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
         self.foreign_requirements=[]
         self.education_fields = defaultdict(lambda: defaultdict(list))
+        self.goal_labels = defaultdict(list)
+        self.liberal_definitions = {}
+        self.activity_rounding = {}
         self.counted_teaching_rules = defaultdict(list)
         self.thesis_transition={}
         self.language_score_sources=[]
@@ -184,6 +208,20 @@ class HandbookSections:
                     name = norm(re.sub(r"\s+(?:실시|시행|이수)$", "", title[1].strip()))
                     if len(name) >= 3:
                         self.counted_teaching_rules[name].append(key)
+            if chapter==LIBERAL and row["kind"]=="본문":
+                header,_,body=row["text"].partition("\n")
+                category=re.fullmatch(r"[가-힣]\.\s*(.+교양)",header.strip())
+                fields=re.findall(r"(?ms)^[▪◦•]\s*(개념|목표)\s*[:：]\s*(.+?)(?=\n[▪◦•<]|\Z)",body)
+                if category and fields:self.liberal_definitions[key]=(category[1],dict(fields))
+            if chapter==DEGREE and row["kind"]=="본문":
+                text=norm(row["text"])
+                rate=re.search(r"활동시간(\d+)시간1일최대(\d+)시간을마일리지(\d+)점",text)
+                rounding=re.search(r"잔여시간이(\d+)분이상(\d+)시간미만.{0,24}마일리지(\d+)점",text)
+                if rate and rounding:self.activity_rounding[key]=(tuple(map(int,rate.groups())),tuple(map(int,rounding.groups())))
+            if row["kind"] == "표행":
+                heading, _, label = row["text"].split(" | ",1)[0].partition("=")
+                if "대학교육목표" in norm(heading) and "(" in label:
+                    self.goal_labels[label.strip()].append(key)
             if chapter in (GENERAL, LIBERAL):
                 for label, _ in education_statements(row):
                     self.education_fields[chapter][label].append(key)
@@ -229,13 +267,30 @@ class HandbookSections:
                 "MATCH (p:UniversityPage) WHERE p.chapter IN $chapters RETURN p.physical AS page,p.chapter AS chapter,p.text AS text",
                 chapters=list(TOPIC))]
             self.passages = SourcePassages(page_rows,scopes)
-            pages = {page:text for page,chapter,text in page_rows if chapter in (MODULES,TEACHING,OPEN)}
-            boundaries = {p: self.boundaries(body) for p, body in pages.items()}
+            pages = {page:text for page,chapter,text in page_rows if chapter in (MODULES,TEACHING,OPEN,OPTIONS)}
+            boundaries = {p: self.boundaries(body) for p,body in pages.items()}
+            previous=("",0,None)
+            for page,chapter,body in sorted(page_rows):
+                if page not in pages:continue
+                if chapter==OPTIONS:
+                    boundaries[page]=[(m.start(),(OPTIONS,m[1].strip())) for m in re.finditer(r"(?m)^\s*❚\s*([^\n]+)",body)]
+                if previous[:2]==(chapter,page-1) and previous[2] is not None:
+                    boundaries[page].insert(0,(-1,previous[2]))
+                previous=chapter,page,boundaries[page][-1][1] if boundaries[page] else None
             tables = defaultdict(list)
-            for record in session.run(PROGRAM_ROWS, chapters=[MODULES, TEACHING, OPEN]):
+            for record in session.run(PROGRAM_ROWS, chapters=[MODULES, TEACHING, OPEN, OPTIONS]):
                 table = record["id"].rsplit(":r",1)[0]
-                for code,facts in offerings(record["headers"], dict(record["cells"]),record["first_header"],record["second_header"]):
-                    tables[(record["page"],table,record["chapter"])].append((record["id"],code,facts))
+                for code,facts in offerings(record["headers"],dict(record["cells"]),record["first_header"],record["second_header"],pages[record["page"]]):
+                    title=course_title(facts["과목"])
+                    self.course_rows[title].append((record["id"],code,facts))
+                    self.course_titles_by_code[code].add(title)
+                    if record["chapter"]==OPTIONS:
+                        body=pages[record["page"]]
+                        labels={name for m in re.finditer(r"(?<![A-Z0-9])"+code+r"(?![A-Z0-9])",body)
+                                if (name:=next((v[1] for offset,v in reversed(boundaries[record["page"]]) if offset<m.start()),""))}
+                        if len(labels)==1:self.course_program_labels[record["id"],code]=labels.pop()
+                    else:
+                        tables[(record["page"],table,record["chapter"])].append((record["id"],code,facts))
             for (page,table,chapter), courses in tables.items():
                 program=(TEACHING,"")
                 if chapter == OPEN:
@@ -261,6 +316,66 @@ class HandbookSections:
                     else:program=next(iter(common))
                 for rid,code,facts in courses:
                     self.catalog[program].setdefault(code, []).append((rid, facts))
+                    label=self.guides.get(program,{}).get("title") or program[1]
+                    if label:self.course_program_labels[rid,code]=label
+        for title in self.course_rows:
+            if len(title)>=2:self.course_titles_start[title[:2]].append(title)
+
+    def category_definition_plan(self, q):
+        if "교양" not in q or not re.search("구분|종류|어느.{0,4}교양|어떤.{0,4}교양|무슨.{0,4}교양|어느영역|어떤영역",q):
+            return None
+        matches=[]
+        for key,(title,fields) in self.liberal_definitions.items():
+            for label,meaning in fields.items():
+                meaningful=re.sub("교육영역|교육목표|교양|교육과정|함양|기르고싶|능력"," ",q)
+                source=re.sub("교육영역|교육목표|교양|교육과정|함양|능력"," ",norm(meaning))
+                shared=[meaningful[b.a:b.a+b.size].strip() for b in SequenceMatcher(None,meaningful,source,autojunk=False).get_matching_blocks()]
+                blocks=[len(term) for term in shared if len(term)>=2 and term not in {"하는","한다","위한","위해","에서","대한","되는","으로","교육"}]
+                if len(blocks)>=2 and max(blocks)>=3:matches.append((sum(blocks),key,title,label))
+        matches.sort(reverse=True)
+        if not matches:return None
+        score,key,title,label=matches[0]
+        if any(s>=score-1 and t!=title for s,_,t,_ in matches[1:]):return None
+        return {"op":"liberal_definition","ids":[key],"subjects":[],"label":label}
+
+    def activity_score_plan(self, question):
+        q=norm(question)
+        if not re.search("마일리지|환산점수",q) or not re.search("교육형|프로그램|활동",q):return None
+        durations=re.finditer(r"(?:(\d+)\s*시간(?:\s*(?:(\d+)\s*분|(반)))?|(\d+)\s*분)",question)
+        periods=[]
+        for duration in durations:
+            hours,minutes,half,minutes_only=duration.groups()
+            if minutes_only:
+                periods.append(divmod(int(minutes_only),60))
+            elif minutes is None or int(minutes)<60:
+                periods.append((int(hours),30 if half else int(minutes or 0)))
+            else:
+                return None
+        if not periods:return None
+        if len(periods)>1 and not re.search("독립|다른날|서로다른일자",q):return None
+        if re.search("총합|합산|같은날|대회형|수상|상한점|가산|여러날",q):return None
+        for key,((hours,day_cap,points),(minimum,upper,extra)) in self.activity_rounding.items():
+            if hours<=0 or upper!=hours or (any(h>day_cap for h,m in periods) and not re.search("하루|1일|당일|다른날",q)):
+                continue
+            return {"op":"activity_score","subjects":[],"ids":[key],"periods":periods}
+        return None
+
+    def goal_attribute_plan(self, q, subjects):
+        if not re.search("인재상|대학교육목표|대학목표",q) or re.search("매트릭스|기호|관계강도|연계성|표식",q):
+            return None
+        ids = {}
+        for label,keys in self.goal_labels.items():
+            pairs = list(matched_goal_attributes(label,q))
+            if not pairs:
+                continue
+            eligible = [k for k in keys if not subjects or self.units[k]["department"] in subjects]
+            if eligible:
+                key = min(eligible,key=lambda k:(self.units[k]["page"],k))
+                for attribute,title in pairs:
+                    ids.setdefault((norm(attribute),norm(title)),key)
+        if ids:
+            return {"op":"goal_attributes","ids":list(dict.fromkeys(ids.values())),"subjects":subjects,"question":q}
+        return None
 
     def boundaries(self, text):
         labels = []

@@ -7,6 +7,14 @@ from .distilled_rules import LABEL, history_answer, track_fields
 from .retrieval import norm
 
 
+def matched_goal_attributes(label, question):
+    title, _, detail = label.partition("(")
+    for attribute in detail.rstrip(")").split(","):
+        keys = [norm(attribute), *(norm(word) for word in attribute.split() if len(word) >= 3)]
+        if any(len(key) >= 3 and key in question for key in keys):
+            yield attribute.strip(), title.strip()
+
+
 def table_answer(facts, rows, fields):
     return Answer(facts, rows, fields, route="scoped_table")
 
@@ -250,16 +258,9 @@ def scoped_lookup(knowledge,question):
     university_goals = [r for r in rules if r["kind"] == "UniversityEducationalGoal"]
     named_goal = any(norm(r["name"].partition("(")[0]) in q for r in university_goals)
     if (named_goal or re.search("대학.*목표|인재상", q)) and not re.search("관계강도|매트릭스|기호|높은연계", q):
-        matched = []
-        for row in university_goals:
-            title, _, detail = row["name"].partition("(")
-            for attribute in detail.rstrip(")").split(","):
-                parts = attribute.split()
-                keys = [norm(attribute), *(norm(p) for p in parts if len(p) >= 3)]
-                if any(len(key) >= 3 and key in q for key in keys):
-                    matched.append((row, f"{attribute.strip()} → {title.strip()}"))
+        matched = [row for row in university_goals if any(matched_goal_attributes(row["name"], q))]
         if matched:
-            return table_answer({}, [row for row, _ in matched], ["name", "attributes"])
+            return table_answer({}, matched, ["name", "attributes"])
     if "목표" in q and not re.search("연계|기호|관계|매핑",q):
         m=re.search(r"목표(\d)|(\d)번.*목표",q)
         if m:

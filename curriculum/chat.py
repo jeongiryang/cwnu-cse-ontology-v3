@@ -133,7 +133,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if university and not service and not audit and not other_record_request(question):
             room_scope=trace.get("conversation",{})
             plan=(registration.plan(university,question,binding[1],room_scope["subjects"]) if binding else
-                  room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
+                  room_scope.get("published_rule_plan") or room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
             if not plan:plan=room_scope.get("department_location")
             if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:

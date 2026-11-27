@@ -174,6 +174,15 @@ class StatedCredits(unittest.TestCase):
         self.assertEqual(asyncio.run(retry()),["ABC1234가 예시과목의 번호입니다."])
         self.assertNotIn("verified_first_code",info)
 
+    def test_course_combination_uses_the_verdict_and_allows_equivalent_korean(self):
+        true={"제시 조합의 과목수 요건 충족":True,"학생이 고른 과목의 구분":["교육","실습"]}
+        false={**true,"제시 조합의 과목수 요건 충족":False,"학생이 고른 과목의 구분":["실습"]}
+        for text in ("교육과 실습을 한 과목씩 이수하면 함께 인정받을 수 있습니다.","서로 다른 구분인 교육과 실습은 조합할 수 있어요. 같은 구분은 한 과목만 인정됩니다."):
+            self.assertTrue(source_statement_matches(true,text))
+        self.assertFalse(source_statement_matches(true,"교육과 실습을 조합해도 인정받을 수 없습니다."))
+        self.assertTrue(source_statement_matches(false,"같은 구분의 실습은 한 과목만 인정되므로 두 과목을 합산할 수 없습니다."))
+        self.assertFalse(source_statement_matches(false,"실습 두 과목도 함께 인정됩니다."))
+
     def test_competency_writer_can_only_attribute_a_level_to_its_printed_columns(self):
         table={"표":"핵심역량 연계성","행":"의사소통 역량","해당 열":{
             "전기/전자분야의 문제해결능력":{"연계성":"적음"},"전문기술 역량 향상 능력":{"연계성":"높음"}}}
@@ -182,8 +191,15 @@ class StatedCredits(unittest.TestCase):
         self.assertEqual(data["비교 결과"],{"가장 강한 항목":["전문기술 역량 향상 능력"]})
         self.assertTrue(source_statement_matches(data,f"{high}은 연계성이 높고 {low}은 낮습니다."))
         self.assertFalse(source_statement_matches(data,f"{high}은 낮고 {low}은 높습니다."))
+        self.assertFalse(source_statement_matches(data,f"요구사항: {high}은 높고 {low}은 낮습니다."))
         self.assertFalse(source_statement_matches(data,f"{high}은 높고 {low}은 낮습니다. 가장 강한 항목은 없습니다."))
         self.assertFalse(source_statement_matches(data,f"{high}은 높고 {low}은 낮습니다. {low}가 더 강합니다."))
+
+    def test_competency_comparison_matches_the_relation_between_the_printed_cells(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        values={"전공능력별 연계성":{"시스템 분석":"없음"},"해당 열의 원표 기호":{"시스템 분석":"공란"},"등급 비교":"서로 다름"}
+        self.assertTrue(source_statement_matches(values,"시스템 분석은 공란으로 연계성이 없으며 앞의 항목과 등급이 다릅니다."))
+        self.assertFalse(source_statement_matches(values,"시스템 분석은 공란으로 연계성이 없으며 두 열의 등급은 같습니다."))
 
     def test_empty_competency_cell_allows_inflected_absence_and_rejects_negation(self):
         data={"전공능력별 연계성":{"사료해석":"높음","자료비평":"없음"}}
@@ -785,6 +801,77 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue(any("3학점" in group for group in anchors))
         self.assertTrue(any("3시간" in group for group in anchors))
         self.assertEqual({r["page"] for r in source},{390})
+
+    def test_programmes_and_departments_share_a_title_but_not_always_a_code(self):
+        for title,extra,pg in (("캡스톤디자인","MFA9018",493),("현장실습1","MFA9019",494)):
+            q=f"{title} 학수번호를 알려주세요."
+            plan=self.uni.select(q)
+            self.assertEqual(plan["op"],"program_course_identity")
+            packet,rows=self.uni.retrieve(plan)
+            facts=packet["학과와 별도 과정의 편성 조회"]
+            self.assertTrue(facts["학과·교양 표에서 확인한 편성"])
+            self.assertIn(extra,[r["학수번호"] for r in facts["별도 과정 표에서 확인한 편성"]])
+            self.assertIn(pg,[r["page"] for r in rows])
+        for title,code in (("머신러닝이해","OSA0702"),("현장실습4","OSA0206")):
+            plan=self.uni.select(f"{code}의 과목명은 뭐예요?")
+            packet,rows=self.uni.retrieve(plan)
+            facts=packet["학과와 별도 과정의 편성 조회"]
+            self.assertTrue(any(r["과목"]==title and r["학수번호"]==code for r in facts["별도 과정 표에서 확인한 편성"]))
+            self.assertTrue(rows)
+
+    def test_goal_attribute_lookup_returns_the_asserted_pair_and_source(self):
+        q="대학 교육목표 표에서 현장 적응이랑 봉사정신을 각각 어느 인재상에 연결해야 해요?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        self.assertEqual(packet["대학 교육목표 표의 세부 특성과 인재상"],{"현장적응 능력":"실용적 전문인","실천적 봉사정신":"소통적 감성인"})
+        self.assertTrue(all(r["kind"]=="표행" for r in rows))
+        q="교양 계획서에 문해력과 의사소통 능력을 기르고 싶다고 썼어요. 이 취지에 해당하는 교양 구분은?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        self.assertEqual(packet["교양 영역별 개념과 목표"]["해당 교양 구분"],"기초교양")
+        self.assertEqual({r["page"] for r in rows},{31})
+
+    def test_public_policy_uses_the_relevant_clause_even_when_the_course_table_has_credits(self):
+        probes=(("과목번호를 숫자 네 자리로만 써도 되나요?","학수번호 구성",15),
+                ("강좌 이름 끝의 단계는 로마자로만 표시하나요?","강좌 단계 표기",15),
+                ("교직 복수전공 50학점을 일반 졸업소요학점으로 봐도 되나요?","교원자격과 졸업소요학점",550),
+                ("교양 면제 대상인 편입생도 일반 복수전공을 신청할 수 있나요?","복수전공 지원 자격",476),
+                ("경영학과에서 교과학점과 논문 외에 필요한 요건은?","졸업의 공통 요건",565),
+                ("무용학과 학생의 교양 45학점에 예술대와 일반 학과 상한 차이는?","교양 인정 상한",33),
+                ("이학융합학부에서 전공을 고를 때 다른 단과대도 선택되나요?","학부에서 전공 배정",63),
+                ("전적대 과목이 전필과 동일하다면 학과가 다른 수업을 지정할 수 있나요?","전적대 동일과목과 전공필수",17),
+                ("경영계열 자율전공학부가 국제무역학과 야간을 지망할 때 배정 제한은?","학부 배정 제한",58))
+        for q,topic,page in probes:
+            with self.subTest(question=q):
+                ctx=asyncio.run(resolve(self.knowledge,None,q,[]))
+                plan=ctx.get("published_rule_plan") or self.uni.select(q)
+                packet,rows=self.uni.retrieve(plan)
+                data=packet["질문의 대상과 일치한 편람 조항"]
+                self.assertEqual(data["질문한 규정"],topic)
+                self.assertTrue(data["편람에서 확인한 조항"])
+                self.assertIn(page,[r["page"] for r in rows])
+
+    def test_allocation_rounding_uses_the_year_and_rounding_direction_of_the_applicable_faculty(self):
+        for faculty,year,rounding,amount in (("사회계열",2026,"절상",15),("인문계열",2025,"절사",14)):
+            question=f"{faculty} 자율전공 학생의 희망학과 {year} 정원이 29명이라면 배정 인원은 몇 명인가요?"
+            with self.subTest(faculty=faculty):
+                packet,rows=self.uni.retrieve(self.uni.select(question))
+                provision=packet["질문의 대상과 일치한 편람 조항"]
+                result=provision["질문에서 가정한 정원에 적용한 계산"]
+                self.assertEqual(result["소수점 처리"],rounding)
+                self.assertEqual(result["규정의 기준 연도"],f"{year}학년도")
+                self.assertEqual(result["반올림 전 인원"],"14.5")
+                self.assertEqual(result["이 기준 연도의 정원을 가정한 배정 가능 인원"],f"{amount}명")
+                self.assertTrue(all(faculty in row["department"] for row in rows))
+
+    def test_activity_duration_rounds_at_the_boundary_from_the_same_graph_row(self):
+        q="다른 날의 독립된 교육형 활동에 2시간 29분, 2시간 30분 참여했어요. 각 활동 환산점수는요?"
+        packet,rows=self.uni.retrieve(self.uni.select(q))
+        scoring=packet["활동별 마일리지 환산"]
+        self.assertEqual([v["환산점수"] for v in scoring["각각 이수 조건을 충족할 때"]],["2점","3점"])
+        self.assertEqual({r["page"] for r in rows},{574})
+        self.assertIsNone(self.uni.handbook.activity_score_plan(q.replace("다른 날의 독립된","같은 날의")))
+        minutes=q.replace("2시간 29분, 2시간 30분","29분, 30분, 1시간 반")
+        packet,_=self.uni.retrieve(self.uni.select(minutes))
+        self.assertEqual([r["환산점수"] for r in packet["활동별 마일리지 환산"]["각각 이수 조건을 충족할 때"]],["0점","1점","2점"])
 
     def test_program_regulation_and_catalogue_name_are_recovered_from_the_printed_page(self):
         question="평생교육사 법령과목 ‘노인교육론’으로 묶인 우리 학교 과목명과 번호는요?"

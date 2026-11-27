@@ -84,8 +84,8 @@ def illustrative_shortfall(question):
     """Bind a single named credit column in a hypothetical handbook question."""
     q=norm(question)
     if (not re.search("부족|모자|얼마남|몇학점.{0,6}더필요",q)
-            or not re.search("학생이|학생의|학생은|학생이라면|학생을예로|(?:취득|이수)(?:했을때|했다고가정)|채웠(?:다고가정|다면)",q)
-            or re.search("내가|제가|나는|저는|성적표|파일|이수내역|졸업가능|졸업여부|졸업판정|면제|재이수|편입|경과",q)):
+            or not re.search("학생이|학생의|학생은|학생이라면|학생을예로|취득|이수|채웠|채운|들었|들어|수강|인정받",q)
+            or re.search("성적표|파일|이수내역|졸업가능|졸업여부|졸업판정|면제|재이수|편입|경과",q)):
         return None
     tracks=[t for t in TRACKS if t in q]
     amounts=re.findall(r"(?<![\d.])(\d{1,3}(?:\.\d+)?)학점",re.sub(r"\s+","",question))
@@ -219,6 +219,12 @@ async def resolve(knowledge,models,question,prior,audit=None):
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
     university=getattr(knowledge,"university",None)
+    if not audit and not re.search("페이지|목차|원본.{0,6}쪽",q):
+        from .handbook_provisions import policy_subject
+        provisions=getattr(getattr(university,"handbook",None),"provisions",None)
+        if provisions and (topic:=policy_subject(question)):
+            plan=provisions.plan(topic,question,departments(knowledge,question))
+            if plan:return {**fresh,"action":"lookup","published_rule_plan":plan}
     if not audit and re.search("페이지|쪽|면|목차",q) and hasattr(university,"department_location"):
         named=departments(knowledge,question)
         previous=None
@@ -243,6 +249,12 @@ async def resolve(knowledge,models,question,prior,audit=None):
             return {"action":"lookup","lookup":question,"historical_year":plan["year"],
                     "historical_subject":plan["subjects"][0],"turns":[] if historical.plan(question) else [prior[-1]["n"]]}
     if not prior:
+        if (not audit and re.search(r"두(?:전공|학과|학부)중|(?:전공|학과|학부)둘중",q)
+                and re.search(r"어느|어떤|어디|비교",q) and len(departments(knowledge,question))<2):
+            fields=["비교할 두 학과·전공의 이름"]
+            if not credit_field(question,knowledge) and not re.search("졸업인증|필수과목수|선발인원",q):
+                fields.append("비교할 이수 기준")
+            return {**clarify(question,"비교 대상"),"missing_fields":fields}
         if (not audit and re.match(r"(?:그게|그건|그걸|그거)(?:우리|저희|제)(?:학과|전공|과)",q)
                 and not identifiers(question) and not departments(knowledge,question)
                 and not getattr(getattr(knowledge,"university",None),"named_courses",lambda text:[])(question)):

@@ -71,6 +71,9 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     if re.search("인정|배정|잡힌|잡혀|쌓인|누적",q) and rules:
         facts["현재인정학점"]={r["label"]:r["earned"] for r in rules if "earned" in r}
     if facts.get("확인사항"):
+        if ledger.get("record_complete") and re.search("전체.{0,3}판정|최종.{0,3}판정",q):
+            total=next((r for r in ledger.get("rules",()) if r["key"]=="total"),{})
+            if total.get("earned") is not None:facts["미확정 행을 제외하고 현재 확정된 총학점"]=total["earned"]
         outside = re.search("외부|타대학|타교|교류|다른(?:학교|대학)|밖에서", q)
         keys = ("확인항목","외부이수시확인항목") if outside else ("확인항목",)
         facts["확인할항목"]=list(dict.fromkeys(

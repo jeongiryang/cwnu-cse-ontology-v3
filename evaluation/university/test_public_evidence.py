@@ -48,6 +48,7 @@ class PublicEvidence(unittest.TestCase):
         q="교양 합계가 12.5학점인 복수전공 학생의 부족 학점은?"
         self.assertEqual(illustrative_shortfall(q),("복수전공","general",12.5))
         self.assertFalse(personal_request(q))
+        self.assertEqual(illustrative_shortfall("단일전공 학생인데 전공필수로 6학점을 채웠어요. 부족분은 얼마예요?"),("단일전공","major_required",6))
         self.assertIsNone(illustrative_shortfall("제가 올린 성적표로 복수전공 학생의 부족 학점을 판정해줘"))
 
     def test_current_teacher_is_not_the_scheduled_semester(self):
