@@ -738,7 +738,7 @@ def shared_track_columns(groups):
     data={"집계 대상":"개설 과목 수","전체 트랙에 적용할 학기 열":column,"트랙마다 이 열의 과목 수":f"{count}과목",
           "학기 열을 각 합계에 더하는 횟수":f"{times}회"}
     frequency=(data["학기 열을 각 합계에 더하는 횟수"],"한 번","한 차례","1번","중복 없이") if times==1 else data["학기 열을 각 합계에 더하는 횟수"]
-    return [("개설현황 표의 열 이름을 인용하고, 각 트랙의 그 열에 개설 과목이 몇 개이며 트랙별 전체 과목 수에 몇 번 더하는지 함께 말한다.",data,
+    return [("개설현황 표의 학기 열 이름, 트랙별 개설 과목 수, 합계 반영 횟수를 이 순서로 짧게 설명한다. 과목 수와 횟수는 자료의 숫자와 단위(과목, 회)를 붙여 그대로 쓴다.",data,
              [column,data["트랙마다 이 열의 과목 수"],frequency]),
             ("각 트랙 이름 뒤에 원표의 전체 과목 수를 과목 단위로 알려 준다.",{"트랙별 전체 과목 수":totals},list(totals))]
 
@@ -1303,7 +1303,7 @@ def confirmed_ledger_sections(question,facts):
             and not facts.get("확인할요건") and facts.get("인증자료")
             and set(facts)<={"범위","판정","확인할요건","학점·과목 이수요건","졸업인증","인증자료"}):
         decisions={k:facts[k] for k in ("학점·과목 이수요건","졸업인증")}
-        return [("첫 절은 학점·과목 이수요건의 충족 여부로 시작한다. 이어 공식 졸업인증에 필요한 확인을 별도로 안내한다.",
+        return [("두 판정 항목을 자료의 순서대로 짧게 답한다. 각 항목명 바로 뒤에 해당 판정값을 자료의 어휘 그대로 써서 한 문장으로 연결한다.",
                  {"판정 항목별 결과":decisions,"제출된 인증 근거":facts["인증자료"]},[("이수요건","이수조건"),"졸업인증"])]
     if (facts.get("파일에행없음") is True and facts.get("과목") and not requested
             and set(facts)<={"과목","파일에행없음","파일에서인정학점","전체내역"}):
