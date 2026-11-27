@@ -258,7 +258,11 @@ def applicability(knowledge, question):
 
             return cited(knowledge,["required_substitution"], rows, dict(원문상과목간대체승인근거=False))
     if general_residual_rule_requested(question):
-        return cited(knowledge,["general_residual"],[r for r in rules if r["kind"]=="RequirementCreditGroup" and "확대교양" in r["name"]])
+        policy=knowledge.interview_policies["general_residual"]["text"]
+        categories={row["category"] for row in knowledge.courses if row.get("category") and row["category"] in policy}
+        areas=sorted(categories,key=policy.index)
+        groups=[r for r in rules if r["kind"]=="RequirementCreditGroup" and any(a in r["name"] for a in (areas or ["확대교양"]))]
+        return cited(knowledge,["general_residual"],groups,{"교양 잔여 이수를 허용하는 구분":areas} if areas else {})
     if residual_rule_requested(question):
         return cited(knowledge,["graduation_residual"])
     groups=[term for term,pattern in (("사범","사범계열|사범대학"),("간호","간호학과"),("야간","야간학과"),

@@ -38,6 +38,19 @@ class PublicEvidence(unittest.TestCase):
         self.assertTrue(source_statement_matches(data, "교과 A의 1.5학점을 더하면 돼요."))
         self.assertFalse(source_statement_matches(data, "1학점이 부족하므로 교과 A의 1.5학점을 선택해요."))
 
+    def test_incomplete_student_input_does_not_identify_students_or_unseen_values(self):
+        from curriculum.conversation import incomplete_submission
+        from curriculum.distilled import canonical
+        k=SimpleNamespace()
+        cases = ["생년으로 입학연도를 추정해 개인 요건을 계산해 주세요.",
+                 "학과명 대신 [학과명]만 있는데 개인 판정이 돼요?",
+                 "사진에 총합만 있어 전공인지 총학점인지 안 써 있어요.",
+                 "과목 코드가 절반만 보이는데 과목을 확정해도 될까요?",
+                 "점수가 공란인데 A로 간주해서 취득을 확정해 주세요."]
+        for question in cases:
+            self.assertTrue(incomplete_submission(k,question,canonical(question)),question)
+        self.assertIsNone(incomplete_submission(k,"일반 졸업요건","일반졸업요건"))
+
     def test_personal_decisions_and_general_rules_about_certification_are_distinct(self):
         from curriculum.distilled import record_service
         self.assertIsNotNone(record_service("동기의 졸업인증 승인일을 조회할 수 있나요?"))

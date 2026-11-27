@@ -287,6 +287,8 @@ CATALOGUE_NUMBER=re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2,6}[0-9]{3,5}(?=[^A-Za-z
 def identity_numbers_match(data,text):
     if isinstance(data,dict) and (count := data.get("제출한 파일에서 확인한 영역 수")):
         return bool(re.search(r"(?<![\d.])"+re.escape(count[:-1])+r"\s*개",text))
+    if isinstance(data,dict) and (shared_code := data.get("공통 학수번호")):
+        return set(CATALOGUE_NUMBER.findall(text)) == {shared_code}
     if isinstance(data,dict) and (recommended := data.get("조회한 원표의 학수번호")):
         codes = set(CATALOGUE_NUMBER.findall(text))
         named = re.search(re.escape(data["교과목명"])+r"(?=[^\w]|(?:은|는|이|가|을|를|의|와|과|에서|에)(?=\W))", text)
@@ -779,7 +781,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
               {"role":"user","content":json.dumps(data,ensure_ascii=False,separators=(",",":"))}]
     pending=""
     visible=False
-    code=data.get("그 과목의 편람 학수번호") if isinstance(data,dict) else None
+    code=(data.get("그 과목의 편람 학수번호") or data.get("공통 학수번호")) if isinstance(data,dict) else None
     # Only expose the exact source identifier or course name at the beginning of
     # the model's own sentence. Longer identifiers and titles stay buffered.
     lead=re.compile(r"^\s*"+re.escape(code)+r"(?=[^A-Za-z0-9])") if code else None
@@ -1162,6 +1164,58 @@ RECORD_FIELD_NAMES={
 }
 
 
+def course_and_verdict_sections(question, facts):
+    """Project the named course and the two distinct decisions from a submitted ledger."""
+    q = normalized(question)
+    if (not re.search(r"졸업.{0,14}(?:판정|확정|막히|가능|충족)", q)
+            or facts.get("질문에서 지정한 항목") or facts.get("가정과목")
+            or re.search(r"전부|상세|목록|모든|항목별|각각|전공필수.{0,5}몇개", q)):
+        return []
+    decisions = {k:facts.get(k) for k in ("학점·과목 이수요건","졸업인증")}
+    if not all(v in ("충족","미충족","확인 필요") for v in decisions.values()):return []
+    decision_section = ("학점·과목 이수요건과 졸업인증의 상태를 계산값과 일치하게 한 문장으로 구분한다.",
+                        {"판정 항목별 결과":decisions}, ["이수요건","졸업인증"])
+    accepted = facts.get("인정과목",[])
+    issues = facts.get("확인사항",[])
+    if (facts.get("전체내역") is False and len(accepted)==1 and not issues and not facts.get("제외")
+            and re.search("몇학점|학점으로인정|인정학점",q)
+            and not re.search("총학점|전체학점|부족|최소|합계|소계|영역|미이수",q)):
+        row = accepted[0]
+        if row.get("명칭") and normalized(row["명칭"]) in q and isinstance(row.get("학점"),(int,float)):
+            data = {"파일에서 확인한 과목":row["명칭"],"그 과목에서 인정된 학점":f'{row["학점"]:g}학점',
+                    "제출한 범위":"일부 이수내역"}
+            return [("일부 이수내역에서 확인한 질문 과목의 인정학점을 한 문장으로 답한다.",
+                     data,[row["명칭"],data["그 과목에서 인정된 학점"]]),decision_section]
+    if (len(issues)==1 and not re.search("학점|합계|총량|영역|횟수|몇개",q)
+            and (details:=issues[0].get("미확정근거")) and details.get("같은과목의기록수",0)>1
+            and details.get("두행동시산입") is False and details.get("확인항목") and issues[0].get("과목")
+            and normalized(issues[0]["과목"]) in q):
+        data={"해당 과목":issues[0]["과목"],"같은 과목의 기록 수":details["같은과목의기록수"],
+              "함께 인정할 수 있는지":False,"공식 기록에서 확인할 항목":details["확인항목"]}
+        return [("같은 수업의 중복행을 모두 산입할 수 없는 이유와 어느 행을 확인할지 간단히 설명한다.",
+                 data,[issues[0]["과목"],*details["확인항목"]]),decision_section]
+    missing = [r["과목"] for r in facts.get("미이수필수과목상세",[]) if r.get("과목")]
+    excluded = {r["과목"]:r for r in facts.get("해당과목의제외행",[]) if r.get("과목")}
+    if (not facts.get("전체내역") or len(missing)!=1 or missing[0] not in excluded or normalized(missing[0]) not in q
+            or issues or not re.search("필수|전필",q) or not re.search("철회|취소|제외",q)):
+        return []
+    amounts={}
+    general_question = re.sub("기초교양|균형교양|확대교양", "", q)
+    for label,amount in facts.get("질문한항목의인정학점",{}).items():
+        area=label.split()[0]
+        if label=="졸업 인정 총학점":asked=re.search("총학점|총량|총합",q)
+        elif area=="교양":asked="교양" in general_question
+        else:asked=area in q
+        if asked and isinstance(amount,(int,float)):amounts[label]=f"{amount:g}학점"
+    if not amounts:return []
+    name=missing[0]
+    data={"미이수 전공필수":name,"제외한 성적 상태":excluded[name].get("성적상태"),
+          "해당 행의 인정 기여":facts.get("제외행의인정학점기여")}
+    return [("질문한 항목과 파일에 실제로 인정된 학점을 대응시킨다.",amounts,list(amounts.values())),
+            ("제외 행의 상태를 근거로 빠진 전공필수 과목을 짧게 설명한다.",data,[name,"전공필수"]),
+            decision_section]
+
+
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
@@ -1173,6 +1227,8 @@ def confirmed_ledger_sections(question,facts):
             data["이 파일에서 산입한 학점"]=f'{facts["파일에서인정학점"]:g}학점'
             anchors.append(data["이 파일에서 산입한 학점"])
         return [("제출한 엑셀에서 이 과목의 이수 행을 찾을 수 있는지 간결하게 답한다. 질문한 경우에는 파일에서 인정한 학점도 함께 읽는다. 기록 부재만으로 낙제나 학교의 인정 거절을 추정하지 않는다.",data,anchors)]
+    if compact_outcome := course_and_verdict_sections(question,facts):
+        return compact_outcome
     total=facts.get("미확정 행을 제외하고 현재 확정된 총학점")
     issues=facts.get("확인사항",[])
     earned=facts.get("현재인정학점",{})

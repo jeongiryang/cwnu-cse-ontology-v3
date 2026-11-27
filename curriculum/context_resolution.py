@@ -315,9 +315,24 @@ async def resolve(knowledge,models,question,prior,audit=None):
             if catalog_lookup(resolved,scope):
                 return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
     if pending=="교과목" and catalog_lookup and len(q)<60 and (identifiers(question) or university.named_courses(question)):
+        names=university.named_courses(question)
+        codes=identifiers(question)
         resolved=question+" / "+last["resolved"]
         scope=named or last.get("subjects",[])
-        if catalog_lookup(resolved,scope):return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":[last["n"]]}
+        turns=[last["n"]]
+        if not audit and len(codes)<=1 and len(names)<=1 and not re.search("학점|학수번호|영문|이수구분|학기|학년|시수|기간|제외|빼고|비교|말고",q):
+            subject=next(iter(codes),None) or names[0]
+            if not scope:
+                for turn in reversed(prior[:-1]):
+                    if turn["n"]<first_visible:break
+                    if turn.get("subjects") and (codes & identifiers(turn["q"]) or set(names) & set(university.named_courses(turn["q"]))):
+                        scope=turn["subjects"]
+                        turns.insert(0,turn["n"])
+                        break
+            # Keep the explicitly resolved referent and the pending field. Ordinals
+            # in the clarification describe the earlier list, not a catalogue filter.
+            resolved=subject+" "+last["q"]
+        if catalog_lookup(resolved,scope):return {"action":"lookup","lookup":resolved,"course_subjects":scope,"turns":turns}
     if pending=="학과·전공" and "건축" in last["resolved"] and re.fullmatch(r"[45]년제(?:요|입니다|예요|에요)?[.!?]?",q):
         duration=q[:3]
         named=[s["title"] for s in knowledge.university.scopes if s["title"].startswith("건축학부 ") and duration in s["title"]]

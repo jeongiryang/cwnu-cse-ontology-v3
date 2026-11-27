@@ -230,6 +230,9 @@ def writer_input(question, payload, pages, interview=False):
                          "학기별 수강신청 안내 공지를 확인하도록 안내한다. 날짜, 주소, 절차, 추후 조회 약속을 만들지 않는다.")
         return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(registration,ensure_ascii=False)}]
     service=evidence.get("서비스 범위") or {}
+    if service.get("처리") == "제공 자료의 항목 확인":
+        return [{"role":"system","content":"주어진 정보로 확정할 수 없는 이유와 확인할 실제 자료를 학생에게 한두 문장으로 답한다. 개인 상태나 학점을 추정하지 않는다."},
+                {"role":"user","content":json.dumps(service,ensure_ascii=False)}]
     if service.get("처리") == "개인별 인증 처리 결과 확인":
         return [{"role":"system","content":"교육과정 조교로서 개인의 처리 결과에 대한 확인 가능 여부를 한두 문장으로 답한다. 학생 본인이 확인할 자료는 주어진 범위에서만 안내한다. 별도의 필수 서류나 번호를 만들지 않는다."},
                 {"role":"user","content":question+"\n"+json.dumps(service,ensure_ascii=False)}]
@@ -644,6 +647,10 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
+    if areas:=results.get("교양 잔여 이수를 허용하는 구분"):
+        data={"허용하는 교양 구분":areas,"원문행":evidence.get("원문행",[])}
+        return [{"role":"system","content":"학생이 제시한 영역에서 잔여학점을 채울 수 있는지 먼저 답한다. 선택할 수 있는 구분들을 한 문장에 묶고 영역별로 모두 들어야 한다는 뜻으로 쓰지 않는다."},
+                {"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "잔여학점 배분의 적용 학과" in results:
         data={k:v for k,v in results.items() if k!="조교 규정"}
         instruction="해당 학과의 두 산입 규정을 적용한다. 학생이 제시한 수업의 교양 잔여 인정 여부와 졸업 잔여 중복 인정 여부를 두 문장 이내로 각각 한 번씩만 밝힌다."
@@ -939,6 +946,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
     sections=table_headcount_fields(evidence) or service_scope_fields(evidence) or corrected_course_cells(question,evidence)
+    offerings=evidence.get("2026창원캠퍼스편람",[])
+    if (1<len(offerings)<=6 and all(isinstance(r,dict) and r.get("학수번호") and r.get("과목명")
+            and not set(r)-{"학과","PDF면","과목명","학수번호"} for r in offerings)
+            and re.search("번호|코드",question)):
+        codes={r["학수번호"] for r in offerings}
+        names=list(dict.fromkeys(r["과목명"] for r in offerings))
+        if len(codes)==1 and len(names)>1 and all(canonical(n) in canonical(question) for n in names):
+            code=next(iter(codes))
+            sections=[("두 이름이 가리키는 편성 행에 같은 번호가 있는지 직접 답하고, 번호와 과목명을 함께 확인하도록 한 문장으로 설명한다.",
+                       {"원표에서 같은 번호를 쓰는 과목":names,"공통 학수번호":code},[code,*names])]
     applied=evidence.get("계산·조회결과",{})
     if (set(applied)=={"기준학점","취득","부족학점"} and
             any(row.get("졸업 총학점")==applied["기준학점"] for row in evidence.get("원문행",[]))):

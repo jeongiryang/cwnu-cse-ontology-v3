@@ -24,9 +24,29 @@ def clean_turn(question):
     return " ".join(GARBAGE.sub(" ",expanded).split()) or question.strip()
 
 
-def ungrounded_turn(knowledge, question, history):
+def incomplete_submission(knowledge, question, q):
+    """Return the missing input for an individual determination or an incomplete lookup."""
+    decision = re.search(r"판정|확정|요건.{0,6}계산|졸업.{0,6}(?:가능|되는지)", q)
+    if decision and re.search(r"\[\s*(?:학과명?|전공명?|이수내용|이수내역|학번|입학연도)\s*\]", question):
+        return {"확정할 수 없는 항목":"개인 졸업요건 판정","필요한 정보":"실제 학과·입학 연도·이수유형과 본인의 이수 내역"}
+    if decision and re.search("생년|출생연도|나이", q) and re.search("입학년[도대]|입학연도|학번", q) and re.search("대신|추정|환산|정해|역산|계산",q):
+        return {"확정할 수 없는 항목":"생년에서 추정한 적용 학번","필요한 정보":"학생의 실제 입학 연도"}
+    if re.search("사진|캡처|메모|총합|화면",q) and re.search(r"(?:전공|교양|총학점)(?:학점)?인지",q) and re.search("안써|안쓰|안적|모르|잘려|빠져|안보|구분이없",q):
+        return {"확정할 수 없는 항목":"어느 학점 합계인지와 졸업까지 부족한 학점","필요한 정보":"합계가 표시된 행·열의 이름과 단위"}
+    if re.search("학수번호|(?:교?과목|수업)코드",q) and re.search(r"절반|일부만|반만|끝.{0,6}자리.{0,5}(?:못|안보|모르|잘려)",q):
+        university = getattr(knowledge,"university",None)
+        if not re.search(r"[a-z]{2,6}[- ]?\d{4}",q) and not (university and university.named_courses(question)):
+            return {"확정할 수 없는 항목":"일부만 보이는 학수번호의 과목","필요한 정보":"전체 학수번호 또는 과목명과 개설 학과"}
+    if re.search("성적|점수|등급",q) and re.search("공란|빈칸|비어",q) and re.search("간주|가정|처리|채워",q) and re.search("확정|인정해|취득으로",q):
+        return {"확정할 수 없는 항목":"빈 성적란의 성적과 인정학점","필요한 정보":"실제 이수 여부와 확정 성적"}
+    return None
+
+
+def ungrounded_turn(knowledge, question, history, has_ledger=False):
     """Resolve a missing subject or a tutoring request before reading old curriculum evidence."""
     q=canonical(question)
+    if not has_ledger and (missing:=incomplete_submission(knowledge, question, q)):
+        return {"처리":"제공 자료의 항목 확인", **missing}
     if (getattr(knowledge,"university",None) and "캠퍼스" in q and
             re.search("과목번호|학수번호|교과목코드|과목코드|편성표|시간표",q)
             and re.search("보장|그대로|동일|같(?:나요|아요|다고|을까)|똑같",q)

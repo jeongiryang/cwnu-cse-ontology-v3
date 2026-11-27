@@ -72,7 +72,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if not service:
             service=record_service(question) or scope_decision(knowledge,question,audit,history)
         if not service and asks_capabilities(question):service,question=interpret(knowledge,question)
-        if not service:service=ungrounded_turn(knowledge,question,history)
+        if not service:service=ungrounded_turn(knowledge,question,history,has_ledger=bool(audit))
         binding=registration.lookup(question,history) if university and not service and not audit else None
         uploaded_track=(audit or {}).get("track","")
         if blocked:audit=None
