@@ -172,6 +172,15 @@ def source_statement_matches(data, text):
         return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
                     and re.search("이상|충족|만족|넘으면|넘는",value)
                     and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and data.get("조건에 맞는 과목 수")==0:
+        value=normalized(text)
+        actual=data["모든 비교 과목의 시수"].removesuffix("시수")
+        if not re.search(r"(?<![\d.])"+re.escape(actual)+r"(?:시수|시간)",value):return False
+        # A requested filter value may be named in the same sentence as the actual timetable value.
+        claims=re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)(?:시수|시간)(?=입니다|이다|이고|이며|이므로|여서|라서|로(?:편성|표기|확인))",value)
+        if any(float(number)!=float(actual) for number in claims):return False
+        return bool(re.search(r"(?:과목|수업|후보|대상|강좌|해당하는것)(?:은|는|이|가|도)?(?:하나도|전혀)?(?:없|남지않|존재하지않)|"
+                              r"(?:모두|둘다|두과목).{0,15}(?:제외|해당하지않|일치하지않)|(?:남는|선택할|해당할).{0,8}없",value))
     if isinstance(data,dict) and "목표까지 추가할 학점" in data:
         amounts = re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점", text)
         gap = float(data["목표까지 추가할 학점"][:-2])
@@ -772,7 +781,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
@@ -1190,10 +1199,14 @@ def course_and_verdict_sections(question, facts):
             and (details:=issues[0].get("미확정근거")) and details.get("같은과목의기록수",0)>1
             and details.get("두행동시산입") is False and details.get("확인항목") and issues[0].get("과목")
             and normalized(issues[0]["과목"]) in q):
-        data={"해당 과목":issues[0]["과목"],"같은 과목의 기록 수":details["같은과목의기록수"],
+        name=issues[0]["과목"]
+        data={"교과목명":name,"같은 과목의 기록 수":details["같은과목의기록수"],
               "함께 인정할 수 있는지":False,"공식 기록에서 확인할 항목":details["확인항목"]}
-        return [("같은 수업의 중복행을 모두 산입할 수 없는 이유와 어느 행을 확인할지 간단히 설명한다.",
-                 data,[issues[0]["과목"],*details["확인항목"]]),decision_section]
+        if code:=issues[0].get("학수번호"):data["조회한 원표의 학수번호"]=code
+        checks=[("최종인정행","최종인정된행","최종적으로인정","최종반영","최종적으로반영","최종인정기록")
+                if item=="최종 인정 행" else item for item in details["확인항목"]]
+        return [("교과목명을 문장 맨 앞에 그대로 쓰고, 그 과목의 중복 행 중 어느 행이 최종 인정되는지 확인해야 한다고 설명한다.",
+                 data,[name,*checks]),decision_section]
     missing = [r["과목"] for r in facts.get("미이수필수과목상세",[]) if r.get("과목")]
     excluded = {r["과목"]:r for r in facts.get("해당과목의제외행",[]) if r.get("과목")}
     if (not facts.get("전체내역") or len(missing)!=1 or missing[0] not in excluded or normalized(missing[0]) not in q

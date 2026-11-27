@@ -118,6 +118,7 @@ def compare_course_hours(question,rows):
     values={r["과목명"]:r[field] for r in ordered}
     data={"비교한 항목":field,"과목별 값":{name:f"{n:g}시수" for name,n in values.items()}}
     if (match:=re.search(field+r"(?:가|이|는|은)?(\d+(?:\.\d+)?)(?:인|인것|시수인|인수업)",q)):
+        data["요청한 시수"]=f"{float(match[1]):g}시수"
         data["요청 수치에 해당하는 과목"]=[name for name,n in values.items() if n==float(match[1])]
         return data
     if re.search("바꾸|바꿀|변경|대신",q) and re.search("늘|줄|그대로|증가|감소|변화|달라",q):

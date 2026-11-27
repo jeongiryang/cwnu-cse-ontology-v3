@@ -8,6 +8,14 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_filtered_timetable_hours_keep_the_actual_value_and_empty_result(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        facts={"모든 비교 과목의 시수":"3시수","학생이 지정한 시수":"0시수","조건에 맞는 과목 수":0}
+        self.assertTrue(source_statement_matches(facts,"두 강좌는 주당 3시간이므로 0시수 조건에 해당하는 과목이 없습니다."))
+        self.assertTrue(source_statement_matches(facts,"대상이 없습니다. 두 과목 모두 3시수로 편성됩니다."))
+        self.assertFalse(source_statement_matches(facts,"모두 0시수이므로 3시수인 수업은 없습니다."))
+        self.assertFalse(source_statement_matches(facts,"두 강좌 모두 3시수입니다."))
+
     def test_compared_capacities_keep_their_grade_in_both_word_orders(self):
         from curriculum.catalogue_writer import competency_statement_matches
         source = {"자료분석능력":"높음", "의사소통능력":"적음"}

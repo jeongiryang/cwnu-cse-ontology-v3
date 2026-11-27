@@ -231,7 +231,7 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(registration,ensure_ascii=False)}]
     service=evidence.get("서비스 범위") or {}
     if service.get("처리") == "제공 자료의 항목 확인":
-        return [{"role":"system","content":"주어진 정보로 확정할 수 없는 이유와 확인할 실제 자료를 학생에게 한두 문장으로 답한다. 개인 상태나 학점을 추정하지 않는다."},
+        return [{"role":"system","content":"주어진 정보로 확정할 수 없는 이유와 학생이 알려줄 항목을 한두 문장으로 묻는다. 대안이 있으면 한 묶음 안의 항목은 함께, 다른 묶음은 대안으로 안내한다. 제시된 정보만 요청하고 특정 서류의 제출을 요구하지 않는다. 개인 상태나 학점을 추정하지 않는다."},
                 {"role":"user","content":json.dumps(service,ensure_ascii=False)}]
     if service.get("처리") == "개인별 인증 처리 결과 확인":
         return [{"role":"system","content":"교육과정 조교로서 개인의 처리 결과에 대한 확인 가능 여부를 한두 문장으로 답한다. 학생 본인이 확인할 자료는 주어진 범위에서만 안내한다. 별도의 필수 서류나 번호를 만들지 않는다."},
@@ -649,7 +649,7 @@ def writer_input(question, payload, pages, interview=False):
     results=evidence.get("계산·조회결과") or {}
     if areas:=results.get("교양 잔여 이수를 허용하는 구분"):
         data={"허용하는 교양 구분":areas,"원문행":evidence.get("원문행",[])}
-        return [{"role":"system","content":"학생이 제시한 영역에서 잔여학점을 채울 수 있는지 먼저 답한다. 선택할 수 있는 구분들을 한 문장에 묶고 영역별로 모두 들어야 한다는 뜻으로 쓰지 않는다."},
+        return [{"role":"system","content":"학생이 물은 구분을 사용할 수 있는지 먼저 말하고, 공유 합계에 산입되는 구분들을 한 문장으로 묶는다. 여러 구분의 학점을 합산할 수 있으며 한 구분만 고르거나 모든 구분에 나누어야 한다는 제한을 만들지 않는다."},
                 {"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "잔여학점 배분의 적용 학과" in results:
         data={k:v for k,v in results.items() if k!="조교 규정"}
@@ -1056,12 +1056,19 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         if (values:=comparison.get("과목별 값")) and "요청 수치에 해당하는 과목" in comparison:
             sections=[]
             target=comparison.get("요청 수치에 해당하는 과목")
-            for course,value in values.items():
-                data={"과목명":course,"원표의 항목":comparison["비교한 항목"],"원표 값":value}
-                data["요청 수치와 일치하는 과목"]=course in target
-                instruction=("과목 이름으로 시작하여 이 과목의 이론·실기 등 해당 열의 수치와 단위를 말한다. "
-                             "조건 대조 결과가 있으면 이 과목을 남기는지 함께 안내한다.")
-                sections.append((instruction,data,[course,value]))
+            if not target and len(set(values.values()))==1:
+                value=next(iter(values.values()))
+                data={"비교한 과목":list(values),"해당 항목":comparison["비교한 항목"],"모든 비교 과목의 시수":value,
+                      "학생이 지정한 시수":comparison.get("요청한 시수"),"조건에 맞는 과목 수":0}
+                sections=[("두 과목명과 공통인 실제 시수를 밝히고, 학생이 지정한 시수에 해당하는 과목이 하나도 없는지 명확히 답한다.",
+                           data,[*values,(value,value.replace("시수","시간"))])]
+            else:
+                for course,value in values.items():
+                    data={"과목명":course,"원표의 항목":comparison["비교한 항목"],"원표 값":value}
+                    data["요청 수치와 일치하는 과목"]=course in target
+                    instruction=("과목 이름으로 시작하여 이 과목의 이론·실기 등 해당 열의 수치와 단위를 말한다. "
+                                 "조건 대조 결과가 있으면 이 과목을 남기는지 함께 안내한다.")
+                    sections.append((instruction,data,[course,value]))
         else:
             anchors=[*values,*values.values()] if values else [v for v in comparison.values() if isinstance(v,str) and v.endswith(("학점","시수")) and v[0].isdigit()]
             sections=[("편성표에서 조회한 각 수치와 단위를 쓰고 질문한 비교 결과를 간단히 전한다. "
