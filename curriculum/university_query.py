@@ -1255,7 +1255,7 @@ class UniversityKnowledge:
                         and len(groups)>1 and len({g["교과목명"] for g in groups})==1
                         and not re.search(r"학과별|각학과|모든|전부|전학과|모두|비교|목록",norm(plan.get("question","")))):
                     examples = [{**g,"표의 학과":g["표의 학과"][:1]} for g in groups[:2]]
-                    values = {"표제":values["표제"],"학과별 권장시기 예시":examples,"확인할 항목":"학생이 질문한 학과"}
+                    values = {"표제":values["표제"],"조회한 행":examples,"확인할 항목":"학생이 질문한 학과"}
                     departments_used = {g["표의 학과"][0] for g in examples}
                     actual = [r for r in actual if r["department"] in departments_used]
                 return {"학과 권장 교과목에서 조회한 값":values},actual

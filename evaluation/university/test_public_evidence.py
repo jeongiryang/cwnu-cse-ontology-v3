@@ -15,6 +15,8 @@ class PublicEvidence(unittest.TestCase):
                     "합계와 대조한 각 열의 반영 횟수":1}
         semester,totals=shared_track_columns([row("경제트랙",17),row("금융트랙",19)])
         self.assertEqual(semester[1]["트랙마다 이 열의 과목 수"],"2과목")
+        self.assertTrue(source_statement_matches(semester[1],"1,2학기 열의 개설 과목은 트랙당 2과목씩이며 각 합계에 한 번 반영합니다."))
+        self.assertFalse(source_statement_matches(semester[1],"1,2학기 트랙의 성적 2과목을 합계에 한 번 반영합니다."))
         self.assertTrue(source_statement_matches(totals[1],"경제트랙은 17과목, 금융트랙은 19과목입니다."))
         self.assertFalse(source_statement_matches(totals[1],"경제트랙은 19과목, 금융트랙은 17과목입니다."))
 

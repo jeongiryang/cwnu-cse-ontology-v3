@@ -202,6 +202,11 @@ def source_statement_matches(data, text):
         amounts = re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점", text)
         gap = float(data["목표까지 추가할 학점"][:-2])
         return bool(amounts) and all(float(amount) == gap for amount in amounts)
+    if isinstance(data,dict) and (term:=data.get("전체 트랙에 적용할 학기 열")):
+        value=normalized(text)
+        if re.search(r"성적|평점|취득학점|인정학점|이수학점",value):return False
+        not_a_track=re.escape(normalized(term))+r"(?:라는|이라는)?트랙(?:은|는|에서|의|이|을|$)"
+        return not re.search(not_a_track,value) and bool(re.search(r"개설|수업|교과목|과목수|과목이|과목을|과목씩",value))
     if isinstance(data,dict) and (totals:=data.get("트랙별 전체 과목 수")):
         return column_quantities_match(totals,text)
     if isinstance(data,dict) and (quantities:=data.get("능력별로 요청한 값")):
@@ -421,7 +426,8 @@ def exam_score_fields(question, rules):
 
 def recommendation_row_fields(question, table):
     """Carry the graph row's identity and each requested column through generation."""
-    if examples := table.get("학과별 권장시기 예시"):
+    examples=table.get("학과별 권장시기 예시") or (table.get("조회한 행") if table.get("확인할 항목")=="학생이 질문한 학과" else None)
+    if examples:
         terms = {r["표의 학과"][0]:labelled_value("편성학기",r["이수학기"]) for r in examples}
         return [("학과별 권장 시기가 다르다고 안내하고 예시의 두 학과와 시기를 각각 연결해 밝힌다. 마지막에 학생이 어느 학과를 뜻하는지 묻는다.",
                  {"교과목":examples[0]["교과목명"],"학과별 권장시기 예시":terms,"확인할 항목":table["확인할 항목"]},
@@ -729,10 +735,10 @@ def shared_track_columns(groups):
         semester.add((column,count,times))
     if len(semester)!=1 or len(totals)!=len(groups):return []
     column,count,times=semester.pop()
-    data={"전체 트랙에 적용할 학기 열":column,"트랙마다 이 열의 과목 수":f"{count}과목",
+    data={"집계 대상":"개설 과목 수","전체 트랙에 적용할 학기 열":column,"트랙마다 이 열의 과목 수":f"{count}과목",
           "학기 열을 각 합계에 더하는 횟수":f"{times}회"}
     frequency=(data["학기 열을 각 합계에 더하는 횟수"],"한 번","한 차례","1번","중복 없이") if times==1 else data["학기 열을 각 합계에 더하는 횟수"]
-    return [("학기 열 이름, 각 트랙에서 그 열의 과목 수와 합계에 반영하는 횟수를 함께 설명한다.",data,
+    return [("개설현황 표의 열 이름을 인용하고, 각 트랙의 그 열에 개설 과목이 몇 개이며 트랙별 전체 과목 수에 몇 번 더하는지 함께 말한다.",data,
              [column,data["트랙마다 이 열의 과목 수"],frequency]),
             ("각 트랙 이름 뒤에 원표의 전체 과목 수를 과목 단위로 알려 준다.",{"트랙별 전체 과목 수":totals},list(totals))]
 
@@ -839,7 +845,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","트랙별 전체 과목 수","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","전체 트랙에 적용할 학기 열","트랙별 전체 과목 수","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
@@ -1293,6 +1299,12 @@ def course_and_verdict_sections(question, facts):
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
+    if (facts.get("학점·과목 이수요건")=="충족" and facts.get("졸업인증")=="확인 필요"
+            and not facts.get("확인할요건") and facts.get("인증자료")
+            and set(facts)<={"범위","판정","확인할요건","학점·과목 이수요건","졸업인증","인증자료"}):
+        decisions={k:facts[k] for k in ("학점·과목 이수요건","졸업인증")}
+        return [("첫 절은 학점·과목 이수요건의 충족 여부로 시작한다. 이어 공식 졸업인증에 필요한 확인을 별도로 안내한다.",
+                 {"판정 항목별 결과":decisions,"제출된 인증 근거":facts["인증자료"]},[("이수요건","이수조건"),"졸업인증"])]
     if (facts.get("파일에행없음") is True and facts.get("과목") and not requested
             and set(facts)<={"과목","파일에행없음","파일에서인정학점","전체내역"}):
         data={"질문한 과목":facts["과목"],"제출 파일의 이수행":"미기재"}
