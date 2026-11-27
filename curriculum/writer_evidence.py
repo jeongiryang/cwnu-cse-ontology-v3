@@ -647,10 +647,6 @@ def writer_input(question, payload, pages, interview=False):
     if not service and re.search("라고만|다고만|표랑달라도|표와달라도",canonical(question)):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
-    if areas:=results.get("교양 잔여 이수를 허용하는 구분"):
-        data={k:results[k] for k in ("교양 잔여 이수를 허용하는 구분","교양 잔여 공유 학점","질문한 교양 구분") if k in results}
-        return [{"role":"system","content":"학생에게 말하듯 질문에 나온 구분을 정식 명칭으로 부르고 잔여학점을 채울 수 있는지 바로 답한다. 표에 있는 공유 학점과 산입 가능한 구분을 간결하게 연결한다. 한 구분만 고르거나 모든 구분에 나누어야 한다는 제한은 없다."},
-                {"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "잔여학점 배분의 적용 학과" in results:
         data={k:v for k,v in results.items() if k!="조교 규정"}
         instruction="해당 학과의 두 산입 규정을 적용한다. 학생이 제시한 수업의 교양 잔여 인정 여부와 졸업 잔여 중복 인정 여부를 두 문장 이내로 각각 한 번씩만 밝힌다."
@@ -867,6 +863,16 @@ def service_scope_fields(evidence):
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
     result=evidence.get("계산·조회결과",{})
+    if areas:=result.get("교양 잔여 이수를 허용하는 구분"):
+        data={"합산 가능한 교양 구분":areas,"질문에 나온 구분":result.get("질문한 교양 구분",[])}
+        checks=[(a,a.removesuffix("교양")) for a in areas]
+        if "교양 잔여 공유 학점" in result:
+            data["공유하는 이수학점"]=labelled_value("학점",result["교양 잔여 공유 학점"])
+            checks.append(data["공유하는 이수학점"])
+        instruction="질문에 나온 구분에서 잔여학점을 채울 수 있는지와, 어느 구분의 학점을 그 합계에 함께 산입할 수 있는지 한 문장으로 답한다."
+        async with aclosing(stream_source_fields(models,instruction,data,checks,info)) as tokens:
+            async for piece in tokens:yield piece
+        return
     if omitted:=result.get("기록에서 빠지는 전공필수 과목"):
         delta=result["취득학점변화"]
         data={"제출 기록에서 빠지는 전공필수":omitted,"누락되는 이수 기록 수":f'{result["누락되는 필수과목 수"]}과목',

@@ -151,6 +151,11 @@ def source_statement_matches(data, text):
                                 r"(?:이수|수강)(?:의무|필요)(?:가|는|도)?(?:있|합니|하다)|생략할수없|건너뛸수없",value))
         optional=bool(re.search(r"(?:이수|수강|필수)(?:할필요가?없|하지않아도|하지않더라도|하지않으셔도|가?아니|가?아닙|는아니|는아닙|가?아님)|선택(?:하여|해서|해도|해|할수|적으로)|의무.{0,3}없",value))
         return required and not optional if data["이 과목 개별 이수 필수"] else not required
+    if isinstance(data,dict) and data.get("합산 가능한 교양 구분"):
+        value=normalized(text)
+        restricted=re.search(r"(?:단|오직)?한(?:가지|개)?(?:구분|영역)(?:에서|으로)?만|(?:중|가운데)(?:반드시)?(?:하나|한종류)(?:만|를선택해야)",value)
+        if restricted and not re.search(r"(?:한정|제한|의무|필요).{0,5}(?:없|않)",value):return False
+        return not re.search(r"\d+(?:\.\d+)?점",value)
     if isinstance(data,dict) and "주전공에서의 자동 전필 인정" in data:
         value=normalized(text)
         scope=re.search(r"주전공|본인학과|소속학과|학생의학과|해당학과|자기학과",value)
@@ -798,7 +803,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","중복 이수행 위치","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)

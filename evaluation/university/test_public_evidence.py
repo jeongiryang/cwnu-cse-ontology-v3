@@ -8,6 +8,13 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_shared_curriculum_credits_are_not_exam_points_or_a_single_compulsory_area(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        data={"합산 가능한 교양 구분":["기초교양","균형교양"],"공유하는 이수학점":"8학점"}
+        self.assertTrue(source_statement_matches(data,"기초교양 및 균형교양에서 공통으로 8학점을 채울 수 있습니다."))
+        self.assertFalse(source_statement_matches(data,"기초교양과 균형교양 중 반드시 하나만 골라 8학점을 이수합니다."))
+        self.assertFalse(source_statement_matches(data,"교양의 합계 8점은 균형교양으로 채울 수 있습니다."))
+
     def test_offering_credit_and_recognition_by_a_different_home_major_are_separate(self):
         from curriculum.university_query import other_major_recognition
         from curriculum.catalogue_writer import source_statement_matches
