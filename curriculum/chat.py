@@ -12,7 +12,7 @@ from .retrieval import SCHEMA
 from .audit_context import select_audit
 from .audit_evidence import audit_packet, certification_sources
 from .ledger_query_values import submission_measures
-from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
+from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, explicit_public_clause, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
@@ -58,6 +58,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         yield "status",{"stage":stage}
         t=perf_counter()
         service,question=pasted_request(question)
+        if not service:question=explicit_public_clause(question)
         university=getattr(knowledge,"university",None)
         clarification=False
         offering_policy=None
@@ -124,7 +125,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             trace["conversation"]={"action":"new","remember":False}
         if not service:service,question=interpret(knowledge,question,previous_question,audit)
         if university and not service and not audit and re.search(r"강의실.{0,7}(?:호수|번호|배정)",question):
-            if not re.search(r"학점|시수|실기|학수번호|이수구분|편성\s*(?:학기|학년)|영문명",question):
+            if not re.search(r"학점|시수|실기|학수번호|이수구분|편성\s*(?:학기|학년)|영문명|강좌명|과목\s*(?:명|이름)",question):
                 service=service_answer(question,knowledge)
         if university and not audit and not service and not public_record_rule(question) and re.search("성적표|이수내역|엑셀|파일",question):
             record=service_answer(question,knowledge)
@@ -133,6 +134,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             room_scope=trace.get("conversation",{})
             plan=(registration.plan(university,question,binding[1],room_scope["subjects"]) if binding else
                   room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
+            if not plan:plan=room_scope.get("department_location")
             if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'

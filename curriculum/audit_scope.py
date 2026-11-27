@@ -77,6 +77,18 @@ def public_record_rule(question):
                 and not VERDICT.search(q) and not re.search("첨부|파일|부족분|이수여부|대신판정",q))
 
 
+def explicit_public_clause(question):
+    """A negated private preamble can be dropped only when a separate public question survives."""
+    parts=re.split(r"(?:아니(?:고요?|라(?:서)?)|않(?:고요?|습니다))\s*[,.。]?\s*",question,maxsplit=1)
+    if len(parts)!=2:return question
+    before,after=parts
+    if (RELATIVE.search(norm(before)) and re.search("성적|점수|기록|이수내역",norm(before))
+            and re.search("보려|보는|조회|확인|열람|알려",norm(before))
+            and re.search("학칙|편람|(?:졸업)?논문|교육과정|공식기준",norm(after))):
+        return after.strip()
+    return question
+
+
 def personal_request(question, attached=False):
     q = norm(question)
     if cohort_comparison(question):return False

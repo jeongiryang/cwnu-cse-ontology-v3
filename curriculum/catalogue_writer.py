@@ -56,6 +56,17 @@ def ledger_statement_matches(data, text):
 
 
 def source_statement_matches(data, text):
+    if isinstance(data,dict) and "제시 조합의 과목수 요건 충족" in data:
+        value=normalized(text)
+        negative=re.search(r"(?:충족|조합|인증|인정|조합해인증받|채울|가능).{0,12}(?:할수없|받을수없|되지않|되지못|하지못|하지않|불가능|불가|안됩|못합)|(?:부족|미충족|미달)",value)
+        if not data["제시 조합의 과목수 요건 충족"]:return bool(negative)
+        return (not negative and bool(re.search(r"충족|조합.{0,6}가능|조합할수있|함께.{0,10}(?:인정|이수|가능)|채울수있|두구분.{0,8}인정",value)))
+    if isinstance(data,dict) and data.get("해당 행의 대체 요건 칸")=="공란":
+        return bool(re.search(r"(?:확인|판단|단정|확정|보장).{0,7}(?:할수없|되지않|어렵|못)|(?:알수없|명시되지않)",normalized(text)))
+    if isinstance(data,dict) and "두 결과가 일치" in data:
+        value=normalized(text)
+        negative=re.search(r"다릅|다르|불일치|(?:일치|같).{0,4}(?:않|못|아니)",value)
+        return bool(negative) if not data["두 결과가 일치"] else not negative and bool(re.search("일치|같|동일",value))
     if isinstance(data,dict) and (exams:=data.get("선택 가능한 시험별 면제 기준")):
         value=normalized(text)
         alternatives=sorted((normalized(name) for name in exams),key=len,reverse=True)
@@ -103,13 +114,19 @@ def source_statement_matches(data, text):
     if isinstance(data,dict) and data.get("제출한 전체 내역의 이수 상태")=="미이수":
         return not re.search(r"자동(?:으로)?이수(?:로|가|된것으로)?(?:봅니다|볼수있|인정됩니다|됩니다|처리됩니다)",normalized(text))
     if isinstance(data, dict) and "전공능력별 연계성" in data:
-        return competency_statement_matches(data["전공능력별 연계성"], text)
+        if not competency_statement_matches(data["전공능력별 연계성"], text):return False
+        marks=data.get("해당 열의 원표 기호",{})
+        body=normalized(text)
+        equivalents={"〇":"[〇○◯]","○":"[〇○◯]","◯":"[〇○◯]","공란":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없","빈칸":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없"}
+        for name,mark in marks.items():
+            if not re.search(equivalents.get(mark,re.escape(mark)),body):return False
+        return True
     if isinstance(data, dict) and "유학생 언어 인증" in data:
         rule = data["유학생 언어 인증"]
         value = normalized(text)
         threshold = str(rule["최소 등급"])+"급"
         limit=re.escape(threshold)
-        minimum=(limit+r"(?:이상|부터|또는그이상)|(?:최소|최저|하한)(?:등급|기준|요건)?"
+        minimum=(limit+r"(?:이상|부터|또는그이상|(?:이|인|은|을|에)?(?:공통)?(?:최소|최저|하한))|(?:최소|최저|하한)(?:등급|기준|요건)?"
                  r"(?:인|은|이|으로|에해당하는)?(?:topik)?"+limit)
         if not re.search(minimum, value):
             return False
@@ -121,6 +138,10 @@ def source_statement_matches(data, text):
                                   r"(?:미달|충족(?:할수없|되지않|하지못|하지않))", value)
             return bool(disallowed or still_below)
         return True
+    if isinstance(data,dict) and data.get("외국인 유학생의 선택인증 의무") is False:
+        value=normalized(text)
+        return bool(re.search(r"선택인증.{0,38}(?:없|면제|제외|아니|아닙|않|불필요)|필수인증.{0,8}만(?:이|을|이수|적용|필요|충족|해당)",value)
+                    and not re.search(r"선택인증.{0,18}(?:도필수|도반드시|의무입니다|해야합니다)",value))
     if isinstance(data, dict) and "공란인 열" in data and "개설 구분" in data:
         exclusive = r"(?:에서만|만이?|유일하게)(?:이?과목을?)?(?:개설|편성)"
         return re.search(exclusive, normalized(text)) is None
@@ -454,6 +475,19 @@ def competency_fields(question, table):
         cells[name]=level
     if not cells:
         return []
+    if re.search("기호|표식|표시|마크",question) and all(table["해당 열"][n].get("표 기호") for n in cells):
+        # One independently verified cell per clause avoids associating a printed mark
+        # with the next column when a student asks about a mix of blanks and symbols.
+        sections=[]
+        for i,(name,level) in enumerate(cells.items()):
+            data={"전공능력별 연계성":{name:level},"해당 열의 원표 기호":{name:table["해당 열"][name]["표 기호"]}}
+            instruction=("이 능력명으로 시작해 표에 인쇄된 기호와 연계성 등급을 함께 읽어 준다. "
+                         "빈칸도 표의 정보이므로 공란이면 공란임을 명시한다. 범례의 등급(높음·적음·없음)은 그대로 쓴다.")
+            if i==len(cells)-1 and len(cells)>1 and re.search("같은|동일|다른|어느|더",question):
+                data["비교한 열들의 등급이 모두 같음"]=len(set(cells.values()))==1
+                instruction+=" 두 등급이 같은지에 대한 주어진 비교 결과도 덧붙인다."
+            sections.append((instruction,data,[name]))
+        return sections
     rank=("높음","적음","없음")
     ordered=dict(sorted(cells.items(),key=lambda item:rank.index(item[1])))
     data={"전공능력별 연계성":ordered}
@@ -465,6 +499,53 @@ def competency_fields(question, table):
                  "한 문장에 모두 안내한다. 강한 순으로 설명하고 같은 수준이면 동률이라고 한다. "
                  "범례의 ‘없음’은 연계성이 없다는 뜻이다.")
     return [(instruction,data,list(ordered))]
+
+
+def department_stat_fields(question,table):
+    if groups:=table.get("트랙별 개설현황"):
+        sections=[]
+        for i,group in enumerate(groups):
+            projected=department_stat_fields(question,group)
+            if not projected:return []
+            for instruction,data,anchors in projected:
+                if i and data.get("두 학기에 개설되는 열의 합계 반영 횟수"):
+                    data={k:v for k,v in data.items() if k!="두 학기에 개설되는 열의 합계 반영 횟수"}
+                    anchors=[v for v in anchors if not isinstance(v,tuple)]
+                sections.append(("먼저 해당 트랙 이름을 밝힌다. "+instruction,{"트랙":group["학과"],**data},[group["학과"],*anchors]))
+        return sections
+    cells=table.get("해당 열",{})
+    if not cells:return []
+    if table.get("표")=="개설현황":
+        if not all("개설 과목 수" in cell for cell in cells.values()):return []
+        counts={h:f'{cell["개설 과목 수"]}과목' for h,cell in cells.items()}
+        data={"원표 열별 개설 과목 수":counts}
+        required=list(counts.values())
+        for key in ("선택한 두 열의 합계","선택한 두 열의 차이","계절 제외 개설 과목 수"):
+            value=table.get(key)
+            if isinstance(value,dict):value=value.get("개설 과목 수")
+            if value is not None:
+                data[key]=f"{value}과목";required.append(data[key])
+        if count:=table.get("합계와 대조한 각 열의 반영 횟수"):
+            data["두 학기에 개설되는 열의 합계 반영 횟수"]=f"{count}회"
+            required.append(("한 번","1회","1번","한 차례","중복하지","중복 없이","두 번 세지"))
+        if not (len(data)>1 or len(counts)==1):return []
+        return [("조회된 각 열의 이름과 과목 수를 바로 알려 준다. 계산 결과가 있으면 별도로 구분한다. "
+                 "합계 반영 횟수가 주어지면 그 횟수와 ‘회’ 단위를 명시한다. 과목 수에는 과목 단위를 붙인다.",data,required)]
+    if table.get("표")=="전공능력별 편성 규모" and len(cells)>=2:
+        value=normalized(question)
+        keys=[(normalized(name),name) for name in cells]
+        if any(key not in value for key,_ in keys):return []
+        keys.sort(key=lambda entry:value.index(entry[0]))
+        requested={}
+        for i,(key,name) in enumerate(keys):
+            tail=value[value.index(key)+len(key):value.index(keys[i+1][0]) if i+1<len(keys) else None]
+            fields=re.findall(r"과목수|학점",tail)
+            if not fields or "편성 과목 수" not in cells[name] or "편성 학점" not in cells[name]:return []
+            if fields[0]=="과목수":requested[name]=f'{cells[name]["편성 과목 수"]}과목'
+            else:requested[name]=f'{cells[name]["편성 학점"]}학점'
+        if not (any(v.endswith("학점") for v in requested.values()) and any(v.endswith("과목") for v in requested.values())):return []
+        return [("각 전공능력명에 연결된 요청값을 단위까지 한 문장으로 답한다.",requested,[*requested,*requested.values()])]
+    return []
 
 
 def ordered_fields(question, rows):
@@ -514,7 +595,8 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     required=source_labels(anchors)
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
-                                                       "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준")):
+                                                       "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
+                                                       "제시 조합의 과목수 요건 충족","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
         return

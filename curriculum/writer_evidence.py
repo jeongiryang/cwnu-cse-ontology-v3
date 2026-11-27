@@ -6,8 +6,8 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, exam_grade_fields, exam_score_fields, projected_score_fields,
-                               foundation_waiver_fields, general_credit_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
+from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
+                               foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
@@ -434,6 +434,9 @@ def writer_input(question, payload, pages, interview=False):
                 "주·야간 과정은 서로 다른 학생에게 적용되는 별개 표다. 전체 개설 수 역시 각 과정의 값을 그대로 답한다. 과정 사이 합산은 하지 않는다. "
                 "연계성을 비교하면 각 전공능력의 수준과 비교 결과를 안내한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
+    if rules:=evidence.get("통합학부의 융합전공 이수 규정"):
+        return [{"role":"system","content":"통합학부 규정의 일반 의무와 대상별 예외를 구별한다. 학생이 질문한 트랙 또는 전과·편입 조건에 해당하는 부분만 한두 문장으로 답한다."},
+                {"role":"user","content":question+"\n"+json.dumps(rules,ensure_ascii=False)}]
     if "조건으로 조회한 전공필수" in evidence:
         data=evidence["조건으로 조회한 전공필수"]
         system="교육과정 조교다. 학점 조건에 해당하는 과목명과 학점만 빠짐없이 간단히 답한다."
@@ -883,7 +886,52 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=(foundation_waiver_fields(question,evidence.get("기초교양 과목 및 공인영어 면제 조건"))
+    sections=[]
+    applied=evidence.get("계산·조회결과",{})
+    if applied.get("예외대상범위") and applied.get("컴퓨터공학과의재직개인자동면제") is False:
+        policy=applied.get("조교 규정") or []
+        names=re.findall(r"([가-힣]+학과)에는\s*해당하지", " ".join(policy))
+        if names:
+            data={"예외 적용 대상":applied["예외대상범위"],"이 예외가 적용되지 않는 학과":names,"조교 확인":policy}
+            required=[*names,"관련 학과"]
+            if applied.get("편입생교양이수의무") is False:
+                data["편입생의 교양 이수 의무"]=False;required.append("편입생")
+            sections=[("편입과 학과 단위 예외는 각각 구분한다. 예외가 적용되는 관련 학과 범위와 적용되지 않는 학과명을 밝힌다.",data,required)]
+    if sums:=evidence.get("지정한 두 과목의 시수 합계"):
+        sections=[("두 수업을 하나씩 들을 때의 합계를 이론·실기 등 요청된 항목별로 짧게 알려 준다. 각 값에 시수 단위를 붙인다.",sums,[*sums.values()])]
+    groups=evidence.get("산학협력 인증 교과목 인정기준",{})
+    if counts:=groups.get("각 구분에서 인정 과목 한 개씩 이수할 때"):
+        cap=groups["같은 교과목 구분에서 인정 가능한 최대 과목 수"]
+        names=groups["질문에서 언급한 구분 명칭"]
+        data={**counts,"학생이 고른 과목의 구분":names,"같은 구분의 상한":f"{cap}개",
+              "계산 전제":"각 구분에 해당하는 인정 과목을 이수한 경우"}
+        anchors=list(names)
+        if counts["제시 조합의 과목수 요건 충족"]:anchors.append(("충족","조합할 수","함께 인정","조합 가능","채울 수"))
+        if len(names)==1:anchors.append((f"{cap}개",f"{cap}과목","하나","한 과목") if cap==1 else f"{cap}개")
+        sections=[("학생이 제시한 각 구분의 실제 이름과 이 조합의 충족 여부를 함께 설명한다. 한 구분의 반복은 같은 구분의 상한을 숫자로 말한다. "
+                   "서로 다른 구분이면 각각 인정 조건에 맞는 과목을 하나씩 이수한다는 조건을 붙인다.",data,anchors)]
+    if rules:=evidence.get("통합학부의 융합전공 이수 규정"):
+        if "트랙" in question and not re.search("전과|편입|예외|교직|ROTC",question,re.I):
+            named=[term for term in ("주트랙","융합전공","부트랙") if all(term in line for line in rules)]
+            if named:sections=[("원문에 적힌 이수할 항목들과 선택할 수 있는 항목을 구분해 한 문장으로 학생에게 답한다.",{"해당 학부의 트랙 이수 규정":rules},named)]
+    rules=evidence.get("원본 표에서 학과별로 조회한 규정",[])
+    if len(rules)==1 and rules[0].get("빈 열")=="졸업 논문 대체 요건":
+        data={"학과":re.sub(r"\s+","",rules[0]["학과 표기"]),"해당 행의 대체 요건 칸":"공란"}
+        sections=[("빈칸이라는 사실과 이 학과의 해당 행만으로 학생이 말한 대체 가능 여부를 확인할 수 없다는 점을 한 문장으로 답한다.",data,[data["학과"],("빈칸","비어","공란","기재되지","미기재")])]
+    if location:=evidence.get("교육과정 시작 위치"):
+        source={"학과·전공":location["학과·전공"],"PDF 뷰어에서 이동할 페이지":f'{location["PDF 뷰어의 첫 면"]}면'}
+        if "편람에 인쇄된 첫 쪽" in location:source["책에 인쇄된 쪽수"]=f'{location["편람에 인쇄된 첫 쪽"]}쪽'
+        sections=[("먼저 학생이 뷰어에서 입력할 PDF 면을 숫자와 면 단위로 알려 주고, 인쇄 쪽수와 구분한다.",source,list(source.values())[1:])]
+    if calc:=evidence.get("학점구조 산술 대조"):
+        numbers=re.findall(r"\d+(?:\.\d+)?",calc["전공과 졸업잔여의 합"]+" "+calc["총학점에서 교양을 뺀 값"])
+        sections=[("질문한 두 계산식을 각각 실제 수치로 표시하고 두 결과가 같은지 설명한다.",calc,list(dict.fromkeys(numbers)))]
+    if comparison:=evidence.get("과목표 시수 비교"):
+        if values:=comparison.get("과목별 값"):
+            anchors=[*values,*values.values()]
+        else:anchors=[v for v in comparison.values() if isinstance(v,str) and v.endswith(("학점","시수")) and v[0].isdigit()]
+        sections=[("편성표에서 조회한 각 수치와 단위를 쓰고 질문한 비교 또는 선별 결과를 간단히 전한다. "
+                   "조건에 맞는 과목 목록이 비면 그 사실을 밝힌다. 계산한 시수와 편성학점은 각자 다른 단위를 유지한다.",comparison,anchors)]
+    sections=(sections or foundation_waiver_fields(question,evidence.get("기초교양 과목 및 공인영어 면제 조건"))
               or general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
               or projected_score_fields(question,evidence.get("계산·조회결과",{}))
               or comparison_fields(evidence.get("외국어 인증 원표의 학과별 점수 판정"))
@@ -894,6 +942,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
               or exam_score_fields(question,evidence.get("원본 표에서 학과별로 조회한 규정",[]))
               or offering_answer_fields(evidence,question)
               or ordered_fields(question,pair) or competency_fields(question,evidence.get("조회한 학과 통계표",{}))
+              or department_stat_fields(question,evidence.get("조회한 학과 통계표",{}))
               or course_identity_fields(evidence.get("과목명과 기입한 학수번호 대조",{}))
               or course_threshold_fields(evidence.get("과목 취득학점과 교육과정 졸업 기준",{})) or offering_scope_fields(evidence,question)
               or confirmed_ledger_sections(question,evidence.get("제출한 파일의 판정",{})))
@@ -911,9 +960,23 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         q=canonical(question)
         substitute=bool(re.search("대체|대신|보충|갈음",q))
         below_common=(certification.get("제시한 등급의 공통 최소 기준 충족") is False and "학과" not in q)
+        optional_only=("선택인증 의무" in certification and "선택" in q and not substitute and not below_common)
+        if optional_only:
+            data={"외국인 유학생의 선택인증 의무":certification["선택인증 의무"],"원표의 적용 범위":certification["적용 인증"]}
+            yield await generated_section(models,"외국인 유학생이 선택인증 영역을 따로 채워야 하는지 학생에게 직접 답한다. 적용되는 인증 종류를 명시한다.",
+                                          data,["선택인증","필수인증"],info)
+            language={"최소 등급":certification["최소 등급"],"공통 TOPIK 하한":str(certification["최소 등급"])+"급 이상",
+                      "학과 자체 기준이 있는 경우":certification["학과별 적용 조건"]}
+            if "학생이 제시한 TOPIK 등급" in certification:
+                language["학생 등급"]=str(certification["학생이 제시한 TOPIK 등급"])+"급"
+                language["학생 등급의 공통 하한 충족"]=certification["제시한 등급의 공통 최소 기준 충족"]
+            scope={"유학생 언어 인증":language,"대체 여부 질문":False}
+            yield " "+await generated_section(models,"공통 TOPIK 하한을 ‘급 이상’으로 표기하고, 학생이 제시한 등급을 대조한 뒤, 학과 자체 기준이 있으면 그 기준을 따른다고 설명한다.",
+                                              scope,[language["공통 TOPIK 하한"],"학과"],info)
+            return
         anchors=[("필수","글로벌의사소통","요건","공통","최소","기준"),str(certification["최소 등급"])+"급"]
         if not below_common:anchors.append("학과")
-        if "선택" in q:anchors.append(("선택","다른인증","다른영역","타인증","기타인증","대체이수"))
+        if "선택" in q and not optional_only:anchors.append(("선택","다른인증","다른영역","타인증","기타인증","대체이수"))
         if "학생이 제시한 TOPIK 등급" in certification:
             anchors.append(str(certification["학생이 제시한 TOPIK 등급"])+"급")
         instruction=("공통 최소 등급에 미달한 학생에게 공통 기준과 대체 여부를 한 문장으로 안내한다. " if below_common else

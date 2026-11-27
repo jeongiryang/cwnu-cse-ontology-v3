@@ -22,7 +22,9 @@ def course_frequency_policy(knowledge, question):
     policy = knowledge.interview_policies.get("counseling")
     if not policy:
         return None
-    rows = course_rows(knowledge,question)
+    focus=question.rsplit(" / ",1)[-1]
+    rows=course_rows(knowledge,focus)
+    if not rows and focus!=question:rows=course_rows(knowledge,question)
     if not rows or any(r["course_name"] not in policy["text"] for r in rows):
         return None
     return cited(knowledge, ["counseling"], rows, fields=["course_name","course_code","credits","category"])

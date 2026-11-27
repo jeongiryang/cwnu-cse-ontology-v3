@@ -53,6 +53,22 @@ def term_columns(question, headings):
     return [h for _, h in sorted((text.index(term), h) for term, h in aliases.items() if term and term in text)]
 
 
+def semester_request(question, headings):
+    q = label(question)
+    total = next((h for h in headings if label(h) in TOTAL), None)
+    seasonal = next((h for h in headings if "계절" in h), None)
+    combined = next((h for h in headings if re.sub(r"\s+", "", h) in {"1,2학기","1·2학기","1ㆍ2학기"}), None)
+    single = [h for h in headings if label(h) in ("1학기","2학기")]
+    exclude = r"(?:빼|뺀|제외|제하|제한나머지)"
+    if seasonal and total and re.search("계절(?:수업|학기|과목)?.{0,6}"+exclude, q):
+        return [total, seasonal], "계절 제외"
+    if len(single)==2 and all(label(h) in q for h in single) and re.search("전용|각학기만|공통.{0,6}"+exclude, q):
+        return single, "합계"
+    if combined and total and re.search("12학기|양학기|두학기모두", q) and re.search("두번|중복|한번|한차례", q):
+        return [combined,total], "합산 단위"
+    return None
+
+
 def position(key):
     return tuple(map(int, re.search(r":p(\d+):t(\d+):r(\d+)$", key).groups()))
 
@@ -62,10 +78,14 @@ class DepartmentTables:
         self.rows = defaultdict(list)
         self.legends = {}
         self.special_tracks = {}
+        self.catalogue_tracks = {}
         shift_rows = defaultdict(list)
+        track_rows = defaultdict(list)
         for key, row in units.items():
             if row["kind"] == "교과목" and key in session_labels:
                 shift_rows[row["department"]].append((position(key), session_labels[key]))
+            if row["kind"]=="교과목" and (title:=re.search(r"[❚▌]\s*([가-힣A-Za-z0-9·ㆍ ]{1,30}?트랙)\s*(?:※|$)", row["caption"] or "")):
+                track_rows[row["department"]].append((position(key),title[1].strip()))
             if row["kind"] != "본문":
                 continue
             if "핵심역량" in row["text"] and len(LEGEND.findall(row["text"])) >= 2:
@@ -77,7 +97,7 @@ class DepartmentTables:
                     and 0 <= source.find("주문식교육과정") < source.index("개설과목수")):
                 names = re.findall(r"❚\s*([^\n❚]+)", row["text"])
                 self.special_tracks[row["page"]] = ["주문식 교육과정", *names]
-        for values in shift_rows.values():
+        for values in (*shift_rows.values(),*track_rows.values()):
             values.sort()
 
         for key, row in units.items():
@@ -95,11 +115,17 @@ class DepartmentTables:
                 previous = bisect_left(preceding, (position(key), ""))
                 if previous:
                     shift = preceding[previous - 1][1]
+            tracks=track_rows.get(row["department"])
+            if kind=="개설현황" and tracks:
+                previous=bisect_left(tracks,(position(key),""))
+                if previous:self.catalogue_tracks[key]=tracks[previous-1][1]
             self.rows[row["department"]].append((key, kind, pairs[0][1], [h for h, _ in pairs[1:]], shift, row["page"]))
 
     def select(self, question, department, session_profiles, *, physical_page=None):
         q = label(question)
         quoted = {label(s) for s in QUOTED.findall(question)}
+        named_rows={label(m[1]) for m in QUOTED.finditer(question)
+                    if re.match(r"\s*(?:이라는\s*|라는\s*)?행(?:에서|의|에|을|은|\s|$)",question[m.end():])}
         unquoted = label(QUOTED.sub(" ", question))
 
         def mentioned(name):
@@ -108,21 +134,25 @@ class DepartmentTables:
 
         dep = session_profiles.get(department, (department, None))[0]
         selected = []
+        calculations = {}
         for key, kind, row_name, headings, shift, page in self.rows.get(dep, ()):
             if physical_page is not None and page != physical_page:
                 continue
             if department in session_profiles and shift != department:
                 continue
             if kind == "개설현황":
-                if not re.search("개설현황|학기별.{0,10}(?:편성|개설|과목수)|개설과목수|개설교과목수", q):
+                request = semester_request(question, headings)
+                if not request and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)|개설과목수|개설교과목수", q):
                     continue
                 tracks = self.special_tracks.get(page, [])
                 if tracks and not ("주문식" in q or any(mentioned(v) for v in tracks[1:])):
                     continue
                 if not tracks and "주문식" in q:
                     continue
-                columns = term_columns(question, headings)
-                if not columns:
+                columns = request[0] if request else term_columns(question, headings)
+                if request:
+                    calculations[key] = request[1]
+                elif not columns:
                     columns = [h for h in headings if label(h) != "비고"]
                 elif re.search("전체|합계|총계|총몇", q):
                     columns.extend(h for h in headings if label(h) in TOTAL)
@@ -130,7 +160,8 @@ class DepartmentTables:
                 columns = [h for h in headings if label(h) not in TOTAL | {"비고", ""} and mentioned(h)]
                 columns.sort(key=lambda h: q.index(label(h)))
                 if kind == "핵심역량 연계성":
-                    if not mentioned(row_name) or not re.search("연계|연결|강하게|더강|수준|높음|적음|없음|표시|기호|연관|강도", q):
+                    if (named_rows and label(row_name) not in named_rows or not mentioned(row_name)
+                            or not re.search("연계|연결|강하게|더강|수준|높음|적음|없음|표시|기호|연관|강도", q)):
                         continue
                 elif not re.search("몇|과목수|학점|편성규모|괄호|총계|합계|숫자", q):
                     continue
@@ -142,11 +173,17 @@ class DepartmentTables:
         explicit_page = re.search(r"(\d+)\s*(?:쪽|페이지|면)", question)
         if explicit_page:
             selected = [entry for entry in selected if entry[4] == int(explicit_page[1])]
+        track_names={}
+        if len(selected)>1 and all(r[1]=="개설현황" and r[0] in self.catalogue_tracks for r in selected):
+            track_names={r[0]:self.catalogue_tracks[r[0]] for r in selected}
+            explicit={k for k,name in track_names.items() if mentioned(name)}
+            if explicit:selected=[r for r in selected if r[0] in explicit]
         distinct_sessions = (
             len(selected) > 1 and all(entry[1] == "개설현황" and entry[3] for entry in selected)
             and len({entry[3] for entry in selected}) == len(selected)
         )
-        if len(selected) != 1 and not distinct_sessions:
+        distinct_tracks=bool(track_names and len(set(track_names.values()))==len(track_names))
+        if len(selected) != 1 and not distinct_sessions and not distinct_tracks:
             return None
         _, kind, columns, _, page = selected[0]
         arithmetic = ""
@@ -154,11 +191,13 @@ class DepartmentTables:
             arithmetic = "차이"
         elif re.search("합치|합쳐|더하|두.{0,8}합|합산", q):
             arithmetic = "합계"
+        arithmetic = calculations.get(selected[0][0],arithmetic)
         ids = [r[0] for r in selected]
         if kind == "핵심역량 연계성" and page in self.legends:
             ids.append(self.legends[page])
         return {"op": "department_table", "subjects": [department], "ids": ids, "table_kind": kind,
-                "columns": columns, "arithmetic": arithmetic, "sessions": {r[0]: r[3] for r in selected if r[3]}}
+                "columns": columns, "arithmetic": arithmetic, "sessions": {r[0]: r[3] for r in selected if r[3]},
+                **({"catalogue_tracks":track_names} if distinct_tracks else {})}
 
 
 def count_cells(pairs):
@@ -181,11 +220,13 @@ def table_packet(plan, rows):
     if not source_rows:
         return {"학과 통계표 조회": "해당 행을 확인할 수 없음"}
     if len(source_rows) > 1:
+        groups=plan.get("catalogue_tracks") or plan["sessions"]
         by_session = [
-            table_packet({**plan, "subjects": [plan["sessions"][r["id"]]]}, [r])["조회한 학과 통계표"]
+            table_packet({**plan, "subjects": [groups[r["id"]]]}, [r])["조회한 학과 통계표"]
             for r in source_rows
         ]
-        return {"조회한 학과 통계표": {"학과": plan["subjects"][0], "주·야간별 개설현황": by_session}}
+        key="트랙별 개설현황" if plan.get("catalogue_tracks") else "주·야간별 개설현황"
+        return {"조회한 학과 통계표": {"학과": plan["subjects"][0], key:by_session}}
 
     row = source_rows[0]
     pairs = json.loads(row["values"])
@@ -214,6 +255,17 @@ def table_packet(plan, rows):
     facts = {"학과": plan["subjects"][0], "표": kind, "행": pairs[0][1], "해당 열": found}
     selected = [v for k, v in found.items() if label(k) not in TOTAL]
     arithmetic = plan["arithmetic"]
+    if kind=="개설현황" and arithmetic=="계절 제외":
+        total=next((counts[k] for k in found if label(k) in TOTAL and k in counts),None)
+        season=next((counts[k] for k in found if "계절" in k and k in counts),None)
+        if total is not None and season is not None and total>=season:
+            facts["계절 제외 개설 과목 수"]=total-season
+    if kind=="개설현황" and arithmetic=="합산 단위":
+        # The printed total is evidence of how the single columns and the combined column are counted.
+        totals=[v for h,v in counts.items() if label(h) in TOTAL]
+        parts=[h for h,_ in pairs[1:] if label(h) not in TOTAL | {"비고"}]
+        if len(totals)==1 and all(h in counts for h in parts) and sum(counts[h] for h in parts)==totals[0]:
+            facts["합계와 대조한 각 열의 반영 횟수"]=1
     if kind == "개설현황" and arithmetic == "차이":
         single = [v for k, v in found.items() if norm(k) in ("1학기", "2학기")]
         if len(single) == 2:

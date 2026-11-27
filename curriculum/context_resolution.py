@@ -169,7 +169,7 @@ def requested_subject(knowledge,question):
     if re.search("비교|각각|둘다|두학과|차이|옆행|같은시험|같은기준",norm(question)):return question
     parts=re.split(r"(?:학생인데|소속인데|인데|소속이지만|학생이지만|이고[, ]+|[.!?。][ \t]*)",question)
     for i in range(len(parts)-1,0,-1):
-        target=parts[i].strip()
+        target=" ".join(parts[i:]).strip()
         if target and departments(knowledge," ".join(parts[:i])) and len(departments(knowledge,target))==1:
             return target
     return question
@@ -219,6 +219,16 @@ async def resolve(knowledge,models,question,prior,audit=None):
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
     university=getattr(knowledge,"university",None)
+    if not audit and re.search("페이지|쪽|면|목차",q) and hasattr(university,"department_location"):
+        named=departments(knowledge,question)
+        previous=None
+        if not named and re.search(r"(?:그|아까|방금|앞서|이전).{0,10}(?:학과|학부|전공)|(?:그|해당)(?:학과|학부|전공)",q):
+            visible={turn["n"] for turn in model_history(prior)}
+            previous=next((turn for turn in reversed(prior) if turn["n"] in visible and turn.get("subjects")),None)
+        scope=named or (previous["subjects"] if previous else [])
+        if scope and (location:=university.department_location(question,scope)):
+            return {"action":"lookup","lookup":question,"department_location":location,"course_subjects":scope,
+                    "turns":[previous["n"]] if previous else []}
     if not audit and foundation_and_waiver(question) and hasattr(university,"foundation_waiver_plan"):
         named=departments(knowledge,question)
         visible={turn["n"] for turn in model_history(prior)} if not named else set()

@@ -3,7 +3,7 @@ import os
 import unittest
 
 from curriculum.degree_courses import credit_filtered_required, required_credit_condition, waiver_context
-from curriculum.department_tables import count_cells, table_packet, term_columns
+from curriculum.department_tables import count_cells, semester_request, table_packet, term_columns
 from curriculum.retrieval import Knowledge
 from curriculum.store import connection
 from curriculum.university_query import UniversityKnowledge
@@ -33,6 +33,20 @@ class PrintedCells(unittest.TestCase):
         values = table_packet(plan, [row, legend])["조회한 학과 통계표"]["해당 열"]
         self.assertEqual(list(values), ["나", "가"])
         self.assertEqual([v["연계성"] for v in values.values()], ["높음", "없음"])
+
+    def test_counts_are_computed_from_distinct_printed_columns(self):
+        headings=["1학기","2학기","1,2학기","계절수업","합계"]
+        pairs=[("구분","개설 과목수"),*zip(headings,["8","7","2","3","20"])]
+        row={"kind":"표행","values":json.dumps(pairs),"caption":""}
+        cases=[
+            ("1학기 전용과 2학기 전용 합계",["1학기","2학기"],"선택한 두 열의 합계",{"개설 과목 수":15}),
+            ("계절수업을 제외하면 몇 과목?",["합계","계절수업"],"계절 제외 개설 과목 수",17),
+            ("1,2학기를 두 번 세나요?",["1,2학기","합계"],"합계와 대조한 각 열의 반영 횟수",1)]
+        for question,expected,key,total in cases:
+            cols,op=semester_request(question,headings)
+            self.assertEqual(cols,expected)
+            packet=table_packet({"subjects":["예시"],"columns":cols,"arithmetic":op,"table_kind":"개설현황"},[row])
+            self.assertEqual(packet["조회한 학과 통계표"][key],total)
 
     def test_credit_threshold_uses_each_offering_and_keeps_unknowns(self):
         self.assertEqual(required_credit_condition("전공필수 중 학점이 0인 과목"), ("같음", 0))
@@ -66,6 +80,19 @@ class DepartmentSourceLookup(unittest.TestCase):
         self.assertEqual(statistics["선택한 두 열의 차이"]["개설 과목 수"], 6)
         self.assertEqual(statistics["해당 열"]["합계"]["개설 과목 수"], 59)
         self.assertEqual({r["page"] for r in rows}, {218})
+
+    def test_contents_reads_the_same_department_start_and_printed_page(self):
+        plan=self.uni.department_location("아까 말한 학과 목차에 219쪽이라고 적혀 있던데 PDF에서는 몇 면으로 가죠?",["스마트오션모빌리티공학과"])
+        packet,rows=self.uni.retrieve(plan)
+        self.assertEqual(packet["교육과정 시작 위치"]["PDF 뷰어의 첫 면"],227)
+        self.assertEqual(packet["교육과정 시작 위치"]["편람에 인쇄된 첫 쪽"],219)
+        self.assertIn(227,[r["page"] for r in rows])
+
+    def test_track_specific_course_counts_keep_both_tracks(self):
+        plan=self.uni.select("글로벌비즈니스학부 편성 현황의 합계를 낼 때 ‘1,2학기’ 수업을 두 번 더하는 방식인지 궁금해요. 그 칸의 과목 수와 표의 전체를 알려 주세요.")
+        packet,_=self.uni.retrieve(plan)
+        groups=packet["조회한 학과 통계표"]["트랙별 개설현황"]
+        self.assertEqual({g["학과"]:g["해당 열"]["합계"]["개설 과목 수"] for g in groups},{"경제학트랙":30,"금융보험트랙":28})
 
     def test_day_and_night_without_shift_include_both(self):
         plan = self.uni.select("행정학과(주/야) 개설현황에서 1학기와 2학기 차이랑 전체 합계는?")

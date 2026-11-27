@@ -61,7 +61,7 @@ def install(session):
 
 def rule_kind(question):
     q = norm(question)
-    if "논문" in q and re.search("대체|갈음", q):
+    if "논문" in q and re.search("대체|갈음|대신|논문말고", q):
         return "thesis"
     if ("지정자격증" in q or "실용인증" in q and "자격증" in q
             or re.search(r"학과(?:별|전공별|에서지정한|에서인정하는)자격증", q)):
@@ -77,6 +77,7 @@ class DepartmentRules:
         self.colleges = {norm(s["title"]): norm(s["college"]) for s in scopes if s["kind"] in DEPARTMENTS}
         self.college_rows = defaultdict(list)
         self.names = defaultdict(list)
+        parents = defaultdict(set)
         for r in session.run("""MATCH (r:UniversityDepartmentRule {revision:$revision})
                 RETURN r.id AS id,r.kind AS kind,r.department AS department,r.college AS college,
                        r.page AS page ORDER BY r.page,r.id""", revision=self.revision):
@@ -86,16 +87,24 @@ class DepartmentRules:
                 self.college_rows[r["kind"], norm(r["college"])].append(record)
             else:
                 self.names[r["kind"], name].append(record)
+                pieces=[norm(p) for p in r["department"].splitlines() if p.strip()]
+                if len(pieces)>1 and pieces[0].endswith("학부"):
+                    parents[r["kind"],pieces[0]].add(name)
                 # The legacy table sometimes prints the college in the department cell as well.
                 if m := re.fullmatch(r"(.+대학)(.+(?:학과|학부|전공))", name):
                     self.names[r["kind"], m[2]].append(record)
+        self.aliases={}
+        for (kind,parent),names in parents.items():
+            if len(names)==1:self.aliases[kind,parent]=next(iter(names))
+            for name in names:
+                if name+"전공" in self.colleges:self.aliases[kind,name+"전공"]=name
 
     def plan(self, question, subjects, page=None):
         kind = rule_kind(question)
         if not kind:
             return
         q = norm(question)
-        named = list(dict.fromkeys(norm(d) for d in subjects))
+        named = list(dict.fromkeys(self.aliases.get((kind,norm(d)),norm(d)) for d in subjects))
         aliases = {}
         for k, name in self.names:
             if k != kind:
@@ -105,6 +114,9 @@ class DepartmentRules:
             if abbreviation:
                 aliases[abbreviation[1] + "과"] = name
         named.extend(aliases[a] for a in explicit_title_spans(q, aliases))
+        if not named:
+            parents={parent:value for (k,parent),value in self.aliases.items() if k==kind}
+            named.extend(parents[a] for a in explicit_title_spans(q,parents))
         if not named:
             return
         named = list(dict.fromkeys(named))

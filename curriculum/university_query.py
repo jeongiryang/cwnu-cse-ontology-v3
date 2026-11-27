@@ -86,6 +86,38 @@ def grams(text):
     return {g for w in words for g in ([w]+[w[i:i+2] for i in range(len(w)-1)])}
 
 
+def compare_course_hours(question,rows):
+    """Compare only the named courses' printed numeric columns, never weekly hours with weeks."""
+    q=norm(question)
+    if not rows or not re.search("시수|실기|이론",q):return None
+    def number(value):return isinstance(value,(float,int)) and not isinstance(value,bool)
+    if len(rows)==1:
+        row=rows[0]
+        if not number(row.get("편성학점")) or not re.search("같|비교|더커|어느쪽|다른",q):return None
+        if re.search("이론.{0,4}실기.{0,5}합|전체시수|총시수",q):field="주당 전체시수"
+        elif "실기" in q and "이론" not in q:field="실기시수"
+        else:return None
+        if not number(hours:=row.get(field)):return None
+        credits=row["편성학점"]
+        return {"과목":row["과목명"],field:f"{hours:g}시수","편성학점":f"{credits:g}학점",
+                "수치 비교":("같음" if hours==credits else f"{field}가 큼" if hours>credits else "편성학점이 큼")}
+    if len(rows)!=2 or len({r.get("과목명") for r in rows})!=2:return None
+    if any(norm(r["과목명"]) not in q for r in rows):return None
+    ordered=sorted(rows,key=lambda r:q.index(norm(r["과목명"])))
+    field=next((term for term in ("이론시수","실기시수") if term in q),None)
+    if not field or not all(number(r.get(field)) for r in ordered):return None
+    values={r["과목명"]:r[field] for r in ordered}
+    data={"비교한 항목":field,"과목별 값":{name:f"{n:g}시수" for name,n in values.items()}}
+    if (match:=re.search(field+r"(?:가|이|는|은)?(\d+(?:\.\d+)?)(?:인|인것|시수인|인수업)",q)):
+        data["요청 수치에 해당하는 과목"]=[name for name,n in values.items() if n==float(match[1])]
+        return data
+    if re.search("바꾸|바꿀|변경|대신",q) and re.search("늘|줄|그대로|증가|감소|변화|달라",q):
+        first,second=values.values()
+        data["나중 과목으로 바꾼 "+field+" 변화"]="같음" if first==second else ("늘어남" if second>first else "줄어듦")
+        return data
+    return None
+
+
 def named_page_rows(question, rows):
     q=norm(question)
     matches=[]
@@ -122,6 +154,13 @@ def certification_packet(plan,rows):
     if asked:
         data["학생이 제시한 교과목 구분"]={k:groups[k] for k in asked}
         data["서로 다른 제시 구분 수"]=len(asked)
+        minimum=re.search(r"교과목\s*(\d+)\s*(?:개|과목)\s*이상",data.get("영역 전체 인증 이수기준",""))
+        cap=data.get("같은 교과목 구분에서 인정 가능한 최대 과목 수")
+        if (minimum and cap==1 and re.search("조합|충족|채우|채웠|둘|두종류|두실습|중복|같이|한과목씩",q)
+                and not re.search(r"것과|경우와|경우를비교|대조해|두조합",q)):
+            data["각 구분에서 인정 과목 한 개씩 이수할 때"]={"인정 가능한 과목 수":len(asked),
+                "최소 필요 과목 수":int(minimum[1]),"제시 조합의 과목수 요건 충족":len(asked)>=int(minimum[1])}
+            data["질문에서 언급한 구분 명칭"]=[max((w for w in g.split() if norm(w) in q), key=len, default=g) for g in asked]
     else:data["구분별 인정 기준"]=groups
     return {"산학협력 인증 교과목 인정기준":data}
 
@@ -160,6 +199,12 @@ class UniversityKnowledge:
         for k,(category,_) in self.category_fragments.items():self.units[k]["category"]=category
         self.by_code=defaultdict(list);self.by_name=defaultdict(list);self.by_dept=defaultdict(list)
         self.postings=defaultdict(list);self.scope_alias=[]
+        self.contents_lines=defaultdict(list)
+        for key,row in self.units.items():
+            if "목차" not in row["chapter"] or row["kind"]!="본문":continue
+            for line in row["text"].splitlines():
+                match=re.search(r"^\s*(.+?)\s*[·…․.]{2,}[\s·…․.]*(\d+)\s*$",line)
+                if match:self.contents_lines[int(match[2])].append((norm(match[1]),key))
         for s in self.scopes:
             if s["kind"] in DEPARTMENTS or s["kind"]=="단과대학":
                 variants={s["title"],re.sub(r"\([^()]*\)","",s["title"]).strip()}
@@ -170,12 +215,16 @@ class UniversityKnowledge:
         self.scope_alias.sort(key=lambda x:len(x[0]),reverse=True)
         self.name_start=defaultdict(list)
         self.general_rules=[]
+        self.integrated_major_rules=[]
         self.repeat_rules=[]
         self.cohort_rules=[]
         self.foundation_offerings=[]
         self.eligibility_notes=defaultdict(list)
         self.college_fields={}
         for k,r in self.units.items():
+            if (r["kind"]=="본문" and "통합학부" in r["text"] and "융합전공" in r["text"]
+                    and "주트랙" in r["text"] and "선택" in r["text"]):
+                self.integrated_major_rules.append(k)
             if r["department"] and r["kind"] in ("표행","본문") and re.search(r"(?:신청|수강)\s*가능",r["text"]):
                 for name in registration_notes(r["text"]):
                     self.eligibility_notes[name].append(k)
@@ -390,7 +439,7 @@ class UniversityKnowledge:
                         "confirm_department":not scope and bool(offered-covered)}
         if (len(names)==len(codes)==1 and set(fields)<={"name","code"}
                 and re.search(EXPLICIT_FIELDS["code"],rest)
-                and re.search(r"맞|확인|검토|옮|일치|메모|틀|번호인지|코드인지",rest)):
+                and re.search(r"맞|확인|검토|옮|일치|메모|틀|다른|달라|다른가|번호인지|코드인지",rest)):
             explicit=departments(self.knowledge,question)
             scope=explicit or list(subjects)
             code=codes[0][0].upper()+codes[0][1]
@@ -511,10 +560,13 @@ class UniversityKnowledge:
 
     def ordered_course_plan(self,question,previous,subjects):
         q=norm(question)
-        if not re.search(r"앞(?:쪽|과목|에서|의것)|뒤(?:쪽|의것)|첫(?:째|번째)|처음(?:것|과목)|두번째|나중에말한|그두과목",q):
+        if not re.search(r"앞(?:쪽|과목|수업|에서|의것)|뒤(?:쪽|의것)|첫(?:째|번째)|처음(?:것|과목)|두번째|나중에말한|그두과목",q):
             return None
         prior=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(previous)))
         current={a.upper()+b for a,b in CODE_FIND.findall(question)}
+        sum_hours=(re.search("합|더하|더한",q) and re.search("시수|시간",q) and re.search("이론|실기|실습",q))
+        if len(prior)==len(current)==1 and not current.intersection(prior) and sum_hours and re.search("앞(?:에서|의)?(?:수업|과목)",q):
+            prior.extend(current)
         if len(prior)!=2 or not current<=set(prior):return None
         ids=[]
         for code in prior:
@@ -526,7 +578,9 @@ class UniversityKnowledge:
             if re.search("앞(?:쪽|의)?과목|첫(?:째|번째)|처음(?:것|과목)",q):omit=0
             elif re.search("뒤(?:쪽|의)?과목|두번째|나중에말한",q):omit=1
         additional=[k for k in ("competency","related_department") if re.search(EXPLICIT_FIELDS[k],q)]
-        return {"op":"ordered_courses","subjects":subjects,"ids":ids,"codes":prior,"omit":omit,"additional_columns":additional}
+        sums=[h for h in ("이론시수","실기시수") if h[:2] in q] if sum_hours else []
+        return {"op":"ordered_courses","subjects":subjects,"ids":ids,"codes":prior,"omit":omit,"additional_columns":additional,
+                **({"sum_hours":sums} if sums else {})}
 
     def policy_section(self,question):
         q=norm(question)
@@ -561,8 +615,19 @@ class UniversityKnowledge:
                 plan["equal_attempt_credits"]=amounts[0]
         return plan
 
+    def department_location(self,question,subjects=()):
+        q=norm(question)
+        if not (re.search("첫(?:페이지|쪽|면)|시작(?:페이지|쪽|면)|어느(?:페이지|쪽|면)에서시작",q)
+                or "목차" in q and re.search("pdf|뷰어|물리|인쇄|쪽수|몇면|몇쪽",q)):
+            return None
+        named=departments(self.knowledge,question) or list(subjects)
+        scopes=[s for s in self.scopes if s["kind"] in DEPARTMENTS and s["title"] in named]
+        if len(scopes)!=1:return None
+        return {"op":"department_location","subjects":named,"scope_id":scopes[0]["id"]}
+
     def select(self,question,previous=""):
         q=norm(question)
+        if location:=self.department_location(question):return location
         historic=self.historical_credits.plan(question,previous)
         page=PAGE.search(question)
         if page and "발췌" not in q and (int(page[1])>19 or re.search("전체편람|원본pdf|전체pdf|인쇄쪽|인쇄면|책자",q)):
@@ -578,6 +643,9 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if (self.integrated_major_rules and re.search("통합학부|주트랙|부트랙",q) and "융합전공" in q
+                and re.search("선택|의무|추가|이수해야|꼭|전과|편입|트랙제",q)):
+            return {"op":"integrated_major_rule","subjects":[],"ids":self.integrated_major_rules,"question":question}
         if plan:=self.foundation_waiver_plan(question):return plan
         if choice:=self.catalogue_value_choice(question):return choice
         if comparison:=self.catalogue_size_and_requirement(question):return comparison
@@ -588,7 +656,7 @@ class UniversityKnowledge:
             if comparison:return {**comparison,"op":"illustrative_shortfall","stated":amount}
         if not page and RECOMMENDATION.search(q):
             if rec:=recommended_course_plan(self,question,departments(self.knowledge,question)):return rec
-        if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩",q) and self.certification_limits):
+        if ("산학협력인증" in q and re.search("구분|분야|서로다른|중복|두과목|한과목씩|두종류|조합|두실습",q) and self.certification_limits):
             return {"op":"certification_limit","subjects":[],"ids":self.certification_limits,"question":question}
         if specific:=self.handbook.program_plan(question,q):
             # A program title may occur inside one course name. A single program's
@@ -694,7 +762,11 @@ class UniversityKnowledge:
         field=credit_field(question,self.knowledge)
         requested=departments(self.knowledge,question) if field else []
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
-            tracks=[x for x in ("단일전공","부전공","복수전공","연계전공","융합전공") if x in q]
+            tracks=[x for x in TRACKS if x in q]
+            if tracks and re.search("비교|차이|같은폭|어느쪽",q):
+                for t in TRACKS:
+                    if t not in tracks and re.search(re.escape(t.removesuffix("전공"))+r"(?:에서|로가면|표|유형|일때)",q):
+                        tracks.append(t)
             rows=[k for dep in requested for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조"
                   and (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
             if rows:return {"op":"tracks","subjects":requested,"ids":rows,"fields":[field]}
@@ -765,6 +837,18 @@ class UniversityKnowledge:
         from .citations import relevant_candidates
 
         packet,rows=self.retrieve(plan)
+        if plan["op"]=="courses" and (hours:=compare_course_hours(question,packet.get("요청 과목의 편성표 값",[]))):
+            packet["과목표 시수 비교"]=hours
+        if plan["op"]=="tracks" and len(packet.get("2026창원캠퍼스편람",[]))==1:
+            q=norm(question);r=packet["2026창원캠퍼스편람"][0]
+            keys=("전공합계","졸업잔여학점","졸업총학점","교양합계")
+            if ("졸업잔여" in q and re.search("전공(?:소계|합계|계)",q)
+                    and re.search("교양.{0,4}(?:제외|빼|뺀)",q) and all(isinstance(r.get(k),(int,float)) for k in keys)):
+                major,rem,total,gen=(r[k] for k in keys)
+                packet["학점구조 산술 대조"]={"학과":r["학과"],"이수유형":r["이수유형"],
+                    "전공과 졸업잔여의 합":f"{major:g} + {rem:g} = {major+rem:g}",
+                    "총학점에서 교양을 뺀 값":f"{total:g} − {gen:g} = {total-gen:g}",
+                    "두 결과가 일치":major+rem==total-gen}
         if plan["op"]=="search" and not relevant_candidates(question,rows,set()):
             alternative=self.catalog_lookup(question,plan.get("subjects",())) or self.handbook.recover(question)
             if alternative and alternative.get("ids"):
@@ -796,6 +880,8 @@ class UniversityKnowledge:
                       if k not in plan["ids"] and offering(self.units[k]) in absent]
         if alternatives:
             packet,rows=self.retrieve(dict(plan,ids=[*plan["ids"],*alternatives]))
+            if hours:=compare_course_hours(question,packet.get("요청 과목의 편성표 값",[])):
+                packet["과목표 시수 비교"]=hours
         remaining=missing(rows)
         before=sorted({k for gaps in absent.values() for k in gaps})
         after=sorted({k for gaps in remaining.values() for k in gaps})
@@ -816,6 +902,18 @@ class UniversityKnowledge:
             return {"학기별 강의정보 확인":{"실시간 확인이 필요한 항목":plan["current"],"확인처":office,
                     "함께 요청한 편람 편성 항목":checked.get("2026창원캠퍼스편람",[])}},rows
         with self.knowledge.session() as s:
+            if op=="department_location":
+                loc=run(s,"""MATCH (scope:UniversityScope {id:$id})-[:COVERS]->(p:UniversityPage)
+                    WHERE p.physical=scope.start
+                    RETURN scope.title AS title,p.id AS id,p.physical AS page,p.printed AS printed""",id=plan["scope_id"]).single()
+                if not loc:return {},[]
+                facts={"학과·전공":loc["title"],"PDF 뷰어의 첫 면":loc["page"]}
+                refs=[{"id":loc["id"],"page":loc["page"]}]
+                if loc["printed"] is not None:
+                    facts["편람에 인쇄된 첫 쪽"]=loc["printed"]
+                    keys=[key for name,key in self.contents_lines.get(loc["printed"],()) if name==norm(loc["title"])]
+                    if keys:refs.extend(r.data() for r in run(s,"MATCH (u:UniversityEvidence) WHERE u.id IN $ids RETURN u.id AS id,u.page AS page",ids=keys))
+                return {"교육과정 시작 위치":facts},refs
             if op=="catalogue_size_and_requirement":
                 rows=[entry["r"] for entry in run(s,FETCH,ids=plan["ids"])]
                 table=next((r for r in rows if r["id"]==plan["table_id"]),{})
@@ -917,6 +1015,7 @@ class UniversityKnowledge:
             ordered=[]
             columns={label:k for label,k in COURSE_FIELDS.items()
                      if k not in ("competency","related_department") or k in plan.get("additional_columns",())}
+            columns.update({h:HOUR_FIELDS[h] for h in plan.get("sum_hours",())})
             for code in plan["codes"]:
                 options=[]
                 for row in actual:
@@ -927,6 +1026,8 @@ class UniversityKnowledge:
                         options.append(entry)
                 ordered.append(options[0] if len(options)==1 else {"학수번호":code,"편성표의 서로 다른 행":options})
             facts={"대화에서 학생이 지정한 순서의 과목":ordered}
+            if plan.get("sum_hours") and all(isinstance(r.get(h),(int,float)) for r in ordered for h in plan["sum_hours"]):
+                facts["지정한 두 과목의 시수 합계"]={h:f'{sum(r[h] for r in ordered):g}시수' for h in plan["sum_hours"]}
             if all("학점" in row for row in ordered):
                 total=sum(r["학점"] for r in ordered)
                 facts["두 과목의 편성학점 합계"]=total
@@ -941,6 +1042,18 @@ class UniversityKnowledge:
         if op=="collective_required":return collective_obligation_packet(plan,actual,track_values),actual
         if op=="required" and plan.get("credit_condition"):return credit_filtered_required(plan,actual)
         if op=="department_table":return table_packet(plan,actual),actual
+        if op=="integrated_major_rule":
+            facts=[]
+            for row in actual:
+                lines=row["text"].splitlines()
+                start=next((i for i,v in enumerate(lines) if "통합학부" in v and "융합전공" in v),None)
+                if start is not None:
+                    text=" ".join(lines[start:])
+                    if "트랙" in plan["question"] and not re.search("전과|편입|예외|교직|ROTC",plan["question"],re.I):
+                        rule=re.search(r"트랙으로\s*운영[^.]+부트랙[^.]+",text)
+                        if rule:text=rule[0]
+                    facts.append(text)
+            return {"통합학부의 융합전공 이수 규정":facts},actual
         if op=="historical_credits":return historical_packet(plan,actual),actual
         if op in ("track_options","illustrative_shortfall"):
             label=next(k for k,v in TRACK_FIELDS.items() if v==plan["field"])

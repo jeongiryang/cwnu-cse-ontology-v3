@@ -619,6 +619,7 @@ class HandbookSections:
                     if applies and exam and local:
                         criteria={"적용 인증":applies[0],"공통 시험 기준":exam[0],
                                   "최소 등급":int(exam[1]),"학과별 적용 조건":local[0]}
+                        criteria["선택인증 의무"]=False
                         if re.search(r"대체\s*이수\s*요건\s*없",text):
                             criteria["다른 인증으로 대체 가능"]=False
                         levels={int(v) for v in re.findall(r"(?:topik|한국어능력시험)(?:성적|등급)?(?:은|는|이|가)?(\d+)급",q)}
