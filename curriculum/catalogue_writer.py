@@ -340,9 +340,17 @@ def exam_score_fields(question, rules):
 def recommendation_row_fields(question, table):
     """Carry the graph row's identity and each requested column through generation."""
     rows = table.get("조회한 행", [])
-    if (len(rows) != 1 or "이 학과의 권장표에서 찾지 못한 과목" in table
-            or "이 표의 이수 성격" in table):
-        return []
+    if "이 학과의 권장표에서 찾지 못한 과목" in table or "이 표의 이수 성격" in table:return []
+    if len(rows)>1 and all(set(row)=={"표의 학과","교과목명","이수학기"} for row in rows):
+        sections=[]
+        for row in rows:
+            term=labelled_value("편성학기",row["이수학기"])
+            if not term or not row["교과목명"] or not row["표의 학과"]:return []
+            data={"교과목":row["교과목명"],"이 시기를 권장하는 학과":row["표의 학과"],"권장 이수 시기":term}
+            anchors=[row["교과목명"],term,("권장","추천"),*row["표의 학과"]]
+            sections.append(("이 학과들이 해당 과목을 언제 이수하도록 권장하는지 간결하게 설명한다. 비어 있는 학년은 추정하지 않는다.",data,anchors))
+        return sections
+    if len(rows)!=1:return []
     row = rows[0]
     columns = set(row) - {"교과목명", "학수번호", "표의 학과"}
     if not columns <= {"학점", "시수", "이수학기"} or not row.get("교과목명"):
@@ -365,7 +373,7 @@ def recommendation_row_fields(question, table):
         if not term:
             return []
         data["권장 이수 시기"] = term
-        anchors.append(term)
+        anchors.extend([term,("권장","추천")])
     if len(anchors) == 1:
         return []
     instruction = ("조회된 교과목명으로 문장을 시작하고 요청된 각 열의 값을 함께 안내한다. "
@@ -832,6 +840,35 @@ def foundation_waiver_fields(question,facts):
                          "추가 이수해야 한다고 안내한다. 학과별 교양 총학점 기준은 이 문장에서 생략한다.",
                          {"면제 효과 원문":facts["면제 효과 원문"],"다른 교양으로 이수할 학점":credits},
                          [str(credits)+"학점","교양",("인정되지","인정되는","부여되지","인정받","학점인정","부여되는","취득되는","인정하지")]))
+    return sections
+
+
+def corrected_course_cells(question,evidence):
+    text=re.sub(r"\s+","",unicodedata.normalize("NFKC",question))
+    if not re.search(r"(?:틀린|잘못(?:된|적은)|고칠|고쳐야할|수정할)(?:칸|항목|값|부분)",text):
+        return []
+    rows=evidence.get("원문행") or evidence.get("요청 과목의 편성표 값") or []
+    if len(rows)!=1 or evidence.get("계산·조회결과"):return []
+    row=rows[0]
+    number=r"(\d+(?:\.\d+)?)"
+    prefixes={"학점":r"(?:편성)?학점","이론시수":r"이론(?:시수|시간)?","실기시수":r"(?:실기|실습)(?:시수|시간)?",
+              "실습기간(주)":r"실습기간"}
+    entered={}
+    for column,prefix in prefixes.items():
+        if not isinstance(row.get(column),(int,float)):continue
+        amount=re.search(prefix+r"(?:은|는|이|가|을|를|:|：)?"+number,text)
+        if not amount and column=="학점":amount=re.search(number+"학점",text)
+        if amount:entered[column]=float(amount[1])
+    if len(entered)<2:return []
+    changed=[column for column,value in entered.items() if row[column]!=value]
+    if not changed:
+        return [("학생이 옮겨 적은 요청 항목이 모두 편람과 일치하는지 한 문장으로 답한다.",
+                 {"대조한 열":list(entered),"기입한 값이 모두 일치":True},[("일치","모두맞","틀린칸이없","수정할필요")])]
+    sections=[]
+    for column in changed:
+        data={"수정할 칸":column,"편람에서 조회한 값":labelled_value(column,row[column])}
+        label="이론" if column=="이론시수" else "실기" if column=="실기시수" else column
+        sections.append(("수정할 칸의 이름과 편람에 적힌 올바른 값을 단위와 함께 학생에게 알려준다.",data,[label,data["편람에서 조회한 값"]]))
     return sections
 
 

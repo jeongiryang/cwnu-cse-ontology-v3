@@ -143,10 +143,18 @@ def catalogue_owners(university, subjects, codes):
 
 def minor_mark_plan(university, question, subjects, codes):
     q=norm(question)
-    if ("부전공" not in q or not re.search("부전공필수|부전공표시|부전공(?:학생|하는)|※",q)
+    compare_tracks=bool(re.search("단일전공|주전공|본전공",q))
+    if ("부전공" not in q or not re.search("필수|의무|반드시|※" if compare_tracks else "부전공필수|부전공표시|부전공(?:학생|하는)|※",q)
             or any(y not in ("26","2026") for y in re.findall(r"(?<!\d)((?:19|20)?\d{2})(?=학번|학년도)",q))
-            or re.search("단일전공|주전공|본전공|대체|면제|성적표|부전공능력|학년|학기|학점|시수|폐지|경과",re.sub(r"(?:20)?26학년도", "", q))):
+            or re.search("대체|면제|성적표|부전공능력|학년|학기|학점|시수|폐지|경과",re.sub(r"(?:20)?26학년도", "", q))):
         return None
+    if compare_tracks:
+        names=university.named_courses(question)
+        if len(names)>1 or (not names and not codes):return None
+        rows=university.course_evidence(question,subjects,include_common=False)
+        bound={university.units[k].get("code") for k in rows}
+        if len(bound)!=1 or None in bound or not set(codes)<=bound:return None
+        codes=bound
     subjects=catalogue_owners(university,subjects,codes)
     if len(subjects)!=1:return None
     local=[university.units[k] for k in university.by_dept[subjects[0]]]
@@ -166,14 +174,14 @@ def minor_mark_plan(university, question, subjects, codes):
     ids=[];track_for={}
     for row in local:
         if row["kind"]!="교과목" or row["chapter"]!="전공 교육과정" or not row.get("code"):continue
-        if "※" not in row["name"] and row["code"] not in asked:continue
+        if row["code"] not in asked and (compare_tracks or "※" not in row["name"]):continue
         header=next((entry for entry in reversed(legends) if entry[0]<=row["page"]),None)
         if not header or selected and header[2] not in selected:continue
         ids.extend((header[1],row["id"]))
         track_for[row["id"]]=header[2]
     if not ids or not asked.issubset(university.units[k].get("code") for k in track_for):return None
     return {"op":"minor_mark","ids":list(dict.fromkeys(ids)),"subjects":subjects,"given_codes":sorted(asked),
-            "track_for":track_for}
+            "track_for":track_for,"compare_tracks":compare_tracks}
 
 
 def minor_mark_packet(plan, rows):
@@ -185,6 +193,7 @@ def minor_mark_packet(plan, rows):
         marked="※" in row["name"]
         if key not in entries or marked:
             entry={"학수번호":row["code"],"과목명":row["name"].rstrip(" ※"),"부전공 필수 표시":marked}
+            if plan.get("compare_tracks"):entry["주전공 편성표 이수구분"]=row["category"]
             if group:entry["트랙"]=group
             entries[key]=entry
     return {"부전공 편성표 표시 대조":{"학과":plan["subjects"][0],"범례":[r["text"] for r in rows if r["kind"]=="본문"],

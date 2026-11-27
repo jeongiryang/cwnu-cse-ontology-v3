@@ -6,7 +6,7 @@ import re
 from time import perf_counter
 
 from .course_planning import ordered
-from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
+from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, corrected_course_cells, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
                                foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields, table_headcount_fields)
 from .offering_answers import offering_answer_fields
@@ -335,7 +335,7 @@ def writer_input(question, payload, pages, interview=False):
     if details:=evidence.get("부전공 편성표 표시 대조"):
         system=("교육과정 편성표 범례의 적용 대상을 기준으로 부전공 이수 의무를 설명한다. "
                 "질문에 지정된 과목이 있으면 해당 표시 여부를 답하고, 목록을 요청하면 해당하는 과목을 모두 쓴다. "
-                "트랙이 나뉘면 트랙별로 안내한다.")
+                "트랙이 나뉘면 트랙별로 안내한다. 주전공 이수구분도 있으면 해당 학과 및 과목을 밝히고 두 유형의 필수 여부를 각각 설명한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(details,ensure_ascii=False)}]
     if details:=evidence.get("편성표 전공필수와 이수유형의 의무 대조"):
         system=("학생이 물은 학과의 지정 전공필수 이수 의무와 해당 이수유형의 학점 기준을 간결히 답한다. "
@@ -925,7 +925,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=table_headcount_fields(evidence) or service_scope_fields(evidence)
+    sections=table_headcount_fields(evidence) or service_scope_fields(evidence) or corrected_course_cells(question,evidence)
     applied=evidence.get("계산·조회결과",{})
     if applied.get("예외대상범위") and applied.get("컴퓨터공학과의재직개인자동면제") is False:
         policy=applied.get("조교 규정") or []

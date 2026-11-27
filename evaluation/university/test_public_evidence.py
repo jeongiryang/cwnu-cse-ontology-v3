@@ -55,6 +55,28 @@ class PublicEvidence(unittest.TestCase):
         self.assertEqual(credit[1],{"미확정 행 제외 후 인정 총학점":"117학점","전공필수 학점":"18학점"})
         self.assertEqual(decisions[1]["판정 항목별 결과"],{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"})
 
+    def test_named_liberal_area_is_a_requested_column_even_if_the_guess_is_wrong(self):
+        from curriculum.university_query import requested_course_fields
+        areas={"생태와환경","문학과예술"}
+        observed=requested_course_fields("가문학과예술로분류되는지담당학과도궁금해요",areas)
+        self.assertEqual(set(observed),{"area","related_department"})
+        self.assertNotIn("area",requested_course_fields("담당학과와편성학점만",areas))
+
+    def test_only_wrong_course_columns_are_returned_with_the_printed_values(self):
+        from curriculum.catalogue_writer import corrected_course_cells
+        rows={"원문행":[{"과목":"실습 교과","학점":2.5,"이론시수":1,"실기시수":3}]}
+        plan=corrected_course_cells("이 수업은 2.5학점, 이론 3시수, 실기 1시수로 적었는데 잘못된 칸만 알려줘.",rows)
+        self.assertEqual([(v["수정할 칸"],v["편람에서 조회한 값"]) for _,v,_ in plan],[("이론시수","1시수"),("실기시수","3시수")])
+        same=corrected_course_cells("이론 1시수, 실기 3시수로 썼어. 고칠 값이 있어?",rows)
+        self.assertTrue(same[0][1]["기입한 값이 모두 일치"])
+        self.assertFalse(corrected_course_cells("이 수업의 학점과 시수는?",rows))
+
+    def test_missing_amended_notice_requests_the_notice_text(self):
+        from curriculum.distilled import record_service
+        result=record_service("장학 공고가 수정됐다는데 정정된 부분을 못 가져왔어요. 지금 정해진 값은요?")
+        self.assertIn("본문",result["확인할 자료"])
+        self.assertIsNone(record_service("수강정정 기간에 바뀐 내용을 원문에 적었는데 확인해 주세요."))
+
     def test_conjoined_decision_labels_can_share_only_their_actual_status(self):
         from curriculum.catalogue_writer import ledger_statement_matches
         same={"판정 항목별 결과":{"학점·과목 이수요건":"확인 필요","졸업인증":"확인 필요"}}
@@ -121,7 +143,7 @@ class PublicEvidence(unittest.TestCase):
 
     def test_current_teacher_is_not_the_scheduled_semester(self):
         from curriculum.university_query import UniversityKnowledge
-        graph=SimpleNamespace(named_courses=lambda _:["예시과목"],knowledge=None,
+        graph=SimpleNamespace(named_courses=lambda _:["예시과목"],knowledge=None,liberal_areas=set(),
                               course_evidence=lambda *_:["row"])
         with patch("curriculum.university_query.departments",return_value=[]):
             only=UniversityKnowledge.current_offering(graph,"예시과목의 이번 학기 담당 교수는?")
@@ -132,7 +154,7 @@ class PublicEvidence(unittest.TestCase):
 
     def test_closure_and_practice_hours_use_their_own_sources(self):
         from curriculum.university_query import UniversityKnowledge
-        graph=SimpleNamespace(named_courses=lambda _q:[],knowledge=None,course_evidence=lambda *_:["course"])
+        graph=SimpleNamespace(named_courses=lambda _q:[],knowledge=None,liberal_areas=set(),course_evidence=lambda *_:["course"])
         with patch("curriculum.university_query.departments",return_value=[]):
             mixed=UniversityKnowledge.current_offering(graph,"합창7(종합설계)(MUA0739)에서 실기가 몇 시수인지요. 이 수업이 이번 주 폐강 확정인지도 봐 주세요.")
             current=UniversityKnowledge.current_offering(graph,"폐강 문자를 지웠어요. 바로 오늘 폐강이 결정된 분반 목록을 보내 주세요.")

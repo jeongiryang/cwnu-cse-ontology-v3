@@ -113,7 +113,7 @@ def missing_scope(knowledge,question,audit):
     if handbook and (handbook.rule_chapter(question) or handbook.named_program(q)):
         return "",[]
     catalog_lookup=getattr(uni,"catalog_lookup",None)
-    if catalog_lookup and (plan:=catalog_lookup(question)) and (plan.get("verify_offering") or plan.get("course_obligation")):
+    if catalog_lookup and (plan:=catalog_lookup(question)) and (plan.get("verify_offering") or plan.get("course_obligation") or plan.get("compare_tracks")):
         return "",[]
     if (comparison:=getattr(uni,"catalogue_size_and_requirement",None)) and comparison(question):return "",[]
     field=credit_field(question,knowledge)

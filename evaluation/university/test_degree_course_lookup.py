@@ -1065,6 +1065,19 @@ class DegreeCourseLookup(unittest.TestCase):
         self.assertTrue({"민법총칙","헌법1","형법총론"}<=names)
         self.assertTrue(any(r["kind"]=="본문" and "부전공" in r["text"] for r in sources))
 
+    def test_two_program_obligations_use_the_exact_course_and_its_legend(self):
+        from curriculum.context_resolution import missing_scope
+        for title, single, marked in (("컴퓨터그래픽스","전공선택",False),("컴퓨터구조","전공필수",True)):
+            question=f"{title}가 단일전공과 부전공에서 각각 필수인가요?"
+            if marked:question="컴퓨터공학과 "+question
+            self.assertEqual(missing_scope(self.uni.knowledge,question,None),("",[]))
+            plan=self.uni.select(question)
+            packet,sources=self.uni.retrieve(plan)
+            row,=packet["부전공 편성표 표시 대조"]["질문에 지정된 과목"]
+            self.assertEqual(("".join(row["주전공 편성표 이수구분"].split()),row["부전공 필수 표시"]),(single,marked))
+            self.assertTrue(any(r["kind"]=="본문" for r in sources))
+            self.assertTrue(all(r["name"].rstrip(" ※")==title for r in sources if r["kind"]=="교과목"))
+
     def test_semester_in_one_strip_of_a_merged_course_is_present_in_the_offering(self):
         plan=self.uni.select("표준현장실습4는 3학년에 몇 학기에 신청할 수 있나요?")
         packet,sources=self.uni.retrieve(plan)

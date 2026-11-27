@@ -5,22 +5,46 @@ import json
 import os
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from curriculum import web
+from curriculum import web, writer_evidence
 from curriculum.models import RC12_TAG
 
 
 class WriterObserver:
     def __init__(self):
         self.roles={"answer":SimpleNamespace(model=RC12_TAG)}
+        self.project_service=writer_evidence.service_scope_fields
+        self.reset()
+
+    def reset(self):
         self.last=None
+        self.service_packet=None
+        self.sentences=[]
+
+    def observe_service(self,evidence):
+        sections=self.project_service(evidence)
+        if sections:self.service_packet=evidence
+        return sections
 
     async def stream(self, messages, **options):
         self.last=messages
-        yield "모의"
-        yield " 출력"
+        sentence="모의 출력"
+        if self.service_packet:
+            fields=json.loads(messages[-1]["content"])
+            if department:=fields.get("개인 성적표 판정을 지원하는 유일한 학과"):
+                sentence=f"개인 성적표 판정은 {department} 학생에게만 제공됩니다."
+            elif "다른 사람의 자료 열람 기능" in fields:
+                sentence="다른 사람의 자료는 조회할 수 없습니다."
+            else:
+                sentence=" ".join(", ".join(v) if isinstance(v,list) else str(v) for v in fields.values())
+        self.sentences.append(sentence)
+        wire=json.dumps({"문장":sentence},ensure_ascii=False) if options.get("schema") else sentence
+        middle=len(wire)//2
+        yield wire[:middle]
+        yield wire[middle:]
 
 
 @unittest.skipUnless(os.environ.get("V3_UNIVERSITY_GRAPH")=="1" and os.environ.get("V3_NEO4J_CONFIG"),
@@ -33,10 +57,13 @@ class PersonalScope(unittest.TestCase):
         cls.models=web.app.state.models
         cls.observer=WriterObserver()
         web.app.state.models=cls.observer
+        cls.service_probe=patch.object(writer_evidence,"service_scope_fields",cls.observer.observe_service)
+        cls.service_probe.start()
         cls.root=Path(__file__).resolve().parents[2]
 
     @classmethod
     def tearDownClass(cls):
+        cls.service_probe.stop()
         web.app.state.models=cls.models
         cls.client.__exit__(None,None,None)
 
@@ -50,14 +77,18 @@ class PersonalScope(unittest.TestCase):
     def ask(self,question,ticket=None,room=None):
         payload={"question":question,"conversation_id":room}
         if ticket:payload["audit_id"]=ticket
-        self.observer.last=None
+        self.observer.reset()
         response=self.client.post("/api/chat",json=payload)
         response.raise_for_status()
         events=[(a[7:],json.loads(b[6:])) for part in response.text.strip().split("\n\n") for a,b in [part.splitlines()]]
         self.assertEqual(events[-1][0],"done",str(events[-1])[:400])
-        self.assertEqual("".join(v["text"] for tag,v in events if tag=="delta"),"모의 출력")
+        self.assertTrue(self.observer.sentences)
+        self.assertEqual("".join(v["text"] for tag,v in events if tag=="delta")," ".join(self.observer.sentences))
         self.assertEqual(events[-1][1]["trace"]["writer"]["source"],"model_stream")
-        return events[-1][1]["trace"],self.observer.last[-1]["content"],dict(events)["conversation"]["id"]
+        observed=self.observer.last[-1]["content"]
+        if self.observer.service_packet is not None:
+            observed="\n근거·계산값\n"+json.dumps(self.observer.service_packet,ensure_ascii=False)
+        return events[-1][1]["trace"],observed,dict(events)["conversation"]["id"]
 
     def test_all_departments_can_read_public_policy(self):
         options=self.client.get("/api/departments").json()

@@ -144,6 +144,10 @@ def is_public_course_question(knowledge,question,q):
 def record_service(question):
     """Account and workbook handling are app functions independent of the applicant's department."""
     q=canonical(question)
+    if re.search("공지|공고|정정문",q) and re.search(r"(?:정정|수정|변경)(?:된|됐|되었)|바뀐",q):
+        missing=re.search(r"(?:부분|내용|본문|원문)(?:은|는|을|를)?(?:안가져|못가져|없|못봤|모르)",q)
+        if missing:
+            return {"처리":"최신 공지 내용 확인 필요","확인할 자료":"해당 공지에서 정정된 부분의 본문이나 원문"}
     if re.search("등록금|학비|수업료",q) and not re.search("이수요건|졸업기준|납부규정|납부기준",q):
         transaction=re.search(r"(?:수납|입금|이체|납부).{0,6}(?:처리[되돼됐]|완료[되돼됐]|내역|확인됐)",q)
         invoice=re.search("고지서|납부서",q) and re.search("차액|청구액|얼마|더내",q) and re.search("붙었|청구됐|이번|제고지서|내고지서",q)

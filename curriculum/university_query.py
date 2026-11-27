@@ -88,6 +88,13 @@ def grams(text):
     return {g for w in words for g in ([w]+[w[i:i+2] for i in range(len(w)-1)])}
 
 
+def requested_course_fields(text,areas):
+    fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,text)]
+    if "area" not in fields and any(re.search(re.escape(area)+r"(?:으?로|에|인지|맞|인가|쪽|이야|야|이니)",text) for area in areas):
+        fields.append("area")
+    return fields
+
+
 def compare_course_hours(question,rows):
     """Compare only the named courses' printed numeric columns, never weekly hours with weeks."""
     q=norm(question)
@@ -229,6 +236,7 @@ class UniversityKnowledge:
         self.repeat_rules=[]
         self.cohort_rules=[]
         self.foundation_offerings=[]
+        self.liberal_areas=set()
         self.eligibility_notes=defaultdict(list)
         self.track_total_examples=defaultdict(dict)
         self.college_fields={}
@@ -243,6 +251,8 @@ class UniversityKnowledge:
                 self.track_total_examples[r["track"]].setdefault(r["total"],k)
             if r["kind"]=="교과목":
                 self.by_code[r["code"]].append(k)
+                if r["chapter"]=="교양 교육과정" and r.get("area"):
+                    self.liberal_areas.add(norm(r["area"]))
                 title=r["name"].rstrip(" ※*†‡")
                 # A parenthesized Latin subtitle can be omitted when asking for the Korean course.
                 bare=re.sub(r"\s*\([A-Za-z][A-Za-z\d\s./&-]*\)$","",title)
@@ -370,7 +380,7 @@ class UniversityKnowledge:
         for name in names:rest=rest.replace(name," ")
         # The date of an administrative event is not the course placement or practice period.
         rest=re.sub(r"(?:이번|지난|다음|해당|현재|올|다가오는)(?:정규)?(?:학기|주)","",rest)
-        fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        fields=requested_course_fields(rest,self.liberal_areas)
         if "practical_weeks" in fields and not re.search(r"실습기간|몇주|주수|주차",rest):
             fields.remove("practical_weeks")
         scope=departments(self.knowledge,question) or list(subjects)
@@ -449,6 +459,9 @@ class UniversityKnowledge:
         if not names and not codes:return None
         if len(set((a.upper(),b) for a,b in codes))>1:return None
         rest=norm(question)
+        if "부전공" in rest and re.search("단일전공|주전공|본전공",rest):
+            scope=departments(self.knowledge,question) or list(subjects)
+            if plan:=minor_mark_plan(self,question,scope,[a.upper()+b for a,b in codes]):return plan
         if restricted_offerings(self.knowledge,rest):return None
         for name in names:rest=rest.replace(name," ")
         rest=rest.replace("학쩜","학점")
@@ -466,7 +479,7 @@ class UniversityKnowledge:
                 requested=[key for key,pattern in (("학년","학년"),("학기","학기"),("로드맵의 전공능력 열","능력|어느열")) if re.search(pattern,rest)]
                 return {"op":"roadmap_cells","ids":ids,"subjects":scope,"requested":requested or ["학년","학기","로드맵의 전공능력 열"],
                         "all_departments":bool(re.search("전부|모든학과|학과별로모두|전체목록",rest))}
-        fields=[key for key,pattern in EXPLICIT_FIELDS.items() if re.search(pattern,rest)]
+        fields=requested_course_fields(rest,self.liberal_areas)
         current_year=student_year(rest)
         if current_year:
             if "year" not in fields:fields.append("year")
