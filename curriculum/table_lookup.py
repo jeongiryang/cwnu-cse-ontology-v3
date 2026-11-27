@@ -188,10 +188,15 @@ def scoped_lookup(knowledge,question):
                             courses,["minor_required"])
     if not courses and re.search("과목|전공필수|학수번호",q):
         codes=re.findall(r"(?<![A-Za-z0-9])([A-Za-z]{2,5}[0-9]{4})(?![A-Za-z0-9])",question)
-        if codes and all(code.upper() not in {c["course_code"] for c in knowledge.courses} for code in codes):
-            return table_answer(dict(편성표에서미확인=codes),
-                                [{"id":ident} for ident in dict.fromkeys(c["id"].split(":table:")[0] for c in knowledge.courses)],
-                                ["checked_catalog_codes"])
+        if codes:
+            university = getattr(knowledge, "university", None)
+            excerpt_codes = {row["course_code"] for row in knowledge.courses}
+            searched = list(dict.fromkeys(code.upper() for code in codes))
+            if all(code not in excerpt_codes and not (university and university.by_code.get(code)) for code in searched):
+                count = sum(map(len, university.by_code.values())) if university else len(knowledge.courses)
+                scope = "2026학년도 창원캠퍼스 교육과정 편람" if university else "컴퓨터공학과 교육과정 발췌"
+                return table_answer({"조회한코드": searched, "조회한과목행수": count,
+                                     "조회범위": scope, "일치한행수": 0}, [], ["checked_catalog_codes"])
     if re.search("0학점|영학점|무학점", q) and re.search("따로|별도|반드시|이수.{0,4}기록|기록.{0,4}필요", q) and not re.search("부전공|복수전공|대체|시수", q):
         zero = [r for r in knowledge.courses if r.get("credits") == 0 and r.get("category") == "전공필수"
                 and (r in courses or (r["course_name"] == "졸업논문" and "논문" in q))]

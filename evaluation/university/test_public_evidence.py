@@ -8,6 +8,30 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_compared_capacities_keep_their_grade_in_both_word_orders(self):
+        from curriculum.catalogue_writer import competency_statement_matches
+        source = {"자료분석능력":"높음", "의사소통능력":"적음"}
+        levels = "자료분석능력은 높음, 의사소통능력은 적음입니다. "
+        for sentence in ("자료분석능력의 연계성이 의사소통능력보다 높습니다.",
+                         "의사소통능력보다 자료분석능력의 연계성이 높습니다."):
+            self.assertTrue(competency_statement_matches(source, levels+sentence))
+        self.assertFalse(competency_statement_matches(source, levels+"자료분석능력이 의사소통능력보다 낮습니다."))
+        self.assertFalse(competency_statement_matches(source, "자료분석능력은 적음이고 의사소통능력은 높음입니다."))
+
+    def test_department_counts_attach_to_their_column_even_without_ordinal_decoration(self):
+        from curriculum.catalogue_writer import column_quantities_match
+        source = {"② 실무 설계 역량 능력":"4과목","③ 자료 분석 역량 능력":"15학점"}
+        self.assertTrue(column_quantities_match(source, "자료 분석은 15학점, 실무 설계는 4개 과목입니다."))
+        self.assertTrue(column_quantities_match(source, "실무 설계와 자료 분석은 각각 4과목과 15학점입니다."))
+        self.assertFalse(column_quantities_match(source, "실무 설계는 15학점이고 자료 분석은 4과목입니다."))
+        self.assertFalse(column_quantities_match(source, "실무 설계는 4학점이고 자료 분석은 15과목입니다."))
+
+    def test_personal_decisions_and_general_rules_about_certification_are_distinct(self):
+        from curriculum.distilled import record_service
+        self.assertIsNotNone(record_service("동기의 졸업인증 승인일을 조회할 수 있나요?"))
+        self.assertIsNotNone(record_service("졸업인증 처리가 끝났는지 제 접수 기록 없이 알 수 있어요?"))
+        self.assertIsNone(record_service("동기에게 설명하려고 해요. 졸업인증 승인 절차나 일반 기준이 뭐예요?"))
+
     def test_obligation_can_be_stated_as_a_duty_for_each_course(self):
         from curriculum.catalogue_writer import source_statement_matches
         facts={"이수구분":"전공필수","이 과목 개별 이수 필수":True}

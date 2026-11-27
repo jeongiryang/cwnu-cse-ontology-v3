@@ -13,6 +13,34 @@ def cited(knowledge, keys, rows=(), facts=None, fields=()):
     return Answer(evidence, list(rows), list(fields), route="policy", interview_ids=refs, policy_keys=tuple(keys))
 
 
+def linked_course_substitution(knowledge, question, subjects):
+    """Link a proposed replacement to both offerings and the department's interview rule."""
+    from .audit_scope import CSE
+    from .retrieval import norm
+
+    q = canonical(question)
+    if not re.search("대체|대신|갈음|바꿔이수|바꾸어이수", q):
+        return None
+    if (subjects and set(subjects) != {CSE}) or "required_substitution" not in knowledge.interview_policies:
+        return None
+    rows = course_rows(knowledge, question)
+    if len(rows) != 2 or not any(r["category"] == "전공필수" for r in rows):
+        return None
+    university = knowledge.university
+    shared = None
+    for row in rows:
+        code = row["course_code"]
+        ids = (university.by_code.get(code, ()) if code.lower() in q else
+               university.by_name.get(norm(row["course_name"]), ()))
+        departments = {university.units[key]["department"] for key in ids
+                       if university.units[key]["chapter"] == "전공 교육과정"}
+        shared = departments if shared is None else shared & departments
+    if CSE not in shared or not subjects and shared != {CSE}:
+        return None
+    return cited(knowledge, ["required_substitution"], rows,
+                 {"원문상과목간대체승인근거": False}, ["course_name","course_code","category"])
+
+
 def course_frequency_policy(knowledge, question):
     ask = canonical(question.rsplit(" / ",1)[-1])
     if not re.search("몇번|몇회|몇차례|한번|횟수|매학기|학기마다|최소.{0,12}번|회이상", ask):

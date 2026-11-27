@@ -36,6 +36,14 @@ def ungrounded_turn(knowledge, question, history):
             from .audit_scope import PUBLIC
             return {"처리":"캠퍼스별 편람 범위 안내","조회할 수 있는 편람":PUBLIC,
                     "다른 캠퍼스까지 편성 또는 번호 동일 보장":False,"확인 자료":"해당 캠퍼스의 적용 편람"}
+    fragment = re.search(r"(?:잘린|잘라(?:낸|버린|버렸)|잘려|일부분만|일부만).{0,7}(?:메모|사진|표|캡처|보여)|"
+                         r"(?:표제목|열제목|머리글|표머리|열이름|머리말).{0,9}(?:없|빠졌|잘라|잘렸|안보|가려)", q)
+    if fragment and re.search(r"학점|시수|학년|실기|필수|단위|어느과목|무슨과목", q):
+        university = getattr(knowledge, "university", None)
+        named = (university and university.named_courses(question)) or course_rows(knowledge, question)
+        linked = history and history[-1].get("catalogue_focus") and re.search(r"그과목|그수업|방금본|앞서본", q)
+        if not named and not linked and not re.search(r"[a-z]{2,6}[- ]?\d{3,5}", q):
+            return {"처리":"질문 주제 확인","확인할 항목":"표 제목과 열 머리글, 해당 행의 과목명이나 학수번호"}
     if not q and not SOCIAL.fullmatch(canonical(clean_turn(question))):
         return {"처리":"질문 주제 확인"}
     if re.search(r"(?:뭘|뭐를|뭐|무엇을)?(?:묻|물어보|물으|질문하)려(?:고)?(?:했|던)",q) and re.search(r"뭘|뭐|무엇|기억.{0,2}안",q) and not re.search(ACADEMIC,q):

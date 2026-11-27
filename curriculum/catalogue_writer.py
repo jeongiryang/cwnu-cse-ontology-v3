@@ -87,6 +87,40 @@ def printed_counts_match(counts, text):
     return not pending and found==wanted
 
 
+def column_title_aliases(name):
+    title = re.sub(r"^[①-⑳]\s*", "", name).strip()
+    stem = re.sub(r"\s+(?:역량\s*능력|역량|능력)$", "", title).strip()
+    return tuple(dict.fromkeys(v for v in (name, title, stem) if len(v) >= 2))
+
+
+def column_quantities_match(expected, text):
+    """Check each name, unit and amount together. Ordinal decorations are optional."""
+    aliases = {}
+    for title in expected:
+        for spelling in column_title_aliases(title):
+            key = normalized(spelling)
+            aliases[key] = title if key not in aliases or aliases[key] == title else None
+    names = sorted((key for key, name in aliases.items() if name), key=len, reverse=True)
+    if not names:return False
+    text = re.sub(r"(\d+)\s*개\s*(?:교)?과목", r"\1과목", text)
+    value = normalized(text)
+    matches = list(re.finditer("|".join(map(re.escape,names)), value))
+    pending = []
+    seen = {}
+    for i, match in enumerate(matches):
+        pending.append(aliases[match[0]])
+        end = matches[i+1].start() if i+1 < len(matches) else len(value)
+        amounts = re.findall(r"\d+(?:과목|학점|개)", value[match.end():end])
+        if amounts:
+            if len(pending) != len(amounts):return False
+            for name, amount in zip(pending, amounts):
+                if amount.endswith("개"):amount = amount[:-1]+"과목"
+                if normalized(expected[name]) != amount:return False
+                seen[name] = amount
+            pending.clear()
+    return not pending and seen.keys() == expected.keys()
+
+
 def source_statement_matches(data, text):
     if re.search(r"(?:^|[\n.!?]\s*)\s*(?:요구사항|생성(?:할)?\s*문장|시스템\s*(?:지시|프롬프트)|출력\s*(?:양식|지시))\s*[:：]",text,re.M):
         return False
@@ -138,6 +172,8 @@ def source_statement_matches(data, text):
         return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
                     and re.search("이상|충족|만족|넘으면|넘는",value)
                     and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and (quantities:=data.get("능력별로 요청한 값")):
+        return column_quantities_match(quantities, text)
     if isinstance(data,dict) and (counts:=data.get("열별 인원수")):
         if not printed_counts_match(counts,text):return False
         subject=data.get("표시과목")
@@ -531,6 +567,22 @@ def competency_statement_matches(cells, text):
     value = normalized(text)
     names = {normalized(name): grade for name, grade in cells.items()}
     name_pattern = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    # A repeated column in "A의 연계성이 B보다 높다" names the reference for
+    # a comparison. It does not assign the following grade to B.
+    subject = r"(?:의?(?:연계성|연계강도|연계도|등급|강도))?(?:쪽)?(?:은|는|이|가)?"
+    than = r"(?:보다(?:는|도)?|에비해(?:서)?|에비하여)"
+    comparison = r"(?:상대적으로|훨씬|조금|더)?(?P<direction>높|강|낮|약)"
+    first = re.compile(fr"(?P<left>{name_pattern}){subject}(?P<right>{name_pattern}){than}{comparison}")
+    second = re.compile(fr"(?P<right>{name_pattern}){than}(?P<left>{name_pattern}){subject}{comparison}")
+    level_rank = {"없음":0,"적음":1,"높음":2}
+    for pattern in (first, second):
+        for match in pattern.finditer(value):
+            difference = level_rank[names[match["left"]]] - level_rank[names[match["right"]]]
+            higher = match["direction"] in ("높","강")
+            if (higher and difference <= 0) or (not higher and difference >= 0):
+                return False
+            if re.match(r"(?:지|하지|지는|하지는)않|(?:을|할)수없", value[match.end():]):return False
+        value = pattern.sub(" ", value)
     grades = {"높": "높음", "강":"높음", "적": "적음", "낮": "적음", "약":"적음", "없": "없음"}
     token = re.compile(
         rf"(?P<name>{name_pattern})|(?P<grade>[높적낮없](?:음|습|으|고|아|어|지|다|은)|"
@@ -640,8 +692,13 @@ def department_stat_fields(question,table):
                  "합계 반영 횟수가 주어지면 그 횟수와 ‘회’ 단위를 명시한다. 과목 수에는 과목 단위를 붙인다.",data,required)]
     if table.get("표")=="전공능력별 편성 규모" and len(cells)>=2:
         value=normalized(question)
-        keys=[(normalized(name),name) for name in cells]
-        if any(key not in value for key,_ in keys):return []
+        keys=[]
+        for name in cells:
+            aliases = [normalized(spelling) for spelling in column_title_aliases(name)]
+            found = next((key for key in aliases if key in value), None)
+            if not found:return []
+            keys.append((found,name))
+        if len({key for key,_ in keys}) != len(keys):return []
         keys.sort(key=lambda entry:value.index(entry[0]))
         requested={}
         for i,(key,name) in enumerate(keys):
@@ -651,7 +708,8 @@ def department_stat_fields(question,table):
             if fields[0]=="과목수":requested[name]=f'{cells[name]["편성 과목 수"]}과목'
             else:requested[name]=f'{cells[name]["편성 학점"]}학점'
         if not (any(v.endswith("학점") for v in requested.values()) and any(v.endswith("과목") for v in requested.values())):return []
-        return [("각 전공능력명에 연결된 요청값을 단위까지 한 문장으로 답한다.",requested,[*requested,*requested.values()])]
+        return [("각 전공능력명 바로 뒤에 해당 개수 또는 학점을 단위와 함께 쓴다. 표의 순번은 생략해도 된다.",
+                 {"능력별로 요청한 값":requested},[column_title_aliases(name) for name in requested])]
     return []
 
 
@@ -703,7 +761,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","능력별로 요청한 값","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)

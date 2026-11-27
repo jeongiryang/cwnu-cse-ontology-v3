@@ -117,9 +117,8 @@ def passage_packet(facts, document, writing_sources):
 
 
 def academic_payload(knowledge, rows, fields, verified, claims, question):
-    if fields==["checked_catalog_codes"] and claims.get("편성표에서미확인"):
-        return {"전체편성표코드조회":{"조회한코드":claims["편성표에서미확인"],"조회한과목행수":len(knowledge.courses),
-                               "일치한행수":0,"확인한쪽":sorted({r["page"] for r in verified})}}
+    if fields == ["checked_catalog_codes"]:
+        return {"전체편성표코드조회": claims}
     course_only=bool(rows) and all(r.get("kind")=="CourseOffering" for r in rows)
     if course_only and len(rows)>1:rows=ordered(rows,question)
     payload={"원문행":graph_rows(knowledge,rows,fields,verified)}
@@ -231,6 +230,9 @@ def writer_input(question, payload, pages, interview=False):
                          "학기별 수강신청 안내 공지를 확인하도록 안내한다. 날짜, 주소, 절차, 추후 조회 약속을 만들지 않는다.")
         return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(registration,ensure_ascii=False)}]
     service=evidence.get("서비스 범위") or {}
+    if service.get("처리") == "개인별 인증 처리 결과 확인":
+        return [{"role":"system","content":"교육과정 조교로서 개인의 처리 결과에 대한 확인 가능 여부를 한두 문장으로 답한다. 학생 본인이 확인할 자료는 주어진 범위에서만 안내한다. 별도의 필수 서류나 번호를 만들지 않는다."},
+                {"role":"user","content":question+"\n"+json.dumps(service,ensure_ascii=False)}]
     if service.get("처리")=="파일 처리" and "판정결과 이용시간(분)" in service:
         return [{"role":"system","content":"업로드한 파일 자체의 처리·보관 방식과 계산된 판정 결과를 후속 질문에 쓸 수 있는 최대 시간을 구분해 한두 문장으로 답한다."},
                 {"role":"user","content":question+"\n근거·계산값\n"+json.dumps({"서비스 범위":service},ensure_ascii=False)}]
@@ -291,7 +293,10 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":"질문한 이수유형별로 전공합계와 졸업총학점을 짝지어 쓰고 어느 값이 바뀌는지 짧게 비교한다. 같은 값의 주간·야간 학과는 한 번만 설명한다."},
                 {"role":"user","content":json.dumps(grouped,ensure_ascii=False)}]
     if provision:=evidence.get("질문의 대상과 일치한 편람 조항"):
-        return [{"role":"system","content":"편람의 해당 조항으로 질문에 바로 답한다. 숫자와 적용 대상을 유지하고 두세 문장 안으로 요약한다. 부가 요건을 비교하면 해당 조항이 제한하거나 보장하는 범위를 구분한다."},
+        instruction = "편람의 해당 조항으로 질문에 바로 답한다. 숫자와 적용 대상을 유지하고 두세 문장 안으로 요약한다. 부가 요건을 비교하면 해당 조항이 제한하거나 보장하는 범위를 구분한다."
+        if provision.get("학생이 밝힌 심사·인증 결과 상태"):
+            instruction += " 개인 처리 결과가 확인 전이면 졸업 확정 가능 여부만 설명한다. 불합격이나 미충족 판정을 내리지 않는다."
+        return [{"role":"system","content":instruction},
                 {"role":"user","content":question+"\n"+json.dumps(provision,ensure_ascii=False)}]
     if facts:=evidence.get("학과와 별도 과정의 편성 조회"):
         system=("학생이 요청한 과목과 학수번호를 해당 학과·과정과 짝지어 알려 준다. 요청한 다른 열이 있으면 같은 행의 값을 함께 말한다. "

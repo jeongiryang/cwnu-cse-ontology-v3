@@ -28,7 +28,7 @@ from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
 from .personal_courses import bind_ledger_courses, personal_course_answer
 from .writer_evidence import academic_payload, compact, generate_body, passage_packet
-from .policies import applicability, course_frequency_policy, general_residual_rule_requested, residual_rule_requested, specific_policy, with_record_policy
+from .policies import applicability, course_frequency_policy, linked_course_substitution, general_residual_rule_requested, residual_rule_requested, specific_policy, with_record_policy
 from .table_lookup import scoped_lookup
 
 INTENT_SCHEMA={
@@ -139,7 +139,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             if "historical_year" in room_scope:
                 reference=f'{room_scope["historical_year"]}학번 {room_scope["historical_subject"]}'
                 plan=university.historical_credits.plan(question,reference)
-            if not plan:plan=university.select(question,previous_question)
+            offering_policy = linked_course_substitution(knowledge, question, room_scope.get("subjects", []))
+            if offering_policy:plan=None
+            elif not plan:plan=university.select(question,previous_question)
             if plan and plan["op"] in ("courses","course_scope") and plan.get("ids"):
                 if all(university.units[key].get("department")==CSE for key in plan["ids"]):
                     offering_policy=course_frequency_policy(knowledge,question)
@@ -286,7 +288,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     rows=[knowledge.rule_by_id.get(k) or by_id[k] for k in chosen]
                 if not isinstance(claims,dict):raise TypeError("조회값 형식 오류")
                 facts=await asyncio.to_thread(knowledge.fetch,[r["id"] for r in rows]) if rows else []
-                if not facts and not trace.get("interview_refs"):raise ValueError("원문 행을 조회할 수 없습니다.")
+                if fields == ["checked_catalog_codes"]:
+                    trace["catalogue_check"] = claims
+                elif not facts and not trace.get("interview_refs"):
+                    raise ValueError("원문 행을 조회할 수 없습니다.")
                 evidence=[{"id":f["id"],"page":f["page"]} for f in facts]
                 pages=sorted({f["page"] for f in facts})
                 packet=academic_payload(knowledge,rows,fields,facts,claims,question)

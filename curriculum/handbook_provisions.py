@@ -6,6 +6,9 @@ import re
 from .university_graph import norm
 
 
+DISCLOSED_COURSE = re.compile(r"학과별\s*개설\s*([가-힣A-Za-z0-9]+)\s*교과목\s*대학정보공시\s*인정\s*교과목에\s*한함[.。]?")
+
+
 def policy_subject(question):
     q=norm(question)
     if re.search("로마자|선후수",q) and re.search("과목명|강좌이름|과목이름|숫자|표기|단계",q):
@@ -22,6 +25,8 @@ def policy_subject(question):
         return "학부 배정 제한"
     if "편입" in q and "복수전공" in q and re.search("신청|자격|이수가능|이수불가|할수있",q):
         return "복수전공 지원 자격"
+    if "공시" in q and "산학협력인증" in q and not re.search("조합|중복|합산|과목수|몇과목|학점", q):
+        return "산학협력인증 교과목의 공시 인정 기준"
     if "논문" in q and re.search("교과학점|이수학점|학점",q) and re.search("외에|이외|말고|또뭐",q) and not re.search("대체|면제|특정시험",q):
         return "졸업의 공통 요건"
     if "교양" in q and re.search("상한|한도|최대",q) and re.search("예대|예술대",q) and re.search("일반|다른학과|타학과",q) and not re.search("최소|하한|잔여",q):
@@ -34,6 +39,7 @@ def policy_subject(question):
 class HandbookProvisions:
     def __init__(self,units):
         self.sources=defaultdict(list)
+        self.disclosed_courses=defaultdict(list)
         self.units=units
         for key,row in units.items():
             chapter=row["chapter"]
@@ -41,6 +47,9 @@ class HandbookProvisions:
                 self.sources["전적대 동일과목과 전공필수"].append(key)
             if row["kind"]!="본문":continue
             t=norm(row["text"])
+            if chapter == "졸업" and "대학정보공시" in t:
+                for match in DISCLOSED_COURSE.finditer(row["text"]):
+                    self.disclosed_courses[match[1]].append(key)
             if chapter=="자율전공학부" and "입학정원의" in t and "소수점이하" in t and "학과배정" in t:
                 self.sources["입학정원 기반 배정 인원"].append(key)
             if chapter=="자율전공학부" and "선택불가학과" in t and "학과배정" in t:
@@ -61,6 +70,14 @@ class HandbookProvisions:
 
     def plan(self,subject,question,departments):
         keys=self.sources.get(subject,[])
+        if subject == "산학협력인증 교과목의 공시 인정 기준":
+            q = norm(question)
+            names = [name for name in self.disclosed_courses if name in q or
+                     len(short := re.sub(r"(?:디자인|교육)$", "", name)) >= 2 and short in q]
+            if not names:return None
+            keys = list(dict.fromkeys(key for name in names for key in self.disclosed_courses[name]))
+            return {"op":"printed_provision","topic":subject,"ids":keys,"subjects":list(departments),
+                    "question":question,"공시 대상 구분":names}
         if subject in ("학부에서 전공 배정","학부 배정 제한","입학정원 기반 배정 인원"):
             q=norm(question)
             keys=[k for k in keys if self.units[k]["department"] in departments or
@@ -75,6 +92,12 @@ class HandbookProvisions:
         used=[]
         for row in rows:
             t=" ".join(row["text"].split())
+            if requested := plan.get("공시 대상 구분"):
+                for item in DISCLOSED_COURSE.finditer(t):
+                    if item[1] in requested and item[0] not in clauses:
+                        clauses.append(item[0])
+                        if row not in used:used.append(row)
+                continue
             if subject=="강좌 단계 표기":match=re.search(r"동일과목명의?\s*선후수.*?수\s*있다[.。]?",t)
             elif subject=="학수번호 구성":match=re.search(r"과목번호는.+?구성한다[.。]?",t)
             elif subject=="교원자격과 졸업소요학점":match=re.search(r"졸업소요학점.*?다름",t)
@@ -95,6 +118,8 @@ class HandbookProvisions:
                 clauses.append(fact)
                 used.append(row)
         data={"질문한 규정":subject,"편람에서 확인한 조항":clauses}
+        if subject == "졸업의 공통 요건" and re.search(r"미확정|미확인|아직.{0,13}(?:안|못|없)|결과.{0,7}(?:안떴|안나|기다)", norm(plan["question"])):
+            data["학생이 밝힌 심사·인증 결과 상태"] = "확인 전"
         if subject in ("학부에서 전공 배정","학부 배정 제한"):data["적용 학부"]=list(dict.fromkeys(r["department"] for r in used))
         if subject=="입학정원 기반 배정 인원" and len(used)==1:
             data["적용 학부"]=used[0]["department"]
