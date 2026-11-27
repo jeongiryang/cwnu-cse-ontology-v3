@@ -8,6 +8,74 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_printed_people_counts_match_each_label_after_the_model_reorders_them(self):
+        from curriculum.catalogue_writer import source_statement_matches, table_headcount_fields
+        row={"행":["교과 교육과"],"요청한 열":{"입학정원":"31","선발인원":"3","표시과목":"국 어"}}
+        _,fields,_=table_headcount_fields({"지정한 면에서 확인한 표의 행과 열":[row]})[0]
+        self.assertTrue(source_statement_matches(fields,"선발인원은 세 명이고 입학정원은 31명이며 표시과목은 국어입니다."))
+        self.assertTrue(source_statement_matches(fields,"입학정원과 선발인원은 각각 31명, 3명이고 표시과목은 국어입니다."))
+        self.assertFalse(source_statement_matches(fields,"입학정원은 3명이고 선발인원은 31명이며 표시과목은 국어입니다."))
+        self.assertFalse(source_statement_matches(fields,"입학정원은 31명이고 선발인원은 열세 명입니다."))
+        self.assertFalse(source_statement_matches(fields,"국어교육은 입학정원 31명, 선발인원 3명이며 표시과목은 영어입니다."))
+        self.assertTrue(source_statement_matches(fields,"입학정원 31명, 선발인원 3명이며 국어를 표시과목으로 합니다."))
+
+    def test_known_record_scope_keeps_the_public_minimum_separate_from_personal_credits(self):
+        from curriculum.writer_evidence import service_scope_fields
+        from curriculum.catalogue_writer import source_statement_matches
+        evidence={"서비스 범위":{"처리":"개인 판정 지원 학과","신청 학과":"철학과","개인 판정 지원":"컴퓨터공학과"},
+                  "2026창원캠퍼스편람":[{"학과":"철학과","이수유형":"단일전공","졸업총학점":130}]}
+        scope,published=service_scope_fields(evidence)
+        self.assertTrue(source_statement_matches(scope[1],"개인 판정은 컴퓨터공학과 학생에게만 제공됩니다."))
+        self.assertTrue(source_statement_matches(scope[1],"개인 성적표 판정의 지원 대상은 컴퓨터공학과입니다."))
+        self.assertFalse(source_statement_matches(scope[1],"컴퓨터공학과는 지원 대상이 아니며 다른 학과만 가능합니다."))
+        self.assertTrue(source_statement_matches(scope[1],"컴퓨터공학과 이외에는 개인 성적표 판정을 지원하지 않습니다."))
+        self.assertNotIn("철학과",str(scope[1]))
+        self.assertFalse(source_statement_matches(scope[1],"학생의 소속 학과가 무엇인지 알려 주실래요?"))
+        self.assertEqual(published[1]["졸업 기준 총학점"],"130학점")
+        self.assertNotIn("개인 인정학점",published[1])
+
+    def test_missing_workbook_row_and_positive_shortfall_preserve_the_calculated_relation(self):
+        from curriculum.catalogue_writer import confirmed_ledger_sections, source_statement_matches
+        facts={"과목":"통계입문","파일에행없음":True,"파일에서인정학점":0,"전체내역":False}
+        credit=confirmed_ledger_sections("통계입문의 인정학점은 몇 학점이에요?",facts)[0]
+        self.assertEqual(credit[1]["이 파일에서 산입한 학점"],"0학점")
+        self.assertEqual(credit[1]["제출 파일의 이수행"],"미기재")
+        self.assertTrue(source_statement_matches({"계산된 부족학점":"3학점"},"기준에 도달하려면 3학점을 더 이수해야 합니다."))
+        self.assertFalse(source_statement_matches({"계산된 부족학점":"3학점"},"3학점이 부족하지 않습니다."))
+
+    def test_unsettled_transfer_has_separate_confirmed_credit_and_certification_results(self):
+        from curriculum.catalogue_writer import confirmed_ledger_sections
+        fields=["원래 과목명","학교의 공식 인정구분"]
+        facts={"미확정 행을 제외하고 현재 확정된 총학점":117,
+               "확인사항":[{"과목":"교류 과목","미확정근거":{"외부이수시확인항목":fields}}],
+               "현재인정학점":{"전공필수 학점":18},"확인할항목":fields,
+               "학점·과목 이수요건":"미충족","졸업인증":"확인 필요"}
+        row,credit,decisions=confirmed_ledger_sections("교류 과목을 확인하려면 어떤 자료가 필요하고 전체 판정은요?",facts)
+        self.assertEqual(row[1]["현재까지 합계에 넣지 않은 외부 과목"],"교류 과목")
+        self.assertEqual(credit[1],{"미확정 행 제외 후 인정 총학점":"117학점","전공필수 학점":"18학점"})
+        self.assertEqual(decisions[1]["판정 항목별 결과"],{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"})
+
+    def test_conjoined_decision_labels_can_share_only_their_actual_status(self):
+        from curriculum.catalogue_writer import ledger_statement_matches
+        same={"판정 항목별 결과":{"학점·과목 이수요건":"확인 필요","졸업인증":"확인 필요"}}
+        mixed={"판정 항목별 결과":{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"}}
+        statement="학점·과목 이수요건과 졸업인증은 모두 확인이 필요합니다."
+        self.assertTrue(ledger_statement_matches(same,statement))
+        self.assertTrue(ledger_statement_matches(same,"졸업인증·학점 및 과목 이수요건 모두 미확정 상태입니다."))
+        self.assertFalse(ledger_statement_matches(mixed,statement))
+        self.assertFalse(ledger_statement_matches(same,"이수요건과 졸업인증은 둘 중 하나만 확인이 필요합니다."))
+        self.assertTrue(ledger_statement_matches(mixed,"이수요건과 졸업인증은 각각 미충족, 확인 필요입니다."))
+        self.assertTrue(ledger_statement_matches(mixed,"졸업인증은 확인이 필요하고 이수요건은 미충족입니다."))
+        self.assertFalse(ledger_statement_matches(same,"이수요건 또는 졸업인증 중 한 가지만 확인이 필요합니다."))
+
+    def test_private_tuition_records_do_not_inherit_a_major_requirement_citation(self):
+        from curriculum.distilled import record_service
+        for question in ("이번 수업료 고지서에 청구된 차액을 계산해 주세요.",
+                         "제가 이체한 등록금이 수납 처리됐는지 확인되나요?"):
+            self.assertIn("개인별",record_service(question)["처리"])
+        self.assertIsNone(record_service("교환학생에게 적용되는 등록금 납부 규정이 있나요?"))
+        self.assertIsNone(record_service("수업료 고지서의 발급 절차가 편람에 있나요?"))
+
     def test_each_eligibility_note_binds_only_its_printed_titles(self):
         from curriculum.offering_scope import registration_notes
         body="안내=∙ ‘상담’은 전학년-1,2학기 신청 가능 ∙ ‘실습1,3’, ‘연구실습1,3’은 2,3,4학년-계절학기 신청 가능"

@@ -229,7 +229,7 @@ def general_conditions(knowledge,q):
     if re.search(r"대학영어면제(?:니까|라서)?(?:그냥)?\d{1,2}(?:면|만|이면)",q):
         value=int(re.search(r"면제(?:니까|라서)?(?:그냥)?(\d{1,2})",q)[1])
         minimum=track["general_total_credits"]
-        return Answer(dict(부족학점=max(0,minimum-value),교양최소=minimum),matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall"])
+        return Answer(dict(부족학점=max(0,minimum-value),교양최소=minimum,제시한교양학점=value),matches(rules,"ExemptionCondition")+[track],["general_total_credits","shortfall","credit_recognition"])
     if "교양" not in q:return None
     cap=next(r for r in rules if r["kind"]=="CreditRecognitionCap")
     if re.search("상한|초과|넘긴|넘는|넘겼|넘치|잔여로",q) or (amounts and re.search("졸업.{0,9}인정|졸업학점.{0,12}인정",q) and not re.search("면제|편입|이전|과거|단일.*전공.*교양",q)):

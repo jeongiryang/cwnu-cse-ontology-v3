@@ -144,6 +144,11 @@ def is_public_course_question(knowledge,question,q):
 def record_service(question):
     """Account and workbook handling are app functions independent of the applicant's department."""
     q=canonical(question)
+    if re.search("등록금|학비|수업료",q) and not re.search("이수요건|졸업기준|납부규정|납부기준",q):
+        transaction=re.search(r"(?:수납|입금|이체|납부).{0,6}(?:처리[되돼됐]|완료[되돼됐]|내역|확인됐)",q)
+        invoice=re.search("고지서|납부서",q) and re.search("차액|청구액|얼마|더내",q) and re.search("붙었|청구됐|이번|제고지서|내고지서",q)
+        if transaction or invoice:
+            return {"처리":"개인별 등록금 청구·수납 내역 조회 불가","확인대상":"본인의 등록금 고지서 또는 수납 내역"}
     if (re.search("성적표|엑셀|이수내역|이수목록",q) and re.search("누계|누적|합산|합계|인정학점",q)
             and re.search(r"(?:머리글|헤더|열(?:이름|제목|의미|뜻)).{0,8}(?:없|모르|불명|미확인|안보|빠)",q)):
         return {"처리":"제출 자료의 열 의미 확인","확인 전 누계 계산 가능":False,

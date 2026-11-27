@@ -35,24 +35,56 @@ def ledger_statement_matches(data, text):
         return "졸업인증" if match.group() == "졸업인증" else "학점·과목 이수요건"
     if {label_key(m) for m in labels} != set(decisions):
         return False
+    pending = []
     for index, match in enumerate(labels):
+        pending.append(label_key(match))
         part = value[match.end():labels[index + 1].start() if index + 1 < len(labels) else None]
-        status = decisions[label_key(match)]
+        if index + 1 < len(labels) and re.fullmatch(r"(?:과|와|및|그리고|[,/])*(?:학점(?:과|및)?과목)?",part):
+            continue
         if re.search(r"확인(?:이)?필요(?:하지않|없)|확인할필요(?:가)?없|(?:미충족|미달)(?:은|이)?아니",part):
             return False
         part=re.sub(r"충족(?:여부|했는지|하는지|되는지|인지)", "", part)
-        observed = re.search(r"미충족|미달|불충족|(?:충족|만족)(?:하지|되지)(?:는)?(?:못|않)|"
-                             r"(?:충족|만족)할수없|충족못|채우지(?:는)?못|충족|확인(?:이)?필요|"
-                             r"별도(?:로)?확인|확인(?:해|하셔|하여)야|확인할필요|확인되지않",part)
+        observed = list(re.finditer(r"(?P<failed>미충족|미달|불충족|(?:충족|만족)(?:하지|되지)(?:는)?(?:못|않)|"
+                             r"(?:충족|만족)할수없|충족못|채우지(?:는)?못)|(?P<passed>충족)|"
+                             r"(?P<pending>확인(?:이)?필요|별도(?:로)?확인|확인(?:해|하셔|하여)야|확인할필요|"
+                             r"확인되지않|미확정|확정되지않|확정할수없|판정보류)",part))
         if not observed:
             return False
-        claim = observed.group()
-        actual = "확인 필요"
-        if "확인" not in claim:
-            actual = "충족" if claim == "충족" else "미충족"
-        if status != actual:
+        state = {"failed":"미충족","passed":"충족","pending":"확인 필요"}
+        actual = [state[m.lastgroup] for m in observed]
+        expected = [decisions[label] for label in pending]
+        if len(pending) == 1:
+            actual = actual[:1]
+        elif re.search(r"(?:중|가운데)(?:어느)?(?:하나|한쪽|한항목)|(?:한쪽|하나)만",part):
             return False
-    return True
+        elif len(set(actual)) == 1:
+            actual = [actual[0]] * len(pending)
+        if actual != expected:
+            return False
+        pending.clear()
+    return not pending
+
+
+def printed_counts_match(counts, text):
+    """Attribute printed staff/student counts to the named columns, including '각각' lists."""
+    native=("한","두","세","네","다섯","여섯","일곱","여덟","아홉","열")
+    written=re.sub(r"(?<![가-힣\d])("+"|".join(native)+r")(?=\s*명)",lambda m:str(native.index(m[0])+1),text)
+    value=normalized(written)
+    labels=list(re.finditer("|".join(sorted((re.escape(normalized(k)) for k in counts),key=len,reverse=True)),value))
+    wanted={normalized(k):int(v) for k,v in counts.items()}
+    found={}
+    pending=[]
+    for i,label in enumerate(labels):
+        pending.append(label[0])
+        segment=value[label.end():labels[i+1].start() if i+1<len(labels) else None]
+        amounts=re.findall(r"(?<!\d)(\d+)(?=명|[와과,/·]|$)",segment)
+        if amounts:
+            if len(pending)!=len(amounts):return False
+            for column,amount in zip(pending,amounts):
+                if column in found and found[column]!=int(amount):return False
+                found[column]=int(amount)
+            pending=[]
+    return not pending and found==wanted
 
 
 def source_statement_matches(data, text):
@@ -105,6 +137,37 @@ def source_statement_matches(data, text):
         return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
                     and re.search("이상|충족|만족|넘으면|넘는",value)
                     and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and (counts:=data.get("열별 인원수")):
+        if not printed_counts_match(counts,text):return False
+        subject=data.get("표시과목")
+        if not subject:return True
+        title=re.escape(normalized(subject))
+        value=normalized(text)
+        return bool(re.search(r"표시과목(?:은|는|이|가|으로|에|명은)?[\s:'\"‘’“”「」：]*"+title,value) or
+                    re.search(title+r"['\"‘’“”「」]*(?:을|를|이|가|은|는)?(?:교직|교원자격증의)?표시과목|"+title+r"과목을표시",value))
+    if isinstance(data,dict) and (gap:=data.get("계산된 부족학점")):
+        body=normalized(text)
+        term=r"(?<![\d.])"+re.escape(normalized(gap))+r"(?!\d)"
+        if gap=="0학점":
+            return bool(re.search(term,body) or re.search(r"부족(?:한학점|분)?(?:은|이)?없|기준을충족",body))
+        after=term+r".{0,12}(?:부족|모자|더.{0,4}(?:이수|필요)|추가|남)"
+        before=r"(?:부족|모자|추가로?필요|더필요|남은).{0,8}"+term
+        return bool(re.search(after+"|"+before,body) and not re.search(term+r".{0,3}부족하지않",body))
+    if isinstance(data,dict) and data.get("다른 사람의 자료 열람 기능")=="제공하지 않음":
+        body=normalized(text)
+        allowed=re.search(r"불가|없|않|못|제한|비공개|만.{0,5}(?:가능|사용|열람|조회)",body)
+        extra=re.search(r"(?:학번|비밀번호|신원확인|신분확인|포털로그인|본인인증).{0,20}(?:입력해|보내|필요|거쳐|해야|통해진행)",body)
+        return bool(allowed and not extra)
+    if isinstance(data,dict) and (department:=data.get("개인 성적표 판정을 지원하는 유일한 학과")):
+        body=normalized(text)
+        name=re.escape(normalized(department))
+        if re.search(name+r"(?:학생|재학생|의학생|소속학생)?(?:에게|에는|은|는|도|의경우|에대해선)?(?:판정을|판정은|판정이|지원이|개인판정을)?(?:지원대상이아니|대상이아니|지원하지않|지원되지않|제공하지않|불가능|불가)",body):
+            return False
+        if re.search(r"(?:다른|타)학과(?:도|역시).{0,12}(?:가능|지원|판정해|제공)|소속을알려|학과를알려|어느학과|무슨학과",body):
+            return False
+        exclusive=r"한정|한해|한하여|제한|유일|오직|국한|외에는|만(?:을|이|가능|지원|판정|해당|제공|이용|대상|신청|받|할|진행|입|됩)"
+        subject=r"(?:지원(?:되는|가능한|하는)?(?:학과|대상)|이용대상|판정대상|대상학과)(?:은|는|이|가)?"+name
+        return bool(re.search(exclusive,body) or re.search(subject,body))
     if isinstance(data,dict) and (areas:=data.get("영역별 최소학점")):
         value=normalized(text)
         labels=list(re.finditer("|".join(re.escape(normalized(area)) for area in sorted(areas,key=len,reverse=True)),value))
@@ -631,6 +694,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
+                                                       "열별 인원수","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
@@ -768,6 +832,27 @@ def foundation_waiver_fields(question,facts):
                          "추가 이수해야 한다고 안내한다. 학과별 교양 총학점 기준은 이 문장에서 생략한다.",
                          {"면제 효과 원문":facts["면제 효과 원문"],"다른 교양으로 이수할 학점":credits},
                          [str(credits)+"학점","교양",("인정되지","인정되는","부여되지","인정받","학점인정","부여되는","취득되는","인정하지")]))
+    return sections
+
+
+def table_headcount_fields(evidence):
+    printed=evidence.get("지정한 면에서 확인한 표의 행과 열",[])
+    people={"입학정원","선발인원","모집인원","선발정원"}
+    sections=[]
+    for row in printed:
+        fields=row["요청한 열"]
+        counts={k:int(v) for k,v in fields.items() if k in people and str(v).isdecimal()}
+        if not counts or set(fields)-counts.keys()-{"표시과목"}:return []
+        names=["".join(str(n).split()) for n in row["행"] if n]
+        data={"표에서 조회한 행":names,"열별 인원수":counts}
+        anchors=[*counts]
+        if len(printed)>1:anchors.extend(names)
+        if subject:=fields.get("표시과목"):
+            data["표시과목"]="".join(str(subject).split())
+            anchors.append(data["표시과목"])
+        instruction="조회한 열마다 그 이름과 해당 인원을 숫자와 명 단위로 짝지어 한 문장으로 답한다."
+        if subject:instruction+=" 교직 표시과목은 학과명과 구별되도록 표시과목이라는 항목명과 과목명을 함께 쓴다."
+        sections.append((instruction,data,anchors))
     return sections
 
 
@@ -964,9 +1049,39 @@ def duplicate_ledger_sections(requested, issues, question):
              unresolved,[*unresolved["최종 인정 행이 미확정인 과목"],("최종","어느행","어떤행")])]
 
 
+RECORD_FIELD_NAMES={
+    "과목코드":("과목코드","학수번호","과목번호","코드"),
+    "원래 과목명":("과목명","수업명","과목이름","교과목명"),
+    "학교의 공식 인정구분":("공식인정구분","공식인정분류","공식이수구분","공식적이수구분","공식적인정구분"),
+    "졸업 잔여학점 배정":("잔여학점배정","잔여학점의배정","잔여학점으로배정","잔여학점에배정","잔여배정"),
+}
+
+
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
+    if (facts.get("파일에행없음") is True and facts.get("과목") and not requested
+            and set(facts)<={"과목","파일에행없음","파일에서인정학점","전체내역"}):
+        data={"질문한 과목":facts["과목"],"제출 파일의 이수행":"미기재"}
+        anchors=[facts["과목"],("미기재","기재되지","기재되어있지","기재돼있지","기록이없","내역이없","행이없","확인되지","찾을수없","없어","없습니다")]
+        if re.search("몇학점|인정학점|학점으로|몇점|학점이얼마",q) and facts.get("파일에서인정학점") is not None:
+            data["이 파일에서 산입한 학점"]=f'{facts["파일에서인정학점"]:g}학점'
+            anchors.append(data["이 파일에서 산입한 학점"])
+        return [("제출한 엑셀에서 이 과목의 이수 행을 찾을 수 있는지 간결하게 답한다. 질문한 경우에는 파일에서 인정한 학점도 함께 읽는다. 기록 부재만으로 낙제나 학교의 인정 거절을 추정하지 않는다.",data,anchors)]
+    total=facts.get("미확정 행을 제외하고 현재 확정된 총학점")
+    issues=facts.get("확인사항",[])
+    earned=facts.get("현재인정학점",{})
+    if (not requested and total is not None and len(issues)==1 and earned and facts.get("확인할항목")
+            and issues[0].get("과목") and (issues[0].get("미확정근거") or {}).get("외부이수시확인항목")
+            and not any(facts.get(k) for k in ("제외","가정과목","미이수필수과목상세","인정과목"))):
+        pending=issues[0]["과목"]
+        data={"현재까지 합계에 넣지 않은 외부 과목":pending,"해당 행의 확인 항목":facts["확인할항목"]}
+        amounts={"미확정 행 제외 후 인정 총학점":f"{total:g}학점",**{key:f"{n:g}학점" for key,n in earned.items()}}
+        statuses={k:facts[k] for k in ("학점·과목 이수요건","졸업인증") if k in facts}
+        if len(statuses)==2:
+            return [("이 외부 과목이 아직 산입되지 않았다는 점과 확인할 자료를 한 문장으로 알려준다.",data,[pending,*(RECORD_FIELD_NAMES.get(k,k) for k in facts["확인할항목"])]),
+                    ("확정된 전체 학점과 질문한 구분의 인정학점을 한 문장으로 함께 답한다.",amounts,list(amounts.values())),
+                    ("학점·과목 이수요건과 졸업인증 각각의 계산된 상태를 짧게 알려준다.",{"판정 항목별 결과":statuses},[("이수요건","이수조건"),"졸업인증"])]
     balance=requested.get("파일 전체 졸업 인정 총학점",{})
     required=next((r for r in facts.get("요건",()) if r.get("미이수항목") and "필수" in r.get("요건","")),None)
     if (set(requested)=={"파일 전체 졸업 인정 총학점"} and required and facts.get("전체내역")
@@ -1078,10 +1193,9 @@ def confirmed_ledger_sections(question,facts):
                 anchors=[row["과목"],data["성적표에 적힌 학점"],data["편람 편성학점"],("확인","미확정","보류")]
                 sections.append(("제출한 성적표와 편람의 학점을 각각 수치로 대조하고 확정 전의 상태를 말한다.",data,anchors))
         else:
-            aliases={"과목코드":("과목코드","학수번호","과목번호","코드"),"원래 과목명":("과목명","수업명","과목이름","교과목명")}
             checks=facts.get("확인할항목") or list(dict.fromkeys(k for row in fields for k in row["확인항목"]))
             data={"원본 대조 전이라 인정 보류인 과목":[r["과목"] for r in fields],"각 행에서 대조할 항목":checks}
-            anchors=[aliases.get(label,label) for label in checks]
+            anchors=[RECORD_FIELD_NAMES.get(label,label) for label in checks]
             anchors.append(("보류","미확정","제외","대조해야","대조가필요","확인해야","확인이필요","대조해","확인해"))
             sections.append(("각 행에서 무엇을 원본과 대조해야 하는지와 확인 전 인정이 보류된다는 점을 설명한다.",data,anchors))
         return sections+ledger_extra_fields(extra)

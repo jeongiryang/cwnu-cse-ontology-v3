@@ -8,7 +8,7 @@ from time import perf_counter
 from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
                                foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
-                               recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields)
+                               recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields, table_headcount_fields)
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
 from .distilled import COLUMNS, canonical
@@ -529,16 +529,6 @@ def writer_input(question, payload, pages, interview=False):
                 re.search("비교|바꾸|바꿔|얼마에서|각각|전환|변경",question)):
             system+=" 질문한 열마다 이수유형과 학점을 한 번씩 짝지어 답한다. 같은 수치의 변화 설명과 표의 반복을 생략한다."
         if "지정한 면에서 확인한 표의 행과 열" in evidence:
-            selected=evidence["지정한 면에서 확인한 표의 행과 열"]
-            people={"입학정원","선발인원","모집인원","선발정원"}
-            if selected and all(set(row["요청한 열"]) <= people | {"표시과목"} and
-                                set(row["요청한 열"]) & people for row in selected):
-                resolved=[{"학과·전공":row["행"],"학생이 요청한 값":{
-                    key:(str(value)+"명" if key in people and str(value).isdecimal() else value)
-                    for key,value in row["요청한 열"].items()}} for row in selected]
-                system=("각 학과의 요청 열을 표에서 확인했다. 각 열 이름 바로 뒤에 해당 값과 단위를 써서 짧게 답한다. "
-                        "입학정원과 선발인원은 각각 인원수다. 같은 값을 반복하거나 기입 경위를 추측하지 않는다.")
-                return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(resolved,ensure_ascii=False)}]
             system+=(" 선택된 행의 요청 열과 값부터 간결하게 안내한다. 학생이 옮겨 적은 내용을 확인할 때는 "
                      "어느 값이 어느 칸인지 답한다. 학생의 기입값과 편람 원본의 값을 구분한다.")
     if "대화에 연결한 근거" in evidence:
@@ -822,6 +812,39 @@ async def verified_course_names(models,names,scope,zero,credits,info):
     raise ValueError("전공필수 목록의 모든 원문 과목명을 확인하지 못했습니다.")
 
 
+def service_scope_fields(evidence):
+    service=evidence.get("서비스 범위",{})
+    action=service.get("처리","")
+    if "타인의" in action and "불가" in action:
+        return [("다른 사람의 문의 자료에 대한 이 서비스의 열람 가능 여부만 간결하게 답한다.",
+                 {"문의한 기능":action,"다른 사람의 자료 열람 기능":"제공하지 않음"},[("다른","타인","남의","본인","자신")])]
+    school=service.get("신청 학과")
+    supported=service.get("개인 판정 지원")
+    if not (action=="개인 판정 지원 학과" and school and supported):return []
+    scope=("개인 성적표 판정을 지원하는 유일한 학과를 학과명과 함께 학생에게 안내한다.",
+           {"개인 성적표 판정을 지원하는 유일한 학과":supported},[supported])
+    rows=evidence.get("2026창원캠퍼스편람",[])
+    sections=[scope]
+    if rows and all(isinstance(row.get("졸업총학점"),(int,float)) and row.get("이수유형") for row in rows):
+        thresholds={}
+        for row in rows:
+            group=thresholds.setdefault((row["학과"],row["졸업총학점"]),[])
+            if row["이수유형"] not in group:group.append(row["이수유형"])
+        for (name,credits),tracks in thresholds.items():
+            value=labelled_value("학점",credits)
+            data={"학과":name,"편람의 이수유형":tracks,"졸업 기준 총학점":value}
+            sections.append(("같은 학과의 같은 기준값은 한 번만 알려주고, 어느 이수유형에 적용되는지 설명한다.",
+                             data,[*tracks,value]))
+        return sections
+    for row in rows:
+        if not row.get("과목명") or not isinstance(row.get("학점"),(int,float)):return []
+        data={"편람의 과목명":row["과목명"],"편성학점":labelled_value("학점",row["학점"])}
+        for column in ("학년","학기","개설학기","학수번호"):
+            if row.get(column):data[column]=row[column]
+        sections.append(("함께 물어본 과목의 공개 편성 정보를 편람 값대로 간결하게 답한다.",data,[data["편람의 과목명"],data["편성학점"]]))
+    return sections
+
+
 async def writer_tokens(models, question, evidence, pages, trace, info):
     result=evidence.get("계산·조회결과",{})
     if omitted:=result.get("기록에서 빠지는 전공필수 과목"):
@@ -902,7 +925,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 async for part in stream:yield part
             return
     pair=evidence.get("대화에서 학생이 지정한 순서의 과목",[])
-    sections=[]
+    sections=table_headcount_fields(evidence) or service_scope_fields(evidence)
     applied=evidence.get("계산·조회결과",{})
     if applied.get("예외대상범위") and applied.get("컴퓨터공학과의재직개인자동면제") is False:
         policy=applied.get("조교 규정") or []
@@ -913,6 +936,13 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             if applied.get("편입생교양이수의무") is False:
                 data["편입생의 교양 이수 의무"]=False;required.append("편입생")
             sections=[("편입과 학과 단위 예외는 각각 구분한다. 예외가 적용되는 관련 학과 범위와 적용되지 않는 학과명을 밝힌다.",data,required)]
+    if all(k in applied for k in ("부족학점","교양최소","제시한교양학점")):
+        notes=[r["원문"] for r in evidence.get("원문행",[]) if r.get("원문") and "면제" in r["원문"]]
+        values={"교양 이수 최소 기준":f'{applied["교양최소"]:g}학점',"제시한 교양 이수학점":f'{applied["제시한교양학점"]:g}학점',
+                "계산된 부족학점":f'{applied["부족학점"]:g}학점',"적용하는 면제 규정":notes}
+        anchors=[values["교양 이수 최소 기준"],values["계산된 부족학점"] if applied["부족학점"] else ("0학점","부족분이없","부족한학점이없","기준을충족")]
+        if notes:anchors.append("면제")
+        sections=[("교양 이수학점과 기준을 대조해 부족분을 알려주고, 면제의 학점 인정 효과도 조회한 규정대로 설명한다.",values,anchors)]
     provision=evidence.get("질문의 대상과 일치한 편람 조항",{})
     if calc:=provision.get("질문에서 가정한 정원에 적용한 계산"):
         fields={"학부":provision["적용 학부"],**calc}
