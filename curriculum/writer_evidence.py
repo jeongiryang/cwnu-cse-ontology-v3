@@ -1,6 +1,7 @@
 """Build the writer's inputs from graph properties, source passages and ledger outcomes."""
 from contextlib import aclosing
 from hashlib import sha256
+from itertools import groupby
 import json
 import re
 from time import perf_counter
@@ -333,9 +334,16 @@ def writer_input(question, payload, pages, interview=False):
                     "단정적인 네 또는 아니오로 시작하지 말고, 조건별 결론과 확인할 학과를 세 문장 이내로 쓴다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if details:=evidence.get("부전공 편성표 표시 대조"):
+        specified=details["질문에 지정된 과목"]
+        if specified and all("주전공 편성표 이수구분" in row for row in specified):
+            offerings=[{**row,"부전공 필수 표시":"있음" if row["부전공 필수 표시"] else "없음"} for row in specified]
+            data={"개설 학과":details["학과"],"확인한 편성":offerings}
+            system=("학과와 과목을 밝히고, 주전공 이수구분과 부전공 필수 표시 여부를 두 문장 이내로 답한다. "
+                    "같은 결론을 반복하지 않는다.")
+            return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
         system=("교육과정 편성표 범례의 적용 대상을 기준으로 부전공 이수 의무를 설명한다. "
                 "질문에 지정된 과목이 있으면 해당 표시 여부를 답하고, 목록을 요청하면 해당하는 과목을 모두 쓴다. "
-                "트랙이 나뉘면 트랙별로 안내한다. 주전공 이수구분도 있으면 해당 학과 및 과목을 밝히고 두 유형의 필수 여부를 각각 설명한다.")
+                "트랙이 나뉘면 트랙별로 안내한다.")
         return [{"role":"system","content":system},{"role":"user","content":question+"\n"+json.dumps(details,ensure_ascii=False)}]
     if details:=evidence.get("편성표 전공필수와 이수유형의 의무 대조"):
         system=("학생이 물은 학과의 지정 전공필수 이수 의무와 해당 이수유형의 학점 기준을 간결히 답한다. "
@@ -958,14 +966,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         course_rows={r["과목"]:r for r in evidence.get("원문행",()) if r.get("과목") and r.get("이수구분")}
         if set(obligations)<=course_rows.keys():
             sections=[]
-            for name,required in obligations.items():
-                row=course_rows[name]
-                data={"과목":name,"이수구분":row["이수구분"],"이 과목 개별 이수 필수":required}
-                anchors=[name,data["이수구분"]]
-                if row.get("학점") is not None:
-                    data["과목 편성학점"]=f'{row["학점"]:g}학점'
-                    anchors.append(data["과목 편성학점"])
-                sections.append(("편성 이수구분과 학점을 쓰고, 해당 과목 자체를 이수할 의무가 있는지 답한다.",data,anchors))
+            conditions=((course_rows[name]["이수구분"],required,course_rows[name].get("학점"),name)
+                        for name,required in obligations.items())
+            for (category,required,credits),matches in groupby(conditions,key=lambda entry:entry[:3]):
+                names=[entry[3] for entry in matches]
+                data={"과목":names[0] if len(names)==1 else names,"이수구분":category,"이 과목 개별 이수 필수":required}
+                anchors=[*names,category]
+                if credits is not None:
+                    data["과목별 편성학점"]=f"{credits:g}학점"
+                    anchors.append(data["과목별 편성학점"])
+                sections.append(("과목명을 모두 밝히고 각 과목의 이수구분·학점과 개별 이수 의무를 한 문장으로 답한다.",data,anchors))
     if scoring:=evidence.get("활동별 마일리지 환산"):
         sections=[("활동 시간과 그 시간에 대응하는 환산점수를 간단히 알려 준다.",row,[row["활동 시간"],row["환산점수"]])
                   for row in scoring["각각 이수 조건을 충족할 때"]]

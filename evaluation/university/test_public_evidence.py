@@ -8,6 +8,13 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_obligation_can_be_stated_as_a_duty_for_each_course(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        facts={"이수구분":"전공필수","이 과목 개별 이수 필수":True}
+        self.assertTrue(source_statement_matches(facts,"두 수업은 전공필수로 각각 0학점이며 개별 이수 의무가 있습니다."))
+        self.assertFalse(source_statement_matches(facts,"전공필수 0학점이며 개별 이수 의무가 없습니다."))
+        self.assertFalse(source_statement_matches(facts,"전공필수가 아니지만 이수 의무가 있습니다."))
+
     def test_printed_people_counts_match_each_label_after_the_model_reorders_them(self):
         from curriculum.catalogue_writer import source_statement_matches, table_headcount_fields
         row={"행":["교과 교육과"],"요청한 열":{"입학정원":"31","선발인원":"3","표시과목":"국 어"}}

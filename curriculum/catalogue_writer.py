@@ -113,7 +113,8 @@ def source_statement_matches(data, text):
         category=re.escape(normalized(data["이수구분"]))
         if re.search(category+r"(?:교과목|과목|에해당)?(?:이|은|는|가|으로)?(?:아니|아닙|아님|아닌|분류되지않)",value):
             return False
-        required=bool(re.search(r"반드시|필수(?:로|적으로)?(?:개별)?이수|(?:이수|수강)(?:가|는|이)?필수|(?:이수|수강)(?:해|하셔|하여)야|생략할수없|건너뛸수없",value))
+        required=bool(re.search(r"반드시|필수(?:로|적으로)?(?:개별)?이수|(?:이수|수강)(?:가|는|이)?필수|(?:이수|수강)(?:해|하셔|하여)야|"
+                                r"(?:이수|수강)(?:의무|필요)(?:가|는|도)?(?:있|합니|하다)|생략할수없|건너뛸수없",value))
         optional=bool(re.search(r"(?:이수|수강|필수)(?:할필요가?없|하지않아도|하지않더라도|하지않으셔도|가?아니|가?아닙|는아니|는아닙|가?아님)|선택(?:하여|해서|해도|해|할수|적으로)|의무.{0,3}없",value))
         return required and not optional if data["이 과목 개별 이수 필수"] else not required
     if isinstance(data,dict) and data.get("해당 행의 대체 요건 칸")=="공란":
