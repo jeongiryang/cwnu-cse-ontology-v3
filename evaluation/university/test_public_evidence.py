@@ -8,6 +8,23 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_offering_credit_and_recognition_by_a_different_home_major_are_separate(self):
+        from curriculum.university_query import other_major_recognition
+        from curriculum.catalogue_writer import source_statement_matches
+        question="타 학과에서 개설한 수업의 학점은 알겠는데 우리 학과 전필로 자동 인정되나요?"
+        self.assertTrue(other_major_recognition(question))
+        self.assertFalse(other_major_recognition("우리 학과에서 들을 수 있는 전필 목록이 궁금해요."))
+        fields={"주전공에서의 자동 전필 인정":"개설 학과 편성표만으로 확인 불가"}
+        self.assertTrue(source_statement_matches(fields,"편성학점은 2학점이며 주전공의 전공필수 인정 여부는 이 표만으로 판단하기 어렵습니다."))
+        self.assertFalse(source_statement_matches(fields,"편성학점은 2학점이므로 주전공 전필로 인정됩니다."))
+
+    def test_duplicate_credit_review_needs_both_sheet_rows_and_an_unresolved_decision(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        data={"중복 이수행 위치":[{"시트":"성적","행":12},{"시트":"성적","행":18}]}
+        self.assertTrue(source_statement_matches(data,"성적 12행과 18행 중 어느 기록이 최종적으로 인정되는지 확인하세요."))
+        self.assertFalse(source_statement_matches(data,"성적 12행과 118행 중 어느 기록이 최종 인정되는지 확인하세요."))
+        self.assertFalse(source_statement_matches(data,"성적 12행과 18행 모두 인정됩니다. 최종 인정 기록을 확인하세요."))
+
     def test_filtered_timetable_hours_keep_the_actual_value_and_empty_result(self):
         from curriculum.catalogue_writer import source_statement_matches
         facts={"모든 비교 과목의 시수":"3시수","학생이 지정한 시수":"0시수","조건에 맞는 과목 수":0}

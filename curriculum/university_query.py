@@ -95,6 +95,14 @@ def requested_course_fields(text,areas):
     return fields
 
 
+def other_major_recognition(question):
+    q=norm(question)
+    return bool(re.search("다른학과|타학과|다른전공|타전공",q)
+                and re.search("주전공|본인학과|우리학과|저희학과",q)
+                and re.search("자동|그대로|이표|편성표만",q) and "인정" in q
+                and not re.search("복수전공|공동개설|동일과목지정",q))
+
+
 def compare_course_hours(question,rows):
     """Compare only the named courses' printed numeric columns, never weekly hours with weeks."""
     q=norm(question)
@@ -456,6 +464,17 @@ class UniversityKnowledge:
             return recommended_course_plan(self,question,departments(self.knowledge,question) or subjects)
         names=self.named_courses(question)
         codes=CODE_FIND.findall(question)
+        if (names or codes) and other_major_recognition(question):
+            offering_scopes=[s for s in departments(self.knowledge,question)
+                             if re.search(re.escape(norm(s))+r"(?:의|에서(?:개설|편성|운영))",norm(question))]
+            ids=self.course_evidence(question,offering_scopes,include_common=False)
+            if codes:
+                stated={a.upper()+b for a,b in codes}
+                ids=[key for key in ids if self.units[key]["code"] in stated]
+            offerings={(self.units[key].get("department"),self.units[key].get("name"),self.units[key].get("credits")) for key in ids}
+            if len(offerings)==1:
+                return {"op":"courses","subjects":offering_scopes,"ids":ids,"fields":["name","credits","category"],
+                        "home_recognition":True}
         if (not subjects and len(names)<=1 and len(codes)<=1 and not departments(self.knowledge,question)
                 and (extra:=self.program_identity_plan(question,names,codes))):
             return extra
@@ -823,6 +842,7 @@ class UniversityKnowledge:
                     and not re.search("부전공|비교|중에서|선수|이수한|학년|학기|시수|제외|학점이상|학점인|추천|권장|전공선택|전선",q)):
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
+        if lookup and lookup.get("home_recognition"):return lookup
         if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","term_comparison","roadmap_cells","program_course_identity") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
@@ -924,13 +944,13 @@ class UniversityKnowledge:
             packet["과목표 시수 비교"]=hours
         printed=packet.get("2026창원캠퍼스편람",[])
         q=norm(question)
-        if (plan["op"]=="courses" and len(printed)==1 and re.search("다른학과|타학과|다른전공",q)
-                and re.search("주전공|본인학과|우리학과",q) and re.search("자동|그대로|이표",q)
-                and "인정" in q and not re.search("복수전공|공동개설|동일과목지정",q)):
-            offering=printed[0]
-            if offering.get("학과") and offering.get("과목명") and offering.get("학점") is not None:
-                packet["타 학과 편성표에서 확인한 범위"]={"개설 학과":offering["학과"],"교과목":offering["과목명"],
-                        "개설 학과에서의 편성학점":f'{offering["학점"]:g}학점',"주전공에서의 자동 전필 인정":"개설 학과 편성표만으로 확인 불가"}
+        if plan["op"]=="courses" and (plan.get("home_recognition") or other_major_recognition(question)):
+            offerings={(o.get("학과"),o.get("과목명"),o.get("학점")) for o in printed}
+            if len(offerings)==1:
+                offering_school,name,credits=offerings.pop()
+                if offering_school and name and isinstance(credits,(int,float)):
+                    packet["타 학과 편성표에서 확인한 범위"]={"개설 학과":offering_school,"교과목":name,
+                            "개설 학과에서의 편성학점":f"{credits:g}학점","주전공에서의 자동 전필 인정":"개설 학과 편성표만으로 확인 불가"}
         if (plan["op"]=="tracks" and re.search("전공(?:소계|합계)",q) and "총학점" in q
                 and not re.search("교양|잔여|심화|최소전공|부족",q) and len({v.get("이수유형") for v in printed})>=2):
             grouped=defaultdict(list)

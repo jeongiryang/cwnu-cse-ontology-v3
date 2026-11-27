@@ -151,6 +151,11 @@ def source_statement_matches(data, text):
                                 r"(?:이수|수강)(?:의무|필요)(?:가|는|도)?(?:있|합니|하다)|생략할수없|건너뛸수없",value))
         optional=bool(re.search(r"(?:이수|수강|필수)(?:할필요가?없|하지않아도|하지않더라도|하지않으셔도|가?아니|가?아닙|는아니|는아닙|가?아님)|선택(?:하여|해서|해도|해|할수|적으로)|의무.{0,3}없",value))
         return required and not optional if data["이 과목 개별 이수 필수"] else not required
+    if isinstance(data,dict) and "주전공에서의 자동 전필 인정" in data:
+        value=normalized(text)
+        scope=re.search(r"주전공|본인학과|소속학과|학생의학과|해당학과|자기학과",value)
+        limited=re.search(r"(?:판단|확인|단정|보장|확정|알)[가-힣]{0,7}(?:없|않|어렵|못|불가)|자동.{0,8}인정.{0,5}(?:않|없|불가)",value)
+        return bool(scope and limited)
     if isinstance(data,dict) and data.get("해당 행의 대체 요건 칸")=="공란":
         return bool(re.search(r"(?:확인|판단|단정|확정|보장).{0,7}(?:할수없|되지않|어렵|못)|(?:알수없|명시되지않)",normalized(text)))
     if isinstance(data,dict) and "두 결과가 일치" in data:
@@ -172,6 +177,13 @@ def source_statement_matches(data, text):
         return bool(re.search("하나|한가지|어느한|중한|중1|택일",value)
                     and re.search("이상|충족|만족|넘으면|넘는",value)
                     and not re.search("정확히.{0,6}점|점이어야만",value))
+    if isinstance(data,dict) and (rows:=data.get("중복 이수행 위치")):
+        value=normalized(text)
+        if not all(re.search(r"(?<!\d)"+str(row["행"])+r"(?!\d)",value) for row in rows):return False
+        status=re.search(r"(?:최종|어느|어떤|어떠한|하나의).{0,16}(?:인정|반영|산입)|(?:인정|반영).{0,14}(?:행|기록|내역)",value)
+        unresolved=re.search(r"확인|불분명|미확정|확정되지|결정되지|판단할수없",value)
+        double_count=re.search(r"(?:모두|두행을|두기록을|동시에|중복으로|함께)(?:다)?(?:인정|반영|산입)(?:됩니다|합니다|하세요|할수있|이가능)",value)
+        return bool(status and unresolved and not double_count)
     if isinstance(data,dict) and data.get("조건에 맞는 과목 수")==0:
         value=normalized(text)
         actual=data["모든 비교 과목의 시수"].removesuffix("시수")
@@ -213,11 +225,16 @@ def source_statement_matches(data, text):
         name=re.escape(normalized(department))
         if re.search(name+r"(?:학생|재학생|의학생|소속학생)?(?:에게|에는|은|는|도|의경우|에대해선)?(?:판정을|판정은|판정이|지원이|개인판정을)?(?:지원대상이아니|대상이아니|지원하지않|지원되지않|제공하지않|불가능|불가)",body):
             return False
-        if re.search(r"(?:다른|타)학과(?:도|역시).{0,12}(?:가능|지원|판정해|제공)|소속을알려|학과를알려|어느학과|무슨학과",body):
-            return False
+        if re.search(r"소속을알려|학과를알려|어느학과|무슨학과",body):return False
+        for match in re.finditer(r"(?:다른|타)학과(?:도|역시)([^.,!?。]{0,26})",body):
+            claim=match[1]
+            if "공개" in claim and not re.search("성적표|개인판정|졸업판정|개인심사",claim):continue
+            if re.search("가능|지원|판정해|제공",claim) and not re.search("지원하지않|판정할수없|불가",claim):
+                return False
         exclusive=r"한정|한해|한하여|제한|유일|오직|국한|외에는|만(?:을|이|가능|지원|판정|해당|제공|이용|대상|신청|받|할|진행|입|됩)"
         subject=r"(?:지원(?:되는|가능한|하는)?(?:학과|대상)|이용대상|판정대상|대상학과)(?:은|는|이|가)?"+name
-        return bool(re.search(exclusive,body) or re.search(subject,body))
+        limited_to_name=name+r"(?:소속|재학중인)?(?:학부생|재학생|학생)?(?:에게|에서|에대해서|의경우에)?만(?!약)"
+        return bool(re.search(limited_to_name,body) or re.search(exclusive,body) or re.search(subject,body))
     if isinstance(data,dict) and (areas:=data.get("영역별 최소학점")):
         value=normalized(text)
         labels=list(re.finditer("|".join(re.escape(normalized(area)) for area in sorted(areas,key=len,reverse=True)),value))
@@ -781,7 +798,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","중복 이수행 위치","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
@@ -1200,13 +1217,16 @@ def course_and_verdict_sections(question, facts):
             and details.get("두행동시산입") is False and details.get("확인항목") and issues[0].get("과목")
             and normalized(issues[0]["과목"]) in q):
         name=issues[0]["과목"]
-        data={"교과목명":name,"같은 과목의 기록 수":details["같은과목의기록수"],
-              "함께 인정할 수 있는지":False,"공식 기록에서 확인할 항목":details["확인항목"]}
-        if code:=issues[0].get("학수번호"):data["조회한 원표의 학수번호"]=code
-        checks=[("최종인정행","최종인정된행","최종적으로인정","최종반영","최종적으로반영","최종인정기록")
-                if item=="최종 인정 행" else item for item in details["확인항목"]]
-        return [("교과목명을 문장 맨 앞에 그대로 쓰고, 그 과목의 중복 행 중 어느 행이 최종 인정되는지 확인해야 한다고 설명한다.",
-                 data,[name,*checks]),decision_section]
+        refs=details.get("중복행위치")
+        if refs is None:
+            # Older uploaded sessions already store locations together in display order.
+            refs=re.split(r"(?<=\d),\s*(?=[^!]+!\d+)",issues[0].get("성적표행",""))
+        locations=[r.rsplit("!",1) for r in refs if isinstance(r,str) and re.search(r"!\d+$",r)]
+        if len(locations)!=details["같은과목의기록수"]:return []
+        data={"교과목명":name,"중복 이수행 위치":[{"시트":s,"행":int(n)} for s,n in locations],
+              "두 행 동시 산입":False,"확인할 사항":details["확인항목"]}
+        return [("과목명과 성적표 시트·행 번호를 알려주고, 두 기록 중 어느 것이 최종 인정되는지 확인해야 한다고 짧게 답한다.",
+                 data,[name,*dict.fromkeys(s for s,_ in locations)]),decision_section]
     missing = [r["과목"] for r in facts.get("미이수필수과목상세",[]) if r.get("과목")]
     excluded = {r["과목"]:r for r in facts.get("해당과목의제외행",[]) if r.get("과목")}
     if (not facts.get("전체내역") or len(missing)!=1 or missing[0] not in excluded or normalized(missing[0]) not in q

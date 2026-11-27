@@ -208,7 +208,8 @@ def audit(knowledge, raw, *, year, track, admission, mode, complete, english_exe
             repeated=", ".join(a["row"] for a in alternatives)
             pending.append({"row":repeated,"code":alternatives[0]["code"],"course":alternatives[0]["name"],
                             "reason":"동일 과목의 복수 이수 기록에서 최종 인정 행을 확인해 주세요."})
-            issue_facts[repeated]={"같은과목의기록수":len(alternatives),"두행동시산입":False,"확인항목":["최종 인정 행"]}
+            issue_facts[repeated]={"같은과목의기록수":len(alternatives),"중복행위치":[a["row"] for a in alternatives],
+                                   "두행동시산입":False,"확인항목":["최종 인정 행"]}
         else:recognized.append(alternatives[0])
     allocation=(mode=="transcript" and complete and not pending and
                 all(r["official_allocation"] for r in rows if earned(r,mode) is not False))

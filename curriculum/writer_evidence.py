@@ -648,8 +648,8 @@ def writer_input(question, payload, pages, interview=False):
         system+=" 학생이 특정 결론만 요구해도 확인된 계산값과 원문 조건에 따라 답한다."
     results=evidence.get("계산·조회결과") or {}
     if areas:=results.get("교양 잔여 이수를 허용하는 구분"):
-        data={"허용하는 교양 구분":areas,"원문행":evidence.get("원문행",[])}
-        return [{"role":"system","content":"학생이 물은 구분을 사용할 수 있는지 먼저 말하고, 공유 합계에 산입되는 구분들을 한 문장으로 묶는다. 여러 구분의 학점을 합산할 수 있으며 한 구분만 고르거나 모든 구분에 나누어야 한다는 제한을 만들지 않는다."},
+        data={k:results[k] for k in ("교양 잔여 이수를 허용하는 구분","교양 잔여 공유 학점","질문한 교양 구분") if k in results}
+        return [{"role":"system","content":"학생에게 말하듯 질문에 나온 구분을 정식 명칭으로 부르고 잔여학점을 채울 수 있는지 바로 답한다. 표에 있는 공유 학점과 산입 가능한 구분을 간결하게 연결한다. 한 구분만 고르거나 모든 구분에 나누어야 한다는 제한은 없다."},
                 {"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if "잔여학점 배분의 적용 학과" in results:
         data={k:v for k,v in results.items() if k!="조교 규정"}
@@ -841,8 +841,8 @@ def service_scope_fields(evidence):
     school=service.get("신청 학과")
     supported=service.get("개인 판정 지원")
     if not (action=="개인 판정 지원 학과" and school and supported):return []
-    scope=("개인 성적표 판정을 지원하는 유일한 학과를 학과명과 함께 학생에게 안내한다.",
-           {"개인 성적표 판정을 지원하는 유일한 학과":supported},[supported])
+    scope=("전 학과에 제공하는 공개 교육과정 조회와 개인 성적표 판정을 받을 수 있는 학과의 범위를 한 문장으로 구분한다.",
+           {"전 학과의 공개 교육과정 조회":"지원","개인 성적표 판정을 지원하는 유일한 학과":supported},[supported])
     rows=evidence.get("2026창원캠퍼스편람",[])
     sections=[scope]
     if rows and all(isinstance(row.get("졸업총학점"),(int,float)) and row.get("이수유형") for row in rows):
