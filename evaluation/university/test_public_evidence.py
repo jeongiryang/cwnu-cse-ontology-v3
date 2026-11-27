@@ -8,6 +8,24 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_track_totals_and_shared_semester_counts_use_distinct_measurements(self):
+        from curriculum.catalogue_writer import shared_track_columns,source_statement_matches
+        def row(name,total):
+            return {"학과":name,"해당 열":{"1,2학기":{"개설 과목 수":2},"합계":{"개설 과목 수":total}},
+                    "합계와 대조한 각 열의 반영 횟수":1}
+        semester,totals=shared_track_columns([row("경제트랙",17),row("금융트랙",19)])
+        self.assertEqual(semester[1]["트랙마다 이 열의 과목 수"],"2과목")
+        self.assertTrue(source_statement_matches(totals[1],"경제트랙은 17과목, 금융트랙은 19과목입니다."))
+        self.assertFalse(source_statement_matches(totals[1],"경제트랙은 19과목, 금융트랙은 17과목입니다."))
+
+    def test_a_printed_symbol_needs_the_actual_relevancy_grade_when_the_student_asks_for_both(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        data={"전공능력별 연계성":{"연구실무":"적음"},"해당 열의 원표 기호":{"연구실무":"〇"},
+              "비교에 포함된 공란":False,"등급 비교":"서로 다름"}
+        self.assertTrue(source_statement_matches(data,"연구실무는 〇(적음)으로 두 항목의 등급은 다릅니다."))
+        self.assertFalse(source_statement_matches(data,"연구실무의 기호는 〇로 앞선 공란과 다릅니다."))
+        self.assertFalse(source_statement_matches(data,"연구실무는 〇이므로 두 등급은 다릅니다."))
+
     def test_shared_curriculum_credits_are_not_exam_points_or_a_single_compulsory_area(self):
         from curriculum.catalogue_writer import source_statement_matches
         data={"합산 가능한 교양 구분":["기초교양","균형교양"],"공유하는 이수학점":"8학점"}

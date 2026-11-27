@@ -202,6 +202,8 @@ def source_statement_matches(data, text):
         amounts = re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점", text)
         gap = float(data["목표까지 추가할 학점"][:-2])
         return bool(amounts) and all(float(amount) == gap for amount in amounts)
+    if isinstance(data,dict) and (totals:=data.get("트랙별 전체 과목 수")):
+        return column_quantities_match(totals,text)
     if isinstance(data,dict) and (quantities:=data.get("능력별로 요청한 값")):
         return column_quantities_match(quantities, text)
     if isinstance(data,dict) and (counts:=data.get("열별 인원수")):
@@ -276,8 +278,14 @@ def source_statement_matches(data, text):
         marks=data.get("해당 열의 원표 기호",{})
         body=normalized(text)
         equivalents={"〇":"[〇○◯]","○":"[〇○◯]","◯":"[〇○◯]","공란":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없","빈칸":"공란|빈칸|빈셀|표시.{0,3}없|기호.{0,3}없"}
+        described={"높음":r"높[음습고으은게]|강[함합한하]", "적음":r"적[음습고으은게]|낮[음습고으은게]|약[함합한하]",
+                   "없음":r"없[음습고으는]|연계.{0,6}않"}
         for name,mark in marks.items():
             if not re.search(equivalents.get(mark,re.escape(mark)),body):return False
+            if mark not in ("공란","빈칸") and not re.search(described[data["전공능력별 연계성"][name]],body):
+                return False
+        if data.get("비교에 포함된 공란") is False and re.search(r"공란|빈칸|빈셀",body):
+            if not re.search(r"(?:공란|빈칸|빈셀).{0,4}(?:아니|아닙|없)",body):return False
         if comparison:=data.get("등급 비교"):
             different=r"다르|다른|다름|달라|다릅|상이|차이가(?:있|납)|같지않|같지는않|동일하지않|일치하지않"
             same=r"동일|같(?:다|음|습니다|아요|은등급)|일치(?:한다|합니다)|차이가없|다르지않"
@@ -683,8 +691,8 @@ def competency_fields(question, table):
         sections=[]
         for i,(name,level) in enumerate(cells.items()):
             data={"전공능력별 연계성":{name:level},"해당 열의 원표 기호":{name:table["해당 열"][name]["표 기호"]}}
-            instruction=("이 능력명으로 시작해 표에 인쇄된 기호와 연계성 등급을 함께 읽어 준다. "
-                         "빈칸도 표의 정보이므로 공란이면 공란임을 명시한다. 범례의 등급(높음·적음·없음)은 그대로 쓴다.")
+            data["비교에 포함된 공란"]=any(v in ("공란","빈칸") for v in (table["해당 열"][n]["표 기호"] for n in cells))
+            instruction="이 능력명에 대응하는 실제 기호와 범례의 등급을 차례로 밝힌다. 등급은 원표 값 그대로 명시한다."
             if i==len(cells)-1 and len(cells)>1 and re.search("같은|동일|다른|어느|더",question):
                 data["등급 비교"]="모두 동일" if len(set(cells.values()))==1 else "서로 다름"
                 instruction+=" 앞서 읽은 열과 비교해 두 등급이 같은지 다른지까지 밝힌다."
@@ -702,8 +710,36 @@ def competency_fields(question, table):
     return [(instruction,data,list(ordered))]
 
 
+def shared_track_columns(groups):
+    """Separate per-track totals from a semester column whose counting rule is shared."""
+    if len(groups)<2:return []
+    totals={}
+    semester=set()
+    calculations={"선택한 두 열의 합계","선택한 두 열의 차이","계절 제외 개설 과목 수"}
+    for group in groups:
+        cells=group.get("해당 열",{})
+        other=cells.keys()-{"합계"}
+        if len(other)!=1 or "합계" not in cells or calculations.intersection(group):return []
+        column,=other
+        total=cells["합계"].get("개설 과목 수")
+        count=cells[column].get("개설 과목 수")
+        times=group.get("합계와 대조한 각 열의 반영 횟수")
+        if not all(isinstance(n,int) for n in (total,count,times)) or not group.get("학과"):return []
+        totals[group["학과"]]=f"{total}과목"
+        semester.add((column,count,times))
+    if len(semester)!=1 or len(totals)!=len(groups):return []
+    column,count,times=semester.pop()
+    data={"전체 트랙에 적용할 학기 열":column,"트랙마다 이 열의 과목 수":f"{count}과목",
+          "학기 열을 각 합계에 더하는 횟수":f"{times}회"}
+    frequency=(data["학기 열을 각 합계에 더하는 횟수"],"한 번","한 차례","1번","중복 없이") if times==1 else data["학기 열을 각 합계에 더하는 횟수"]
+    return [("학기 열 이름, 각 트랙에서 그 열의 과목 수와 합계에 반영하는 횟수를 함께 설명한다.",data,
+             [column,data["트랙마다 이 열의 과목 수"],frequency]),
+            ("각 트랙 이름 뒤에 원표의 전체 과목 수를 과목 단위로 알려 준다.",{"트랙별 전체 과목 수":totals},list(totals))]
+
+
 def department_stat_fields(question,table):
     if groups:=table.get("트랙별 개설현황"):
+        if common:=shared_track_columns(groups):return common
         sections=[]
         for i,group in enumerate(groups):
             projected=department_stat_fields(question,group)
@@ -803,7 +839,7 @@ async def stream_source_fields(models, instruction, data, anchors, info):
     if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
-                                                       "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
+                                                       "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","트랙별 전체 과목 수","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
                                                        "제시 조합의 과목수 요건 충족","이 과목 개별 이수 필수","해당 행의 대체 요건 칸","두 결과가 일치")):
         # A qualification at the end of this short clause can reverse the meaning of the opening.
         yield await generated_section(models,instruction,data,anchors,info,budget=190)
