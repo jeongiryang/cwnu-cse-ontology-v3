@@ -90,6 +90,40 @@ def labelled_credits_match(expected, text, *, shortfall=False):
     return all(found[k]=={v} for k, v in expected.items())
 
 
+HOUR_LABEL = re.compile(r"(?P<theory>이론|강의)|(?P<practical>실기|실습)")
+HOUR_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+HOUR_UNIT = re.compile(r"(?:시수|수업|시간|강의|비중|비율|배정|주당|매주|시간수|은|는|이|가|의|과|와|및|랑|:|,|·|/)*")
+
+
+def teaching_hours_match(expected, text):
+    """Match the two timetable columns, including an ordered pair or a stated ratio."""
+    found=defaultdict(set)
+    for clause in re.split(r"(?<!\d)[.!?。;\n]|[.!?](?!\d)|\n",readable_numbers(text)):
+        labels=list(HOUR_LABEL.finditer(clause))
+        pending=[]
+        for i,match in enumerate(labels):
+            field="이론시수" if match.lastgroup=="theory" else "실기시수"
+            if field not in pending:
+                pending.append(field)
+            end=labels[i+1].start() if i+1<len(labels) else len(clause)
+            part=clause[match.end():end]
+            if i+1<len(labels) and HOUR_UNIT.fullmatch(part):
+                continue
+            amounts=[float(n) for n in HOUR_NUMBER.findall(part)]
+            if not amounts and re.search(r"없|미배정|편성되지않",part):
+                amounts=[0]
+            if len(pending)==2 and len(amounts)==1 and re.search(r"각각|모두|둘다|각|동일|같",part):
+                amounts*=2
+            if len(amounts)!=len(pending):
+                if amounts:
+                    return False
+            else:
+                for label,amount in zip(pending,amounts):
+                    found[label].add(amount)
+            pending.clear()
+    return all(found[key]=={value} for key,value in expected.items())
+
+
 def zero_credit_titles_match(names, text):
     """Match the names grouped with zero credits, in either word order."""
     if not names:

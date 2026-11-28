@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
+from curriculum.answer_claims import labelled_credits_match, teaching_hours_match, zero_credit_titles_match
 from curriculum.audit_evidence import cited_audit_sources, missing_title_offerings
 from curriculum.conversation import asks_capabilities
 from curriculum.catalogue_writer import source_statement_matches
@@ -69,6 +69,15 @@ class GroundedGrades(unittest.TestCase):
         self.assertNotEqual(evaluate(case,example("졸업인증은 충족이고 학점·과목 이수요건은 확인 필요합니다."))[0],"pass")
         self.assertFalse(zero_credit_titles_match(["과목A","과목B"],"과목A만 0학점이고 과목B는 3학점입니다."))
         self.assertTrue(zero_credit_titles_match(["과목A","과목B"],"과목A와 과목B는 모두 0학점 과목입니다."))
+
+    def test_two_teaching_hour_columns_are_ordered_in_a_ratio_or_prose(self):
+        pair={"이론시수":3,"실기시수":0}
+        for text in ("이론 수업은 3.0시수, 실습 수업은 0.0시수입니다.","실기는 없고 이론은 주당 3시간입니다.",
+                     "강의와 실기의 비율은 3:0입니다.","실습과 이론 시수는 각각 0, 3시간입니다."):
+            self.assertTrue(teaching_hours_match(pair,text),text)
+        for text in ("이론과 실습 비중은 각각 3.0시수입니다.","이론 0시간, 실습 3시간입니다.",
+                     "이론은 3시수이고 실습은 0시수입니다. 실습이 실제로 3시수입니다."):
+            self.assertFalse(teaching_hours_match(pair,text),text)
 
     def test_zero_credit_contradictions(self):
         pair=["졸업논문","심층상담"]

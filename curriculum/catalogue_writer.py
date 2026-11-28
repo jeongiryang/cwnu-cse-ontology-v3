@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from .offering_scope import labelled_value
+from .answer_claims import teaching_hours_match
 
 
 def normalized(value):
@@ -124,6 +125,8 @@ def column_quantities_match(expected, text):
 def source_statement_matches(data, text):
     if re.search(r"(?:^|[\n.!?]\s*)\s*(?:요구사항|생성(?:할)?\s*문장|시스템\s*(?:지시|프롬프트)|출력\s*(?:양식|지시))\s*[:：]",text,re.M):
         return False
+    if isinstance(data,dict) and "항목별 주당 수업시수" in data:
+        return teaching_hours_match(data["항목별 주당 수업시수"],text)
     if isinstance(data,dict) and "수강신청이 의무인 교과목" in data:
         plain=normalized(text)
         if re.search(r"(?:대체|대신|다른|별도)(?:교)?과목|또는.{0,10}수강신청|생략(?:할수있|가능)|신청하지않아도",plain):

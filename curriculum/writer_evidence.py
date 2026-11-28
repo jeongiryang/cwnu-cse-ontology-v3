@@ -898,6 +898,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             anchors.append((obligation["수강신청 시기"],"최종학기","마지막 학기"))
         yield await generated_section(models,instruction,obligation,anchors,info,budget=180)
         return
+    hours=evidence.get("요청 과목의 편성표 값",[])
+    if (set((trace.get("intent") or {}).get("fields",[]))=={"theory_hours","practical_hours"} and len(hours)==1 and hours[0].get("과목명")
+            and not re.search("총시수|전체시수|총몇|합계|합산|합치|더하면",canonical(question))
+            and not any("비교" in key or "합산" in key or "합계" in key for key in evidence)
+            and all(isinstance(hours[0].get(key),(int,float)) for key in ("이론시수","실기시수"))):
+        row=hours[0]
+        data={"과목명":row["과목명"],"항목별 주당 수업시수":{key:row[key] for key in ("이론시수","실기시수")}}
+        instruction="해당 과목의 이론·실기 두 열을 각각 열 이름, 숫자, 단위 순으로 답한다. 0인 열도 표시한다."
+        yield await generated_section(models,instruction,data,[row["과목명"],("이론","강의"),("실기","실습")],info)
+        return
     result=evidence.get("계산·조회결과",{})
     if areas:=result.get("교양 잔여 이수를 허용하는 구분"):
         data={"합산 가능한 교양 구분":areas,"질문에 나온 구분":result.get("질문한 교양 구분",[])}

@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 import httpx
 
-from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
+from curriculum.answer_claims import labelled_credits_match, teaching_hours_match, zero_credit_titles_match
 from curriculum.catalogue_writer import ledger_statement_matches
 
 
@@ -109,6 +109,9 @@ def evaluate(case, row):
     if totals := expect.get("credit_targets"):
         if not labelled_credits_match(totals,row["answer"]):
             missing.append("항목별 기준학점 " + str(totals))
+    if hours:=expect.get("teaching_hours"):
+        if not teaching_hours_match(hours,row["answer"]):
+            missing.append("이론·실기 열과 시수 불일치")
     if not zero_credit_titles_match(expect.get("zero_credit_titles", []),row["answer"]):
         missing.append("0학점 필수과목과 편성학점 연결")
     if decisions := expect.get("answer_decisions"):
