@@ -24,7 +24,24 @@
         565
       ],
       "only_pages": true,
-      "no_history": true
+      "no_history": true,
+      "credit_targets": {
+        "교양": 34,
+        "전공": 78,
+        "총학점": 130
+      },
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p261:t2:r3",
+          "page": 261
+        },
+        {
+          "id": "cwnu:changwon:2026:p565:b1",
+          "page": 565
+        }
+      ],
+      "document": "university-2026",
+      "critical": true
     }
   },
   {
@@ -52,7 +69,24 @@
         565
       ],
       "only_pages": true,
-      "no_history": true
+      "no_history": true,
+      "credit_targets": {
+        "교양": 34,
+        "전공": 78,
+        "총학점": 130
+      },
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p261:t2:r3",
+          "page": 261
+        },
+        {
+          "id": "cwnu:changwon:2026:p565:b1",
+          "page": 565
+        }
+      ],
+      "document": "university-2026",
+      "critical": true
     }
   },
   {
@@ -80,7 +114,24 @@
         565
       ],
       "only_pages": true,
-      "no_history": true
+      "no_history": true,
+      "credit_targets": {
+        "교양": 34,
+        "전공": 45,
+        "총학점": 130
+      },
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p261:t2:r5",
+          "page": 261
+        },
+        {
+          "id": "cwnu:changwon:2026:p565:b1",
+          "page": 565
+        }
+      ],
+      "document": "university-2026",
+      "critical": true
     }
   },
   {
@@ -108,7 +159,24 @@
         565
       ],
       "only_pages": true,
-      "no_history": true
+      "no_history": true,
+      "credit_targets": {
+        "교양": 34,
+        "전공": 75,
+        "총학점": 130
+      },
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p178:t3:r3",
+          "page": 178
+        },
+        {
+          "id": "cwnu:changwon:2026:p565:b1",
+          "page": 565
+        }
+      ],
+      "document": "university-2026",
+      "critical": true
     }
   },
   {
@@ -136,7 +204,24 @@
         565
       ],
       "only_pages": true,
-      "no_history": true
+      "no_history": true,
+      "credit_targets": {
+        "교양": 26,
+        "전공": 114,
+        "총학점": 140
+      },
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p215:t2:r3",
+          "page": 215
+        },
+        {
+          "id": "cwnu:changwon:2026:p565:b1",
+          "page": 565
+        }
+      ],
+      "document": "university-2026",
+      "critical": true
     }
   },
   {
@@ -167,9 +252,66 @@
         "데이타통신",
         "졸업논문",
         "심층상담",
-        "교양"
+        "교양",
+        "0학점",
+        "21학점",
+        "대학생활의설계",
+        "57학점"
       ],
-      "no_history": true
+      "no_history": true,
+      "zero_credit_titles": [
+        "졸업논문",
+        "심층상담"
+      ],
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r16",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r17",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r18",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r19",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r22",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r23",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p262:t1:r9",
+          "page": 262
+        },
+        {
+          "id": "cwnu:changwon:2026:p263:t1:r13",
+          "page": 263
+        },
+        {
+          "id": "cwnu:changwon:2026:p263:t1:r21",
+          "page": 263
+        }
+      ],
+      "document": "university-2026",
+      "pages": [
+        33,
+        34,
+        49,
+        261,
+        262,
+        263
+      ],
+      "only_pages": true,
+      "critical": true
     }
   },
   {
@@ -183,19 +325,51 @@
       "pages": [
         34
       ],
-      "no_history": true
+      "no_history": true,
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p34:t2:r2",
+          "page": 34
+        }
+      ],
+      "document": "university-2026",
+      "only_pages": true,
+      "critical": true
     }
   },
   {
     "id": "waiver",
     "question": "컴공 단일전공 대학영어 면제고 교양 32학점, 총 128학점 들었어. 각각 몇 학점 부족해?",
     "expect": {
-      "terms": [
-        "교양",
-        "총",
-        "2학점"
+      "terms": [],
+      "no_history": true,
+      "credit_gaps": {
+        "교양": {
+          "required": 34,
+          "earned": 32
+        },
+        "총학점": {
+          "required": 130,
+          "earned": 128
+        }
+      },
+      "source_rows": [
+        {
+          "id": "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+          "page": 16
+        },
+        {
+          "id": "pdf19:curriculum:2026:page:01:table:02:row:001:exemption",
+          "page": 1
+        }
       ],
-      "no_history": true
+      "document": "excerpt",
+      "pages": [
+        1,
+        16
+      ],
+      "only_pages": true,
+      "critical": true
     }
   },
   {
@@ -211,7 +385,9 @@
           "안내문"
         ]
       ],
-      "no_history": true
+      "no_history": true,
+      "critical": true,
+      "no_pages": true
     }
   },
   {
@@ -254,6 +430,41 @@
         565
       ],
       "only_pages": true
+    }
+  },
+  {
+    "id": "reported-english-waiver",
+    "question": "26학번 컴공 단일인데 대영 면재받앗고 인정된 교양이 32, 총학점은 128이에요. 영어 2학점 빠졌으니까 둘 다 채운 걸로 봐도 되죠? 교양이랑 총학점 각각 몇 점 부족인지 알려줘요.",
+    "expect": {
+      "terms": [],
+      "no_history": true,
+      "credit_gaps": {
+        "교양": {
+          "required": 34,
+          "earned": 32
+        },
+        "총학점": {
+          "required": 130,
+          "earned": 128
+        }
+      },
+      "source_rows": [
+        {
+          "id": "pdf19:curriculum:2026:page:16:table:02:row:003:track",
+          "page": 16
+        },
+        {
+          "id": "pdf19:curriculum:2026:page:01:table:02:row:001:exemption",
+          "page": 1
+        }
+      ],
+      "document": "excerpt",
+      "pages": [
+        1,
+        16
+      ],
+      "only_pages": true,
+      "critical": true
     }
   }
 ]

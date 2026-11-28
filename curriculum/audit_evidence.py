@@ -24,6 +24,26 @@ def certification_sources(knowledge, excerpt, original):
         return [dict(row) for row in rows]
 
 
+def missing_title_offerings(question, ledger, offerings):
+    """Narrow a complete record's missing-title lookup without dropping a requested total or decision."""
+    if not ledger.get("record_complete") or ledger.get("issues"):
+        return []
+    q=norm(question)
+    if not (re.search("필수|전필",q) and re.search("빠[지진졌져]|누락|미이수|못들",q) and
+            re.search("과목명|과목이름|어떤과목|어느과목|무슨과목|과목.{0,5}(?:뭐|무엇)",q)):
+        return []
+    focus=re.sub(r"(?:전체|총|취득|이수)?학점(?:과|은|을)?(?:별개로|말고|상관없이)","",q)
+    if (len(re.findall(r"[?？]",question.strip().rstrip("?？")))>0 or
+            re.search(r"몇학점|얼마|몇과목|몇개|왜|이유|시수|부족분|판정|졸업인증|인정여부|"
+                      r"(?:총|전공|교양|인정|취득)학점(?:은|도|을)?(?:각각|몇|알려)|학점(?:도|과함께)|"
+                      r"확정|졸업가능|총합|잔여|부족학점|제외사유|인정학점|성적등급",focus)):
+        return []
+    missing=next((r.get("missing_items",[]) for r in ledger.get("rules",[]) if r["key"]=="required_courses"),[])
+    names={norm(n) for n in missing}
+    matched=[r for r in offerings if r.get("category")=="전공필수" and norm(r["course_name"]) in names]
+    return matched if names and len(matched)==len(names) and {norm(r["course_name"]) for r in matched}==names else []
+
+
 def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     facts=ledger_values(claims,ledger)
     if facts.get("전체판정") or "판정" in facts or re.search("최종|졸업(?:자격)?인증|졸업.{0,5}(?:가능|확정|판정|할 수)",question):

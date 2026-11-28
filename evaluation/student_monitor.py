@@ -14,6 +14,9 @@ from datetime import datetime, timezone
 
 import httpx
 
+from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
+from curriculum.catalogue_writer import ledger_statement_matches
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -31,7 +34,7 @@ def matches_term(term, value):
     amount, unit = number.groups()
     digits = r"(?<![\d.])" + amount + r"(?:\.0+)?(?!\d|\.\d)"
     return bool(re.search(digits + unit, value) or
-                re.search(unit + r"(?:란|값)?(?:은|는|이|가|:|=)*" + digits + r"(?:점)?", value))
+                re.search(unit + r"[)\]]?(?:란|값)?(?:은|는|이|가|:|=)*" + digits + r"(?:점)?", value))
 
 
 def capture(client, body):
@@ -99,10 +102,29 @@ def evaluate(case, row):
         missing.append("학과 확인 경로 " + str(resolution.get("method")))
     if "department_id" in expect and resolution.get("selected") != expect["department_id"]:
         missing.append("학과 ID " + str(resolution.get("selected")))
+    if limits := expect.get("credit_gaps"):
+        gaps = {field:max(0, rule["required"] - rule["earned"]) for field, rule in limits.items()}
+        if not labelled_credits_match(gaps, row["answer"], shortfall=True):
+            missing.append("항목별 부족학점 " + str(gaps))
+    if totals := expect.get("credit_targets"):
+        if not labelled_credits_match(totals,row["answer"]):
+            missing.append("항목별 기준학점 " + str(totals))
+    if not zero_credit_titles_match(expect.get("zero_credit_titles", []),row["answer"]):
+        missing.append("0학점 필수과목과 편성학점 연결")
+    if decisions := expect.get("answer_decisions"):
+        if not ledger_statement_matches({"판정 항목별 결과":decisions},row["answer"]):
+            missing.append("답변의 이수요건·졸업인증 판정 불일치")
     pages = set(row["sources"].get("pages", []))
     want = set(expect.get("pages", []))
     source_issue = bool(want-pages) or (expect.get("no_pages") and bool(pages)) or (
         expect.get("only_pages") and pages != want)
+    if expect.get("document") and row["sources"].get("document") != expect["document"]:
+        source_issue = True
+    if refs := expect.get("source_rows"):
+        cited = {(e.get("id"),e.get("page")) for e in row["trace"].get("evidence", [])}
+        if any((item["id"],item["page"]) not in cited or item["page"] not in pages for item in refs):
+            missing.append("답변을 뒷받침하는 그래프 행·쪽 불일치")
+            source_issue = True
     if source_issue:
         missing.append(f"근거 쪽 {sorted(pages)}")
     if expect.get("no_history") and row["trace"].get("conversation", {}).get("turns"):
@@ -132,6 +154,35 @@ def rank95(values):
     return sorted(values)[math.ceil(len(values) * .95) - 1]
 
 
+def reference_grades(db, build, bank, cases, fixtures):
+    """Regrade the last deployed first answers under today's rubric, without rewriting their records."""
+    record = db.execute("SELECT id FROM runs WHERE build=? AND suite=? AND arm='promotion' "
+                        "ORDER BY started DESC LIMIT 1",(build,bank.name)).fetchone()
+    if not record:
+        return {}
+    cases_by_id = {case["id"]:case for case in cases}
+    result = {}
+    for case_id, data in db.execute("SELECT id,data FROM cases WHERE run=?", record):
+        case = cases_by_id.get(case_id)
+        prior = json.loads(data)
+        if case is None or case["question"] != prior.get("question"):
+            continue
+        if case.get("fixture"):
+            fixture = next(f for f in json.loads((fixtures/"cases.json").read_bytes()) if f["id"]==case["fixture"])
+            if (prior.get("upload") or {}).get("sha256") != hashlib.sha256((fixtures/fixture["file"]).read_bytes()).hexdigest():
+                continue
+        elif prior.get("upload"):
+            continue
+        result[case_id] = evaluate(case,prior)[0]
+    return result
+
+
+def blocked_cases(cases, rows):
+    critical = {c["id"] for c in cases if c.get("expect",{}).get("critical")}
+    return [r["id"] for r in rows if r["error"] or
+            (r["grade"]!="pass" and (r["id"] in critical or r.get("previous_grade")=="pass"))]
+
+
 def run(args):
     bank_path = Path(args.bank).resolve()
     cases = json.loads(bank_path.read_bytes())
@@ -149,7 +200,8 @@ def run(args):
         build = health.json()["build"]
         if args.build and args.build != build:
             raise ValueError("Deployment identity differs from frozen version")
-        old = {}
+        fixtures = Path(args.fixtures)
+        old = reference_grades(db,args.compare_build,bank_path,cases,fixtures) if getattr(args,"compare_build",None) else {}
         compare = args.compare
         if compare=="latest":
             found=db.execute("SELECT r.id FROM runs r JOIN cases c ON c.run=r.id WHERE r.suite=? "
@@ -164,7 +216,6 @@ def run(args):
         db.commit()
         room = None
         rows = []
-        fixtures = Path(args.fixtures)
         with Path(args.output).open("x", encoding="utf8", buffering=1) as file:
             for i, case in enumerate(cases, 1):
                 if not case.get("same_room"):
@@ -199,10 +250,12 @@ def run(args):
     for key in ("first_s","done_s"):
         v = [q[key] for q in rows if q[key] is not None]
         times[key] = {"measured":len(v),"median":median(v) if v else None,"p95":rank95(v) if v else None}
-    print(json.dumps({"run":run_id,"count":len(rows),"pass":sum(v["grade"]=="pass" for v in rows),
+    blocked = blocked_cases(cases, rows)
+    print(json.dumps({"run":run_id,"blocked":blocked,"count":len(rows),"pass":sum(v["grade"]=="pass" for v in rows),
                       "errors":sum(bool(v["error"]) for v in rows),"timing":times,
                       "review":[v["id"] for v in rows if v["grade"]=="review"],
                       "regressions":[v["id"] for v in rows if v["previous_grade"]=="pass" and v["grade"]!="pass"]}, ensure_ascii=False),flush=True)
+    return not blocked
 
 
 if __name__ == "__main__":
@@ -216,5 +269,11 @@ if __name__ == "__main__":
     p.add_argument("--fixtures",default="evaluation/transcripts")
     p.add_argument("--build")
     p.add_argument("--run")
-    p.add_argument("--compare")
-    run(p.parse_args())
+    previous = p.add_mutually_exclusive_group()
+    previous.add_argument("--compare")
+    previous.add_argument("--compare-build")
+    p.add_argument("--enforce",action="store_true")
+    args = p.parse_args()
+    ok = run(args)
+    if args.enforce and not ok:
+        raise SystemExit(1)

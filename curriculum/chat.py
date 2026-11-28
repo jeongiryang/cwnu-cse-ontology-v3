@@ -10,7 +10,7 @@ from .deadlines import INTENT_SECONDS, CYPHER_SECONDS
 from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
-from .audit_evidence import audit_packet, certification_sources
+from .audit_evidence import audit_packet, certification_sources, missing_title_offerings
 from .ledger_query_values import submission_measures
 from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, explicit_public_clause, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
@@ -272,8 +272,18 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 if not isinstance(claims,dict):raise TypeError("개인 판정값 형식 오류")
                 ledger_facts,offerings=audit_packet(knowledge,claims,audit,question,file_lookup)
                 pages=sorted(set(pages)|set(file_lookup[2]))
+                missing_titles=missing_title_offerings(question,audit,offerings)
+                if missing_titles:
+                    # A missing name is supported by its offering and the student's ledger.
+                    # Credit thresholds and general-education rules are unrelated to this answer.
+                    offerings=missing_titles
+                    pages=[]
+                    fields=["missing_required_names"]
+                    ledger_facts={"성적표에서 빠진 전공필수 과목명":[r["course_name"] for r in offerings]}
                 if offerings:
                     verified=await asyncio.to_thread(knowledge.fetch,[r['id'] for r in offerings])
+                    if missing_titles and {r['id'] for r in verified}!={r['id'] for r in missing_titles}:
+                        raise ValueError("성적표의 누락 과목과 그래프 편성 행이 일치하지 않습니다.")
                     evidence=[{'id':r['id'],'page':r['page']} for r in verified]
                     pages=sorted(set(pages)|{r['page'] for r in verified})
                 if university and "졸업인증" in ledger_facts and audit.get("graduation_certification",{}).get("pages"):

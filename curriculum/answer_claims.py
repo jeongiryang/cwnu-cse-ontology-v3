@@ -1,0 +1,108 @@
+"""Read labelled Korean credit figures without confusing thresholds, earned credits and shortfalls."""
+from collections import defaultdict
+import re
+import unicodedata
+
+
+LABELS = {
+    "교양": r"교양(?:이수|인정|합계|총|최소)?(?:학점)?",
+    "총학점": r"졸업(?:인정|이수)?총학점|졸업(?:인정)?학점|전체(?:이수|인정)?학점|총(?:이수|인정|취득)?학점|총(?=은|는|이|도|[:：\d])",
+    "전공": r"전공(?:이수|인정|합계|총|최소)?(?:학점)?",
+    "잔여": r"졸업잔여(?:학점)?|잔여학점",
+}
+LABEL = re.compile("|".join(f"(?P<{k}>{v})" for k, v in LABELS.items()))
+AMOUNT = r"(?<![\d./])(?:\d+(?:\.\d+)?)(?![\d./])"
+UNITS = r"(?:학점|점)"
+GAP = r"(?:부족|모자[라랐란]?|미달|추가(?:로)?(?:이수|필요)|더(?:이수|필요|채워|들어)|남았|남습)"
+ZERO = re.compile(r"(?:부족분|부족(?:한)?학점)(?:이|은|는|도|이전혀)?없|부족하지(?:는)?않|"
+                  r"(?:이미|기준을?|요건을?)(?:모두)?충족(?:했|합|됐|됩|하였|한상태)|충분합")
+CONNECTOR = re.compile(r"(?:과|와|이?랑|하고|및|그리고|은|는|도|[·,/()])*")
+SHARED = re.compile(r"각각|모두|둘다|양쪽|똑같|동일|같이|씩")
+LEADING_NUMBERS = re.compile(r"^(?:[():：,|*=\-]|은|는|의|이|가|모두|각각|둘다|양쪽|"
+                             r"부족(?:분|학점|량)?|남은학점|필요한학점|이수기준|최소|합계|기준)*(" +
+                             AMOUNT + r"(?:" + UNITS + r")?(?:(?:과|와|[,/·])" + AMOUNT + r"(?:" + UNITS + r")?)*)(?![/\d.])")
+AFTER = re.compile(r"(" + AMOUNT + r")" + UNITS + r"(?:씩|이|가|을|를|만|이나|정도|만큼|더|이각각|씩더)*" + GAP)
+BEFORE = re.compile(GAP + r"(?:한|한학점|분|한양|량|학점|한점수|은|는|이|가|각각|모두|[:：=])*(" + AMOUNT + r")" + UNITS)
+
+
+def readable_numbers(text):
+    value = unicodedata.normalize("NFKC", text)
+    value = re.sub(r"(?<![가-힣])두\s*(?=학점)", "2", value)
+    return re.sub(r"[\s*_\x60]", "", value)
+
+
+def quantities(part, shortfall, implied_gap):
+    """An explained target or earned figure is not evidence of a deficit."""
+    if shortfall:
+        part = re.sub(r"^(?:은|는|이|가)?\d+(?:\.\d+)?/\d+(?:\.\d+)?(?:학점)?(?:이므로|이라|라서|여서|이어서|라|로|으로|,|:)+","",part)
+    lead = LEADING_NUMBERS.match(part)
+    if shortfall:
+        if ZERO.search(part):
+            return [0]
+        if not (implied_gap or re.search(GAP, part)):
+            return []
+        # A shared list is ordered as the preceding field names.
+        if lead and re.search(r"[,·과와]", lead[1]):
+            return [float(n) for n in re.findall(AMOUNT, lead[1])]
+        explicit = [float(m[1]) for pattern in (AFTER, BEFORE) for m in pattern.finditer(part)]
+        if explicit:
+            return explicit
+        if not lead or re.match(r"(?:을|를|이|가)?(?:들었|이수|인정|취득|기준|중|에서|으로|이라서|까지|/)",part[lead.end():]):
+            return []
+    if not lead:
+        return []
+    if not re.search(UNITS,lead[1]) and re.match(r"년|학기|학번|과목|회|명|개",part[lead.end():]):
+        return []
+    return [float(n) for n in re.findall(AMOUNT, lead[1])]
+
+
+def labelled_credits_match(expected, text, *, shortfall=False):
+    """Bind amounts to named fields, including a shared or ordered Korean enumeration."""
+    found = defaultdict(set)
+    for sentence in re.split(r"(?<!\d)[.!?。;\n]|[.!?](?!\d)|\n", text):
+        sentence = readable_numbers(sentence)
+        labels = list(LABEL.finditer(sentence))
+        pending = []
+        shared_gap = bool(re.search(GAP,sentence))
+        for i, label in enumerate(labels):
+            field = label.lastgroup
+            if field not in expected:
+                pending.clear()
+                continue
+            pending.append(field)
+            end = labels[i + 1].start() if i + 1 < len(labels) else len(sentence)
+            part = sentence[label.end():end]
+            if i + 1 < len(labels) and CONNECTOR.fullmatch(part):
+                continue
+            amounts = quantities(part, shortfall, shared_gap)
+            if not amounts and len(pending)>1 and SHARED.search(sentence[:labels[0].start()]):
+                amounts = quantities(sentence[:labels[0].start()], shortfall, shared_gap)
+            if len(pending)>1 and len(amounts)==1 and (SHARED.search(sentence) or CONNECTOR.fullmatch(sentence[labels[0].end():label.start()])):
+                amounts *= len(pending)
+            if amounts and len(pending)==1:
+                found[pending[0]].update(amounts)
+            elif amounts and len(amounts)==len(pending):
+                for key, amount in zip(pending, amounts):
+                    found[key].add(amount)
+            elif amounts:
+                return False
+            pending.clear()
+    return all(found[k]=={v} for k, v in expected.items())
+
+
+def zero_credit_titles_match(names, text):
+    """Match the names grouped with zero credits, in either word order."""
+    if not names:
+        return True
+    clean=readable_numbers(text)
+    titles=[readable_numbers(n) for n in names]
+    group="(?:"+"|".join(map(re.escape,sorted(titles,key=len,reverse=True)))+")"
+    join=r"(?:[,·/]|및|와|과|이?랑|하고|그리고|은|는|도|모두|각각|두과목|두강좌|두개|(?:이)?과목|의|[()\[\]\"'])"
+    groups=group+"(?:"+join+"+"+group+")*"
+    zero=r"(?:0(?:\.0+)?|영)학점"
+    connector=r"(?:은|는|이|가|도|만|모두|각각|씩|으로|인|짜리|의|인정|편성|지정|필수|전필|전공필수|교과목|과목|수업|두|인경우|[:：=()·,\[\]\"'])*"
+    matched=set()
+    for pattern in (f"({groups}){connector}{zero}",f"{zero}{connector}({groups})"):
+        for hit in re.finditer(pattern,clean):
+            matched.update(re.findall(group,hit[1]))
+    return matched==set(titles)

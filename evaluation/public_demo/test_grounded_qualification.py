@@ -1,0 +1,98 @@
+import json
+from pathlib import Path
+import unittest
+
+from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
+from curriculum.audit_evidence import missing_title_offerings
+from curriculum.list_writer import CatalogueSection, stream_catalogue_sections
+from evaluation.student_monitor import blocked_cases, evaluate
+
+
+def example(answer, pages=()):
+    return {"error":None,"answer":answer,"trace":{"evidence":[]},"sources":{"pages":list(pages)}}
+
+
+class GroundedGrades(unittest.TestCase):
+    def test_separate_gaps_and_spoken_equivalents(self):
+        expected={"교양":2,"총학점":2}
+        for answer in (
+            "교양 2학점, 총학점 0학점 부족합니다.",
+            "총학점은 충족하지만 교양은 2학점 부족합니다.",
+            "교양과 총학점은 32학점과 128학점을 들었고, 영어 2학점은 면제됩니다.",
+            "교양과 총학점이 모두 2학점 부족합니다. 그러나 총학점 부족분은 없습니다.",
+            "교양이 2학점 부족합니다. 총학점은 확인이 필요합니다.",
+        ):
+            with self.subTest(answer=answer):
+                self.assertFalse(labelled_credits_match(expected,answer,shortfall=True))
+        for answer in (
+            "교양은 2학점, 졸업 총학점은 2학점 부족합니다.",
+            "총학점과 교양학점의 부족분은 각각 2, 2학점입니다.",
+            "교양과 총학점이 둘 다 2학점씩 모자라요.",
+            "졸업 총학점이 두 학점 모자라고 교양도 두 학점 더 필요해요.",
+            "교양은 32/34라 2학점, 총학점은 128/130이라 2학점 부족합니다.",
+            "2학점씩 부족한 것은 교양과 총학점입니다.",
+        ):
+            with self.subTest(answer=answer):
+                self.assertTrue(labelled_credits_match(expected,answer,shortfall=True))
+        self.assertFalse(labelled_credits_match({"교양":1,"총학점":3},"총학점과 교양이 각각 1학점, 3학점 부족합니다.",shortfall=True))
+        self.assertTrue(labelled_credits_match({"교양":1,"총학점":3},"총학점과 교양이 각각 3학점, 1학점 부족합니다.",shortfall=True))
+
+    def test_wrong_label_or_unsupported_source_fails_promotion(self):
+        case={"id":"x","expect":{"credit_gaps":{"교양":{"required":34,"earned":32},"총학점":{"required":130,"earned":128}},
+                                "critical":True,"document":"excerpt","source_rows":[{"id":"row","page":16}],
+                                "pages":[16],"only_pages":True}}
+        r=example("교양은 2학점, 총학점은 0학점 부족합니다.",[16])
+        r['id']="x"
+        r["sources"]["document"]="excerpt"
+        r['trace']['evidence']=[{"id":"row","page":16}]
+        r['grade'],diff,_=evaluate(case,r)
+        self.assertTrue(diff)
+        self.assertEqual(blocked_cases([case],[r]),["x"])
+        r["answer"]="교양과 총학점 모두 2학점씩 부족합니다."
+        self.assertEqual(evaluate(case,r)[0],"pass")
+        r["sources"]["pages"]=[16,99]
+        self.assertNotEqual(evaluate(case,r)[0],"pass")
+        r["sources"]["pages"]=[16]
+        r["trace"]["evidence"]=[{"id":"other","page":16}]
+        self.assertNotEqual(evaluate(case,r)[0],"pass")
+        self.assertEqual(blocked_cases([{"id":"x"}],[dict(r,previous_grade="pass")]),["x"])
+        self.assertEqual(blocked_cases([{"id":"x"}],[dict(r,previous_grade="review")]),[])
+
+    def test_equivalent_course_credit_and_opposed_ledger_decisions(self):
+        self.assertEqual(evaluate({"expect":{"terms":["3학점"]}}, example("수업 단위(학점): 3.0"))[0],"pass")
+        self.assertNotEqual(evaluate({"expect":{"terms":["3학점"]}}, example("수업 단위(학점): 13.0"))[0],"pass")
+        case={"expect":{"answer_decisions":{"학점·과목 이수요건":"충족","졸업인증":"확인 필요"}}}
+        self.assertEqual(evaluate(case,example("학점·과목 이수요건은 충족이고 졸업인증은 확인 필요합니다."))[0],"pass")
+        self.assertNotEqual(evaluate(case,example("졸업인증은 충족이고 학점·과목 이수요건은 확인 필요합니다."))[0],"pass")
+        self.assertFalse(zero_credit_titles_match(["과목A","과목B"],"과목A만 0학점이고 과목B는 3학점입니다."))
+        self.assertTrue(zero_credit_titles_match(["과목A","과목B"],"과목A와 과목B는 모두 0학점 과목입니다."))
+
+    def test_narrow_only_a_complete_files_name_lookup(self):
+        r={"course_name":"자료구조","category":"전공필수"}
+        ledger={"record_complete":True,"rules":[{"key":"required_courses","missing_items":["자료구조"]}]}
+        q="전체 학점과 별개로 빠진 필수는 어떤 과목인가요?"
+        self.assertEqual(missing_title_offerings(q,ledger,[r]),[r])
+        self.assertFalse(missing_title_offerings(q+" 총학점은 몇 학점인가요?",ledger,[r]))
+        self.assertFalse(missing_title_offerings(q,dict(ledger,record_complete=False),[r]))
+        self.assertFalse(missing_title_offerings(q,ledger,[]))
+
+
+class CheckedList(unittest.IsolatedAsyncioTestCase):
+    async def test_keeps_accepted_sections_and_never_releases_an_invalid_section(self):
+        class Writer:
+            calls=0
+            async def stream(self,messages,budget):
+                self.calls+=1
+                if self.calls==1:
+                    yield "가: "
+                    yield "자료구조를 선택합니다.\n나: 표에 없는 과목입니다."
+                else:
+                    yield "나: 윤리를 선택합니다."
+        writer=Writer()
+        sections=[CatalogueSection("가",{},["자료구조"]),CatalogueSection("나",{},["윤리"])]
+        info={}
+        pieces=[t async for t in stream_catalogue_sections(writer,sections,info)]
+        self.assertEqual(pieces[0],"가:")
+        self.assertEqual("".join(pieces),"가: 자료구조를 선택합니다.\n\n나: 윤리를 선택합니다.")
+        self.assertEqual(info["catalogue_stream"]["verified_sections"],2)
+        self.assertEqual(writer.calls,2)

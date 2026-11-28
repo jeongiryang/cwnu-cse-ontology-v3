@@ -73,18 +73,18 @@ monitor="$site/question-monitor"
 mkdir -p "$monitor"
 # Validate the warmed slot while the current public listener keeps serving.
 (cd "$stage" && export PYTHONPATH="$stage" && {
+    failed=0
     for bank in evaluation/question_sets/*.json; do
         suite=$(basename "$bank" .json)
         run="$sha-$suite-$(date -u +%Y%m%dT%H%M%S%N)"
-        "$base/runtime/web-venv/bin/python" -m evaluation.student_monitor "$bank" --socket "$socket" \
-            --arm promotion --build "$sha" --run "$run" --compare latest --db "$monitor/results.sqlite" \
-            --output "$monitor/$run.jsonl" > "$monitor/$run-summary.json"
-        "$base/runtime/web-venv/bin/python" - "$monitor/$run-summary.json" <<'PY'
-import json, sys
-with open(sys.argv[1]) as file: record=json.load(file)
-if record["errors"]:raise SystemExit("Student monitor found a broken student request")
-PY
+        if ! "$base/runtime/web-venv/bin/python" -m evaluation.student_monitor "$bank" --socket "$socket" \
+            --arm promotion --build "$sha" --run "$run" --compare-build "$(basename "$previous")" --enforce \
+            --db "$monitor/results.sqlite" --output "$monitor/$run.jsonl" > "$monitor/$run-summary.json"; then
+            printf 'Public slot retained. Inspect %s\n' "$monitor/$run-summary.json" >&2
+            failed=1
+        fi
     done
+    exit "$failed"
 })
 systemctl --user enable "$service"
 # New connections move together. The old process continues serving open streams.

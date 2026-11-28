@@ -10,6 +10,7 @@ from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, corrected_course_cells, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
                                foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields, table_headcount_fields)
+from .list_writer import checklist_sections, choice_sections, stream_catalogue_sections
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
 from .distilled import COLUMNS, canonical
@@ -1108,6 +1109,11 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             anchors=[*values,*values.values()] if values else [v for v in comparison.values() if isinstance(v,str) and v.endswith(("학점","시수")) and v[0].isdigit()]
             sections=[("편성표에서 조회한 각 수치와 단위를 쓰고 질문한 비교 결과를 간단히 전한다. "
                        "계산한 시수와 편성학점은 각자 다른 단위를 유지한다.",comparison,anchors)]
+    if not sections and (area_rules := evidence.get("질문한 기초교양 영역의 과목")):
+        if groups := choice_sections(area_rules):
+            async with aclosing(stream_catalogue_sections(models,groups,info)) as stream:
+                async for piece in stream:yield piece
+            return
     for area, rule in evidence.get("질문한 기초교양 영역의 과목", {}).items():
         names = rule["편성표 과목명"]
         restrictions = rule["대상자만 선택 가능"]
@@ -1201,6 +1207,10 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     broad="과목별 전공필수 전체" in evidence
     names=evidence.get("과목별 전공필수 전체") if broad else evidence.get("전공필수 과목명")
     if names:
+        if broad and (groups := checklist_sections(question,evidence)):
+            async with aclosing(stream_catalogue_sections(models,groups,info)) as stream:
+                async for piece in stream:yield piece
+            return
         scope=[evidence["조회 학과"],evidence["적용 이수유형"]] if broad else evidence["학과"]
         zero=evidence["이수해야 하는 0학점 전공필수"] if broad else evidence["0학점 전공필수"]
         credits=evidence["전공필수 이수학점"] if broad else evidence["필수학점합계"]
