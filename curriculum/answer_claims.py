@@ -61,7 +61,9 @@ def labelled_credits_match(expected, text, *, shortfall=False):
     found = defaultdict(set)
     for sentence in re.split(r"(?<!\d)[.!?。;\n]|[.!?](?!\d)|\n", text):
         sentence = readable_numbers(sentence)
-        labels = list(LABEL.finditer(sentence))
+        labels = [m for m in LABEL.finditer(sentence)
+                  if not (m.lastgroup=="전공" and m[0]=="전공" and
+                          re.search(r"(?:단일|복수|다중|연계|융합|심화|부)$",sentence[:m.start()]))]
         pending = []
         shared_gap = bool(re.search(GAP,sentence))
         for i, label in enumerate(labels):
@@ -72,7 +74,7 @@ def labelled_credits_match(expected, text, *, shortfall=False):
             pending.append(field)
             end = labels[i + 1].start() if i + 1 < len(labels) else len(sentence)
             part = sentence[label.end():end]
-            if i + 1 < len(labels) and CONNECTOR.fullmatch(part):
+            if i + 1 < len(labels) and CONNECTOR.fullmatch(part) and part not in ("은","는","이","가"):
                 continue
             amounts = quantities(part, shortfall, shared_gap)
             if not amounts and len(pending)>1 and SHARED.search(sentence[:labels[0].start()]):

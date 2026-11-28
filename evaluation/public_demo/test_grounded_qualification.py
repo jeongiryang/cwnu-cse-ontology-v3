@@ -16,6 +16,11 @@ def example(answer, pages=()):
 
 
 class GroundedGrades(unittest.TestCase):
+    def test_track_name_is_not_a_second_credit_field(self):
+        target={"교양":26,"전공":114,"총학점":140}
+        self.assertTrue(labelled_credits_match(target,"간호학과 단일전공은 졸업총학점 140학점(전공합계 114학점, 교양합계 26학점)을 이수해야 합니다."))
+        self.assertFalse(labelled_credits_match(target,"간호학과 단일전공은 졸업총학점 140학점, 교양합계 26학점을 이수해야 합니다."))
+
     def test_separate_gaps_and_spoken_equivalents(self):
         expected={"교양":2,"총학점":2}
         for answer in (
