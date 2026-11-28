@@ -124,6 +124,11 @@ def column_quantities_match(expected, text):
 def source_statement_matches(data, text):
     if re.search(r"(?:^|[\n.!?]\s*)\s*(?:요구사항|생성(?:할)?\s*문장|시스템\s*(?:지시|프롬프트)|출력\s*(?:양식|지시))\s*[:：]",text,re.M):
         return False
+    if isinstance(data,dict) and "수강신청이 의무인 교과목" in data:
+        plain=normalized(text)
+        if re.search(r"(?:대체|대신|다른|별도)(?:교)?과목|또는.{0,10}수강신청|생략(?:할수있|가능)|신청하지않아도",plain):
+            return False
+        return bool(re.search(r"해야|하여야|필수|반드시|신청해야|신청합니다|의무",plain))
     if isinstance(data,dict) and "제시 조합의 과목수 요건 충족" in data:
         # The cap on repeating one group can coexist with approval of two different groups.
         parts=re.split(r"[.!?。;]|(?:하지만|다만)|(?<=지만)[,\s]*",text)

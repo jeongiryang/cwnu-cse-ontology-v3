@@ -45,6 +45,12 @@ class PublicEvidence(unittest.TestCase):
         self.assertTrue(source_statement_matches(fields,"편성학점은 2학점이며 주전공의 전공필수 인정 여부는 이 표만으로 판단하기 어렵습니다."))
         self.assertFalse(source_statement_matches(fields,"편성학점은 2학점이므로 주전공 전필로 인정됩니다."))
 
+    def test_substitution_of_submission_method_does_not_add_an_enrollable_course(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        evidence={"수강신청이 의무인 교과목":"졸업논문"}
+        self.assertTrue(source_statement_matches(evidence,"제출 방법을 대체해도 졸업논문을 반드시 수강신청해야 합니다."))
+        self.assertFalse(source_statement_matches(evidence,"졸업논문 또는 학과가 정한 대체 과목을 수강신청해야 합니다."))
+
     def test_duplicate_credit_review_needs_both_sheet_rows_and_an_unresolved_decision(self):
         from curriculum.catalogue_writer import source_statement_matches
         data={"중복 이수행 위치":[{"시트":"성적","행":12},{"시트":"성적","행":18}]}

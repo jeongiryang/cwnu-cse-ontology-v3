@@ -80,14 +80,26 @@ def plan(university, question, field, departments):
             if not requested and row["kind"] != "본문":
                 continue
         keys.append(key)
+    substitutions = []
     if field == "질문한 수강 규정" and "논문" in q and re.search("대체|대신", q):
         pages = {university.units[key]["page"] for key in keys if "졸업논문" in norm(university.units[key]["text"])}
         for page in sorted(pages):
-            keys.extend(university.thesis_options.get(page, ()))
-    return {"op":"registration", "subjects":departments, "field":field, "ids":list(dict.fromkeys(keys))}
+            substitutions.extend(university.thesis_options.get(page, ()))
+    return {"op":"registration", "subjects":departments, "field":field, "ids":list(dict.fromkeys([*keys,*substitutions])),
+            "substitution_ids":substitutions}
 
 
 def packet(plan, rows):
+    if options:=plan.get("substitution_ids"):
+        required = " ".join(row["text"] for row in rows if row["id"] not in options)
+        course = re.search(r"반드시\s*([가-힣A-Za-z0-9]+?)(?:을|를)\s*수강신청",required)
+        minimum = re.search(r"수업연한\s*초과자는\s*(?:반드시\s*)?(\d+)\s*학점\s*이상",required)
+        alternatives = [row["text"] for row in rows if row["id"] in options]
+        if course and minimum and alternatives:
+            return {"제출 방법과 수강신청 의무":{"수강신청이 의무인 교과목":course[1],
+                     "수강신청 시기":"졸업 최종학기" if "졸업최종학기" in norm(required) else "",
+                     "수업연한 초과자 최소 신청학점":minimum[1]+"학점",
+                     "제출·심사 방법에 한정되는 대체 규정":alternatives}}, rows
     if plan["field"]=="편람의 수강 규정" and rows:
         topics=[]
         for row in rows:
