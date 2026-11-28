@@ -23,6 +23,17 @@ def compact(text):
     return re.sub(r"[\s*]+", "", unicodedata.normalize("NFKC", str(text)).casefold())
 
 
+def matches_term(term, value):
+    expected = compact(term)
+    number = re.fullmatch(r"(\d+)(학점|시간|시수)", expected)
+    if not number:
+        return expected in value
+    amount, unit = number.groups()
+    digits = r"(?<![\d.])" + amount + r"(?:\.0+)?(?![\d.])"
+    return bool(re.search(digits + unit, value) or
+                re.search(unit + r"(?:란|값)?(?:은|는|이|가|:|=)*" + digits + r"(?:점)?", value))
+
+
 def capture(client, body):
     start = perf_counter()
     row = dict(answer="", first_s=None, done_s=None, sources={}, trace={}, timings={}, error=None,
@@ -75,7 +86,7 @@ def evaluate(case, row):
     missing = []
     for group in expect.get("terms", []):
         options = group if isinstance(group, list) else [group]
-        if not any(compact(s) in value for s in options):
+        if not any(matches_term(s, value) for s in options):
             missing.append("누락 " + " / ".join(options))
     for phrase in expect.get("forbidden", []):
         if compact(phrase) in value:

@@ -876,6 +876,9 @@ class UniversityKnowledge:
                 return {"op":"required","subjects":subjects,"fields":["name","credits"]}
         lookup=self.catalog_lookup(question)
         if lookup and lookup.get("home_recognition"):return lookup
+        if (lookup and lookup.get("bound_catalogue_field") and lookup.get("fields")==["category"]
+                and not chapter and not any(self.units[key].get("department")=="컴퓨터공학과" for key in lookup["ids"])):
+            return lookup
         if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","term_comparison","roadmap_cells","program_course_identity") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
