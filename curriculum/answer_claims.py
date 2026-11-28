@@ -28,7 +28,7 @@ BEFORE = re.compile(GAP + r"(?:한|한학점|분|한양|량|학점|한점수|은
 def readable_numbers(text):
     value = unicodedata.normalize("NFKC", text)
     value = re.sub(r"(?<![가-힣])두\s*(?=학점)", "2", value)
-    return re.sub(r"[\s*_\x60]", "", value)
+    return re.sub(r"""[\s*_\x60'"‘’“”「」『』〈〉《》]""", "", value)
 
 
 def quantities(part, shortfall, implied_gap):

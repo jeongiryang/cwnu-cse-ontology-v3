@@ -26,7 +26,9 @@ class CatalogueSection:
     pairs: dict = field(default_factory=dict)
 
     def missing(self, line):
-        value = normalized(re.sub(r"(?<=\d)\.0+(?=\s*(?:학점|점))","",line))
+        # Quoting a title or spelling an integer as 3.0 does not change its source value.
+        plain=re.sub(r"""['"‘’“”「」『』〈〉《》\x60]""","",line)
+        value=normalized(re.sub(r"(?<=\d)\.0+(?=\s*(?:학점|점))","",plain))
         missing=[p for p in self.checks if not re.search(p,value)]
         if normalized(self.title) not in value:
             missing.append(self.title)
