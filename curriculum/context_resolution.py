@@ -235,6 +235,10 @@ async def resolve(knowledge,models,question,prior,audit=None):
         if scope and (location:=university.department_location(question,scope)):
             return {"action":"lookup","lookup":question,"department_location":location,"course_subjects":scope,
                     "turns":[previous["n"]] if previous else []}
+    if not audit and hasattr(university,"foundation_list_plan"):
+        named = departments(knowledge,question)
+        if area_plan := university.foundation_list_plan(question, named):
+            return {**fresh,"action":"lookup","published_rule_plan":area_plan,"course_subjects":named}
     if not audit and foundation_and_waiver(question) and hasattr(university,"foundation_waiver_plan"):
         named=departments(knowledge,question)
         visible={turn["n"] for turn in model_history(prior)} if not named else set()
@@ -262,7 +266,8 @@ async def resolve(knowledge,models,question,prior,audit=None):
         if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
             return clarify(question,"비교 대상")
         if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and unbound_reference(knowledge,question,audit):
-            return clarify(question,"앞에서 언급한 대상")
+            subject = "과목 이름 또는 학수번호" if re.search("그과목|그수업",q) else "앞에서 언급한 대상"
+            return clarify(question,subject)
         return check_scope(knowledge,dict(fresh,reset=reset),audit)
     # Earlier exchanges may have aged out of the bounded window. Avoid guessing their contents.
     visible=model_history(prior)

@@ -158,6 +158,26 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
 
 
 class RoomApiTests(unittest.IsolatedAsyncioTestCase):
+    async def test_independent_api_ignores_both_history_inputs_and_only_uses_named_file(self):
+        import httpx
+        from unittest.mock import patch
+        from curriculum import web
+        seen = []
+        async def answer(knowledge,models,question,audit,previous,request_trace,room_history):
+            seen.append((question,audit,previous,room_history))
+            yield "delta", {"text":"확인"}
+            yield "done", {"timings":{},"trace":{}}
+        state = SimpleNamespace(history_enabled=False, knowledge=object(), models=object(),audits={"chosen":{"status":"충족"}})
+        with patch.object(web.app,"state",state), patch.object(web,"answer",answer):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=web.app),base_url="http://test") as client:
+                for ticket in ("chosen",None):
+                    result=await client.post("/api/chat",json={"question":"현재 질문","conversation_id":"repeated-room-identifier",
+                                             "previous_question":"이전 과목명","audit_id":ticket})
+                    self.assertEqual(result.status_code,200)
+                    self.assertIn('independent',result.text)
+        self.assertEqual(seen,[("현재 질문",{"status":"충족"},"",[]),("현재 질문",None,"",[])])
+
+
     async def test_stream_commits_only_finished_answers_and_honors_resets(self):
         import httpx
         from unittest.mock import patch
@@ -173,7 +193,7 @@ class RoomApiTests(unittest.IsolatedAsyncioTestCase):
         def frames(response):
             return [(block.splitlines()[0][7:],json.loads(block.splitlines()[1][6:]))
                     for block in response.text.split("\n\n") if block.strip()]
-        with closing(ChatRooms()) as rooms, patch.object(web,"answer",answer):
+        with closing(ChatRooms()) as rooms, patch.object(web,"answer",answer), patch.object(web.app.state,"history_enabled",True,create=True):
             web.app.state.rooms=rooms;web.app.state.models=object();web.app.state.knowledge=object()
             web.app.state.build="unit"
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=web.app),base_url="http://test") as client:

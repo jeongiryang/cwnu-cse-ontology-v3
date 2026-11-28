@@ -52,8 +52,9 @@ class WriterObserver:
 class PersonalScope(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.client=TestClient(web.app)
-        cls.client.__enter__()
+        with patch.dict(os.environ,{"V3_CONVERSATION_MODE":"history"}):
+            cls.client=TestClient(web.app)
+            cls.client.__enter__()
         cls.models=web.app.state.models
         cls.observer=WriterObserver()
         web.app.state.models=cls.observer

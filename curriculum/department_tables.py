@@ -142,7 +142,8 @@ class DepartmentTables:
                 continue
             if kind == "개설현황":
                 request = semester_request(question, headings)
-                if not request and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)|개설과목수|개설교과목수", q):
+                count_question = re.search(r"(?:개설|편성)(?:한|된|되는)?(?:교과목|과목|강좌|수업)(?:이|은|는|가)?(?:총)?몇(?:개|과목|종|강좌)", q)
+                if not request and not count_question and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)|개설과목수|개설교과목수", q):
                     continue
                 tracks = self.special_tracks.get(page, [])
                 if tracks and not ("주문식" in q or any(mentioned(v) for v in tracks[1:])):
@@ -153,7 +154,7 @@ class DepartmentTables:
                 if request:
                     calculations[key] = request[1]
                 elif not columns:
-                    columns = [h for h in headings if label(h) != "비고"]
+                    columns = [h for h in headings if label(h) in TOTAL] if count_question else [h for h in headings if label(h) != "비고"]
                 elif re.search("전체|합계|총계|총몇", q):
                     columns.extend(h for h in headings if label(h) in TOTAL)
             else:
