@@ -15,13 +15,23 @@ def certification_sources(knowledge, excerpt, original):
         rows = run(session, """
             MATCH (s:SourcePage)-[:EXCERPT_OF]->(p:UniversityPage)
             WHERE s.excerpt_page IN $excerpt
-            RETURN p.id AS id, p.physical AS page
+            RETURN p.id AS id, p.physical AS page, 'coursework' AS role
             UNION
             MATCH (:UniversityDoc {id:$doc})-[:HAS_CHAPTER]->(:UniversityChapter)-[:HAS_PAGE]->(p:UniversityPage)
             WHERE p.physical IN $original
-            RETURN p.id AS id, p.physical AS page
+            RETURN p.id AS id, p.physical AS page, 'certification' AS role
         """, excerpt=excerpt, original=original, doc=DOC)
         return [dict(row) for row in rows]
+
+
+def cited_audit_sources(retrieved, answer):
+    """Keep the certification regulation only when the streamed answer uses it."""
+    explains_certification = bool(re.search(r"졸업(?:자격)?인증|인증(?:제|요건|기준|여부|결과|충족|은|을|이|항목)", norm(answer)))
+    selected = {}
+    for row in retrieved:
+        if row["role"] == "coursework" or explains_certification:
+            selected[row["id"]] = {"id":row["id"], "page":row["page"]}
+    return list(selected.values())
 
 
 def missing_title_offerings(question, ledger, offerings):

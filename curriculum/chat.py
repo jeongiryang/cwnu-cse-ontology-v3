@@ -10,7 +10,7 @@ from .deadlines import INTENT_SECONDS, CYPHER_SECONDS
 from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
-from .audit_evidence import audit_packet, certification_sources, missing_title_offerings
+from .audit_evidence import audit_packet, certification_sources, cited_audit_sources, missing_title_offerings
 from .ledger_query_values import submission_measures
 from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, explicit_public_clause, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
@@ -267,6 +267,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             timings["intent_ms"]=span(t)
             evidence_start=perf_counter()
             evidence=[]
+            audit_sources=[]
             if local:
                 claims,pages,fields=local
                 if not isinstance(claims,dict):raise TypeError("개인 판정값 형식 오류")
@@ -287,8 +288,8 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     evidence=[{'id':r['id'],'page':r['page']} for r in verified]
                     pages=sorted(set(pages)|{r['page'] for r in verified})
                 if university and "졸업인증" in ledger_facts and audit.get("graduation_certification",{}).get("pages"):
-                    evidence=await asyncio.to_thread(certification_sources,knowledge,pages,audit["graduation_certification"]["pages"])
-                    pages=sorted({r["page"] for r in evidence})
+                    audit_sources=await asyncio.to_thread(certification_sources,knowledge,pages,audit["graduation_certification"]["pages"])
+                    pages=sorted({r["page"] for r in audit_sources})
                     trace["document"]="university-2026"
                 packet={"제출한 파일의 판정":compact(ledger_facts)}
                 trace["audit_calculation"]=audit.get('audit_trace')
@@ -298,7 +299,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     depts=conversation_departments(knowledge,question)
                     service={"처리":service["처리"],**required_record_inputs(question,depts[0] if len(depts)==1 else "")}
                 if university and service.get("처리")=="교육과정 범위 안내" and "지원" in service:
-                    service={**service,"지원":[PUBLIC,CSE+" 학생의 개인 졸업요건 판정"]}
+                    service={**service,"지원":[PUBLIC+"의 졸업요건과 교과목 편성(과목명·학수번호·학점·이수구분)",CSE+" 학생의 성적표를 이용한 개인 졸업요건 판정"]}
                 packet={"서비스 범위":service}
                 pages,fields,route=[],["app_features"],"service"
                 if service.get("처리")==SCOPE:
@@ -347,10 +348,19 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 packet=academic_payload(knowledge,rows,fields,facts,claims,question)
             trace.update(routes=[route],evidence=evidence,fields=fields)
             timings.update(cypher_ms=0,db_ms=span(evidence_start))
-            yield "sources",{"pages":pages,"document":trace.get("document","excerpt"),"interview_refs":trace.get("interview_refs",[])}
+            sources={"pages":pages,"document":trace.get("document","excerpt"),"interview_refs":trace.get("interview_refs",[])}
+            if not audit_sources:
+                yield "sources",sources
             stage="한국어 답변"
+            audit_text=[]
             async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
+                if audit_sources and event[0]=="delta":
+                    audit_text.append(event[1]["text"])
                 yield event
+            if audit_sources:
+                trace["retrieved_evidence"]=audit_sources
+                trace["evidence"]=cited_audit_sources(audit_sources,"".join(audit_text))
+                yield "sources",{**sources,"pages":sorted({r["page"] for r in trace["evidence"]})}
             if ids:=trace.get("pending_department",{}).get("ids"):
                 labels=[university.department_names.labels[key] for key in ids]
                 yield "delta",{"text":"\n\n"+"\n".join(f"{number}. {name}" for number,name in enumerate(labels,1))}

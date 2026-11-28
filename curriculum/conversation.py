@@ -13,6 +13,12 @@ OPERATIONS=re.compile(r"(?:\d|[A-Za-z])\s*[-+*/×÷]\s*\d")
 
 def asks_capabilities(question):
     q=canonical(question)
+    clauses=[part for part in re.split(r"[.!?？。\n]+",question) if part.strip()]
+    last=canonical(clauses[-1]) if clauses else q
+    scope=r"(?:너의|네|챗봇의|서비스의|여기서)?(?:답변|응답|상담|지원)(?:가능)?(?:한)?범위"
+    if (re.search(r"(?:어디까지|어느정도)(?:가|를)?"+scope+r"(?:야|예요|인가요|인지|(?:고|이고)(?:무엇을|뭘|어떤걸)?(?:확인|조회|답변)(?:할수있|가능)(?:는|한)?(?:거|건)?(?:야|가요|지|지요)?)?$",last)
+            or re.search(scope+r"(?:는|가|를|가어느정도)?(?:어디까지|어떻게되|알려|설명)(?:야|인가요|예요|돼|줘|주세요|되나요)?$",last)):
+        return True
     return bool(re.fullmatch(r"(?:여기서|너는|넌|너가|네가|챗봇은|지금)?(?:뭐|무엇을|뭘)(?:함|해|하니|하나요|할수(?:있|잇)(?:니|어|나요|냐|는지)|도와줘)(?:요)?",q)
                 or re.fullmatch(r"(?:네가|너가|너는|여기서)?(?:할수|도와줄수)(?:있|잇)는(?:거|것|일)(?:는|을|이|중)?(?:아무거나|뭐야|뭐니)?(?:알려줘|말해줘)?",q)
                 or re.fullmatch(r"(?:그럼)?(?:어떤|무슨|뭐|뭘)?질문(?:을)?(?:뭐|무엇을|뭘)?(?:해볼까|해도돼|할수있어|하면돼|물어볼까)(?:요)?",q)

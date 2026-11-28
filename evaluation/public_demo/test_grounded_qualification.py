@@ -3,7 +3,8 @@ from pathlib import Path
 import unittest
 
 from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
-from curriculum.audit_evidence import missing_title_offerings
+from curriculum.audit_evidence import cited_audit_sources, missing_title_offerings
+from curriculum.conversation import asks_capabilities
 from curriculum.list_writer import CatalogueSection, stream_catalogue_sections
 from evaluation.student_monitor import blocked_cases, evaluate
 
@@ -66,6 +67,22 @@ class GroundedGrades(unittest.TestCase):
         self.assertNotEqual(evaluate(case,example("졸업인증은 충족이고 학점·과목 이수요건은 확인 필요합니다."))[0],"pass")
         self.assertFalse(zero_credit_titles_match(["과목A","과목B"],"과목A만 0학점이고 과목B는 3학점입니다."))
         self.assertTrue(zero_credit_titles_match(["과목A","과목B"],"과목A와 과목B는 모두 0학점 과목입니다."))
+
+    def test_zero_credit_contradictions(self):
+        self.assertFalse(zero_credit_titles_match(["과목A"],"과목A는 0학점이 아닙니다."))
+        self.assertFalse(zero_credit_titles_match(["과목A"],"0학점 과목은 과목A입니다. 과목A는 3학점입니다."))
+
+    def test_coursework_and_certification_sources_follow_actual_claims(self):
+        sources=[{"id":"course","page":10,"role":"coursework"},{"id":"both","page":20,"role":"coursework"},
+                 {"id":"both","page":20,"role":"certification"},{"id":"cert","page":30,"role":"certification"}]
+        self.assertEqual([r["id"] for r in cited_audit_sources(sources,"학점·과목 이수요건은 미충족입니다.")],["course","both"])
+        self.assertEqual([r["id"] for r in cited_audit_sources(sources,"학점은 충족했고 졸업인증은 별도 확인이 필요합니다.")],["course","both","cert"])
+
+    def test_capability_request_after_a_course_complaint(self):
+        self.assertTrue(asks_capabilities("과목 정보가 없나요? 어디까지가 너의 답변범위고 확인가능한거야?"))
+        self.assertTrue(asks_capabilities("여기서 답변 범위가 어디까지인가요?"))
+        self.assertFalse(asks_capabilities("네 답변 범위 안에서 컴공 졸업 기준 알려줘."))
+        self.assertFalse(asks_capabilities("답변 범위가 어디까지야? 그건 됐고 기초교양이 몇 학점이야?"))
 
     def test_narrow_only_a_complete_files_name_lookup(self):
         r={"course_name":"자료구조","category":"전공필수"}

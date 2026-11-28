@@ -315,5 +315,37 @@
       "no_history": true,
       "critical": true
     }
+  },
+  {
+    "id": "reported-service-scope",
+    "question": "난 이걸 물어본게 아닌데 너는 과목 정보가 안들어가있어?\n\n어디까지가 너의 답변범위고 확인가능한거야?",
+    "expect": {
+      "terms": [
+        [
+          "교과목",
+          "과목"
+        ],
+        [
+          "학수번호",
+          "이수구분",
+          "학점"
+        ],
+        [
+          "컴퓨터공학과",
+          "컴공"
+        ],
+        [
+          "성적표",
+          "개인 졸업"
+        ]
+      ],
+      "forbidden": [
+        "원문 근거가 없",
+        "수강신청 기간"
+      ],
+      "no_pages": true,
+      "no_history": true,
+      "critical": true
+    }
   }
 ]

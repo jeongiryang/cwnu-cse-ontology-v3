@@ -101,6 +101,11 @@ def zero_credit_titles_match(names, text):
     groups=group+"(?:"+join+"+"+group+")*"
     zero=r"(?:0(?:\.0+)?|영)학점"
     connector=r"(?:은|는|이|가|도|만|모두|각각|씩|으로|인|짜리|의|인정|편성|지정|필수|전필|전공필수|교과목|과목|수업|두|인경우|[:：=()·,\[\]\"'])*"
+    direct_amount=groups+r"(?:은|는|이|가|도|만|모두|각각|[():：])*("+AMOUNT+r")학점"
+    if any(float(m[1])!=0 for m in re.finditer(direct_amount,clean)):
+        return False
+    if re.search(groups+connector+zero+r"(?:은|는|이|가|이지)?(?:아니|아닙|않)",clean):
+        return False
     matched=set()
     for pattern in (f"({groups}){connector}{zero}",f"{zero}{connector}({groups})"):
         for hit in re.finditer(pattern,clean):
