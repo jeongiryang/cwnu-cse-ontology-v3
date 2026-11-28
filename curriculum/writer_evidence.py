@@ -270,7 +270,7 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":"교육과정 조교다. 학생이 알려줄 내용을 자연스러운 질문 한 문장으로 묻는다."},
                 {"role":"user","content":"\n근거·계산값\n"+json.dumps({"서비스 범위":data},ensure_ascii=False)}]
     if service.get("처리") in ("교육과정 범위 안내","질문 주제 확인"):
-        instruction=("학생에게 짧고 자연스럽게 답한다. 범위 안내는 제공된 지원 목록만 사용한다. 학기별 일정이나 실시간 행정 서비스를 덧붙이지 않는다. "
+        instruction=("학생에게 짧고 자연스럽게 답한다. 범위 안내는 제공된 지원 목록만 사용한다. 교과목 조회를 안내할 때는 조회 가능한 과목 정보의 예를 목록에서 한두 개 골라 말한다. 학기별 일정이나 실시간 행정 서비스를 덧붙이지 않는다. "
                      "질문 주제 확인은 필요한 대상을 한 번 되묻는다. 학습 개념 설명 요청에는 이 서비스에서 확인 가능한 교과목 편성 정보의 범위만 밝힌다.")
         has_subject=bool(re.search(r"[가-힣A-Za-z0-9]",question))
         user_turn=question if service["처리"]=="질문 주제 확인" and has_subject else ""

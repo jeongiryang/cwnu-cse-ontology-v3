@@ -1,6 +1,7 @@
 """Generate several related catalogue sections in one stream and validate each before release."""
 from contextlib import aclosing
 from dataclasses import dataclass, field
+from time import perf_counter
 import json
 import re
 
@@ -10,7 +11,8 @@ from .catalogue_writer import normalized
 
 CHOICE = r"택1|택일|선택|한(?:개|강좌|과목)|1과목|하나|중1"
 MANDATORY = r"필수|지정|반드시|꼭|의무|이수해야"
-ONE_EACH = r"(?:각|영역별|마다).{0,20}(?:한과목|1과목|하나|택1|한개|한강좌|택일)"
+ONE_EACH = (r"(?:각|영역별|마다).{0,26}(?:한과목|1과목|하나|택1|한개|1개|한강좌|택일)"
+            r"|(?:한과목|1과목|하나|한개|1개|한강좌)씩(?:선택|택|이수|들어|수강)")
 
 
 @dataclass
@@ -23,26 +25,29 @@ class CatalogueSection:
     zero: list = field(default_factory=list)
     pairs: dict = field(default_factory=dict)
 
-    def accepts(self, line):
-        value = normalized(line)
-        if normalized(self.title) not in value or any(not re.search(pattern,value) for pattern in self.checks):
-            return False
+    def missing(self, line):
+        value = normalized(re.sub(r"(?<=\d)\.0+(?=\s*(?:학점|점))","",line))
+        missing=[p for p in self.checks if not re.search(p,value)]
+        if normalized(self.title) not in value:
+            missing.append(self.title)
         if self.names:
             titles = {normalized(n) for n in self.names}
             pattern = "|".join(map(re.escape, sorted(titles,key=len,reverse=True)))
-            if set(re.findall(pattern,value)) != titles:
-                return False
+            missing.extend(sorted(titles - set(re.findall(pattern,value))))
         for name, audience in self.restricted.items():
             if not any(normalized(name) in normalized(part) and normalized(audience) in normalized(part)
                        for part in re.split(r"[.;。\n]",line)):
-                return False
+                missing.append(f"{name}의 대상 {audience}")
         if self.zero and not zero_credit_titles_match(self.zero,line):
-            return False
+            missing.append("0학점: "+", ".join(self.zero))
         for label,amount in self.pairs.items():
-            if not re.search(re.escape(normalized(label)) + r"(?:은|는|이|가|의|최소|기준|[,:：])*" +
-                             rf"{amount}(?:학점|점)",value):
-                return False
-        return True
+            bridge=r"(?:은|는|이|가|의|에서|영역|최소|기준|각|[,:：])*"
+            if not re.search(re.escape(normalized(label))+bridge+rf"{amount}(?:학점|점)",value):
+                missing.append(f"{label} {amount}학점")
+        return missing
+
+    def accepts(self, line):
+        return not self.missing(line)
 
 
 def choice_sections(rules):
@@ -75,7 +80,7 @@ def checklist_sections(question, facts):
         return []
     scope = (facts["조회 학과"],facts["적용 이수유형"])
     first=CatalogueSection("전공필수",{"학과·이수유형":scope,"전공필수 합계":f"{credit}학점",
-                           "이수 필수 과목 전체":required,"그중 0학점인 필수 과목":zero},required,
+                           "반드시 이수할 유학점 과목":[name for name in required if name not in zero],"반드시 이수할 0학점 과목":zero},required,
                            [rf"(?<!\d){credit}학점",*(re.escape(normalized(s)) for s in scope)],zero=zero)
     fixed=[];choices={}
     for area,rule in facts["기초교양 영역별 이수법"].items():
@@ -87,7 +92,7 @@ def checklist_sections(question, facts):
             choices[area]=rule["이수학점"]
     elective=facts["학점배분표상 전공선택 합계"]
     second=CatalogueSection("전공선택·기초교양",{"전공선택":f"{elective}학점","지정 필수 교양":fixed,
-                            "각 영역에서 하나씩 선택할 영역과 학점":choices},fixed,
+                            "각 영역에서 1과목씩 선택":{name:f"{amount}학점" for name,amount in choices.items()}},fixed,
                             [rf"(?<!\d){elective}학점",MANDATORY,*([ONE_EACH] if choices else [])],pairs=choices)
     balanced=facts["균형교양"]; residual=facts["교양잔여 선택학점"]
     count=len(balanced["영역"])
@@ -101,7 +106,7 @@ def checklist_sections(question, facts):
 SYSTEM = ("교육과정 조교다. 요청한 제목마다 학생에게 보일 한국어 설명을 하나의 JSON 문자열에 쓴다. "
           "각 값에는 해당 제목의 데이터만 빠짐없이 설명한다. 과목명은 원표 표기를 유지한다. "
           "학과·이수유형, 지정 필수와 택1, 조건부 과목은 구별한다. 숫자는 아라비아 숫자로 쓴다. "
-          "영역명 바로 뒤에 그 학점을 붙인다. 중복을 줄이고 표제나 인삿말은 본문에서 생략한다.")
+          "영역명 바로 뒤에 그 학점을 붙인다. 짧은 한두 문장으로 쓴다. 각 과목명은 한 번만 쓰고 서론이나 맺음말을 생략한다.")
 
 
 async def generated_properties(models, sections, retry=False):
@@ -154,6 +159,7 @@ async def stream_catalogue_sections(models, sections, info):
     by_title={s.title:s for s in sections}
     heading_shown=False
     pos=0
+    retry_start=None
     while pos<len(sections):
         remaining=[s for s in sections[pos:] if s.title not in ready]
         target=remaining[:1] if attempts[remaining[0].title] else remaining
@@ -169,7 +175,10 @@ async def stream_catalogue_sections(models, sections, info):
                     continue
                 section=by_title[title]
                 body=re.sub(r"^\s*"+re.escape(title)+r"\s*[:：]\s*","",value,count=1)
-                if section.accepts(title+": "+body):
+                missing=section.missing(title+": "+body)
+                if missing:
+                    progress.setdefault("rejected",[]).append({"section":title,"missing":missing,"draft":body})
+                else:
                     ready[title]=body
                 while pos<len(sections) and sections[pos].title in ready:
                     section=sections[pos]
@@ -180,9 +189,13 @@ async def stream_catalogue_sections(models, sections, info):
                     pos+=1
                     progress["verified_sections"]=pos
                 if pos==len(sections):
+                    if retry_start is not None:
+                        progress["retry_ms"]=round((perf_counter()-retry_start)*1000,1)
                     return
         missed=[s.title for s in target if s.title not in ready]
         if missed:
+            if retry_start is None:
+                retry_start=perf_counter()
             progress["retries"]+=1
             progress["unverified_sections"]=missed
             if any(attempts[title]>=3 for title in missed):

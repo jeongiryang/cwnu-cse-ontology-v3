@@ -95,6 +95,13 @@ class GroundedGrades(unittest.TestCase):
 
 
 class CheckedList(unittest.IsolatedAsyncioTestCase):
+    def test_course_area_each_and_the_correct_number_stay_bound(self):
+        from curriculum.list_writer import ONE_EACH
+        section=CatalogueSection("영역",{},checks=[ONE_EACH],pairs={"언어":2,"쓰기":3})
+        self.assertTrue(section.accepts("영역: 언어 영역에서 2.0학점, 쓰기 영역에서 3학점을 한 과목씩 선택한다."))
+        self.assertFalse(section.accepts("영역: 언어 3학점, 쓰기 2학점에서 한 과목씩 선택한다."))
+        self.assertFalse(section.accepts("영역: 언어 2학점, 쓰기 3학점 중에서 한 과목만 선택한다."))
+
     async def test_keeps_accepted_sections_and_never_releases_an_invalid_section(self):
         class Writer:
             calls=0
