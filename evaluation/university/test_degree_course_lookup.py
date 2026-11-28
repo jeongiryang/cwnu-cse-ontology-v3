@@ -340,7 +340,8 @@ class DegreeCourseLookup(unittest.TestCase):
                 row,=packet["학과 이수유형별 졸업학점"]["공개 학점 기준"]
                 self.assertEqual(tuple(row[k] for k in ("학과","이수유형","졸업총학점","전공합계","교양합계")),
                                  (school,track,total,major,general))
-                self.assertEqual({r["page"] for r in rows},{page})
+                self.assertEqual({r["page"] for r in rows},{page,565})
+                self.assertTrue(any("졸업인증" in r["text"] for r in rows))
         older=self.uni.select("25학번 컴공과 졸업요건 알려줘")
         if older["op"]=="graduation_overview":
             self.assertFalse(self.uni.retrieve(older)[1])

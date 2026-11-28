@@ -17,6 +17,19 @@ SCOPED_TRACKS = """UNWIND $scope_ids AS scope_id
     RETURN DISTINCT properties(u) AS row ORDER BY row.page,row.id"""
 
 
+def rule_sources(units):
+    overview, substitutes = [], {}
+    for key, row in units.items():
+        if row["chapter"] != "졸업" or row["kind"] != "본문" or row.get("department"):
+            continue
+        text = norm(row["text"])
+        if all(term in text for term in ("이수학점", "졸업논문", "졸업인증", "통과")):
+            overview.append(key)
+        if all(term in text for term in ("졸업논문", "제출", "대체")):
+            substitutes.setdefault(row["page"], []).append(key)
+    return overview, substitutes
+
+
 def is_overview(question):
     q = norm(question)
     return bool(OVERVIEW.search(q) and not SPECIFIC.search(q))
@@ -86,4 +99,7 @@ def read_overview(university, session, plan, values_from_row, fetch):
              "이 학과의 표에서 확인한 이수유형": available, "요청한 이수유형": plan["tracks"]}
     if missing:
         table["같은 학과와 유형의 표에서 확인되지 않은 항목"] = missing
-    return {"학과 이수유형별 졸업학점": table}, [row for row, _ in selected]
+    rules = [r["r"] for r in run(session, fetch, ids=university.graduation_rules)] if selected and university.graduation_rules else []
+    if rules:
+        table["학점표와 함께 적용하는 졸업 규정"] = [row["text"] for row in rules]
+    return {"학과 이수유형별 졸업학점": table}, [*(row for row, _ in selected), *rules]

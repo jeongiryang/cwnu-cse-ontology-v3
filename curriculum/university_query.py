@@ -206,6 +206,7 @@ class UniversityKnowledge:
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
             self.registration_ids=registration.source_ids(self.units)
+            self.graduation_rules, self.thesis_options=graduation_overview.rule_sources(self.units)
             merged=list(session.run(MERGED_COURSE_CODES))
             self.competency_fragments=joined_competencies(merged)
             self.offering_fragments=merged_offering_fields(merged)

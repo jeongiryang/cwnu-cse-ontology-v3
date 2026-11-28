@@ -80,7 +80,11 @@ def plan(university, question, field, departments):
             if not requested and row["kind"] != "본문":
                 continue
         keys.append(key)
-    return {"op":"registration", "subjects":departments, "field":field, "ids":keys}
+    if field == "질문한 수강 규정" and "논문" in q and re.search("대체|대신", q):
+        pages = {university.units[key]["page"] for key in keys if "졸업논문" in norm(university.units[key]["text"])}
+        for page in sorted(pages):
+            keys.extend(university.thesis_options.get(page, ()))
+    return {"op":"registration", "subjects":departments, "field":field, "ids":list(dict.fromkeys(keys))}
 
 
 def packet(plan, rows):
