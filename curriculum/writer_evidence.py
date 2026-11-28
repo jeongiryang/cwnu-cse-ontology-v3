@@ -855,6 +855,10 @@ async def verified_course_names(models,names,scope,zero,credits,info):
 def service_scope_fields(evidence):
     service=evidence.get("서비스 범위",{})
     action=service.get("처리","")
+    if action=="교육과정 범위 안내" and (fields:=service.get("조회 가능한 과목 항목")):
+        return [("전체 학과의 교육과정과 교과목에서 조회할 수 있는 항목을 한두 가지 예로 들고, 성적표로 개인 요건을 판정할 수 있는 학과를 명시한다.",
+                 {k:v for k,v in service.items() if k!="처리"},
+                 [("교과목","과목","학수번호"),tuple(fields[1:]),service["성적표 판정 지원 학과"],("성적표","이수내역")])]
     if "타인의" in action and "불가" in action:
         return [("다른 사람의 문의 자료에 대한 이 서비스의 열람 가능 여부만 간결하게 답한다.",
                  {"문의한 기능":action,"다른 사람의 자료 열람 기능":"제공하지 않음"},[("다른","타인","남의","본인","자신")])]
@@ -887,9 +891,11 @@ def service_scope_fields(evidence):
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
     if obligation:=evidence.get("제출 방법과 수강신청 의무"):
-        instruction=("논문 제출 방법을 대체할 수 있어도 원문에 명시된 과목을 신청해야 하는지와 "
-                     "수업연한 초과자의 최소 신청학점을 한 문장으로 말한다. 수강 과목명은 명시된 과목만 쓴다.")
+        instruction=("논문 제출 대체 가능 여부와 별개로 학생이 어느 학기에 어떤 교과목을 실제 수강신청해야 하는지 과목명으로 답한다. "
+                     "수업연한 초과자의 최소 신청학점도 함께 말한다.")
         anchors=[obligation["수강신청이 의무인 교과목"],"신청",obligation["수업연한 초과자 최소 신청학점"],"초과"]
+        if obligation.get("수강신청 시기"):
+            anchors.append((obligation["수강신청 시기"],"최종학기","마지막 학기"))
         yield await generated_section(models,instruction,obligation,anchors,info,budget=180)
         return
     result=evidence.get("계산·조회결과",{})

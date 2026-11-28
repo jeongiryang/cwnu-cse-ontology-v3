@@ -128,6 +128,10 @@ def source_statement_matches(data, text):
         plain=normalized(text)
         if re.search(r"(?:대체|대신|다른|별도)(?:교)?과목|또는.{0,10}수강신청|생략(?:할수있|가능)|신청하지않아도",plain):
             return False
+        course=re.escape(normalized(data["수강신청이 의무인 교과목"]))
+        if (re.search(r"명시된(?:교)?과목|해당(?:교)?과목을신청",plain)
+                and not re.search(course+r"(?:교?과목)?(?:을|를|수강신청)",plain)):
+            return False
         return bool(re.search(r"해야|하여야|필수|반드시|신청해야|신청합니다|의무",plain))
     if isinstance(data,dict) and "제시 조합의 과목수 요건 충족" in data:
         # The cap on repeating one group can coexist with approval of two different groups.

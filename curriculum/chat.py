@@ -299,7 +299,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                     depts=conversation_departments(knowledge,question)
                     service={"처리":service["처리"],**required_record_inputs(question,depts[0] if len(depts)==1 else "")}
                 if university and service.get("처리")=="교육과정 범위 안내" and "지원" in service:
-                    service={**service,"지원":[PUBLIC+"의 졸업요건과 교과목 편성(과목명·학수번호·학점·이수구분)",CSE+" 학생의 성적표를 이용한 개인 졸업요건 판정"]}
+                    service={**service,"지원":[PUBLIC+"의 졸업요건과 교과목 편성",CSE+" 학생의 성적표를 이용한 개인 졸업요건 판정"]}
+                    if asks_capabilities(question):
+                        service.update({"조회 가능한 과목 항목":["과목명","학수번호","학점","이수구분"],"성적표 판정 지원 학과":CSE})
                 packet={"서비스 범위":service}
                 pages,fields,route=[],["app_features"],"service"
                 if service.get("처리")==SCOPE:

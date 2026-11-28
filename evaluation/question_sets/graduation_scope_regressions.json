@@ -421,6 +421,10 @@
           "해야",
           "생략할 수 없",
           "의무"
+        ],
+        [
+          "최종학기",
+          "마지막 학기"
         ]
       ],
       "forbidden": [
@@ -429,7 +433,8 @@
       "pages": [
         565
       ],
-      "only_pages": true
+      "only_pages": true,
+      "critical": true
     }
   },
   {

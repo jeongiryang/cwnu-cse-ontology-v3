@@ -5,6 +5,8 @@ import unittest
 from curriculum.answer_claims import labelled_credits_match, zero_credit_titles_match
 from curriculum.audit_evidence import cited_audit_sources, missing_title_offerings
 from curriculum.conversation import asks_capabilities
+from curriculum.catalogue_writer import source_statement_matches
+from curriculum.writer_evidence import service_scope_fields
 from curriculum.list_writer import CatalogueSection, stream_catalogue_sections
 from evaluation.student_monitor import blocked_cases, evaluate
 
@@ -81,6 +83,15 @@ class GroundedGrades(unittest.TestCase):
                  {"id":"both","page":20,"role":"certification"},{"id":"cert","page":30,"role":"certification"}]
         self.assertEqual([r["id"] for r in cited_audit_sources(sources,"학점·과목 이수요건은 미충족입니다.")],["course","both"])
         self.assertEqual([r["id"] for r in cited_audit_sources(sources,"학점은 충족했고 졸업인증은 별도 확인이 필요합니다.")],["course","both","cert"])
+
+    def test_policy_names_the_course_and_scope_keeps_personal_limit(self):
+        data={"수강신청이 의무인 교과목":"졸업논문"}
+        self.assertFalse(source_statement_matches(data,"졸업논문은 대체 규정이 있어도 원문에 명시된 과목을 신청해야 합니다."))
+        self.assertTrue(source_statement_matches(data,"최종학기에 졸업논문을 수강신청해야 합니다."))
+        scope={"처리":"교육과정 범위 안내","조회 가능한 과목 항목":["과목명","코드","학점"],"성적표 판정 지원 학과":"해당학과"}
+        _,_,anchors=service_scope_fields({"서비스 범위":scope})[0]
+        self.assertIn("해당학과",anchors)
+        self.assertIn(("코드","학점"),anchors)
 
     def test_capability_request_after_a_course_complaint(self):
         self.assertTrue(asks_capabilities("과목 정보가 없나요? 어디까지가 너의 답변범위고 확인가능한거야?"))
