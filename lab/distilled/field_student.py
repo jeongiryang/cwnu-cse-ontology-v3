@@ -131,6 +131,8 @@ def serve(base,artifact,port):
     if state.keys()!=m.trainable.keys():raise ValueError("Adapter is incompatible")
     with torch.no_grad():
         for k,v in state.items():m.trainable[k].copy_(v)
+    # Compile the adapter path before accepting calls from a student.
+    m.predict("편람의 교과목 정보",True)
     lock=Lock();app=FastAPI()
     @app.get("/health")
     def health():

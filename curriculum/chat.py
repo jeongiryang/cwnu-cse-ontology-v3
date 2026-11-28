@@ -185,8 +185,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 stage="한국어 답변"
                 # Registration rows were selected for the exact requested property. Their
                 # printed headings also establish the topics offered in a clarification.
-                evidence_text=rows if (plan["op"]=="search" or
-                                       plan["op"]=="chapter_rule" and "passage_ranges" in plan and not plan.get("passage_ranges")) else None
+                evidence_text=rows if plan["op"]=="search" else None
+                if plan["op"]=="chapter_rule" and plan.get("passage_ranges")==[]:
+                    # Page locators record a citation but carry no text to match against claims.
+                    evidence_text=[r for r in rows if r.get("text")] or None
                 if plan["op"]=="course_scope":pages,evidence_text=course_scope_sources(university,plan,packet,rows,trace)
                 async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):
                     yield event

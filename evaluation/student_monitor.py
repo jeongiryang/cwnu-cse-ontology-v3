@@ -54,7 +54,9 @@ def capture(client, body):
                         row["trace"] = value.get("trace", {})
                         row["timings"] = value.get("timings", {})
                         if event == "error":
-                            row["error"] = value.get("message") or value.get("code") or "stream error"
+                            row["error"] = value.get("detail") or value.get("message") or value.get("code") or "stream error"
+                            row["error_stage"] = value.get("stage")
+                            row["error_type"] = value.get("type")
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         row["error"] = str(exc)
     if row["done_s"] is None or row["first_s"] is None:

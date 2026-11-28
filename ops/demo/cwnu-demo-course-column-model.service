@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 Type=exec
 UMask=0077
 WorkingDirectory=%h/projects/cwnu-cse-ontology-v3/demo/runtime/course-column-model/release
-Environment=CUDA_VISIBLE_DEVICES=1
+Environment=CUDA_VISIBLE_DEVICES=0
 Environment=HF_HUB_OFFLINE=1
 Environment=TRANSFORMERS_OFFLINE=1
 Environment=TOKENIZERS_PARALLELISM=false
