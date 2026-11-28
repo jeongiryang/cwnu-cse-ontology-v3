@@ -131,8 +131,14 @@ def run(args):
         if args.build and args.build != build:
             raise ValueError("Deployment identity differs from frozen version")
         old = {}
-        if args.compare:
-            old = dict(db.execute("SELECT id,grade FROM cases WHERE run=?", (args.compare,)))
+        compare = args.compare
+        if compare=="latest":
+            found=db.execute("SELECT r.id FROM runs r JOIN cases c ON c.run=r.id WHERE r.suite=? "
+                             "AND r.bank_hash=? GROUP BY r.id HAVING count(*)=? ORDER BY r.started DESC LIMIT 1",
+                             (bank_path.name,hashlib.sha256(bank_path.read_bytes()).hexdigest(),len(cases))).fetchone()
+            compare=found[0] if found else None
+        if compare:
+            old = dict(db.execute("SELECT id,grade FROM cases WHERE run=?", (compare,)))
             if not old:
                 raise ValueError("Previous run does not exist")
         db.execute("INSERT INTO runs VALUES(?,?,?,?,?,?)", (run_id,bank_path.name,hashlib.sha256(bank_path.read_bytes()).hexdigest(),build,args.arm,now()))

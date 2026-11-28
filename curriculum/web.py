@@ -102,6 +102,7 @@ def health():
     return {**({"university_pages":615,"excerpt_pages":19,"university_offering_rows":sum(len(v) for v in app.state.knowledge.university.by_code.values()),"university_edition":app.state.knowledge.university.edition} if hasattr(app.state.knowledge,'university') else {}),"source_pages":615 if hasattr(app.state.knowledge,'university') else 19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
             "build":app.state.build,"answer_mode":"grounded_llm_stream",
             "conversation_mode":"history" if app.state.history_enabled else "independent",
+            "course_field_model":getattr(models,"field_mode","none"),
             "interview_graph":{"edition":app.state.knowledge.interview_edition,
                                "policies":len(app.state.knowledge.interview_policies)},"query_topics":sorted(app.state.knowledge.query_topics),
             "distilled_planner":{"configured":bool(getattr(models,"student_url","")),

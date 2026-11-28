@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 from time import monotonic
 
+from .field_labels import FIELDS, PROMPT_SHA
+
 import httpx
 
 RC12_TAG = "qwen3.8:27b-q4_K_M"
@@ -39,9 +41,36 @@ class Models:
         self.roles = roles or role_config()
         self.http = httpx.AsyncClient(timeout=httpx.Timeout(75,connect=6),trust_env=False)
         self.student_url=os.environ.get("V3_DISTILLED_PLANNER","http://127.0.0.1:19804").rstrip("/")
+        config_path=Path(__file__).resolve().parents[1]/"data/field-planner-release.json"
+        config=json.loads(config_path.read_bytes())
+        self.field_mode=os.environ.get("V3_FIELD_MODEL",config["mode"])
+        if self.field_mode not in ("basic","distilled","none","legacy"):
+            raise ValueError("Unsupported course-field model")
+        self.field_url=os.getenv("V3_FIELD_MODEL_URL","http://127.0.0.1:20441").rstrip("/")
+        self.field_adapter=config["adapter_sha256"]
+        self.field_revision=config["base_revision"]
+        if self.field_mode!="legacy":
+            self.student_url=""  # The previous auxiliary model is independent of the three study arms.
         self.student_retry_at=0.0
         spec=Path(__file__).resolve().parents[1]/"lab/distilled/artifact/training.json"
         self.student_spec=json.loads(spec.read_text(encoding="utf8")) if spec.is_file() else {}
+
+    async def predict_fields(self, question):
+        mode=self.field_mode
+        try:
+            response=await self.http.post(self.field_url+"/plan/"+mode,json={"question":question},
+                                          timeout=httpx.Timeout(2.5,connect=.4))
+            response.raise_for_status()
+            row=response.json()
+            expected=self.field_adapter if mode=="distilled" else None
+            if (row.get("arm")!=mode or row.get("prompt")!=PROMPT_SHA or row.get("active_adapter")!=expected
+                    or row.get("revision")!=self.field_revision
+                    or row.get("label") not in FIELDS or not isinstance(row.get("confidence"),(float,int))
+                    or not 0<=row["confidence"]<=1 or row.get("fields")!=list(FIELDS[row["label"]])):
+                raise ValueError("Field-model reply did not match the release contract")
+            return {key:row[key] for key in ("arm","label","confidence","fields","revision","active_adapter")}
+        except (httpx.HTTPError,ValueError,KeyError) as exc:
+            return {"arm":mode,"label":"other","confidence":0,"fallback":type(exc).__name__}
 
     async def plan(self, question):
         if not self.student_url or monotonic()<self.student_retry_at:

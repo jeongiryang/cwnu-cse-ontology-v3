@@ -20,7 +20,7 @@ from .department_courses import department_courses
 from .degree_courses import waiver_context
 from .policy_calculations import joined_policies, policy_math
 from .conversation import asks_capabilities, interpret, ungrounded_turn
-from . import registration
+from . import registration, field_adviser
 from .citations import cited_evidence, course_scope_sources, relevant_candidates
 from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
 from .context_evidence import contextual_packet
@@ -142,6 +142,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             offering_policy = linked_course_substitution(knowledge, question, room_scope.get("subjects", []))
             if offering_policy:plan=None
             elif not plan:plan=university.select(question,previous_question)
+            if not offering_policy:
+                plan = await field_adviser.advise(university,models,question,plan,room_scope.get("subjects",[]),
+                                                  trace,timings,perf_counter)
             if plan and plan["op"] in ("courses","course_scope") and plan.get("ids"):
                 if all(university.units[key].get("department")==CSE for key in plan["ids"]):
                     offering_policy=course_frequency_policy(knowledge,question)
