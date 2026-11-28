@@ -14,7 +14,7 @@ from .interview_graph import checked_policies
 STOP = {"컴퓨터공학과", "알려주세요", "교육과정", "궁금해요", "무엇인가요", "있나요"}
 SCHEMA = {
     "CourseOffering": "course_code,course_name,category,area,credits,theory_hours,practical_hours,practical_weeks,competency,major_ability_main,minor_required",
-    "CurriculumTrack": "degree_track,general_total_credits,major_required_credits,major_elective_credits,major_advanced_credits,major_total_credits,graduation_remaining_credits,graduation_total_credits",
+    "CurriculumTrack": "department,degree_track,general_total_credits,major_required_credits,major_elective_credits,major_advanced_credits,major_total_credits,graduation_remaining_credits,graduation_total_credits",
     "Requirement": "category,area,method,modality,credits", "RequirementCreditGroup": "categories,areas,credits,credit_role",
     "CreditRecognitionCap": "credits", "Exemption": "test,score_literal,credit_recognition", "ExemptionCondition": "name,text",
     "RequirementException": "name,text", "Recommendation": "course_code,course_name", "CourseRestriction": "course_code,course_name,reason",
@@ -171,7 +171,7 @@ class Knowledge:
         with self.session() as session:
             records = traced_run(session,"""UNWIND $ids AS key MATCH (n:CurriculumLiteral {id:key})
                 WHERE n.answer_eligible OR n:SourcePage RETURN n.id AS id,coalesce(n.kind,'원문') AS kind,
-                n.excerpt_page AS page,n.text AS text""", ids=list(dict.fromkeys(ids)))
+                n.excerpt_page AS page,n.text AS text,n.department AS department,n.degree_track AS track""", ids=list(dict.fromkeys(ids)))
             data = {r["id"]:r.data() for r in records}
         for ident,fact in data.items():
             rule=self.rule_by_id.get(ident,{})

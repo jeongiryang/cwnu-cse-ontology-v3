@@ -204,6 +204,12 @@ def eligibility_fields(question, evidence):
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if overview:=evidence.get("학과 이수유형별 졸업학점"):
+        instruction=("입학연도, 학과, 이수유형을 명시해 공개 교육과정의 졸업학점 기준을 간결하게 설명한다. "
+                     "조회된 각 행의 졸업총학점, 전공합계, 교양합계, 기재된 졸업잔여학점을 정확히 대응시킨다. "
+                     "학생이 따로 유형을 밝히지 않았으면 어느 유형 기준인지 드러낸다. "
+                     "표에서 확인되지 않은 값과 개인의 실제 졸업 여부를 추측하지 않는다.")
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(overview,ensure_ascii=False)}]
     if provisions:=evidence.get("횟수와 이수 결과를 명시한 조항"):
         instruction=("편람 조항을 학생이 밝힌 학번·학과와 확인된 결과에 적용해 자연스러운 한국어 존댓말 한두 문장으로 답한다. "
                      "두 사람을 비교하면 각각 해당 활동의 필요 횟수와 현재 이수 여부를 밝힌다. 재학 중 등의 적용 조건을 유지한다.")

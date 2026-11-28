@@ -19,7 +19,7 @@ from .degree_courses import department_track_rows, foundation_and_waiver, founda
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
-from . import registration
+from . import graduation_overview, registration
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
 from .handbook_sections import HandbookSections
@@ -765,6 +765,9 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if graduation_overview.is_overview(question):
+            subjects=departments(self.knowledge,question)
+            if plan:=graduation_overview.overview_plan(self,question,subjects,TRACKS):return plan
         if topic:=policy_subject(question):
             if provision:=self.handbook.provisions.plan(topic,question,departments(self.knowledge,question)):return provision
         if (self.integrated_major_rules and re.search("통합학부|주트랙|부트랙",q) and "융합전공" in q
@@ -1066,6 +1069,8 @@ class UniversityKnowledge:
             return {"학기별 강의정보 확인":{"실시간 확인이 필요한 항목":plan["current"],"확인처":office,
                     "함께 요청한 편람 편성 항목":checked.get("2026창원캠퍼스편람",[])}},rows
         with self.knowledge.session() as s:
+            if op=="graduation_overview":
+                return graduation_overview.read_overview(self,s,plan,track_values,FETCH)
             if op=="department_location":
                 loc=run(s,"""MATCH (scope:UniversityScope {id:$id})-[:COVERS]->(p:UniversityPage)
                     WHERE p.physical=scope.start

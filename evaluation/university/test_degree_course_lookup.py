@@ -326,6 +326,35 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_public_graduation_overview_uses_canonical_department_and_same_track(self):
+        for question,school,track,total,major,general,page in (
+                ("26학번 졸업요건 알려줘 컴공과","컴퓨터공학과","단일전공",130,78,34,261),
+                ("졸업 조건 알려줘, 2026학번 컴퓨터공학과 복수전공","컴퓨터공학과","복수전공",130,45,34,261),
+                ("경영학과 26학번 졸업 기준이 뭐죠?","경영학과","단일전공",130,75,34,178),
+                ("26학번 간호학과 졸업요건","간호학과","단일전공",140,114,26,215)):
+            with self.subTest(question=question):
+                plan=self.uni.select(question)
+                self.assertEqual(plan["op"],"graduation_overview")
+                self.assertTrue(plan["scope_ids"])
+                packet,rows,_=self.uni.retrieve_checked(plan,question)
+                row,=packet["학과 이수유형별 졸업학점"]["공개 학점 기준"]
+                self.assertEqual(tuple(row[k] for k in ("학과","이수유형","졸업총학점","전공합계","교양합계")),
+                                 (school,track,total,major,general))
+                self.assertEqual({r["page"] for r in rows},{page})
+        older=self.uni.select("25학번 컴공과 졸업요건 알려줘")
+        if older["op"]=="graduation_overview":
+            self.assertFalse(self.uni.retrieve(older)[1])
+        unavailable=self.uni.select("간호학과 26학번 복수전공 졸업요건")
+        facts,rows=self.uni.retrieve(unavailable)
+        self.assertFalse(rows)
+        self.assertIn("같은 학과와 유형의 표에서 확인되지 않은 항목",facts["학과 이수유형별 졸업학점"])
+
+    def test_canonical_scope_filters_even_generated_track_ids(self):
+        from curriculum.citations import relevant_candidates
+        facts=[{"id":str(i),"kind":"CurriculumTrack","department":d,"track":t,"text":"학점구조"}
+               for i,(d,t) in enumerate((("컴퓨터공학과","단일전공"),("컴퓨터공학과","복수전공"),("경영학과","단일전공")))]
+        self.assertEqual(relevant_candidates("컴공 졸업조건",facts,{"2"},track_subjects=["컴퓨터공학과"],tracks=["단일전공"]),facts[:1])
+
     def test_compound_general_rules_retrieve_fresh_rows_after_a_major_course(self):
         q="졸업하려면 들어야하는 기초교양이랑 대학영어 면제 조건 알려줘."
         prior=[{"n":1,"q":"컴공과 졸업하려면 들어야하는 과목 이름 알려줘","a":"전공필수 안내","subjects":["컴퓨터공학과"]},

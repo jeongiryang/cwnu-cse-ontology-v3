@@ -94,11 +94,15 @@ def cited_evidence(trace, rows, answer):
     return sorted({r["page"] for r in selected})
 
 
-def relevant_candidates(question, facts, verified_ids):
+def relevant_candidates(question, facts, verified_ids, *, track_subjects=(), tracks=()):
     """Route tags alone cannot establish that a ranked row concerns the student's subject."""
     clues=terms(question)-{"알려줘","알려주세요","가르쳐줘","뭐야","무엇","어떻게","얼마","되는지","있나요"}
-    if not clues:return facts
-    return [r for r in facts if r["id"] in verified_ids or any(word in norm(r["text"]) for word in clues)]
+    if not clues and not track_subjects:return facts
+    def matches(row):
+        if track_subjects and row.get("kind")=="CurriculumTrack":
+            return row.get("department") in track_subjects and (not tracks or row.get("track") in tracks)
+        return row["id"] in verified_ids or any(word in norm(row["text"]) for word in clues)
+    return [r for r in facts if matches(r)]
 
 
 def course_scope_sources(university,plan,packet,rows,trace):

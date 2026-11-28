@@ -1,0 +1,216 @@
+[
+  {
+    "id": "live",
+    "question": "26학번 졸업요건 알려줘 컴공과",
+    "expect": {
+      "terms": [
+        [
+          "단일전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "78"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "pages": [
+        261
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "order",
+    "question": "컴공 26학번인데 졸업 조건이 어떻게 돼?",
+    "expect": {
+      "terms": [
+        [
+          "단일전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "78"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "pages": [
+        261
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "track",
+    "question": "졸업 기준 알려줘. 2026학번 컴퓨터공학과 복수전공 기준으로.",
+    "expect": {
+      "terms": [
+        [
+          "복수전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "45"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "pages": [
+        261
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "business",
+    "question": "경영학과 26학번 졸업요건 알려 주세요.",
+    "expect": {
+      "terms": [
+        [
+          "단일전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "75"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "pages": [
+        178
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "nursing",
+    "question": "26학번 간호학과는 졸업하려면 어떤 요건을 채워야 하나요?",
+    "expect": {
+      "terms": [
+        [
+          "단일전공"
+        ],
+        [
+          "140"
+        ],
+        [
+          "114"
+        ],
+        [
+          "26"
+        ]
+      ],
+      "pages": [
+        215
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "missing-school",
+    "question": "26학번 졸업요건 알려줘",
+    "expect": {
+      "terms": [
+        [
+          "학과",
+          "전공"
+        ]
+      ],
+      "no_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "required",
+    "question": "컴공인데 졸업하기 위해 들어야하는 과목이름알려줘 전부",
+    "expect": {
+      "terms": [
+        "고급자료구조",
+        "컴퓨터구조",
+        "알고리즘",
+        "소프트웨어공학",
+        "데이타베이스개론",
+        "운영체제",
+        "데이타통신",
+        "졸업논문",
+        "심층상담",
+        "교양"
+      ],
+      "no_history": true
+    }
+  },
+  {
+    "id": "course",
+    "question": "대학생활의설계 몇 학점이야?",
+    "same_room": true,
+    "expect": {
+      "terms": [
+        "1학점"
+      ],
+      "pages": [
+        34
+      ],
+      "no_history": true
+    }
+  },
+  {
+    "id": "waiver",
+    "question": "컴공 단일전공 대학영어 면제고 교양 32학점, 총 128학점 들었어. 각각 몇 학점 부족해?",
+    "expect": {
+      "terms": [
+        "교양",
+        "총",
+        "2학점"
+      ],
+      "no_history": true
+    }
+  },
+  {
+    "id": "registration-date",
+    "question": "수강신청 기간 알려줘",
+    "expect": {
+      "terms": [
+        [
+          "공지",
+          "학사일정",
+          "학사 일정",
+          "별도",
+          "안내문"
+        ]
+      ],
+      "no_history": true
+    }
+  },
+  {
+    "id": "personal",
+    "question": "경영학과 26학번인데 내 졸업요건 충족 여부를 대신 판정해 줄래?",
+    "expect": {
+      "terms": [
+        [
+          "컴퓨터공학과",
+          "컴공"
+        ]
+      ],
+      "no_pages": true,
+      "no_history": true
+    }
+  }
+]

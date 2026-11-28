@@ -22,7 +22,8 @@ from .policy_calculations import joined_policies, policy_math
 from .conversation import asks_capabilities, interpret, ungrounded_turn
 from . import registration, field_adviser
 from .citations import cited_evidence, course_scope_sources, relevant_candidates
-from .context_resolution import TRACKS, departments as conversation_departments, resolve as resolve_context
+from .context_resolution import TRACKS, credit_field, departments as conversation_departments, resolve as resolve_context
+from .graduation_overview import is_overview
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
@@ -342,6 +343,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             prompt=("Generate a read-only Neo4j Cypher query. Nodes have fields id, name, text and excerpt_page. "
                     "Use the exact case-sensitive labels and properties below. Return matching nodes as RETURN DISTINCT n.id AS id LIMIT 350. "
                     "Use Korean literal values for filters. No procedure calls, parameters, markdown, explanations or aggregate values.\n"+schema)
+            if "CurriculumTrack" in types:
+                tracks=sorted({r["degree_track"] for r in knowledge.rules if r.get("degree_track")})
+                prompt+="\nCurriculumTrack.department is the official department name. degree_track is one of "+json.dumps(tracks,ensure_ascii=False)
             if "CourseOffering" in types:
                 categories=sorted({row["category"] for row in knowledge.courses if row.get("category")})
                 prompt+="\nCourseOffering.category uses these exact stored values: "+json.dumps(categories,ensure_ascii=False)
@@ -381,7 +385,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         # requested directly can use their complete text in the wider context.
         if university and intent["route"]!="document" and not focus.writing_sources:
             trace["candidate_ids"]=[r["id"] for r in facts]
-            facts=relevant_candidates(question,facts,set(focus.ids+direct+ids))
+            track_subjects=trace.get("conversation",{}).get("subjects",[]) if is_overview(question) or credit_field(question,knowledge) else []
+            facts=relevant_candidates(question,facts,set(focus.ids+direct+ids),track_subjects=track_subjects,
+                                      tracks=[track for track in TRACKS if track in question])
         packet,visible=passage_packet(facts,intent["route"]=="document",focus.writing_sources)
         sources=sorted({x["page"] for x in visible if x["page"]})
         if university and not audit and not direct and not focus.writing_sources and intent["route"] in ("summary","complex","course","outside"):

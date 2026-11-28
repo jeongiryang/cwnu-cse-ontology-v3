@@ -8,6 +8,7 @@ import httpx
 from .chat_rooms import model_history
 from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL, clean_turn
 from .degree_courses import checklist_question, foundation_and_waiver
+from .graduation_overview import is_overview
 from .university_graph import DEPARTMENTS, norm
 
 DEPENDENT=re.compile(r"방금|아까|앞서|앞에서|이전|처음말|그(?:럼|중|건|거|것|쪽|때|학과|전공|과목|수업|항목|숫자|부분|조건|예외|수치|둘)|거기|같은(?:항목|과목|기준)|두번째|첫번째|둘째|전자|후자|정정|잘못말|말고|다시|이어서|왜그|표로|한문장|한줄|요약|더자세|쉽게설명|근거.{0,4}(면|쪽)|(?:은|는|도)요[?.!？]?$")
@@ -101,6 +102,10 @@ def missing_scope(knowledge,question,audit):
     uni=getattr(knowledge,"university",None)
     if not uni or audit:return "",[]
     q=norm(question)
+    if is_overview(question):
+        scope=departments(knowledge,question)
+        if not scope or (len(scope)>1 and not re.search("비교|각각|차이|모두",q)):
+            return "학과·전공",scope[:5]
     if illustrative_shortfall(question) and not departments(knowledge,question):
         return "학과·전공",[]
     if "주간" in q and "야간" in q and re.search("모르|몰라|불명|확실하지|미확인",q) and re.search("학적|소속|내과정",q):
