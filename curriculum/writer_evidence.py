@@ -696,6 +696,8 @@ def writer_input(question, payload, pages, interview=False):
         system+=" 해당 구분의 인정학점과 초과학점을 구분해 둘 다 말한다."
     if "유형별졸업잔여학점" in evidence:
         system+=" 이수유형이 정해지지 않았다. 값이 같은 유형은 묶고 모든 가능한 값을 제시한다."
+    if "같은 편성행의 확인 가능한 열" in evidence:
+        system+=" 같은 행의 다른 열은 대조용이다. 학생이 물은 항목만 그 값과 함께 짧게 답한다."
     if "권장이수시기" in results:
         system+=" 학년과 학기는 별개이다. 학년-학기를 하나의 시점으로 읽는다."
     if "동일목록별칭" in results:

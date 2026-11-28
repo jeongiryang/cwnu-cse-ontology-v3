@@ -199,5 +199,44 @@
       ],
       "no_history": true
     }
+  },
+  {
+    "id": "confirm-10",
+    "question": "사회학과 디지털과AI의사회학 성적이 나오면 졸업 이수학점에 얼마가 잡혀? 과목 자체 기준으로.",
+    "expect": {
+      "terms": [
+        [
+          "3학점",
+          "3.0학점",
+          "학점:3",
+          "학점3"
+        ]
+      ],
+      "pages": [
+        146
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
+  },
+  {
+    "id": "confirm-19",
+    "question": "세무학과 고급재무회계 보고 있어요. 실습 칸에 기재된 숫자가 0인지, 다른 값인지 알려주실래요?",
+    "expect": {
+      "terms": [
+        [
+          "실습",
+          "실기"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "pages": [
+        190
+      ],
+      "only_pages": true,
+      "no_history": true
+    }
   }
 ]

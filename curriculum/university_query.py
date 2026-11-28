@@ -42,7 +42,7 @@ TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":
 EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드","name":COLUMNS["course_name"][1],
                  "category":r"이수구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
                  "english":r"영문|영어이름|영어명","credits":r"학점|몇점|몇단위|수업단위","year":r"학년|언제(?:들|수강|이수|배치)",
-                 "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
+                 "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|칸|란|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
 LIVE_REGISTRATION={"폐강 확정 여부","분반의 현재 수강 가능 인원"}
@@ -897,6 +897,14 @@ class UniversityKnowledge:
                         "stated_credits":float(student[1]) if student else None}
         field=credit_field(question,self.knowledge)
         requested=departments(self.knowledge,question) if field else []
+        if requested and re.search(r"(?:교?과목|강좌|수업)(?:자체|한개|하나|당)",q):
+            # A course's own credits and its department's graduation minimum are different values.
+            # Leave questions about both values on the existing comparison routes.
+            if not re.search(r"최소|부족|두기준|전후|각각|차이|졸업가능|판정",q):
+                offerings=self.course_evidence(question,requested)
+                if offerings and len({self.units[key].get("code") for key in offerings})==1:
+                    return {"op":"courses","subjects":requested,"ids":offerings,"fields":["credits"],
+                            "bound_catalogue_field":True}
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
             tracks=[x for x in TRACKS if x in q]
             if tracks and re.search("비교|차이|같은폭|어느쪽",q):
