@@ -258,7 +258,7 @@ def writer_input(question, payload, pages, interview=False):
         return [{"role":"system","content":instruction+" 간결한 한국어 존댓말 한 문장만 출력한다."},
                 {"role":"user","content":"교육과정 조회를 위한 학과 확인"}]
     if service.get("처리")=="학과 선택 종료":
-        return [{"role":"system","content":"학생의 선택이 연결되지 않아 학과명과 원래 질문을 함께 입력하면 된다고 평서문 한 문장으로 안내한다. 학과를 추정하거나 규정을 설명하지 않는다."},
+        return [{"role":"system","content":"이 대화에서 선택을 확인할 수 없으므로 학과명과 원래 질문을 함께 입력해 달라고 간단히 안내한다. 학생을 제삼자로 지칭하지 않는다. 학과를 추정하거나 규정을 설명하지 않는다."},
                 {"role":"user","content":"유효한 선택 없음"}]
     if service.get("처리")=="교과목의 학습 개념 설명":
         capabilities={"제공하는 기능":service["지원"],"제공하지 않는 기능":"학습 개념 강의 및 문제 풀이"}

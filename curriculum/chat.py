@@ -73,8 +73,10 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             # Old room answers may contain a former department-specific calculation.
             history=[{**turn,"a":""} for turn in history]
         if not service and not audit and university and department_pending is not None and not other_record_request(question):
+            scope_start=perf_counter()
             department_lookup=await resolve_department_question(knowledge,models,question,department_pending)
             if department_lookup:
+                timings["department_ms"]=span(scope_start)
                 trace["department_resolution"]={k:v for k,v in department_lookup.items() if k not in ("original","lookup")}
                 if department_lookup.get("selected"):
                     question=department_lookup["lookup"]

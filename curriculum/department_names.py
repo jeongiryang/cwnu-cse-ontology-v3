@@ -32,7 +32,7 @@ def registered_aliases(title):
         forms.add(words[-1])
         if words[0].endswith("학부"):
             forms.add(words[0])  # A shared faculty intentionally resolves to several IDs.
-    if bare.endswith("학과") and len(bare) > 3:
+    if bare.endswith("학과") and not bare.endswith(("공학과","과학과")) and len(bare) > 3:
         forms.add(bare[:-2] + "과")
     return sorted(form for form in forms if len(norm(form)) >= 2)
 
@@ -108,8 +108,12 @@ class DepartmentNames:
 
     def candidates(self,question):
         # Rank names, not graduation content. Generic suffixes such as 학과 carry no evidence.
-        parts=[p for p in surfaces(question) if not re.search(r"\s",p.text) and norm(p.text) not in FIELD_WORDS
-               and not re.search(r"\d|졸업|이수유형",p.text) and ENTITY_END.search(p.text)]
+        words=[p for p in surfaces(question) if not re.search(r"\s",p.text) and norm(p.text) not in FIELD_WORDS
+               and not re.search(r"\d|졸업|이수유형",p.text)]
+        parts=[p for p in words if ENTITY_END.search(p.text)]
+        bare=not parts
+        if bare:
+            parts=[p for p in words if len(p.text)==2]
         ranked={}
         for part in parts:
             key=stem(part.text)
@@ -117,8 +121,9 @@ class DepartmentNames:
             jamo=unicodedata.normalize("NFD",key)
             for alias,(name,letters) in self.spellings.items():
                 if len(name)<2 or abs(len(name)-len(key))>max(2,len(key)//2):continue
+                if bare and (len(alias)!=2 or not close_spelling(key,name)):continue
                 score=SequenceMatcher(None,jamo,letters,autojunk=False).ratio()
-                if score<.70:continue
+                if score<(.80 if bare else .70):continue
                 close=len(key)>=3 and close_spelling(key,name)
                 for ident in self.names[alias]:
                     if ident not in ranked or (score,close)>(ranked[ident][0],ranked[ident][1]):
@@ -131,7 +136,7 @@ class DepartmentNames:
         return nearby,part,bool(len(nearby)==1 and close and high>=.82)
 
     def choice(self,reply,allowed):
-        surface=reply.strip()
+        surface=re.sub(r"^(?:저는\s*|전\s+|(?:제\s*)?(?:학과|전공|소속)(?:은|는)\s*)","",reply.strip())
         compact=re.sub(r"\s+","",surface).rstrip("?!？.")
         ordinals={"첫번째":1,"첫째":1,"두번째":2,"둘째":2,"세번째":3,"셋째":3,"네번째":4}
         ordinal=ordinals.get(without_ending(compact))
@@ -141,10 +146,19 @@ class DepartmentNames:
             return ("selected",allowed[i]) if 0<=i<len(allowed) and allowed[i] in self.scopes else ("invalid",None)
         if len(surface)>75:return "new",None
         candidate=without_ending(surface.strip(" .!?？"))
+        if allowed and re.fullmatch(r"\d년제|주간|야간",candidate):
+            matching=[k for k in allowed if k in self.scopes and candidate in self.scopes[k]["title"]]
+            return ("selected",matching[0]) if len(matching)==1 else ("invalid",None)
+        numbered=re.fullmatch(r"(\d{1,2})번\s+(.+)",candidate)
+        if numbered:
+            i=int(numbered[1])-1
+            assigned=self.names.get(norm(numbered[2]),[])
+            if assigned:
+                return ("selected",allowed[i]) if 0<=i<len(allowed) and allowed[i] in assigned else ("invalid",None)
         exact=self.names.get(norm(candidate),[])
         if not exact:
-            if "?" in surface:return "new",None
-            return ("invalid",None) if ENTITY_END.fullmatch(candidate[-2:]) or (len(surface)<28 and ENTITY_END.search(candidate) and not re.search(r"\s",candidate)) else ("new",None)
+            if "?" in surface or re.search("졸업|학점|알려|몇학기|수강|요건|과목|궁금|신청",candidate):return "new",None
+            return ("invalid",None) if len(candidate)<40 and SUFFIX.search(norm(candidate)) else ("new",None)
         matches=[k for k in exact if not allowed or k in allowed]
         return ("selected",matches[0]) if len(matches)==1 else ("invalid",None)
 
@@ -172,14 +186,17 @@ class DepartmentNames:
         schema={"type":"object","properties":{"id":{"type":"string","enum":["",*ids]}},"required":["id"],"additionalProperties":False}
         messages=[{"role":"system","content":"학생이 적은 학과명의 오타를 대조한다. 주어진 학과 중 명칭이 한 곳으로 충분히 좁혀지면 그 ID를, 불분명하면 빈 문자열을 출력한다."},
                   {"role":"user","content":json.dumps({"표기":part.text,"후보":choices},ensure_ascii=False)}]
+        model_status="reply"
         try:
             async with asyncio.timeout(2.5):
                 answer=json.loads(await models.generate("intent",messages,budget=65,schema=schema))
             pick=answer.get("id") if isinstance(answer,dict) else None
-        except (TimeoutError,ValueError,TypeError,RuntimeError,httpx.HTTPError):
+        except (TimeoutError,ValueError,TypeError,RuntimeError,httpx.HTTPError) as error:
             pick=None
+            model_status=type(error).__name__
         valid=isinstance(pick,str) and pick in ids
-        return {"method":"spelling_verified" if valid and strong else "spelling_confirm","ids":ids,
+        if not valid and model_status=="reply":model_status="abstained" if pick=="" else "invalid_id"
+        return {"method":"spelling_verified" if valid and strong else "spelling_confirm","ids":ids,"model_status":model_status,
                 "model_id":pick if valid else None,"strong_name_match":strong,"selected":pick if valid and strong else None}
 
 
