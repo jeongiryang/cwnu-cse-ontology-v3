@@ -879,7 +879,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     if obligation:=evidence.get("제출 방법과 수강신청 의무"):
         instruction=("논문 제출 방법을 대체할 수 있어도 원문에 명시된 과목을 신청해야 하는지와 "
                      "수업연한 초과자의 최소 신청학점을 한 문장으로 말한다. 수강 과목명은 명시된 과목만 쓴다.")
-        anchors=[obligation["수강신청이 의무인 교과목"],"수강신청",obligation["수업연한 초과자 최소 신청학점"],"초과"]
+        anchors=[obligation["수강신청이 의무인 교과목"],"신청",obligation["수업연한 초과자 최소 신청학점"],"초과"]
         yield await generated_section(models,instruction,obligation,anchors,info,budget=180)
         return
     result=evidence.get("계산·조회결과",{})
