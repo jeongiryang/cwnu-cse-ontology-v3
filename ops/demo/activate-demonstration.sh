@@ -78,7 +78,7 @@ mkdir -p "$monitor"
         suite=$(basename "$bank" .json)
         run="$sha-$suite-$(date -u +%Y%m%dT%H%M%S%N)"
         if ! "$base/runtime/web-venv/bin/python" -m evaluation.student_monitor "$bank" --socket "$socket" \
-            --arm promotion --build "$sha" --run "$run" --compare-build "$(basename "$previous")" --enforce \
+            --arm promotion --build "$sha" --run "$run" --compare-build "$(basename "$previous")" --previous-root "$previous" --enforce \
             --db "$monitor/results.sqlite" --output "$monitor/$run.jsonl" > "$monitor/$run-summary.json"; then
             printf 'Public slot retained. Inspect %s\n' "$monitor/$run-summary.json" >&2
             failed=1

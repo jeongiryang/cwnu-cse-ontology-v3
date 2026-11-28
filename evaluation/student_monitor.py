@@ -154,26 +154,45 @@ def rank95(values):
     return sorted(values)[math.ceil(len(values) * .95) - 1]
 
 
-def reference_grades(db, build, bank, cases, fixtures):
-    """Regrade the last deployed first answers under today's rubric, without rewriting their records."""
-    record = db.execute("SELECT id FROM runs WHERE build=? AND suite=? AND arm='promotion' "
-                        "ORDER BY started DESC LIMIT 1",(build,bank.name)).fetchone()
+def input_signatures(cases, fixtures):
+    """Include preceding turns, intake settings and workbook bytes in the comparison identity."""
+    items = {}
+    result = {}
+    previous = None
+    for case in cases:
+        inputs = [case["question"],case.get("previous_question",""),previous if case.get("same_room") else None]
+        if case.get("fixture"):
+            if not items:
+                items = {v["id"]:v for v in json.loads((fixtures/"cases.json").read_bytes())}
+            f=items[case["fixture"]]
+            inputs.extend([f["form"],hashlib.sha256((fixtures/f["file"]).read_bytes()).hexdigest()])
+        previous=hashlib.sha256(json.dumps(inputs,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        result[case["id"]]=previous
+    return result
+
+
+def reference_grades(db, build, bank, cases, signatures, previous_root=None):
+    """Regrade a complete deployed run under today's rubric without touching its records."""
+    legacy={}
+    if previous_root and (source:=Path(previous_root)/"evaluation/question_sets"/bank.name).is_file():
+        prior_cases=json.loads(source.read_bytes())
+        legacy=input_signatures(prior_cases,Path(previous_root)/"evaluation/transcripts")
+        record=db.execute("SELECT r.id FROM runs r JOIN cases c ON c.run=r.id WHERE build=? AND suite=? "
+                          "AND arm='promotion' AND bank_hash=? GROUP BY r.id HAVING count(*)=? "
+                          "ORDER BY r.started DESC LIMIT 1",
+                          (build,bank.name,hashlib.sha256(source.read_bytes()).hexdigest(),len(prior_cases))).fetchone()
+    else:
+        record=db.execute("SELECT id FROM runs WHERE build=? AND suite=? AND arm='promotion' "
+                          "ORDER BY started DESC LIMIT 1",(build,bank.name)).fetchone()
     if not record:
         return {}
-    cases_by_id = {case["id"]:case for case in cases}
-    result = {}
+    cases_by_id={case["id"]:case for case in cases}
+    result={}
     for case_id, data in db.execute("SELECT id,data FROM cases WHERE run=?", record):
-        case = cases_by_id.get(case_id)
-        prior = json.loads(data)
-        if case is None or case["question"] != prior.get("question"):
-            continue
-        if case.get("fixture"):
-            fixture = next(f for f in json.loads((fixtures/"cases.json").read_bytes()) if f["id"]==case["fixture"])
-            if (prior.get("upload") or {}).get("sha256") != hashlib.sha256((fixtures/fixture["file"]).read_bytes()).hexdigest():
-                continue
-        elif prior.get("upload"):
-            continue
-        result[case_id] = evaluate(case,prior)[0]
+        case=cases_by_id.get(case_id)
+        prior=json.loads(data)
+        if case and prior.get("input_sha256",legacy.get(case_id))==signatures[case_id]:
+            result[case_id]=evaluate(case,prior)[0]
     return result
 
 
@@ -201,7 +220,8 @@ def run(args):
         if args.build and args.build != build:
             raise ValueError("Deployment identity differs from frozen version")
         fixtures = Path(args.fixtures)
-        old = reference_grades(db,args.compare_build,bank_path,cases,fixtures) if getattr(args,"compare_build",None) else {}
+        signatures = input_signatures(cases,fixtures)
+        old = reference_grades(db,args.compare_build,bank_path,cases,signatures,args.previous_root) if getattr(args,"compare_build",None) else {}
         compare = args.compare
         if compare=="latest":
             found=db.execute("SELECT r.id FROM runs r JOIN cases c ON c.run=r.id WHERE r.suite=? "
@@ -238,7 +258,7 @@ def run(args):
                 if updated:
                     room = updated
                 row.update(id=case["id"], question=case["question"], run=run_id, arm=args.arm, build=build,
-                           position=i, upload=upload)
+                           position=i, upload=upload, input_sha256=signatures[case["id"]])
                 row["grade"], row["differences"], row["inspect"] = evaluate(case, row)
                 row["previous_grade"] = old.get(case["id"])
                 serialized = json.dumps(row, ensure_ascii=False)
@@ -272,6 +292,7 @@ if __name__ == "__main__":
     previous = p.add_mutually_exclusive_group()
     previous.add_argument("--compare")
     previous.add_argument("--compare-build")
+    p.add_argument("--previous-root")
     p.add_argument("--enforce",action="store_true")
     args = p.parse_args()
     ok = run(args)

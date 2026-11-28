@@ -30,7 +30,7 @@ def missing_title_offerings(question, ledger, offerings):
         return []
     q=norm(question)
     if not (re.search("필수|전필",q) and re.search("빠[지진졌져]|누락|미이수|못들",q) and
-            re.search("과목명|과목이름|어떤과목|어느과목|무슨과목|과목.{0,5}(?:뭐|무엇)",q)):
+            re.search("과목명|과목이름|어떤과목|어느과목|무슨과목|과목.{0,5}(?:뭐|무엇)|필수(?:하나|한과목)?(?:는|가)?(?:뭐|무엇)",q)):
         return []
     focus=re.sub(r"(?:전체|총|취득|이수)?학점(?:과|은|을)?(?:별개로|말고|상관없이)","",q)
     if (len(re.findall(r"[?？]",question.strip().rstrip("?？")))>0 or

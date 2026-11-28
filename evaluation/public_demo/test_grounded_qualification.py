@@ -81,13 +81,13 @@ class CheckedList(unittest.IsolatedAsyncioTestCase):
     async def test_keeps_accepted_sections_and_never_releases_an_invalid_section(self):
         class Writer:
             calls=0
-            async def stream(self,messages,budget):
+            async def stream(self,messages,budget,schema):
                 self.calls+=1
                 if self.calls==1:
-                    yield "가: "
-                    yield "자료구조를 선택합니다.\n나: 표에 없는 과목입니다."
+                    yield '{"가":'
+                    yield '"자료구조를 선택합니다.","나":"표에 없는 과목입니다."}'
                 else:
-                    yield "나: 윤리를 선택합니다."
+                    yield '{"나":"윤리를 선택합니다."}'
         writer=Writer()
         sections=[CatalogueSection("가",{},["자료구조"]),CatalogueSection("나",{},["윤리"])]
         info={}

@@ -3,7 +3,6 @@ from contextlib import aclosing
 from dataclasses import dataclass, field
 import json
 import re
-import unicodedata
 
 from .answer_claims import zero_credit_titles_match
 from .catalogue_writer import normalized
@@ -12,7 +11,6 @@ from .catalogue_writer import normalized
 CHOICE = r"택1|택일|선택|한(?:개|강좌|과목)|1과목|하나|중1"
 MANDATORY = r"필수|지정|반드시|꼭|의무|이수해야"
 ONE_EACH = r"(?:각|영역별|마다).{0,20}(?:한과목|1과목|하나|택1|한개|한강좌|택일)"
-COUNT = r"(?:\d{1,2}개?영역|[네세두]개?영역)"
 
 
 @dataclass
@@ -100,68 +98,92 @@ def checklist_sections(question, facts):
     return [first,second,last]
 
 
-SYSTEM = ("교육과정 조교다. 주어진 줄을 순서대로 하나씩 작성한다. 각 줄은 정확한 제목과 콜론으로 시작하고 "
-          "학생에게 읽기 쉬운 한국어로 짧게 쓴다. 제목만 쓰고 줄을 바꾸지 않는다. "
-          "과목명과 학과·이수유형은 원표 표기를 유지한다. 필수와 선택을 구분하고 숫자는 아라비아 숫자로 쓴다. "
-          "영역별 학점은 각 영역명 바로 뒤에 붙인다. 공통 조건은 한 번만 쓰고 예외는 해당 과목에 붙인다. "
-          "목록 앞뒤의 설명과 마크다운 장식은 생략한다.")
+SYSTEM = ("교육과정 조교다. 요청한 제목마다 학생에게 보일 한국어 설명을 하나의 JSON 문자열에 쓴다. "
+          "각 값에는 해당 제목의 데이터만 빠짐없이 설명한다. 과목명은 원표 표기를 유지한다. "
+          "학과·이수유형, 지정 필수와 택1, 조건부 과목은 구별한다. 숫자는 아라비아 숫자로 쓴다. "
+          "영역명 바로 뒤에 그 학점을 붙인다. 중복을 줄이고 표제나 인삿말은 본문에서 생략한다.")
+
+
+async def generated_properties(models, sections, retry=False):
+    """Yield the model's field names and completed JSON strings separately across token boundaries."""
+    facts={s.title:s.facts for s in sections}
+    schema={"type":"object","properties":{name:{"type":"string"} for name in facts},
+            "required":list(facts),"additionalProperties":False}
+    instruction=SYSTEM
+    if retry:
+        instruction+=" 앞선 출력에서 조회값 하나 이상이 빠졌다. 각 과목의 이름·수치·해당 대상을 빠짐없이 함께 쓴다."
+    messages=[{"role":"system","content":instruction},{"role":"user","content":json.dumps(facts,ensure_ascii=False,separators=(",",":"))}]
+    decoder=json.JSONDecoder()
+    buffer="";current=None
+    async with aclosing(models.stream(messages,budget=min(1600,160+len(messages[1]["content"])*2),schema=schema)) as stream:
+        async for piece in stream:
+            buffer+=piece
+            while buffer:
+                if current is None:
+                    buffer=buffer.lstrip(" \t\r\n{,")
+                    if buffer.startswith("}"):
+                        return
+                    try:
+                        key,end=decoder.raw_decode(buffer)
+                    except ValueError:
+                        break
+                    rest=buffer[end:].lstrip()
+                    if not isinstance(key,str) or key not in facts or (rest and rest[0]!=":"):
+                        return
+                    if not rest:
+                        break
+                    current=key
+                    buffer=rest[1:]
+                    yield key,None
+                buffer=buffer.lstrip()
+                try:
+                    value,end=decoder.raw_decode(buffer)
+                except ValueError:
+                    break
+                if not isinstance(value,str):
+                    return
+                yield current,value.strip()
+                buffer=buffer[end:]
+                current=None
 
 
 async def stream_catalogue_sections(models, sections, info):
-    """Keep accepted lines across a retry. No unfinished claim is shown to the student."""
+    """Keep checked paragraphs across a retry and release the verified first heading immediately."""
     progress=info["catalogue_stream"]={"calls":0,"verified_sections":0,"retries":0}
+    ready={}; attempts={s.title:0 for s in sections}
+    by_title={s.title:s for s in sections}
+    heading_shown=False
     pos=0
-    emitted_heading=""
     while pos<len(sections):
-        remaining=sections[pos:]
-        facts=[{"제목":s.title,**s.facts} for s in remaining]
-        messages=[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(facts,ensure_ascii=False,separators=(",",":"))}]
-        budget=min(1500,180+sum(len(json.dumps(s.facts,ensure_ascii=False)) for s in remaining)*2)
-        start=pos
-        pending=""
+        remaining=[s for s in sections[pos:] if s.title not in ready]
+        target=remaining[:1] if attempts[remaining[0].title] else remaining
         progress["calls"]+=1
-        async with aclosing(models.stream(messages,budget=budget)) as stream:
-            async for token in stream:
-                pending+=token
-                if start==0 and pos==0 and not emitted_heading:
-                    heading=re.match(r"^\s*(?:[-*]\s*)?"+re.escape(sections[0].title)+r"\s*[:：]",pending)
-                    if heading:
-                        emitted_heading=heading[0]
-                        yield emitted_heading
-                while "\n" in pending:
-                    line,pending=pending.split("\n",1)
-                    if not line.strip():
-                        continue
-                    if not sections[pos].accepts(line):
-                        break
-                    yield _remaining_text(line,pos,emitted_heading)
-                    if sections[pos].zero:
-                        info["verified_required_course_count"]=len(sections[pos].names)
-                    pos+=1
-                    progress["verified_sections"]=pos
-                    if pos==len(sections):
-                        return
-                else:
+        async with aclosing(generated_properties(models,target,retry=bool(attempts[target[0].title]))) as fields:
+            for s in target:attempts[s.title]+=1
+            async for title,value in fields:
+                if value is None:
+                    if title==sections[0].title and not heading_shown and pos==0:
+                        # This is the actual model-generated property name, matched to the requested graph group.
+                        yield title+":"
+                        heading_shown=True
                     continue
-                break
-            else:
-                if pending.strip() and sections[pos].accepts(pending):
-                    yield _remaining_text(pending,pos,emitted_heading)
-                    if sections[pos].zero:
-                        info["verified_required_course_count"]=len(sections[pos].names)
+                section=by_title[title]
+                body=re.sub(r"^\s*"+re.escape(title)+r"\s*[:：]\s*","",value,count=1)
+                if section.accepts(title+": "+body):
+                    ready[title]=body
+                while pos<len(sections) and sections[pos].title in ready:
+                    section=sections[pos]
+                    prefix=" " if pos==0 and heading_shown else ("\n\n" if pos else "")+section.title+": "
+                    yield prefix+ready[section.title]
+                    if section.zero:
+                        info["verified_required_course_count"]=len(section.names)
                     pos+=1
                     progress["verified_sections"]=pos
-        if pos<len(sections):
+                if pos==len(sections):
+                    return
+        missed=[s.title for s in target if s.title not in ready]
+        if missed:
             progress["retries"]+=1
-            if pos==start and progress.get("stalled_at")==pos:
+            progress["unverified_sections"]=missed
+            if any(attempts[title]>=3 for title in missed):
                 raise ValueError("과목 목록의 이름이나 이수 조건을 그래프와 대조하지 못했습니다.")
-            progress["stalled_at"]=pos
-
-
-def _remaining_text(line, pos, heading):
-    if pos:
-        return "\n\n"+line.strip()
-    if heading:
-        rest=re.sub(r"^\s*(?:[-*]\s*)?"+re.escape(heading.strip().lstrip("-* ").rstrip(":：").strip())+r"\s*[:：]\s*","",line,count=1)
-        return " "+rest.strip()
-    return line.strip()
