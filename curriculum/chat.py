@@ -17,14 +17,14 @@ from .grounding import academic_focus
 from .distilled import catalog_answer, course_rows, record_service, service_answer, curriculum_fields_with_scope, other_record_request
 from .course_planning import plan_courses
 from .department_courses import department_courses
-from .degree_courses import waiver_context
+from .degree_courses import checklist_question, checklist_sources, waiver_context
 from .policy_calculations import joined_policies, policy_math
 from .conversation import asks_capabilities, interpret, ungrounded_turn
 from . import registration, field_adviser
 from .department_names import resolve_question as resolve_department_question
 from .citations import cited_evidence, course_scope_sources, relevant_candidates
 from .context_resolution import TRACKS, credit_field, departments as conversation_departments, resolve as resolve_context
-from .graduation_overview import is_overview
+from .graduation_overview import is_overview, overview_plan
 from .context_evidence import contextual_packet
 from .distilled_rules import rules_answer
 from .short_lookup import short_lookup
@@ -155,12 +155,14 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             room_scope=trace.get("conversation",{})
             plan=(registration.plan(university,question,binding[1],room_scope["subjects"]) if binding else
                   room_scope.get("published_rule_plan") or room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
-            if not plan and department_lookup and department_lookup.get("selected") and is_overview(question):
-                from .graduation_overview import overview_plan
-                ident=department_lookup["selected"]
-                title=university.department_names.scopes[ident]["title"]
+            scope_id=(department_lookup or {}).get("selected")
+            if not plan and scope_id and (is_overview(question) or checklist_question(question)):
+                selected_scope=university.department_names.scopes[scope_id]
+                title=selected_scope["title"]
                 subjects=[s for s in room_scope.get("subjects",[]) if university.session_profiles.get(s,(s,None))[0]==title] or [title]
-                if not university.historical_credits.plan(question):plan=overview_plan(university,question,subjects,TRACKS)
+                if not university.historical_credits.plan(question):
+                    if is_overview(question):plan=overview_plan(university,question,subjects,TRACKS,scope_id=scope_id)
+                    elif len(subjects)==1:plan=checklist_sources(university,question,subjects[0],selected_scope)
             if not plan:plan=room_scope.get("department_location")
             if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:
@@ -169,6 +171,11 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             offering_policy = linked_course_substitution(knowledge, question, room_scope.get("subjects", []))
             if offering_policy:plan=None
             elif not plan:plan=university.select(question,previous_question)
+            if scope_id and plan and plan["op"] in ("tracks","track_options"):
+                scoped=university.department_names.scopes[scope_id]
+                plan={**plan,"scope_id":scope_id,"ids":[key for key in plan["ids"] if
+                      university.units[key].get("department")==scoped["title"] and
+                      scoped["start"]<=university.units[key]["page"]<=scoped["end"]]}
             if not offering_policy:
                 plan = await field_adviser.advise(university,models,question,plan,room_scope.get("subjects",[]),
                                                   trace,timings,perf_counter)
@@ -335,7 +342,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
                 yield event
             if ids:=trace.get("pending_department",{}).get("ids"):
-                labels=[university.department_names.scopes[key]["title"] for key in ids]
+                labels=[university.department_names.labels[key] for key in ids]
                 yield "delta",{"text":"\n\n"+"\n".join(f"{number}. {name}" for number,name in enumerate(labels,1))}
             timings["total_ms"]=elapsed()
             yield "done",{"timings":timings,"trace":trace}

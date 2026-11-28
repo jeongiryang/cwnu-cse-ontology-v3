@@ -1131,7 +1131,17 @@ class UniversityKnowledge:
             if "competency" in plan.get("fields",()) or "competency" in plan.get("additional_columns",()):
                 rows=list(dict.fromkeys(part for k in rows for part in (k,*self.competency_fragments.get(k,("",()))[1])))
             rule_ids=plan.get("obligation_rules",[])
-            result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids,*plan.get("eligibility_ids",())])}
+            if op in ("tracks","track_options") and plan.get("scope_id"):
+                statement="""MATCH (scope:UniversityScope {id:$scope})-[:COVERS]->(:UniversityPage)
+                    -[:HAS_EVIDENCE]->(u:UniversityEvidence {kind:'학점구조'})
+                    WHERE u.id IN $ids AND u.department=scope.title RETURN properties(u) AS r"""
+                result={r["r"]["id"]:r["r"] for r in run(s,statement,scope=plan["scope_id"],ids=rows)}
+                gaps=[key for key in rows if key not in result]
+                if gaps:
+                    # These IDs were bounded by the same graph scope's title and page range.
+                    result.update({r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=gaps)})
+            else:
+                result={r["r"]["id"]:r["r"] for r in run(s,FETCH,ids=[*rows,*rule_ids,*plan.get("eligibility_ids",())])}
             if op=="chapter_rule":
                 actual=[result[k] for k in rows if k in result]
                 packet=self.handbook.packet(plan,actual,departments(self.knowledge,plan.get("question","")))

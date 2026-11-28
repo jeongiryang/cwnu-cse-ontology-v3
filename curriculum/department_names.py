@@ -90,7 +90,20 @@ class DepartmentNames:
     def __init__(self,scopes):
         self.scopes={s["id"]:s for s in scopes if s["kind"] in DEPARTMENTS}
         self.names=defaultdict(list)
+        titles=defaultdict(list)
+        for scope in self.scopes.values():
+            titles[norm(scope["title"])].append(scope)
+        self.labels={}
         for ident,scope in self.scopes.items():
+            peers=titles[norm(scope["title"])]
+            label=scope["title"]
+            if len(peers)>1:
+                college=scope.get("college") or scope["chapter"]
+                if sum((s.get("college") or s["chapter"])==college for s in peers)>1:
+                    college+=f", 원본 {scope['start']}쪽"
+                label+=f" ({college})"
+            self.labels[ident]=label
+            self.names[norm(label)].append(ident)
             for alias in {scope["title"],*scope.get("aliases",())}:
                 value=norm(alias)
                 if value and ident not in self.names[value]:
@@ -182,7 +195,7 @@ class DepartmentNames:
                     "selected":ids[0] if len(ids)==1 else None}
         ids,part,strong=self.candidates(question)
         if not ids:return {"method":"no_candidate","ids":[],"selected":None}
-        choices=[{"id":k,"이름":self.scopes[k]["title"],"별칭":self.scopes[k].get("aliases",[])} for k in ids]
+        choices=[{"id":k,"이름":self.labels[k],"별칭":self.scopes[k].get("aliases",[])} for k in ids]
         schema={"type":"object","properties":{"id":{"type":"string","enum":["",*ids]}},"required":["id"],"additionalProperties":False}
         messages=[{"role":"system","content":"학생이 적은 학과명의 오타를 대조한다. 주어진 학과 중 명칭이 한 곳으로 충분히 좁혀지면 그 ID를, 불분명하면 빈 문자열을 출력한다."},
                   {"role":"user","content":json.dumps({"표기":part.text,"후보":choices},ensure_ascii=False)}]

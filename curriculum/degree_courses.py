@@ -319,17 +319,18 @@ def recommended_course_values(rows, fields, *, asks_obligation=False):
     return table
 
 
-def department_track_rows(university,q,department):
+def department_track_rows(university,q,department,scope=None):
     local=[university.units[k] for k in university.by_dept[department]]
+    if scope:local=[r for r in local if scope["start"]<=r["page"]<=scope["end"]]
     tracks=[r for r in local if r["kind"]=="학점구조" and r.get("track")]
     explicit=[r for r in tracks if norm(r["track"]) in q]
     selected=explicit or [r for r in tracks if norm(r["track"])=="단일전공"]
     return local,explicit,selected
 
 
-def checklist_sources(university,question,department):
+def checklist_sources(university,question,department,scope=None):
     q=norm(question)
-    local,explicit,selected=department_track_rows(university,q,department)
+    local,explicit,selected=department_track_rows(university,q,department,scope)
     if len(selected)!=1:return None
     track=selected[0]
     offerings=[r for r in local if r["kind"]=="교과목" and r["chapter"]=="전공 교육과정"

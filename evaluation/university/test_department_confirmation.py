@@ -48,6 +48,29 @@ class CandidateTests(IsolatedAsyncioTestCase):
         self.assertEqual((await names.resolve("달나라마법학과 졸업요건",model))["ids"],[])
         self.assertEqual(model.generate.await_count,count)
 
+    def test_duplicate_official_titles_are_distinguishable_and_cannot_share_credit_rows(self):
+        from curriculum.graduation_overview import overview_plan, read_overview
+        scopes=[{"id":key,"title":"예시학과","college":college,"kind":"학과","start":page,"end":page+2,"aliases":[]}
+                for key,college,page in [("first","가대학",10),("second","나대학",20)]]
+        names=DepartmentNames(scopes)
+        self.assertEqual(names.choice("예시학과 (나대학)",["first","second"]),("selected","second"))
+        units={k:{"id":k,"department":"예시학과","page":page,"kind":"학점구조","track":"단일전공"}
+               for k,page in (("old-row",10),("chosen-row",20))}
+        uni=SimpleNamespace(scopes=scopes,session_profiles={},session_labels={},by_dept={"예시학과":list(units)},
+                            units=units,graduation_rules=[])
+        plan=overview_plan(uni,"예시학과 26학번 졸업요건",["예시학과"],("단일전공",),scope_id="second")
+        self.assertEqual(plan["scope_ids"],["second"])
+        class Graph:
+            def run(self,statement,**parameters):
+                if "scope_ids" in parameters:
+                    return []
+                self.ids=parameters["ids"]
+                return [{"r":units[k]} for k in self.ids]
+        graph=Graph()
+        _,rows=read_overview(uni,graph,plan,lambda r:{"졸업총학점":123,"전공합계":56,"교양합계":30},"FETCH")
+        self.assertEqual(graph.ids,["chosen-row"])
+        self.assertEqual([r["page"] for r in rows],[20])
+
     def test_selection_is_a_whole_reply_and_the_choice_belongs_to_the_offered_set(self):
         names=directory()
         self.assertEqual(names.choice("2번이요",["1","2"]),("selected","2"))

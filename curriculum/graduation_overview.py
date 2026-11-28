@@ -35,7 +35,7 @@ def is_overview(question):
     return bool(OVERVIEW.search(q) and not SPECIFIC.search(q))
 
 
-def overview_plan(university, question, subjects, track_names):
+def overview_plan(university, question, subjects, track_names, *, scope_id=None):
     if not subjects or not is_overview(question):
         return None
     q = norm(question)
@@ -43,7 +43,8 @@ def overview_plan(university, question, subjects, track_names):
     if len(years) > 1:
         return None
     parents = {university.session_profiles.get(subject, (subject, None))[0] for subject in subjects}
-    scopes = [s for s in university.scopes if s["kind"] in DEPARTMENTS and s["title"] in parents]
+    scopes = [s for s in university.scopes if s["kind"] in DEPARTMENTS and s["title"] in parents
+              and (scope_id is None or s["id"]==scope_id)]
     if {s["title"] for s in scopes} != parents:
         return None
     shorthand = {"복수전공": "복전", "부전공": "부전", "단일전공": "단일"}
@@ -63,7 +64,10 @@ def read_overview(university, session, plan, values_from_row, fetch):
     selected, missing, available = [], [], {}
     for subject in plan["subjects"]:
         local_ids = set(university.by_dept.get(subject, ()))
-        indexed = {k for k in local_ids if university.units[k]["kind"] == "학점구조"}
+        parent = university.session_profiles.get(subject, (subject, None))[0]
+        ranges = [(s["start"],s["end"]) for s in university.scopes if s["id"] in plan["scope_ids"] and s["title"]==parent]
+        indexed = {k for k in local_ids if university.units[k]["kind"] == "학점구조" and
+                   any(start<=university.units[k]["page"]<=end for start,end in ranges)}
         options = {university.units[k]["track"] for k in indexed}
         available[subject] = sorted({r["track"] for r in scoped if r["id"] in indexed})
         target = set(plan["tracks"])
