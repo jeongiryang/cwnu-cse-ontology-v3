@@ -144,7 +144,7 @@ def select_audit(question, result):
     if "다른전공" in q and "other_program" in rules:selected.append("other_program")
     if overall and re.search("필수누락|필수과목과균형",q):selected.append("required_courses")
     if re.search("잔여부족|자유선택부족",q) and "remaining" not in selected:selected.append("remaining")
-    if re.search("필수과목|졸업논문|심층상담|알고리즘|운영체제|컴퓨터구조",q) and re.search("안채|미이수|빠[졌진]|누락|못채|없[어는나]",q):
+    if ("필수" in category_question or any(norm(name) in q for name in rules.get("required_courses",{}).get("missing_items",()) if name)) and re.search("안채|미이수|빠[졌진져]|누락|못채|없[어는나]",q):
         selected.append("required_courses")
     for alias,full in (("컴구","컴퓨터구조"),("운체","운영체제"),("db개론","데이타베이스개론")):q=q.replace(alias,full)
     spans=[(m.start(),m.end(),title) for title in titles if title for m in re.finditer(re.escape(title),q)]

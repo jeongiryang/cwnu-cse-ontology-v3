@@ -46,7 +46,7 @@ class Models:
         self.field_mode=os.environ.get("V3_FIELD_MODEL",config["mode"])
         if self.field_mode not in ("basic","distilled","none","legacy"):
             raise ValueError("Unsupported course-field model")
-        self.field_url=os.getenv("V3_FIELD_MODEL_URL","http://127.0.0.1:20441").rstrip("/")
+        self.field_url=os.getenv("V3_FIELD_MODEL_URL","http://127.0.0.1:20444").rstrip("/")
         self.field_adapter=config["adapter_sha256"]
         self.field_revision=config["base_revision"]
         if self.field_mode!="legacy":

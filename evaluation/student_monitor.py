@@ -83,7 +83,8 @@ def evaluate(case, row):
             missing.append("값과 항목 연결 " + pattern)
     pages = set(row["sources"].get("pages", []))
     want = set(expect.get("pages", []))
-    source_issue = bool(want-pages) or (expect.get("no_pages") and bool(pages))
+    source_issue = bool(want-pages) or (expect.get("no_pages") and bool(pages)) or (
+        expect.get("only_pages") and pages != want)
     if source_issue:
         missing.append(f"근거 쪽 {sorted(pages)}")
     if expect.get("no_history") and row["trace"].get("conversation", {}).get("turns"):
@@ -181,7 +182,9 @@ def run(args):
         v = [q[key] for q in rows if q[key] is not None]
         times[key] = {"measured":len(v),"median":median(v) if v else None,"p95":rank95(v) if v else None}
     print(json.dumps({"run":run_id,"count":len(rows),"pass":sum(v["grade"]=="pass" for v in rows),
-                      "errors":sum(bool(v["error"]) for v in rows),"timing":times}, ensure_ascii=False),flush=True)
+                      "errors":sum(bool(v["error"]) for v in rows),"timing":times,
+                      "review":[v["id"] for v in rows if v["grade"]=="review"],
+                      "regressions":[v["id"] for v in rows if v["previous_grade"]=="pass" and v["grade"]!="pass"]}, ensure_ascii=False),flush=True)
 
 
 if __name__ == "__main__":

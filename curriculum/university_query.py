@@ -41,8 +41,8 @@ TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
 EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드","name":COLUMNS["course_name"][1],
                  "category":r"이수구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
-                 "english":r"영문|영어이름|영어명","credits":r"학점|몇점","year":r"학년",
-                 "term":r"학기|언제개설","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:시간|시수)",
+                 "english":r"영문|영어이름|영어명","credits":r"학점|몇점|몇단위|수업단위","year":r"학년|언제(?:들|수강|이수|배치)",
+                 "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
 LIVE_REGISTRATION={"폐강 확정 여부","분반의 현재 수강 가능 인원"}
@@ -99,7 +99,7 @@ def other_major_recognition(question):
     q=norm(question)
     return bool(re.search("다른학과|타학과|다른전공|타전공",q)
                 and re.search("주전공|본인학과|우리학과|저희학과",q)
-                and re.search("자동|그대로|이표|편성표만",q) and "인정" in q
+                and re.search("자동|그대로|[이그]표|편성표만|보장",q) and "인정" in q
                 and not re.search("복수전공|공동개설|동일과목지정",q))
 
 
@@ -498,7 +498,7 @@ class UniversityKnowledge:
         codes=CODE_FIND.findall(question)
         if (names or codes) and other_major_recognition(question):
             offering_scopes=[s for s in departments(self.knowledge,question)
-                             if re.search(re.escape(norm(s))+r"(?:의|에서(?:개설|편성|운영))",norm(question))]
+                             if re.search(re.escape(norm(s))+r"(?:의|편람|교육과정|에서(?:개설|편성|운영))",norm(question))]
             ids=self.course_evidence(question,offering_scopes,include_common=False)
             if codes:
                 stated={a.upper()+b for a,b in codes}
@@ -879,7 +879,7 @@ class UniversityKnowledge:
         if lookup and not chapter and (lookup["op"] in ("course_scope","course_identity","course_duration_compare","term_comparison","roadmap_cells","program_course_identity") or lookup.get("title_only") or lookup.get("course_obligation")
                 or lookup.get("verify_offering") or all(self.units[k]["chapter"]=="교양 교육과정" for k in lookup["ids"])):
             return lookup
-        if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q):
+        if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q) and not self.named_courses(question) and not CODE_FIND.search(question):
             return {"op":"page","page":1}
         section=self.policy_section(question)
         if section:return section
@@ -1406,6 +1406,12 @@ class UniversityKnowledge:
             else:base.update({"표제":r.get("caption",""),"원문":r["text"][:1600]})
             if base not in selected:selected.append(base)
         packet={"2026창원캠퍼스편람":selected}
+        # A single verified course row is small. Keep its other printed cells available
+        # when a student describes a column indirectly or asks for two values together.
+        if op=="courses" and len(actual)==1 and actual[0].get("kind")=="교과목":
+            row=actual[0]
+            packet["같은 편성행의 확인 가능한 열"]={label:row[key] for label,key in (COURSE_FIELDS|HOUR_FIELDS).items()
+                                             if row.get(key) not in (None,"")}
         if plan.get("course_obligation") and selected:
             rules=[result[k] for k in rule_ids if k in result]
             obligation={"과목 편성표":selected,"교양 영역의 이수방법과 적용 예외":[r["text"] for r in rules]}

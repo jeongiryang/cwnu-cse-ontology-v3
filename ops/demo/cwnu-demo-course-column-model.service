@@ -1,0 +1,19 @@
+[Unit]
+Description=CWNU verified course column model
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+UMask=0077
+WorkingDirectory=%h/projects/cwnu-cse-ontology-v3/demo/runtime/course-column-model/release
+Environment=CUDA_VISIBLE_DEVICES=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=TOKENIZERS_PARALLELISM=false
+ExecStart=%h/venvs/kg-model-benchmark/bin/python -m lab.distilled.field_student serve %h/projects/cwnu-cse-ontology-v3/distill/base %h/projects/cwnu-cse-ontology-v3/demo/runtime/course-column-model/weights --port 20444
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=default.target

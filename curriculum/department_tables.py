@@ -142,7 +142,7 @@ class DepartmentTables:
                 continue
             if kind == "개설현황":
                 request = semester_request(question, headings)
-                count_question = re.search(r"(?:개설|편성)(?:한|된|되는)?(?:교과목|과목|강좌|수업)(?:이|은|는|가)?(?:총)?몇(?:개|과목|종|강좌)", q)
+                count_question = re.search(r"(?:개설|편성)(?:한|된|되는)?(?:총|전체)?(?:교과목|과목|강좌|수업)(?:(?:이|은|는|가)?(?:총)?몇(?:개|과목|종|강좌)|수(?:가|는|를)?(?:각각)?(?:얼마|몇))", q)
                 if not request and not count_question and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)|개설과목수|개설교과목수", q):
                     continue
                 tracks = self.special_tracks.get(page, [])
