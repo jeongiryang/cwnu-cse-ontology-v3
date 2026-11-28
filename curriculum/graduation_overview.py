@@ -47,11 +47,12 @@ def read_overview(university, session, plan, values_from_row, fetch):
         return {"확인할 적용 교육과정": {"요청 학번": plan["cohort"], "학과": plan["subjects"],
                                    "현재 학과 학점구조표의 입학연도": 2026}}, []
     scoped = [r["row"] for r in run(session, SCOPED_TRACKS, scope_ids=plan["scope_ids"])]
-    selected, missing = [], []
+    selected, missing, available = [], [], {}
     for subject in plan["subjects"]:
         local_ids = set(university.by_dept.get(subject, ()))
         indexed = {k for k in local_ids if university.units[k]["kind"] == "학점구조"}
         options = {university.units[k]["track"] for k in indexed}
+        available[subject] = sorted({r["track"] for r in scoped if r["id"] in indexed})
         target = set(plan["tracks"])
         if not target:
             target = options if plan["compare_tracks"] or "단일전공" not in options else {"단일전공"}
@@ -82,7 +83,7 @@ def read_overview(university, session, plan, values_from_row, fetch):
                                    **{label: values[label] for label in (*CORE, "졸업잔여학점") if label in values},
                                    **({"원표의 전공별 소계": values["원표의전공별소계"]} if values.get("원표의전공별소계") else {})}))
     table = {"입학연도": plan["cohort"], "공개 학점 기준": [values for _, values in selected],
-             "요청한 이수유형": plan["tracks"], "개인 이수내역 조회": False}
+             "이 학과의 표에서 확인한 이수유형": available, "요청한 이수유형": plan["tracks"]}
     if missing:
         table["같은 학과와 유형의 표에서 확인되지 않은 항목"] = missing
     return {"학과 이수유형별 졸업학점": table}, [row for row, _ in selected]

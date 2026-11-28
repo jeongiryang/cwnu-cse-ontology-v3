@@ -205,11 +205,15 @@ def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
     if overview:=evidence.get("학과 이수유형별 졸업학점"):
-        instruction=("입학연도, 학과, 이수유형을 명시해 공개 교육과정의 졸업학점 기준을 간결하게 설명한다. "
-                     "조회된 각 행의 졸업총학점, 전공합계, 교양합계, 기재된 졸업잔여학점을 정확히 대응시킨다. "
-                     "학생이 따로 유형을 밝히지 않았으면 어느 유형 기준인지 드러낸다. "
-                     "표에서 확인되지 않은 값과 개인의 실제 졸업 여부를 추측하지 않는다.")
-        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(overview,ensure_ascii=False)}]
+        credit_rows=[{key:(f"{value:g}학점" if isinstance(value,(int,float)) else value)
+                      for key,value in row.items()} for row in overview["공개 학점 기준"]]
+        instruction=("입학연도, 학과, 이수유형과 해당 행의 학점 기준을 학생에게 한두 문장으로 안내한다. "
+                     "각 열의 숫자와 학점 단위를 그대로 쓴다. 유형을 생략한 학생에게는 조회한 유형을 기준으로 말한다. "
+                     "같은 학과에 등재된 다른 유형도 조회할 수 있다. 다른 유형이나 자료가 없다는 문구는 쓰지 않는다. "
+                     "학생이 질문한 범위에서 답하고 개인의 졸업 여부는 추정하지 않는다. "
+                     "요청한 유형이나 필수 열이 실제로 미확인인 경우에는 그 항목만 설명한다.")
+        data={**overview,"공개 학점 기준":credit_rows}
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(data,ensure_ascii=False)}]
     if provisions:=evidence.get("횟수와 이수 결과를 명시한 조항"):
         instruction=("편람 조항을 학생이 밝힌 학번·학과와 확인된 결과에 적용해 자연스러운 한국어 존댓말 한두 문장으로 답한다. "
                      "두 사람을 비교하면 각각 해당 활동의 필요 횟수와 현재 이수 여부를 밝힌다. 재학 중 등의 적용 조건을 유지한다.")
