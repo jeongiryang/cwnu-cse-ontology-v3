@@ -69,6 +69,10 @@ class GroundedGrades(unittest.TestCase):
         self.assertTrue(zero_credit_titles_match(["과목A","과목B"],"과목A와 과목B는 모두 0학점 과목입니다."))
 
     def test_zero_credit_contradictions(self):
+        pair=["졸업논문","심층상담"]
+        self.assertTrue(zero_credit_titles_match(pair,"졸업논문, 심층상담 2개 0학점 과목을 반드시 이수한다."))
+        self.assertTrue(zero_credit_titles_match(pair,"0학점인 두 과목은 졸업논문과 심층상담입니다."))
+        self.assertFalse(zero_credit_titles_match(pair,"졸업논문, 심층상담 중 한 과목만 0학점입니다."))
         self.assertFalse(zero_credit_titles_match(["과목A"],"과목A는 0학점이 아닙니다."))
         self.assertFalse(zero_credit_titles_match(["과목A"],"0학점 과목은 과목A입니다. 과목A는 3학점입니다."))
 
