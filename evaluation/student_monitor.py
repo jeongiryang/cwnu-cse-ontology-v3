@@ -29,7 +29,7 @@ def matches_term(term, value):
     if not number:
         return expected in value
     amount, unit = number.groups()
-    digits = r"(?<![\d.])" + amount + r"(?:\.0+)?(?![\d.])"
+    digits = r"(?<![\d.])" + amount + r"(?:\.0+)?(?!\d|\.\d)"
     return bool(re.search(digits + unit, value) or
                 re.search(unit + r"(?:란|값)?(?:은|는|이|가|:|=)*" + digits + r"(?:점)?", value))
 
