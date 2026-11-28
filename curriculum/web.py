@@ -40,7 +40,7 @@ async def lifespan(app):
     runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR")
     app.state.audits=AuditResults(runtime_dir=runtime_dir)
     app.state.history_enabled = os.getenv("V3_CONVERSATION_MODE", "independent") == "history"
-    app.state.rooms = ChatRooms(runtime_dir=runtime_dir) if app.state.history_enabled else None
+    app.state.rooms = ChatRooms(runtime_dir=runtime_dir)
     async def expire_audits():
         while True:
             await asyncio.sleep(60)
@@ -127,6 +127,7 @@ async def chat(item:Question):
     question=item.question.strip()
     ticket = None
     display_room = None
+    department_turn = None
     history_enabled = app.state.history_enabled
     if "conversation_id" in item.model_fields_set:
         if history_enabled:
@@ -136,20 +137,29 @@ async def chat(item:Question):
         else:
             # A display identifier groups logged turns without granting access to older answers or files.
             display_room = item.conversation_id or token_urlsafe(32)
+    if not history_enabled and getattr(getattr(app.state.knowledge,"university",None),"department_names",None):
+        try:department_turn=app.state.rooms.begin_department(display_room)
+        except RoomProblem as exc:raise HTTPException(exc.status,detail=exc.detail) from exc
+        display_room=department_turn.room
     def frame(event,data):
         return f"event: {event}\ndata: {json.dumps(data,ensure_ascii=False)}\n\n"
     async def events():
         parts=[]
         previous = item.previous_question if history_enabled and not ticket else ""
         history = ticket.turns if ticket else (None if history_enabled else [])
+        options={"department_pending":department_turn.pending or {}} if department_turn else {}
         stream=observed_answer(answer,app.state.knowledge,app.state.models,question,result,previous,
-                               stream_start=started,room_history=history)
+                               stream_start=started,room_history=history,**options)
+        department_finished=False
         try:
             if display_room:yield frame("conversation",{"id":display_room})
             async with aclosing(stream) as source:
                 async for event,payload in source:
                     if event in ("done", "error"):
                         payload["trace"]["conversation_mode"] = "history" if history_enabled else "independent"
+                    if department_turn and event=="done":
+                        app.state.rooms.finish_department(department_turn,payload["trace"].get("pending_department"))
+                        department_finished=True
                     if ticket and event=="delta":parts.append(payload["text"])
                     if ticket and event=="done":
                         payload["conversation"]=app.state.rooms.finish(ticket,question,"".join(parts),payload["trace"])
@@ -158,6 +168,10 @@ async def chat(item:Question):
                     yield frame(event,payload)
         finally:
             if ticket:app.state.rooms.release(ticket)
+            if department_turn and not department_finished:
+                original=department_turn.pending
+                retry=original and not result and app.state.knowledge.university.department_names.choice(question,original["ids"])[0]=="selected"
+                app.state.rooms.finish_department(department_turn,original if retry else None)
     return StreamingResponse(events(),media_type="text/event-stream",headers={"Cache-Control":"no-store, no-transform","X-Accel-Buffering":"no"})
 
 

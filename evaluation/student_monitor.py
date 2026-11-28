@@ -94,6 +94,11 @@ def evaluate(case, row):
     for pattern in expect.get("patterns", []):
         if not re.search(pattern, value):
             missing.append("값과 항목 연결 " + pattern)
+    resolution = row["trace"].get("department_resolution") or {}
+    if "department_method" in expect and resolution.get("method") != expect["department_method"]:
+        missing.append("학과 확인 경로 " + str(resolution.get("method")))
+    if "department_id" in expect and resolution.get("selected") != expect["department_id"]:
+        missing.append("학과 ID " + str(resolution.get("selected")))
     pages = set(row["sources"].get("pages", []))
     want = set(expect.get("pages", []))
     source_issue = bool(want-pages) or (expect.get("no_pages") and bool(pages)) or (

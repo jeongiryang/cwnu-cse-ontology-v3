@@ -7,7 +7,7 @@ from pathlib import Path
 from secrets import token_urlsafe
 import sqlite3
 from threading import Lock
-from time import monotonic
+from time import monotonic, time
 
 MAX_TURNS = 12
 MAX_BYTES = 16 * 1024
@@ -52,6 +52,13 @@ class RoomTurn:
     turns:list
 
 
+@dataclass(frozen=True)
+class DepartmentTurn:
+    room:str
+    lease:str
+    pending:dict | None
+
+
 class ChatRooms:
     def __init__(self, runtime_dir=None, lifetime=1800, capacity=256):
         path=":memory:"
@@ -64,6 +71,9 @@ class ChatRooms:
         self.db.execute("""CREATE TABLE IF NOT EXISTS rooms (
             id TEXT PRIMARY KEY, binding TEXT, expires REAL, lease TEXT, lease_until REAL,
             count INTEGER NOT NULL, size INTEGER NOT NULL, history TEXT NOT NULL)""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS department_confirmations (
+            room TEXT PRIMARY KEY, question TEXT NOT NULL, candidates TEXT NOT NULL,
+            lease TEXT NOT NULL, lease_until REAL NOT NULL, expires REAL NOT NULL)""")
         self.lock=Lock()
         self.lifetime=lifetime
         self.capacity=capacity
@@ -127,8 +137,39 @@ class ChatRooms:
         with self.transaction() as db:
             db.execute("UPDATE rooms SET lease='',lease_until=0 WHERE id=? AND lease=?",(ticket.room,ticket.lease))
 
+    def begin_department(self,room):
+        room=room or token_urlsafe(32)
+        now=time()
+        lease=token_urlsafe(18)
+        with self.transaction() as db:
+            db.execute("DELETE FROM department_confirmations WHERE expires<=?",(now,))
+            row=db.execute("SELECT question,candidates,lease_until FROM department_confirmations WHERE room=?",(room,)).fetchone()
+            if row and row[2]>now:
+                raise RoomProblem(409,"turn_busy","이 대화의 앞선 답변이 끝난 뒤 질문해 주세요.")
+            if row:
+                db.execute("UPDATE department_confirmations SET lease=?,lease_until=?,expires=? WHERE room=?",
+                           (lease,now+60,now+self.lifetime,room))
+            else:
+                count=db.execute("SELECT count(*) FROM department_confirmations").fetchone()[0]
+                if count>=self.capacity:
+                    oldest=db.execute("SELECT room FROM department_confirmations WHERE lease_until<=? ORDER BY expires LIMIT 1",(now,)).fetchone()
+                    if not oldest:raise RoomProblem(503,"busy","잠시 후 다시 질문해 주세요.")
+                    db.execute("DELETE FROM department_confirmations WHERE room=?",oldest)
+                db.execute("INSERT INTO department_confirmations VALUES(?,'','[]',?,?,?)",(room,lease,now+60,now+self.lifetime))
+        return DepartmentTurn(room,lease,{"question":row[0],"ids":json.loads(row[1])} if row and row[0] else None)
+
+    def finish_department(self,ticket,pending=None):
+        with self.transaction() as db:
+            if pending:
+                db.execute("""UPDATE department_confirmations SET question=?,candidates=?,lease='',lease_until=0,expires=?
+                              WHERE room=? AND lease=?""",(pending["question"],encoded(pending["ids"]).decode(),time()+self.lifetime,ticket.room,ticket.lease))
+            else:
+                db.execute("DELETE FROM department_confirmations WHERE room=? AND lease=?",(ticket.room,ticket.lease))
+
     def prune(self):
-        with self.transaction() as db:db.execute("DELETE FROM rooms WHERE expires<=?",(monotonic(),))
+        with self.transaction() as db:
+            db.execute("DELETE FROM rooms WHERE expires<=?",(monotonic(),))
+            db.execute("DELETE FROM department_confirmations WHERE expires<=?",(time(),))
 
     def close(self):
         with self.lock:self.db.close()

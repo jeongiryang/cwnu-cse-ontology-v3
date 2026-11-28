@@ -20,6 +20,7 @@ from .policy_calculations import general_credit_amount, marginal_general_course,
 
 from .query_trace import run
 from . import graduation_overview, registration
+from .department_names import DepartmentNames
 from .study_sessions import index_sessions, study_session
 from .historical_credits import HistoricalCredits, historical_packet
 from .handbook_sections import HandbookSections
@@ -204,6 +205,7 @@ class UniversityKnowledge:
                               id=DOC,sha=ORIGINAL_SHA256,version=LAYOUT_VERSION).peek()
             if not ready:raise ValueError("Verified full curriculum graph required")
             self.scopes=[r["s"] for r in session.run("MATCH (s:UniversityScope) RETURN properties(s) AS s ORDER BY s.start")]
+            self.department_names=DepartmentNames(self.scopes)
             self.units={r["id"]:r.data() for r in session.run(LOAD)}
             self.registration_ids=registration.source_ids(self.units)
             self.graduation_rules, self.thesis_options=graduation_overview.rule_sources(self.units)

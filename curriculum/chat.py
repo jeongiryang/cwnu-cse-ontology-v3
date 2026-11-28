@@ -21,6 +21,7 @@ from .degree_courses import waiver_context
 from .policy_calculations import joined_policies, policy_math
 from .conversation import asks_capabilities, interpret, ungrounded_turn
 from . import registration, field_adviser
+from .department_names import resolve_question as resolve_department_question
 from .citations import cited_evidence, course_scope_sources, relevant_candidates
 from .context_resolution import TRACKS, credit_field, departments as conversation_departments, resolve as resolve_context
 from .graduation_overview import is_overview
@@ -47,7 +48,7 @@ def msg(system,user):
     return [{"role":"system","content":system},{"role":"user","content":user}]
 
 
-async def answer(knowledge,models,question,audit=None,previous_question="",request_trace=None,*,room_history=None):
+async def answer(knowledge,models,question,audit=None,previous_question="",request_trace=None,*,room_history=None,department_pending=None):
     start=perf_counter()
     timings={}
     trace={} if request_trace is None else request_trace
@@ -63,6 +64,7 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         university=getattr(knowledge,"university",None)
         clarification=False
         offering_policy=None
+        department_lookup=None
         history=room_history if room_history is not None else []
         if room_history is None and previous_question:
             history=[{"n":1,"q":previous_question,"resolved":previous_question,"a":""}]
@@ -70,6 +72,22 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if blocked:
             # Old room answers may contain a former department-specific calculation.
             history=[{**turn,"a":""} for turn in history]
+        if not service and not audit and university and department_pending is not None and not other_record_request(question):
+            department_lookup=await resolve_department_question(knowledge,models,question,department_pending)
+            if department_lookup:
+                trace["department_resolution"]={k:v for k,v in department_lookup.items() if k not in ("original","lookup")}
+                if department_lookup.get("selected"):
+                    question=department_lookup["lookup"]
+                else:
+                    clarification=True
+                    method=department_lookup["method"]
+                    if method in ("invalid_choice","unbound_choice"):
+                        service={"처리":"학과 선택 종료","상태":method}
+                    else:
+                        ids=department_lookup["ids"]
+                        trace["pending_department"]={"question":department_lookup["original"],"ids":ids}
+                        service={"처리":"학과 선택 요청","선택지 수":len(ids)}
+                    trace["conversation"]={"action":"clarify","subjects":[],"turns":[]}
         if not service:
             service=record_service(question) or scope_decision(knowledge,question,audit,history)
         if not service and asks_capabilities(question):service,question=interpret(knowledge,question)
@@ -135,6 +153,12 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             room_scope=trace.get("conversation",{})
             plan=(registration.plan(university,question,binding[1],room_scope["subjects"]) if binding else
                   room_scope.get("published_rule_plan") or room_scope.get("ordered_course_plan") or room_scope.get("track_options_plan"))
+            if not plan and department_lookup and department_lookup.get("selected") and is_overview(question):
+                from .graduation_overview import overview_plan
+                ident=department_lookup["selected"]
+                title=university.department_names.scopes[ident]["title"]
+                subjects=[s for s in room_scope.get("subjects",[]) if university.session_profiles.get(s,(s,None))[0]==title] or [title]
+                if not university.historical_credits.plan(question):plan=overview_plan(university,question,subjects,TRACKS)
             if not plan:plan=room_scope.get("department_location")
             if not plan and "course_subjects" in room_scope:plan=university.catalog_lookup(question,room_scope["course_subjects"])
             if "historical_year" in room_scope:
@@ -308,6 +332,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
             stage="한국어 답변"
             async for event in generate_body(models,question,packet,pages,trace,timings,elapsed):
                 yield event
+            if ids:=trace.get("pending_department",{}).get("ids"):
+                labels=[university.department_names.scopes[key]["title"] for key in ids]
+                yield "delta",{"text":"\n\n"+"\n".join(f"{number}. {name}" for number,name in enumerate(labels,1))}
             timings["total_ms"]=elapsed()
             yield "done",{"timings":timings,"trace":trace}
             return

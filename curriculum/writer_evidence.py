@@ -251,6 +251,15 @@ def writer_input(question, payload, pages, interview=False):
     if service.get("처리")=="파일 처리" and "판정결과 이용시간(분)" in service:
         return [{"role":"system","content":"업로드한 파일 자체의 처리·보관 방식과 계산된 판정 결과를 후속 질문에 쓸 수 있는 최대 시간을 구분해 한두 문장으로 답한다."},
                 {"role":"user","content":question+"\n근거·계산값\n"+json.dumps({"서비스 범위":service},ensure_ascii=False)}]
+    if service.get("처리")=="학과 선택 요청":
+        instruction=("이어서 번호가 붙은 실제 학과 목록이 별도로 표시된다. 학생이 원하는 학과의 번호나 이름을 "
+                     "한 번만 물어본다. 목록이나 학과명을 직접 생성하지 않는다." if service["선택지 수"] else
+                     "어느 학과의 규정을 묻는지 확인하도록 정식 학과명이나 전공명을 한 번만 물어본다.")
+        return [{"role":"system","content":instruction+" 간결한 한국어 존댓말 한 문장만 출력한다."},
+                {"role":"user","content":"교육과정 조회를 위한 학과 확인"}]
+    if service.get("처리")=="학과 선택 종료":
+        return [{"role":"system","content":"학생의 선택이 연결되지 않아 학과명과 원래 질문을 함께 입력하면 된다고 평서문 한 문장으로 안내한다. 학과를 추정하거나 규정을 설명하지 않는다."},
+                {"role":"user","content":"유효한 선택 없음"}]
     if service.get("처리")=="교과목의 학습 개념 설명":
         capabilities={"제공하는 기능":service["지원"],"제공하지 않는 기능":"학습 개념 강의 및 문제 풀이"}
         return [{"role":"system","content":"교육과정 조교로서 문의받은 기능의 지원 여부를 한 문장으로 안내한다. 제공하지 않는 기능은 지원 범위 밖이라고 명시하고, 제공하는 기능만 제안한다."},

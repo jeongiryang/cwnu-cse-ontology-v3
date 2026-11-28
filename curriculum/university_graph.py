@@ -223,6 +223,7 @@ def contents(*, use_catalog_layouts=True):
 
 
 def install():
+    from .department_names import registered_aliases
     pages,scopes,chapters=contents()
     driver,db=connection()
     def batches(tx,query,rows):
@@ -239,7 +240,9 @@ def install():
                         id=DOC,sha=ORIGINAL_SHA256).single(strict=True)
             session.run("MATCH (d:UniversityDoc {id:$id}) UNWIND $rows AS r MERGE (c:UniversityChapter {id:r.id}) SET c.title=r.title MERGE (d)-[:HAS_CHAPTER]->(c)",
                         id=DOC,rows=[{"id":v,"title":k} for k,v in chapters.items()]).consume()
-            session.run("UNWIND $rows AS r MATCH (c:UniversityChapter {id:r.cid}) MERGE (s:UniversityScope {id:r.id}) SET s+=r MERGE (c)-[:HAS_SCOPE]->(s)",
+            session.run("UNWIND $rows AS r MATCH (c:UniversityChapter {id:r.cid}) MERGE (s:UniversityScope {id:r.id}) SET s+=r MERGE (c)-[:HAS_SCOPE]->(s) "
+                        "WITH s,r WHERE r.kind IN $dept_kinds SET s.aliases=reduce(a=coalesce(s.aliases,[]),v IN $aliases[r.id] | CASE WHEN v IN a THEN a ELSE a+v END)",
+                        dept_kinds=sorted(DEPARTMENTS),aliases={s["id"]:registered_aliases(s["title"]) for s in scopes if s["kind"] in DEPARTMENTS},
                         rows=[dict(s,cid=chapters[s["chapter"]]) for s in scopes]).consume()
             cells_expected=units_expected=tables_expected=0
             for p in pages:

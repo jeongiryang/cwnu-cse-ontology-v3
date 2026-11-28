@@ -1,0 +1,324 @@
+[
+  {
+    "id": "live",
+    "question": "26학번 졸업요건 알려줘 컴공과",
+    "expect": {
+      "terms": [
+        [
+          "단일전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "78"
+        ],
+        [
+          "34"
+        ],
+        [
+          "졸업인증"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        261,
+        565
+      ],
+      "only_pages": true,
+      "department_method": "exact",
+      "department_id": "cwnu:changwon:2026:s59"
+    }
+  },
+  {
+    "id": "other",
+    "question": "26학번 경영과 복수전공 졸업요건이 어떻게 돼요?",
+    "expect": {
+      "terms": [
+        [
+          "경영학과"
+        ],
+        [
+          "복수전공"
+        ],
+        [
+          "130"
+        ],
+        [
+          "45"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        178,
+        565
+      ],
+      "only_pages": true,
+      "department_method": "exact",
+      "department_id": "cwnu:changwon:2026:s43"
+    }
+  },
+  {
+    "id": "typo",
+    "question": "컴퓨타공학과 26학번 단일전공 졸업요건 알려주세요.",
+    "expect": {
+      "terms": [
+        [
+          "컴퓨터공학과"
+        ],
+        [
+          "130"
+        ],
+        [
+          "78"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        261,
+        565
+      ],
+      "only_pages": true,
+      "department_method": "spelling_verified",
+      "department_id": "cwnu:changwon:2026:s59"
+    }
+  },
+  {
+    "id": "family",
+    "question": "26학번 건축학부 단일전공 졸업요건 알려주세요.",
+    "expect": {
+      "terms": [
+        [
+          "건축공학전공"
+        ],
+        [
+          "건축학전공"
+        ]
+      ],
+      "no_history": true,
+      "no_pages": true,
+      "department_method": "shared_name"
+    }
+  },
+  {
+    "id": "pick-number",
+    "question": "2번이요",
+    "same_room": true,
+    "expect": {
+      "terms": [
+        [
+          "건축학전공"
+        ],
+        [
+          "163"
+        ],
+        [
+          "129"
+        ],
+        [
+          "34"
+        ],
+        [
+          "졸업인증"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        255,
+        565
+      ],
+      "only_pages": true,
+      "department_method": "student_choice",
+      "department_id": "cwnu:changwon:2026:s58"
+    }
+  },
+  {
+    "id": "no-repeat",
+    "question": "1번",
+    "same_room": true,
+    "expect": {
+      "no_pages": true,
+      "no_history": true,
+      "department_method": "unbound_choice"
+    }
+  },
+  {
+    "id": "family-field",
+    "question": "건축학부 26학번 단일전공 졸업총학점 몇 학점이에요?",
+    "expect": {
+      "terms": [
+        [
+          "건축공학전공"
+        ],
+        [
+          "건축학전공"
+        ]
+      ],
+      "no_history": true,
+      "no_pages": true,
+      "department_method": "shared_name"
+    }
+  },
+  {
+    "id": "pick-name",
+    "question": "건축공학전공이요",
+    "same_room": true,
+    "expect": {
+      "terms": [
+        [
+          "130"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        250
+      ],
+      "only_pages": true,
+      "department_method": "student_choice",
+      "department_id": "cwnu:changwon:2026:s57"
+    }
+  },
+  {
+    "id": "no-name",
+    "question": "26학번 복수전공 졸업요건 알려줘",
+    "expect": {
+      "terms": [
+        [
+          "학과",
+          "전공"
+        ]
+      ],
+      "no_history": true,
+      "no_pages": true,
+      "department_method": "no_candidate"
+    }
+  },
+  {
+    "id": "provide-name",
+    "question": "경영과요",
+    "same_room": true,
+    "expect": {
+      "terms": [
+        [
+          "경영학과"
+        ],
+        [
+          "복수전공"
+        ],
+        [
+          "45"
+        ],
+        [
+          "130"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        178,
+        565
+      ],
+      "only_pages": true,
+      "department_method": "student_choice",
+      "department_id": "cwnu:changwon:2026:s43"
+    }
+  },
+  {
+    "id": "absent",
+    "question": "달나라마법학과 26학번 졸업요건은?",
+    "expect": {
+      "terms": [
+        [
+          "학과",
+          "전공"
+        ]
+      ],
+      "no_history": true,
+      "no_pages": true,
+      "department_method": "no_candidate"
+    }
+  },
+  {
+    "id": "new-topic",
+    "question": "대학생활의설계 몇 학점이야?",
+    "same_room": true,
+    "expect": {
+      "terms": [
+        [
+          "1학점"
+        ]
+      ],
+      "no_history": true,
+      "pages": [
+        34
+      ],
+      "only_pages": true
+    }
+  },
+  {
+    "id": "no-leak",
+    "question": "2번",
+    "same_room": true,
+    "expect": {
+      "no_pages": true,
+      "no_history": true,
+      "department_method": "unbound_choice"
+    }
+  },
+  {
+    "id": "similar",
+    "question": "26학번 건촉학부 단일전공 졸업요건 알려줘",
+    "expect": {
+      "terms": [
+        [
+          "건축공학전공"
+        ],
+        [
+          "건축학전공"
+        ]
+      ],
+      "no_history": true,
+      "no_pages": true,
+      "department_method": "spelling_confirm"
+    }
+  },
+  {
+    "id": "bad-number",
+    "question": "9번",
+    "same_room": true,
+    "expect": {
+      "no_pages": true,
+      "no_history": true,
+      "department_method": "invalid_choice"
+    }
+  },
+  {
+    "id": "new-room-number",
+    "question": "2번",
+    "expect": {
+      "no_pages": true,
+      "no_history": true,
+      "department_method": "unbound_choice"
+    }
+  },
+  {
+    "id": "file",
+    "question": "이 컴공 엑셀에서 필수 중 하나가 빠졌대요. 전체 학점 말고 빠진 과목명을 봐주세요.",
+    "expect": {
+      "terms": [
+        [
+          "졸업논문"
+        ]
+      ],
+      "no_history": true,
+      "coursework": "미충족",
+      "certification": "확인 필요"
+    },
+    "fixture": "XLS-02"
+  }
+]
