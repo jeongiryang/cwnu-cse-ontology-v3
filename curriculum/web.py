@@ -1,6 +1,7 @@
 """Local chat and transcript entry points."""
 from contextlib import aclosing, asynccontextmanager, suppress
 from pathlib import Path
+from secrets import token_urlsafe
 import asyncio
 import json
 import os
@@ -38,19 +39,22 @@ async def lifespan(app):
     app.state.build=os.environ.get("V3_BUILD_ID","")
     runtime_dir=os.environ.get("V3_AUDIT_RUNTIME_DIR")
     app.state.audits=AuditResults(runtime_dir=runtime_dir)
-    app.state.rooms=ChatRooms(runtime_dir=runtime_dir)
+    app.state.history_enabled = os.getenv("V3_CONVERSATION_MODE", "independent") == "history"
+    app.state.rooms = ChatRooms(runtime_dir=runtime_dir) if app.state.history_enabled else None
     async def expire_audits():
         while True:
             await asyncio.sleep(60)
             await asyncio.to_thread(app.state.audits.prune)
-            await asyncio.to_thread(app.state.rooms.prune)
+            if app.state.rooms:
+                await asyncio.to_thread(app.state.rooms.prune)
     cleanup = asyncio.create_task(expire_audits())
     try: yield
     finally:
         cleanup.cancel()
         with suppress(asyncio.CancelledError):
             await cleanup
-        app.state.rooms.close()
+        if app.state.rooms:
+            app.state.rooms.close()
         app.state.audits.close()
         await app.state.models.close()
         driver.close()
@@ -97,6 +101,7 @@ def health():
     models=app.state.models
     return {**({"university_pages":615,"excerpt_pages":19,"university_offering_rows":sum(len(v) for v in app.state.knowledge.university.by_code.values()),"university_edition":app.state.knowledge.university.edition} if hasattr(app.state.knowledge,'university') else {}),"source_pages":615 if hasattr(app.state.knowledge,'university') else 19,"courses":len(app.state.knowledge.courses),"models":{k:v.model for k,v in models.roles.items()},
             "build":app.state.build,"answer_mode":"grounded_llm_stream",
+            "conversation_mode":"history" if app.state.history_enabled else "independent",
             "interview_graph":{"edition":app.state.knowledge.interview_edition,
                                "policies":len(app.state.knowledge.interview_policies)},"query_topics":sorted(app.state.knowledge.query_topics),
             "distilled_planner":{"configured":bool(getattr(models,"student_url","")),
@@ -119,21 +124,31 @@ async def chat(item:Question):
     if item.audit_id and result is None:
         raise HTTPException(410,"판정 결과가 만료됐습니다. 엑셀을 다시 판정해 주세요.")
     question=item.question.strip()
-    ticket=None
+    ticket = None
+    display_room = None
+    history_enabled = app.state.history_enabled
     if "conversation_id" in item.model_fields_set:
-        try:ticket=app.state.rooms.begin(item.conversation_id,question,item.audit_id)
-        except RoomProblem as exc:raise HTTPException(exc.status,detail=exc.detail) from exc
+        if history_enabled:
+            try:ticket=app.state.rooms.begin(item.conversation_id,question,item.audit_id)
+            except RoomProblem as exc:raise HTTPException(exc.status,detail=exc.detail) from exc
+            display_room = ticket.room
+        else:
+            # A display identifier groups logged turns without granting access to older answers or files.
+            display_room = item.conversation_id or token_urlsafe(32)
     def frame(event,data):
         return f"event: {event}\ndata: {json.dumps(data,ensure_ascii=False)}\n\n"
     async def events():
         parts=[]
-        previous="" if ticket else item.previous_question
+        previous = item.previous_question if history_enabled and not ticket else ""
+        history = ticket.turns if ticket else (None if history_enabled else [])
         stream=observed_answer(answer,app.state.knowledge,app.state.models,question,result,previous,
-                               stream_start=started,room_history=ticket.turns if ticket else None)
+                               stream_start=started,room_history=history)
         try:
-            if ticket:yield frame("conversation",{"id":ticket.room})
+            if display_room:yield frame("conversation",{"id":display_room})
             async with aclosing(stream) as source:
                 async for event,payload in source:
+                    if event in ("done", "error"):
+                        payload["trace"]["conversation_mode"] = "history" if history_enabled else "independent"
                     if ticket and event=="delta":parts.append(payload["text"])
                     if ticket and event=="done":
                         payload["conversation"]=app.state.rooms.finish(ticket,question,"".join(parts),payload["trace"])

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026학년도 창원캠퍼스 교육과정</title>
 <style>
-:root{font-family:"Work Sans","Malgun Gothic",sans-serif;color:#182924;background:#f7f9f7;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:840px;margin:0 auto;padding:36px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.05em;margin:0}a{color:#17644c}section,details.panel{background:white;border:1px solid #d6dfd8;border-radius:12px;padding:20px;margin-bottom:16px}form{margin:0}textarea,select,input[type=number],input[type=file]{font:inherit;border:1px solid #becec4;border-radius:6px;padding:8px;width:100%;background:white;color:inherit}textarea{resize:vertical;min-height:75px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.status{font-size:.9rem;color:#56695e}button{font:inherit;font-weight:650;background:#18583d;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}summary{font-weight:650;cursor:pointer}.answer{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.turn{border-top:1px solid #e1e8e2;padding:16px 0}.turn h3{margin:0 0 10px;font-size:1rem}.refs{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}.grid{margin:16px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}label{display:block;font-size:.9rem}label select,label input{margin-top:5px}label.check{display:inline-block;margin:6px 12px 6px 0}.scroll{overflow:auto}table{border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #dde5dd;vertical-align:top}th{background:#f2f6f3}.fail{color:#932e1f}.review{color:#7e560d}.ok{color:#18583d}#chatlog:empty{display:none}
+:root{font-family:"Work Sans","Malgun Gothic",sans-serif;color:#182924;background:#f7f9f7;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:840px;margin:0 auto;padding:36px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.05em;margin:0}a{color:#17644c}section,details.panel{background:white;border:1px solid #d6dfd8;border-radius:12px;padding:20px;margin-bottom:16px}form{margin:0}textarea,select,input[type=number],input[type=file]{font:inherit;border:1px solid #becec4;border-radius:6px;padding:8px;width:100%;background:white;color:inherit}textarea{resize:vertical;min-height:75px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.status{font-size:.9rem;color:#56695e}button{font:inherit;font-weight:650;background:#18583d;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}summary{font-weight:650;cursor:pointer}.answer{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.turn{border-top:1px solid #e1e8e2;padding:16px 0}.turn h3{margin:0 0 10px;font-size:1rem}.refs{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}.grid{margin:16px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}label{display:block;font-size:.9rem}label select,label input{margin-top:5px}label[hidden]{display:none!important}.check{display:inline-block;margin:6px 12px 6px 0}.scroll{overflow:auto}table{border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #dde5dd;vertical-align:top}th{background:#f2f6f3}.fail{color:#932e1f}.review{color:#7e560d}.ok{color:#18583d}#chatlog:empty{display:none}
 .answer.formatted{white-space:normal;line-height:1.7;word-break:keep-all}.answer.formatted p,.answer.formatted ul,.answer.formatted ol,.answer.formatted pre{margin:.55em 0}.answer.formatted h4{font-size:1rem;margin:1em 0 .25em}.answer.formatted>:first-child{margin-top:0}.answer.formatted ul,.answer.formatted ol{padding-inline-start:1.5em}.answer.formatted li+li{margin-top:.22em}.answer.formatted code{font-size:.9em}.answer.formatted pre{white-space:pre-wrap;padding:.65em;background:#f2f6f3;border-radius:5px}.turn-notice{margin:.35em 0;color:#7b4c25;font-size:.9rem}
 .chat-tools{display:flex;justify-content:flex-end}.chat-tools button{background:white;border:1px solid #becec4;color:#18583d;padding:5px 11px;font-size:.9rem}#archives details{margin:.5em 0;font-size:.93rem}
 </style></head><body><main>
 <header><h1>2026학년도 창원캠퍼스 교육과정</h1><a href="/university-source.pdf" target="_blank" rel="noopener">원문 PDF</a></header>
-<section aria-label="교육과정 질문"><div id="archives"></div><div class="chat-tools"><button type="button" id="newRoom">새 대화</button></div><p id="roomNotice" class="turn-notice" role="status" hidden></p><div id="chatlog" aria-live="off"></div><form id="chat"><label for="q">교육과정 질문</label><textarea id="q" maxlength="3000" required></textarea><div class="bar"><span class="status" id="cs" role="status"></span><button id="send">질문하기</button></div></form></section>
+<section aria-label="교육과정 질문"><div id="archives"></div><div class="chat-tools"><button type="button" id="newRoom">새 대화</button></div><p id="roomNotice" class="turn-notice" role="status" hidden></p><div id="chatlog" aria-live="off"></div><form id="chat"><label for="q">교육과정 질문</label><textarea id="q" maxlength="3000" placeholder="질문마다 학과나 과목 이름을 함께 적어 주세요." required></textarea><label id="attachAudit" class="check" hidden><input type="checkbox" id="useAudit"> 이 질문에 판정한 엑셀 사용</label><div class="bar"><span class="status" id="cs" role="status"></span><button id="send">질문하기</button></div></form></section>
 <details class="panel" id="auditPanel"><summary>컴퓨터공학과 학생용 · 엑셀로 이수요건 확인</summary><form id="upload">
 <div class="grid"><label>적용 교육과정 연도<input type="number" name="year" value="2026" min="2000" max="2100" required></label>
 <label>본인 주전공<select id="department" name="department" required><option value="" selected>선택해 주세요</option><option>컴퓨터공학과</option><option>다른 학과</option></select></label><label>이수 유형<select name="track"><option>단일전공</option><option>부전공</option><option>복수전공</option><option>연계전공</option><option>융합전공</option></select></label>
@@ -20,6 +20,7 @@
 </main><script src="/answer-view.js"></script><script>
 const el=id=>document.getElementById(id);
 let auditId=null, auditVersion=0, roomId=null, roomClosed=false;
+function selectAudit(value){auditId=value;el('useAudit').checked=Boolean(value);el('attachAudit').hidden=!value;}
 function requireNewRoom(message) {
   roomClosed=true;
   el('roomNotice').textContent=message;
@@ -38,13 +39,13 @@ function nextRoom() {
   el('cs').textContent='';el('send').disabled=false;
 }
 el('newRoom').onclick=()=>{
-  nextRoom();auditId=null;auditVersion++;
+  nextRoom();selectAudit(null);auditVersion++;
   el('upload').reset();el('auditResult').replaceChildren();el('us').textContent='';
   el('q').focus();
 };
 el('upload').addEventListener('change',()=>{
   if(auditId) nextRoom();
-  auditId=null;auditVersion++;el('auditResult').replaceChildren();el('us').textContent='';
+  selectAudit(null);auditVersion++;el('auditResult').replaceChildren();el('us').textContent='';
 });
 function add(parent,tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n}
 function refs(parent,pages,interviews=[],doc='excerpt'){const r=add(parent,'div',undefined,'refs');for(const p of pages){const a=add(r,'a',(doc==='university-2026'?'원본 ':'발췌 ')+p+'쪽');a.href=(doc==='university-2026'?'/university-source.pdf':'/source.pdf')+'#page='+p;a.target='_blank';a.rel='noopener'}if(interviews.length)add(r,'span','조교 인터뷰 '+interviews.join(', '))}
@@ -53,7 +54,7 @@ el('chat').onsubmit=async e=>{e.preventDefault();const question=el('q').value.tr
 el('send').disabled=true;el('newRoom').disabled=true;el('runAudit').disabled=true;
 const deadline=chatDeadline();
 const turn=add(el('chatlog'),'article',undefined,'turn');add(turn,'h3',question);const a=add(turn,'div','', 'answer');let pages=[],interviews=[],rows=[],documentId='excerpt',finished=false;
-try{const response=await fetch('/api/chat',{method:'POST',signal:deadline.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:auditId,conversation_id:roomId})});
+try{const response=await fetch('/api/chat',{method:'POST',signal:deadline.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({question,audit_id:el('useAudit').checked?auditId:null,conversation_id:roomId})});
 if(!response.ok){
  const error=await response.json();const detail=error.detail;
  if(detail&&['room_limit','room_expired','attachment_changed'].includes(detail.code))requireNewRoom(detail.message);
@@ -78,14 +79,14 @@ refs(turn,pages,interviews,documentId);if(rows.length){const d=add(turn,'details
 const scopeNotice='개인 이수요건 판정은 컴퓨터공학과 학생이 이용할 수 있습니다. 모든 학과의 편람 기준은 채팅에서 확인할 수 있습니다.';
 el('department').onchange=()=>{const outside=el('department').value==='다른 학과';
 const input=el('upload').elements.workbook;input.disabled=outside;el('us').textContent=outside?scopeNotice:'';
-if(outside){input.value='';++auditVersion;if(auditId&&(roomId||roomClosed))nextRoom();auditId=null;el('auditResult').replaceChildren()}};
+if(outside){input.value='';++auditVersion;if(auditId&&(roomId||roomClosed))nextRoom();selectAudit(null);el('auditResult').replaceChildren()}};
 el('upload').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;
 if(form.elements.department.value!=='컴퓨터공학과'){el('us').textContent=scopeNotice;return}
 const fd=new FormData(form);for(const k of ['complete','english_exempt','international'])fd.set(k,String(form.elements[k].checked));
 if(roomId||roomClosed)nextRoom();
-auditId=null;const version=++auditVersion;el('newRoom').disabled=true;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
+selectAudit(null);const version=++auditVersion;el('newRoom').disabled=true;el('runAudit').disabled=true;el('send').disabled=true;el('us').textContent='이수내역 확인 중';const box=el('auditResult');box.replaceChildren();
 try{const r=await fetch('/api/audit',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'입력을 확인해 주세요.');
-if(version!==auditVersion)return;auditId=data.audit_id;
+if(version!==auditVersion)return;selectAudit(data.audit_id);
 if(data.supported===false){el('us').textContent=scopeNotice;return}
 const coursework=data.coursework_status,cert=data.graduation_certification;
 add(box,'h3','학점·과목 이수요건 · '+coursework,coursework==='충족'?'ok':coursework==='미충족'?'fail':'review');

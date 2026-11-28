@@ -1079,6 +1079,13 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             anchors=[*values,*values.values()] if values else [v for v in comparison.values() if isinstance(v,str) and v.endswith(("학점","시수")) and v[0].isdigit()]
             sections=[("편성표에서 조회한 각 수치와 단위를 쓰고 질문한 비교 결과를 간단히 전한다. "
                        "계산한 시수와 편성학점은 각자 다른 단위를 유지한다.",comparison,anchors)]
+    for area, rule in evidence.get("질문한 기초교양 영역의 과목", {}).items():
+        names = rule["편성표 과목명"]
+        restrictions = rule["대상자만 선택 가능"]
+        fields = {"영역":area, "편성 과목":names, "대상별 선택 조건":restrictions,
+                  "이수방법":rule.get("한 묶음에서 택1", rule.get("지정 과목"))}
+        sections.append(("해당 영역에서 고를 수 있는 과목 이름을 빠짐없이 알려 준다. 대상 조건이 있으면 그 과목 바로 뒤에 적는다.",
+                         fields,[area,*names,*restrictions,*restrictions.values()]))
     sections=(sections or foundation_waiver_fields(question,evidence.get("기초교양 과목 및 공인영어 면제 조건"))
               or general_credit_fields((evidence.get("계산·조회결과") or {}).get("교양 학점 기준과 적용 대상"))
               or projected_score_fields(question,evidence.get("계산·조회결과",{}))

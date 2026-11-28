@@ -15,7 +15,7 @@ from .degree_courses import catalogue_categories, checklist_question, checklist_
 from .department_tables import DepartmentTables, catalogue_size, table_packet
 from .degree_courses import RECOMMENDATION, recommendation_row, recommended_course_plan, recommended_course_values, recommended_rows
 from .degree_courses import asks_collective_obligation, collective_obligation_plan, collective_obligation_packet, minor_mark_plan, minor_mark_packet
-from .degree_courses import department_track_rows, foundation_and_waiver, foundation_waiver_packet
+from .degree_courses import department_track_rows, foundation_and_waiver, foundation_waiver_packet, general_course_requirements
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
@@ -408,6 +408,37 @@ class UniversityKnowledge:
         return {"op":"current_offering","subjects":scope,"ids":ids,"fields":fields,"current":live,
                 "question":question}
 
+    def foundation_list_plan(self, question, subjects=()):
+        q = norm(question)
+        if (not re.search(r"과목(?:명|이름|목록)|교과목명|무슨(?:수업|과목)|어떤(?:수업|과목)|뭐(?:를|가)?들어", q)
+                or PAGE.search(question) or re.search(r"면제|인증|대체|이수했|이수한|성적표", q)):
+            return None
+        offerings = [self.units[k] for k in self.foundation_offerings]
+        areas = list(dict.fromkeys(norm(r["area"]) for r in offerings if r.get("area")))
+        matched = [a for a in areas if a in q]
+        if matched:
+            # A second explicitly named area may contain one mistyped syllable.
+            words = [norm(w) for w in question.split()]
+            for area in areas:
+                if area in matched or len(area) < 6:
+                    continue
+                if any(len(w) >= len(area) and sum(a != b for a,b in zip(area,w)) == 1 for w in words):
+                    matched.append(area)
+        if not matched:
+            return None
+        scope = departments(self.knowledge, question) or list(subjects)
+        field = ""
+        ids = [r["id"] for r in offerings if norm(r["area"]) in matched]
+        ids.extend(k for k in self.foundation_rule_ids if self.units[k]["kind"]=="표행"
+                   and any(a in norm(self.units[k]["text"]) for a in matched))
+        if len(scope)==1:
+            _,_,tracks = department_track_rows(self,q,scope[0])
+            if tracks:
+                field,source = self.college_fields.get(tracks[0]["college"],("",None))
+                if source:ids.append(source)
+        return {"op":"foundation_list","subjects":scope,"areas":matched,"field":field,
+                "ids":list(dict.fromkeys(ids))}
+
     def foundation_waiver_plan(self,question,subjects=()):
         if not foundation_and_waiver(question) or not self.waiver_score_ids or PAGE.search(question):return None
         scope=departments(self.knowledge,question) or list(subjects)
@@ -458,6 +489,7 @@ class UniversityKnowledge:
     def catalog_lookup(self,question,subjects=()):
         """Bind a named course before reusing a previous turn's subject or evidence."""
         if plan:=self.foundation_waiver_plan(question,subjects):return plan
+        if plan:=self.foundation_list_plan(question,subjects):return plan
         if live:=self.current_offering(question,subjects):return live
         if RECOMMENDATION.search(norm(question)):
             if PAGE.search(question):return None
@@ -739,6 +771,7 @@ class UniversityKnowledge:
                 and re.search("선택|의무|추가|이수해야|꼭|전과|편입|트랙제",q)):
             return {"op":"integrated_major_rule","subjects":[],"ids":self.integrated_major_rules,"question":question}
         if plan:=self.foundation_waiver_plan(question):return plan
+        if plan:=self.foundation_list_plan(question):return plan
         if choice:=self.catalogue_value_choice(question):return choice
         if comparison:=self.catalogue_size_and_requirement(question):return comparison
         if live:=self.current_offering(question):return live
@@ -1262,6 +1295,10 @@ class UniversityKnowledge:
             return {"학과 권장 교과목 원표":{"학과":plan["subjects"],"표제와 편성 행":[r["caption"]+" / "+r["text"] for r in actual]}},actual
         if op=="degree_courses":return checklist_packet(plan,actual,track_values),actual
         if op=="foundation_waiver":return foundation_waiver_packet(plan,actual)
+        if op=="foundation_list":
+            areas,_ = general_course_requirements(actual,plan["field"])
+            selected = {area:rule for area,rule in areas.items() if norm(area) in plan["areas"]}
+            return {"질문한 기초교양 영역의 과목":selected},actual
         if op=="cohort":return cohort_policy(actual),actual
         if op=="course_duration_compare":
             facts={}
