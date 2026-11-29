@@ -6,6 +6,19 @@ from curriculum.field_adviser import advise
 
 
 class FieldAdviserTests(unittest.IsolatedAsyncioTestCase):
+    async def test_explicit_exclusion_selects_the_requested_contact_hour_for_all_arms(self):
+        u=SimpleNamespace(units={"r":{"name":"실습개론","code":"ABC1234","theory_hours":0,"practical_hours":2}})
+        for mode in ("none","basic","distilled"):
+            m=SimpleNamespace(field_mode=mode,predict_fields=AsyncMock())
+            for text,old,expected in [
+                ("실습개론에서 실기 제외하고 설명 듣는 시간?","practical_hours","theory_hours"),
+                ("실습개론에서 학점 말고 설명식 강의 분량은?","credits","theory_hours"),
+                ("실습개론에서 이론은 빼고 실습시간은?","theory_hours","practical_hours")]:
+                plan={"op":"courses","ids":["r"],"fields":[old]}
+                result=await advise(u,m,text,plan,[],{}, {},perf_counter)
+                self.assertEqual(result["fields"],[expected])
+            m.predict_fields.assert_not_awaited()
+
     async def test_hint_is_limited_to_a_unique_graph_course_and_preserves_known_fields(self):
         u=SimpleNamespace(units={"row":{"code":"EDU0123","credits":3.0,"english":"Example"}},
                           course_evidence=lambda q,s:["row"])
