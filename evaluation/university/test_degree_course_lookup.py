@@ -376,8 +376,9 @@ class DegreeCourseLookup(unittest.TestCase):
                 ("부전공 필수 지정 학점 상한과 이수 학점의 공통 규정은?",("9학점","21학점"))):
             plan=self.uni.campus_degree_policy(question)
             packet,rows=self.uni.retrieve(plan)
-            combined="".join(r["text"].replace(" ","") for r in rows)
-            self.assertTrue(all(term in combined for term in terms))
+            combined=json.dumps(packet,ensure_ascii=False).replace(" ","")
+            self.assertTrue(all(term in combined for term in terms), (question, combined[:400]))
+            self.assertTrue(any(row.get("page") for row in rows))
         self.assertIsNone(self.uni.campus_degree_policy("컴공과 26학번 졸업요건이 뭐예요?"))
 
     def test_public_graduation_overview_uses_canonical_department_and_same_track(self):
