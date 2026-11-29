@@ -337,6 +337,24 @@ class DegreeCourseLookup(unittest.TestCase):
         cls.knowledge=Knowledge(driver,database)
         cls.uni=cls.knowledge.university=UniversityKnowledge(cls.knowledge)
 
+    def test_offering_attribute_projection_reaches_rows_without_a_department(self):
+        for question,title,fields in (
+                ("세라믹개론의 주간 실기 시수가 궁금해요", "세라믹개론", {"practical_hours"}),
+                ("상권분석및부동산재테크는 매주 이론을 몇 시간 들어요?", "상권분석및부동산재테크", {"theory_hours"}),
+                ("경영전략론의 공식 영어 제목을 알려주세요", "경영전략론", {"english"})):
+            with self.subTest(title=title):
+                plan=self.uni.select(question)
+                self.assertEqual(plan["op"],"courses")
+                self.assertTrue(fields.issubset(plan["fields"]))
+                key,=plan["ids"]
+                self.assertEqual(self.uni.units[key]["name"],title)
+                self.assertTrue(all(self.uni.units[key].get(f) not in (None,"") for f in fields))
+
+    def test_single_course_does_not_answer_recognition_and_current_availability(self):
+        for question in ("세라믹개론이 타 학과 부전공 필수로 인정되나요?",
+                         "세라믹개론 강의실 호수가 어디예요?", "졸업연주를 재이수하면 학점이 중복인가요?"):
+            self.assertIsNone(self.uni.single_course_attributes(question))
+
     def test_public_graduation_overview_uses_canonical_department_and_same_track(self):
         for question,school,track,total,major,general,page in (
                 ("26학번 졸업요건 알려줘 컴공과","컴퓨터공학과","단일전공",130,78,34,261),

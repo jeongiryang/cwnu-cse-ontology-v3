@@ -63,7 +63,9 @@ LOAD="""MATCH (p:UniversityPage)-[:HAS_EVIDENCE]->(u:UniversityEvidence)
 RETURN u.id AS id,u.kind AS kind,u.page AS page,u.chapter AS chapter,u.department AS department,
 u.college AS college,u.code AS code,u.name AS name,u.track AS track,u.caption AS caption,u.text AS text,
 u.total AS total,u.general AS general,u.major AS major,u.remaining AS remaining,u.major_required AS major_required,u.balanced AS balanced,u.credits AS credits,u.category AS category,
-u.area AS area, CASE WHEN u.kind='교과목' THEN u.values END AS course_cells,
+u.area AS area,u.english AS english,u.year AS year,u.term AS term,
+u.theory_hours AS theory_hours,u.practical_hours AS practical_hours,
+CASE WHEN u.kind='교과목' THEN u.values END AS course_cells,
 CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells,
 CASE WHEN u.kind='표행' AND u.chapter='다전공 및 모듈형 교육과정' THEN u.values END AS section_values"""
 
@@ -405,6 +407,57 @@ class UniversityKnowledge:
         return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments or self.session_labels.get(k) in departments
                     or include_common and self.units[k]["chapter"]=="교양 교육과정" and not self.units[k]["department"])
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
+
+    def single_course_attributes(self, question):
+        """Bind requested catalogue columns only when the printed course and offering are unique."""
+        if PAGE.search(question) or self.current_offering(question):
+            return None
+        titles = self.named_courses(question)
+        codes = {a.upper()+b for a,b in CODE_FIND.findall(question)}
+        if len(titles)>1 or len(codes)>1 or not (titles or codes):
+            return None
+        q = norm(question)
+        for title in titles:
+            q = q.replace(title, " ")
+        subjects = departments(self.knowledge, question)
+        for subject in subjects:
+            q = q.replace(norm(subject), " ")
+        if (re.search(r"면제|졸업(?:요건|인증|가능|판정)|학점(?:부족|상한)|남은학점|몇학점(?:부족|남)|요건|재이수|재수강|"
+                      r"선수|수강제한|폐지|변경|대체|동일과목|중복|부전공|복수전공|교직|자격|인정(?:여부|조건)|"
+                      r"외국인|교환학생|교양영역|편성규모|과목수|담당교수|출석|분반|잔여석|선발|시험|"
+                      r"선수과목|이수완료|제가이수|이수했|첨부|업로드|올린|교체|두과목|두강좌|이번학기|승인|"
+                      r"로드맵|이수체계도|핵심역량|전공능력|페이지|몇쪽|목차|개설학과|주관학과|교양원|학번별", q)
+                or COURSE_OBLIGATION.search(q) or re.search(r"(?:19|20)\d\d학번",q)):
+            return None
+        if re.search(r"성적표|이수내역|엑셀",q) and not re.search(r"책의|편람|편성표|교과과정|영문.{0,8}(?:이름|명칭|제목)",q):
+            return None
+        if re.search(r"비교|합산|합쳐|차이|총학점|최소학점",q):
+            return None
+        if "졸업학점" in q and not re.search(r"보태|보탤|더해|더하|추가|얻|취득|쌓|보탬",q):
+            return None
+        ids = self.course_evidence(question, subjects)
+        if len(ids)!=1:
+            return None
+        row = self.units[ids[0]]
+        if codes and row.get("code") not in codes:
+            return None
+        fields = requested_course_fields(q, self.liberal_areas)
+        if not re.search(r"몇주|주수|기간|주동안",q) and "practical_weeks" in fields:
+            fields.remove("practical_weeks")
+        for field, pattern in (
+            ("english",r"영어(?:과목|교과목|강좌)?(?:명칭|이름|제목)|영어(?:로|목록)|english(?:course)?(?:name|title|명)"),
+            ("category",r"(?:편성|전공|공식|책의|과목의)분류|분류명|필수.{0,10}선택|선택.{0,10}필수"),
+            ("code",r"식별(?:번호|자|코드)|고유번호|과목번호|수강검색용번호"),
+            ("theory_hours",r"강의식|이론|lecturehours"),
+            ("practical_hours",r"실기|실습|labhours"),
+        ):
+            if re.search(pattern,q) and field not in fields:
+                fields.append(field)
+        if re.search(r"(?:표준|권장|편성|이수|수강)시기|배정타이밍",q):
+            fields += [k for k in ("year","term") if k not in fields]
+        if not fields or any(row.get(k) in (None,"") for k in fields):
+            return None
+        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
 
     def current_offering(self,question,subjects=()):
         q=norm(question)
@@ -903,6 +956,8 @@ class UniversityKnowledge:
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q) and not self.named_courses(question) and not CODE_FIND.search(question):
             return {"op":"page","page":1}
+        if not page and (single:=self.single_course_attributes(question)):
+            return single
         section=self.policy_section(question)
         if section:return section
         if chapter and (section:=self.handbook.rules(question,chapter)):return section

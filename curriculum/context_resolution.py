@@ -148,6 +148,10 @@ def check_scope(knowledge,decision,audit):
     slot,choices=missing_scope(knowledge,decision["lookup"],audit)
     if not slot:return decision
     question=decision["lookup"]
+    if not audit and slot=="학과·전공":
+        unique_course=getattr(getattr(knowledge,"university",None),"single_course_attributes",None)
+        if unique_course and (plan:=unique_course(question)):
+            return dict(decision,action="lookup",published_rule_plan=plan)
     result=clarify(question,slot,choices,decision.get("turns",()))
     q=norm(question)
     if slot=="이수유형" and choices:

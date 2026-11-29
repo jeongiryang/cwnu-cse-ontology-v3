@@ -119,6 +119,8 @@ def run(root, strict):
         field = tr.get("field_planner") or {}
         actual = (tr.get("intent") or {}).get("fields", []) or tr.get("fields") or []
         correct = bool(verdict["answer"] and verdict["source"] and not r["error"])
+        if not correct and (not verdict["reason"].strip() or verdict["stage"] == "정상"):
+            alarms.append([c["id"],r["arm"],"누락된 실패 사유"])
         rec = dict(id=r["id"],arm=r["arm"],position=r["position"],order=r["order"],question=c["question"],gold=c["reference"],category=c["category"],
                    expected_fields=list(c.get("source",{})),actual_fields=actual,field_label=field.get("label"),
                    called=bool(field),applied=bool(field.get("applied")),fallback=bool(field.get("fallback")),
