@@ -196,6 +196,28 @@ def certification_packet(plan,rows):
     return {"산학협력 인증 교과목 인정기준":data}
 
 
+def foundation_area_names(question, areas):
+    """Resolve a single mistyped syllable only when one printed area fits the mention."""
+    text = norm(question)
+    matched = {area for area in areas if area in text}
+    words = re.findall(r"[가-힣a-z0-9]+", question.casefold())
+    for start in range(len(words)):
+        phrase = "".join(words[start:start+4])
+        candidates = set()
+        for area in areas:
+            if len(area) < 5 or len(phrase) < len(area):
+                continue
+            prefix = phrase[:len(area)]
+            if prefix == area:
+                candidates = {area}
+                break
+            if sum(a != b for a, b in zip(prefix, area)) == 1:
+                candidates.add(area)
+        if len(candidates) == 1:
+            matched.update(candidates)
+    return [area for area in areas if area in matched]
+
+
 class UniversityKnowledge:
     def __init__(self,knowledge):
         self.knowledge=knowledge
@@ -418,15 +440,7 @@ class UniversityKnowledge:
             return None
         offerings = [self.units[k] for k in self.foundation_offerings]
         areas = list(dict.fromkeys(norm(r["area"]) for r in offerings if r.get("area")))
-        matched = [a for a in areas if a in q]
-        if matched:
-            # A second explicitly named area may contain one mistyped syllable.
-            words = [norm(w) for w in question.split()]
-            for area in areas:
-                if area in matched or len(area) < 6:
-                    continue
-                if any(len(w) >= len(area) and sum(a != b for a,b in zip(area,w)) == 1 for w in words):
-                    matched.append(area)
+        matched = foundation_area_names(question, areas)
         if not matched:
             return None
         scope = departments(self.knowledge, question) or list(subjects)

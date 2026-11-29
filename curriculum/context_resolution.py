@@ -270,6 +270,10 @@ async def resolve(knowledge,models,question,prior,audit=None):
             return {**clarify(question,"확인할 규정·항목"),"missing_fields":["소속 학과·전공","확인할 과목 또는 제도"]}
         if not identifiers(question) and re.search("다시|그중|이중",q) and re.search("제일|가장|둘중|어느쪽",q) and not departments(knowledge,question):
             return clarify(question,"비교 대상")
+        if (not audit and re.search(r"지정교양|교양지정", q) and not departments(knowledge, question)
+                and not identifiers(question)):
+            return {**clarify(question, "확인할 교양 이수기준"),
+                    "missing_fields":["소속 학과·전공", "학과 권장 교과목 또는 기초교양 필수과목"]}
         if DEPENDENT.search(q) and not departments(knowledge,question) and not identifiers(question) and unbound_reference(knowledge,question,audit):
             subject = "과목 이름 또는 학수번호" if re.search("그과목|그수업",q) else "앞에서 언급한 대상"
             return clarify(question,subject)

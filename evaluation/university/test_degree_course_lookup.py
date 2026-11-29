@@ -20,6 +20,17 @@ from curriculum.university_query import UniversityKnowledge
 from curriculum.writer_evidence import eligibility_fields, verified_course_names, writer_input
 
 
+class FoundationAreaNames(unittest.TestCase):
+    def test_uses_catalogue_names_for_single_and_joined_misspellings(self):
+        from curriculum.university_query import foundation_area_names
+        areas = ["ai융합기초", "글로벌의사소통", "열린사고와표현", "미래설계"]
+        for question in ("열린사고화표현에서 어떤 수업을 골라요?", "열린 사고화표현 과목명"):
+            self.assertEqual(foundation_area_names(question, areas), ["열린사고와표현"])
+        self.assertEqual(foundation_area_names("AI융합기초·글로벌의사소통·열린사고화표현", areas), areas[:3])
+        self.assertEqual(foundation_area_names("열린사고란 무엇입니까?", areas), [])
+        self.assertEqual(foundation_area_names("기초교양화표현", ["기초교양과표현", "기초교양의표현"]), [])
+
+
 class StatedCredits(unittest.TestCase):
     def test_simple_selection_and_applicability_send_only_the_queried_result(self):
         q="화법과토론 / 행정학의이해 / 정보보안 중 봄에 못 들으면 가을로 옮겨도 되는 과목만 표에서 추려주세요. 양 학기 편성 기준이에요."
