@@ -153,10 +153,25 @@ def run(root, strict):
               "applied_union":aggregate([r for r in results if r["id"] in applied_ids]),
               "catalogue":aggregate([r for r in results if r["source_id"]]),
               "workbooks":aggregate([r for r in results if r["fixture"]]),
-              "paired":pairs, "stage_counts":{}, "structured_intent":{}, "categories":{}, "alarms":alarms}
+              "paired":pairs, "catalogue_failures":{}, "structured_intent":{}, "categories":{}, "alarms":alarms}
     for arm in ("distilled","basic","none"):
         rows = [r for r in results if r["arm"]==arm and r["source_id"]]
         indicated = [r for r in rows if r["called"]]
+        failures = Counter()
+        for row in rows:
+            if row["correct"]:
+                continue
+            if row["error"]:
+                failures["전송·생성 실패"] += 1
+            elif not row["source_row_in_trace"]:
+                failures["정답 행이 최종 근거에서 빠짐"] += 1
+            elif row["answer"] and not row["source"]:
+                failures["답변은 맞고 인용 불충분"] += 1
+            elif row["actual_fields"] and not row["field_set_covered"]:
+                failures["정답 행은 도달했으나 조회 열 일부 누락"] += 1
+            else:
+                failures["정답 행 도달 후 작성·검증 또는 열 선택 추가 확인"] += 1
+        output["catalogue_failures"][arm] = dict(failures)
         output["structured_intent"][arm]={"n":len(rows),"correct_row":sum(r["source_row_in_trace"] for r in rows),
               "fields_cover_request":sum(r["field_set_covered"] for r in rows),
               "exact_label_on_called":sum(r["target"]==r["field_label"] for r in indicated),"called":len(indicated)}

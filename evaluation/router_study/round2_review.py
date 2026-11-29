@@ -108,7 +108,7 @@ def packets(root, repo):
     bank = load(root / "sealed/heldout.json")
     signature_from_seal = load(root / "sealed/split.json")["partitions"]["heldout"]["sha256"]
     assert hashlib.sha256((root / "sealed/heldout.json").read_bytes()).hexdigest() == signature_from_seal
-    rows = [json.loads(l) for l in (root / "results/first-answers.jsonl").read_text().splitlines()]
+    rows = [json.loads(l) for l in (root / "results/first-answers.jsonl").read_text(encoding="utf8").splitlines()]
     assert len(rows) == 3 * len(bank) and len({(r["id"],r["arm"]) for r in rows}) == len(rows)
     by_id = defaultdict(list)
     for row in rows:
@@ -161,7 +161,15 @@ def review(out, url):
             # Short opaque labels keep the batch constrained; the review journal retains the answer fingerprints.
             ids = {v["id"]: str(i+1) for i,v in enumerate(data["variants"])}
             back = {local:k for k,local in ids.items()}
-            data["variants"] = [{**v,"id":ids[v["id"]]} for v in data["variants"]]
+            contexts = {}
+            variants = []
+            for v in data["variants"]:
+                row_key = signature(v["source_rows"])[:10]
+                contexts[row_key] = v["source_rows"]
+                variants.append({**{k:x for k,x in v.items() if k != "source_rows"},
+                                 "id":ids[v["id"]], "source_context":row_key})
+            data["variants"] = variants
+            data["source_contexts"] = contexts
             replies = []
             for attempt in range(3):
                 body = {"model":RC12_TAG, "messages":[{"role":"system","content":RUBRIC},
@@ -177,6 +185,7 @@ def review(out, url):
                     assert len(items) == len(want) and {i["id"] for i in items} == set(back)
                     for i in items:
                         assert all(isinstance(i[k], bool) for k in ("answer", "source", "intent"))
+                        assert i["stage"] in STAGES and isinstance(i["reason"],str)
                         i["id"] = back[i["id"]]
                     break
                 except (KeyError, ValueError, AssertionError):
