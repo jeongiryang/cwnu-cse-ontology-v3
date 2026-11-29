@@ -8,6 +8,14 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_uncertain_exam_and_attachments_require_the_missing_input(self):
+        from curriculum.distilled import record_service
+        self.assertIn("기준 확인",record_service("영어 시험 종류를 모르는데 제 610점이 통과인가요?")["처리"])
+        self.assertIsNone(record_service("컴공 TOEIC 720점이면 대학영어 면제 점수를 충족하나요?"))
+        self.assertIn("현재 대화",record_service("다른 대화방에 제출한 성적표에서 과목명 불러주세요.")["확인 범위"])
+        self.assertIsNone(record_service("이전 방에서 썼던 엑셀을 지금 다시 올렸어요. 이 파일 상태 알려줘요."))
+        self.assertIn("승인",record_service("편입 전에 들은 과목이 새 과 전공필수로 승인됐는지요?")["확인할 자료"])
+
     def test_track_totals_and_shared_semester_counts_use_distinct_measurements(self):
         from curriculum.catalogue_writer import shared_track_columns,source_statement_matches
         def row(name,total):
