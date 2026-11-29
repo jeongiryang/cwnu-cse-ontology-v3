@@ -21,6 +21,13 @@ from curriculum.writer_evidence import eligibility_fields, verified_course_names
 
 
 class FoundationAreaNames(unittest.TestCase):
+    def test_a_restricted_option_keeps_the_audience_condition(self):
+        from curriculum.list_writer import choice_sections
+        row={"한 묶음에서 택1":["작문"],"편성표 과목명":["작문"],"대상자만 선택 가능":{"통합실습":"유학생"}}
+        group,=choice_sections({"글쓰기":row})
+        self.assertTrue(group.accepts("글쓰기: 작문을 선택하며, 통합실습은 유학생 전용 과목입니다."))
+        self.assertFalse(group.accepts("글쓰기: 작문을 선택하며, 유학생은 통합실습을 이수합니다."))
+
     def test_uses_catalogue_names_for_single_and_joined_misspellings(self):
         from curriculum.university_query import foundation_area_names
         areas = ["ai융합기초", "글로벌의사소통", "열린사고와표현", "미래설계"]

@@ -441,14 +441,14 @@ class UniversityKnowledge:
         row = self.units[ids[0]]
         if codes and row.get("code") not in codes:
             return None
-        fields = requested_course_fields(q, self.liberal_areas)
+        fields = requested_course_fields(q.replace("학점교류","교류"), self.liberal_areas)
         if not re.search(r"몇주|주수|기간|주동안",q) and "practical_weeks" in fields:
             fields.remove("practical_weeks")
         for field, pattern in (
-            ("english",r"영어(?:과목|교과목|강좌)?(?:명칭|이름|제목)|영어(?:로|목록)|english(?:course)?(?:name|title|명)"),
+            ("english",r"(?:영문|영어).{0,20}(?:과목명|교과목명|강좌명|명칭|이름|제목|표기)|영어(?:로|목록)|english(?:course)?(?:name|title|명)"),
             ("category",r"(?:편성|전공|공식|책의|과목의)분류|분류명|필수.{0,10}선택|선택.{0,10}필수"),
             ("code",r"식별(?:번호|자|코드)|고유번호|과목번호|수강검색용번호"),
-            ("theory_hours",r"강의식|이론|lecturehours"),
+            ("theory_hours",r"강의식|이론|강의.{0,9}실[기습]|실[기습].{0,9}강의|lecturehours"),
             ("practical_hours",r"실기|실습|labhours"),
         ):
             if re.search(pattern,q) and field not in fields:

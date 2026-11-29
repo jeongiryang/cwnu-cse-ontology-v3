@@ -37,9 +37,11 @@ class CatalogueSection:
             pattern = "|".join(map(re.escape, sorted(titles,key=len,reverse=True)))
             missing.extend(sorted(titles - set(re.findall(pattern,value))))
         for name, audience in self.restricted.items():
-            if not any(normalized(name) in normalized(part) and normalized(audience) in normalized(part)
-                       for part in re.split(r"[.;。\n]",line)):
-                missing.append(f"{name}의 대상 {audience}")
+            parts = [normalized(part) for part in re.split(r"[.;。\n]|(?:하며|하고),\s*",line)]
+            eligibility = r"전용|대상|한정|만(?:신청|선택|수강|이수)|(?:가능|할수|고를수|선택지|수도있)"
+            if not any(normalized(name) in part and normalized(audience) in part and re.search(eligibility,part)
+                       for part in parts):
+                missing.append(f"{name}의 선택 가능 대상 {audience}")
         if self.zero and not zero_credit_titles_match(self.zero,line):
             missing.append("0학점: "+", ".join(self.zero))
         for label,amount in self.pairs.items():
@@ -62,7 +64,8 @@ def choice_sections(rules):
             return []
         facts={"편성표의 대상에 맞는 과목명":names,"이수방법":"택1" if optional else "지정 필수"}
         if conditions:
-            facts["대상자 한정 과목명과 대상"]=conditions
+            facts["대상자에게만 추가로 열려 있는 선택 과목"]=conditions
+            facts["대상 조건의 의미"]="해당 대상이 선택할 수 있는 과목이다. 이 조건만으로 수강 의무가 생기지 않는다."
         result.append(CatalogueSection(area,facts,[*names,*conditions],[CHOICE if optional else MANDATORY],conditions))
     return result
 
