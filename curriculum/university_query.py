@@ -67,7 +67,7 @@ u.area AS area,u.english AS english,u.year AS year,u.term AS term,
 u.theory_hours AS theory_hours,u.practical_hours AS practical_hours,
 CASE WHEN u.kind='교과목' THEN u.values END AS course_cells,
 CASE WHEN u.kind='표행' AND u.chapter='전공 교육과정' THEN u.values END AS table_cells,
-CASE WHEN u.kind='표행' AND u.chapter='다전공 및 모듈형 교육과정' THEN u.values END AS section_values"""
+CASE WHEN u.kind='표행' AND u.chapter IN ['다전공 및 모듈형 교육과정','졸업'] THEN u.values END AS section_values"""
 
 
 def track_values(row):
