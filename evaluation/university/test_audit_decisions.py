@@ -14,6 +14,28 @@ from curriculum.writer_evidence import writer_input
 
 
 class AuditDecisions(unittest.TestCase):
+    def test_total_credit_verdict_cannot_claim_all_required_courses_are_complete(self):
+        total={"성적표의 단일 학점 요건":"총학점","판정":"충족"}
+        major={"성적표의 단일 학점 요건":"전공필수","판정":"미충족"}
+        self.assertTrue(ledger_statement_matches(total,"총학점은 130학점으로 기준을 충족합니다."))
+        self.assertFalse(ledger_statement_matches(total,"총학점 기준을 충족했고 빠진 필수 과목은 없습니다."))
+        self.assertFalse(ledger_statement_matches(total,"총학점이 미달입니다."))
+        self.assertTrue(ledger_statement_matches(major,"전공필수는 18/21학점으로 부족합니다."))
+        self.assertFalse(ledger_statement_matches(major,"전공필수 요건을 충족합니다."))
+
+    def test_zero_credit_course_status_is_projected_per_record(self):
+        fields={"0학점 전공필수의 개별 이수 상태":{"A과목":"이수 인정","B과목":"성적표에서 인정 제외"}}
+        facts={"질문에서 지정한 항목":fields,"전체내역":False}
+        sections=confirmed_ledger_sections("0학점 필수에서 통과한 과목과 미통과 과목은?",facts)
+        self.assertEqual([s[1]["0학점 필수 과목"] for s in sections],["A과목","B과목"])
+        self.assertFalse(ledger_statement_matches(sections[0][1],"A과목은 학점 인정에서 제외됐습니다."))
+        self.assertTrue(ledger_statement_matches(sections[1][1],"B과목은 파일에서 인정 제외됐습니다."))
+        self.assertFalse(ledger_statement_matches(sections[1][1],"B과목은 통과했습니다."))
+        absent={"0학점 필수의 파일상 이수 상태":"이수 기록 없음","전체내역":False}
+        self.assertTrue(ledger_statement_matches(absent,"파일에서 해당 과목의 이수 기록이 없습니다."))
+        self.assertFalse(ledger_statement_matches(absent,"이 과목은 이미 이수했습니다."))
+        self.assertFalse(ledger_statement_matches(absent,"이수 기록이 없어 졸업 불가입니다."))
+
     def test_raw_and_capped_general_credits_reach_the_writer_with_course_details(self):
         general={"key":"general","earned":42,"details":"이수 43학점, 졸업 인정 상한 42학점","pages":[1,16]}
         q="제 표의 실제 교양합계, 졸업에 들어가는 교양, 인정 총학점을 구분해서 알려 주세요."

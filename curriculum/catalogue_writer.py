@@ -26,6 +26,25 @@ def ledger_statement_matches(data, text):
         restriction = (r"(?:수강|선택|이수|신청)(?:해|하여|하셔)야|(?:과목중하나만|"
                        r"한과목만|하나만수강|택일|동시수강불가|중복수강불가)")
         return re.search(restriction, value) is None
+    if data.get("성적표의 단일 학점 요건")=="총학점" and re.search(
+            r"필수(?:과목|교과목)|빠진.{0,5}과목|미이수|누락된.{0,4}과목|졸업인증",value):
+        return False
+    if "성적표의 단일 학점 요건" in data:
+        negative=bool(re.search(r"미충족|불충족|미달|충족(?:하지|되지)(?:는)?(?:않|못)|충족할수없|충족못|부족(?:합|하|한)|모자랍",value))
+        return negative==(data["판정"]=="미충족")
+    if "0학점 필수의 파일상 이수 상태" in data:
+        state=data["0학점 필수의 파일상 이수 상태"]
+        denied=bool(re.search(r"미이수|미통과|불인정|제외|이수(?:하지|되지|하지는)(?:않|못)|통과하지(?:않|못)|인정되지않",value))
+        if state=="이수 인정":
+            return not denied
+        if state=="성적표에서 인정 제외":
+            return denied
+        if state=="이수 기록 없음":
+            missing=re.search(r"미이수|미기재|누락|빠[지진졌져]|(?:기록|내역|등재|이수행|인정행)(?:이|에|되어|되지|되지않아)?(?:없|않|되지않)|확인되지않|찾을수없",value)
+            if not data.get("전체내역") and re.search(r"졸업할수없|졸업불가|미이수확정",value):return False
+            return bool(missing)
+        if state=="최종 인정행 확인 필요":
+            return bool(re.search(r"확인|미확정|보류",value)) and not re.search(r"졸업불가|미이수확정",value)
     decisions = data.get("판정 항목별 결과")
     if "졸업인증의 공식 결과" in data:
         decisions = {"졸업인증": data["졸업인증의 공식 결과"]}
@@ -854,7 +873,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","성적표의 단일 학점 요건","0학점 필수의 파일상 이수 상태","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
                                                        "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","전체 트랙에 적용할 학기 열","트랙별 전체 과목 수","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
@@ -1308,6 +1327,38 @@ def course_and_verdict_sections(question, facts):
             decision_section]
 
 
+def zero_credit_ledger_sections(question, facts, requested):
+    statuses=requested.get("0학점 전공필수의 개별 이수 상태")
+    allowed={"0학점 전공필수의 개별 이수 상태","질문한 과목별 값","제출 내역에서 확인을 요청한 과목","파일 전체 졸업 인정 총학점"}
+    if not statuses or set(requested)-allowed or not re.search("0학점|영학점|학점이0",question):
+        return []
+    only_missing=bool(re.search("빠[지진졌져]|누락",question) and not re.search("통과한|이수한",question))
+    selected={name:state for name,state in statuses.items() if not only_missing or state!="이수 인정"}
+    if not selected:return []
+    extras={name:dict(row) for name,row in requested.get("질문한 과목별 값",{}).items()}
+    for name,record in requested.get("제출 내역에서 확인을 요청한 과목",{}).items():
+        if name not in extras or not isinstance(record,dict) or record.get("인정") is not True or record.get("인정학점") is None:return []
+        extras[name]["제출 파일 인정학점"]=f'{record["인정학점"]:g}학점'
+    options={"이수 인정":("통과","인정","이수"),"성적표에서 인정 제외":("제외","미통과","미이수","통과하지","인정되지"),
+             "이수 기록 없음":("기록이없","기록없","확인되지","누락","빠","미이수","미기재","내역에없","찾을수없"),
+             "최종 인정행 확인 필요":("확인","미확정","보류")}
+    sections=[]
+    for name,state in selected.items():
+        if state not in options:return []
+        data={"0학점 필수 과목":name,"0학점 필수의 파일상 이수 상태":state,"전체내역":bool(facts.get("전체내역"))}
+        sections.append(("파일에서 이 0학점 필수 과목을 통과했는지 과목명과 이수 상태를 답한다. 부분 자료에 행이 없으면 그 자료에서 확인할 수 있는 범위만 설명한다.",
+                         data,[name,options[state]]))
+    total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
+    if total is not None:
+        amount=f"{total:g}학점"
+        sections.append(("이 파일 안에서 인정된 전체 학점을 짧게 답한다.",{"파일의 인정 총학점":amount},[amount]))
+    if "졸업인증" in question:
+        decisions={name:facts.get(name) for name in ("학점·과목 이수요건","졸업인증")}
+        if not all(decisions.values()):return []
+        sections.append(("학점·과목 이수요건 결과와 졸업인증 상태를 각각 밝힌다.",{"판정 항목별 결과":decisions},[("이수요건","이수조건"),"졸업인증"]))
+    return sections+ledger_extra_fields(extras)
+
+
 def confirmed_ledger_sections(question,facts):
     requested=facts.get("질문에서 지정한 항목",{})
     q=normalized(question)
@@ -1341,6 +1392,7 @@ def confirmed_ledger_sections(question,facts):
             return [("이 외부 과목이 아직 산입되지 않았다는 점과 확인할 자료를 한 문장으로 알려준다.",data,[pending,*(RECORD_FIELD_NAMES.get(k,k) for k in facts["확인할항목"])]),
                     ("확정된 전체 학점과 질문한 구분의 인정학점을 한 문장으로 함께 답한다.",amounts,list(amounts.values())),
                     ("학점·과목 이수요건과 졸업인증 각각의 계산된 상태를 짧게 알려준다.",{"판정 항목별 결과":statuses},[("이수요건","이수조건"),"졸업인증"])]
+    if zero:=zero_credit_ledger_sections(q,facts,requested):return zero
     compare=requested.get("총학점 및 전공필수 충족 비교")
     if compare and set(requested)<={"총학점 및 전공필수 충족 비교","파일 전체 졸업 인정 총학점","질문한 과목별 값"}:
         details={name:{**row,"인정학점":f'{row["인정학점"]:g}학점',"필요학점":f'{row["필요학점"]:g}학점'}
@@ -1352,8 +1404,12 @@ def confirmed_ledger_sections(question,facts):
             absent=missing if label=="전공필수" else []
             verdict=(("미충족","부족","미달","충족하지","충족되지","충족할수없","못했","충족못") if row["판정"]=="미충족"
                      else ("충족","달성","채웠","채웠습","만족","맞췄","충분"))
-            data={"요건명":label,**row,"해당 요건에서 빠진 필수 과목":absent}
-            sections.append(("이 한 항목의 인정학점, 필요학점과 판정을 연결해 간단히 설명한다. 빠진 필수 과목이 있으면 이름을 쓴다.",
+            data={"성적표의 단일 학점 요건":label,**row}
+            instruction="이 한 학점 요건의 인정학점, 필요학점과 판정을 연결해 설명한다."
+            if absent:
+                data["해당 요건에서 빠진 필수 과목"]=absent
+                instruction+=" 이 요건에서 빠진 필수 과목 이름도 밝힌다."
+            sections.append((instruction,
                              data,[label,row["인정학점"],row["필요학점"],verdict,*absent]))
         return sections+ledger_extra_fields(requested.get("질문한 과목별 값",{}))
     balance=requested.get("파일 전체 졸업 인정 총학점",{})

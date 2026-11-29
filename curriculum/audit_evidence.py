@@ -120,6 +120,8 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     offerings.extend(filtered_rows)
     if course_status:=facts.get("과목별인정"):
         rows.extend(c for c in course_rows(knowledge,question) if c["course_name"] in course_status)
+    if "0학점 전공필수의 개별 이수 상태" in extra:
+        facts["전체내역"]=bool(ledger.get("record_complete"))
     if extra:
         facts["질문에서 지정한 항목"]=extra
     return facts,list({r["id"]:r for r in [*rows,*foundation_sources,*offerings]}.values())
@@ -154,7 +156,7 @@ def compound_ledger_fields(knowledge,question,ledger):
                   if all(rules[key].get(field) is not None for field in ("earned","required","status"))}
         if len(measured)==2:
             extra["총학점 및 전공필수 충족 비교"]={**measured,"미이수 필수 과목":rules["required_courses"].get("missing_items",[])}
-    if re.search("0학점|영학점|학점이0",q) and re.search("전필|필수",q) and re.search("통과|인정|미이수|미취득",q):
+    if re.search("0학점|영학점|학점이0",q) and re.search("전필|필수",q) and re.search("통과|인정|미이수|미취득|누락|빠[지진져졌]",q):
         status={}
         for c in knowledge.courses:
             if c.get("credits")!=0 or c.get("category")!="전공필수":continue
