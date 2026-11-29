@@ -1346,9 +1346,15 @@ def confirmed_ledger_sections(question,facts):
         details={name:{**row,"인정학점":f'{row["인정학점"]:g}학점',"필요학점":f'{row["필요학점"]:g}학점'}
                  for name,row in compare.items() if isinstance(row,dict)}
         missing=compare["미이수 필수 과목"]
-        sections=[("계산된 두 항목의 충족 여부를 각각 답한다. 미이수 필수 과목과 그 이유를 확인된 범위에서 밝힌다.",
-                   {"학점 항목별 판정":details,"미이수 필수 과목":missing},
-                   ["총학점","전공필수",*(r["판정"] for r in details.values()),*missing])]
+        sections=[]
+        for name,row in details.items():
+            label="전공필수" if name.startswith("전공필수") else name
+            absent=missing if label=="전공필수" else []
+            verdict=(("미충족","부족","미달","충족하지","충족되지","충족할수없","못했","충족못") if row["판정"]=="미충족"
+                     else ("충족","달성","채웠","채웠습","만족","맞췄","충분"))
+            data={"요건명":label,**row,"해당 요건에서 빠진 필수 과목":absent}
+            sections.append(("이 한 항목의 인정학점, 필요학점과 판정을 연결해 간단히 설명한다. 빠진 필수 과목이 있으면 이름을 쓴다.",
+                             data,[label,row["인정학점"],row["필요학점"],verdict,*absent]))
         return sections+ledger_extra_fields(requested.get("질문한 과목별 값",{}))
     balance=requested.get("파일 전체 졸업 인정 총학점",{})
     required=next((r for r in facts.get("요건",()) if r.get("미이수항목") and "필수" in r.get("요건","")),None)
