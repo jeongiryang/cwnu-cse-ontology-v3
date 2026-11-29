@@ -119,7 +119,7 @@ def run(root, strict):
         field = tr.get("field_planner") or {}
         actual = (tr.get("intent") or {}).get("fields", []) or tr.get("fields") or []
         correct = bool(verdict["answer"] and verdict["source"] and not r["error"])
-        rec = dict(id=r["id"],arm=r["arm"],question=c["question"],gold=c["reference"],category=c["category"],
+        rec = dict(id=r["id"],arm=r["arm"],position=r["position"],order=r["order"],question=c["question"],gold=c["reference"],category=c["category"],
                    expected_fields=list(c.get("source",{})),actual_fields=actual,field_label=field.get("label"),
                    called=bool(field),applied=bool(field.get("applied")),fallback=bool(field.get("fallback")),
                    target=c["target"],source_id=c.get("source_id"),source_row_in_trace=not bool(c.get("source_id")) or
@@ -153,6 +153,7 @@ def run(root, strict):
               "applied_union":aggregate([r for r in results if r["id"] in applied_ids]),
               "catalogue":aggregate([r for r in results if r["source_id"]]),
               "workbooks":aggregate([r for r in results if r["fixture"]]),
+              "first_position":aggregate([r for r in results if r["order"]==1]),
               "paired":pairs, "catalogue_failures":{}, "structured_intent":{}, "categories":{}, "alarms":alarms}
     for arm in ("distilled","basic","none"):
         rows = [r for r in results if r["arm"]==arm and r["source_id"]]
