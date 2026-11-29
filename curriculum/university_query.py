@@ -98,6 +98,27 @@ def requested_course_fields(text,areas):
     return fields
 
 
+def titles_requested_by_code(question, offerings):
+    mentions = list(CODE_FIND.finditer(question))
+    if len(mentions)<2 or re.search(r"학점|학기|학년|시수|이수구분|필수|기간|비교|맞는지",question):
+        return {}
+    requested = {}
+    for i, mention in enumerate(mentions):
+        stop = mentions[i+1].start() if i+1<len(mentions) else len(question)
+        clause = norm(question[mention.end():stop])
+        language = re.match(r"(?:은|는|이|가|를|을|의|[:：])?(영문|영어|english|국문|한글|한국어|korean)"
+                            r"(?:강좌|교과목|과목|course)?(?:이름|명칭|명|제목|name|title)",clause)
+        if not language:
+            return {}
+        code = mention[1].upper()+mention[2]
+        field = "영문명" if language[1] in ("영문","영어","english") else "과목명"
+        values = {r[field] for r in offerings if r.get("학수번호")==code and r.get(field)}
+        if code in requested or len(values)!=1:
+            return {}
+        requested[code] = {field:values.pop()}
+    return requested if len({next(iter(r)) for r in requested.values()})>1 else {}
+
+
 def other_major_recognition(question):
     q=norm(question)
     return bool(re.search("다른학과|타학과|다른전공|타전공",q)
@@ -407,6 +428,18 @@ class UniversityKnowledge:
         return list(dict.fromkeys(k for k in keys if (not departments or self.units[k]["department"] in departments or self.session_labels.get(k) in departments
                     or include_common and self.units[k]["chapter"]=="교양 교육과정" and not self.units[k]["department"])
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
+
+    def campus_degree_policy(self, question):
+        """Use campus regulations when the requested criterion does not depend on a department."""
+        q = norm(question)
+        if PAGE.search(question) or re.search(r"성적표|이수내역|엑셀|개인판정|대체과목|대체요건|과목목록|과목이름",q):
+            return None
+        if "졸업" in q and re.search(r"학점(?:이외|외|말고|제외|빼고)",q) and self.graduation_rules:
+            return {"op":"chapter_rule","subjects":[],"chapter":"졸업","question":question,"ids":self.graduation_rules}
+        if ("부전공" in q and "학점" in q and "필수" in q and re.search(r"규정|공통|지정.{0,6}(?:상한|최대)",q)
+                and not departments(self.knowledge,question)):
+            return self.handbook.rules(question,"다전공 및 모듈형 교육과정")
+        return None
 
     def single_course_attributes(self, question):
         """Bind requested catalogue columns only when the printed course and offering are unique."""
@@ -835,6 +868,7 @@ class UniversityKnowledge:
                 if table:return table
             return {"op":"page","page":physical,"question":question}
         if historic:return historic
+        if common:=self.campus_degree_policy(question):return common
         if graduation_overview.is_overview(question):
             subjects=departments(self.knowledge,question)
             if plan:=graduation_overview.overview_plan(self,question,subjects,TRACKS):return plan
@@ -1061,6 +1095,9 @@ class UniversityKnowledge:
         if plan["op"]=="courses" and (hours:=compare_course_hours(question,packet.get("요청 과목의 편성표 값",[]))):
             packet["과목표 시수 비교"]=hours
         printed=packet.get("2026창원캠퍼스편람",[])
+        if plan["op"]=="courses" and (requested_titles:=titles_requested_by_code(question,printed)):
+            packet["학수번호별 요청 명칭"]=requested_titles
+            rows=[r for r in rows if r.get("code") in requested_titles]
         q=norm(question)
         if plan["op"]=="courses" and (plan.get("home_recognition") or other_major_recognition(question)):
             offerings={(o.get("학과"),o.get("과목명"),o.get("학점")) for o in printed}

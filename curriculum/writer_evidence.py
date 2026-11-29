@@ -10,7 +10,7 @@ from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, corrected_course_cells, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
                                foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields, table_headcount_fields)
-from .list_writer import checklist_sections, choice_sections, stream_catalogue_sections
+from .list_writer import CatalogueSection, checklist_sections, choice_sections, stream_catalogue_sections
 from .offering_answers import offering_answer_fields
 from .certification_scores import column_guidance_fields, comparison_fields
 from .distilled import COLUMNS, canonical
@@ -890,6 +890,11 @@ def service_scope_fields(evidence):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    if titles:=evidence.get("학수번호별 요청 명칭"):
+        sections=[CatalogueSection(code,{"학수번호":code,**fields},list(fields.values())) for code,fields in titles.items()]
+        async with aclosing(stream_catalogue_sections(models,sections,info)) as stream:
+            async for piece in stream:yield piece
+        return
     if obligation:=evidence.get("제출 방법과 수강신청 의무"):
         instruction=("논문 제출 대체 가능 여부와 별개로 학생이 어느 학기에 어떤 교과목을 실제 수강신청해야 하는지 과목명으로 답한다. "
                      "수업연한 초과자의 최소 신청학점도 함께 말한다.")

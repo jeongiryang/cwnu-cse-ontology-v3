@@ -8,6 +8,12 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_ranked_points_cite_the_matching_row_even_in_a_short_answer(self):
+        from curriculum.citations import answer_sources
+        rows=[{"id":"a","text":"구분=2등 | 상한점수=15점"},{"id":"b","text":"구분=3등이하 | 상한점수=10점"}]
+        self.assertEqual(answer_sources("2등은 15점, 3등은 10점입니다.",rows),rows)
+        self.assertFalse(answer_sources("2등은 10점, 3등은 15점입니다.",rows))
+
     def test_uncertain_exam_and_attachments_require_the_missing_input(self):
         from curriculum.distilled import record_service
         self.assertIn("기준 확인",record_service("영어 시험 종류를 모르는데 제 610점이 통과인가요?")["처리"])

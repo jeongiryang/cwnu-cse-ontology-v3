@@ -8,7 +8,7 @@ from .retrieval import norm
 
 _MISSING = re.compile(r"(?:원문|편람|자료|교육과정|근거|정보|내용|명칭|과목).{0,38}(?:없습니다|없어요|없어|미확인|확인되지|찾을수없|조회되지|확인할수없)")
 _NONCLAIM = re.compile(r"무엇을도와|알려주세요|알려주시면|물어보세요|질문해주세요|확인해주세요|말씀해주세요|어떤.{0,18}(?:궁금|원하시)")
-_WORD = re.compile(r"[가-힣]{2,}\d*|[a-zA-Z]{2,}\d{0,6}|\d+(?:\.\d+)?\s*(?:학점|시간|학기|학년|주|점|개)")
+_WORD = re.compile(r"[가-힣]{2,}\d*|[a-zA-Z]{2,}\d{0,6}|\d+(?:\.\d+)?\s*(?:학점|시간|학기|학년|등급|등|위|주|점|개)")
 _END = re.compile(r"(?:입니다|합니다|됩니다|에서는|으로는|으로|에서|에게|와는|과는|이며|이고|에는|에만|까지|부터|보다|라는|은|는|이|가|을|를|의|에|와|과|도|만)$")
 _COMMON = {"과목","교과목","교육과정","편람","정보","안내","과정","자료","확인","근거","학점","원본","항목","학과","이수","학생","학년","학기","학수번호","원문","대학","기준","전공","교양","가능","해당","설명","질문","대해","관련"}
 
@@ -24,6 +24,9 @@ def terms(text):
     return words
 
 
+_RANK_POINTS = re.compile(r"(?<!\d)(\d+)\s*(?:등(?!급)|위)(?:(?!\d+\s*(?:등|위|점)).){0,36}?(\d+(?:\.\d+)?)\s*점")
+
+
 def answer_sources(text, rows):
     """Choose evidence for each affirmative clause. Duplicate copies do not earn extra citations."""
     sources=[(r,norm(r["text"]),terms(r["text"])) for r in rows]
@@ -34,8 +37,11 @@ def answer_sources(text, rows):
         if not normal or _MISSING.search(normal) or _NONCLAIM.search(normal):
             continue
         asked=terms(clause)
+        ranks=set(_RANK_POINTS.findall(clause))
         matches=[]
         for row,body,words in sources:
+            if ranks and (row_ranks:=set(_RANK_POINTS.findall(row["text"]))) and not ranks.intersection(row_ranks):
+                continue
             found={w for w in asked if w in words or len(w)>=3 and w in body}
             if not found:continue
             strong=any(re.fullmatch(r"[a-z]{2,6}\d{3,5}",w) for w in found)

@@ -21,6 +21,14 @@ from curriculum.writer_evidence import eligibility_fields, verified_course_names
 
 
 class FoundationAreaNames(unittest.TestCase):
+    def test_title_language_is_bound_to_each_requested_code(self):
+        from curriculum.university_query import titles_requested_by_code
+        rows=[{"학수번호":"AAA1234","영문명":"First","과목명":"가"},
+              {"학수번호":"BBB4321","영문명":"Second","과목명":"나"}]
+        self.assertEqual(titles_requested_by_code("BBB4321은 국문명, AAA1234는 영문 과목명으로 써 주세요.",rows),
+                         {"BBB4321":{"과목명":"나"},"AAA1234":{"영문명":"First"}})
+        self.assertFalse(titles_requested_by_code("AAA1234와 BBB4321은 영문명과 개설 학기도 알려줘",rows))
+
     def test_a_restricted_option_keeps_the_audience_condition(self):
         from curriculum.list_writer import choice_sections
         row={"한 묶음에서 택1":["작문"],"편성표 과목명":["작문"],"대상자만 선택 가능":{"통합실습":"유학생"}}
@@ -361,6 +369,16 @@ class DegreeCourseLookup(unittest.TestCase):
         for question in ("세라믹개론이 타 학과 부전공 필수로 인정되나요?",
                          "세라믹개론 강의실 호수가 어디예요?", "졸업연주를 재이수하면 학점이 중복인가요?"):
             self.assertIsNone(self.uni.single_course_attributes(question))
+
+    def test_campus_graduation_and_minor_policy_can_be_read_without_selecting_a_department(self):
+        for question,terms in (
+                ("편람의 졸업 요건에서 학점 외에 통과하는 조건은?",("졸업논문","졸업인증제")),
+                ("부전공 필수 지정 학점 상한과 이수 학점의 공통 규정은?",("9학점","21학점"))):
+            plan=self.uni.campus_degree_policy(question)
+            packet,rows=self.uni.retrieve(plan)
+            combined="".join(r["text"].replace(" ","") for r in rows)
+            self.assertTrue(all(term in combined for term in terms))
+        self.assertIsNone(self.uni.campus_degree_policy("컴공과 26학번 졸업요건이 뭐예요?"))
 
     def test_public_graduation_overview_uses_canonical_department_and_same_track(self):
         for question,school,track,total,major,general,page in (

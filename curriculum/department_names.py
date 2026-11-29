@@ -236,6 +236,9 @@ async def resolve_question(knowledge,models,question,pending):
         return {"method":"unbound_choice","ids":[],"selected":None}
     if personal_request(question) or re.search("성적표|엑셀|이수내역|내가들은",norm(question)):
         return None
+    campus_policy=getattr(university,"campus_degree_policy",None)
+    if campus_policy and campus_policy(question):
+        return None
     overview=is_overview(question)
     checklist=checklist_question(question)
     field=credit_field(question,knowledge)

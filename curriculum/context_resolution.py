@@ -228,6 +228,9 @@ async def resolve(knowledge,models,question,prior,audit=None):
     reset=bool(NEW_TOPIC.search(q))
     if reset:prior=[]
     university=getattr(knowledge,"university",None)
+    campus_policy=getattr(university,"campus_degree_policy",None)
+    if not audit and campus_policy and (plan:=campus_policy(question)):
+        return {**fresh,"action":"lookup","published_rule_plan":plan}
     if not audit and not re.search("페이지|목차|원본.{0,6}쪽",q):
         from .handbook_provisions import policy_subject
         provisions=getattr(getattr(university,"handbook",None),"provisions",None)
