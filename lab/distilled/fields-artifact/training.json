@@ -5,22 +5,22 @@
     "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
   },
   "prompt_sha256": "d14fa86d92c35e95050e0da4cc5310f9e996c67fb1c1355b6b3a0c038c5bccfb",
-  "adapter_sha256": "7b341bbd9e8506380bb7ec3cc60c342d1c955876fb2e1de7aa7599d575b1d571",
+  "adapter_sha256": "3d03a92492fc0a6b6566fbcefa83e77c9919f50713732df2fa77162a67b5b700",
   "teacher": {
     "teacher": "qwen3.8:27b-q4_K_M",
     "teacher_digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
     "prompt_sha256": "d14fa86d92c35e95050e0da4cc5310f9e996c67fb1c1355b6b3a0c038c5bccfb",
-    "journal_sha256": "f53a2dd587934ce56a69b309e1aec3eb4cf64d45f67254edc4ec9f8df481ac55",
+    "journal_sha256": "f9bd98798500be5d228153e0842277f054b9a0d706639e82bd03a1c74df4cbee",
     "selection": "27B choice matches source-verified requested field"
   },
   "partitions": {
     "training": {
-      "sha256": "7065e89706ac4d37a5c6ea38b6838fb31f305b4af0faeb6311d7f6214cb46b37",
-      "count": 195
+      "sha256": "e75a980b34b3061977a8a7003133c5394002eb143d3206cd86bb3a1b04a74786",
+      "count": 507
     },
     "development": {
-      "sha256": "d5b33dcc36138a77b96560846273b44d1874da8ebed2c9f24b21d613fcc41d58",
-      "count": 26
+      "sha256": "f7b772ece8c9370d62bb8c2976ae5f8647f352c88992987be0e098398e955a69",
+      "count": 71
     }
   },
   "trainable": 180224,
@@ -28,75 +28,75 @@
   "curve": [
     {
       "epoch": 1,
-      "loss": 2.5700536568959556,
-      "dev_accuracy": 0.3461538553237915,
-      "dev_loss": 2.1563069820404053
+      "loss": 2.1837285366754324,
+      "dev_accuracy": 0.39436620473861694,
+      "dev_loss": 1.7917964458465576
     },
     {
       "epoch": 2,
-      "loss": 1.729295202401968,
-      "dev_accuracy": 0.3076923191547394,
-      "dev_loss": 1.8164393901824951
+      "loss": 0.8673153977668467,
+      "dev_accuracy": 0.7042253613471985,
+      "dev_loss": 0.8068969249725342
     },
     {
       "epoch": 3,
-      "loss": 0.75027860724009,
-      "dev_accuracy": 0.5384615659713745,
-      "dev_loss": 1.7324230670928955
+      "loss": 0.3092326994882474,
+      "dev_accuracy": 0.6197183132171631,
+      "dev_loss": 1.462837815284729
     },
     {
       "epoch": 4,
-      "loss": 0.21478372919253813,
-      "dev_accuracy": 0.5384615659713745,
-      "dev_loss": 2.4198384284973145
+      "loss": 0.1420277020376293,
+      "dev_accuracy": 0.7042253613471985,
+      "dev_loss": 0.9886433482170105
     },
     {
       "epoch": 5,
-      "loss": 0.08730761944460681,
-      "dev_accuracy": 0.42307692766189575,
-      "dev_loss": 2.296266794204712
+      "loss": 0.047679731755250095,
+      "dev_accuracy": 0.8169013857841492,
+      "dev_loss": 0.5273860096931458
     },
     {
       "epoch": 6,
-      "loss": 0.009750148030266595,
-      "dev_accuracy": 0.5769230723381042,
-      "dev_loss": 2.5788798332214355
+      "loss": 0.0358009741691031,
+      "dev_accuracy": 0.7605633735656738,
+      "dev_loss": 1.0096620321273804
     },
     {
       "epoch": 7,
-      "loss": 0.0011151945683358906,
-      "dev_accuracy": 0.5384615659713745,
-      "dev_loss": 3.1149039268493652
+      "loss": 0.0029777557195426285,
+      "dev_accuracy": 0.7042253613471985,
+      "dev_loss": 1.294197678565979
     },
     {
       "epoch": 8,
-      "loss": 0.026042855481108955,
-      "dev_accuracy": 0.6153846383094788,
-      "dev_loss": 2.944905996322632
+      "loss": 0.01728023890517415,
+      "dev_accuracy": 0.8591549396514893,
+      "dev_loss": 0.6103115677833557
     },
     {
       "epoch": 9,
-      "loss": 0.0002682636561822176,
-      "dev_accuracy": 0.5769230723381042,
-      "dev_loss": 2.8462307453155518
+      "loss": 2.8444249095696653e-05,
+      "dev_accuracy": 0.8732393980026245,
+      "dev_loss": 0.6089985370635986
     },
     {
       "epoch": 10,
-      "loss": 0.0007790647144772196,
-      "dev_accuracy": 0.5,
-      "dev_loss": 3.3670926094055176
+      "loss": 1.0877143079505374e-05,
+      "dev_accuracy": 0.8732393980026245,
+      "dev_loss": 0.6048614382743835
     },
     {
       "epoch": 11,
-      "loss": 0.003139057757391875,
-      "dev_accuracy": 0.5,
-      "dev_loss": 3.383639335632324
+      "loss": 8.212220514967662e-06,
+      "dev_accuracy": 0.8732393980026245,
+      "dev_loss": 0.6062880158424377
     },
     {
       "epoch": 12,
-      "loss": 0.012763398043050937,
-      "dev_accuracy": 0.6538462042808533,
-      "dev_loss": 2.501490354537964
+      "loss": 6.85444003440704e-06,
+      "dev_accuracy": 0.8732393980026245,
+      "dev_loss": 0.6031802296638489
     }
   ],
   "method": "source-checked hard-label distillation, frozen LM vocabulary, rank-8 LoRA on last eight Q/V projections"

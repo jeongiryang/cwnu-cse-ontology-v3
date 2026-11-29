@@ -11,7 +11,36 @@ import httpx
 from evaluation.student_monitor import capture,evaluate
 
 
-def compare(corpus,directory,ports,build,fixtures):
+def verify_model_routes(clients, training, cases, release, directory):
+    heldout = {r["question"] for r in cases}
+    choices = [r for r in json.loads(Path(training).read_bytes())
+               if r["target"] in ("english","practice","credits_schedule") and r["question"] not in heldout]
+    attempts = []
+    for example in choices[:16]:
+        payload = dict(question=example["question"], audit_id=None, conversation_id=None)
+        probe, _ = capture(clients["distilled"], payload)
+        observed = probe["trace"].get("field_planner") or {}
+        attempts.append({"question": example["question"], "arm": "distilled", "observation": observed})
+        if not observed:
+            continue
+        if not (observed.get("active_adapter") == release["adapter_sha256"] and
+                observed.get("revision") == release["base_revision"] and not observed.get("fallback")):
+            raise ValueError("The distilled origin did not use the release adapter")
+        for mode in ("basic", "none"):
+            row, _ = capture(clients[mode], payload)
+            other = row["trace"].get("field_planner") or {}
+            attempts.append({"question": example["question"], "arm": mode, "observation": other})
+            if row["error"] or (mode == "none" and other) or (mode == "basic" and (
+                other.get("arm") != mode or other.get("active_adapter") is not None or other.get("fallback")
+                or other.get("revision") != release["base_revision"] or other.get("entity") != observed.get("entity"))):
+                raise ValueError("The control origin did not match its configured arm")
+        with (directory/"preflight.json").open("x", encoding="utf8") as out:
+            json.dump({"release":release,"attempts":attempts}, out, ensure_ascii=False, indent=2)
+        return
+    raise ValueError("No supervised warm-up question actually exercised the field model")
+
+
+def compare(corpus,directory,ports,build,fixtures,preflight_training=None):
     bank=Path(corpus)/"heldout.json"
     spec=json.loads((Path(corpus)/"split.json").read_bytes())["partitions"]["heldout"]
     if hashlib.sha256(bank.read_bytes()).hexdigest()!=spec["sha256"]:raise ValueError("Sealed questions changed")
@@ -29,6 +58,9 @@ def compare(corpus,directory,ports,build,fixtures):
             h=client.get("/api/health");h.raise_for_status();h=h.json()
             assert h["build"]==build and h["conversation_mode"]=="independent" and h["course_field_model"]==k
             assert not h.get("distilled_planner",{}).get("configured")
+        if preflight_training:
+            config=Path(__file__).resolve().parents[2]/"data/field-planner-release.json"
+            verify_model_routes(clients,preflight_training,cases,json.loads(config.read_bytes()),directory)
         f=stack.enter_context((directory/"first-answers.jsonl").open("x",encoding="utf8",buffering=1))
         db=stack.enter_context(sqlite3.connect(directory/"study.sqlite3"))
         db.execute("CREATE TABLE IF NOT EXISTS cases(arm TEXT,id TEXT,position INT,raw TEXT,PRIMARY KEY(arm,id))")
@@ -57,4 +89,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("corpus");p.add_argument("output");p.add_argument("build");p.add_argument("fixtures")
     for arm in ("distilled","basic","none"):p.add_argument("--"+arm,required=True)
-    a=p.parse_args();compare(a.corpus,a.output,{x:getattr(a,x) for x in ("distilled","basic","none")},a.build,a.fixtures)
+    p.add_argument("--preflight-training")
+    a=p.parse_args();compare(a.corpus,a.output,{x:getattr(a,x) for x in ("distilled","basic","none")},a.build,a.fixtures,a.preflight_training)
