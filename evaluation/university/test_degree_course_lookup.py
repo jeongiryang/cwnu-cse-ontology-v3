@@ -381,6 +381,19 @@ class DegreeCourseLookup(unittest.TestCase):
             self.assertTrue(any(row.get("page") for row in rows))
         self.assertIsNone(self.uni.campus_degree_policy("컴공과 26학번 졸업요건이 뭐예요?"))
 
+    def test_campus_rule_comparisons_select_the_named_rows(self):
+        cases=(
+            ("나노소재화학과 직업환경보건 마이크로디그리는 학점 차이가 얼마예요?",{508,509},("15","12")),
+            ("표준현장실습과 일반 현장실습 산학협력인증 인정 시점이 같아요?",{575},("2021-2학기","2022학년도")),
+            ("외국인 TOPIK 학과 자체 기준의 공통 하한이 몇 급인가요?",{570},("4급","학과")))
+        for question,pages,values in cases:
+            with self.subTest(question=question):
+                plan=self.uni.campus_degree_policy(question) or self.uni.select(question)
+                packet,rows=self.uni.retrieve(plan)
+                body=json.dumps(packet,ensure_ascii=False).replace(" ","")
+                self.assertTrue(all(value in body for value in values))
+                self.assertTrue(pages.issubset({row["page"] for row in rows}))
+
     def test_public_graduation_overview_uses_canonical_department_and_same_track(self):
         for question,school,track,total,major,general,page in (
                 ("26학번 졸업요건 알려줘 컴공과","컴퓨터공학과","단일전공",130,78,34,261),

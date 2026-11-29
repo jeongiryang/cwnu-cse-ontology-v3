@@ -1341,6 +1341,15 @@ def confirmed_ledger_sections(question,facts):
             return [("이 외부 과목이 아직 산입되지 않았다는 점과 확인할 자료를 한 문장으로 알려준다.",data,[pending,*(RECORD_FIELD_NAMES.get(k,k) for k in facts["확인할항목"])]),
                     ("확정된 전체 학점과 질문한 구분의 인정학점을 한 문장으로 함께 답한다.",amounts,list(amounts.values())),
                     ("학점·과목 이수요건과 졸업인증 각각의 계산된 상태를 짧게 알려준다.",{"판정 항목별 결과":statuses},[("이수요건","이수조건"),"졸업인증"])]
+    compare=requested.get("총학점 및 전공필수 충족 비교")
+    if compare and set(requested)<={"총학점 및 전공필수 충족 비교","파일 전체 졸업 인정 총학점","질문한 과목별 값"}:
+        details={name:{**row,"인정학점":f'{row["인정학점"]:g}학점',"필요학점":f'{row["필요학점"]:g}학점'}
+                 for name,row in compare.items() if isinstance(row,dict)}
+        missing=compare["미이수 필수 과목"]
+        sections=[("계산된 두 항목의 충족 여부를 각각 답한다. 미이수 필수 과목과 그 이유를 확인된 범위에서 밝힌다.",
+                   {"학점 항목별 판정":details,"미이수 필수 과목":missing},
+                   ["총학점","전공필수",*(r["판정"] for r in details.values()),*missing])]
+        return sections+ledger_extra_fields(requested.get("질문한 과목별 값",{}))
     balance=requested.get("파일 전체 졸업 인정 총학점",{})
     required=next((r for r in facts.get("요건",()) if r.get("미이수항목") and "필수" in r.get("요건","")),None)
     if (set(requested)=={"파일 전체 졸업 인정 총학점"} and required and facts.get("전체내역")

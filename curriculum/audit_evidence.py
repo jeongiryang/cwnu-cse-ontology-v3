@@ -146,6 +146,14 @@ def compound_ledger_fields(knowledge,question,ledger):
         if "면제" in q and "english_exempt" in ledger.get("_ledger_context",{}):
             extra["영어 이수면제 적용"]=ledger["_ledger_context"]["english_exempt"]
             extra["면제 적용 후 총학점 기준"]=total["required"]
+    if (ledger.get("record_complete") and not ledger.get("issues") and "총학점" in q and re.search("전공필수|전필",q)
+            and re.search("충족|미충족|판정",q) and not re.search("예상|가정|하면|졸업인증|교양|잔여|철회|대신에들",q)
+            and all(key in rules for key in ("total","major_required","required_courses"))):
+        measured={name:{"인정학점":rules[key]["earned"],"필요학점":rules[key]["required"],"판정":rules[key]["status"]}
+                  for key,name in (("total","총학점"),("major_required","전공필수 학점"))
+                  if all(rules[key].get(field) is not None for field in ("earned","required","status"))}
+        if len(measured)==2:
+            extra["총학점 및 전공필수 충족 비교"]={**measured,"미이수 필수 과목":rules["required_courses"].get("missing_items",[])}
     if re.search("0학점|영학점|학점이0",q) and re.search("전필|필수",q) and re.search("통과|인정|미이수|미취득",q):
         status={}
         for c in knowledge.courses:

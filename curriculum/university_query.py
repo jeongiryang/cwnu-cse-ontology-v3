@@ -435,7 +435,10 @@ class UniversityKnowledge:
         if PAGE.search(question) or re.search(r"성적표|이수내역|엑셀|개인판정|대체과목|대체요건|과목목록|과목이름",q):
             return None
         if "졸업" in q and re.search(r"학점(?:이외|외|말고|제외|빼고)",q) and self.graduation_rules:
-            return {"op":"chapter_rule","subjects":[],"chapter":"졸업","question":question,"ids":self.graduation_rules}
+            return {"op":"chapter_rule","subjects":[],"chapter":"졸업","question":question,"ids":self.graduation_rules,"direct_degree_conditions":True}
+        if ("외국인" in q and re.search("topik|한국어능력",q) and re.search("공통|하한|최소",q)
+                and not departments(self.knowledge,question)):
+            return self.handbook.rules(question,"졸업")
         if ("부전공" in q and "학점" in q and "필수" in q and re.search(r"규정|공통|지정.{0,6}(?:상한|최대)",q)
                 and not departments(self.knowledge,question)):
             return self.handbook.rules(question,"다전공 및 모듈형 교육과정")

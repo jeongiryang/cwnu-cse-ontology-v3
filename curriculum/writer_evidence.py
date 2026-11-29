@@ -890,6 +890,17 @@ def service_scope_fields(evidence):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    if periods:=evidence.get("현장실습 인정 시기"):
+        anchors=re.findall(r"\d{4}(?:-\d학기|학년도)", " ".join(periods))
+        yield await generated_section(models,"인정기준의 두 경계 시점을 모두 써서 일반·표준 현장실습에 각각 연결하고 학생이 밝힌 연도를 대조한다.",
+                                      {"학생 질문":question,"인정기준 원문":periods},anchors,info)
+        return
+    if pair:=evidence.get("두 과정의 이수학점"):
+        items=pair["과정별 이수학점"]
+        data={name:f"{value}학점" for name,value in items.items()}
+        yield await generated_section(models,"각 과정명과 이수학점을 연결해 밝히고 차이와 어느 쪽이 더 적은지 한 문장으로 설명한다. 과정명은 표기를 유지한다.",
+                                      {"과정별 학점":data,"차이":f'{pair["차이"]}학점'},[*data,*data.values(),f'{pair["차이"]}학점'],info)
+        return
     if titles:=evidence.get("학수번호별 요청 명칭"):
         sections=[CatalogueSection(code,{"학수번호":code,**fields},list(fields.values())) for code,fields in titles.items()]
         async with aclosing(stream_catalogue_sections(models,sections,info)) as stream:

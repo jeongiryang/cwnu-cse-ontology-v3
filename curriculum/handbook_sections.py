@@ -188,6 +188,7 @@ class HandbookSections:
         self.overlap_rules = []
         self.overviews = defaultdict(list)
         self.theses = defaultdict(list)
+        self.internship_periods = {}
         self.foreign_requirements=[]
         self.education_fields = defaultdict(lambda: defaultdict(list))
         self.goal_labels = defaultdict(list)
@@ -237,6 +238,11 @@ class HandbookSections:
                     self.language_score_sources.append(key)
             for word in tokens((row["caption"] or "") + " " + row["text"]):
                 self.postings[chapter][word].append(key)
+            if chapter == DEGREE and row.get("section_values"):
+                fields = values(row["section_values"])
+                rule = fields.get("인증기준", "")
+                if "현장실습" in fields.get("교과목", "") and "까지" in rule and "부터" in rule:
+                    self.internship_periods[key] = rule
             if chapter == MODULES and row.get("section_values"):
                 cols = values(row["section_values"])
                 for field in ("마이크로디그리명", "나노디그리명"):
@@ -525,6 +531,16 @@ class HandbookSections:
 
     def rules(self, question, chapter):
         q = norm(question)
+        if (chapter == DEGREE and "산학협력인증" in q and "현장실습" in q
+                and re.search(r"시점|언제|(?:19|20)\d{2}년|언제부터|몇년도", q) and len(self.internship_periods) == 1):
+            return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                    "internship_periods":True,"ids":list(self.internship_periods)}
+        if chapter == MODULES and re.search("마이크로디그리|나노디그리", q) and "학점" in q:
+            programs = [guide for key,guide in self.guides.items() if key[0] in ("마이크로디그리","나노디그리")
+                        and guide.get("id") and norm(guide["title"]) in q]
+            if len(programs)==2 and re.search("비교|차이|가벼|적은|부담|어느|각각",q) and not re.search("과목|주관|연도|교수|중복|인정",q):
+                return {"op":"chapter_rule","subjects":[],"chapter":chapter,"question":question,
+                        "compare_program_credits":True,"ids":[g["id"] for g in programs]}
         if chapter == TEACHING and (ids := self.counted_teaching_ids(question)):
             return {"op":"chapter_rule", "subjects":[], "chapter":chapter, "question":question,
                     "ids":ids, "counted_teaching_rules":True}
@@ -660,6 +676,19 @@ class HandbookSections:
                 "lookup_basis":"independent_source_terms"}
 
     def packet(self, plan, rows, departments=()):
+        if plan.get("direct_degree_conditions"):
+            return {"학점 외 졸업 통과 조건":[row["text"] for row in rows]}
+        if plan.get("internship_periods"):
+            return {"현장실습 인정 시기":[self.internship_periods[row["id"]] for row in rows]}
+        if plan.get("compare_program_credits"):
+            credits = {}
+            for row in rows:
+                fields=values(row.get("values") or "[]")
+                name=fields.get("마이크로디그리명") or fields.get("나노디그리명")
+                amount=re.fullmatch(r"(\d+)\s*(?:학점)?",str(fields.get("이수학점","")).strip())
+                if name and amount:credits[name]=int(amount[1])
+            if len(credits)==2:
+                return {"두 과정의 이수학점":{"과정별 이수학점":credits,"차이":max(credits.values())-min(credits.values())}}
         if plan["op"]=="program_descriptions":
             present={r["id"]:r["page"] for r in rows}
             packet={"학부":plan["subjects"][0],"교과목 개요":[{"과목":name,"내용":body,"PDF면":present[key]}
