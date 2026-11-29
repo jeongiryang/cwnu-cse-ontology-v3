@@ -40,7 +40,17 @@ def seed_unchanged(current, previous):
     if len(set().union(*cases.values())) != len(hashes) or len(set().union(*old_cases.values())) != len(old_hashes):
         raise ValueError("Ambiguous shortened answer fingerprint")
     safe = {short for short,key in hashes.items() if old_hashes.get(short)==key and observed[key]==old_observed[key]}
-    prior = load(expected / "adjudications.json") if (expected / "adjudications.json").is_file() else {}
+    prior = {}
+    ambiguous = set()
+    with (expected / "final-decisions.jsonl").open(encoding="utf8") as stream:
+        for line in stream:
+            decision = json.loads(line)
+            short = decision["grade_key"]
+            verdict = {k:decision[k] for k in ("answer","source","intent","stage","reason")}
+            if short in prior and prior[short] != verdict:
+                ambiguous.add(short)
+            prior[short] = verdict
+    safe -= ambiguous
     # Reuse the whole comparison prompt, including all of its variants, or send it through blind review again.
     ledger = out / "judgments.jsonl"
     already = {row["case"] for row in map(json.loads, ledger.read_text(encoding="utf8").splitlines())} if ledger.exists() else set()
