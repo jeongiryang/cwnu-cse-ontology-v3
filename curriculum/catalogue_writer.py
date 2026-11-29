@@ -34,6 +34,8 @@ def ledger_statement_matches(data, text):
         return negative==(data["판정"]=="미충족")
     if "0학점 필수의 파일상 이수 상태" in data:
         state=data["0학점 필수의 파일상 이수 상태"]
+        # Whitespace normalization joins the adverb in '이미 이수' into the negative token '미이수'.
+        value=value.replace("이미이수","이수")
         denied=bool(re.search(r"미이수|미통과|불인정|제외|이수(?:하지|되지|하지는)(?:않|못)|통과하지(?:않|못)|인정되지않",value))
         if state=="이수 인정":
             return not denied
