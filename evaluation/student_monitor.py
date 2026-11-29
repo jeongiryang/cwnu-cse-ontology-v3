@@ -26,6 +26,19 @@ def compact(text):
     return re.sub(r"[\s*]+", "", unicodedata.normalize("NFKC", str(text)).casefold())
 
 
+def asks_for_missing_student_input(text):
+    """Accept a request for evidence or the department needed to establish personal audit scope."""
+    value=compact(text)
+    if re.search(r"(?:제출|첨부|업로드|제공)(?:할)?필요(?:가|는)?없|졸업(?:요건|조건)?(?:을|은|이)?(?:이미)?충족(?:했|됩|입|입니다)|졸업(?:이)?가능(?:합니다|해요)|졸업(?:을)?할수있습니다",value):
+        return False
+    subject=r"성적표|이수(?:과목|내역|목록)|수강(?:내역|이력|목록)|엑셀|이수기록|학과|소속"
+    action=(r"제공(?:해|하여|부탁|이필요)|보내(?:주|세)|올려|업로드(?:해|하여|가필요)|첨부(?:해|하여|가필요)|"
+            r"입력(?:해|하여|이필요)|제출(?:해|하여|이필요)|알려(?:주|줘)|필요|있어야|없(?:어|으니|어서)|"
+            r"확인(?:이필요|해주)|어느|어떤|무엇")
+    return any(re.search(action,clause) and re.search(subject,clause)
+               for clause in re.split(r"[.!?。！？\n]",value))
+
+
 def matches_term(term, value):
     expected = compact(term)
     number = re.fullmatch(r"(\d+)(학점|시간|시수)", expected)
@@ -87,6 +100,8 @@ def evaluate(case, row):
         return "review", [], "원문 대조 필요"
     value = compact(row["answer"])
     missing = []
+    if expect.get("missing_audit_input") and (row.get("upload") or not asks_for_missing_student_input(row["answer"])):
+        missing.append("개인 판정에 필요한 성적표·소속 요청")
     for group in expect.get("terms", []):
         options = group if isinstance(group, list) else [group]
         if not any(matches_term(s, value) for s in options):

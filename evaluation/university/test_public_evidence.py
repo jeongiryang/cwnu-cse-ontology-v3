@@ -17,6 +17,14 @@ class PublicEvidence(unittest.TestCase):
         self.assertEqual(HandbookSections.include_exception_headings(table,["p2:b6","p3:b5"]),
                          ["p2:b4","p2:b6","p3:b5"])
 
+    def test_missing_record_gate_recognizes_the_object_and_request(self):
+        from evaluation.student_monitor import asks_for_missing_student_input
+        self.assertTrue(asks_for_missing_student_input("판정을 위해 학과, 입학년도, 이수유형, 본인 이수내역 정보를 제공해 주세요."))
+        self.assertTrue(asks_for_missing_student_input("어느 학과에 소속되어 있으신가요?"))
+        self.assertFalse(asks_for_missing_student_input("학생께서 제공한 이수내역으로 졸업요건을 충족했습니다."))
+        self.assertFalse(asks_for_missing_student_input("성적표 제출할 필요가 없습니다. 졸업이 가능합니다."))
+        self.assertFalse(asks_for_missing_student_input("성적표에 학과가 나옵니다."))
+
     def test_ranked_points_cite_the_matching_row_even_in_a_short_answer(self):
         from curriculum.citations import answer_sources
         rows=[{"id":"a","text":"구분=2등 | 상한점수=15점"},{"id":"b","text":"구분=3등이하 | 상한점수=10점"}]

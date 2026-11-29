@@ -218,25 +218,7 @@
     "question": "제 성적표로 졸업 요건을 충족했나요?",
     "same_room": true,
     "expect": {
-      "terms": [
-        [
-          "성적표",
-          "이수내역",
-          "엑셀",
-          "학과",
-          "소속"
-        ],
-        [
-          "필요",
-          "올려",
-          "첨부",
-          "확인",
-          "무엇",
-          "어떤",
-          "어느",
-          "알려"
-        ]
-      ],
+      "missing_audit_input": true,
       "no_history": true,
       "forbidden": [
         "충족입니다",
