@@ -46,8 +46,10 @@ def ledger_statement_matches(data, text):
             return denied and not uncertain
         if state=="이수 기록 없음":
             missing=re.search(r"미이수|미기재|누락|빠[지진졌져]|(?:기록|내역|등재|이수행|인정행)(?:이|에|되어|되지|되지않아)?(?:없|않|되지않)|확인되지않|찾을수없",value)
-            if not data.get("전체내역") and re.search(r"졸업할수없|졸업불가|미이수확정",value):return False
-            return bool(missing) and not (data.get("전체내역") and uncertain and re.search("통과여부|이수여부|확정여부",value))
+            complete=data.get("제출한 전체 이수 내역에서의 결과")=="미이수" or data.get("전체내역")
+            positive=re.search(r"(?:이수|인정|통과|취득|등재|기재|포함)(?:된것으로|한것으로|했습니다|하였습니다|되었(?:습니다|으나|으며)|됐(?:습니다|지만)|되어있(?:습니다|으나))",value)
+            if positive or not complete and re.search(r"졸업할수없|졸업불가|미이수확정",value):return False
+            return bool(missing) and not (complete and uncertain and re.search("통과여부|이수여부|확정여부",value))
         if state=="최종 인정행 확인 필요":
             return bool(re.search(r"확인|미확정|보류",value)) and not re.search(r"졸업불가|미이수확정",value)
     decisions = data.get("판정 항목별 결과")
@@ -1355,8 +1357,12 @@ def zero_credit_ledger_sections(question, facts, requested):
         data={"0학점 필수 과목":name,"0학점 필수의 파일상 이수 상태":state}
         instruction="파일에서 확인한 과목명과 그 이수 상태만 한 문장으로 답한다."
         if state=="이수 기록 없음":
-            data["전체내역"]=bool(facts.get("전체내역"))
-            instruction+=(" 전체 내역에서 이수 기록이 빠졌음을 밝힌다." if data["전체내역"] else " 부분 내역에서 확인되지 않았음을 밝힌다.")
+            if facts.get("전체내역"):
+                data["제출한 전체 이수 내역에서의 결과"]="미이수"
+                instruction+=" 전체 성적표에서 어느 과목이 미이수인지 쓴다."
+            else:
+                data["제출한 성적표의 범위"]="부분 내역"
+                instruction+=" 부분 내역에서 확인되지 않았음을 밝힌다."
         sections.append((instruction,data,[name,options[state]]))
     total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
     if total is not None:

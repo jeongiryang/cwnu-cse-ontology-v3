@@ -38,6 +38,10 @@ class AuditDecisions(unittest.TestCase):
         absent={"0학점 필수의 파일상 이수 상태":"이수 기록 없음","전체내역":False}
         self.assertTrue(ledger_statement_matches(absent,"파일에서 해당 과목의 이수 기록이 없습니다."))
         self.assertFalse(ledger_statement_matches(absent,"이 과목은 이미 이수했습니다."))
+        complete={**absent,"제출한 전체 이수 내역에서의 결과":"미이수"}
+        self.assertTrue(ledger_statement_matches(complete,"제출한 전체 성적표에서 A과목은 미이수 상태입니다."))
+        self.assertFalse(ledger_statement_matches(complete,"이수 기록이 없으나 전체 내역에는 이수된 것으로 확인됩니다."))
+        self.assertFalse(ledger_statement_matches(complete,"전체 내역에 포함되었으나 이수 기록은 없습니다."))
         self.assertFalse(ledger_statement_matches(absent,"이수 기록이 없어 졸업 불가입니다."))
 
     def test_raw_and_capped_general_credits_reach_the_writer_with_course_details(self):
