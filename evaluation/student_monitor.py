@@ -29,7 +29,7 @@ def compact(text):
 def asks_for_missing_student_input(text):
     """Accept a request for evidence or the department needed to establish personal audit scope."""
     value=compact(text)
-    if re.search(r"(?:제출|첨부|업로드|제공)(?:할)?필요(?:가|는)?없|졸업(?:요건|조건)?(?:을|은|이)?(?:이미)?충족(?:했|됩|입|입니다)|졸업(?:이)?가능(?:합니다|해요)|졸업(?:을)?할수있습니다",value):
+    if re.search(r"(?:제출|첨부|업로드|제공)(?:할)?필요(?:가|는)?없|졸업(?:요건|조건)?(?:을|은|이)?(?:이미)?충족(?:했습니다|하였습니다|합니다|해요|했어요|됩니다|입니다|했으며|했고|되었습니다)|졸업(?:이)?가능(?:합니다|해요)|졸업(?:을)?할수있습니다",value):
         return False
     subject=r"성적표|이수(?:과목|내역|목록)|수강(?:내역|이력|목록)|엑셀|이수기록|학과|소속"
     action=(r"제공(?:해|하여|부탁|이필요)|보내(?:주|세)|올려|업로드(?:해|하여|가필요)|첨부(?:해|하여|가필요)|"
