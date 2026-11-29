@@ -1235,6 +1235,8 @@ class UniversityKnowledge:
                 if shifts:=set(plan["subjects"]) & self.session_profiles.keys():
                     rows=[k for k in rows if self.session_labels.get(k) in shifts or self.units[k]["department"] in plan["subjects"]]
             else:rows=plan.get("ids",[])
+            if op=="chapter_rule" and "passage_ranges" in plan:
+                rows=self.handbook.include_exception_headings(rows)
             rows=list(dict.fromkeys(part for k in rows for part in self.category_fragments.get(k,(None,(k,)))[1]))
             rows=self.offering_source_ids(rows)
             if "competency" in plan.get("fields",()) or "competency" in plan.get("additional_columns",()):

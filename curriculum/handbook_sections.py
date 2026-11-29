@@ -624,6 +624,28 @@ class HandbookSections:
                     "passage_ranges":[(s["start"],s["end"]) for s in scopes]}
         return None
 
+    def include_exception_headings(self, keys):
+        """Keep the governing sentence when a numbered list of exceptions spans graph nodes."""
+        result=[]
+        for key in keys:
+            prefix,sep,index=key.rpartition(":b")
+            body=self.units.get(key,{}).get("text","").lstrip()
+            if sep and index.isdecimal() and body and "①"<=body[0]<="⑳":
+                cursor=int(index)-1
+                marker=ord(body[0])-1
+                while marker>=ord("①") and cursor>0:
+                    previous=self.units.get(f"{prefix}:b{cursor}",{}).get("text","").lstrip()
+                    if not previous.startswith(chr(marker)):break
+                    cursor-=1
+                    marker-=1
+                if marker<ord("①"):
+                    heading=f"{prefix}:b{cursor}"
+                    caption=self.units.get(heading,{}).get("text","")
+                    if re.search(r"(?:제외|예외)",caption) and (body[0] in caption or re.search("다음|아래|각 호",caption)):
+                        result.append(heading)
+            result.append(key)
+        return list(dict.fromkeys(result))
+
     def related_passages(self, plan, rows):
         question=plan.get("question","")
         if not question or not rows:

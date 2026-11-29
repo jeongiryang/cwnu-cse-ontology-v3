@@ -8,6 +8,15 @@ from curriculum import registration
 
 
 class PublicEvidence(unittest.TestCase):
+    def test_numbered_exceptions_recover_the_governing_graph_paragraph(self):
+        from curriculum.handbook_sections import HandbookSections
+        table=SimpleNamespace(units={"p2:b4":{"text":"다음 ①과 ②는 제외한다."},
+                                     "p2:b5":{"text":"① A와 B 사이의 전공"},
+                                     "p2:b6":{"text":"② C와 D 사이의 전공\n• 신청 자격\n추천을 받은 자"},
+                                     "p3:b4":{"text":"일반 안내"},"p3:b5":{"text":"① 같은 번호의 다른 목록"}})
+        self.assertEqual(HandbookSections.include_exception_headings(table,["p2:b6","p3:b5"]),
+                         ["p2:b4","p2:b6","p3:b5"])
+
     def test_ranked_points_cite_the_matching_row_even_in_a_short_answer(self):
         from curriculum.citations import answer_sources
         rows=[{"id":"a","text":"구분=2등 | 상한점수=15점"},{"id":"b","text":"구분=3등이하 | 상한점수=10점"}]

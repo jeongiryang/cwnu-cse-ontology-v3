@@ -32,19 +32,22 @@ def ledger_statement_matches(data, text):
     if "성적표의 단일 학점 요건" in data:
         negative=bool(re.search(r"미충족|불충족|미달|충족(?:하지|되지)(?:는)?(?:않|못)|충족할수없|충족못|부족(?:합|하|한)|모자랍",value))
         return negative==(data["판정"]=="미충족")
+    if "성적표와 대조한 과목별 편성값" in data:
+        return not re.search(r"(?:수강|선택|이수|신청)(?:해|하여|하셔)야|반드시.{0,12}(?:수강|이수|신청)", value)
     if "0학점 필수의 파일상 이수 상태" in data:
         state=data["0학점 필수의 파일상 이수 상태"]
         # Whitespace normalization joins the adverb in '이미 이수' into the negative token '미이수'.
         value=value.replace("이미이수","이수")
         denied=bool(re.search(r"미이수|미통과|불인정|제외|이수(?:하지|되지|하지는)(?:않|못)|통과하지(?:않|못)|인정되지않",value))
+        uncertain=bool(re.search(r"확인(?:되지않|할수없|하지못|하기어렵|하기힘|이필요)|알수없|미확정|판단할수없|여부는?불명",value))
         if state=="이수 인정":
-            return not denied
+            return not denied and not uncertain
         if state=="성적표에서 인정 제외":
-            return denied
+            return denied and not uncertain
         if state=="이수 기록 없음":
             missing=re.search(r"미이수|미기재|누락|빠[지진졌져]|(?:기록|내역|등재|이수행|인정행)(?:이|에|되어|되지|되지않아)?(?:없|않|되지않)|확인되지않|찾을수없",value)
             if not data.get("전체내역") and re.search(r"졸업할수없|졸업불가|미이수확정",value):return False
-            return bool(missing)
+            return bool(missing) and not (data.get("전체내역") and uncertain and re.search("통과여부|이수여부|확정여부",value))
         if state=="최종 인정행 확인 필요":
             return bool(re.search(r"확인|미확정|보류",value)) and not re.search(r"졸업불가|미이수확정",value)
     decisions = data.get("판정 항목별 결과")
@@ -875,7 +878,7 @@ def ordered_fields(question, rows):
 async def stream_source_fields(models, instruction, data, anchors, info):
     """Release the model's own text once all requested source fields have appeared."""
     required=source_labels(anchors)
-    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","판정 항목별 결과","성적표의 단일 학점 요건","0학점 필수의 파일상 이수 상태","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
+    if isinstance(data,dict) and any(k in data for k in ("같은 균형교양 영역","성적표와 대조한 과목별 편성값","판정 항목별 결과","성적표의 단일 학점 요건","0학점 필수의 파일상 이수 상태","졸업인증의 공식 결과","공란인 열","유학생 언어 인증",
                                                        "면제까지 추가로 필요한 점수","제출한 전체 내역의 이수 상태","응시한 회차의 결과",
                                                        "파일 전체의 기존 취득학점","이 활동의 이수 기준","영역별 최소학점","선택 가능한 시험별 면제 기준",
                                                        "열별 인원수","중복 이수행 위치","합산 가능한 교양 구분","전체 트랙에 적용할 학기 열","트랙별 전체 과목 수","주전공에서의 자동 전필 인정","조건에 맞는 과목 수","능력별로 요청한 값","목표까지 추가할 학점","계산된 부족학점","다른 사람의 자료 열람 기능","개인 성적표 판정을 지원하는 유일한 학과",
@@ -1162,6 +1165,8 @@ def ledger_extra_fields(extra):
     if not extra:
         return []
     anchors=[*extra,*(value for fields in extra.values() for value in fields.values())]
+    if any("이수구분" in field for fields in extra.values() for field in fields):
+        return [("각 과목의 편성표 이수구분과 표시된 값을 그대로 설명한다. 이수 의무를 추론하지 않는다.",{"성적표와 대조한 과목별 편성값":extra},anchors)]
     return [("추가로 질문한 편성표 값을 각 교과목과 연결해 짧게 답한다.",extra,anchors)]
 
 
@@ -1347,9 +1352,12 @@ def zero_credit_ledger_sections(question, facts, requested):
     sections=[]
     for name,state in selected.items():
         if state not in options:return []
-        data={"0학점 필수 과목":name,"0학점 필수의 파일상 이수 상태":state,"전체내역":bool(facts.get("전체내역"))}
-        sections.append(("파일에서 이 0학점 필수 과목을 통과했는지 과목명과 이수 상태를 답한다. 부분 자료에 행이 없으면 그 자료에서 확인할 수 있는 범위만 설명한다.",
-                         data,[name,options[state]]))
+        data={"0학점 필수 과목":name,"0학점 필수의 파일상 이수 상태":state}
+        instruction="파일에서 확인한 과목명과 그 이수 상태만 한 문장으로 답한다."
+        if state=="이수 기록 없음":
+            data["전체내역"]=bool(facts.get("전체내역"))
+            instruction+=(" 전체 내역에서 이수 기록이 빠졌음을 밝힌다." if data["전체내역"] else " 부분 내역에서 확인되지 않았음을 밝힌다.")
+        sections.append((instruction,data,[name,options[state]]))
     total=requested.get("파일 전체 졸업 인정 총학점",{}).get("인정학점")
     if total is not None:
         amount=f"{total:g}학점"

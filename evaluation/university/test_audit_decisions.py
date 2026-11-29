@@ -31,6 +31,10 @@ class AuditDecisions(unittest.TestCase):
         self.assertFalse(ledger_statement_matches(sections[0][1],"A과목은 학점 인정에서 제외됐습니다."))
         self.assertTrue(ledger_statement_matches(sections[1][1],"B과목은 파일에서 인정 제외됐습니다."))
         self.assertFalse(ledger_statement_matches(sections[1][1],"B과목은 통과했습니다."))
+        self.assertFalse(ledger_statement_matches(sections[1][1],"B과목은 제외이나 통과 여부는 확인할 수 없습니다."))
+        categories={"성적표와 대조한 과목별 편성값":{"A과목":{"이수구분":"전공선택"}}}
+        self.assertFalse(ledger_statement_matches(categories,"A과목은 전공선택으로 이수해야 합니다."))
+        self.assertTrue(ledger_statement_matches(categories,"A과목은 전공선택으로 편성됐습니다."))
         absent={"0학점 필수의 파일상 이수 상태":"이수 기록 없음","전체내역":False}
         self.assertTrue(ledger_statement_matches(absent,"파일에서 해당 과목의 이수 기록이 없습니다."))
         self.assertFalse(ledger_statement_matches(absent,"이 과목은 이미 이수했습니다."))
