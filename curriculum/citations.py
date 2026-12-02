@@ -103,6 +103,26 @@ def cited_evidence(trace, rows, answer):
     return sorted({r["page"] for r in selected})
 
 
+def withdrawal_provisions(question, rows):
+    """Bind a change of enrolment status and its stated credit effect to the same provision."""
+    q=norm(question)
+    actions=set(re.findall(r"포기|철회|취소|중단",q))
+    if len(actions)!=1 or not re.search(r"이수구분|학점|인정|어떻게(?:되|바뀌)|처리",q):
+        return []
+    if re.search(r"또한|동시에|그리고|각각|기간|비교|신청방법|절차",q):
+        return []
+    scopes={s for s in ("교직","복수전공","부전공","융합전공","연계전공","현장실습") if s in q}
+    action=next(iter(actions))
+    results=[]
+    for row in rows:
+        for line in row.get("text","").splitlines():
+            text=norm(line)
+            if (action in text and all(k in text for k in scopes)
+                    and re.search(r"인정|산입|처리|취득학점|이수구분",text)):
+                results.append({**row,"text":line.strip()})
+    return results
+
+
 def relevant_candidates(question, facts, verified_ids, *, track_subjects=(), tracks=()):
     """Route tags alone cannot establish that a ranked row concerns the student's subject."""
     clues=terms(question)-{"알려줘","알려주세요","가르쳐줘","뭐야","무엇","어떻게","얼마","되는지","있나요"}

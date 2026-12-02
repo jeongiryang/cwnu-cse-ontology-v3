@@ -431,6 +431,10 @@ def writer_input(question, payload, pages, interview=False):
                 "각 절이 말하는 자질과 능력, 행동, 지향하는 인물상을 한 문장으로 연결한다. 명칭의 목록이면 원문 표기를 모두 적는다.")
         return [{"role":"system","content":system},
                 {"role":"user","content":json.dumps({"학생이 질문한 내용":question,"답에 반영할 원문 내용":fields},ensure_ascii=False)}]
+    if clauses:=evidence.get("학적 변경에 따른 이수 처리 조항"):
+        return [{"role":"system","content":"학생이 묻는 학적 변경 조건과 그 경우의 이수 처리 결과를 해당 조항에 따라 간결하게 답한다. "
+                 "원문에 없는 변경이나 새 의무를 추론하지 않는다."},
+                {"role":"user","content":question+"\n"+json.dumps(clauses,ensure_ascii=False)}]
     if evidence.get("의무 여부를 물은 이수 권장 조항"):
         return [{"role":"system","content":"조회된 규정의 효력을 정확히 표현한다. 권장이라고 적힌 개수는 권장 수량으로 말한다. "
                  "권장을 의무나 최저 졸업요건으로 표현하지 않는다. 질문에 함께 묻는 내용도 해당 그래프 근거로 각각 답한다. "

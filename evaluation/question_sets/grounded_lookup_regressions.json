@@ -1,0 +1,106 @@
+[
+  {
+    "id": "printed-english",
+    "question": "중급독일어를 영어 이수계획서에 옮길 때 제목을 정확히 어떻게 적나요?",
+    "expect": {
+      "terms": [
+        "Middle Level German"
+      ],
+      "document": "university-2026",
+      "pages": [
+        89
+      ],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true,
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p89:t1:r12",
+          "page": 89
+        }
+      ]
+    }
+  },
+  {
+    "id": "only-named-row",
+    "question": "이수내역 정리 중인데 디지털제조공학(캡스톤디자 인)의 전공 구분만 복사하고 싶습니다.",
+    "expect": {
+      "terms": [
+        [
+          "전공선택",
+          "전선"
+        ]
+      ],
+      "document": "university-2026",
+      "pages": [
+        410
+      ],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true
+    }
+  },
+  {
+    "id": "code-and-credit",
+    "question": "제출 양식의 CODE/CREDIT 항목에 일본어강독과작문2는 각각 뭘 써야 되나요?",
+    "expect": {
+      "terms": [
+        "JPA0097",
+        "3학점"
+      ],
+      "document": "university-2026",
+      "pages": [
+        99
+      ],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true
+    }
+  },
+  {
+    "id": "qualification-placement",
+    "question": "전문자격에 필수라서 법령에 따라 한 현장실습이에요. 산학협력인증 현장실습으로도 인정되나요?",
+    "expect": {
+      "terms": [
+        [
+          "불인정",
+          "인정되지",
+          "인정하지",
+          "인정대상이아",
+          "인정받을수없",
+          "인정할수없",
+          "인정대상에서제외"
+        ]
+      ],
+      "document": "university-2026",
+      "pages": [
+        575
+      ],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true
+    }
+  },
+  {
+    "id": "withdrawal-credits",
+    "question": "교직을 중도 포기했는데 교육학 수업 들은 기록은 이수 구분이 어떻게 바뀌나요?",
+    "expect": {
+      "terms": [
+        "자유선택"
+      ],
+      "document": "university-2026",
+      "pages": [
+        561
+      ],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true,
+      "source_rows": [
+        {
+          "id": "cwnu:changwon:2026:p561:b14",
+          "page": 561
+        }
+      ]
+    }
+  }
+]

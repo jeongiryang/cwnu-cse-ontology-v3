@@ -1100,9 +1100,11 @@ class UniversityKnowledge:
 
     def retrieve_checked(self,plan,question):
         """On a weak or incomplete read, retry once using the student's named source and columns."""
-        from .citations import relevant_candidates
+        from .citations import relevant_candidates, withdrawal_provisions
 
         packet,rows=self.retrieve(plan)
+        if plan["op"] in ("search","chapter_rule") and (clauses:=withdrawal_provisions(question,rows)):
+            return {"학적 변경에 따른 이수 처리 조항":[r["text"] for r in clauses]},clauses,None
         if plan["op"]=="courses" and (hours:=compare_course_hours(question,packet.get("요청 과목의 편성표 값",[]))):
             packet["과목표 시수 비교"]=hours
         printed=packet.get("2026창원캠퍼스편람",[])
