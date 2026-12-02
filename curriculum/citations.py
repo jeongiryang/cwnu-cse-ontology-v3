@@ -54,7 +54,10 @@ def answer_sources(text, rows):
             best=max(matches,key=lambda pair:sum(len(w)/(1+frequency[w]) for w in pair[1]-covered))
             new=best[1]-covered
             if not new:break
-            if not covered or any(re.search(r"\d",w) or len(w)>=3 and frequency[w]<=1 for w in new):
+            # One incidental noun can also occur in an unrelated heading or example.
+            # A second page needs an identifiable value, or two new substantive anchors.
+            rare={w for w in new if len(w)>=3 and frequency[w]<=1}
+            if not covered or len(rare)>=2 or any(re.search(r"\d",w) for w in new):
                 support.add(best[0]["id"])
             covered.update(new)
             matches.remove(best)

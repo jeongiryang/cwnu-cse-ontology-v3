@@ -794,6 +794,14 @@ class HandbookSections:
                             criteria["학생이 제시한 TOPIK 등급"]=stated
                             criteria["제시한 등급의 공통 최소 기준 충족"]=stated>=criteria["최소 등급"]
                         packet["유학생 인증 판정 조항"]=criteria
+        q=norm(plan.get("question",""))
+        if rows and re.search("전부|모두|의무|필수|반드시|꼭|들어야|이수해야",q):
+            recommendations=[]
+            for r in rows:
+                for line in r["text"].splitlines():
+                    if re.search(r"(?:최소|이상|이하|중).{0,45}(?:이수|수강)\s*(?:하기를?\s*)?권장",line):
+                        recommendations.append({"원문":line.strip(),"쪽":r["page"]})
+            if recommendations:packet["의무 여부를 물은 이수 권장 조항"]=recommendations
         return packet
 
 

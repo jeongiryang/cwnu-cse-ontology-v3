@@ -431,6 +431,11 @@ def writer_input(question, payload, pages, interview=False):
                 "각 절이 말하는 자질과 능력, 행동, 지향하는 인물상을 한 문장으로 연결한다. 명칭의 목록이면 원문 표기를 모두 적는다.")
         return [{"role":"system","content":system},
                 {"role":"user","content":json.dumps({"학생이 질문한 내용":question,"답에 반영할 원문 내용":fields},ensure_ascii=False)}]
+    if evidence.get("의무 여부를 물은 이수 권장 조항"):
+        return [{"role":"system","content":"조회된 규정의 효력을 정확히 표현한다. 권장이라고 적힌 개수는 권장 수량으로 말한다. "
+                 "권장을 의무나 최저 졸업요건으로 표현하지 않는다. 질문에 함께 묻는 내용도 해당 그래프 근거로 각각 답한다. "
+                 "근거 링크는 시스템에서 따로 표시한다."},
+                {"role":"user","content":question+"\n"+json.dumps(evidence,ensure_ascii=False)}]
     if any(key in evidence for key in ("조회한 장","과정 개설 원표","과정 교육과정표의 과목별 행","교과목 개요","학과별 졸업논문 대체 요건","대화에서 학생이 지정한 순서의 과목")):
         system=("국립창원대 교육과정 조교다. 학생이 물은 각 항목의 결과와 필요한 조건만 자연스러운 한국어 한두 문장으로 답한다. "
                 "두 대상을 비교할 때도 수치와 결과부터 쓴다. 계산값이 있으면 그대로 사용한다. "
@@ -1263,12 +1268,17 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     if row:=evidence.get("요청한 단일 편성행의 열"):
         columns=row["요청한 열"]
         anchors=list(columns.values())
-        if "배점의 의미" in row:anchors.append(("평가","성적","시험"))
-        if "확인할 표현" in row:anchors.append(("제외","빼려","제외하려"))
-        instruction=("교육과정 학생에게 묻는 열과 그 값을 직접 짝지어 짧게 답한다. 원표의 영문명과 식별자는 그대로 쓰고, "
-                     "이름과 숫자를 다른 열로 바꾸지 않는다. 의미가 갈리면 근거에 명시한 조건을 함께 설명한다.")
-        async with aclosing(stream_source_fields(models,instruction,row,anchors,info)) as parts:
+        facts={"조회한 과목":row["조회한 과목"],"요청한 열":columns}
+        instruction=("학생이 물은 열 이름과 원표 값을 짝지어 간결한 한국어로 안내한다. "
+                     "영문명과 식별자는 정확하게 원표의 철자를 유지한다.")
+        if "확인할 표현" in row:instruction+=" 학생이 지정한 열을 추출한다는 뜻일 때의 값임을 밝힌다."
+        async with aclosing(stream_source_fields(models,instruction,facts,anchors,info)) as parts:
             async for part in parts:yield part
+        for key,topic in (("배점의 의미",("평가","성적","시험")),("확인할 표현",("제외","빼려","제외하려"))):
+            if key in row:
+                clarification={"학생의 표현":question,"추가로 알릴 점":row[key]}
+                yield " "+await generated_section(models,"앞 문장에서 편성값을 모두 답했다. 추가로 알릴 점만 한 문장으로 설명한다. "
+                      "표현에 두 뜻이 있으면 학생에게 다른 뜻을 의도했는지 묻는다.",clarification,[topic],info)
         return
     lookup=None
     if "lookup_answer" in models.roles:

@@ -50,6 +50,12 @@ def evidence_text(rows):
                                        "RETURN n.id AS id, n.text AS text, coalesce(n.page,n.excerpt_page) AS page, n.name AS name",
                                        ids=sorted(ids)):
                     cache[rec["id"]] = {"text": rec["text"] or rec["name"] or "", "page": rec["page"]}
+            windows={(e["id"],e["start"],e["end"]) for row in rows for e in row["trace"].get("evidence",[])
+                     if "start" in e and "end" in e}
+            for rec in session.run("UNWIND $spans AS h MATCH (p:UniversityPage {id:h.id}) "
+                    "RETURN h.id AS id,h.start AS start,h.end AS end,p.physical AS page,substring(p.text,h.start,h.end-h.start) AS text",
+                    spans=[dict(id=k,start=a,end=b) for k,a,b in sorted(windows)]):
+                cache[f'{rec["id"]}@{rec["start"]}-{rec["end"]}']={"page":rec["page"],"text":rec["text"]}
     finally:
         driver.close()
     return cache
@@ -73,7 +79,8 @@ def witness(row, mapping, cache):
     for e in row["trace"].get("evidence", []):
         rid = e.get("id", "")
         ids.append(rid)
-        text = cache.get(rid, {}).get("text", "")
+        cite_key=f'{rid}@{e["start"]}-{e["end"]}' if "start" in e and "end" in e else rid
+        text = cache.get(cite_key, {}).get("text", "")
         page = e.get("page") or cache.get(rid, {}).get("page")
         if row["sources"].get("document") == "excerpt":
             page = mapping.get(page, page)

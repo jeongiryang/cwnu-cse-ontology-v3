@@ -696,6 +696,9 @@ class UniversityKnowledge:
         title_only=bool(names and not codes and re.fullmatch(r"\s*(?:요|이요|이요\?|[?!.,。])*\s*",rest))
         if title_only:fields=["category","credits"]
         scope_text=rest.replace("각각","") if len(names)+len(codes)==1 and len(fields)>1 else rest
+        if len(names)+len(codes)==1 and fields and re.search("과목표|편성표|복사|기입|정리",scope_text):
+            # A document the student is transcribing into is not the requested data source.
+            scope_text=re.sub(r"(?:이수내역|성적표)(?:을|를|에|의)?(?=정리|입력|기입|옮|적)", "",scope_text)
         if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업인증|졸업요건|졸업학점|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|주관|성적|부전공",scope_text):return None
         if "졸업" in rest and not obligation:return None
         explicit=departments(self.knowledge,question)
@@ -1280,7 +1283,7 @@ class UniversityKnowledge:
             if op=="chapter_rule":
                 actual=[result[k] for k in rows if k in result]
                 packet=self.handbook.packet(plan,actual,departments(self.knowledge,plan.get("question","")))
-                if set(packet)=={"조회한 장","해당 장의 원문과 규정 표"}:
+                if set(packet)-{"의무 여부를 물은 이수 권장 조항"}=={"조회한 장","해당 장의 원문과 규정 표"}:
                     hits=self.handbook.related_passages(plan,actual)
                     if hits:
                         passages,pages=read_source_passages(s,hits)
