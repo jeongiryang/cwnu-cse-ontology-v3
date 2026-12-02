@@ -27,6 +27,12 @@ def terms(text):
 _RANK_POINTS = re.compile(r"(?<!\d)(\d+)\s*(?:등(?!급)|위)(?:(?!\d+\s*(?:등|위|점)).){0,36}?(\d+(?:\.\d+)?)\s*점")
 
 
+def missing_evidence_claim(text):
+    # A waiver of an obligation is a substantive claim even when the sentence ends in 없다.
+    without_obligation=re.sub(r"필요(?:가|는|도)?없", "불필요", norm(text))
+    return bool(_MISSING.search(without_obligation))
+
+
 def answer_sources(text, rows):
     """Choose evidence for each affirmative clause. Duplicate copies do not earn extra citations."""
     sources=[(r,norm(r["text"]),terms(r["text"])) for r in rows]
@@ -34,7 +40,7 @@ def answer_sources(text, rows):
     frequency=Counter(w for _,_,words in sources for w in words)
     for clause in re.split(r"[\n!?]+|(?<!\d)\.(?=\s|$)|(?<=다)\.\s*",text):
         normal=norm(clause)
-        if not normal or _MISSING.search(normal) or _NONCLAIM.search(normal):
+        if not normal or missing_evidence_claim(normal) or _NONCLAIM.search(normal):
             continue
         asked=terms(clause)
         ranks=set(_RANK_POINTS.findall(clause))
@@ -67,7 +73,7 @@ def answer_sources(text, rows):
 def catalogue_claim_sources(answer, rows):
     """Match the visible offering values to graph cells, including their units."""
     clauses=[part for part in re.split(r"[\n!?]+|(?<=다)\.\s*",answer)
-             if part and not _MISSING.search(norm(part)) and not _NONCLAIM.search(norm(part))]
+             if part and not missing_evidence_claim(part) and not _NONCLAIM.search(norm(part))]
     claims=" ".join(norm(part) for part in clauses)
     def english(text):
         return re.sub(r"[‐‑–—]","-"," ".join(unicodedata.normalize("NFKC",text).casefold().split()))

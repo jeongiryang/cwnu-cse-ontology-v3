@@ -26,6 +26,11 @@ class PublicEvidence(unittest.TestCase):
         self.assertFalse(asks_for_missing_student_input("성적표 제출할 필요가 없습니다. 졸업이 가능합니다."))
         self.assertFalse(asks_for_missing_student_input("성적표에 학과가 나옵니다."))
 
+    def test_an_exemption_cites_its_rule_but_an_absent_document_claim_does_not(self):
+        rows=[{"id":"r","text":"제2 표시과목의 교육봉사활동은 중복 이수할 필요가 없음."}]
+        self.assertEqual(answer_sources("제2 표시과목의 교육봉사활동은 중복 이수할 필요가 없습니다.",rows),rows)
+        self.assertEqual(answer_sources("표시과목의 교육봉사활동에 관한 자료가 없습니다.",rows),[])
+
     def test_ranked_points_cite_the_matching_row_even_in_a_short_answer(self):
         from curriculum.citations import answer_sources
         rows=[{"id":"a","text":"구분=2등 | 상한점수=15점"},{"id":"b","text":"구분=3등이하 | 상한점수=10점"}]
