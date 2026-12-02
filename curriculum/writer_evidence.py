@@ -1305,8 +1305,8 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     if row:=evidence.get("요청한 단일 편성행의 열"):
         columns=row["요청한 열"]
         anchors=list(columns.values())
-        facts={"조회한 과목":row["조회한 과목"],"요청한 열":columns}
-        instruction=("학생이 물은 열 이름과 원표 값을 짝지어 간결한 한국어로 안내한다. "
+        facts={"조회한 과목":row["조회한 과목"],"조회한 학수번호":row.get("조회한 학수번호"),"요청한 열":columns}
+        instruction=("학생이 물은 열 이름과 이미 확인한 원표 값을 짝지어 바로 답한다. 한글 과목명을 묻는 경우 학수번호와 한글명을 연결한다. "
                      "영문명과 식별자는 정확하게 원표의 철자를 유지한다.")
         if "확인할 표현" in row:instruction+=" 학생이 지정한 열을 추출한다는 뜻일 때의 값임을 밝힌다."
         async with aclosing(stream_source_fields(models,instruction,facts,anchors,info)) as parts:

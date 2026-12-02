@@ -102,7 +102,8 @@ def catalogue_columns(question, remainder, areas):
     """Interpret catalogue headings after removing printed course and department names."""
     fields=requested_course_fields(remainder,areas)
     equivalents={
-        "credits":r"(?:과목|교과목|이수|신청|취득(?:예정)?)단위",
+        "name":r"(?:국문|한글|우리말|한국어).{0,10}(?:교과|과목|수업|강좌|이름|명칭|제목)|(?:국문|한글)명",
+        "credits":r"(?:과목|교과목|이수|신청|인정|취득(?:예정)?)단위",
         "year":r"몇년차|편성(?:시점|시기)|이수시기",
         "term":r"편성(?:시점|시기)|이수시기",
         "category":r"이수(?:종류|분류)|분류(?:가|는|명)|필수.{0,16}선택|선택.{0,16}필수|전공.{0,10}(?:의무|고르는)|의무.{0,12}전공",
@@ -119,6 +120,8 @@ def catalogue_columns(question, remainder, areas):
                         ("theory_hours",r"(?<![a-z])lecture\s*hours?"),
                         ("practical_hours",r"(?<![a-z])(?:laboratory|practice|lab)\s*hours?")):
         if re.search(pattern,question,re.I|re.ASCII) and key not in fields:fields.append(key)
+    if "name" in fields and re.search(r"(?:영문|영어)(?:과목|교과목)?(?:명|이름|표기)?(?:이|을|가|은)?(?:아니라|말고|빼고|제외)",remainder):
+        fields=[key for key in fields if key!="english"]
     if re.search(r"(?:두(?:종류|가지|열|칸)|양쪽).{0,10}시수|시수.{0,10}(?:두종류|두가지|두칸)",remainder):
         fields.extend(key for key in ("theory_hours","practical_hours") if key not in fields)
     if not re.search(r"몇주|주수|기간|주동안",remainder) and "practical_weeks" in fields:
@@ -1184,7 +1187,7 @@ class UniversityKnowledge:
                 if re.search(r"만빼(?:줘|주|달)",wording) and len(requested)>1:
                     hint["확인할 표현"]="지정한 열만 추출한다는 뜻이라면 그 값을 안내하고, 두 열을 제외하려는지 확인"
                 if all(key in {COURSE_FIELDS[k] for k in requested} for key in fields):
-                    packet["요청한 단일 편성행의 열"]={"조회한 과목":printed[0].get("과목명"),"요청한 열":requested,**hint}
+                    packet["요청한 단일 편성행의 열"]={"조회한 과목":printed[0].get("과목명"),"조회한 학수번호":printed[0].get("학수번호"),"요청한 열":requested,**hint}
 
         if plan["op"]=="courses" and (requested_titles:=titles_requested_by_code(question,printed)):
             packet["학수번호별 요청 명칭"]=requested_titles
