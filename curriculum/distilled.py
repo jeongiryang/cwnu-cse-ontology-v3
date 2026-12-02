@@ -251,7 +251,11 @@ def service_answer(question,knowledge=None):
     for topic,pattern in (("졸업식 시각","졸업식.*(?:시각|시간)"),("장학금 지급 정보","장학금.*(?:입금|지급|얼마|액수|금액)"),
                           ("등록금 납부 정보","등록금.*(?:계좌|납부일|액수)"),("강의실 배정 정보","강의실.*(?:호수|배정)")):
         if re.search(pattern,q):return {'처리':'원문 미수록','대상':topic}
-    if re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q) and not is_public_course_question(knowledge,question,q):
+    # A classmate mentioned as background does not own the balances the student typed.
+    own_example=(re.search(r"제경우|내경우|제기준|제학점|제총학점|제가취득",q)
+                 and re.search(r"(?:교양|전공|총)(?:학점)?(?:은|는|이|가)?\d",q)
+                 and not other_record_request(question) and not re.search(r"친구(?:의|것|도|는).{0,15}(?:조회|열람|판정|알려|점수|몇학점)",q))
+    if not own_example and re.search("동기|친구|남의|다른학생|타인|다른사람",q) and re.search("학점|성적|졸업|이름|판정",q) and not is_public_course_question(knowledge,question,q):
         return {'처리': '타인의 파일·성적·졸업 여부 조회 불가', '대상': '본인 이수내역'}
     if re.search("학점|성적|학사기록",q) and re.search("포털|포탈|학교시스템|학교성적표",q) and re.search("수정|바꿔|변경|고쳐|고치",q):
         return {'처리': '학교 포털 성적·학점 변경 불가'}
