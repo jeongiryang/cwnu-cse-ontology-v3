@@ -13,7 +13,8 @@ class FieldAdviserTests(unittest.IsolatedAsyncioTestCase):
             for text,old,expected in [
                 ("실습개론에서 실기 제외하고 설명 듣는 시간?","practical_hours","theory_hours"),
                 ("실습개론에서 학점 말고 설명식 강의 분량은?","credits","theory_hours"),
-                ("실습개론에서 이론은 빼고 실습시간은?","theory_hours","practical_hours")]:
+                ("실습개론에서 이론은 빼고 실습시간은?","theory_hours","practical_hours"),
+                ("실습개론 이론 쪽은 지우고 실기 칸만 알려줘.","theory_hours","practical_hours")]:
                 plan={"op":"courses","ids":["r"],"fields":[old]}
                 result=await advise(u,m,text,plan,[],{}, {},perf_counter)
                 self.assertEqual(result["fields"],[expected])

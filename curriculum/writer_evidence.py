@@ -921,10 +921,11 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         for label in ("학점·과목 이수요건","졸업인증"):
             if label in summary:
                 state=summary[label]
-                data={"판정 대상":label,"결과":state}
+                data={"판정 항목별 결과":{label:state}}
                 if label=="졸업인증":data["확인 자료"]="대학의 공식 졸업인증 처리 결과"
-                instruction="지정된 판정 대상과 결과를 그 대상의 이름으로 짧게 안내한다. 이수 판정과 공식 졸업인증을 섞지 않는다."
-                yield "\n"+await generated_section(models,instruction,data,[label,state],info)
+                anchor="졸업인증" if label=="졸업인증" else ("이수요건","이수조건")
+                instruction="지정된 항목의 이름과 계산된 상태를 짧게 안내한다. 다른 판정 항목은 언급하지 않는다."
+                yield "\n"+await generated_section(models,instruction,data,[anchor],info)
         if missing:=summary.get("파일에서 확인되지 않은 전공필수"):
             yield "\n"+await generated_section(models,"모든 누락 과목명을 제시한다. 일부 파일이면 파일에 기록이 없다는 범위로 한정한다.",
                                               {"필수과목":missing,"전체 내역":summary["전체 내역 제출"]},missing,info,budget=200)
@@ -962,9 +963,9 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
             and not any("비교" in key or "합산" in key or "합계" in key for key in evidence)
             and all(isinstance(hours[0].get(key),(int,float)) for key in ("이론시수","실기시수"))):
         row=hours[0]
-        data={"과목명":row["과목명"],"항목별 주당 수업시수":{key:row[key] for key in ("이론시수","실기시수")}}
+        data={"항목별 주당 수업시수":{key:row[key] for key in ("이론시수","실기시수")}}
         instruction="해당 과목의 이론·실기 두 열을 각각 열 이름, 숫자, 단위 순으로 답한다. 0인 열도 표시한다."
-        yield await generated_section(models,instruction,data,[row["과목명"],("이론","강의"),("실기","실습")],info)
+        yield await generated_section(models,instruction+" 과목을 다시 호명하지 않고 두 값만 안내한다.",data,[("이론","강의"),("실기","실습")],info)
         return
     result=evidence.get("계산·조회결과",{})
     if areas:=result.get("교양 잔여 이수를 허용하는 구분"):

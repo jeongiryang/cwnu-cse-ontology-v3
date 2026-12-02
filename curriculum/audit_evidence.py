@@ -59,7 +59,7 @@ def requested_ledger_summary(question, ledger):
     q=norm(question)
     rules={r["key"]:r for r in ledger.get("rules",())}
     total=rules.get("total",{}).get("earned")
-    asks_total=re.search(r"(?:인정|집계|취득|총)(?:된)?(?:총량|총?학점)|학점(?:의)?(?:합계|합산)|총(?:인정)?학점|셀수있는학점",q)
+    asks_total=re.search(r"(?:인정|집계|취득|총)(?:된)?(?:총량|총?학점)|학점(?:의)?(?:합계|합산|총합)|(?:인정(?:되는|된)?|취득한)?전체학점|총(?:인정)?학점|셀수있는학점",q)
     coursework=re.search(r"(?:학점과?과목|학점·과목|이수)(?:요건|기준)|졸업(?:요건|이|을)?(?:을|까지|도)?확정|이수요건판정",q)
     certification=re.search(r"졸업(?:자격)?인증|인증(?:의)?(?:공식|처리|확인상태)|졸업(?:이|도|이이미)?확정",q)
     if total is None or not asks_total or not (coursework or certification):return None

@@ -6,8 +6,13 @@ import re
 from .university_graph import norm
 
 
+LANGUAGE_COURSE_RULE = re.compile(r"(?:단일|동일)\s*외국어\s*교육과정\s*\d+(?:\.\d+)?\s*시간\s*(?:이상|초과)\s*이수")
+
+
 def policy_subject(question):
     q=norm(question)
+    if re.search(r"(?:외국어|어학)(?:교육)?(?:과정|강좌)",q) and "시간" in q and re.search(r"인증|이수|합산|더해|합쳐|신청|충족",q):
+        return "외국어 교육과정 이수 기준"
     if re.search("로마자|선후수",q) and re.search("과목명|강좌이름|과목이름|숫자|표기|단계",q):
         return "강좌 단계 표기"
     if re.search("학수번호|교과목코드|과목번호|과목.{0,10}(?:숫자|영문)",q) and re.search("몇자리|네자리|일곱자리|자리수|형식|구성|자리로만",q):
@@ -52,6 +57,8 @@ class HandbookProvisions:
                 self.sources["교원자격과 졸업소요학점"].append(key)
             elif chapter=="다전공 및 모듈형 교육과정" and ("편입생은복수전공불가" in t or "신청자격" in t and "소속학과" in t and "복수전공" in t):
                 self.sources["복수전공 지원 자격"].append(key)
+            elif chapter=="졸업" and LANGUAGE_COURSE_RULE.search(row["text"]):
+                self.sources["외국어 교육과정 이수 기준"].append(key)
             elif chapter=="졸업" and "졸업요건" in t and "졸업인증제를모두통과" in t:
                 self.sources["졸업의 공통 요건"].append(key)
             elif chapter=="교양 교육과정" and "예술대학" in t and "까지인정" in t and "초과" in t:
@@ -83,6 +90,7 @@ class HandbookProvisions:
             elif subject=="전적대 동일과목과 전공필수":match=re.search(r"학과\s*\(부\).*?동일과목.*?지정하여\s*이수하게\s*할\s*수\s*있음",t)
             elif subject=="복수전공 지원 자격":
                 match=re.search(r"(?:최소전공학점제.*?편입생은\s*복수전공\s*불가|\d+개\s*학기\s*이상\s*이수하고.*?추천을\s*받은\s*자)",t)
+            elif subject=="외국어 교육과정 이수 기준":match=LANGUAGE_COURSE_RULE.search(t)
             elif subject=="졸업의 공통 요건":match=re.search(r"졸업에\s*필요한.*?모두\s*통과하여야\s*함",t)
             elif subject=="교양 인정 상한":match=re.search(r"교양과목의\s*이수학점은.*?까지\s*인정한다",t)
             else:match=re.search(r"\d+학년\s*진급.*?배정(?:가능\s*인원.*?순차적으로\s*배정)?",t)

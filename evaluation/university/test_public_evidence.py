@@ -236,6 +236,25 @@ class PublicEvidence(unittest.TestCase):
         self.assertTrue(ledger_statement_matches(mixed,"졸업인증은 확인이 필요하고 이수요건은 미충족입니다."))
         self.assertFalse(ledger_statement_matches(same,"이수요건 또는 졸업인증 중 한 가지만 확인이 필요합니다."))
 
+    def test_file_sum_remains_known_when_certification_is_pending(self):
+        from curriculum.audit_evidence import requested_ledger_summary
+        ledger={"coursework_status":"확인 필요","graduation_certification":{"status":"확인 필요"},
+                "rules":[{"key":"total","earned":12}],"record_complete":False}
+        facts,_,_=requested_ledger_summary("인정되는 전체 학점, 이수요건 판정, 졸업인증을 따로 부탁해요.",ledger)
+        self.assertEqual(facts["파일에서 질문한 판정 항목"],
+                         {"파일에서 확인된 총 인정학점":12,"전체 내역 제출":False,"학점·과목 이수요건":"확인 필요","졸업인증":"확인 필요"})
+
+    def test_language_completion_threshold_comes_from_the_retrieved_provision(self):
+        from curriculum.handbook_provisions import HandbookProvisions, policy_subject
+        row={"kind":"본문","chapter":"졸업","text":"외국어 이수 기준: 단일 외국어 교육과정 70시간 이상 이수","id":"p:b"}
+        rules=HandbookProvisions({"p:b":row})
+        question="외국어 교육과정 이수 시간은 두 언어를 합산해도 돼요?"
+        plan=rules.plan(policy_subject(question),question,[])
+        packet,used=rules.packet(plan,[row])
+        self.assertEqual(used,[row])
+        self.assertEqual(packet["질문의 대상과 일치한 편람 조항"]["편람에서 확인한 조항"],["단일 외국어 교육과정 70시간 이상 이수"])
+        self.assertEqual(registration.registration_field("수강정정 마지막 날이 금요일인가요?"),"학기별 신청 일정")
+
     def test_private_tuition_records_do_not_inherit_a_major_requirement_citation(self):
         from curriculum.distilled import record_service
         for question in ("이번 수업료 고지서에 청구된 차액을 계산해 주세요.",

@@ -5,7 +5,7 @@ from .university_graph import norm
 
 
 TOPIC = re.compile(r"수강(?:신청|변경|정정|취소)")
-CALENDAR = re.compile(r"기간|일정|날짜|언제|며칠|마감|몇월|몇일|시작일|종료일")
+CALENDAR = re.compile(r"기간|일정|날짜|언제|며칠|마감|몇월|몇일|시작일|종료일|마지막날|첫날|[월화수목금토일]요일")
 DATE = re.compile(r"\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*[./-]\s*\d{1,2}\s*(?:[.(~부터]|까지|일)")
 STEPS = re.compile(r"절차|방법|어디서|어디에서|사이트|어떻게신청")
 RULE_TOPICS = {

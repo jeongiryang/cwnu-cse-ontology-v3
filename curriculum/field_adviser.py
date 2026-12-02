@@ -7,17 +7,17 @@ def contrasted_hours(question, plan, university):
     if not plan or plan.get("op")!="courses" or not plan.get("ids") or plan.get("course_obligation"):
         return None
     text=re.sub(r"\s+","",question)
-    if not re.search("제외|말고|빼고",text):return None
+    if not re.search("제외|말고|빼고|지우고",text):return None
     if len({university.units[key].get("code") for key in plan["ids"]})!=1:return None
     for key in plan["ids"]:
         title=re.sub(r"\s+","",university.units[key].get("name") or "")
         if title:text=text.replace(title,"")
-    match=re.search(r"(?P<column>이론|강의|실기|실습|학점)(?:시수|시간|수업)?(?:은|는|을|를)?(?:제외(?:하고|한|해)?|말고|빼고)",text)
+    match=re.search(r"(?P<column>이론|강의|실기|실습|학점)(?:시수|시간|수업|쪽|칸)?(?:은|는|을|를)?(?:제외(?:하고|한|해)?|말고|빼고|지우고)",text)
     if not match:return None
     excluded={"이론":"theory_hours","강의":"theory_hours","실기":"practical_hours","실습":"practical_hours","학점":"credits"}[match["column"]]
     rest=text[:match.start()]+text[match.end():]
     requests={"theory_hours":r"이론|강의식|설명식(?:수업|강의)|(?:강의|설명)(?:를|을)?듣는",
-              "practical_hours":r"실[기습](?:수업|시수|시간|분량|에|은|는|이|가)|직접(?:해보|연습|실습|제작)"}
+              "practical_hours":r"실[기습](?:수업|시수|시간|분량|칸|쪽|에|은|는|이|가)|직접(?:해보|연습|실습|제작)"}
     requested=[field for field,pattern in requests.items() if field!=excluded and re.search(pattern,rest)]
     if not requested:return None
     remove={excluded}
