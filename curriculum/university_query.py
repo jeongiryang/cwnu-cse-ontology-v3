@@ -1196,7 +1196,9 @@ class UniversityKnowledge:
             fields=plan.get("fields") or []
             simple={"code","name","english","category","credits","year","term"}
             wording=norm(question)
-            complex_request=re.search(r"선수|이수의무|재이수|재수강|대체|폐지|인정|자격|부족|차이|합산|근거|예외|면제|총점|성적비율|강의실|담당교수",wording)
+            # A student's reason for filling in a form does not change its requested columns.
+            requested_wording=re.sub(r"(?:총점|시험점수)(?:을|를)?(?:맞추|채우|관리하|계산하)(?:기위해(?:서)?|려고|려면|려는데)", "", wording)
+            complex_request=re.search(r"선수|이수의무|재이수|재수강|대체|폐지|인정|자격|부족|차이|합산|근거|예외|면제|총점|성적비율|강의실|담당교수",requested_wording)
             if (fields and set(fields)<=simple and not complex_request and
                     not any(plan.get(k) for k in ("verify_offering","course_obligation","home_recognition","student_year","credit_sum"))):
                 cells=packet["같은 편성행의 확인 가능한 열"]

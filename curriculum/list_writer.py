@@ -96,16 +96,17 @@ def checklist_sections(question, facts):
                 return []
             choices[area]=rule["이수학점"]
     elective=facts["학점배분표상 전공선택 합계"]
-    second=CatalogueSection("전공선택·기초교양",{"전공선택":f"{elective}학점","지정 필수 교양":fixed,
+    major_choice=CatalogueSection("전공선택",{"전공선택 이수 학점":f"{elective}학점"},checks=[rf"(?<!\d){elective}학점"])
+    foundation=CatalogueSection("기초교양",{"지정 필수 교양":fixed,
                             "각 영역에서 1과목씩 선택":{name:f"{amount}학점" for name,amount in choices.items()}},fixed,
-                            [rf"(?<!\d){elective}학점",MANDATORY,*([ONE_EACH] if choices else [])],pairs=choices)
+                            [MANDATORY,*([ONE_EACH] if choices else [])],pairs=choices)
     balanced=facts["균형교양"]; residual=facts["교양잔여 선택학점"]
     count=len(balanced["영역"])
     last=CatalogueSection("균형교양·교양잔여",{"균형교양 최소 학점":balanced["학점"],
                           "영역 수":count,"이수 방법":balanced["방법"],"교양 잔여 선택 학점":residual},checks=[
                           rf"(?<!\d){balanced['학점']}학점",rf"(?<!\d){residual}학점",
                           rf"(?<!\d){count}(?:개)?영역",ONE_EACH])
-    return [first,second,last]
+    return [first,major_choice,foundation,last]
 
 
 SYSTEM = ("교육과정 조교다. 요청한 제목마다 학생에게 보일 한국어 설명을 하나의 JSON 문자열에 쓴다. "
