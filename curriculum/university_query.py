@@ -480,7 +480,7 @@ class UniversityKnowledge:
         wording=norm(question)
         for title in titles:wording=wording.replace(title," ")
         if (not re.search("각각|두(?:개|줄|수업|과목|강좌)|짝지|같은|서로|합계|합산|앞과목|뒤과목|원래순서",wording)
-                or re.search("성적표|재수강|대체|전환|승인|면제|상한|미이수|요건|선수|선발|인증|폐지|담당교수|실시간|잔여석|경과|주차|소계에서|제외|수강제한",wording)):
+                or re.search("성적표|재수강|대체|전환|승인|면제|상한|미이수|요건|선수|선발|인증|폐지|담당교수|실시간|잔여석|경과|주차|소계에서|제외|수강제한|겹치|겹칠|겹친|교집합|동시에들",wording)):
             return None
         fields=catalogue_columns(question,wording,self.liberal_areas)
         if not fields:return None
