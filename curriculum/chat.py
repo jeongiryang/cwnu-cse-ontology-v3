@@ -220,8 +220,11 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 # Registration rows were selected for the exact requested property. Their
                 # printed headings also establish the topics offered in a clarification.
                 evidence_text=rows if plan["op"]=="search" else None
-                if plan["op"]=="chapter_rule" and plan.get("passage_ranges")==[]:
-                    # Page locators record a citation but carry no text to match against claims.
+                if plan["op"]=="chapter_rule" and "조회한 장" in packet and "해당 장의 원문과 규정 표" in packet:
+                    # A ranked chapter is a set of candidate rows. Attribute the actual
+                    # answer to the table cells and bounded graph passages it used.
+                    evidence_text=[r for r in rows if r.get("text")]
+                elif plan["op"]=="chapter_rule" and plan.get("passage_ranges")==[]:
                     evidence_text=[r for r in rows if r.get("text")] or None
                 if plan["op"]=="course_scope":pages,evidence_text=course_scope_sources(university,plan,packet,rows,trace)
                 async for event in stream_with_sources(models,question,packet,pages,trace,timings,elapsed,evidence_text):

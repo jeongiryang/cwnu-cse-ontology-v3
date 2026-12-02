@@ -68,7 +68,7 @@ def exact_p(left, right):
 
 def aggregate(rows):
     result = {}
-    for arm in ("distilled","basic","none"):
+    for arm in dict.fromkeys(r["arm"] for r in rows):
         selected = [r for r in rows if r["arm"] == arm]
         out = {k:sum(bool(r[k]) for r in selected) for k in
                ("correct","answer","intent","source","called","applied","fallback","error")}
@@ -86,7 +86,9 @@ def aggregate(rows):
 def run(root, strict):
     bank = {c["id"]:c for c in load(root / "sealed/heldout.json")}
     raw = [json.loads(l) for l in (root / "results/first-answers.jsonl").read_text(encoding="utf8").splitlines()]
-    assert len(raw) == len(bank)*3 and len({(r["id"],r["arm"]) for r in raw}) == len(raw)
+    modes=load(root / "results/started.json").get("arms",["distilled","basic","none"])
+    expected={(key,mode) for key in bank for mode in modes}
+    assert len(raw)==len(expected) and {(r["id"],r["arm"]) for r in raw}==expected
     directory = root / "review"
     mappings = load(directory / "id-map.json")
     judgements = {i["id"]:i for x in map(json.loads,(directory/"judgments.jsonl").read_text(encoding="utf8").splitlines())
@@ -143,10 +145,10 @@ def run(root, strict):
                 alarms.append([case,a["arm"]+"/"+b["arm"],"동일 답변 채점 불일치"])
     if strict and alarms:
         raise ValueError(f"{len(alarms)} unresolved review checks")
-    called_ids = {k for k,v in arms_by_id.items() if all(v[a]["called"] for a in ("distilled","basic"))}
-    applied_ids = {k for k,v in arms_by_id.items() if any(v[a]["applied"] for a in ("distilled","basic"))}
+    called_ids = {k for k,v in arms_by_id.items() if all(v[a]["called"] for a in modes if a!="none")}
+    applied_ids = {k for k,v in arms_by_id.items() if any(v[a]["applied"] for a in modes if a!="none")}
     pairs = {}
-    for a,b in combinations(("distilled","basic","none"),2):
+    for a,b in combinations(modes,2):
         wins = [k for k,v in arms_by_id.items() if v[a]["correct"] and not v[b]["correct"]]
         losses = [k for k,v in arms_by_id.items() if v[b]["correct"] and not v[a]["correct"]]
         pairs[a+"-"+b] = {"wins":wins,"losses":losses,"paired_exact_p":exact_p(len(wins),len(losses))}
@@ -157,7 +159,7 @@ def run(root, strict):
               "workbooks":aggregate([r for r in results if r["fixture"]]),
               "first_position":aggregate([r for r in results if r["order"]==1]),
               "paired":pairs, "catalogue_failures":{}, "structured_intent":{}, "categories":{}, "alarms":alarms}
-    for arm in ("distilled","basic","none"):
+    for arm in modes:
         rows = [r for r in results if r["arm"]==arm and r["source_id"]]
         indicated = [r for r in rows if r["called"]]
         failures = Counter()

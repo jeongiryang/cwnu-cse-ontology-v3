@@ -96,7 +96,7 @@ def cited_evidence(trace, rows, answer):
     else:
         selected=answer_sources(answer,rows)
     trace["retrieved_evidence"]=trace.get("evidence",[])
-    trace["evidence"]=[{"id":r["id"],"page":r["page"]} for r in selected]
+    trace["evidence"]=[{k:r[k] for k in ("id","page","start","end") if k in r} for r in selected]
     return sorted({r["page"] for r in selected})
 
 

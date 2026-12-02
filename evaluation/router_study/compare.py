@@ -26,7 +26,7 @@ def verify_model_routes(clients, training, cases, release, directory):
         if not (observed.get("active_adapter") == release["adapter_sha256"] and
                 observed.get("revision") == release["base_revision"] and not observed.get("fallback")):
             raise ValueError("The distilled origin did not use the release adapter")
-        for mode in ("basic", "none"):
+        for mode in clients.keys()-{"distilled"}:
             row, _ = capture(clients[mode], payload)
             other = row["trace"].get("field_planner") or {}
             attempts.append({"question": example["question"], "arm": mode, "observation": other})
@@ -48,10 +48,10 @@ def compare(corpus,directory,ports,build,fixtures,preflight_training=None):
     directory=Path(directory);directory.mkdir(exist_ok=True,parents=True)
     sealed=directory/"started.json"
     with sealed.open("x",encoding="utf8") as f:
-        json.dump(dict(utc=datetime.now(timezone.utc).isoformat(),bank=spec,build=build),f)
+        json.dump(dict(utc=datetime.now(timezone.utc).isoformat(),bank=spec,build=build,arms=list(ports)),f)
     fixture_root=Path(fixtures)
     books={entry["id"]:entry for entry in json.loads((fixture_root/"cases.json").read_bytes())}
-    order=list(itertools.permutations(("distilled","basic","none")))
+    order=list(itertools.permutations(ports))
     with ExitStack() as stack:
         clients={k:stack.enter_context(httpx.Client(base_url=u,timeout=80,trust_env=False)) for k,u in ports.items()}
         for k,client in clients.items():
@@ -81,13 +81,13 @@ def compare(corpus,directory,ports,build,fixtures,preflight_training=None):
                 db.execute("INSERT INTO cases VALUES(?,?,?,?)",(arm,c["id"],i+1,raw));db.commit()
             if i%5==0:print(i+1,len(cases),flush=True)
         count=db.execute("SELECT count(*) FROM cases").fetchone()[0]
-        assert count==len(cases)*3
+        assert count==len(cases)*len(ports)
     print("sealed",count,flush=True)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("corpus");p.add_argument("output");p.add_argument("build");p.add_argument("fixtures")
-    for arm in ("distilled","basic","none"):p.add_argument("--"+arm,required=True)
+    for arm in ("distilled","basic","none"):p.add_argument("--"+arm,required=(arm!="basic"))
     p.add_argument("--preflight-training")
-    a=p.parse_args();compare(a.corpus,a.output,{x:getattr(a,x) for x in ("distilled","basic","none")},a.build,a.fixtures,a.preflight_training)
+    a=p.parse_args();compare(a.corpus,a.output,{x:getattr(a,x) for x in ("distilled","basic","none") if getattr(a,x)},a.build,a.fixtures,a.preflight_training)

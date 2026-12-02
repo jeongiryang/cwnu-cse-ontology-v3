@@ -103,4 +103,4 @@ class SourcePassages:
 def read_source_passages(session, hits):
     rows = list(run(session,READ_PASSAGES,hits=hits,edition=DOC))
     return ([{"PDF면":r["page"],"원문":r["passage"]} for r in rows],
-            [{"id":r["id"],"page":r["page"]} for r in rows])
+            [{"id":r["id"],"page":r["page"],"start":r["start"],"end":r["end"],"text":r["passage"]} for r in rows])

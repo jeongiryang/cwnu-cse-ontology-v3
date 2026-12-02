@@ -1260,6 +1260,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                     yield part if first else "\n"+part
                     first=False
             return
+    if row:=evidence.get("요청한 단일 편성행의 열"):
+        columns=row["요청한 열"]
+        anchors=list(columns.values())
+        if "배점의 의미" in row:anchors.append(("평가","성적","시험"))
+        if "확인할 표현" in row:anchors.append(("제외","빼려","제외하려"))
+        instruction=("교육과정 학생에게 묻는 열과 그 값을 직접 짝지어 짧게 답한다. 원표의 영문명과 식별자는 그대로 쓰고, "
+                     "이름과 숫자를 다른 열로 바꾸지 않는다. 의미가 갈리면 근거에 명시한 조건을 함께 설명한다.")
+        async with aclosing(stream_source_fields(models,instruction,row,anchors,info)) as parts:
+            async for part in parts:yield part
+        return
     lookup=None
     if "lookup_answer" in models.roles:
         lookup=lookup_value(evidence,trace) or calculated_value(question,evidence,trace) or selected_value(question,evidence,trace)

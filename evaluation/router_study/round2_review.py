@@ -109,7 +109,9 @@ def packets(root, repo):
     signature_from_seal = load(root / "sealed/split.json")["partitions"]["heldout"]["sha256"]
     assert hashlib.sha256((root / "sealed/heldout.json").read_bytes()).hexdigest() == signature_from_seal
     rows = [json.loads(l) for l in (root / "results/first-answers.jsonl").read_text(encoding="utf8").splitlines()]
-    assert len(rows) == 3 * len(bank) and len({(r["id"],r["arm"]) for r in rows}) == len(rows)
+    arms=load(root / "results/started.json").get("arms",["distilled","basic","none"])
+    expected={(c["id"],a) for c in bank for a in arms}
+    assert len(rows)==len(expected) and {(r["id"],r["arm"]) for r in rows}==expected
     by_id = defaultdict(list)
     for row in rows:
         by_id[row["id"]].append(row)

@@ -33,6 +33,10 @@ def clean_turn(question):
 def incomplete_submission(knowledge, question, q):
     """Return the missing input for an individual determination or an incomplete lookup."""
     decision = re.search(r"판정|확정|요건.{0,6}계산|졸업.{0,6}(?:가능|되는지)", q)
+    if (re.search("편람|교육과정표|이수기준표",q) and re.search("예전|이전|작년|지난|신구|구판|두권|두개",q)
+            and re.search("기억안|모르|섞|구분이안|어느(?:숫자|수치|표)",q)
+            and not re.search(r"(?<!\d)(?:\d{2}|\d{4})(?:학번|학년도|입학)",q)):
+        return {"확정할 수 없는 항목":"학생에게 적용할 표와 해당 수치","필요한 정보":"입학 연도와 학과, 비교하려는 표의 항목"}
     if decision and re.search(r"\[\s*(?:학과명?|전공명?|이수내용|이수내역|학번|입학연도)\s*\]", question):
         return {"확정할 수 없는 항목":"개인 졸업요건 판정","필요한 정보":"실제 학과·입학 연도·이수유형과 본인의 이수 내역"}
     if decision and re.search("생년|출생연도|나이", q) and re.search("입학년[도대]|입학연도|학번", q) and re.search("대신|추정|환산|정해|역산|계산",q):

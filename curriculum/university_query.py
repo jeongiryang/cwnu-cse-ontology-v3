@@ -40,9 +40,9 @@ COURSE_OBLIGATION=re.compile(
 TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":"major","졸업잔여학점":"remaining",
               "기초교양":"foundation","균형교양":"balanced","확대교양":"expanded","교양잔여":"general_remaining",
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
-EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드","name":COLUMNS["course_name"][1],
-                 "category":r"이수구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
-                 "english":r"영문|영어이름|영어명","credits":r"학점|몇점|몇단위|수업단위","year":r"학년|언제(?:들|수강|이수|배치)",
+EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드|(?<![a-z])(?:course)?code(?![a-z])|(?:알파벳|영문자).{0,14}숫자","name":COLUMNS["course_name"][1],
+                 "category":r"이수구분|전공구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
+                 "english":r"영문(?!자.{0,14}숫자)|영어이름|영어명|영어.{0,14}(?:제목|표기)|(?:course)?title.{0,8}english","credits":r"학점|몇점|몇단위|수업단위|(?<![a-z])credits?(?![a-z])","year":r"학년|언제(?:들|수강|이수|배치)",
                  "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|칸|란|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
@@ -504,6 +504,8 @@ class UniversityKnowledge:
             ("폐강 확정 여부",r"폐강(?:이|으로)?(?:확정|결정|됐|되었|인가요)|(?:이번주|오늘|이번학기|현재).{0,12}폐강(?:여부|인지|된분반)"),
             ("분반의 현재 수강 가능 인원",r"(?:이번학기|현재|지금|실시간).{0,12}(?:분반정원|잔여석|남은자리|빈자리)"))
               if re.search(pattern,q)]
+        if "담당 교수" in live and re.search(r"팀티칭|공동강의|여러(?:전공|학과|명의?교수)|한(?:전공|학과|명의?교수).{0,10}(?:교수|만)",q) and not re.search(r"성함|이름|연락처|누구|이번학기",q):
+            live.remove("담당 교수")
         if not live or re.search("책임교수|주임교수|지도교수|원본.{0,5}쪽",q):return None
         names=self.named_courses(question)
         codes=CODE_FIND.findall(question)
@@ -649,6 +651,8 @@ class UniversityKnowledge:
                 return {"op":"roadmap_cells","ids":ids,"subjects":scope,"requested":requested or ["학년","학기","로드맵의 전공능력 열"],
                         "all_departments":bool(re.search("전부|모든학과|학과별로모두|전체목록",rest))}
         fields=requested_course_fields(rest,self.liberal_areas)
+        for word,field in ((r"\b(?:course[ _-]*)?code\b","code"),(r"\bcredits?\b","credits")):
+            if re.search(word,question,re.I|re.ASCII) and field not in fields:fields.append(field)
         current_year=student_year(rest)
         if current_year:
             if "year" not in fields:fields.append("year")
@@ -691,7 +695,8 @@ class UniversityKnowledge:
         if obligation and "category" not in fields:fields.append("category")
         title_only=bool(names and not codes and re.fullmatch(r"\s*(?:요|이요|이요\?|[?!.,。])*\s*",rest))
         if title_only:fields=["category","credits"]
-        if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업인증|졸업요건|졸업학점|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|주관|성적|부전공",rest):return None
+        scope_text=rest.replace("각각","") if len(names)+len(codes)==1 and len(fields)>1 else rest
+        if not fields or re.search("면제|부족|중복|비교|차이|합계|합쳐|합산|각각|시수|몇시간|대체|인정|졸업인증|졸업요건|졸업학점|성적표|이수내역|수강제한|선수|재수강|재이수|전환|추천|권장|폐지|변경|두번|예외|근거|개설학과|주관|성적|부전공",scope_text):return None
         if "졸업" in rest and not obligation:return None
         explicit=departments(self.knowledge,question)
         subjects=explicit or list(subjects)
@@ -1098,6 +1103,25 @@ class UniversityKnowledge:
         if plan["op"]=="courses" and (hours:=compare_course_hours(question,packet.get("요청 과목의 편성표 값",[]))):
             packet["과목표 시수 비교"]=hours
         printed=packet.get("2026창원캠퍼스편람",[])
+        if plan["op"]=="courses" and len(printed)==1 and "같은 편성행의 확인 가능한 열" in packet:
+            fields=plan.get("fields") or []
+            simple={"code","name","english","category","credits","year","term"}
+            wording=norm(question)
+            complex_request=re.search(r"선수|이수의무|재이수|재수강|대체|폐지|인정|자격|부족|차이|합산|근거|예외|면제|총점|성적비율|강의실|담당교수",wording)
+            if (fields and set(fields)<=simple and not complex_request and
+                    not any(plan.get(k) for k in ("verify_offering","course_obligation","home_recognition","student_year","credit_sum"))):
+                cells=packet["같은 편성행의 확인 가능한 열"]
+                requested={label:labelled_value(label,field_value(key,cells[label])) for label,key in COURSE_FIELDS.items()
+                           if key in fields and label in cells}
+                hint={}
+                if "배점" in wording and not re.search("과제|시험|평가|중간|기말",wording) and "학점" in cells:
+                    requested["학점"]=labelled_value("학점",cells["학점"])
+                    hint["배점의 의미"]="편성학점일 경우의 수치이며, 성적 평가의 배점은 이 과목 편성행으로 확인할 수 없음"
+                if re.search(r"만빼(?:줘|주|달)",wording) and len(requested)>1:
+                    hint["확인할 표현"]="지정한 열만 추출한다는 뜻이라면 그 값을 안내하고, 두 열을 제외하려는지 확인"
+                if all(key in {COURSE_FIELDS[k] for k in requested} for key in fields):
+                    packet["요청한 단일 편성행의 열"]={"조회한 과목":printed[0].get("과목명"),"요청한 열":requested,**hint}
+
         if plan["op"]=="courses" and (requested_titles:=titles_requested_by_code(question,printed)):
             packet["학수번호별 요청 명칭"]=requested_titles
             rows=[r for r in rows if r.get("code") in requested_titles]
