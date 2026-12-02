@@ -906,6 +906,21 @@ def service_scope_fields(evidence):
 
 
 async def writer_tokens(models, question, evidence, pages, trace, info):
+    balances=evidence.get("계산·조회결과",{}).get("항목별 이수·부족 학점",{})
+    if (balances.get("교양",{}).get("부족학점")==0 and "졸업 총학점" in balances
+            and all("인정된 학점" in row for row in balances.values())
+            and not re.search(r"가정|만약|취득하면|이수하면|추가하면|채우면",canonical(question))):
+        for index,(label,row) in enumerate(balances.items()):
+            data={key:labelled_value("학점",value) for key,value in row.items()}
+            data["학점 항목"]=label
+            if index:yield "\n"
+            yield await generated_section(models,"항목명과 현재 인정학점, 최소 기준, 남은 학점을 각각 명시한다. 다른 요건은 설명하지 않는다.",
+                                          data,[label,*[data[k] for k in ("인정된 학점","원표 기준","부족학점")]],info,budget=180)
+        waivers=[row["면제로 학점 부여"] for row in evidence.get("원문행",[]) if "면제로 학점 부여" in row]
+        if waivers and all(value is False for value in waivers):
+            yield "\n"+await generated_section(models,"이수 면제 자체가 취득학점을 부여하는지만 한 문장으로 답한다.",
+                {"조회된 면제의 학점 부여 여부":False},["면제","학점"],info)
+        return
     if periods:=evidence.get("현장실습 인정 시기"):
         anchors=re.findall(r"\d{4}(?:-\d학기|학년도)", " ".join(periods))
         yield await generated_section(models,"인정기준의 두 경계 시점을 모두 써서 일반·표준 현장실습에 각각 연결하고 학생이 밝힌 연도를 대조한다.",

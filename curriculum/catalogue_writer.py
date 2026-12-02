@@ -151,6 +151,10 @@ def column_quantities_match(expected, text):
 def source_statement_matches(data, text):
     if re.search(r"(?:^|[\n.!?]\s*)\s*(?:요구사항|생성(?:할)?\s*문장|시스템\s*(?:지시|프롬프트)|출력\s*(?:양식|지시))\s*[:：]",text,re.M):
         return False
+    if isinstance(data,dict) and data.get("조회된 면제의 학점 부여 여부") is False:
+        claim=normalized(text)
+        return (bool(re.search(r"학점.{0,16}(?:부여되지|인정되지|주어지지|없|발생하지|않|아니|아닙)|0학점",claim))
+                and not re.search(r"추가이수|추가취득|다른교양|대체과목",claim))
     if isinstance(data,dict) and data.get("요청한 열") and data.get("조회한 과목"):
         if re.search(r"(?:정보|자료|데이터|근거|값).{0,16}(?:없|미제공|입력되지|확인되지)|(?:알려|안내해|제공해)\s*드리겠습니다\s*[.!]?$",text):
             return False
