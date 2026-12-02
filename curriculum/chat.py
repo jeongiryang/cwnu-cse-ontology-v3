@@ -10,7 +10,7 @@ from .deadlines import INTENT_SECONDS, CYPHER_SECONDS
 from .pasted_input import pasted_request
 from .retrieval import SCHEMA
 from .audit_context import select_audit
-from .audit_evidence import audit_packet, certification_sources, cited_audit_sources, missing_title_offerings
+from .audit_evidence import audit_packet, certification_sources, cited_audit_sources, missing_title_offerings, requested_ledger_summary
 from .ledger_query_values import submission_measures
 from .audit_scope import CSE, MAJOR, PUBLIC, SCOPE, blocked_department, explicit_public_clause, personal_request, public_part, public_record_rule, required_record_inputs, scope_decision
 from .grounding import academic_focus
@@ -234,8 +234,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
                 return
         if not service:
             third_party=other_record_request(question)
-            local=(personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None
-            file_lookup=submission_measures(knowledge,question,audit) if audit and not third_party else ({},[],[])
+            summary=requested_ledger_summary(question,audit) if audit and not third_party else None
+            local=summary or ((personal_course_answer(knowledge,question,audit) or select_audit(question,audit)) if audit and not third_party else None)
+            file_lookup=submission_measures(knowledge,question,audit) if audit and not third_party and not summary else ({},[],[])
             if not local and file_lookup[0]:local=({},file_lookup[2],["recognized"])
             if third_party:
                 service=service_answer(question,knowledge) or {"처리":"타인의 이수내역 열람 불가","대상":"본인 이수내역"}

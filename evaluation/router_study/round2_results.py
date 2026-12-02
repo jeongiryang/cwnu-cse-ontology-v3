@@ -40,7 +40,7 @@ def golden_columns(case, answer):
             yes = compact(str(v)) in text
         if not yes:
             missing.append(k)
-    if claimed and not teaching_hours_match(claimed, answer):
+    if claimed and not teaching_hours_match(claimed, answer, case.get("title","")):
         missing.extend(k for k in case["source"] if k in ("theory_hours", "practical_hours"))
     return missing
 

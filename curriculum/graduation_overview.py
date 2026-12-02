@@ -30,6 +30,27 @@ def rule_sources(units):
     return overview, substitutes
 
 
+def requested_tracks(question, track_names):
+    """Resolve stated study tracks, including a negated plan, before selecting a credit row."""
+    q = norm(question)
+    shorthand = {"복수전공": "복전", "부전공": "부전", "단일전공": "단일"}
+    selected, excluded = [], []
+    for track in dict.fromkeys(track_names):
+        terms = sorted({track, shorthand.get(track, track)}, key=len, reverse=True)
+        mentions = list(re.finditer("|".join(map(re.escape, terms)), q))
+        if not mentions:
+            continue
+        negatives = [re.match(r"(?:은|는|을|를|이|가)?(?:할)?(?:계획|예정|생각)?(?:은|는|이|가)?"
+                              r"(?:없(?:는|고|어|습니다|음|이)|없이|아니(?:고|라)|아닌|말고|빼고|제외|안(?:해|하|할)|하지않)", q[m.end():])
+                     for m in mentions]
+        (excluded if all(negatives) else selected).append(track)
+    if selected or not excluded:
+        return selected
+    if "단일전공" in track_names and "단일전공" not in excluded and not re.search("나머지|다른유형|유형별|모든유형", q):
+        return ["단일전공"]
+    return [track for track in track_names if track not in excluded]
+
+
 def is_overview(question):
     q = norm(question)
     return bool(OVERVIEW.search(q) and not SPECIFIC.search(q))
@@ -47,8 +68,7 @@ def overview_plan(university, question, subjects, track_names, *, scope_id=None)
               and (scope_id is None or s["id"]==scope_id)]
     if {s["title"] for s in scopes} != parents:
         return None
-    shorthand = {"복수전공": "복전", "부전공": "부전", "단일전공": "단일"}
-    tracks = [track for track in track_names if track in q or (track in shorthand and shorthand[track] in q)]
+    tracks = requested_tracks(q, track_names)
     return {"op": "graduation_overview", "subjects": list(subjects),
             "scope_ids": [s["id"] for s in scopes], "cohort": next(iter(years), 2026),
             "tracks": tracks,

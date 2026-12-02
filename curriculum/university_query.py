@@ -98,6 +98,34 @@ def requested_course_fields(text,areas):
     return fields
 
 
+def catalogue_columns(question, remainder, areas):
+    """Interpret catalogue headings after removing printed course and department names."""
+    fields=requested_course_fields(remainder,areas)
+    equivalents={
+        "credits":r"(?:과목|교과목|이수|신청|취득(?:예정)?)단위",
+        "year":r"몇년차|편성(?:시점|시기)|이수시기",
+        "term":r"편성(?:시점|시기)|이수시기",
+        "category":r"이수(?:종류|분류)|분류(?:가|는|명)|필수.{0,16}선택|선택.{0,16}필수|전공.{0,10}(?:의무|고르는)|의무.{0,12}전공",
+        "code":r"(?:검색|식별|전산|고유)(?:용)?(?:id|값|번호)|(?:검색창|수강검색).{0,12}번호|(?:문자|영어|알파벳).{0,12}숫자",
+        "theory_hours":r"(?:강의|설명)(?:식|중심|위주|분|시간)|듣는수업",
+        "practical_hours":r"(?:실제|직접).{0,6}연습|연습(?:시간|이주)",
+    }
+    for key,pattern in equivalents.items():
+        if re.search(pattern,remainder) and key not in fields:fields.append(key)
+    # Preserve Latin word boundaries even when spaces disappear in normalized Korean text.
+    for key,pattern in (("code",r"(?<![a-z])(?:course[ /_-]*)?code(?![a-z])"),
+                        ("credits",r"(?<![a-z])credits?(?![a-z])"),
+                        ("category",r"(?<![a-z])(?:elective|required)(?![a-z])"),
+                        ("theory_hours",r"(?<![a-z])lecture\s*hours?"),
+                        ("practical_hours",r"(?<![a-z])(?:laboratory|practice|lab)\s*hours?")):
+        if re.search(pattern,question,re.I|re.ASCII) and key not in fields:fields.append(key)
+    if re.search(r"(?:두(?:종류|가지|열|칸)|양쪽).{0,10}시수|시수.{0,10}(?:두종류|두가지|두칸)",remainder):
+        fields.extend(key for key in ("theory_hours","practical_hours") if key not in fields)
+    if not re.search(r"몇주|주수|기간|주동안",remainder) and "practical_weeks" in fields:
+        fields.remove("practical_weeks")
+    return fields
+
+
 def titles_requested_by_code(question, offerings):
     mentions = list(CODE_FIND.finditer(question))
     if len(mentions)<2 or re.search(r"학점|학기|학년|시수|이수구분|필수|기간|비교|맞는지",question):
@@ -444,6 +472,31 @@ class UniversityKnowledge:
             return self.handbook.rules(question,"다전공 및 모듈형 교육과정")
         return None
 
+    def named_course_comparison(self, question):
+        """Bind a complete ordered set of printed offerings before comparing their columns."""
+        if PAGE.search(question):return None
+        titles=self.named_courses(question)
+        if not 2<=len(titles)<=6 or CODE_FIND.search(question):return None
+        wording=norm(question)
+        for title in titles:wording=wording.replace(title," ")
+        if (not re.search("각각|두(?:개|줄|수업|과목|강좌)|짝지|같은|서로|합계|합산|앞과목|뒤과목|원래순서",wording)
+                or re.search("성적표|재수강|대체|전환|승인|면제|상한|미이수|요건|선수|선발|인증|폐지|담당교수|실시간|잔여석|경과|주차|소계에서|제외|수강제한",wording)):
+            return None
+        fields=catalogue_columns(question,wording,self.liberal_areas)
+        if not fields:return None
+        subjects=departments(self.knowledge,question)
+        candidates=set(self.course_evidence(question,subjects))
+        ids=[]
+        for title in titles:
+            group=[k for k in self.by_name[title] if k in candidates]
+            if len(group)!=1 or group[0] in ids:return None
+            row=self.units[group[0]]
+            if any(row.get(field) in (None,"") for field in fields):return None
+            ids.append(group[0])
+        total="credits" in fields and bool(re.search(r"합(?:계|산|쳐|하면|을|도|이)|더하면",wording))
+        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
+                "ordered_catalogue":True,"credit_sum":total}
+
     def single_course_attributes(self, question):
         """Bind requested catalogue columns only when the printed course and offering are unique."""
         if PAGE.search(question) or self.current_offering(question):
@@ -465,9 +518,9 @@ class UniversityKnowledge:
                       r"로드맵|이수체계도|핵심역량|전공능력|페이지|몇쪽|목차|개설학과|주관학과|교양원|학번별", q)
                 or COURSE_OBLIGATION.search(q) or re.search(r"(?:19|20)\d\d학번",q)):
             return None
-        if re.search(r"성적표|이수내역|엑셀",q) and not re.search(r"책의|편람|편성표|교과과정|영문.{0,8}(?:이름|명칭|제목)",q):
+        if re.search(r"성적표|이수내역|엑셀",q) and not re.search(r"책의|편람|편성표|교과과정|(?:교?과목|이수)단위|영문.{0,8}(?:이름|명칭|제목)",q):
             return None
-        if re.search(r"비교|합산|합쳐|차이|총학점|최소학점",q):
+        if re.search(r"비교|합산|합쳐|차이|총학점|최소학점",q) and not re.search(r"보탤|보태|이론.{0,5}실[기습]|실[기습].{0,5}이론",q):
             return None
         if "졸업학점" in q and not re.search(r"보태|보탤|더해|더하|추가|얻|취득|쌓|보탬",q):
             return None
@@ -477,9 +530,7 @@ class UniversityKnowledge:
         row = self.units[ids[0]]
         if codes and row.get("code") not in codes:
             return None
-        fields = requested_course_fields(q.replace("학점교류","교류"), self.liberal_areas)
-        if not re.search(r"몇주|주수|기간|주동안",q) and "practical_weeks" in fields:
-            fields.remove("practical_weeks")
+        fields = catalogue_columns(question,q.replace("학점교류","교류"),self.liberal_areas)
         for field, pattern in (
             ("english",r"(?:영문|영어).{0,20}(?:과목명|교과목명|강좌명|명칭|이름|제목|표기)|영어(?:로|목록)|english(?:course)?(?:name|title|명)"),
             ("category",r"(?:편성|전공|공식|책의|과목의)분류|분류명|필수.{0,10}선택|선택.{0,10}필수"),
@@ -491,8 +542,11 @@ class UniversityKnowledge:
                 fields.append(field)
         if re.search(r"(?:표준|권장|편성|이수|수강)시기|배정타이밍",q):
             fields += [k for k in ("year","term") if k not in fields]
-        if not fields or any(row.get(k) in (None,"") for k in fields):
+        if not fields:
+            if re.search(r"계획서|양식|신청서|편성표|과목표|확인서|표의|입력칸|식별|단위|검색창|지도상담|이수시기",q):
+                return {"op":"courses","subjects":subjects,"ids":ids,"fields":[],"read_printed_row":True}
             return None
+        if any(row.get(k) in (None,"") for k in fields):return None
         return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
 
     def current_offering(self,question,subjects=()):
@@ -650,9 +704,7 @@ class UniversityKnowledge:
                 requested=[key for key,pattern in (("학년","학년"),("학기","학기"),("로드맵의 전공능력 열","능력|어느열")) if re.search(pattern,rest)]
                 return {"op":"roadmap_cells","ids":ids,"subjects":scope,"requested":requested or ["학년","학기","로드맵의 전공능력 열"],
                         "all_departments":bool(re.search("전부|모든학과|학과별로모두|전체목록",rest))}
-        fields=requested_course_fields(rest,self.liberal_areas)
-        for word,field in ((r"\b(?:course[ _-]*)?code\b","code"),(r"\bcredits?\b","credits")):
-            if re.search(word,question,re.I|re.ASCII) and field not in fields:fields.append(field)
+        fields=catalogue_columns(question,rest,self.liberal_areas)
         current_year=student_year(rest)
         if current_year:
             if "year" not in fields:fields.append("year")
@@ -1001,6 +1053,7 @@ class UniversityKnowledge:
             return lookup
         if "표지" in q and re.search("편람|교육과정|캠퍼스|책자|표지에",q) and not self.named_courses(question) and not CODE_FIND.search(question):
             return {"op":"page","page":1}
+        if pair:=self.named_course_comparison(question):return pair
         if not page and (single:=self.single_course_attributes(question)):
             return single
         section=self.policy_section(question)
@@ -1028,14 +1081,20 @@ class UniversityKnowledge:
                     return {"op":"courses","subjects":requested,"ids":offerings,"fields":["credits"],
                             "bound_catalogue_field":True}
         if requested and not re.search("교과목|과목수|학수번호|기초교양과목|필수과목명|개설|이수한",q):
-            tracks=[x for x in TRACKS if x in q]
+            tracks=graduation_overview.requested_tracks(q,TRACKS)
             if tracks and re.search("비교|차이|같은폭|어느쪽",q):
                 for t in TRACKS:
                     if t not in tracks and re.search(re.escape(t.removesuffix("전공"))+r"(?:에서|로가면|표|유형|일때)",q):
                         tracks.append(t)
             rows=[k for dep in requested for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조"
                   and (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
-            if rows:return {"op":"tracks","subjects":requested,"ids":rows,"fields":[field]}
+            if rows:
+                fields=[field]
+                if re.search("졸업|학점구조|소계|합계",q):
+                    wording=re.sub("|".join(TRACKS),"",q)
+                    if re.search("교양.{0,5}전공|전공.{0,5}교양",wording):
+                        fields=list(dict.fromkeys([field,"general","major"]))
+                return {"op":"tracks","subjects":requested,"ids":rows,"fields":fields}
         if page and int(page[1])<=19 and not re.search("전체편람|원본pdf|전체pdf|인쇄|책자",q):return None
         codes=list(dict.fromkeys(a.upper()+b for a,b in CODE_FIND.findall(question)))
         names=self.named_courses(question)
@@ -1080,7 +1139,7 @@ class UniversityKnowledge:
                 if codes and "name" not in fields:fields.insert(0,"name")
                 return dict(result,op="courses",ids=rows[:48],fields=fields,credit_sum=bool(re.search('합계|합하면|합쳐|함께.{0,12}몇학점|모두.{0,8}몇학점',q)))
         if depts and re.search("학점|졸업요건|전공요건|이수요건",q) and not re.search("과목수|편성표|교직|이수과목|인증|논문|선수|경과(?:표|조치|규정)|소급|갈음",q):
-            tracks=[s for s in ("단일전공","부전공","복수전공","연계전공","융합전공") if s in q]
+            tracks=graduation_overview.requested_tracks(q,TRACKS)
             rows=[k for dep in depts for k in self.by_dept[dep] if self.units[k]["kind"]=="학점구조" and
                   (not tracks or any(t in norm(self.units[k]["track"]) for t in tracks))]
             if rows:return dict(result,op="tracks",ids=rows)
@@ -1576,10 +1635,24 @@ class UniversityKnowledge:
         packet={"2026창원캠퍼스편람":selected}
         # A single verified course row is small. Keep its other printed cells available
         # when a student describes a column indirectly or asks for two values together.
+        if op=="courses" and plan.get("ordered_catalogue"):
+            # Fetch may include continuation rows. Reconstruct the student's order from verified IDs.
+            by_id={r["id"]:r for r in actual}
+            if all(key in by_id for key in plan["ids"]):
+                comparisons=[]
+                for key in plan["ids"]:
+                    r=by_id[key]
+                    cells={label:labelled_value(label,field_value(field,r[field])) for label,field in (COURSE_FIELDS|HOUR_FIELDS).items()
+                           if field in fields and r.get(field) not in (None,"")}
+                    comparisons.append({"과목":r["name"],"값":cells})
+                packet["지정한 과목별 원표 값"]=comparisons
         if op=="courses" and len(actual)==1 and actual[0].get("kind")=="교과목":
             row=actual[0]
             packet["같은 편성행의 확인 가능한 열"]={label:row[key] for label,key in (COURSE_FIELDS|HOUR_FIELDS).items()
                                              if row.get(key) not in (None,"")}
+            if plan.get("read_printed_row") and not plan.get("fields"):
+                packet["질문에 연결된 원표의 열"]={label:labelled_value(label,field_value(key,row[key]))
+                                               for label,key in (COURSE_FIELDS|HOUR_FIELDS).items() if row.get(key) not in (None,"")}
         if plan.get("course_obligation") and selected:
             rules=[result[k] for k in rule_ids if k in result]
             obligation={"과목 편성표":selected,"교양 영역의 이수방법과 적용 예외":[r["text"] for r in rules]}

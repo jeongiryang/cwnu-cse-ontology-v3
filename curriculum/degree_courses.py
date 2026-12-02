@@ -4,6 +4,7 @@ import json
 import operator
 import re
 
+from .graduation_overview import requested_tracks
 from .university_graph import DOC, norm
 
 
@@ -323,7 +324,8 @@ def department_track_rows(university,q,department,scope=None):
     local=[university.units[k] for k in university.by_dept[department]]
     if scope:local=[r for r in local if scope["start"]<=r["page"]<=scope["end"]]
     tracks=[r for r in local if r["kind"]=="학점구조" and r.get("track")]
-    explicit=[r for r in tracks if norm(r["track"]) in q]
+    selected_names=requested_tracks(q,tuple(dict.fromkeys(r["track"] for r in tracks)))
+    explicit=[r for r in tracks if r["track"] in selected_names]
     selected=explicit or [r for r in tracks if norm(r["track"])=="단일전공"]
     return local,explicit,selected
 

@@ -205,6 +205,10 @@ def eligibility_fields(question, evidence):
 def writer_input(question, payload, pages, interview=False):
     evidence=dict(payload)
     system=SYSTEM
+    if cells:=evidence.get("질문에 연결된 원표의 열"):
+        instruction=("학생이 적으려는 항목을 해석해 조회된 해당 과목의 열 이름, 값, 단위를 간단히 안내한다. "
+                     "서로 다른 의미가 여전히 가능하면 확인할 열을 되묻는다.")
+        return [{"role":"system","content":instruction},{"role":"user","content":question+"\n"+json.dumps(cells,ensure_ascii=False)}]
     if overview:=evidence.get("학과 이수유형별 졸업학점"):
         credit_rows=[{key:(f"{value:g}학점" if isinstance(value,(int,float)) else value)
                       for key,value in row.items()} for row in overview["공개 학점 기준"]]
@@ -909,6 +913,35 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         data={name:f"{value}학점" for name,value in items.items()}
         yield await generated_section(models,"각 과정명과 이수학점을 연결해 밝히고 차이와 어느 쪽이 더 적은지 한 문장으로 설명한다. 과정명은 표기를 유지한다.",
                                       {"과정별 학점":data,"차이":f'{pair["차이"]}학점'},[*data,*data.values(),f'{pair["차이"]}학점'],info)
+        return
+    if summary:=(evidence.get("제출한 파일의 판정") or {}).get("파일에서 질문한 판정 항목"):
+        total=labelled_value("학점",summary["파일에서 확인된 총 인정학점"])
+        yield await generated_section(models,"제출 파일에서 실제 산입된 학점 합계를 안내한다. 일부 내역인 경우에만 그 범위를 밝힌다.",
+                                      {"파일에서 확인된 인정학점":total,"전체 내역":summary["전체 내역 제출"]},[total],info)
+        for label in ("학점·과목 이수요건","졸업인증"):
+            if label in summary:
+                state=summary[label]
+                data={"판정 대상":label,"결과":state}
+                if label=="졸업인증":data["확인 자료"]="대학의 공식 졸업인증 처리 결과"
+                instruction="지정된 판정 대상과 결과를 그 대상의 이름으로 짧게 안내한다. 이수 판정과 공식 졸업인증을 섞지 않는다."
+                yield "\n"+await generated_section(models,instruction,data,[label,state],info)
+        if missing:=summary.get("파일에서 확인되지 않은 전공필수"):
+            yield "\n"+await generated_section(models,"모든 누락 과목명을 제시한다. 일부 파일이면 파일에 기록이 없다는 범위로 한정한다.",
+                                              {"필수과목":missing,"전체 내역":summary["전체 내역 제출"]},missing,info,budget=200)
+        return
+    if rows:=evidence.get("지정한 과목별 원표 값"):
+        # Validate one grounded row at a time, so the same value on a different row cannot satisfy it.
+        for n,row in enumerate(rows):
+            values=row["값"]
+            anchors=[row["과목"]]
+            for label,value in values.items():
+                anchors.append((value,value.replace("시수","시간")) if label in ("실기시수","이론시수") else value)
+            if n:yield "\n"
+            yield await generated_section(models,"해당 과목명과 요청 열의 값을 명시한다. 단위를 유지한다.",row,anchors,info)
+        if "서로다른과목의학점합계" in evidence:
+            total=labelled_value("학점",evidence["서로다른과목의학점합계"])
+            yield "\n"+await generated_section(models,"두 수업을 모두 이수할 때의 편성학점 합계를 한 문장으로 안내한다.",
+                                                 {"편성학점 합계":total},[total],info)
         return
     if titles:=evidence.get("학수번호별 요청 명칭"):
         sections=[CatalogueSection(code,{"학수번호":code,**fields},list(fields.values())) for code,fields in titles.items()]

@@ -8,7 +8,7 @@ import httpx
 from .chat_rooms import model_history
 from .conversation import CONTROL, OPERATIONS, OUTSIDE, SOCIAL, clean_turn
 from .degree_courses import checklist_question, foundation_and_waiver
-from .graduation_overview import is_overview
+from .graduation_overview import is_overview, requested_tracks
 from .university_graph import DEPARTMENTS, norm
 
 DEPENDENT=re.compile(r"방금|아까|앞서|앞에서|이전|처음말|그(?:럼|중|건|거|것|쪽|때|학과|전공|과목|수업|항목|숫자|부분|조건|예외|수치|둘)|거기|같은(?:항목|과목|기준)|두번째|첫번째|둘째|전자|후자|정정|잘못말|말고|다시|이어서|왜그|표로|한문장|한줄|요약|더자세|쉽게설명|근거.{0,4}(면|쪽)|(?:은|는|도)요[?.!？]?$")
@@ -132,7 +132,7 @@ def missing_scope(knowledge,question,audit):
     if len(scope)>1 and ("비교" in q or "각각" in q or "차이" in q):return "",[]
     if len(scope)!=1:
         return "학과·전공",scope[:5]
-    tracks=[t for t in TRACKS if t in q]
+    tracks=requested_tracks(q,TRACKS)
     if not tracks:
         values={uni.units[k].get(field) for k in uni.by_dept[scope[0]] if uni.units[k]["kind"]=="학점구조"}
         if len(values-{None})>1:return "이수유형",[t for t in TRACKS if any(
@@ -150,8 +150,9 @@ def check_scope(knowledge,decision,audit):
     question=decision["lookup"]
     if not audit and slot=="학과·전공":
         unique_course=getattr(getattr(knowledge,"university",None),"single_course_attributes",None)
-        if unique_course and (plan:=unique_course(question)):
-            return dict(decision,action="lookup",published_rule_plan=plan)
+        compare=getattr(knowledge.university,"named_course_comparison",None)
+        plan=(compare and compare(question)) or (unique_course and unique_course(question))
+        if plan:return dict(decision,action="lookup",published_rule_plan=plan)
     result=clarify(question,slot,choices,decision.get("turns",()))
     q=norm(question)
     if slot=="이수유형" and choices:
@@ -217,6 +218,8 @@ def unbound_reference(knowledge,question,audit):
                 or re.search(r"(?:교과|과목|수업)(?:를|을|가|이).{0,22}(?:면|는데)",before)
                 or "※" in question and "표" in before and "표시" in q):
             q=re.sub("그(?:과목|수업)","",q)
+    # An ordinal attached to a named provision (e.g. a second teaching subject) describes this question.
+    q=re.sub(r"(?:첫|두)번째(?=표시과목|전공|학기|전형|교육과정|인증분야)", "", q)
     return re.search("두번째|첫번째|그거|그과목|그수업|그수치|아까|앞에서|방금",q)
 
 

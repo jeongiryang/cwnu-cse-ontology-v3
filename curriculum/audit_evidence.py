@@ -54,7 +54,33 @@ def missing_title_offerings(question, ledger, offerings):
     return matched if names and len(matched)==len(names) and {norm(r["course_name"]) for r in matched}==names else []
 
 
+def requested_ledger_summary(question, ledger):
+    """Resolve independently requested file totals and outcomes against the same uploaded ledger."""
+    q=norm(question)
+    rules={r["key"]:r for r in ledger.get("rules",())}
+    total=rules.get("total",{}).get("earned")
+    asks_total=re.search(r"(?:인정|집계|취득|총)(?:된)?(?:총량|총?학점)|학점(?:의)?(?:합계|합산)|총(?:인정)?학점|셀수있는학점",q)
+    coursework=re.search(r"(?:학점과?과목|학점·과목|이수)(?:요건|기준)|졸업(?:요건|이|을)?(?:을|까지|도)?확정|이수요건판정",q)
+    certification=re.search(r"졸업(?:자격)?인증|인증(?:의)?(?:공식|처리|확인상태)|졸업(?:이|도|이이미)?확정",q)
+    if total is None or not asks_total or not (coursework or certification):return None
+    # Detailed grades, exceptions and per-course calculations need their own full packets.
+    if re.search(r"가정|가상|만약|가산|면제|재수강|중복|왜|사유|차이|부족학점|학수번호|영문명|시수|등급별|"
+                 r"교양.{0,8}(?:합|몇학점)|전공선택.{0,12}(?:알려|인가|구분|학점)|영역.{0,8}(?:어디|무엇|어떤)",q):
+        return None
+    states=decision_facts(ledger)
+    summary={"파일에서 확인된 총 인정학점":total,"전체 내역 제출":bool(ledger.get("record_complete"))}
+    if coursework:summary["학점·과목 이수요건"]=states["학점·과목 이수요건"]
+    if certification:summary["졸업인증"]=states["졸업인증"]
+    if re.search(r"(?:전필|필수|0학점)",q) and re.search(r"못들|빠뜨|누락|미이수|빠진",q):
+        summary["파일에서 확인되지 않은 전공필수"]=rules.get("required_courses",{}).get("missing_items",[])
+    return {"파일에서 질문한 판정 항목":summary},[],list(summary)
+
+
 def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
+    if summary:=claims.get("파일에서 질문한 판정 항목"):
+        names={norm(name) for name in summary.get("파일에서 확인되지 않은 전공필수",[])}
+        records=[c for c in knowledge.courses if c.get("category")=="전공필수" and norm(c["course_name"]) in names]
+        return {**claims,**({"졸업인증":summary["졸업인증"]} if "졸업인증" in summary else {})},records
     facts=ledger_values(claims,ledger)
     if facts.get("전체판정") or "판정" in facts or re.search("최종|졸업(?:자격)?인증|졸업.{0,5}(?:가능|확정|판정|할 수)",question):
         facts.update(decision_facts(ledger))

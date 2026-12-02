@@ -75,6 +75,19 @@ class GroundedGrades(unittest.TestCase):
         self.assertFalse(zero_credit_titles_match(["과목A","과목B"],"과목A만 0학점이고 과목B는 3학점입니다."))
         self.assertTrue(zero_credit_titles_match(["과목A","과목B"],"과목A와 과목B는 모두 0학점 과목입니다."))
 
+    def test_track_selection_distinguishes_an_excluded_option_from_an_explicit_selection(self):
+        from curriculum.graduation_overview import requested_tracks
+        offered=("단일전공","복수전공","부전공")
+        self.assertEqual(requested_tracks("복수전공 계획이 없는 학생입니다.",offered),["단일전공"])
+        self.assertEqual(requested_tracks("복수전공 말고 부전공으로 공부해요.",offered),["부전공"])
+        self.assertEqual(requested_tracks("단일전공과 복수전공 둘 다 비교",offered),["단일전공","복수전공"])
+
+    def test_hour_columns_exclude_numbers_in_the_course_name_and_other_units(self):
+        expected={"이론시수":0,"실기시수":2}
+        title="현장실습4(실기)"
+        self.assertTrue(teaching_hours_match(expected,title+"의 이론은 0시간이고 실기는 2시간이며 1학점입니다.",title))
+        self.assertFalse(teaching_hours_match(expected,title+"의 이론은 2시간이고 실기는 0시간이며 1학점입니다.",title))
+
     def test_two_teaching_hour_columns_are_ordered_in_a_ratio_or_prose(self):
         pair={"이론시수":3,"실기시수":0}
         for text in ("이론 수업은 3.0시수, 실습 수업은 0.0시수입니다.","실기는 없고 이론은 주당 3시간입니다.",

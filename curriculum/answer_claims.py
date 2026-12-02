@@ -97,10 +97,15 @@ HOUR_NUMBER = re.compile(r"\d+(?:\.\d+)?")
 HOUR_UNIT = re.compile(r"(?:시수|수업|시간|강의|비중|비율|배정|주당|매주|시간수|은|는|이|가|의|과|와|및|랑|:|,|·|/)*")
 
 
-def teaching_hours_match(expected, text):
+def teaching_hours_match(expected, text, course_name=""):
     """Match the two timetable columns, including an ordered pair or a stated ratio."""
     found=defaultdict(set)
-    for clause in re.split(r"(?<!\d)[.!?。;\n]|[.!?](?!\d)|\n",readable_numbers(text)):
+    clean=readable_numbers(text)
+    if course_name:
+        # Course titles themselves can contain a numbered 실기/실습 or 강의.
+        clean=clean.replace(readable_numbers(course_name),"")
+    clean=re.sub(r"(?<![\d.])\d+(?:\.\d+)?(?:학점|학년|학기)|[a-zA-Z]{2,6}\d{3,5}", "", clean)
+    for clause in re.split(r"(?<!\d)[.!?。;\n]|[.!?](?!\d)|\n",clean):
         labels=list(HOUR_LABEL.finditer(clause))
         pending=[]
         for i,match in enumerate(labels):

@@ -208,6 +208,7 @@ def record_service(question):
     if re.search("성적|엑셀|파일|업로드|올려|올릴|첨부|xlsx",q) and re.search("익명|비식별|실명|학생이름|학번|이름.{0,4}(?:가리|가린|지워|지우|없이|빼고)",q) and re.search("없|지워|지우|가려|가리|가린|필수|없이|안써|빼고|빼도",q):
         return {"처리":"비식별 이수내역 허용","필수":["이수과목","학점"],"선택":["이름","학번"],"별도 신청 정보":["입학 연도","학과","이수유형"]}
     if (re.search("성적표|엑셀|올린파일",q) and re.search("보관|저장|남겨|남나요|지워지",q)
+            and not re.search("이수구분|학점인정|인정학점|교과구분|자유선택",q)
             and not re.search(r"(?:보관|저장)(?:한|해둔|해놓은|된)(?:과목|학점|코드|이수|파일에서|항목)",q)):
         from .audit_context import AUDIT_LIFETIME_SECONDS
         return {"처리":"파일 처리","원본 업로드 처리 방식":"메모리에서 처리","업로드한 원본 파일 지속 보관":False,
