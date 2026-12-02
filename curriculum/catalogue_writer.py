@@ -343,6 +343,12 @@ def source_statement_matches(data, text):
                 return bool(re.search(different,body)) and not re.search(same,re.sub(different,"",body))
             return bool(re.search(same,body)) and not re.search(different,re.sub(r"다르지않","",body))
         return True
+    if isinstance(data,dict) and "시기 기준 충족" in data:
+        value=normalized(text)
+        denied=re.search(r"불인정|미인정|미충족|불충족|제외|(?:인증|인정|해당|충족|대상).{0,12}(?:않|아니|아닙|없|못|불가|안됩)", value)
+        if denied:return not data["시기 기준 충족"]
+        accepted=re.search(r"(?:인증|인정)(?:이?가능|받을수있|할수있|대상|됩|된다|됩니다|받습|됨)|(?:기준|요건|기간)(?:에|을|과)?(?:해당|충족)|(?:해당|충족)(?:합|됩|하는|합니다)",value)
+        return bool(accepted and data["시기 기준 충족"])
     if isinstance(data, dict) and "유학생 언어 인증" in data:
         rule = data["유학생 언어 인증"]
         value = normalized(text)
@@ -352,7 +358,9 @@ def source_statement_matches(data, text):
                  r"(?:인|은|이|으로|에해당하는)?(?:topik)?"+limit)
         if not re.search(minimum, value):
             return False
-        if data["대체 여부 질문"] and rule.get("다른 인증으로 대체 가능") is False:
+        mentions_substitute=bool(re.search(r"대체|보충|갈음|대신",value))
+        if rule.get("다른 인증으로 대체 가능") is False and (data["대체 여부 질문"] or mentions_substitute):
+            if re.search(r"(?:대체|보충|갈음|대신).{0,16}(?:없는한|있으면|있다면|가능하다면)",value):return False
             blocked = (r"(?:대체|보충|갈음|대신)(?:이수)?(?:가|는|로|을|은|를|할|가될|할수|되지|할수는|할순|요건|조건|방법|가되지)?"
                        r"(?:없|불가|안|못|않)|(?:대체|보충|갈음|대신).{0,8}(?:불가능|할수없|할수는없|되지않|하지못)")
             disallowed=re.search(blocked,value)

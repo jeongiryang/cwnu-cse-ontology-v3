@@ -922,6 +922,14 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                 {"조회된 면제의 학점 부여 여부":False},["면제","학점"],info)
         return
     if periods:=evidence.get("현장실습 인정 시기"):
+        if outcomes:=evidence.get("교과목별 이수시기 대조"):
+            for index,row in enumerate(outcomes):
+                cutoff=row["시기 기준"]
+                anchors=[row["교과목"],(cutoff,cutoff.replace("-","년"))]
+                result=await generated_section(models,"이 교과목의 이름, 원표의 인정 기간과 학생 이수 시기를 연결해서 인증 여부를 한 문장으로 답한다.",
+                                               row,anchors,info)
+                yield ("\n" if index else "")+result
+            return
         anchors=re.findall(r"\d{4}(?:-\d학기|학년도)", " ".join(periods))
         yield await generated_section(models,"인정기준의 두 경계 시점을 모두 써서 일반·표준 현장실습에 각각 연결하고 학생이 밝힌 연도를 대조한다.",
                                       {"학생 질문":question,"인정기준 원문":periods},anchors,info)

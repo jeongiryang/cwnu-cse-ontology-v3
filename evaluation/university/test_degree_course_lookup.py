@@ -241,6 +241,14 @@ class StatedCredits(unittest.TestCase):
         self.assertFalse(source_statement_matches(data,"TOPIK 5급 이상이 필요하지만 선택인증으로 대체할 수 있습니다."))
         self.assertFalse(source_statement_matches(data,"TOPIK 4급 이상이 필요하며 대체할 수 없습니다."))
 
+    def test_prohibited_substitution_is_rejected_when_not_explicitly_asked(self):
+        self.assertFalse(source_statement_matches(
+            {"유학생 언어 인증":{"최소 등급":5,"다른 인증으로 대체 가능":False},"대체 여부 질문":False},
+            "공통 최소 기준인 5급을 충족해야 하며, 이를 대체할 선택인증이 없는 한 미달입니다."))
+        self.assertTrue(source_statement_matches(
+            {"유학생 언어 인증":{"최소 등급":5,"다른 인증으로 대체 가능":False},"대체 여부 질문":False},
+            "공통 최소 기준인 5급 이상을 충족해야 합니다."))
+
     def test_workbook_verdict_binds_each_label_to_a_result_in_natural_korean(self):
         data={"판정 항목별 결과":{"학점·과목 이수요건":"미충족","졸업인증":"확인 필요"}}
         self.assertTrue(source_statement_matches(data,"이수요건은 충족하지 못했으며 졸업인증 충족 여부는 별도로 확인해야 합니다."))

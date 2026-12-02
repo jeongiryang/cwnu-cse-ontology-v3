@@ -25,6 +25,7 @@ def terms(text):
 
 
 _RANK_POINTS = re.compile(r"(?<!\d)(\d+)\s*(?:등(?!급)|위)(?:(?!\d+\s*(?:등|위|점)).){0,36}?(\d+(?:\.\d+)?)\s*점")
+_EXAM_LEVEL = re.compile(r"(?<![a-z0-9])([a-z][a-z-]{0,10}[a-z])\s*[\)）:]?\s*(\d+(?:\.\d+)?)\s*(등급|급|점)", re.I)
 
 
 def missing_evidence_claim(text):
@@ -38,12 +39,18 @@ def answer_sources(text, rows):
     sources=[(r,norm(r["text"]),terms(r["text"])) for r in rows]
     support=set()
     frequency=Counter(w for _,_,words in sources for w in words)
+    levels_by_row={r["id"]:{(name.casefold(),number,unit) for name,number,unit in _EXAM_LEVEL.findall(r["text"])} for r in rows}
     for clause in re.split(r"[\n!?]+|(?<!\d)\.(?=\s|$)|(?<=다)\.\s*",text):
         normal=norm(clause)
         if not normal or missing_evidence_claim(normal) or _NONCLAIM.search(normal):
             continue
         asked=terms(clause)
         ranks=set(_RANK_POINTS.findall(clause))
+        for name,number,unit in _EXAM_LEVEL.findall(clause):
+            fact=(name.casefold(),number,unit)
+            witnesses=[r for r,_,_ in sources if fact in levels_by_row[r["id"]]]
+            if len(witnesses)==1:
+                support.add(witnesses[0]["id"])
         matches=[]
         for row,body,words in sources:
             if ranks and (row_ranks:=set(_RANK_POINTS.findall(row["text"]))) and not ranks.intersection(row_ranks):

@@ -24,6 +24,30 @@ EDUCATION_LABELS = ("교육목적", "교육목표", "인재상")
 DEFINITION_HEADING = re.compile(r"(?m)^[ \t]*[▪◦•][ \t]*(교육\s*목적|교육\s*목표|인\s*재\s*상)[ \t]*[:：]?[ \t]*$")
 
 
+def course_date_decisions(question, titles, rule):
+    """Apply the two printed cutoffs to an unambiguous completion date."""
+    names=titles.split()
+    bounds=list(re.finditer(r"((?:19|20)\d{2})(?:\s*-\s*([12])\s*학기|학년도)\s*(까지|부터)",rule))
+    dates=set(re.findall(r"(?<!\d)((?:19|20)\d{2})(?:\s*-\s*([12])\s*학기|\s*(?:학년도|년)(?:\s*([12])\s*학기)?)",question))
+    if len(names)!=2 or len(bounds)!=2 or [b[3] for b in bounds]!=["까지","부터"] or len(dates)!=1:
+        return []
+    if names[1] not in rule[bounds[1].end():] or not re.search(r"들[은었]|이수|수강|마친",question):
+        return []
+    year,short_term,long_term=dates.pop()
+    term=short_term or long_term
+    first,last=(int(year),int(term or 1)),(int(year),int(term or 2))
+    dates_text=year+"년"+(" "+term+"학기" if term else "")
+    decisions=[]
+    for name,bound in zip(names,bounds):
+        through=bound[3]=="까지"
+        cutoff=(int(bound[1]),int(bound[2] or (2 if through else 1)))
+        if through and first<=cutoff<last or not through and first<cutoff<=last:
+            return []
+        accepted=last<=cutoff if through else first>=cutoff
+        decisions.append({"교과목":name,"시기 기준":bound[0],"이수한 시기":dates_text,"시기 기준 충족":accepted})
+    return decisions
+
+
 def education_statements(row):
     """Read printed field/value pairs and labelled paragraphs without swallowing the next topic."""
     text = row["text"]
@@ -701,7 +725,12 @@ class HandbookSections:
         if plan.get("direct_degree_conditions"):
             return {"학점 외 졸업 통과 조건":[row["text"] for row in rows]}
         if plan.get("internship_periods"):
-            return {"현장실습 인정 시기":[self.internship_periods[row["id"]] for row in rows]}
+            packet={"현장실습 인정 시기":[self.internship_periods[row["id"]] for row in rows]}
+            if len(rows)==1:
+                cells=values(rows[0].get("values") or "[]")
+                decisions=course_date_decisions(plan.get("question",""),cells.get("교과목",""),packet["현장실습 인정 시기"][0])
+                if decisions:packet["교과목별 이수시기 대조"]=decisions
+            return packet
         if plan.get("compare_program_credits"):
             credits = {}
             for row in rows:

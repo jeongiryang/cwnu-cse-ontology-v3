@@ -48,6 +48,31 @@ class PublicEvidence(unittest.TestCase):
         self.assertEqual(answer_sources("2등은 15점, 3등은 10점입니다.",rows),rows)
         self.assertFalse(answer_sources("2등은 10점, 3등은 15점입니다.",rows))
 
+    def test_eligibility_year_and_exam_level_keep_both_direct_sources(self):
+        rows=[{"id":"year","text":"외국인 유학생은 2029 입학자부터 글로벌의사소통인증 적용"},
+              {"id":"level","text":"한국어능력시험(TOPIK) 5급 이상 취득"},
+              {"id":"unrelated","text":"보조 자격증 목록"}]
+        answer="2029학년도부터 글로벌의사소통인증이 적용되며 TOPIK 5급을 취득해야 합니다."
+        self.assertEqual(answer_sources(answer,rows),rows[:2])
+        self.assertNotIn(rows[1],answer_sources("2029학년도부터 글로벌의사소통인증이 적용됩니다.",rows))
+
+    def test_course_date_uses_the_named_course_and_its_own_boundary(self):
+        from curriculum.catalogue_writer import source_statement_matches
+        from curriculum.handbook_sections import course_date_decisions
+        names="실습A 표준실습B"
+        rule="2030-1학기까지 이수한 교과목에 한하여 인증함. 2031학년도부터 표준실습B 이수 교과목에 한하여 인증함."
+        check=lambda q:course_date_decisions(q,names,rule)
+        ordinary,standard=check("2031년에 들은 실습A와 2031년에 들은 표준실습B는요?")
+        self.assertFalse(ordinary["시기 기준 충족"])
+        self.assertTrue(standard["시기 기준 충족"])
+        self.assertFalse(source_statement_matches(ordinary,"실습A도 시기 기준을 충족합니다."))
+        self.assertTrue(source_statement_matches(ordinary,"실습A는 인증 대상에서 제외됩니다."))
+        self.assertFalse(source_statement_matches(standard,"표준실습B는 인정되지 않습니다."))
+        self.assertTrue(source_statement_matches(standard,"표준실습B는 인증 대상입니다."))
+        self.assertEqual(check("2030년에 들은 두 실습은요?"),[])
+        self.assertTrue(check("2030년 1학기에 들은 실습은요?")[0]["시기 기준 충족"])
+        self.assertFalse(check("2030-2학기에 들은 실습은요?")[0]["시기 기준 충족"])
+
     def test_uncertain_exam_and_attachments_require_the_missing_input(self):
         from curriculum.distilled import record_service
         self.assertIn("기준 확인",record_service("영어 시험 종류를 모르는데 제 610점이 통과인가요?")["처리"])
