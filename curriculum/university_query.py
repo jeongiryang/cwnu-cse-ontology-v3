@@ -46,6 +46,7 @@ EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드|(?<![a-z])(?:course)
                  "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|칸|란|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
+COURSE_ID_PARTS=re.compile(r"(?:영문자|영문접두(?:부|사)?|알파벳|영어글자|문자접두사).{0,20}(?:일련번호|숫자)|(?:숫자|일련번호).{0,14}(?:접두부|접두사|영문자|알파벳)")
 EXCLUDED_ENGLISH_TITLE=re.compile(r"(?:영문|영어)(?:과목|교과목)?(?:명|이름|표기)?(?:이|을|가|은)?(?:아니라|말고|빼고|제외)")
 LIVE_REGISTRATION={"폐강 확정 여부","분반의 현재 수강 가능 인원"}
 TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
@@ -101,7 +102,12 @@ def requested_course_fields(text,areas):
 
 def catalogue_columns(question, remainder, areas):
     """Interpret catalogue headings after removing printed course and department names."""
-    fields=requested_course_fields(remainder,areas)
+    identifier=COURSE_ID_PARTS.search(remainder)
+    headings=COURSE_ID_PARTS.sub("학수번호",remainder) if identifier else remainder
+    fields=requested_course_fields(headings,areas)
+    if ("coursetitle" in headings and re.search(r"해외|영어권|영문|english",headings)
+            and not re.search(r"국문|한글|한국어",headings) and "english" not in fields):
+        fields.append("english")
     equivalents={
         "name":r"(?:국문|한글|우리말|한국어).{0,10}(?:교과|과목|수업|강좌|이름|명칭|제목)|(?:국문|한글)명",
         "credits":r"(?:과목|교과목|이수|신청|인정|취득(?:예정)?)단위",
@@ -515,6 +521,9 @@ class UniversityKnowledge:
         subjects = departments(self.knowledge, question)
         for subject in subjects:
             q = q.replace(norm(subject), " ")
+        # A form or an explicitly deferred personal decision can frame a catalogue lookup.
+        q=re.sub(r"교환학생(?=(?:용)?(?:지원서|신청서|양식))", "", q)
+        q=re.sub(r"(?:개인)?졸업(?:요건|판정)(?:은|는|을|과는)?(?:나중에|추후에|별개로|제외하고|말고)", "", q)
         if (re.search(r"면제|졸업(?:요건|인증|가능|판정)|학점(?:부족|상한)|남은학점|몇학점(?:부족|남)|요건|재이수|재수강|"
                       r"선수|수강제한|폐지|변경|대체|동일과목|중복|부전공|복수전공|교직|자격|인정(?:여부|조건)|"
                       r"외국인|교환학생|교양영역|편성규모|과목수|담당교수|출석|분반|잔여석|선발|시험|"
@@ -524,7 +533,8 @@ class UniversityKnowledge:
             return None
         if re.search(r"성적표|이수내역|엑셀",q) and not re.search(r"책의|편람|편성표|교과과정|(?:교?과목|이수)단위|영문.{0,8}(?:이름|명칭|제목)",q):
             return None
-        if re.search(r"비교|합산|합쳐|차이|총학점|최소학점",q) and not re.search(r"보탤|보태|이론.{0,5}실[기습]|실[기습].{0,5}이론",q):
+        if (re.search(r"비교|합산|합쳐|차이|총학점|최소학점",q) and not COURSE_ID_PARTS.search(q)
+                and not re.search(r"보탤|보태|이론.{0,5}실[기습]|실[기습].{0,5}이론",q)):
             return None
         if "졸업학점" in q and not re.search(r"보태|보탤|더해|더하|추가|얻|취득|쌓|보탬",q):
             return None
@@ -553,7 +563,9 @@ class UniversityKnowledge:
             return None
         if any(row.get(k) in (None,"") for k in fields):return None
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
-        if codes and fields==["name"] and re.search(r"국문|우리말|한글|한국어",q):plan["bound_catalogue_field"]=True
+        if (codes and fields==["name"] and re.search(r"국문|우리말|한글|한국어",q)
+                or fields==["code"] and COURSE_ID_PARTS.search(q)):
+            plan["bound_catalogue_field"]=True
         return plan
 
     def current_offering(self,question,subjects=()):

@@ -26,6 +26,11 @@ class PublicEvidence(unittest.TestCase):
         self.assertFalse(asks_for_missing_student_input("성적표 제출할 필요가 없습니다. 졸업이 가능합니다."))
         self.assertFalse(asks_for_missing_student_input("성적표에 학과가 나옵니다."))
 
+    def test_identifier_alphabet_and_number_are_a_single_source_column(self):
+        from curriculum.university_query import catalogue_columns
+        self.assertEqual(catalogue_columns("영문 접두사와 일련번호", "영문접두사와일련번호", []),["code"])
+        self.assertEqual(set(catalogue_columns("영문명과 알파벳·숫자 조합","영문명과알파벳숫자조합",[])),{"english","code"})
+
     def test_course_titles_cannot_share_the_same_characters_as_a_requested_column(self):
         from curriculum.retrieval import explicit_title_spans
         titles={"재료공학","공학영어"}

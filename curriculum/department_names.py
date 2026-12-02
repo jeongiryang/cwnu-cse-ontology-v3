@@ -201,7 +201,8 @@ class DepartmentNames:
                   {"role":"user","content":json.dumps({"표기":part.text,"후보":choices},ensure_ascii=False)}]
         model_status="reply"
         try:
-            async with asyncio.timeout(2.5):
+            # Give a unique, graph-supported spelling match time to finish constrained decoding.
+            async with asyncio.timeout(6 if strong and len(ids)==1 else 2.5):
                 answer=json.loads(await models.generate("intent",messages,budget=65,schema=schema))
             pick=answer.get("id") if isinstance(answer,dict) else None
         except (TimeoutError,ValueError,TypeError,RuntimeError,httpx.HTTPError) as error:
