@@ -71,7 +71,7 @@ def requested_ledger_summary(question, ledger):
     summary={"파일에서 확인된 총 인정학점":total,"전체 내역 제출":bool(ledger.get("record_complete"))}
     if coursework:summary["학점·과목 이수요건"]=states["학점·과목 이수요건"]
     if certification:summary["졸업인증"]=states["졸업인증"]
-    if re.search(r"(?:전필|필수|0학점)",q) and re.search(r"못들|빠뜨|누락|미이수|빠진",q):
+    if re.search(r"(?:전필|필수|0학점)",q) and re.search(r"못들|빠뜨|누락|미이수|빠[지진져졌]",q):
         summary["파일에서 확인되지 않은 전공필수"]=rules.get("required_courses",{}).get("missing_items",[])
     return {"파일에서 질문한 판정 항목":summary},[],list(summary)
 
@@ -80,7 +80,16 @@ def audit_packet(knowledge, claims, ledger, question, file_lookup=None):
     if summary:=claims.get("파일에서 질문한 판정 항목"):
         names={norm(name) for name in summary.get("파일에서 확인되지 않은 전공필수",[])}
         records=[c for c in knowledge.courses if c.get("category")=="전공필수" and norm(c["course_name"]) in names]
-        return {**claims,**({"졸업인증":summary["졸업인증"]} if "졸업인증" in summary else {})},records
+        if "이수구분" in norm(question):
+            extra,matched=compound_ledger_fields(knowledge,question,ledger)
+            fields=extra.get("질문한 과목별 값",{})
+            if fields:
+                summary={**summary,"요청한 과목별 편성값":fields}
+                records.extend(row for row in matched if row["course_name"] in fields and row not in records)
+            else:
+                summary={**summary,"편성행 확인에 필요한 정보":"과목명 또는 학수번호"}
+        return {**claims,"파일에서 질문한 판정 항목":summary,
+                **({"졸업인증":summary["졸업인증"]} if "졸업인증" in summary else {})},records
     facts=ledger_values(claims,ledger)
     if facts.get("전체판정") or "판정" in facts or re.search("최종|졸업(?:자격)?인증|졸업.{0,5}(?:가능|확정|판정|할 수)",question):
         facts.update(decision_facts(ledger))

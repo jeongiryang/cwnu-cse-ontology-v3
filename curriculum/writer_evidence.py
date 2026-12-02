@@ -8,7 +8,7 @@ from time import perf_counter
 
 from .course_planning import ordered
 from .catalogue_writer import (competency_fields, cohort_sections, confirmed_ledger_sections, corrected_course_cells, course_identity_fields, course_threshold_fields, degree_sections, department_stat_fields, exam_grade_fields, exam_score_fields, projected_score_fields,
-                               foundation_waiver_fields, general_credit_fields, generated_section, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
+                               foundation_waiver_fields, general_credit_fields, generated_section, ledger_extra_fields, ledger_subtotal_sections, offering_scope_fields, ordered_fields,
                                recommendation_area_fields, recommendation_row_fields, recommendation_sections, stream_source_fields, table_headcount_fields)
 from .list_writer import CatalogueSection, checklist_sections, choice_sections, stream_catalogue_sections
 from .offering_answers import offering_answer_fields
@@ -947,6 +947,12 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         if missing:=summary.get("파일에서 확인되지 않은 전공필수"):
             yield "\n"+await generated_section(models,"모든 누락 과목명을 제시한다. 일부 파일이면 파일에 기록이 없다는 범위로 한정한다.",
                                               {"필수과목":missing,"전체 내역":summary["전체 내역 제출"]},missing,info,budget=200)
+        for name,values in summary.get("요청한 과목별 편성값",{}).items():
+            for instruction,data,anchors in ledger_extra_fields({name:values}):
+                yield "\n"+await generated_section(models,instruction,data,anchors,info)
+        if needed:=summary.get("편성행 확인에 필요한 정보"):
+            yield "\n"+await generated_section(models,"함께 물은 이수구분을 확인할 과목이 어느 것인지 학생에게 묻는다.",
+                                                {"확인할 항목":needed},[("과목명","학수번호")],info)
         return
     if rows:=evidence.get("지정한 과목별 원표 값"):
         # Validate one grounded row at a time, so the same value on a different row cannot satisfy it.
