@@ -46,6 +46,7 @@ EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드|(?<![a-z])(?:course)
                  "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|칸|란|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
+EXCLUDED_ENGLISH_TITLE=re.compile(r"(?:영문|영어)(?:과목|교과목)?(?:명|이름|표기)?(?:이|을|가|은)?(?:아니라|말고|빼고|제외)")
 LIVE_REGISTRATION={"폐강 확정 여부","분반의 현재 수강 가능 인원"}
 TOPICS={"교직 과정":r"교직|교사자격|교원자격|교육실습|응급처치|교원양성",
         "다전공 및 모듈형 교육과정":r"모듈형|소단위전공|마이크로디그리|usg|복수전공신청|융합부전공",
@@ -120,7 +121,7 @@ def catalogue_columns(question, remainder, areas):
                         ("theory_hours",r"(?<![a-z])lecture\s*hours?"),
                         ("practical_hours",r"(?<![a-z])(?:laboratory|practice|lab)\s*hours?")):
         if re.search(pattern,question,re.I|re.ASCII) and key not in fields:fields.append(key)
-    if "name" in fields and re.search(r"(?:영문|영어)(?:과목|교과목)?(?:명|이름|표기)?(?:이|을|가|은)?(?:아니라|말고|빼고|제외)",remainder):
+    if "name" in fields and EXCLUDED_ENGLISH_TITLE.search(remainder):
         fields=[key for key in fields if key!="english"]
     if re.search(r"(?:두(?:종류|가지|열|칸)|양쪽).{0,10}시수|시수.{0,10}(?:두종류|두가지|두칸)",remainder):
         fields.extend(key for key in ("theory_hours","practical_hours") if key not in fields)
@@ -541,6 +542,7 @@ class UniversityKnowledge:
             ("theory_hours",r"강의식|이론|강의.{0,9}실[기습]|실[기습].{0,9}강의|lecturehours"),
             ("practical_hours",r"실기|실습|labhours"),
         ):
+            if field=="english" and "name" in fields and EXCLUDED_ENGLISH_TITLE.search(q):continue
             if re.search(pattern,q) and field not in fields:
                 fields.append(field)
         if re.search(r"(?:표준|권장|편성|이수|수강)시기|배정타이밍",q):
@@ -550,7 +552,9 @@ class UniversityKnowledge:
                 return {"op":"courses","subjects":subjects,"ids":ids,"fields":[],"read_printed_row":True}
             return None
         if any(row.get(k) in (None,"") for k in fields):return None
-        return {"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
+        plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields}
+        if codes and fields==["name"] and re.search(r"국문|우리말|한글|한국어",q):plan["bound_catalogue_field"]=True
+        return plan
 
     def current_offering(self,question,subjects=()):
         q=norm(question)
@@ -626,6 +630,12 @@ class UniversityKnowledge:
         code=(codes[0][0].upper()+codes[0][1]) if codes else ""
         alternatives=index.course_titles_by_code.get(code,()) if code else ()
         printed=norm(question)
+        if (code and alternatives and code in self.by_code and not names and
+                not re.search("모듈|디그리|과정별|융합전공|연계전공|동일과목|모든편성|전체목록|개설구분별",printed)):
+            # A multi-line program table is a secondary listing. Prefer the matching
+            # catalogue identifier for questions about the canonical offering itself.
+            direct=self.single_course_attributes(question)
+            if direct:return direct
         if not code:
             if names and names[0] not in index.course_rows:return None
             if not names or any(mark in question for mark in ("(","（")):
