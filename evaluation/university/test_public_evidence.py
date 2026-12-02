@@ -26,6 +26,12 @@ class PublicEvidence(unittest.TestCase):
         self.assertFalse(asks_for_missing_student_input("성적표 제출할 필요가 없습니다. 졸업이 가능합니다."))
         self.assertFalse(asks_for_missing_student_input("성적표에 학과가 나옵니다."))
 
+    def test_course_titles_cannot_share_the_same_characters_as_a_requested_column(self):
+        from curriculum.retrieval import explicit_title_spans
+        titles={"재료공학","공학영어"}
+        self.assertEqual(list(explicit_title_spans("재료공학영어수업명",titles)),["재료공학"])
+        self.assertEqual(list(explicit_title_spans("재료공학과공학영어비교",titles)),["재료공학","공학영어"])
+
     def test_an_exemption_cites_its_rule_but_an_absent_document_claim_does_not(self):
         rows=[{"id":"r","text":"제2 표시과목의 교육봉사활동은 중복 이수할 필요가 없음."}]
         self.assertEqual(answer_sources("제2 표시과목의 교육봉사활동은 중복 이수할 필요가 없습니다.",rows),rows)

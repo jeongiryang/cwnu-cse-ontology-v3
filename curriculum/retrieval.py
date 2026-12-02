@@ -44,7 +44,7 @@ def explicit_title_spans(text,names):
     found={}
     edge=-1
     for start,end,name in sorted(spans,key=lambda item:(item[0],-item[1])):
-        if end>edge:
+        if start>=edge:
             found.setdefault(name,(start,end))
             edge=end
     return found

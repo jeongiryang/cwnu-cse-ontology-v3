@@ -42,7 +42,7 @@ TRACK_FIELDS={"졸업총학점":"total","교양합계":"general","전공합계":
               "전공필수":"major_required","전공선택":"major_elective","심화전공":"advanced"}
 EXPLICIT_FIELDS={"code":COLUMNS["course_code"][1]+r"|코드|(?<![a-z])(?:course)?code(?![a-z])|(?:알파벳|영문자).{0,14}숫자","name":COLUMNS["course_name"][1],
                  "category":r"이수구분|전공구분|교과(?:목)?구분|교양(?:구분|분류|종류)|(?:무슨|어떤)교양(?!영역)|전필|전선|필수인지|선택인지|필수야|필수과목",
-                 "english":r"영문(?!자.{0,14}숫자)|영어이름|영어명|영어.{0,14}(?:제목|표기)|(?:course)?title.{0,8}english","credits":r"학점|몇점|몇단위|수업단위|(?<![a-z])credits?(?![a-z])","year":r"학년|언제(?:들|수강|이수|배치)",
+                 "english":r"영문(?!자.{0,14}숫자)|영어이름|영어명|영어.{0,14}(?:수업명|강좌명|과목명|제목|표기)|(?:course)?title.{0,8}english","credits":r"학점|몇점|몇단위|수업단위|(?<![a-z])credits?(?![a-z])","year":r"학년|언제(?:들|수강|이수|배치)",
                  "term":r"학기|언제(?:들|수강|이수|배치|개설)","area":r"영역","theory_hours":r"이론|강의시간","practical_hours":r"실기|실습(?:수업|시간|시수|칸|란|에배정|하는쪽)|실습.{0,15}(?:몇시수|몇시간)",
                  "practical_weeks":r"실기|실습(?:시간|시수|기간)|몇주|주수","competency":r"핵심역량",
                  "related_department":r"관련학과|담당학과|학과칸|(?:어느|어떤|무슨)학과(?:로|라고)(?:적|나|기재|표기|분류|되)|연결된학과"}
