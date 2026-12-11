@@ -25,6 +25,7 @@ class CatalogueSection:
     zero: list = field(default_factory=list)
     pairs: dict = field(default_factory=dict)
     allowed_credits: set = field(default_factory=set)
+    title_entry: bool = False
 
     def missing(self, line):
         # Quoting a title or spelling an integer as 3.0 does not change its source value.
@@ -37,6 +38,8 @@ class CatalogueSection:
             titles = {normalized(n) for n in self.names}
             pattern = "|".join(map(re.escape, sorted(titles,key=len,reverse=True)))
             missing.extend(sorted(titles - set(re.findall(pattern,value))))
+            if self.title_entry and line.partition(":")[2].strip() not in self.names:
+                missing.append("서류에 옮길 공식 명칭과 불일치")
         for name, audience in self.restricted.items():
             parts = [normalized(part) for part in re.split(r"[.;。\n]|(?:하며|하고),\s*",line)]
             eligibility = r"전용|대상|한정|만(?:신청|선택|수강|이수)|(?:가능|할수|고를수|선택지|수도있)"
@@ -135,6 +138,10 @@ async def generated_properties(models, sections, retry=False):
     schema={"type":"object","properties":{name:{"type":"string"} for name in facts},
             "required":list(facts),"additionalProperties":False}
     instruction=SYSTEM
+    if all(s.title_entry for s in sections):
+        instruction="서류의 각 칸에 넣을 공식 과목명을 원표 철자 그대로 적는다. 각 학수번호를 키로 하는 JSON을 출력하고, 각 값에는 요청된 언어의 명칭만 쓴다."
+        for section in sections:
+            schema["properties"][section.title]["enum"]=section.names
     if retry:
         instruction+=" 앞선 출력에서 조회값 하나 이상이 빠졌다. 각 과목의 이름·수치·해당 대상을 빠짐없이 함께 쓴다."
     messages=[{"role":"system","content":instruction},{"role":"user","content":json.dumps(facts,ensure_ascii=False,separators=(",",":"))}]

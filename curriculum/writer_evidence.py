@@ -980,7 +980,7 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
                                                  {"편성학점 합계":total},[total],info)
         return
     if titles:=evidence.get("학수번호별 요청 명칭"):
-        sections=[CatalogueSection(code,{"학수번호":code,**fields},list(fields.values())) for code,fields in titles.items()]
+        sections=[CatalogueSection(code,{"학수번호":code,**fields},list(fields.values()),title_entry=True) for code,fields in titles.items()]
         async with aclosing(stream_catalogue_sections(models,sections,info)) as stream:
             async for piece in stream:yield piece
         return

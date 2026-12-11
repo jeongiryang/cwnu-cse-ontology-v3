@@ -94,6 +94,11 @@ def personal_request(question, attached=False):
     if cohort_comparison(question):return False
     if not attached and (public_record_rule(question) or illustrative_shortfall(question)):return False
     if not attached:
+        # A question about what is left to take depends on the student's completed courses.
+        # An explicitly named curriculum area can instead be answered from public rules.
+        if (re.search(r"(?:과목|수업|무엇|뭘|뭐)(?:을|를)?(?:더|추가로)(?:들어야|이수해야|수강해야)",q)
+                and not re.search(r"영역|교양|전필|전선|전공필수|전공선택|규정|편람",q)):
+            return True
         own_record=re.search(r"(?:내|제|본인|제가올린|첨부한|올린|제출한)(?:성적표|이수내역|엑셀|파일|졸업여부|판정결과)",q)
         asks_for_degree=re.search(r"졸업.{0,6}(?:가능|할수|되는지|되나요|확정해|판정해)|내(?:졸업|판정)해",q)
         example=re.search(r"일반학생이|어떤학생이|예를들|가정하|시험삼아|했다면|받았다면|채웠을때",q)

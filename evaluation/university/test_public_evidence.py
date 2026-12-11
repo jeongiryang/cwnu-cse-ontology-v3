@@ -98,6 +98,17 @@ class PublicEvidence(unittest.TestCase):
         self.assertTrue(missing_evidence_claim("원문에 근거가 없으므로 해당 수치를 확인할 수 없습니다."))
         self.assertEqual(answer_sources("조회된 근거가 없습니다.",[row]),[])
 
+    def test_form_entry_must_match_the_printed_title(self):
+        from curriculum.list_writer import CatalogueSection
+        section=CatalogueSection("ABC1234",{},names=["언어학습법"],title_entry=True)
+        self.assertTrue(section.accepts("ABC1234: 언어학습법"))
+        self.assertFalse(section.accepts("ABC1234: 언어학습법은 수업에서 실습 위주로 진행됩니다."))
+
+    def test_missing_personal_course_list_is_distinct_from_public_area_options(self):
+        from curriculum.audit_scope import personal_request
+        self.assertTrue(personal_request("제가 무슨 수업을 추가로 수강해야 해요?"))
+        self.assertFalse(personal_request("글로벌의사소통 영역에서 어떤 과목을 더 들어야 해요?"))
+
     def test_track_totals_and_shared_semester_counts_use_distinct_measurements(self):
         from curriculum.catalogue_writer import shared_track_columns,source_statement_matches
         def row(name,total):
