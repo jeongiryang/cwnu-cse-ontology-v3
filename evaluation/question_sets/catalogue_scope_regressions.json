@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "extract-only-labelled-columns",
+    "question": "컴퓨터공학과 편성표의 알고리즘 항목에서 과목코드·편성학점만 빼 주세요.",
+    "expect": {"terms": ["CDA0027", "3학점"], "forbidden": ["전공필수", "전공선택", "제외하려"], "document": "university-2026", "pages": [262], "only_pages": true, "critical": true}
+  },
+  {
     "id": "department-recommendation-and-obligation",
     "question": "지정교양 과목이란 무슨 뜻인가요? 이게 누구에게나 필수인가요?",
     "expect": {"terms": ["학과", "권장", "필수"], "forbidden": ["자료가없", "정보가없", "원문근거가없"], "no_history": true, "critical": true}

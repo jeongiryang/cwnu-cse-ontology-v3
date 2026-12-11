@@ -1,6 +1,6 @@
 """Optionally add model-selected columns to a uniquely identified handbook course."""
 import re
-from .field_labels import FIELDS
+from .field_labels import FIELDS, exclusively_requested_columns
 
 
 def contrasted_hours(question, plan, university):
@@ -39,6 +39,8 @@ async def advise(university, models, question, plan, subjects, trace, timings, c
     if len(question)>260 or re.search(r"면제|인증|졸업|대체|재수강|선수|내\s*성적|이번\s*학기|담당\s*교수|강의실|폐강|예외|주전공|부전공|페이지|원본.{0,4}쪽",question):
         return plan
     if plan and any(plan.get(key) for key in ("course_obligation","home_recognition","verify_offering","bound_catalogue_field")):
+        return plan
+    if plan and plan.get("op")=="courses" and plan.get("fields") and exclusively_requested_columns(question):
         return plan
     ids=university.course_evidence(question,subjects)
     if not ids or len({university.units[k]["code"] for k in ids})!=1:

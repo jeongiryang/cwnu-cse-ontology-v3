@@ -19,6 +19,7 @@ from .degree_courses import department_track_rows, foundation_and_waiver, founda
 from .policy_calculations import general_credit_amount, marginal_general_course, restricted_offerings
 
 from .query_trace import run
+from .field_labels import exclusively_requested_columns
 from . import graduation_overview, registration
 from .department_names import DepartmentNames
 from .study_sessions import index_sessions, study_session
@@ -835,7 +836,7 @@ class UniversityKnowledge:
                 if not refers_to_course or repeated_credit_change(question):return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
                     "course_obligation":obligation,"student_year":current_year,"question":question}
-        only_columns=bool(fields and re.search(r"(?:만|만을)(?:딱)?(?:빼|뽑|추려|적어|써|알려|보여|추출)",rest))
+        only_columns=bool(fields and exclusively_requested_columns(rest))
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
               "bound_catalogue_field":(len(fields)==1 or only_columns) and not obligation,
               "title_only":title_only,"verify_offering":verify_offering}
@@ -1239,7 +1240,8 @@ class UniversityKnowledge:
                 if "배점" in wording and not re.search("과제|시험|평가|중간|기말",wording) and "학점" in cells:
                     requested["학점"]=labelled_value("학점",cells["학점"])
                     hint["배점의 의미"]="편성학점일 경우의 수치이며, 성적 평가의 배점은 이 과목 편성행으로 확인할 수 없음"
-                if re.search(r"만빼(?:줘|주|달)",wording) and len(requested)>1:
+                if (re.search(r"만빼(?:줘|주|달)",wording) and len(requested)>1
+                        and (not exclusively_requested_columns(wording) or re.search("제외|삭제|나머지|남기",wording))):
                     hint["확인할 표현"]="지정한 열만 추출한다는 뜻이라면 그 값을 안내하고, 두 열을 제외하려는지 확인"
                 if all(key in {COURSE_FIELDS[k] for k in requested} for key in fields):
                     packet["요청한 단일 편성행의 열"]={"조회한 과목":printed[0].get("과목명"),"조회한 학수번호":printed[0].get("학수번호"),"요청한 열":requested,**hint}

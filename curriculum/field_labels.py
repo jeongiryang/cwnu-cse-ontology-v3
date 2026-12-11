@@ -1,5 +1,12 @@
 """Closed output vocabulary for the optional course-field model."""
 from hashlib import sha256
+import re
+
+
+def exclusively_requested_columns(question):
+    text=re.sub(r"\s+","",question)
+    return bool(re.search(r"(?:학점|크레딧|학년|학기|시수|시간|구분|분류|코드|학수번호|과목명|영문명|국문명)"
+                          r"(?:칸|란|열)?만(?:을)?(?:딱)?(?:빼(?:주|줘|달)|뽑|추려|적어|써|알려|보여|추출)",text))
 
 LABELS = {
     "A": ("credits", "편성 학점"),
