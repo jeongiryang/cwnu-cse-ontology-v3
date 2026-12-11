@@ -94,6 +94,16 @@ class DepartmentSourceLookup(unittest.TestCase):
         groups=packet["조회한 학과 통계표"]["트랙별 개설현황"]
         self.assertEqual({g["학과"]:g["해당 열"]["합계"]["개설 과목 수"] for g in groups},{"경제학트랙":30,"금융보험트랙":28})
 
+    def test_requesting_the_total_by_name_uses_the_track_count_rows(self):
+        from curriculum.department_tables import OFFERING_COUNT
+        self.assertIsNone(OFFERING_COUNT.search("개설과목수강방법"))
+        plan=self.uni.select("글로벌비즈니스학부 경제학트랙과 금융보험트랙의 개설 총과목 수를 각각 알려주세요.")
+        self.assertEqual(plan["columns"],["합계"])
+        packet,rows=self.uni.retrieve(plan)
+        groups=packet["조회한 학과 통계표"]["트랙별 개설현황"]
+        self.assertEqual({g["학과"]:g["해당 열"]["합계"]["개설 과목 수"] for g in groups},{"경제학트랙":30,"금융보험트랙":28})
+        self.assertEqual({r["page"] for r in rows},{170,171})
+
     def test_day_and_night_without_shift_include_both(self):
         plan = self.uni.select("행정학과(주/야) 개설현황에서 1학기와 2학기 차이랑 전체 합계는?")
         packet, rows = self.uni.retrieve(plan)

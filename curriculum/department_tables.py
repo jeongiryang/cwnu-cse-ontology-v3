@@ -12,6 +12,10 @@ COUNT_CREDIT = re.compile(r"(\d+)\s*\(\s*(\d+(?:\.\d+)?)\s*\)")
 LEGEND = re.compile(r"(◉|◎|〇|○|◯|공란|빈칸)\s*[:：]\s*연계성\s*(높음|적음|없음)")
 QUOTED = re.compile(r"""['"‘“『「]([^'"’”』」]+)['"’”』」]""")
 TOTAL = {"계", "합계", "총계"}
+OFFERING_COUNT = re.compile(
+    r"(?:개설|편성)(?:한|하는|된|되는)?(?:총|전체)?(?:교과목|과목|강좌|수업)"
+    r"(?:(?:이|은|는|가)?(?:총)?몇(?:개|과목|종|강좌)|(?:개)?수(?=$|가|는|를|와|만|도|의|각각|얼마|몇|알려|보여|비교|인가|야|예요))"
+)
 MARKS = {"", "◉", "◎", "〇", "○", "◯"}
 
 
@@ -142,8 +146,8 @@ class DepartmentTables:
                 continue
             if kind == "개설현황":
                 request = semester_request(question, headings)
-                count_question = re.search(r"(?:개설|편성)(?:한|된|되는)?(?:총|전체)?(?:교과목|과목|강좌|수업)(?:(?:이|은|는|가)?(?:총)?몇(?:개|과목|종|강좌)|수(?:가|는|를)?(?:각각)?(?:얼마|몇))", q)
-                if not request and not count_question and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)|개설과목수|개설교과목수", q):
+                count_question = OFFERING_COUNT.search(q)
+                if not request and not count_question and not re.search("개설현황|편성현황|학기별.{0,10}(?:편성|개설|과목수|과목현황)", q):
                     continue
                 tracks = self.special_tracks.get(page, [])
                 if tracks and not ("주문식" in q or any(mentioned(v) for v in tracks[1:])):
@@ -154,7 +158,8 @@ class DepartmentTables:
                 if request:
                     calculations[key] = request[1]
                 elif not columns:
-                    columns = [h for h in headings if label(h) in TOTAL] if count_question else [h for h in headings if label(h) != "비고"]
+                    total_only=count_question and not re.search("학기별|계절별",q)
+                    columns = [h for h in headings if label(h) in TOTAL] if total_only else [h for h in headings if label(h) != "비고"]
                 elif re.search("전체|합계|총계|총몇", q):
                     columns.extend(h for h in headings if label(h) in TOTAL)
             else:
