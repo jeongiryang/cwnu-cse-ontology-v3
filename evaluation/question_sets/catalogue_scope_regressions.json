@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "negative-certification-decision-with-source",
+    "question": "외국인 유학생에게 학과 자체 한국어 기준이 있더라도 TOPIK 3급이면 공통 하한을 충족하나요?",
+    "expect": {"terms": [["4급", "4등급"]], "pages": [570], "document": "university-2026", "only_pages": true, "critical": true}
+  },
+  {
     "id": "multi-track-catalogue-totals",
     "question": "글로벌비즈니스학부 경제학트랙과 금융보험트랙의 개설 총과목 수를 각각 알려주세요.",
     "expect": {"terms": ["경제학트랙", "금융보험트랙", ["30과목", "30개"], ["28과목", "28개"]], "pages": [170, 171], "document": "university-2026", "only_pages": true, "no_history": true, "critical": true}

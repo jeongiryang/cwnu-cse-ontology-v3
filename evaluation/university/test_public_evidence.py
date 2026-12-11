@@ -81,6 +81,15 @@ class PublicEvidence(unittest.TestCase):
         self.assertIsNone(record_service("이전 방에서 썼던 엑셀을 지금 다시 올렸어요. 이 파일 상태 알려줘요."))
         self.assertIn("승인",record_service("편입 전에 들은 과목이 새 과 전공필수로 승인됐는지요?")["확인할 자료"])
 
+    def test_source_for_a_negative_eligibility_decision(self):
+        from curriculum.citations import answer_sources,missing_evidence_claim
+        row={"id":"exam-minimum","page":1,"text":"한국어능력시험(TOPIK) 4급 이상 취득"}
+        claim="TOPIK 3급은 최소 4급에 못 미치므로 이를 근거로 기준을 채웠다고 볼 수 없습니다."
+        self.assertFalse(missing_evidence_claim(claim))
+        self.assertEqual(answer_sources(claim,[row]),[row])
+        self.assertTrue(missing_evidence_claim("원문에 근거가 없으므로 해당 수치를 확인할 수 없습니다."))
+        self.assertEqual(answer_sources("조회된 근거가 없습니다.",[row]),[])
+
     def test_track_totals_and_shared_semester_counts_use_distinct_measurements(self):
         from curriculum.catalogue_writer import shared_track_columns,source_statement_matches
         def row(name,total):

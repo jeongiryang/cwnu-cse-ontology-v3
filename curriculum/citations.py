@@ -31,7 +31,10 @@ _EXAM_LEVEL = re.compile(r"(?<![a-z0-9])([a-z][a-z-]{0,10}[a-z])\s*[\)）:]?\s*(
 def missing_evidence_claim(text):
     # A waiver of an obligation is a substantive claim even when the sentence ends in 없다.
     without_obligation=re.sub(r"필요(?:가|는|도)?없", "불필요", norm(text))
-    return bool(_MISSING.search(without_obligation))
+    # A reason for rejecting an academic conclusion is not a statement about missing sources.
+    claim=re.sub(r"근거로(?=.{0,38}(?:충족|채웠|인정|대체|이수|면제|통과).{0,14}"
+                 r"(?:볼|간주할|인정할|판단할|단정할|판정할)수없)", "이유로", without_obligation)
+    return bool(_MISSING.search(claim))
 
 
 def answer_sources(text, rows):
