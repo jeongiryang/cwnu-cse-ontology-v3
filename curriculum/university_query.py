@@ -810,7 +810,7 @@ class UniversityKnowledge:
         own_offerings=bool(explicit and re.search("개설|편성한|학과의|전공과목",rest))
         ids=self.course_evidence(question,subjects,include_common=not own_offerings)
         if not ids and subjects and not explicit:ids=self.course_evidence(question,())
-        if not subjects and not RECOMMENDATION.search(rest):
+        if not subjects and not obligation and not verify_offering and not RECOMMENDATION.search(rest):
             ids=self.primary_course_rows(ids)
         if codes:
             exact={a.upper()+b for a,b in codes}
