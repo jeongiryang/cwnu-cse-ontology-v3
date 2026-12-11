@@ -880,6 +880,9 @@ def service_scope_fields(evidence):
                  {"문의한 기능":action,"다른 사람의 자료 열람 기능":"제공하지 않음"},[("다른","타인","남의","본인","자신")])]
     school=service.get("신청 학과")
     supported=service.get("개인 판정 지원")
+    if action=="개인 판정 지원 학과" and service.get("추가 확인") and not school and set(evidence)=={"서비스 범위"}:
+        return [("개인 판정을 지원할 수 있는지 확인하려고 학생 본인의 소속 학과 또는 전공만 한 문장으로 묻는다.",
+                 {"먼저 확인할 항목":service["추가 확인"]},[("학과","전공")])]
     if not (action=="개인 판정 지원 학과" and school and supported):return []
     scope=("전 학과에 제공하는 공개 교육과정 조회와 개인 성적표 판정을 받을 수 있는 학과의 범위를 한 문장으로 구분한다.",
            {"전 학과의 공개 교육과정 조회":"지원","개인 성적표 판정을 지원하는 유일한 학과":supported},[supported])

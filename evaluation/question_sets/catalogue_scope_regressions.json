@@ -22,6 +22,16 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "audit-without-department",
+    "question": "제 이수내역으로 졸업 요건을 채웠는지 판정해 주세요.",
+    "expect": {"terms": [["학과", "전공"]], "forbidden": ["학번", "충족입니다"], "no_pages": true, "no_history": true, "critical": true}
+  },
+  {
+    "id": "practical-column-without-lecture",
+    "question": "프랑스어작문에서 이론 강의 제외한 실습실 수업만 보면 주 몇 시간인가요?",
+    "expect": {"terms": [["실기", "실습"], ["0시간", "0시수", "0"]], "forbidden": ["이론3", "이론시수는3"], "critical": true}
+  },
+  {
     "id": "extract-only-labelled-columns",
     "question": "컴퓨터공학과 편성표의 알고리즘 항목에서 과목코드·편성학점만 빼 주세요.",
     "expect": {"terms": ["CDA0027", "3학점"], "forbidden": ["전공필수", "전공선택", "제외하려"], "document": "university-2026", "pages": [262], "only_pages": true, "critical": true}
