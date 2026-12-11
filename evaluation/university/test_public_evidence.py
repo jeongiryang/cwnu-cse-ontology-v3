@@ -81,6 +81,14 @@ class PublicEvidence(unittest.TestCase):
         self.assertIsNone(record_service("이전 방에서 썼던 엑셀을 지금 다시 올렸어요. 이 파일 상태 알려줘요."))
         self.assertIn("승인",record_service("편입 전에 들은 과목이 새 과 전공필수로 승인됐는지요?")["확인할 자료"])
 
+    def test_spoken_course_fields_preserve_placement_credit_and_title(self):
+        from curriculum.university_query import catalogue_columns
+        for raw,expected in (
+            ("보통듣는시점하고쌓이는학점",{"year","term","credits"}),
+            ("한국말로뭐라고읽나요",{"name"}),
+            ("시수칸에서강의로배정된시간",{"theory_hours"})):
+            self.assertTrue(expected<=set(catalogue_columns(raw,raw,set())))
+
     def test_source_for_a_negative_eligibility_decision(self):
         from curriculum.citations import answer_sources,missing_evidence_claim
         row={"id":"exam-minimum","page":1,"text":"한국어능력시험(TOPIK) 4급 이상 취득"}

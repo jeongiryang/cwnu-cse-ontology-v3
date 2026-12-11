@@ -110,17 +110,19 @@ def catalogue_columns(question, remainder, areas):
             and not re.search(r"국문|한글|한국어",headings) and "english" not in fields):
         fields.append("english")
     equivalents={
-        "name":r"(?:국문|한글|우리말|한국어).{0,10}(?:교과|과목|수업|강좌|이름|명칭|제목)|(?:국문|한글)명",
+        "name":r"(?:국문|한글|우리말|한국어|한국말).{0,12}(?:교과|과목|수업|강좌|이름|명칭|제목|읽|부르)|(?:국문|한글)명",
         "credits":r"크레(?:딧|디트)|(?:과목|교과목|이수|신청|인정|취득(?:예정)?)단위",
         "year":r"(?:년차|연차)|편성(?:시점|시기)|이수시기",
         "term":r"편성(?:시점|시기)|이수시기|전반기|후반기",
         "category":r"이수(?:종류|분류)|분류(?:가|는|명|란|칸)|필수.{0,16}선택|선택.{0,16}필수|전공.{0,10}(?:의무|고르는)|의무.{0,12}전공",
         "code":r"(?:검색|식별|전산|고유)(?:용)?(?:id|값|번호)|(?:검색창|수강검색).{0,12}번호|(?:문자|영어|알파벳).{0,12}숫자",
-        "theory_hours":r"(?:강의|설명)(?:형|식|중심|위주|분|시간)|듣는수업",
+        "theory_hours":r"(?:강의|설명)(?:형|식|중심|위주|분|시간)|듣는수업|(?:강의|이론)(?:로|으로)배정(?:된|한)(?:시간|시수)",
         "practical_hours":r"(?:실제|직접).{0,6}연습|연습(?:시간|이주)|현장에서하는수업시간",
     }
     for key,pattern in equivalents.items():
         if re.search(pattern,remainder) and key not in fields:fields.append(key)
+    if re.search(r"(?:듣는|수강하는|이수하는)(?:시기|시점)",remainder):
+        fields.extend(k for k in ("year","term") if k not in fields)
     # Preserve Latin word boundaries even when spaces disappear in normalized Korean text.
     for key,pattern in (("code",r"(?<![a-z])(?:course[ /_-]*)?code(?![a-z])"),
                         ("credits",r"(?<![a-z])credits?(?![a-z])"),

@@ -467,7 +467,9 @@ async def answer(knowledge,models,question,audit=None,previous_question="",reque
         if len(ids)>12 and not trace.get("lookup_recovery"):
             yield "rows",{"rows":[{"page":f["page"],"text":f["text"]} for f in facts if f["id"] in set(ids)]}
         stage="한국어 답변"
-        broad=intent["route"]!="document" and not focus.writing_sources and not (ids or trace.get("lookup_recovery"))
+        named_document_search=intent["route"]=="document" and bool(intent.get("names")) and not intent.get("pages")
+        broad=not focus.writing_sources and (named_document_search or
+              (intent["route"]!="document" and not (ids or trace.get("lookup_recovery"))))
         async for event in stream_with_sources(models,question,packet,sources,trace,timings,elapsed,visible if broad else None):
             yield event
         timings["total_ms"]=elapsed()

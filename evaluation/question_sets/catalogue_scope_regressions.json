@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "when-a-course-is-taken-and-credit",
+    "question": "컴퓨터공학과 데이타통신을 보통 듣는 시점과 이수하면 얻는 학점이 궁금해요.",
+    "expect": {"terms": ["3학년", "2학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
+  },
+  {
     "id": "negative-certification-decision-with-source",
     "question": "외국인 유학생에게 학과 자체 한국어 기준이 있더라도 TOPIK 3급이면 공통 하한을 충족하나요?",
     "expect": {"terms": [["4급", "4등급"]], "pages": [570], "document": "university-2026", "only_pages": true, "critical": true}
