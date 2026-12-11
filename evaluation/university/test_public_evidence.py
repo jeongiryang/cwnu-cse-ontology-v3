@@ -107,6 +107,8 @@ class PublicEvidence(unittest.TestCase):
         from curriculum.list_writer import CatalogueSection
         section=CatalogueSection("전공필수",{},names=["설계","논문","상담"],zero=["논문","상담"],allowed_credits={0,3})
         self.assertTrue(section.accepts("전공필수로 설계 3학점과 논문과 상담이라는 0학점 과목을 이수한다."))
+        self.assertTrue(section.accepts("전공필수 설계는 3학점, 0학점 영역에는 논문, 상담이 포함된다."))
+        self.assertFalse(section.accepts("전공필수 설계는 3학점, 0학점 묶음에는 논문과 상담이 포함되지 않는다."))
         self.assertFalse(section.accepts("전공필수로 설계 6학점과 논문과 상담이라는 0학점 과목을 이수한다."))
         self.assertFalse(section.accepts("전공필수로 설계 0학점과 논문과 상담이라는 3학점 과목을 이수한다."))
 

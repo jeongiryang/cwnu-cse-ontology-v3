@@ -141,7 +141,7 @@ def zero_credit_titles_match(names, text):
     join=r"(?:[,·/]|및|와|과|이?랑|하고|그리고|은|는|도|모두|각각|두과목|두강좌|두개|(?:이)?과목|의|[()\[\]\"'])"
     groups=group+"(?:"+join+"+"+group+")*"
     zero=r"(?:0(?:\.0+)?|영)학점"
-    connector=r"(?:은|는|이|가|도|만|모두|각각|씩|으로|인|이라는|라는|짜리|의|인정|편성|지정|필수|전필|전공필수|교과목|과목|수업|인경우|[:：=()·,\[\]\"'])*"
+    connector=r"(?:은|는|이|가|도|만|모두|각각|씩|으로|인|이라는|라는|짜리|의|에|인정|편성|지정|필수|전필|전공필수|교과목|과목|수업|인경우|영역|묶음|구분|해당하는|[:：=()·,\[\]\"'])*"
     direct_amount=groups+r"(?:은|는|이|가|도|만|모두|각각|이라는|라는|[():：])*("+AMOUNT+r")학점"
     if any(float(m[1])!=0 for m in re.finditer(direct_amount,clean)):
         return False
@@ -153,6 +153,8 @@ def zero_credit_titles_match(names, text):
     named=f"(?P<names>{groups})"
     for pattern in (f"{named}{counted_bridge}{zero}",f"{zero}{counted_bridge}{named}"):
         for hit in re.finditer(pattern,clean):
+            if re.match(r"(?:은|는|이|가|도)?(?:포함되지|해당하지|속하지)않",clean[hit.end():]):
+                continue
             members=set(re.findall(group,hit["names"]))
             if counted:=hit["count"]:
                 size={"한":1,"두":2,"세":3}.get(counted) if not counted.isdigit() else int(counted)
