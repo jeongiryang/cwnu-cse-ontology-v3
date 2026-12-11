@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "multi-track-catalogue-totals",
+    "question": "글로벌비즈니스학부 경제학트랙과 금융보험트랙의 개설 총과목 수를 각각 알려주세요.",
+    "expect": {"terms": ["경제학트랙", "금융보험트랙", ["30과목", "30개"], ["28과목", "28개"]], "pages": [170, 171], "document": "university-2026", "only_pages": true, "no_history": true, "critical": true}
+  },
+  {
     "id": "audit-without-department",
     "question": "제 이수내역으로 졸업 요건을 채웠는지 판정해 주세요.",
     "expect": {"terms": [["학과", "전공"]], "forbidden": ["학번", "충족입니다"], "no_pages": true, "no_history": true, "critical": true}

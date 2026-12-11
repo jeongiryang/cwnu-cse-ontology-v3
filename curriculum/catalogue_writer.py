@@ -778,22 +778,28 @@ def shared_track_columns(groups):
     for group in groups:
         cells=group.get("해당 열",{})
         other=cells.keys()-{"합계"}
-        if len(other)!=1 or "합계" not in cells or calculations.intersection(group):return []
-        column,=other
+        if len(other)>1 or "합계" not in cells or calculations.intersection(group):return []
         total=cells["합계"].get("개설 과목 수")
+        if not isinstance(total,int) or not group.get("학과"):return []
+        totals[group["학과"]]=f"{total}과목"
+        if not other:
+            semester.add(None)
+            continue
+        column,=other
         count=cells[column].get("개설 과목 수")
         times=group.get("합계와 대조한 각 열의 반영 횟수")
-        if not all(isinstance(n,int) for n in (total,count,times)) or not group.get("학과"):return []
-        totals[group["학과"]]=f"{total}과목"
+        if not all(isinstance(n,int) for n in (count,times)):return []
         semester.add((column,count,times))
     if len(semester)!=1 or len(totals)!=len(groups):return []
+    total_section=("각 트랙 이름 뒤에 원표의 전체 과목 수를 과목 단위로 알려 준다.",{"트랙별 전체 과목 수":totals},list(totals))
+    if None in semester:return [total_section]
     column,count,times=semester.pop()
     data={"집계 대상":"개설 과목 수","전체 트랙에 적용할 학기 열":column,"트랙마다 이 열의 과목 수":f"{count}과목",
           "학기 열을 각 합계에 더하는 횟수":f"{times}회"}
     frequency=(data["학기 열을 각 합계에 더하는 횟수"],"한 번","한 차례","1번","중복 없이") if times==1 else data["학기 열을 각 합계에 더하는 횟수"]
     return [("개설현황 표의 학기 열 이름, 트랙별 개설 과목 수, 합계 반영 횟수를 이 순서로 짧게 설명한다. 과목 수와 횟수는 자료의 숫자와 단위(과목, 회)를 붙여 그대로 쓴다.",data,
              [column,data["트랙마다 이 열의 과목 수"],frequency]),
-            ("각 트랙 이름 뒤에 원표의 전체 과목 수를 과목 단위로 알려 준다.",{"트랙별 전체 과목 수":totals},list(totals))]
+            total_section]
 
 
 def department_stat_fields(question,table):

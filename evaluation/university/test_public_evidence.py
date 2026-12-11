@@ -93,6 +93,23 @@ class PublicEvidence(unittest.TestCase):
         self.assertTrue(source_statement_matches(totals[1],"경제트랙은 17과목, 금융트랙은 19과목입니다."))
         self.assertFalse(source_statement_matches(totals[1],"경제트랙은 19과목, 금융트랙은 17과목입니다."))
 
+    def test_total_only_rows_keep_each_track_with_its_course_count(self):
+        from curriculum.catalogue_writer import shared_track_columns,source_statement_matches
+        rows=[{"학과":name,"해당 열":{"합계":{"개설 과목 수":total}},"합계와 대조한 각 열의 반영 횟수":1}
+              for name,total in [("가트랙",12),("나트랙",19)]]
+        section,=shared_track_columns(rows)
+        self.assertEqual(section[1],{"트랙별 전체 과목 수":{"가트랙":"12과목","나트랙":"19과목"}})
+        self.assertTrue(source_statement_matches(section[1],"가트랙은 12개 과목, 나트랙은 19과목입니다."))
+        self.assertFalse(source_statement_matches(section[1],"가트랙은 12과목입니다."))
+        self.assertFalse(source_statement_matches(section[1],"가트랙은 19과목, 나트랙은 12과목입니다."))
+
+    def test_named_zero_credit_group_and_printed_credit_values(self):
+        from curriculum.list_writer import CatalogueSection
+        section=CatalogueSection("전공필수",{},names=["설계","논문","상담"],zero=["논문","상담"],allowed_credits={0,3})
+        self.assertTrue(section.accepts("전공필수로 설계 3학점과 논문과 상담이라는 0학점 과목을 이수한다."))
+        self.assertFalse(section.accepts("전공필수로 설계 6학점과 논문과 상담이라는 0학점 과목을 이수한다."))
+        self.assertFalse(section.accepts("전공필수로 설계 0학점과 논문과 상담이라는 3학점 과목을 이수한다."))
+
     def test_a_printed_symbol_needs_the_actual_relevancy_grade_when_the_student_asks_for_both(self):
         from curriculum.catalogue_writer import source_statement_matches
         data={"전공능력별 연계성":{"연구실무":"적음"},"해당 열의 원표 기호":{"연구실무":"〇"},

@@ -24,6 +24,7 @@ class CatalogueSection:
     restricted: dict = field(default_factory=dict)
     zero: list = field(default_factory=list)
     pairs: dict = field(default_factory=dict)
+    allowed_credits: set = field(default_factory=set)
 
     def missing(self, line):
         # Quoting a title or spelling an integer as 3.0 does not change its source value.
@@ -44,6 +45,9 @@ class CatalogueSection:
                 missing.append(f"{name}의 선택 가능 대상 {audience}")
         if self.zero and not zero_credit_titles_match(self.zero,line):
             missing.append("0학점: "+", ".join(self.zero))
+        if self.allowed_credits:
+            stated={float(n) for n in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*학점",plain)}
+            if stated-self.allowed_credits:missing.append("편성표와 합계에 없는 학점")
         for label,amount in self.pairs.items():
             bridge=r"(?:은|는|이|가|의|에서|영역|최소|기준|각|[,:：])*"
             if not re.search(re.escape(normalized(label))+bridge+rf"{amount}(?:학점|점)",value):
@@ -89,6 +93,13 @@ def checklist_sections(question, facts):
     first=CatalogueSection("전공필수",{"학과·이수유형":scope,"전공필수 합계":f"{credit}학점",
                            "반드시 이수할 유학점 과목":[name for name in required if name not in zero],"반드시 이수할 0학점 과목":zero},required,
                            [rf"(?<!\d){credit}학점",*(re.escape(normalized(s)) for s in scope)],zero=zero)
+    per_course=facts.get("전공필수 편성행의 학점",{})
+    if set(per_course)==set(required) and all(isinstance(n,(int,float)) for n in per_course.values()):
+        groups={}
+        for name,amount in per_course.items():
+            groups.setdefault(f"{amount:g}학점",[]).append(name)
+        first.facts={"학과·이수유형":scope,"전공필수 과목 전체의 학점 합계":f"{credit}학점","편성학점별 필수 과목":groups}
+        first.allowed_credits={credit,*per_course.values()}
     fixed=[];choices={}
     for area,rule in facts["기초교양 영역별 이수법"].items():
         if "지정 과목" in rule:

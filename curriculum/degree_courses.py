@@ -447,6 +447,7 @@ def checklist_packet(plan,rows,track_values):
     values=track_values(track)
     packet={"조회 학과":plan["subjects"][0],"적용 이수유형":plan["track"],"이수유형 미지정":plan["assumed_track"],
             "과목별 전공필수 전체":[r["이름"] for r in required.values()],"전공필수 이수학점":values.get("전공필수"),
+            "전공필수 편성행의 학점":{r["이름"]:r["학점"] for r in required.values()},
             "이수해야 하는 0학점 전공필수":[r["이름"] for r in required.values() if r["학점"]==0],
             "전공선택 편성 과목 수":len(electives),"전공선택 최소학점":values.get("전공선택"),"심화전공 학점":values.get("심화전공"),
             "교양 총학점":values.get("교양합계"),"기초교양 영역별 이수법":foundation,
