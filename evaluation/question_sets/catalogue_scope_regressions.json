@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "single-teaching-hour-column",
+    "question": "AI전동기제어응용에서 교수님 강의로 배정된 시간은 얼마인가요?",
+    "expect": {"teaching_hours": {"이론시수": 3}, "pages": [367], "document": "university-2026", "only_pages": true, "critical": true}
+  },
+  {
     "id": "when-a-course-is-taken-and-credit",
     "question": "컴퓨터공학과 데이타통신을 보통 듣는 시점과 이수하면 얻는 학점이 궁금해요.",
     "expect": {"terms": ["3학년", "2학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}

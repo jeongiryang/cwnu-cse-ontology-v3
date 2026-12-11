@@ -993,14 +993,16 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
         yield await generated_section(models,instruction,obligation,anchors,info,budget=180)
         return
     hours=evidence.get("요청 과목의 편성표 값",[])
-    if (set((trace.get("intent") or {}).get("fields",[]))=={"theory_hours","practical_hours"} and len(hours)==1 and hours[0].get("과목명")
+    hour_columns={"theory_hours":"이론시수","practical_hours":"실기시수"}
+    fields=set((trace.get("intent") or {}).get("fields",[]))
+    if (fields and fields<=hour_columns.keys() and len(hours)==1 and hours[0].get("과목명")
             and not re.search("총시수|전체시수|총몇|합계|합산|합치|더하면",canonical(question))
             and not any("비교" in key or "합산" in key or "합계" in key for key in evidence)
-            and all(isinstance(hours[0].get(key),(int,float)) for key in ("이론시수","실기시수"))):
-        row=hours[0]
-        data={"항목별 주당 수업시수":{key:row[key] for key in ("이론시수","실기시수")}}
-        instruction="해당 과목의 이론·실기 두 열을 각각 열 이름, 숫자, 단위 순으로 답한다. 0인 열도 표시한다."
-        yield await generated_section(models,instruction+" 과목을 다시 호명하지 않고 두 값만 안내한다.",data,[("이론","강의"),("실기","실습")],info)
+            and all(isinstance(hours[0].get(hour_columns[key]),(int,float)) for key in fields)):
+        selected={label:hours[0][label] for key,label in hour_columns.items() if key in fields}
+        aliases={"이론시수":("이론","강의"),"실기시수":("실기","실습")}
+        instruction="조회된 각 열의 이름을 먼저 쓰고 주당 몇 시간인지 답한다. 0인 값도 표시하고 질문하지 않은 열은 생략한다."
+        yield await generated_section(models,instruction,{"항목별 주당 수업시수":selected},[aliases[k] for k in selected],info)
         return
     result=evidence.get("계산·조회결과",{})
     if areas:=result.get("교양 잔여 이수를 허용하는 구분"):
