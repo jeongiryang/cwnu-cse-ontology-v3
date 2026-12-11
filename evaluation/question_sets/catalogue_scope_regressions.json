@@ -22,6 +22,11 @@
     "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
   },
   {
+    "id": "department-recommendation-and-obligation",
+    "question": "지정교양 과목이란 무슨 뜻인가요? 이게 누구에게나 필수인가요?",
+    "expect": {"terms": ["학과", "권장", "필수"], "forbidden": ["자료가없", "정보가없", "원문근거가없"], "no_history": true, "critical": true}
+  },
+  {
     "id": "unidentified-period",
     "question": "기간은요?",
     "expect": {"terms": [["어느", "어떤", "무슨", "무엇", "알려", "말씀"]], "forbidden": ["원문근거가없", "자료에없"], "no_pages": true, "critical": true}

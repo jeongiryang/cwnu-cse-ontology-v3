@@ -1188,6 +1188,14 @@ async def writer_tokens(models, question, evidence, pages, trace, info):
     if len(rules)==1 and rules[0].get("빈 열")=="졸업 논문 대체 요건":
         data={"학과":re.sub(r"\s+","",rules[0]["학과 표기"]),"해당 행의 대체 요건 칸":"공란"}
         sections=[("빈칸이라는 사실과 이 학과의 해당 행만으로 학생이 말한 대체 가능 여부를 확인할 수 없다는 점을 한 문장으로 답한다.",data,[data["학과"],("빈칸","비어","공란","기재되지","미기재")])]
+    if headings:=evidence.get("교과목 구분의 원표 예시"):
+        facts={"편람에서 조회한 표제":list(dict.fromkeys(row["표제"] for row in headings)),
+               "표에서 확인되는 구분":evidence["이 표의 성격"],
+               "개별 과목의 이수 의무를 판단할 자료":evidence["개별 과목의 이수 의무를 확인할 자료"],
+               "권장표 등재만으로 필수 이수 의무가 정해짐":evidence["권장표에 실린 사실만으로 졸업 필수 여부를 확정할 수 있음"]}
+        sections=[("표제에 따라 누가 이수를 권장하는지 먼저 밝힌다. 그 표에 실리는 것과 해당 학생의 필수 이수 여부를 구분해 "
+                   "어느 규정으로 판단하는지 설명한다. 학생에게 편람 내용을 대신 찾아 달라고 하지 않는다.",
+                   facts,["학과","권장","필수"])]
     if location:=evidence.get("교육과정 시작 위치"):
         source={"학과·전공":location["학과·전공"],"PDF 뷰어에서 이동할 페이지":f'{location["PDF 뷰어의 첫 면"]}면'}
         if "편람에 인쇄된 첫 쪽" in location:source["책에 인쇄된 쪽수"]=f'{location["편람에 인쇄된 첫 쪽"]}쪽'
