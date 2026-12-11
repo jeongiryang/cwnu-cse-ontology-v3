@@ -1,0 +1,29 @@
+[
+  {
+    "id": "foundation-shared-options",
+    "question": "글로벌의사소통과 열린사고와표현에서 고를 과목 이름을 알려주세요. 학과 공통 선택지를 알고 싶어요.",
+    "expect": {
+      "terms": ["대학영어", "인문학글쓰기", "사회과학글쓰기", "과학기술글쓰기"],
+      "document": "university-2026",
+      "pages": [33, 34],
+      "only_pages": true,
+      "no_history": true,
+      "critical": true
+    }
+  },
+  {
+    "id": "declined-credit-column",
+    "question": "한국사회와생활문화Ⅱ의 학점 수는 됐어요. 편성표 분류란에 넣을 값만 알려 주세요.",
+    "expect": {"terms": ["균형교양"], "no_history": true, "critical": true}
+  },
+  {
+    "id": "credits-and-placement",
+    "question": "컴공 소프트웨어공학의 학년·학기와 크레딧을 함께 적어 주세요.",
+    "expect": {"terms": ["3학년", "1학기", "3학점"], "pages": [262], "document": "university-2026", "only_pages": true, "critical": true}
+  },
+  {
+    "id": "unidentified-period",
+    "question": "기간은요?",
+    "expect": {"terms": [["어느", "어떤", "무슨", "무엇", "알려", "말씀"]], "forbidden": ["원문근거가없", "자료에없"], "no_pages": true, "critical": true}
+  }
+]

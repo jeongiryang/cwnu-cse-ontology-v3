@@ -153,6 +153,13 @@ def check_scope(knowledge,decision,audit):
         compare=getattr(knowledge.university,"named_course_comparison",None)
         plan=(compare and compare(question)) or (unique_course and unique_course(question))
         if plan:return dict(decision,action="lookup",published_rule_plan=plan)
+        # A named course may have several offerings. Its catalogue credit is still
+        # answerable per offering even when the student's own department is unknown.
+        if re.search(r"졸업학점.{0,10}(?:보탤|보태|더할|더해|쌓|얻)",norm(question)):
+            lookup=getattr(knowledge.university,"catalog_lookup",None)
+            plan=lookup(question) if lookup else None
+            if plan and plan["op"] in ("courses","course_scope") and "credits" in plan.get("fields",[]):
+                return dict(decision,action="lookup",published_rule_plan=plan)
     result=clarify(question,slot,choices,decision.get("turns",()))
     q=norm(question)
     if slot=="이수유형" and choices:

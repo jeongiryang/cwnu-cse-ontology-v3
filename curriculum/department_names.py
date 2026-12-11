@@ -253,6 +253,11 @@ async def resolve_question(knowledge,models,question,pending):
     result=await names.resolve(question,models)
     if result["method"]=="comparison":return None
     if not result.get("selected"):
+        # The general-education table already distinguishes common and restricted choices.
+        # A missing major does not prevent reading the named areas from that table.
+        foundation=getattr(university,"foundation_list_plan",None)
+        if result["method"]=="no_candidate" and foundation and foundation(question):
+            return None
         # Existing edition- and campus-wide questions have their own rule routes.
         if not (overview or checklist or result["ids"] or any(t in q for t in TRACKS)):
             return None

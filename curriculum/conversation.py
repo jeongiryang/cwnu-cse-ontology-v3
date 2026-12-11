@@ -58,6 +58,15 @@ def ungrounded_turn(knowledge, question, history, has_ledger=False):
     q=canonical(question)
     if not has_ledger and (missing:=incomplete_submission(knowledge, question, q)):
         return {"처리":"제공 자료의 항목 확인", **missing}
+    if not history:
+        if re.fullmatch(r"(?:그)?(?:기간|날짜|일정)(?:은|이|좀)?(?:언제야|알려줘|요)?[?？.!]*",q):
+            return {"처리":"질문 주제 확인","확인할 항목":"어떤 신청·수업·제도의 기간을 알고 싶은지"}
+        if re.search(r"(?:누굴|누구를|누구)(?:언급|말했)|(?:전에|아까|방금)(?:내가|제가)?(?:한말|한질문)",q):
+            return {"처리":"질문 주제 확인","확인할 항목":"현재 질문에 비교할 이전 발언이나 대상을 적어 달라고 요청"}
+        if re.search(r"(?:그|해당|앞의|방금본)영역",q):
+            university=getattr(knowledge,"university",None)
+            if university and not any(area in q for area in getattr(university,"liberal_areas",())):
+                return {"처리":"질문 주제 확인","확인할 항목":"확인하려는 교양 영역 이름 또는 표 제목"}
     if (getattr(knowledge,"university",None) and "캠퍼스" in q and
             re.search("과목번호|학수번호|교과목코드|과목코드|편성표|시간표",q)
             and re.search("보장|그대로|동일|같(?:나요|아요|다고|을까)|똑같",q)

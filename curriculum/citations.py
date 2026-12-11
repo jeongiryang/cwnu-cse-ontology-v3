@@ -159,6 +159,8 @@ def course_scope_sources(university,plan,packet,rows,trace):
                          all(r.get(field) not in (None,"") for field in plan["fields"])),None)
             if sample:
                 supporting=set(university.offering_source_ids([sample["id"]]))
+                if packet.get("공통 졸업규정에서 직접 언급된 과목"):
+                    supporting.update(set(university.graduation_rules).intersection(r["id"] for r in rows))
                 trace["retrieved_evidence"]=trace["evidence"]
                 trace["evidence"]=[r for r in trace["evidence"] if r["id"] in supporting]
                 return sorted({r["page"] for r in trace["evidence"]}),None

@@ -110,10 +110,10 @@ def catalogue_columns(question, remainder, areas):
         fields.append("english")
     equivalents={
         "name":r"(?:국문|한글|우리말|한국어).{0,10}(?:교과|과목|수업|강좌|이름|명칭|제목)|(?:국문|한글)명",
-        "credits":r"(?:과목|교과목|이수|신청|인정|취득(?:예정)?)단위",
+        "credits":r"크레(?:딧|디트)|(?:과목|교과목|이수|신청|인정|취득(?:예정)?)단위",
         "year":r"(?:년차|연차)|편성(?:시점|시기)|이수시기",
         "term":r"편성(?:시점|시기)|이수시기|전반기|후반기",
-        "category":r"이수(?:종류|분류)|분류(?:가|는|명)|필수.{0,16}선택|선택.{0,16}필수|전공.{0,10}(?:의무|고르는)|의무.{0,12}전공",
+        "category":r"이수(?:종류|분류)|분류(?:가|는|명|란|칸)|필수.{0,16}선택|선택.{0,16}필수|전공.{0,10}(?:의무|고르는)|의무.{0,12}전공",
         "code":r"(?:검색|식별|전산|고유)(?:용)?(?:id|값|번호)|(?:검색창|수강검색).{0,12}번호|(?:문자|영어|알파벳).{0,12}숫자",
         "theory_hours":r"(?:강의|설명)(?:형|식|중심|위주|분|시간)|듣는수업",
         "practical_hours":r"(?:실제|직접).{0,6}연습|연습(?:시간|이주)|현장에서하는수업시간",
@@ -129,6 +129,11 @@ def catalogue_columns(question, remainder, areas):
         if re.search(pattern,question,re.I|re.ASCII) and key not in fields:fields.append(key)
     if "name" in fields and EXCLUDED_ENGLISH_TITLE.search(remainder):
         fields=[key for key in fields if key!="english"]
+    if (CODE_FIND.search(question) and re.search(r"(?:어떤|무슨)(?:교과목|과목|강좌)",remainder)
+            and "category" not in fields):
+        fields.append("category")
+    if len(fields)>1 and re.search(r"학점(?:수|칸|란)?(?:은|는|을)?(?:됐|되었|필요없|제외|말고|빼고)",remainder):
+        fields=[key for key in fields if key!="credits"]
     if re.search(r"(?:두(?:종류|가지|열|칸)|양쪽).{0,10}시수|시수.{0,10}(?:두종류|두가지|두칸)",remainder):
         fields.extend(key for key in ("theory_hours","practical_hours") if key not in fields)
     if not re.search(r"몇주|주수|기간|주동안",remainder) and "practical_weeks" in fields:
@@ -335,11 +340,15 @@ class UniversityKnowledge:
         self.repeat_rules=[]
         self.cohort_rules=[]
         self.foundation_offerings=[]
+        self.recommendation_headings={}
         self.liberal_areas=set()
         self.eligibility_notes=defaultdict(list)
         self.track_total_examples=defaultdict(dict)
         self.college_fields={}
         for k,r in self.units.items():
+            if (r["department"] and r["kind"]=="본문"
+                    and re.fullmatch(r"(?:\d+[.)]?)?학과권장교과목",norm(r["text"]))):
+                self.recommendation_headings.setdefault(r["department"],k)
             if (r["kind"]=="본문" and "통합학부" in r["text"] and "융합전공" in r["text"]
                     and "주트랙" in r["text"] and "선택" in r["text"]):
                 self.integrated_major_rules.append(k)
@@ -434,7 +443,7 @@ class UniversityKnowledge:
 
     def named_courses(self,text):
         q=norm(text);matches=set()
-        if (len(q)<=3 or re.search(r"['\"‘“『「]|학수번호|코드|몇\s*학점|편성|이수구분|학기|시수",text)):
+        if (len(q)<=3 or re.search(r"['\"‘“『「]|학수번호|코드|학점|편성|이수구분|분류|영문명|학기|시수",text)):
             matches.update(m[1] for m in self.short_titles.finditer(text.casefold()))
         for i in range(len(q)-1):
             for name in self.name_start.get(q[i:i+2],()):
@@ -467,9 +476,25 @@ class UniversityKnowledge:
                     or include_common and self.units[k]["chapter"]=="교양 교육과정" and not self.units[k]["department"])
                     and self.units[k]["chapter"] in ("전공 교육과정","교양 교육과정")))
 
+    def primary_course_rows(self, ids):
+        """Prefer a course's own catalogue over repeats in departmental advice tables."""
+        if len(ids)<2:return ids
+        primary={self.units[key]["code"] for key in ids if not recommendation_row(self.units[key])}
+        return [key for key in ids if self.units[key]["code"] not in primary or not recommendation_row(self.units[key])]
+
     def campus_degree_policy(self, question):
         """Use campus regulations when the requested criterion does not depend on a department."""
         q = norm(question)
+        if (not PAGE.search(question) and self.recommendation_headings
+                and re.search(r"(?:지정|권장)(?:교양(?:교과목|과목)?|교과목)",q)
+                and re.search(r"뭔|뭐야|무엇|뜻|의미|정의|무슨(?:말|뜻)",q)
+                and not re.search(r"학번|경과|대체|면제|성적표",q)):
+            subjects=departments(self.knowledge,question)
+            ids=[self.recommendation_headings[d] for d in subjects if d in self.recommendation_headings]
+            if not subjects:
+                ids=[min(self.recommendation_headings.values(),key=lambda key:self.units[key]["page"])]
+            if ids:
+                return {"op":"recommendation_meaning","subjects":subjects,"ids":ids}
         if PAGE.search(question) or re.search(r"성적표|이수내역|엑셀|개인판정|대체과목|대체요건|과목목록|과목이름",q):
             return None
         if "졸업" in q and re.search(r"학점(?:이외|외|말고|제외|빼고)",q) and self.graduation_rules:
@@ -539,6 +564,8 @@ class UniversityKnowledge:
         if "졸업학점" in q and not re.search(r"보태|보탤|더해|더하|추가|얻|취득|쌓|보탬",q):
             return None
         ids = self.course_evidence(question, subjects)
+        if not subjects and not RECOMMENDATION.search(q):
+            ids=self.primary_course_rows(ids)
         if len(ids)!=1:
             return None
         row = self.units[ids[0]]
@@ -783,6 +810,8 @@ class UniversityKnowledge:
         own_offerings=bool(explicit and re.search("개설|편성한|학과의|전공과목",rest))
         ids=self.course_evidence(question,subjects,include_common=not own_offerings)
         if not ids and subjects and not explicit:ids=self.course_evidence(question,())
+        if not subjects and not RECOMMENDATION.search(rest):
+            ids=self.primary_course_rows(ids)
         if codes:
             exact={a.upper()+b for a,b in codes}
             ids=[k for k in ids if self.units[k]["code"] in exact]
@@ -806,8 +835,10 @@ class UniversityKnowledge:
                 if not refers_to_course or repeated_credit_change(question):return None
             return {"op":"course_scope","subjects":[],"ids":ids,"fields":fields,"verify_offering":verify_offering,
                     "course_obligation":obligation,"student_year":current_year,"question":question}
+        only_columns=bool(fields and re.search(r"(?:만|만을)(?:딱)?(?:빼|뽑|추려|적어|써|알려|보여|추출)",rest))
         plan={"op":"courses","subjects":subjects,"ids":ids,"fields":fields,
-              "bound_catalogue_field":len(fields)==1 and not obligation,"title_only":title_only,"verify_offering":verify_offering}
+              "bound_catalogue_field":(len(fields)==1 or only_columns) and not obligation,
+              "title_only":title_only,"verify_offering":verify_offering}
         if obligation:
             plan["course_obligation"]=True
             areas={norm(self.units[k].get("area") or "") for k in ids if self.units[k]["chapter"]=="교양 교육과정"} - {""}
@@ -1354,6 +1385,12 @@ class UniversityKnowledge:
                 rows=self.handbook.include_exception_headings(rows)
             rows=list(dict.fromkeys(part for k in rows for part in self.category_fragments.get(k,(None,(k,)))[1]))
             rows=self.offering_source_ids(rows)
+            campus_rules=[]
+            if op=="course_scope" and plan.get("course_obligation") and not plan.get("subjects"):
+                names={course_title(self.units[key].get("name") or "") for key in plan["ids"]} - {""}
+                campus_rules=[key for key in self.graduation_rules
+                              if any(name in norm(self.units[key]["text"]) for name in names)]
+                rows=list(dict.fromkeys([*rows,*campus_rules]))
             if "competency" in plan.get("fields",()) or "competency" in plan.get("additional_columns",()):
                 rows=list(dict.fromkeys(part for k in rows for part in (k,*self.competency_fragments.get(k,("",()))[1])))
             rule_ids=plan.get("obligation_rules",[])
@@ -1530,6 +1567,11 @@ class UniversityKnowledge:
             return {"적용할 이수유형 확인":{"학과":plan["subjects"][0],"항목":label,"원표의 이수유형별 학점":options}},actual
         if op=="certification_limit":
             return certification_packet(plan,actual),actual
+        if op=="recommendation_meaning":
+            return {"교과목 구분의 원표 예시":[{"표의 학과":r["department"],"표제":r["text"]} for r in actual],
+                    "이 표의 성격":"학과에서 이수를 권장하는 교과목",
+                    "권장표에 실린 사실만으로 졸업 필수 여부를 확정할 수 있음":False,
+                    "개별 과목의 이수 의무를 확인할 자료":"소속 학과와 이수유형의 필수·영역별 규정"},actual
         if op=="recommendations":
             if "not_listed" in plan:
                 table=recommended_course_values(actual,["교과목명","학수번호"])
@@ -1639,6 +1681,8 @@ class UniversityKnowledge:
                                 item["해당 편성에서 이 과목 자체가 필수"]=required
                                 if required:item["학점 합계만으로 이 과목 이수를 대체할 수 있음"]=False
                         packet["개별 이수 의무 비교"]=True
+            if campus_rules:
+                packet["공통 졸업규정에서 직접 언급된 과목"]=[result[k]["text"] for k in campus_rules if k in result]
             return packet,actual
         if (op=="zero_credit_repeat" and len(actual)==len(rows) and actual
                 and all(r.get("credits")==0 for r in actual)):

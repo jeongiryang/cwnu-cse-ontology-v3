@@ -66,6 +66,8 @@ def choice_sections(rules):
         if conditions:
             facts["대상자에게만 추가로 열려 있는 선택 과목"]=conditions
             facts["대상 조건의 의미"]="해당 대상이 선택할 수 있는 과목이다. 이 조건만으로 수강 의무가 생기지 않는다."
+            if optional:
+                facts["학생의 선택 수"]="공통 과목과 본인이 선택 가능한 대상별 과목을 합친 목록에서 총 한 과목"
         result.append(CatalogueSection(area,facts,[*names,*conditions],[CHOICE if optional else MANDATORY],conditions))
     return result
 
