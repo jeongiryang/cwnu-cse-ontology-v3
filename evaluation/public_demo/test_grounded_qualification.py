@@ -45,6 +45,17 @@ class GroundedGrades(unittest.TestCase):
         self.assertFalse(labelled_credits_match({"교양":1,"총학점":3},"총학점과 교양이 각각 1학점, 3학점 부족합니다.",shortfall=True))
         self.assertTrue(labelled_credits_match({"교양":1,"총학점":3},"총학점과 교양이 각각 3학점, 1학점 부족합니다.",shortfall=True))
 
+    def test_shortfall_at_the_end_of_a_credit_field(self):
+        expected = {"교양": 2, "총학점": 2}
+        heading = "교양 인정학점 32 / 필요학점 34 (부족 2), 졸업 총학점 인정 128 / 필요 130"
+        self.assertTrue(labelled_credits_match(expected, heading + " (부족 2)", shortfall=True))
+        for suffix in ("", " (부족 0)", " (부족 2과목)", " (부족 2/4)", " (부족 2) (부족 0학점)"):
+            with self.subTest(suffix=suffix):
+                self.assertFalse(labelled_credits_match(expected, heading + suffix, shortfall=True))
+        ordered = "총학점 125/130 [부족 5] | 전공 77/78 (부족분 1)"
+        self.assertTrue(labelled_credits_match({"전공": 1, "총학점": 5}, ordered, shortfall=True))
+        self.assertFalse(labelled_credits_match({"전공": 5, "총학점": 1}, ordered, shortfall=True))
+
     def test_wrong_label_or_unsupported_source_fails_promotion(self):
         case={"id":"x","expect":{"credit_gaps":{"교양":{"required":34,"earned":32},"총학점":{"required":130,"earned":128}},
                                 "critical":True,"document":"excerpt","source_rows":[{"id":"row","page":16}],

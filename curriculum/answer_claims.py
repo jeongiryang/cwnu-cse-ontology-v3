@@ -22,7 +22,12 @@ LEADING_NUMBERS = re.compile(r"^(?:[():：,|*=\-]|은|는|의|이|가|모두|각
                              r"부족(?:분|학점|량)?|남은학점|필요한학점|이수기준|최소|합계|기준)*(" +
                              AMOUNT + r"(?:" + UNITS + r")?(?:(?:과|와|[,/·])" + AMOUNT + r"(?:" + UNITS + r")?)*)(?![/\d.])")
 AFTER = re.compile(r"(" + AMOUNT + r")" + UNITS + r"(?:씩|이|가|을|를|만|이나|정도|만큼|더|이각각|씩더)*" + GAP)
-BEFORE = re.compile(GAP + r"(?:한|한학점|분|한양|량|학점|한점수|은|는|이|가|각각|모두|[:：=])*(" + AMOUNT + r")" + UNITS)
+# A labelled deficit can omit the unit at the end of a field, e.g. "(부족 2)".
+# Keep the boundary strict so that a course count or a ratio cannot become credits.
+BEFORE = re.compile(
+    GAP + r"(?:한|한학점|분|한양|량|학점|한점수|은|는|이|가|각각|모두|[:：=])*"
+    + r"(" + AMOUNT + r")(?:" + UNITS + r"|(?=[)\],|]|$))"
+)
 
 
 def readable_numbers(text):
