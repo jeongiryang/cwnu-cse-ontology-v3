@@ -102,6 +102,15 @@ try {
     assert.equal(await p.locator("#archives details").count(),1);
     await p.locator("#send").click();await p.locator("#chatlog .answer.formatted").waitFor();
     assert.deepEqual(roomRequests.map(x=>x.conversation_id),[null,"example-receipt-for-one-room",null]);
+    await p.locator("#auditPanel > summary").click();
+    await p.locator("#department").selectOption("다른 학과");
+    assert.ok(await p.locator("input[name=workbook]").isDisabled());
+    assert.ok(await p.locator("#runAudit").isDisabled());
+    assert.match(await p.locator("#us").innerText(),/컴퓨터공학과/);
+    await p.locator("#newRoom").click();
+    assert.ok(await p.locator("input[name=workbook]").isEnabled());
+    assert.ok(await p.locator("#runAudit").isEnabled());
+    assert.equal(await p.locator("#us").innerText(),"");
     stats.newRoom={originalVisible:true,draftRetained:true,separateContext:true};await p.close();
   }
   console.log(JSON.stringify(stats));
